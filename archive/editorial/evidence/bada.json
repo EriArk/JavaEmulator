@@ -1,0 +1,217 @@
+{
+  "id": "bada",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.newswire.co.kr/newsRead.php?no=439394",
+      "type": "primary",
+      "language": "en",
+      "date": "2009-11-10",
+      "by": "Samsung Electronics / Korea Newswire",
+      "title": "Samsung Launches Open Mobile Platform: Samsung bada – The Next Wave Of The Mobile Industry",
+      "locator": "Opening three paragraphs",
+      "supports": "November announcement, Korean name and earlier proprietary Samsung platforms.",
+      "passages": [
+        "card",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://news.samsung.com/kr/704",
+      "type": "interview",
+      "language": "ko",
+      "date": "2010-12-14",
+      "by": "Samsung Electronics / 삼성전자 뉴스룸",
+      "title": "[SMNR] 바다 개발자챌린지, 270만달러 수상 비결 공개",
+      "locator": "Opening and interview with Mooncoder, 리틀세일러",
+      "supports": "Contest, C++, early Palm OS game, sailing and capsizing, simulation on Wave, racing and learning, winner.",
+      "passages": [
+        "card",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.chip.pl/2010/12/polacy-zwyciezcami-globalnej-edycji-bada-developer-challenge",
+      "type": "contemporary report",
+      "language": "pl",
+      "date": "2010-12-13",
+      "by": "Archiwum / CHIP Polska",
+      "title": "Polacy zwycięzcami globalnej edycji bada Developer Challenge",
+      "locator": "Opening and attribution of winner’s remarks",
+      "supports": "Polish spellings of both developers, 3D game and results of global contest.",
+      "passages": [
+        "card",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://news.samsung.com/kr/1742",
+      "type": "developer",
+      "language": "ko",
+      "date": "2011-10-09",
+      "by": "정진홍 / 삼성전자 뉴스룸",
+      "title": "바다 개발자가 말하는 바다의 역사",
+      "locator": "Opening caveat, 바다의 목표는 다르다?, 바다는 하루 아침에 만들어지지 않았다",
+      "supports": "Junior developer’s personal recollections and colleagues’ account of MOCHA and SHP, bread, OSP, physical call keys and Wave use.",
+      "passages": [
+        "1.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EB%8F%85%EC%9E%90-%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8F%B0-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EB%B0%94%EB%8B%A4-%EA%B3%B5%EA%B0%9C",
+      "type": "primary",
+      "language": "ko",
+      "date": "2009-12-10",
+      "by": "Samsung Electronics / 삼성전자 뉴스룸",
+      "title": "삼성전자, 독자 스마트폰 플랫폼 ‘바다’ 공개",
+      "locator": "London event on 8 December, partners and closing announcement",
+      "supports": "SDK shown to partners, EA Mobile, Capcom, input support, contest prize fund.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.newswire.co.kr/newsRead.php?no=514734",
+      "type": "primary",
+      "language": "en",
+      "date": "2010-12-08",
+      "by": "Samsung Electronics / Korea Newswire",
+      "title": "Samsung announces winners of bada Developer Challenge, demonstrating its commitment to the bada platform",
+      "locator": "First five paragraphs",
+      "supports": "International entry totals, 34 selected apps, $300,000 first prize, category criteria and Polish team.",
+      "passages": [
+        "card",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.gsmarena.com/samsung_s8500_wave-review-480p10.php",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2010-06-01",
+      "by": "GSMArena team / GSMArena",
+      "title": "Samsung S8500 Wave review: Hello, world!",
+      "locator": "Part 10, Games and The Samsung Apps store is promising",
+      "supports": "Three full games, objectives and controls on the tested phone, demos and observed selection of 60 free downloads.",
+      "passages": [
+        "2.1",
+        "6.1"
+      ]
+    },
+    {
+      "url": "https://www.tracyandmatt.co.uk/samsung-s8500-wave-review/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2010-06-22",
+      "by": "James Richardson / Tracy and Matt’s Blog",
+      "title": "Samsung S8500 Wave Review",
+      "locator": "Samsung Apps and Asphalt 5 paragraphs",
+      "supports": "Sterling prices and free apps, response to motion and taps, speaker blocked with left index finger.",
+      "passages": [
+        "2.2",
+        "6.2"
+      ]
+    },
+    {
+      "url": "https://news.samsung.com/global/samsung-launches-wave-3-in-global-markets",
+      "type": "primary",
+      "language": "en",
+      "date": "2011-11-29",
+      "by": "Samsung Electronics / Samsung Global Newsroom",
+      "title": "Samsung Launches Wave 3 in Global Markets",
+      "locator": "First and final paragraphs on availability, apps and contest",
+      "supports": "France first for Wave 3 with bada 2.0, limited free promotion for Tintin, contest announcement.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://news.samsung.com/kr/2911",
+      "type": "primary",
+      "language": "ko",
+      "date": "2012-07-10",
+      "by": "Samsung Electronics / 삼성전자 뉴스룸",
+      "title": "바다 2.0 글로벌 앱 공모전 ‘파워 앱 레이스’ 우승자 발표[SMNR]",
+      "locator": "First four paragraphs",
+      "supports": "Actual award criterion, amount per qualifying title, Marc Fortin and TurboFly HD.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.koreajoongangdaily.com/business/samsung-and-lg-mount-challenge-to-android-ios/11328744",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2013-02-26",
+      "by": "Seo Ji-eun, Bloomberg / Korea JoongAng Daily",
+      "title": "Samsung and LG mount challenge to Android, iOS",
+      "locator": "Mobile World Congress and Hong Won-pyo paragraphs",
+      "supports": "Barcelona announcement phasing out bada and decision against the Wave name on Tizen phones.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.samsungmobilepress.com/articles/samsung-delivers-brilliant-new-smart-phone-experience-with-launch-of-samsung-wave",
+      "type": "primary",
+      "language": "en",
+      "date": "2010-02-14",
+      "by": "Samsung Electronics / Samsung Mobile Press",
+      "title": "Samsung Delivers Brilliant New Smart Phone Experience with Launch of Samsung Wave",
+      "locator": "Barcelona opening, screen, processor and specifications",
+      "supports": "First bada phone S8500, 1 GHz, 3.3-inch 800 × 480 display, integrated Samsung Apps.",
+      "passages": [
+        "card",
+        "facts",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://news.samsung.com/kr/%EB%B0%94%EB%8B%A4bada-%ED%83%91%EC%9E%AC%ED%95%9C-%EC%9B%A8%EC%9D%B4%EB%B8%8C-%EA%B8%80%EB%A1%9C%EB%B2%8C-%EC%B6%9C%EC%8B%9C",
+      "type": "primary",
+      "language": "ko",
+      "date": "2010-05-25",
+      "by": "Samsung Electronics / 삼성전자 뉴스룸",
+      "title": "바다(bada) 탑재한 ‘웨이브’ 글로벌 출시",
+      "locator": "First paragraphs, announcement of the 24th",
+      "supports": "European launch announcement including UK, Germany, France and precise GT-S8500 model.",
+      "passages": [
+        "facts",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.gsmarena.com/samsung_s8500_wave-review-480p2.php",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2010-06-01",
+      "by": "GSMArena team / GSMArena",
+      "title": "Samsung S8500 Wave review: Hello, world!",
+      "locator": "Part 2, Design and construction",
+      "supports": "Physical Call and End keys, diamond Menu, task switcher and top loudspeaker grille.",
+      "passages": [
+        "5.2",
+        "6.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The Korean developer explicitly distinguishes his opinions and colleagues’ memories from corporate history. MOCHA is presented as an account, not an independently established genealogy. The December SDK was for partners. Samsung named European markets in May and later referred to a June launch. No single retail day claimed. Different store selections reflect two reviewers, not necessarily a before-and-after catalog in the same country.",
+    "The creators describe a Palm OS predecessor, not the same executable or control scheme. Little Sailor is a contest winner, not claimed to be installed at the factory. A link to the current Mooncoder site could not be opened directly. The Korean interview and two language versions of the contest news were read. The Polish story draws on company materials. Competitions and amounts are distinct. The 2012 results specify a download threshold more precisely than the original 2011 promotional release. No claim about Tizen binary compatibility or the end of store access."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

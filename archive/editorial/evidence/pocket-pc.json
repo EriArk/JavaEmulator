@@ -1,0 +1,218 @@
+{
+  "id": "pocket-pc",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://news.microsoft.com/speeches/steve-ballmer-speech-transcript-pocket-pc-launch/",
+      "type": "primary",
+      "language": "en",
+      "date": "2000-04-19",
+      "by": "Microsoft",
+      "title": "Steve Ballmer Speech Transcript – Pocket PC Launch",
+      "locator": "Opening, introduction of Waldman and Shafer, entertainment demonstration and Ballmer's reply",
+      "supports": "Grand Central, roles, Fire Drill, Solitaire, quiz, original arcade code under emulation according to Waldman, joke about Shafer and Fun Pack offer.",
+      "passages": [
+        "1.1",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://news.microsoft.com/source/2000/04/19/microsoft-releases-next-generation-pda-the-pocket-pc/",
+      "type": "primary",
+      "language": "en",
+      "date": "2000-04-19",
+      "by": "Microsoft",
+      "title": "Microsoft Releases Next-Generation PDA, the Pocket PC",
+      "locator": "Opening and Pocket PCs – Available Now",
+      "supports": "New York launch, four hardware partners and expected $299 to $599 range.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.oopdreams.com/news.html",
+      "type": "developer",
+      "language": "en",
+      "date": "1998–2008",
+      "by": "oopdreams software",
+      "title": "News at oopdreams software",
+      "locator": "July 27, 1998, July 28, 1999 and April 13 and 19, 2000 entries",
+      "supports": "Bubblet 1.0, Windows CE edition, change to Bubblets, public demonstration, release for Pocket PC and opening of score pages.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.infania.net/misc/kbarchive/kb/272/Q272258/index.html",
+      "type": "archive",
+      "language": "en",
+      "date": "2001-07-25",
+      "by": "Microsoft / KnowledgeBase Archive",
+      "title": "Q272258: Programs Included with the Fun Pocket PC Expansion Pack",
+      "locator": "Pac-Man, Primer pdf Viewer, CoolCalc and Bubblets by oopdreams",
+      "supports": "Microsoft support text preserved in a mirror. Trial version of Bubblets, rule for groups of one colour and other pack contents.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.oopdreams.com/ce/bubblets/index.html",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "oopdreams software",
+      "title": "Bubblets (aka Bubblet aka Jawbreaker aka Bubble Breaker) for Windows CE handhelds",
+      "locator": "Description, registration, Codes and version list",
+      "supports": "Title aliases, scoring by group size, 15-day shareware at $15, codes and separate Pocket PC 2002/2003 download.",
+      "passages": [
+        "card",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.oopdreams.com/ce/bubblets/high_scores.php",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "oopdreams software",
+      "title": "Bubblets for Pocket PC High Scores",
+      "locator": "Standard table and submission form",
+      "supports": "Public names as displayed, entries for Tommy B. and Joe Ridenhour including scores and game counts. Manual code submission from Statistics.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://news.microsoft.com/source/2001/05/22/pocket-pc-takes-off-past-1-million-mark/?ver=3.7.1",
+      "type": "primary",
+      "language": "en",
+      "date": "2001-05-22",
+      "by": "Microsoft",
+      "title": "Pocket PC Takes Off Past 1 Million Mark",
+      "locator": "First paragraph",
+      "supports": "Claim of one million worldwide Pocket PC sales before the first anniversary.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://news.microsoft.com/source/2003/06/23/microsoft-unveils-windows-mobile-2003-software-for-pocket-pcs/",
+      "type": "primary",
+      "language": "en",
+      "date": "2003-06-23",
+      "by": "Microsoft",
+      "title": "Microsoft Unveils Windows Mobile 2003 Software for Pocket PCs",
+      "locator": "Availability announcement and developer section",
+      "supports": "Product name, availability and use of Windows CE .NET 4.2.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://romisatriawahono.net/publications/2003/romi-infokomputer-0803.pdf#page=3",
+      "type": "contemporary review",
+      "language": "id",
+      "date": "2003-08",
+      "by": "Romi Satria Wahono / InfoKomputer",
+      "title": "Melihat Dari Dekat Windows Mobile 2003 for Pocket PC",
+      "locator": "pp. 1 and 3, Game Jawbreaker",
+      "supports": "Windows CE foundation, Indonesian reviewer identifies Jawbreaker with Bubblets by oopdreams, grouping bubbles, included alongside Solitaire.",
+      "passages": [
+        "card",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://ptacts.uspto.gov/ptacts/public-informations/petitions/1541948/download-documents?artifactId=2c6fHIUWqssd09Vm6KigjyNiow_p8iAAn-OAVF8MmHlCrw3nKncZ3ZU#page=1",
+      "type": "primary",
+      "language": "en",
+      "date": "2003-11-20",
+      "by": "Hewlett-Packard",
+      "title": "QuickSpecs HP iPAQ Pocket PC h4150 Series",
+      "locator": "DA 11751, worldwide version 3, pp. 1–4, preserved as a USPTO exhibit",
+      "supports": "Wireless interfaces, SD expansion, stylus, 240 × 320 touch display, application button defaults, charging, five-way control and included Jawbreaker and Solitaire under Windows Mobile 2003 Premium.",
+      "passages": [
+        "card",
+        "facts",
+        "3.2",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.twice.com/news/hp-ships-new-bluetoothwi-fi-pdas-27801",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2003-10-13",
+      "by": "Amy Gilroy / TWICE",
+      "title": "HP ships new Bluetooth,Wi-Fi PDAs",
+      "locator": "Palo Alto report",
+      "supports": "US online sale at $449, 400 MHz, 64 MB, keyboard comparison with 4350.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.golem.de/0310/28031.html",
+      "type": "contemporary report",
+      "language": "de",
+      "date": "2003-10-20",
+      "by": "Ingo Pakalski / Golem.de",
+      "title": "WindowsCE-PDA iPAQ h4150 kommt nach Deutschland",
+      "locator": "Device details and final paragraph",
+      "supports": "German mid-November plan at €699, weight and configuration.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/articles/0401/29/news061.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2004-01-29",
+      "by": "ITmedia",
+      "title": "日本HP、無線LAN搭載で小型軽量の「iPAQ Pocket PC」",
+      "locator": "Launch and specifications",
+      "supports": "Japanese price of 44,800 yen on January 29, 132 g, SDIO, Bluetooth 1.1, 802.11b, 3.5-inch display and 65,536 colours.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.geekzone.co.nz/content.asp?contentid=1997",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2003-12-16",
+      "by": "M Freitas / Geekzone",
+      "title": "HP iPAQ h4150 review",
+      "locator": "Opening purchase account, connectivity, cradle and verdict",
+      "supports": "Rejected h3970 SD Wi-Fi card, three visits, shirt pocket, chrome buttons, San Jose Airport and Wellington, free SD slot and desire for more RAM.",
+      "passages": [
+        "4.2",
+        "5.1",
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Microsoft's million covers all Pocket PCs. The German figure was a plan. The US and Japanese prices refer to different markets and dates. Microsoft described the 2000 Fun Pack offer on stage, with availability terms not independently checked. Neither that pack nor its trials are attributed to HP's 2003 box. The surviving score table has no entry dates or independent verification. Scores and shareware terms apply to the separate Bubblets, not bundled Jawbreaker. HP lists the games in the worldwide specification. Regional ROMs and game controls on an actual h4150 have not been tested."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

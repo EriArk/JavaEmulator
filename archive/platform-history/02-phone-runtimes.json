@@ -3530,47 +3530,642 @@
       "image": "design-concepts/platform-stickers/bada.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://www.newswire.co.kr/newsRead.php?no=439394",
+        "https://news.samsung.com/kr/704",
+        "https://www.chip.pl/2010/12/polacy-zwyciezcami-globalnej-edycji-bada-developer-challenge",
+        "https://news.samsung.com/kr/1742",
+        "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EB%8F%85%EC%9E%90-%EC%8A%A4%EB%A7%88%ED%8A%B8%ED%8F%B0-%ED%94%8C%EB%9E%AB%ED%8F%BC-%EB%B0%94%EB%8B%A4-%EA%B3%B5%EA%B0%9C",
+        "https://www.newswire.co.kr/newsRead.php?no=514734",
+        "https://www.gsmarena.com/samsung_s8500_wave-review-480p10.php",
+        "https://www.tracyandmatt.co.uk/samsung-s8500-wave-review/",
+        "https://news.samsung.com/global/samsung-launches-wave-3-in-global-markets",
+        "https://news.samsung.com/kr/2911",
+        "https://www.koreajoongangdaily.com/business/samsung-and-lg-mount-challenge-to-android-ios/11328744",
         "https://www.samsungmobilepress.com/articles/samsung-delivers-brilliant-new-smart-phone-experience-with-launch-of-samsung-wave",
-        "https://www.samsungmobilepress.com/articles/new-samsung-wave-family-smartphones-make-social-networking-and-apps-easy"
+        "https://news.samsung.com/kr/%EB%B0%94%EB%8B%A4bada-%ED%83%91%EC%9E%AC%ED%95%9C-%EC%9B%A8%EC%9D%B4%EB%B8%8C-%EA%B8%80%EB%A1%9C%EB%B2%8C-%EC%B6%9C%EC%8B%9C",
+        "https://www.gsmarena.com/samsung_s8500_wave-review-480p2.php"
       ],
       "specs": {
-        "display": "Super AMOLED",
+        "display": "3.3″ Super AMOLED · 800 × 480 px",
         "software": "bada"
       },
       "copy": {
         "ru": {
-          "headline": "Собственная система Samsung",
-          "article": "В 2010 году Samsung представила Wave — первый смартфон на собственной системе bada. Название платформы означало «океан», а её замысел заключался в том, чтобы предложить возможности смартфона широкой аудитории. Яркий Super AMOLED и магазин Samsung Apps открывали дорогу нативным играм и приложениям. У bada было несколько поколений телефонов, но долгосрочное будущее компании оказалось связано с другими системами. Сохранившиеся игры Wave рассказывают о смартфоне, который мог пойти совершенно иным путём."
+          "headline": "Регата на «Волне»",
+          "article": "Samsung назвала свою платформу для телефонов bada, по-корейски «море», а первый телефон — Wave, «волна». Главный приз на конкурсе разработчиков в 2010 году получила игра о парусном спорте. Мацей Комосиньский и Шимон Улатовский из польской команды Mooncoder выиграли 300 тысяч долларов за Little Sailor. Одним из достоинств нового телефона авторы игры считали возможность рассчитать поведение самой воды."
         },
         "en": {
-          "headline": "Samsung's own mobile operating system",
-          "article": "In 2010, Samsung introduced the Wave, the first smartphone running its own bada platform. The name means ocean, and the ambition was to bring smartphone capabilities to a broad audience. A vivid Super AMOLED display and Samsung Apps provided a stage for native games and other software. Several Wave handsets followed, but Samsung's future became associated with other operating systems. Surviving bada games belong to an alternative chapter in the evolution of the smartphone."
+          "headline": "A sailing prize on the Wave",
+          "article": "Samsung named its phone platform bada, Korean for sea, and called the first handset the Wave. The grand prize in its 2010 developer contest went to a sailing game. Maciej Komosiński and Szymon Ulatowski of the Polish team Mooncoder won $300,000 for Little Sailor. For the developers, one attraction of the Wave was the chance to calculate what the water itself would do."
         },
         "es": {
-          "headline": "El sistema de Samsung",
-          "article": "En 2010 Samsung presentó el Wave, su primer teléfono con bada. El nombre significa océano. Con su pantalla Super AMOLED y la tienda Samsung Apps, el Wave ofrecía un escaparate a los juegos nativos. Hubo más modelos de la familia, aunque Samsung acabó apostando por otros sistemas. Los juegos que se conservan permiten conocer aquel breve capítulo de los teléfonos inteligentes."
+          "headline": "Una regata en el Wave",
+          "article": "Samsung llamó bada a su plataforma para móviles, «mar» en coreano, y Wave, «ola», al primer teléfono que la usó. El gran premio de su concurso de desarrolladores de 2010 se lo llevó un juego de vela. Maciej Komosiński y Szymon Ulatowski, del equipo polaco Mooncoder, ganaron 300 000 dólares con Little Sailor. Uno de los atractivos del Wave para sus creadores era la posibilidad de calcular el movimiento del agua."
         },
         "pt-BR": {
-          "headline": "O sistema da Samsung",
-          "article": "Em 2010 a Samsung apresentou o Wave, seu primeiro celular com bada. O nome significa oceano. A tela Super AMOLED e a loja Samsung Apps davam espaço aos jogos nativos. Vieram outros aparelhos da família Wave, mas a empresa acabou seguindo outro caminho. Os jogos preservados mostram como era usar um smartphone nessa fase da história da Samsung."
+          "headline": "Uma regata no Wave",
+          "article": "A Samsung batizou sua plataforma para celulares de bada, que em coreano significa “mar”. O primeiro aparelho se chamou Wave, “onda” em inglês. O grande prêmio do concurso de desenvolvedores de 2010 foi para um jogo de vela. Maciej Komosiński e Szymon Ulatowski, da equipe polonesa Mooncoder, ganharam 300 mil dólares com Little Sailor. Para eles, um dos atrativos do Wave era a possibilidade de calcular o movimento da água."
         },
         "fr": {
-          "headline": "Le système de Samsung",
-          "article": "En 2010, Samsung présente le Wave, son premier téléphone sous bada, un nom qui signifie océan. Les jeux natifs trouvent leur place sur son écran Super AMOLED et dans la boutique Samsung Apps. Plusieurs autres modèles Wave suivent. Samsung se tourne ensuite vers d’autres systèmes, mais les jeux conservés témoignent de cette période de son histoire."
+          "headline": "Une régate sur le Wave",
+          "article": "Samsung a appelé sa plateforme mobile bada, « mer » en coréen, et son premier téléphone Wave, « vague » en anglais. Le grand prix de son concours de développeurs de 2010 est allé à un jeu de voile. Maciej Komosiński et Szymon Ulatowski, de l’équipe polonaise Mooncoder, ont remporté 300 000 dollars avec Little Sailor. L’un des attraits du Wave à leurs yeux était de pouvoir calculer le mouvement de l’eau."
         },
         "de": {
-          "headline": "Samsungs eigenes System",
-          "article": "2010 stellte Samsung das Wave vor, sein erstes Smartphone mit bada. Der Name bedeutet Ozean. Das Super-AMOLED-Display und der Laden Samsung Apps boten eine Bühne für native Spiele. Weitere Wave-Modelle folgten, bevor Samsung sich anderen Systemen zuwandte. Die erhaltenen Spiele zeigen, wie ein Smartphone aus dieser Zeit abseits der heute vertrauten Plattformen aussah."
+          "headline": "Eine Regatta auf dem Wave",
+          "article": "Samsung nannte seine Handyplattform bada, koreanisch für Meer, und das erste Telefon Wave, englisch für Welle. Der Hauptpreis im Entwicklerwettbewerb 2010 ging an ein Segelspiel. Maciej Komosiński und Szymon Ulatowski vom polnischen Team Mooncoder gewannen mit Little Sailor 300.000 Dollar. Für die Entwickler lag ein besonderer Reiz des Wave darin, dass sie auf dem Gerät die Bewegung des Wassers berechnen konnten."
         },
         "ja": {
-          "headline": "サムスン独自の OS",
-          "article": "2010 年に登場した Wave は、サムスン独自の OS「bada」を搭載した最初のスマートフォンだった。名前は海を意味する。鮮やかな Super AMOLED 画面と Samsung Apps ストアは、専用ゲームの舞台にもなった。後継機が数機種登場したあと、同社は別の OS に軸足を移した。当時の遊び心は、現存するゲームからうかがえる。"
+          "headline": "Waveでヨットレース",
+          "article": "サムスンは携帯電話向けのプラットフォームに韓国語で「海」を意味するbada、最初の端末に英語で「波」を意味するWaveと名付けた。2010年の開発者コンテストで大賞を取ったのはヨットのゲームだった。ポーランドのチームMooncoderのMaciej KomosińskiとSzymon Ulatowskiが『Little Sailor』で30万ドルを獲得した。二人にとってWaveの魅力の一つは、水の動きまで計算できることだった。"
         },
         "zh-CN": {
-          "headline": "三星自己的操作系统",
-          "article": "2010 年，三星推出 Wave，这是首款搭载自家 bada 系统的智能手机。bada 的意思是海洋。鲜明的 Super AMOLED 屏幕和 Samsung Apps 商店给原生游戏提供了舞台。三星后来又推出数款 Wave 手机，随后转向其他系统。今天留存下来的游戏，让人得以一窥当年的另一种智能手机体验。"
+          "headline": "在“波浪”上赛帆船",
+          "article": "三星把手机平台取名为 bada，韩语的意思是“大海”。第一款手机则叫 Wave，英语的意思是“波浪”。2010年，三星开发者大赛的最高奖恰好颁给了一款帆船游戏。波兰团队 Mooncoder 的 Maciej Komosiński 和 Szymon Ulatowski 凭《Little Sailor》赢得30万美元。在两人看来，Wave 的一个诱人之处是能算出水面如何起伏。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Korea Newswire · Samsung Launches Open Mobile Platform: Samsung bada – The Next Wave Of The Mobile Industry · 2009-11-10",
+        "삼성전자 뉴스룸 · [SMNR] 바다 개발자챌린지, 270만달러 수상 비결 공개 · 2010-12-14",
+        "CHIP Polska · Polacy zwycięzcami globalnej edycji bada Developer Challenge · 2010-12-13",
+        "삼성전자 뉴스룸 · 바다 개발자가 말하는 바다의 역사 · 2011-10-09",
+        "삼성전자 뉴스룸 · 삼성전자, 독자 스마트폰 플랫폼 ‘바다’ 공개 · 2009-12-10",
+        "Korea Newswire · Samsung announces winners of bada Developer Challenge, demonstrating its commitment to the bada platform · 2010-12-08",
+        "GSMArena · Samsung S8500 Wave review: Hello, world! · 2010-06-01",
+        "Tracy and Matt’s Blog · Samsung S8500 Wave Review · 2010-06-22",
+        "Samsung Global Newsroom · Samsung Launches Wave 3 in Global Markets · 2011-11-29",
+        "삼성전자 뉴스룸 · 바다 2.0 글로벌 앱 공모전 ‘파워 앱 레이스’ 우승자 발표[SMNR] · 2012-07-10",
+        "Korea JoongAng Daily · Samsung and LG mount challenge to Android, iOS · 2013-02-26",
+        "Samsung Mobile Press · Samsung Delivers Brilliant New Smart Phone Experience with Launch of Samsung Wave · 2010-02-14",
+        "삼성전자 뉴스룸 · 바다(bada) 탑재한 ‘웨이브’ 글로벌 출시 · 2010-05-25",
+        "GSMArena · Samsung S8500 Wave review: Hello, world! · 2010-06-01"
+      ],
+      "sourceTopics": {
+        "en": [
+          "The name bada",
+          "Mooncoder remembers sailing",
+          "The Polish winners",
+          "Jeong remembers MOCHA",
+          "Development kit in London",
+          "The international contest",
+          "Three full games and the store",
+          "Prices and a muffled speaker",
+          "Wave 3 arrives in France",
+          "The first 100,000 downloads",
+          "A decision in Barcelona",
+          "The original S8500",
+          "European launch markets",
+          "Keys and speaker grille"
+        ],
+        "ru": [
+          "Имя bada",
+          "Mooncoder о первых выходах под парусом",
+          "Победители из Польши",
+          "Чон Джин Хон о MOCHA",
+          "Средства разработки в Лондоне",
+          "Международный конкурс",
+          "Три полные игры и магазин",
+          "Цены и приглушённый динамик",
+          "Wave 3 во Франции",
+          "Первые сто тысяч скачиваний",
+          "Решение в Барселоне",
+          "Первый S8500",
+          "Страны первого выпуска в Европе",
+          "Кнопки и решётка динамика"
+        ],
+        "es": [
+          "El nombre bada",
+          "Mooncoder recuerda sus primeras travesías",
+          "Los ganadores polacos",
+          "Jeong recuerda MOCHA",
+          "El kit de desarrollo en Londres",
+          "El concurso internacional",
+          "Tres juegos completos y la tienda",
+          "Precios y sonido amortiguado",
+          "El Wave 3 llega a Francia",
+          "Las primeras 100 000 descargas",
+          "La decisión en Barcelona",
+          "El S8500 original",
+          "Mercados del estreno europeo",
+          "Teclas y rejilla del altavoz"
+        ],
+        "pt-BR": [
+          "O nome bada",
+          "As primeiras velejadas da Mooncoder",
+          "Os vencedores poloneses",
+          "As lembranças de Jeong sobre MOCHA",
+          "O kit de desenvolvimento em Londres",
+          "O concurso internacional",
+          "Três jogos completos e a loja",
+          "Preços e som abafado",
+          "O Wave 3 chega à França",
+          "Os primeiros 100 mil downloads",
+          "A decisão em Barcelona",
+          "O S8500 original",
+          "Mercados da estreia europeia",
+          "Teclas e grade do alto-falante"
+        ],
+        "fr": [
+          "Le nom bada",
+          "Les premiers bords de Mooncoder",
+          "Les lauréats polonais",
+          "Jeong se souvient de MOCHA",
+          "Le kit de développement à Londres",
+          "Le concours international",
+          "Trois jeux complets et la boutique",
+          "Les prix et le son étouffé",
+          "Le Wave 3 arrive en France",
+          "Les 100 000 premiers téléchargements",
+          "La décision de Barcelone",
+          "Le premier S8500",
+          "Pays du lancement européen",
+          "Touches et grille du haut-parleur"
+        ],
+        "de": [
+          "Der Name bada",
+          "Mooncoders erste Segelversuche",
+          "Die polnischen Gewinner",
+          "Jeong erinnert sich an MOCHA",
+          "Entwicklungswerkzeuge in London",
+          "Der internationale Wettbewerb",
+          "Drei Vollversionen und der Shop",
+          "Preise und gedämpfter Ton",
+          "Das Wave 3 in Frankreich",
+          "Die ersten 100.000 Downloads",
+          "Entscheidung in Barcelona",
+          "Das erste S8500",
+          "Europäische Startmärkte",
+          "Tasten und Lautsprechergitter"
+        ],
+        "ja": [
+          "badaの名の由来",
+          "Mooncoderが語る初めてのヨット",
+          "ポーランドの優勝者",
+          "チョンが語るMOCHA",
+          "ロンドンでの開発キット披露",
+          "国際コンテスト",
+          "製品版ゲーム3本とストア",
+          "価格とこもった音",
+          "フランスでWave 3発売",
+          "最初の10万ダウンロード",
+          "バルセロナでの決定",
+          "初代S8500",
+          "欧州での発売地域",
+          "キーとスピーカーの位置"
+        ],
+        "zh-CN": [
+          "bada 名字的由来",
+          "Mooncoder 回忆初学帆船",
+          "来自波兰的冠军",
+          "Jeong 回忆 MOCHA",
+          "伦敦展示开发工具包",
+          "国际开发者大赛",
+          "三款完整游戏与商店",
+          "价格和被捂住的扬声器",
+          "Wave 3 在法国上市",
+          "最先达到10万次下载",
+          "巴塞罗那的决定",
+          "初代 S8500",
+          "欧洲首发市场",
+          "按键与扬声器网罩"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3,
+          6,
+          12
+        ],
+        "facts": [
+          12,
+          13
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              4
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A name that smelled of coffee",
+              "paragraphs": [
+                "When Samsung developer Jeong Jin-hong first heard the name MOCHA, he thought of the coffee bread he used to eat during military service. Colleagues told him it was an early ancestor of bada. The software evolved into the Samsung Handset Platform used in 3G phones. To that foundation Samsung added a way for outsiders to write applications that customers could download and install.",
+                "Samsung announced the name bada in November 2009. On 8 December in London it showed its partners the development kit. EA Mobile and Capcom were in the audience. There was an invitation for smaller studios too, a competition with $2.7 million in prizes."
+              ]
+            },
+            "ru": {
+              "heading": "Имя с запахом кофе",
+              "paragraphs": [
+                "Когда разработчик Samsung Чон Джин Хон впервые услышал название MOCHA, он вспомнил кофейные булочки, которые любил в армии. От старших коллег он узнал, что так звали далёкого предка bada. Со временем из MOCHA выросла система Samsung Handset Platform для телефонов третьего поколения. К этой основе Samsung добавила средства, с помощью которых сторонние разработчики могли писать приложения, а владельцы телефонов — скачивать и устанавливать их.",
+                "Название bada компания обнародовала в ноябре 2009 года. Восьмого декабря в Лондоне Samsung показала партнёрам набор средств разработки. В зале были представители EA Mobile и Capcom. Нашлось предложение и для небольших студий. Samsung объявила конкурс с призовым фондом в 2,7 миллиона долларов."
+              ]
+            },
+            "es": {
+              "heading": "Un nombre con aroma a café",
+              "paragraphs": [
+                "Cuando Jeong Jin-hong, desarrollador de Samsung, oyó el nombre MOCHA por primera vez, se acordó de los bollos de café que comía durante el servicio militar. Sus compañeros le contaron que así se llamaba un antepasado de bada. De aquel programa nació la Samsung Handset Platform de los teléfonos 3G. Sobre esa base, Samsung añadió las herramientas para que desarrolladores externos pudieran escribir aplicaciones que los usuarios se descargaran e instalaran.",
+                "Samsung dio a conocer el nombre bada en noviembre de 2009. El 8 de diciembre presentó el kit de desarrollo a sus socios en Londres. Entre el público había representantes de EA Mobile y Capcom. También hubo una invitación para los estudios pequeños. Samsung anunció un concurso con 2,7 millones de dólares en premios."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um nome com cheiro de café",
+              "paragraphs": [
+                "Quando Jeong Jin-hong, desenvolvedor da Samsung, ouviu o nome MOCHA pela primeira vez, lembrou-se do pão de café que comia durante o serviço militar. Os colegas lhe contaram que esse era o nome de um antepassado do bada. O software deu origem à Samsung Handset Platform, usada em celulares 3G. Sobre essa base, a Samsung criou meios para desenvolvedores de fora da empresa escreverem aplicativos que o público pudesse baixar e instalar.",
+                "A Samsung revelou o nome bada em novembro de 2009. Em 8 de dezembro, apresentou o kit de desenvolvimento aos parceiros em Londres. Na plateia havia representantes da EA Mobile e da Capcom. Também houve um convite para os estúdios pequenos. A Samsung anunciou um concurso com 2,7 milhões de dólares em prêmios."
+              ]
+            },
+            "fr": {
+              "heading": "Un nom qui sent le café",
+              "paragraphs": [
+                "La première fois que Jeong Jin-hong, développeur chez Samsung, a entendu le nom MOCHA, il a repensé aux petits pains au café qu’il mangeait pendant son service militaire. Ses collègues lui ont appris que c’était le nom d’un lointain ancêtre de bada. De ce logiciel est née la Samsung Handset Platform des téléphones 3G. Sur cette base, Samsung a donné aux développeurs extérieurs les moyens d’écrire des applications que chacun pourrait télécharger et installer.",
+                "Samsung a dévoilé le nom bada en novembre 2009. Le 8 décembre à Londres, l’entreprise a présenté le kit de développement à ses partenaires. Des représentants d’EA Mobile et de Capcom se trouvaient dans la salle. Les petits studios avaient aussi leur invitation, sous la forme d’un concours doté de 2,7 millions de dollars."
+              ]
+            },
+            "de": {
+              "heading": "Ein Name mit Kaffeeduft",
+              "paragraphs": [
+                "Als Samsung-Entwickler Jeong Jin-hong zum ersten Mal den Namen MOCHA hörte, dachte er an das Kaffeegebäck, das er während seines Wehrdienstes so gern gegessen hatte. Von Kollegen erfuhr er, dass so ein früher Vorläufer von bada hieß. Aus der Software entstand die Samsung Handset Platform für 3G-Handys. Darauf aufbauend schuf Samsung die Möglichkeit für externe Entwickler, Anwendungen zu schreiben, die Kunden herunterladen und installieren konnten.",
+                "Im November 2009 gab Samsung den Namen bada bekannt. Am 8. Dezember zeigte der Hersteller seinen Partnern in London die Entwicklungswerkzeuge. Im Publikum saßen Vertreter von EA Mobile und Capcom. Auch kleine Studios konnten sich beteiligen. Samsung kündigte einen Wettbewerb mit 2,7 Millionen Dollar Preisgeld an."
+              ]
+            },
+            "ja": {
+              "heading": "コーヒーの香りがする名前",
+              "paragraphs": [
+                "サムスンの開発者チョン・ジンホンがMOCHAという名を初めて聞いて思い出したのは、兵役中に好んで食べたモカパンだった。先輩たちによれば、それがbadaの遠い先祖の名前だったという。MOCHAはやがて第3世代携帯電話向けのSamsung Handset Platformに発展した。その上にサムスンは、社外の開発者がアプリを作り、利用者がダウンロードしてインストールできる仕組みを加えた。",
+                "サムスンがbadaの名を公表したのは2009年11月。12月8日にはロンドンで提携先に開発キットを披露した。会場にはEA Mobileやカプコンの関係者もいた。小さなスタジオにも参加の機会が用意されていた。賞金総額270万ドルのコンテストだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一个带着咖啡香的名字",
+              "paragraphs": [
+                "三星开发者 Jeong Jin-hong 初次听到 MOCHA 这个名字，想起的是服兵役时爱吃的摩卡面包。听前辈讲，他才知道这是 bada 早期前身的名字。那套软件后来演变成了用于 3G 手机的 Samsung Handset Platform。三星在此基础上增加了一套机制，让公司以外的开发者也能编写应用，供手机用户下载和安装。",
+                "2009年11月，三星公布了 bada 这个名字。12月8日，公司在伦敦向合作伙伴展示开发工具包。台下坐着 EA Mobile 和卡普空的代表。小型工作室也有参与的机会。三星宣布举办一场总奖金达270万美元的比赛。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7
+            ],
+            [
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two visits to the shop",
+              "paragraphs": [
+                "Wave owners could visit the Samsung Apps store directly from the phone. In a review published on 1 June 2010, GSMArena counted 60 applications on its virtual shelves. Every one was free. You could browse the charts, look through the categories or type in a name.",
+                "On 22 June James Richardson described a different shopping trip. He saw plenty of free applications too, but most of the paid ones he found cost between £2.50 and £3. He pointed out that Apple’s store offered games for 59 or 79 pence."
+              ]
+            },
+            "ru": {
+              "heading": "Два похода в магазин",
+              "paragraphs": [
+                "В магазин Samsung Apps можно было зайти прямо с телефона. В обзоре, вышедшем 1 июня 2010 года, журналисты GSMArena насчитали на его полках 60 приложений. Все до одного бесплатные. Можно было заглянуть в список самых популярных, полистать разделы или набрать название в строке поиска.",
+                "22 июня Джеймс Ричардсон описал свой поход в тот же магазин. Бесплатных приложений и ему попалось немало. А вот за большинство платных в его витрине просили от двух с половиной до трёх фунтов. Для сравнения он привёл цены на игры в магазине Apple — 59 или 79 пенсов."
+              ]
+            },
+            "es": {
+              "heading": "Dos visitas a la tienda",
+              "paragraphs": [
+                "Desde el Wave se podía entrar directamente en la tienda Samsung Apps. En su análisis del 1 de junio de 2010, el equipo de GSMArena contó 60 aplicaciones en los estantes virtuales. Todas eran gratuitas. Se podía consultar la lista de éxitos, recorrer las categorías o buscar por nombre.",
+                "El 22 de junio James Richardson contó otra experiencia. Él también encontró muchas aplicaciones gratuitas, pero la mayoría de las de pago que vio costaban entre 2,50 y 3 libras. Recordó que en la tienda de Apple había juegos por 59 o 79 peniques."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Duas visitas à loja",
+              "paragraphs": [
+                "Pelo próprio Wave era possível entrar na loja Samsung Apps. Na análise publicada em 1º de junho de 2010, a equipe do GSMArena contou 60 aplicativos nas prateleiras virtuais. Todos gratuitos. Dava para consultar a lista dos mais populares, explorar as categorias ou buscar pelo nome.",
+                "Em 22 de junho, James Richardson contou uma experiência diferente. Ele também encontrou muitos aplicativos gratuitos, mas a maioria dos pagos que viu custava entre 2,50 e 3 libras. Lembrou que a loja da Apple oferecia jogos por 59 ou 79 centavos de libra."
+              ]
+            },
+            "fr": {
+              "heading": "Deux visites en boutique",
+              "paragraphs": [
+                "On accédait à la boutique Samsung Apps directement depuis le Wave. Dans son essai publié le 1er juin 2010, l’équipe de GSMArena comptait 60 applications en rayon. Toutes gratuites. On pouvait consulter le palmarès, parcourir les rubriques ou taper un nom.",
+                "Le 22 juin, James Richardson racontait une autre expérience. Lui aussi avait trouvé quantité d’applications gratuites, mais la plupart des applications payantes qu’il avait vues coûtaient entre 2,50 et 3 livres sterling. Il rappelait que la boutique d’Apple proposait des jeux à 59 ou 79 pence."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Besuche im Laden",
+              "paragraphs": [
+                "Den Laden Samsung Apps konnte man direkt vom Wave aus besuchen. Im Test vom 1. Juni 2010 zählte das Team von GSMArena 60 Anwendungen in den virtuellen Regalen. Sämtliche Angebote waren kostenlos. Man konnte in den Bestenlisten stöbern, durch die Kategorien blättern oder einen Namen eingeben.",
+                "Am 22. Juni schilderte James Richardson seinen Einkauf. Auch er fand reichlich kostenlose Apps. Die meisten kostenpflichtigen Angebote, die er sah, lagen allerdings zwischen 2,50 und 3 Pfund. Zum Vergleich verwies er auf Spiele für 59 oder 79 Pence in Apples App Store."
+              ]
+            },
+            "ja": {
+              "heading": "2回のストア訪問",
+              "paragraphs": [
+                "WaveからはアプリストアのSamsung Appsに直接アクセスできた。GSMArenaの記者が2010年6月1日付のレビューで数えたところ、店頭には60本のアプリが並んでいた。すべて無料だ。人気順やジャンル別に探すことも、名前を入力して検索することもできた。",
+                "6月22日、ジェームズ・リチャードソンも店をのぞいた感想を書いた。無料のアプリは彼もたくさん見つけたが、有料のものは大半が2ポンド50ペンスから3ポンド。比較に挙げたのは、アップルのストアで59ペンスや79ペンスで買えるゲームだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "两次逛商店",
+              "paragraphs": [
+                "用 Wave 手机就能直接进入 Samsung Apps 商店。GSMArena 的评测团队在2010年6月1日发表的文章里数了数，货架上共有60款应用，全部免费。用户既可以看排行榜、浏览分类，也可以输入名称搜索。",
+                "6月22日，James Richardson 也写下了自己的购物见闻。他同样找到了许多免费应用，但他看到的收费应用大多标价2.5至3英镑。他拿苹果商店里的游戏作比较，有的只要59或79便士。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A taste for capsizing",
+              "paragraphs": [
+                "In an interview for Samsung’s Korean newsroom, Mooncoder recalled the fun of learning to sail, right down to capsizing. Komosiński had started a sailing game for Palm OS. Its two-dimensional pictures were so spare that a sailor had to imagine much of what was happening out on the water.",
+                "The Wave’s processor could simulate waves. Little Sailor offered a three-dimensional yacht race and a way to learn to sail. In December 2010 Samsung named it the overall winner. According to the company, 2,077 teams from 54 countries had entered and 34 applications shared the prize money."
+              ]
+            },
+            "ru": {
+              "heading": "Даже если яхта перевернулась",
+              "paragraphs": [
+                "В интервью корейской редакции Samsung участники Mooncoder вспоминали, как учились ходить под парусом. В радость было даже перевернуться на лодке. Комосиньский начал писать игру о парусном спорте для Palm OS. Двухмерная графика была такой простой, что многое из происходившего на воде яхтсмену приходилось додумывать самому.",
+                "На процессоре Wave уже можно было моделировать волны. В трёхмерной Little Sailor можно было и учиться управлять яхтой, и участвовать в регате. В декабре 2010 года Samsung назвала игру победительницей всего конкурса. По данным компании, заявки подали 2077 команд из 54 стран, а призовой фонд разделили авторы 34 приложений."
+              ]
+            },
+            "es": {
+              "heading": "Hasta volcar tenía su encanto",
+              "paragraphs": [
+                "En una entrevista para la redacción coreana de Samsung, el equipo de Mooncoder recordaba lo divertido que fue aprender a navegar a vela. Hasta les gustaba volcar. Komosiński había empezado a desarrollar un juego de vela para Palm OS. Los gráficos en dos dimensiones eran tan sencillos que el navegante tenía que imaginarse buena parte de lo que ocurría en el agua.",
+                "El procesador del Wave permitía simular el oleaje. En Little Sailor se podía aprender a navegar y competir en una regata en tres dimensiones. En diciembre de 2010 Samsung lo proclamó ganador absoluto. Según la empresa, se presentaron 2077 equipos de 54 países y los autores de 34 aplicaciones se repartieron los premios."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Até virar o barco era divertido",
+              "paragraphs": [
+                "Em entrevista à redação coreana da Samsung, a equipe da Mooncoder recordou a diversão que foi aprender a velejar. Até virar o barco tinha sua graça. Komosiński havia começado a criar um jogo de vela para Palm OS. Os gráficos em duas dimensões eram tão simples que o velejador tinha de imaginar boa parte do que acontecia na água.",
+                "O processador do Wave conseguia simular as ondas. Em Little Sailor, dava para aprender a velejar e disputar uma regata em três dimensões. Em dezembro de 2010, a Samsung anunciou o jogo como grande vencedor. Segundo a empresa, 2.077 equipes de 54 países se inscreveram e os autores de 34 aplicativos dividiram a premiação."
+              ]
+            },
+            "fr": {
+              "heading": "Le plaisir de chavirer",
+              "paragraphs": [
+                "Dans un entretien accordé à la rédaction coréenne de Samsung, l’équipe de Mooncoder se rappelait le plaisir de ses premiers bords. Même chavirer l’amusait. Komosiński avait commencé à écrire un jeu de voile pour Palm OS. Les graphismes en deux dimensions étaient si dépouillés que le navigateur devait imaginer une bonne partie de ce qui se passait sur l’eau.",
+                "Le processeur du Wave pouvait simuler les vagues. Little Sailor permettait d’apprendre à naviguer et de disputer une régate en trois dimensions. En décembre 2010, Samsung lui a décerné le grand prix. Selon l’entreprise, 2 077 équipes de 54 pays avaient participé au concours et les auteurs de 34 applications s’étaient partagé la dotation."
+              ]
+            },
+            "de": {
+              "heading": "Sogar das Kentern machte Spaß",
+              "paragraphs": [
+                "Im Gespräch mit Samsungs koreanischer Redaktion erinnerte sich das Team von Mooncoder an die Freude bei den ersten Segelversuchen. Selbst das Kentern gehörte dazu. Komosiński hatte angefangen, ein Segelspiel für Palm OS zu schreiben. Die zweidimensionale Grafik war so schlicht, dass man sich vieles von dem, was draußen auf dem Wasser passierte, dazudenken musste.",
+                "Der Prozessor des Wave konnte Wellengang simulieren. In Little Sailor ließ sich das Segeln erlernen und eine Regatta in drei Dimensionen austragen. Im Dezember 2010 erklärte Samsung das Spiel zum Gesamtsieger. Laut dem Unternehmen hatten 2.077 Teams aus 54 Ländern teilgenommen. Die Entwickler von 34 Anwendungen teilten sich das Preisgeld."
+              ]
+            },
+            "ja": {
+              "heading": "転覆するのも楽しかった",
+              "paragraphs": [
+                "サムスン韓国本社のニュースルームの取材に、Mooncoderはヨットを習い始めた頃の楽しさを語っている。転覆することさえ面白かったという。KomosińskiはPalm OSでヨットのゲームを作り始めた。2次元の絵はごく簡素で、水上の様子はかなりの部分を想像で補う必要があった。",
+                "Waveのプロセッサーなら波の動きも再現できる。『Little Sailor』ではヨットの操縦を学び、3次元のコースでレースを楽しめた。2010年12月、サムスンはこの作品を総合優勝に選んだ。同社によると、54か国から2,077チームが応募し、34本のアプリの作者が賞金を分け合った。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "连翻船都好玩",
+              "paragraphs": [
+                "接受三星韩国新闻编辑部采访时，Mooncoder 团队回忆起初学驾驶帆船的乐趣，连翻船都让他们觉得好玩。Komosiński 当初动手给 Palm OS 写了一款帆船游戏。二维画面非常简略，水面上发生了什么，许多细节要靠玩家自己想象。",
+                "Wave 的处理器已经能模拟波浪。《Little Sailor》既能教人驾驶帆船，又能举办三维帆船赛。2010年12月，三星宣布它夺得大赛总冠军。据三星统计，来自54个国家的2077支队伍报名参赛，最终有34款应用的开发者分享奖金。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              9,
+              10
+            ],
+            [
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A different kind of race",
+              "paragraphs": [
+                "When the Wave 3 arrived in France in 2011 with bada 2.0, Samsung offered The Adventures of Tintin: The Game free for a limited time. Its new contest paid $100,000 each to the first ten entries to reach 100,000 downloads. French developer Marc Fortin crossed the line first with the flying game TurboFly HD.",
+                "In February 2013 Samsung announced in Barcelona that it would phase out bada in favour of Tizen. Hong Won-pyo, head of the company’s Media Solutions Center, said the Tizen phones would leave the Wave name behind."
+              ]
+            },
+            "ru": {
+              "heading": "Гонка за скачиваниями",
+              "paragraphs": [
+                "В 2011 году, к выходу во Франции Wave 3 с системой bada 2.0, Samsung на время сделала бесплатной игру The Adventures of Tintin: The Game. На новом конкурсе по 100 тысяч долларов получили авторы первых десяти приложений, которые скачали по 100 тысяч раз. Раньше всех финишировал француз Марк Фортен с воздушными гонками TurboFly HD.",
+                "В феврале 2013 года в Барселоне Samsung объявила, что постепенно свернёт работу над bada и перейдёт на Tizen. Как рассказал руководитель подразделения медиасервисов Хон Вон Пхё, имя Wave телефонам на новой платформе не достанется."
+              ]
+            },
+            "es": {
+              "heading": "Una carrera por las descargas",
+              "paragraphs": [
+                "Cuando el Wave 3 llegó a Francia en 2011 con bada 2.0, Samsung ofreció gratis por tiempo limitado The Adventures of Tintin: The Game. En su nuevo concurso, las diez primeras aplicaciones en alcanzar las 100 000 descargas ganaron 100 000 dólares cada una. El primero en cruzar la meta fue el francés Marc Fortin con su juego de carreras aéreas TurboFly HD.",
+                "En febrero de 2013, en Barcelona, Samsung anunció que retiraría bada de forma gradual para dar paso a Tizen. Hong Won-pyo, responsable del centro de soluciones multimedia de la empresa, explicó que los teléfonos con Tizen dejarían atrás el nombre Wave."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma corrida por downloads",
+              "paragraphs": [
+                "Quando o Wave 3 chegou à França em 2011 com o bada 2.0, a Samsung ofereceu The Adventures of Tintin: The Game de graça por tempo limitado. No novo concurso, os dez primeiros aplicativos a alcançar 100 mil downloads renderam 100 mil dólares cada um aos seus criadores. O francês Marc Fortin cruzou a linha de chegada em primeiro lugar com o jogo de corrida aérea TurboFly HD.",
+                "Em fevereiro de 2013, em Barcelona, a Samsung anunciou que encerraria aos poucos o desenvolvimento do bada e passaria a investir no Tizen. Hong Won-pyo, diretor do centro de soluções de mídia da empresa, disse que os celulares com Tizen deixariam para trás o nome Wave."
+              ]
+            },
+            "fr": {
+              "heading": "La course aux téléchargements",
+              "paragraphs": [
+                "Quand le Wave 3 équipé de bada 2.0 est arrivé en France en 2011, Samsung a offert pendant un temps The Adventures of Tintin: The Game. Son nouveau concours récompensait les dix premières applications à atteindre 100 000 téléchargements, à raison de 100 000 dollars chacune. Le Français Marc Fortin a franchi la ligne le premier avec son jeu de course aérienne TurboFly HD.",
+                "En février 2013 à Barcelone, Samsung a annoncé l’abandon progressif de bada au profit de Tizen. Hong Won-pyo, directeur du centre des solutions multimédias du groupe, a précisé que les téléphones sous Tizen ne porteraient plus le nom Wave."
+              ]
+            },
+            "de": {
+              "heading": "Das Rennen um die Downloads",
+              "paragraphs": [
+                "Als 2011 in Frankreich das Wave 3 mit bada 2.0 erschien, bot Samsung The Adventures of Tintin: The Game für kurze Zeit kostenlos an. Beim neuen Wettbewerb gab es für die ersten zehn Beiträge mit 100.000 Downloads je 100.000 Dollar. Der Franzose Marc Fortin war mit seinem Flugrennspiel TurboFly HD als Erster im Ziel.",
+                "Im Februar 2013 kündigte Samsung in Barcelona an, bada zugunsten von Tizen auslaufen zu lassen. Hong Won-pyo, Leiter des Media Solutions Center, erklärte, die Tizen-Telefone würden den Namen Wave ablegen."
+              ]
+            },
+            "ja": {
+              "heading": "ダウンロード数を競うレース",
+              "paragraphs": [
+                "2011年、bada 2.0を搭載したWave 3がフランスで発売された際、サムスンは期間限定で『The Adventures of Tintin: The Game』を無料配信した。新しいコンテストでは、ダウンロード数が10万件に達した先着10作品に各10万ドルが贈られた。一番乗りは空中レースゲーム『TurboFly HD』を作ったフランスのMarc Fortinだった。",
+                "2013年2月にバルセロナで、サムスンはbadaを段階的に終了し、Tizenに移行すると発表した。同社のメディアソリューションセンター長ホン・ウォンピョによれば、Tizen搭載機にはWaveの名前を引き継がないという。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "比拼下载量",
+              "paragraphs": [
+                "2011年，搭载 bada 2.0 的 Wave 3 在法国上市，三星限时免费提供《The Adventures of Tintin: The Game》。新一届比赛看的是下载量。最先突破10万次下载的十款应用，每款能赢得10万美元。法国开发者 Marc Fortin 凭空中竞速游戏《TurboFly HD》率先冲线。",
+                "2013年2月，三星在巴塞罗那宣布将逐步停用 bada，转向 Tizen。三星媒体解决方案中心负责人 Hong Won-pyo 表示，Tizen 手机不会沿用 Wave 这个名字。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              12,
+              13
+            ],
+            [
+              4,
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The diamond under the screen",
+              "paragraphs": [
+                "Samsung showed the first Wave in Barcelona in February 2010 and announced its European launch in May, naming Britain, France and Germany. The GT-S8500 put a 1 GHz processor behind a 3.3-inch Super AMOLED screen with 800 by 480 pixels.",
+                "Below the display, two keys still answered and ended calls. Jeong thought these familiar buttons might make a first smartphone easier to approach. Between them was a diamond. Hold it down and a list of running applications appeared."
+              ]
+            },
+            "ru": {
+              "heading": "Ромб под экраном",
+              "paragraphs": [
+                "Первый Wave компания Samsung показала в Барселоне в феврале 2010 года. В мае объявила о выходе на европейский рынок, в том числе в Великобритании, Франции и Германии. У модели GT-S8500 был процессор с частотой 1 ГГц и экран Super AMOLED диагональю 3,3 дюйма с разрешением 800 на 480 точек.",
+                "Под экраном оставались две клавиши, чтобы принять вызов и повесить трубку. Чон Джин Хон считал, что с такими знакомыми кнопками будет легче освоить свой первый смартфон. Между ними помещался ромб. Стоило его зажать, и на экране появлялся список запущенных приложений."
+              ]
+            },
+            "es": {
+              "heading": "El rombo bajo la pantalla",
+              "paragraphs": [
+                "Samsung presentó el primer Wave en Barcelona en febrero de 2010. En mayo anunció su lanzamiento europeo en países como el Reino Unido, Francia y Alemania. El GT-S8500 tenía un procesador de 1 GHz y una pantalla Super AMOLED de 3,3 pulgadas con 800 por 480 píxeles.",
+                "Bajo la pantalla seguía habiendo dos teclas para contestar y colgar. Jeong creía que esos botones tan familiares podían facilitar el paso al primer teléfono inteligente. Entre ambos había un rombo. Al mantenerlo pulsado aparecía una lista de las aplicaciones en ejecución."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O losango sob a tela",
+              "paragraphs": [
+                "A Samsung apresentou o primeiro Wave em Barcelona em fevereiro de 2010. Em maio anunciou o lançamento europeu em países como o Reino Unido, a França e a Alemanha. O GT-S8500 tinha um processador de 1 GHz e uma tela Super AMOLED de 3,3 polegadas com 800 por 480 pixels.",
+                "Abaixo da tela continuavam duas teclas para atender e encerrar chamadas. Jeong achava que esses botões tão conhecidos poderiam facilitar o uso do primeiro smartphone. Entre eles havia um losango. Ao manter a tecla pressionada, aparecia a lista dos aplicativos em execução."
+              ]
+            },
+            "fr": {
+              "heading": "Le losange sous l’écran",
+              "paragraphs": [
+                "Samsung a présenté le premier Wave à Barcelone en février 2010. En mai, le fabricant a annoncé son lancement européen, notamment au Royaume-Uni, en France et en Allemagne. Le GT-S8500 associait un processeur à 1 GHz à un écran Super AMOLED de 3,3 pouces affichant 800 pixels sur 480.",
+                "Sous l’écran, deux touches servaient toujours à décrocher et à raccrocher. Selon Jeong, ces boutons familiers pouvaient faciliter la prise en main d’un premier smartphone. Entre les deux, un losange. Un appui prolongé faisait apparaître la liste des applications en cours."
+              ]
+            },
+            "de": {
+              "heading": "Die Raute unter dem Display",
+              "paragraphs": [
+                "Samsung stellte das erste Wave im Februar 2010 in Barcelona vor und kündigte im Mai die Markteinführung in Europa an, unter anderem in Großbritannien, Frankreich und Deutschland. Im GT-S8500 steckten ein 1-GHz-Prozessor und ein 3,3 Zoll großes Super-AMOLED-Display mit 800 mal 480 Pixeln.",
+                "Unter dem Display gab es noch zwei Tasten zum Abheben und Auflegen. Jeong meinte, die vertrauten Tasten könnten den Einstieg ins erste Smartphone erleichtern. Dazwischen saß eine Raute. Wer sie gedrückt hielt, bekam eine Liste der laufenden Anwendungen zu sehen."
+              ]
+            },
+            "ja": {
+              "heading": "画面の下のひし形",
+              "paragraphs": [
+                "サムスンは2010年2月にバルセロナで初代Waveを披露し、5月には英国、フランス、ドイツなど欧州での発売を発表した。型番はGT-S8500。1GHzのプロセッサーに、800×480画素の3.3インチSuper AMOLEDディスプレイを組み合わせた。",
+                "画面の下には、電話を受けるキーと切るキーが残っていた。こうしたなじみのあるボタンがあれば初めてのスマートフォンにも慣れやすいのでは、とチョンは考えていた。2個のキーの間にはひし形のボタン。長押しすると起動中のアプリが一覧で現れた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "屏幕下方的菱形键",
+              "paragraphs": [
+                "2010年2月，三星在巴塞罗那展示了第一款 Wave。5月，公司宣布在英国、法国和德国等欧洲市场推出这款手机。它的型号是 GT-S8500，配备 1 GHz 处理器和一块3.3英寸、分辨率为800×480的 Super AMOLED 屏幕。",
+                "屏幕下方还保留着接听和挂断电话的两个实体键。Jeong 认为，这些熟悉的按键能让第一次用智能手机的人更容易上手。两键之间有一枚菱形键。长按下去，屏幕上就会列出正在运行的应用。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              7
+            ],
+            [
+              8,
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Where the left hand went",
+              "paragraphs": [
+                "On the phone reviewed by GSMArena, tilting the handset steered a car in Asphalt 5 and guided a cube across a platform in space in EDGE. In Parachute Panic, people jumped from planes and needed help opening their parachutes to land on ships. All three were full games. Other titles cut out after about two minutes.",
+                "Richardson liked the way Asphalt 5 responded to tilts and taps. He did have one complaint about playing on the Wave. The loudspeaker grille was on the top edge, exactly where the base of his left index finger came to rest. His grip kept muffling the sound."
+              ]
+            },
+            "ru": {
+              "heading": "Куда ложился палец",
+              "paragraphs": [
+                "На телефоне, который попал в редакцию GSMArena, наклоном корпуса в Asphalt 5 управляли машиной, а в EDGE вели куб по платформе посреди космоса. В Parachute Panic из самолётов прыгали люди. Игрок помогал им раскрыть парашюты и приземлиться на корабли. Все три игры были полными. Другие обрывались минуты через две.",
+                "Ричардсону понравилось, как Asphalt 5 откликалась на наклоны и касания. Только одна мелочь мешала играть. Решётка динамика оказалась на верхнем торце, как раз там, куда ложилось основание указательного пальца левой руки. Стоило обхватить телефон, и звук становился глуше."
+              ]
+            },
+            "es": {
+              "heading": "La posición de la mano izquierda",
+              "paragraphs": [
+                "En el teléfono que probó GSMArena, bastaba inclinar el aparato para conducir un coche en Asphalt 5 o guiar un cubo por una plataforma en el espacio en EDGE. En Parachute Panic había que abrir los paracaídas de quienes saltaban de los aviones para que aterrizaran en los barcos. Los tres eran juegos completos. Otras partidas se interrumpían al cabo de unos dos minutos.",
+                "A Richardson le gustó la respuesta de Asphalt 5 a las inclinaciones y los toques. Solo tenía una queja a la hora de jugar con el Wave. La rejilla del altavoz estaba en el canto superior, justo donde apoyaba la base del índice izquierdo. Su propia mano amortiguaba el sonido."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Onde ficava a mão esquerda",
+              "paragraphs": [
+                "No celular testado pelo GSMArena, bastava inclinar o aparelho para dirigir um carro em Asphalt 5 ou guiar um cubo por uma plataforma no espaço em EDGE. Em Parachute Panic, o jogador precisava abrir os paraquedas das pessoas que saltavam de aviões para que pousassem nos navios. Os três jogos eram completos. Outros paravam depois de uns dois minutos.",
+                "Richardson gostou da resposta de Asphalt 5 às inclinações e aos toques. Só tinha uma queixa sobre jogar no Wave. A grade do alto-falante ficava na borda superior, bem onde se apoiava a base do indicador esquerdo. Ao segurar o aparelho, ele próprio abafava o som."
+              ]
+            },
+            "fr": {
+              "heading": "Où se pose la main gauche",
+              "paragraphs": [
+                "Sur le téléphone essayé par GSMArena, il suffisait d’incliner l’appareil pour piloter une voiture dans Asphalt 5 ou guider un cube sur une plateforme spatiale dans EDGE. Dans Parachute Panic, il fallait ouvrir les parachutes de personnages qui sautaient d’avion pour les faire atterrir sur des bateaux. Ces trois jeux étaient complets. D’autres s’arrêtaient au bout de deux minutes environ.",
+                "Richardson appréciait la réactivité d’Asphalt 5 quand il inclinait l’appareil ou touchait l’écran. Un détail le gênait pourtant en jouant sur le Wave. La grille du haut-parleur était sur la tranche supérieure, juste à l’endroit où reposait la base de son index gauche. Sa propre main étouffait le son."
+              ]
+            },
+            "de": {
+              "heading": "Wohin mit der linken Hand?",
+              "paragraphs": [
+                "Auf dem Testgerät von GSMArena konnte man durch Neigen des Telefons in Asphalt 5 ein Auto lenken und in EDGE einen Würfel über eine Plattform im All steuern. In Parachute Panic sprangen Menschen aus Flugzeugen. Man musste ihre Fallschirme öffnen, damit sie auf Schiffen landeten. Alle drei Spiele waren Vollversionen. Andere brachen nach etwa zwei Minuten ab.",
+                "Richardson gefiel, wie Asphalt 5 auf Neigungen und Berührungen reagierte. Eines störte ihn allerdings beim Spielen auf dem Wave. Das Lautsprechergitter lag an der Oberkante, genau dort, wo sein linker Zeigefinger am Ansatz auflag. Beim Festhalten dämpfte er selbst den Ton."
+              ]
+            },
+            "ja": {
+              "heading": "左手の人さし指の位置",
+              "paragraphs": [
+                "GSMArenaの試用機では、本体を傾けて『Asphalt 5』の車を操り、『EDGE』では宇宙に浮かぶ足場の上で立方体を動かせた。『Parachute Panic』では、飛行機から飛び降りた人たちのパラシュートを開き、船の上に着地させる。3本とも製品版だった。ほかには2分ほどで終わる体験版もあった。",
+                "リチャードソンは『Asphalt 5』が傾きやタップに素直に反応するのを気に入った。ただ、Waveで遊ぶときに一つ困ったことがあった。本体の上端にあるスピーカーの穴が、ちょうど左手の人さし指の付け根に当たる。握るたびに自分の手で音をこもらせてしまうのだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "左手食指放在哪儿",
+              "paragraphs": [
+                "在 GSMArena 拿到的样机上，倾斜手机就能在《Asphalt 5》里控制赛车转向，也能在《EDGE》里引导方块走过太空中的平台。《Parachute Panic》则要帮跳出飞机的人打开降落伞，让他们落在船上。这三款都是完整版，另有一些游戏试玩两分钟左右就会结束。",
+                "Richardson 喜欢《Asphalt 5》对机身倾斜和屏幕点按的灵敏反应。用 Wave 玩游戏，只有一件小事让他烦恼。扬声器的出音孔开在手机顶边，恰好是他左手食指根部贴住的地方。一握住手机，声音就被自己的手捂闷了。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "danger",

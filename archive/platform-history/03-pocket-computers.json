@@ -604,8 +604,20 @@
       "image": "design-concepts/platform-stickers/pocketpc.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://news.microsoft.com/speeches/steve-ballmer-speech-transcript-pocket-pc-launch/",
+        "https://news.microsoft.com/source/2000/04/19/microsoft-releases-next-generation-pda-the-pocket-pc/",
+        "https://www.oopdreams.com/news.html",
+        "https://www.infania.net/misc/kbarchive/kb/272/Q272258/index.html",
+        "https://www.oopdreams.com/ce/bubblets/index.html",
+        "https://www.oopdreams.com/ce/bubblets/high_scores.php",
+        "https://news.microsoft.com/source/2001/05/22/pocket-pc-takes-off-past-1-million-mark/?ver=3.7.1",
+        "https://news.microsoft.com/source/2003/06/23/microsoft-unveils-windows-mobile-2003-software-for-pocket-pcs/",
+        "https://romisatriawahono.net/publications/2003/romi-infokomputer-0803.pdf#page=3",
+        "https://ptacts.uspto.gov/ptacts/public-informations/petitions/1541948/download-documents?artifactId=2c6fHIUWqssd09Vm6KigjyNiow_p8iAAn-OAVF8MmHlCrw3nKncZ3ZU#page=1",
+        "https://www.twice.com/news/hp-ships-new-bluetoothwi-fi-pdas-27801",
         "https://www.golem.de/0310/28031.html",
-        "https://www.itmedia.co.jp/mobile/articles/0401/29/news061.html"
+        "https://www.itmedia.co.jp/mobile/articles/0401/29/news061.html",
+        "https://www.geekzone.co.nz/content.asp?contentid=1997"
       ],
       "specs": {
         "display": "240 × 320 px",
@@ -614,38 +626,556 @@
       },
       "copy": {
         "en": {
-          "headline": "Windows, small enough to hold",
-          "article": "Pocket PC devices brought a miniature Windows CE-based world to a stylus-driven screen. The HP iPAQ h4150, sold in the Windows Mobile 2003 era, packed wireless networking, Bluetooth and a bright color display into a handheld organizer. Alongside calendars and documents, owners could install games with surprisingly ambitious interfaces. Before phones absorbed the PDA market, these pocket computers were a place where developers tried to shrink desktop experiences into one hand."
+          "headline": "A $15 game in the box",
+          "article": "HP’s iPAQ h4150 came with two games tucked in among the office tools. Solitaire was an old acquaintance. The other, Jawbreaker, had a familiar face too. As the Indonesian writer Romi Satria Wahono pointed out in 2003, it was the puzzle game Bubblets from oopdreams. The trick was to clear as many bubbles of one colour at once as you could. The studio charged $15 to register its own handheld edition. HP already included Jawbreaker."
         },
         "es": {
-          "headline": "Windows en la palma de la mano",
-          "article": "Los Pocket PC llevaron un pequeño mundo basado en Windows CE a pantallas manejadas con lápiz. El HP iPAQ h4150, de la época de Windows Mobile 2003, reunía conexión inalámbrica, Bluetooth y pantalla en color en una agenda de bolsillo. Además de calendarios y documentos, podía ejecutar juegos con interfaces ambiciosas. Antes de que los teléfonos absorbieran los PDA, estos ordenadores intentaron reducir experiencias de escritorio al tamaño de una mano."
+          "headline": "Un juego de 15 dólares incluido en la agenda",
+          "article": "Entre las herramientas de oficina de la HP iPAQ h4150 venían dos juegos. Solitaire era un viejo conocido. El otro, Jawbreaker, también resultaba familiar. Como señaló en 2003 el periodista indonesio Romi Satria Wahono, se trataba de Bubblets, el rompecabezas de oopdreams. El truco consistía en reventar de una vez el mayor número posible de burbujas del mismo color. El estudio cobraba 15 dólares por registrar su propia edición de bolsillo. HP ya incluía Jawbreaker."
         },
         "pt-BR": {
-          "headline": "Windows na palma da mão",
-          "article": "Os Pocket PC levaram um pequeno mundo baseado em Windows CE a telas controladas por caneta. O HP iPAQ h4150, da época do Windows Mobile 2003, reunia rede sem fio, Bluetooth e tela colorida num organizador de bolso. Além de agenda e documentos, podia executar jogos com interfaces surpreendentes. Antes de os celulares dominarem o mercado de PDAs, esses computadores tentavam colocar experiências de desktop na palma da mão."
+          "headline": "Um jogo de 15 dólares incluído no aparelho",
+          "article": "O HP iPAQ h4150 trazia dois jogos em meio aos programas de escritório. O jogo de paciência Solitaire era um velho conhecido. O outro, Jawbreaker, também tinha um ar familiar. Como observou o jornalista indonésio Romi Satria Wahono em 2003, era o quebra-cabeça Bubblets, da oopdreams. O segredo era estourar de uma vez o máximo de bolhas da mesma cor. O estúdio cobrava 15 dólares pelo registro da edição portátil que distribuía. A HP já incluía o Jawbreaker."
         },
         "ru": {
-          "headline": "Windows на ладони",
-          "article": "Pocket PC принесли миниатюрный мир Windows CE на экраны со стилусом. HP iPAQ h4150 эпохи Windows Mobile 2003 объединял беспроводную сеть, Bluetooth и яркий цветной дисплей в карманном органайзере. Помимо календарей и документов, пользователи устанавливали игры с неожиданно сложными интерфейсами. Прежде чем смартфоны вытеснили КПК, разработчики пытались уместить почти настольный компьютер в одной ладони."
+          "headline": "Головоломка за 15 долларов в комплекте",
+          "article": "Среди деловых программ на HP iPAQ h4150 нашлось место двум играм. Пасьянс Solitaire был старым знакомым. Но и во второй игре, Jawbreaker, индонезийский обозреватель Роми Сатрия Вахоно в 2003 году узнал головоломку Bubblets студии oopdreams. Чем больше одноцветных пузырьков лопнешь разом, тем лучше. За регистрацию собственной версии для карманных компьютеров студия просила 15 долларов. На iPAQ игра под именем Jawbreaker уже входила в комплект."
         },
         "fr": {
-          "headline": "Windows au creux de la main",
-          "article": "Les Pocket PC ont apporté un petit univers fondé sur Windows CE aux écrans à stylet. Le HP iPAQ h4150, de l'époque Windows Mobile 2003, réunissait réseau sans fil, Bluetooth et écran couleur dans un organiseur de poche. Aux agendas et documents s'ajoutaient des jeux parfois étonnamment complexes. Avant que les téléphones n'absorbent le marché des PDA, ces machines tentaient de miniaturiser le monde du PC."
+          "headline": "Un jeu à 15 dollars fourni avec l’iPAQ",
+          "article": "Deux jeux se glissaient parmi les outils de bureau du HP iPAQ h4150. Le Solitaire était une vieille connaissance. L’autre, Jawbreaker, avait aussi un air de famille. En 2003, le chroniqueur indonésien Romi Satria Wahono y a reconnu Bubblets, le casse-tête du studio oopdreams. L’astuce consistait à faire éclater d’un seul coup le plus de bulles possible d’une même couleur. Le studio demandait 15 dollars pour enregistrer sa propre édition de poche. HP fournissait déjà Jawbreaker."
         },
         "de": {
-          "headline": "Windows für die Handfläche",
-          "article": "Pocket PCs brachten eine verkleinerte Windows-CE-Welt auf stiftbediente Bildschirme. Der HP iPAQ h4150 aus der Windows-Mobile-2003-Ära bot WLAN, Bluetooth und ein helles Farbdisplay im Organizer-Format. Neben Kalender und Dokumenten ließen sich auch überraschend aufwendige Spiele installieren. Bevor Smartphones den PDA-Markt verdrängten, versuchten diese Taschencomputer, Desktop-Erlebnisse in eine Hand zu packen."
+          "headline": "Ein 15-Dollar-Spiel im Lieferumfang",
+          "article": "Zwischen den Büroprogrammen des HP iPAQ h4150 steckten zwei Spiele. Solitaire war ein alter Bekannter. Auch Jawbreaker kam dem indonesischen Autor Romi Satria Wahono 2003 bekannt vor. Er erkannte darin das Knobelspiel Bubblets von oopdreams. Der Trick bestand darin, möglichst viele gleichfarbige Blasen auf einmal platzen zu lassen. Für die Registrierung seiner eigenen Handheld-Fassung verlangte das Studio 15 Dollar. Bei HP war Jawbreaker schon dabei."
         },
         "ja": {
-          "headline": "手のひらサイズのWindows",
-          "article": "Pocket PCは、Windows CEを基盤とする小さな世界をスタイラス操作の画面へ届けた。Windows Mobile 2003時代のHP iPAQ h4150は、無線通信、Bluetooth、カラー画面を手帳サイズにまとめている。予定表や文書だけでなく、意外に本格的なゲームも楽しめた。スマートフォンがPDA市場を飲み込む前、開発者はデスクトップの体験を片手へ縮めようとしていた。"
+          "headline": "15ドルのパズルが付いてきた",
+          "article": "HP の iPAQ h4150 には、仕事用のソフトに交じってゲームが2本入っていた。1本はおなじみの Solitaire。もう1本の Jawbreaker にも見覚えがあると、インドネシアのロミ・サトリア・ワホノが2003年に指摘した。oopdreams のパズルゲーム Bubblets だ。同じ色の泡をまとめてなるべくたくさん割るのがコツ。開発元が自ら配布する携帯版の登録料は15ドルだったが、HP には初めから Jawbreaker が付いていた。"
         },
         "zh-CN": {
-          "headline": "握在手中的 Windows",
-          "article": "Pocket PC 把基于 Windows CE 的小小世界带到了手写笔屏幕上。Windows Mobile 2003 时代的 HP iPAQ h4150 将无线网络、蓝牙和彩色屏幕装进掌上记事本。除了日程和文档，用户还能安装界面相当复杂的游戏。在智能手机吞并 PDA 市场之前，开发者曾努力把桌面电脑的体验缩到一只手里。"
+          "headline": "随机器附送的十五美元游戏",
+          "article": "惠普 iPAQ h4150 的办公软件中夹着两款游戏。纸牌 Solitaire 是老熟人，另一款 Jawbreaker 也很眼熟。2003年，印度尼西亚作者罗米·萨特里亚·瓦霍诺认出，这是 oopdreams 的益智游戏 Bubblets。窍门是一次尽量多地消掉同色泡泡。工作室自行发行的掌机版要收15美元注册费，惠普已经把 Jawbreaker 装进了机器。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Microsoft · Steve Ballmer Speech Transcript – Pocket PC Launch · 2000-04-19",
+        "Microsoft · Microsoft Releases Next-Generation PDA, the Pocket PC · 2000-04-19",
+        "oopdreams software · News at oopdreams software · 1998–2008",
+        "KnowledgeBase Archive · Q272258: Programs Included with the Fun Pocket PC Expansion Pack · 2001-07-25",
+        "oopdreams software · Bubblets (aka Bubblet aka Jawbreaker aka Bubble Breaker) for Windows CE handhelds",
+        "oopdreams software · Bubblets for Pocket PC High Scores",
+        "Microsoft · Pocket PC Takes Off Past 1 Million Mark · 2001-05-22",
+        "Microsoft · Microsoft Unveils Windows Mobile 2003 Software for Pocket PCs · 2003-06-23",
+        "InfoKomputer · Melihat Dari Dekat Windows Mobile 2003 for Pocket PC · 2003-08",
+        "Hewlett-Packard · QuickSpecs HP iPAQ Pocket PC h4150 Series · 2003-11-20",
+        "TWICE · HP ships new Bluetooth,Wi-Fi PDAs · 2003-10-13",
+        "Golem.de · WindowsCE-PDA iPAQ h4150 kommt nach Deutschland · 2003-10-20",
+        "ITmedia · 日本HP、無線LAN搭載で小型軽量の「iPAQ Pocket PC」 · 2004-01-29",
+        "Geekzone · HP iPAQ h4150 review · 2003-12-16"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Waldman and Pac-Man at the station",
+          "The four launch partners",
+          "How Bubblet gained an s",
+          "Contents of the Fun Pack",
+          "Bubblets price and codes",
+          "Pocket PC score table",
+          "The first million Pocket PCs",
+          "Microsoft introduces Windows Mobile",
+          "Wahono recognises Jawbreaker",
+          "HP buttons and bundled software",
+          "US online price",
+          "Pakalski on the German launch plan",
+          "Japanese h4150 launch",
+          "Freitas tests the airport Wi-Fi"
+        ],
+        "ru": [
+          "Уолдман и Pac-Man на вокзале",
+          "Четыре партнёра на премьере",
+          "Как Bubblet получила букву s",
+          "Состав Fun Pack",
+          "Цена и коды Bubblets",
+          "Рекорды на Pocket PC",
+          "Первый миллион Pocket PC",
+          "Microsoft представляет Windows Mobile",
+          "Вахоно узнаёт Jawbreaker",
+          "Кнопки HP и комплект программ",
+          "Цена в интернете в США",
+          "Пакальски о планах в Германии",
+          "Начало японских продаж h4150",
+          "Фрейтас проверяет Wi-Fi в аэропорту"
+        ],
+        "es": [
+          "Waldman y Pac-Man en la estación",
+          "Los cuatro socios del estreno",
+          "La s final de Bubblets",
+          "Contenido del Fun Pack",
+          "Precio y códigos de Bubblets",
+          "Récords en Pocket PC",
+          "El primer millón de Pocket PC",
+          "Microsoft presenta Windows Mobile",
+          "Wahono reconoce Jawbreaker",
+          "Botones de HP y programas incluidos",
+          "Precio en línea en EE. UU.",
+          "Pakalski y el plan para Alemania",
+          "Estreno japonés de la h4150",
+          "Freitas prueba el wifi del aeropuerto"
+        ],
+        "pt-BR": [
+          "Waldman e Pac-Man na estação",
+          "Os quatro parceiros do lançamento",
+          "O s final de Bubblets",
+          "Conteúdo do Fun Pack",
+          "Preço e códigos de Bubblets",
+          "Recordes no Pocket PC",
+          "O primeiro milhão de Pocket PCs",
+          "A Microsoft apresenta o Windows Mobile",
+          "Wahono reconhece Jawbreaker",
+          "Botões e programas incluídos pela HP",
+          "Preço on-line nos EUA",
+          "Pakalski e os planos na Alemanha",
+          "Lançamento do h4150 no Japão",
+          "Freitas testa o Wi-Fi do aeroporto"
+        ],
+        "fr": [
+          "Waldman et Pac-Man à la gare",
+          "Les quatre partenaires du lancement",
+          "Le s final de Bubblets",
+          "Contenu du Fun Pack",
+          "Prix et codes de Bubblets",
+          "Records sur Pocket PC",
+          "Le premier million de Pocket PC",
+          "Microsoft présente Windows Mobile",
+          "Wahono reconnaît Jawbreaker",
+          "Boutons HP et logiciels fournis",
+          "Prix en ligne aux États-Unis",
+          "Pakalski sur le lancement prévu en Allemagne",
+          "Sortie japonaise du h4150",
+          "Freitas teste le Wi-Fi de l’aéroport"
+        ],
+        "de": [
+          "Waldman und Pac-Man im Bahnhof",
+          "Vier Partner zum Start",
+          "Wie Bubblet ein s bekam",
+          "Inhalt des Fun Pack",
+          "Preis und Codes von Bubblets",
+          "Bestenliste für Pocket PC",
+          "Die erste Million Pocket PCs",
+          "Microsoft stellt Windows Mobile vor",
+          "Wahono erkennt Jawbreaker wieder",
+          "HP-Tasten und mitgelieferte Software",
+          "US-Preis im Onlinehandel",
+          "Pakalski zum geplanten Deutschlandstart",
+          "Japanstart des h4150",
+          "Freitas testet das Flughafen-WLAN"
+        ],
+        "ja": [
+          "駅のウォルドマンとパックマン",
+          "発表会のメーカー4社",
+          "Bubblet に s が付いた日",
+          "Fun Pack の中身",
+          "Bubblets の料金とコード",
+          "Pocket PC 版の順位表",
+          "Pocket PC が100万台に",
+          "Windows Mobile 発表",
+          "ワホノが気づいた Jawbreaker の正体",
+          "HP のボタンと付属ソフト",
+          "米国の通販価格",
+          "パカルスキによるドイツ発売予定",
+          "h4150 の日本発売",
+          "フレイタスが空港の無線 LAN を試す"
+        ],
+        "zh-CN": [
+          "沃尔德曼在车站演示吃豆人",
+          "首发的四家厂商",
+          "Bubblet 何时加上了 s",
+          "Fun Pack 内容",
+          "Bubblets 价格与代码",
+          "Pocket PC 版排行榜",
+          "首批一百万台 Pocket PC",
+          "微软发布 Windows Mobile",
+          "瓦霍诺认出 Jawbreaker",
+          "惠普按键与预装软件",
+          "美国网络售价",
+          "帕卡尔斯基报道德国上市计划",
+          "h4150 在日本发售",
+          "弗雷塔斯试用机场无线网"
+        ]
+      },
+      "citations": {
+        "card": [
+          5,
+          9,
+          10
+        ],
+        "facts": [
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A clue at Grand Central",
+              "paragraphs": [
+                "Ben Waldman asked the audience which American arcade favourite was turning twenty. The question was easier than he meant it to be. A video had already given away the answer. On 19 April 2000 Microsoft launched the Pocket PC at New York’s Grand Central Terminal. Steve Ballmer showed machines from Casio, Compaq, Hewlett-Packard and Symbol. The makers were expected to charge between $299 and $599.",
+                "Waldman, a Microsoft vice president, said an emulator on the handheld was running the original Pac-Man arcade code. His colleague Brian Shafer took a turn. Waldman joked that in twenty years Brian’s game had hardly improved. Earlier in the demonstration they had shown how smoothly the screen scrolled while the player put out office fires in Fire Drill."
+              ]
+            },
+            "ru": {
+              "heading": "Подсказка на вокзале",
+              "paragraphs": [
+                "Бен Уолдман спросил зрителей, какому хиту американских игровых залов в этом году исполняется двадцать лет. Загадка оказалась проще, чем он рассчитывал. Ответ уже показали в видеоролике. Шло 19 апреля 2000 года. На Центральном вокзале Нью-Йорка Microsoft представляла платформу Pocket PC. Стив Балмер показал аппараты Casio, Compaq, Hewlett-Packard и Symbol. Ожидалось, что производители попросят за них от 299 до 599 долларов.",
+                "По словам Уолдмана, вице-президента Microsoft, на карманном компьютере эмулятор запускал оригинальную программу автомата Pac-Man. За игру взялся его коллега Брайан Шейфер. Уолдман пошутил, что за двадцать лет Брайан играть лучше так и не научился. Чуть раньше на примере Fire Drill зрителям показывали, как плавно движется изображение, пока игрок тушит пожары в офисе."
+              ]
+            },
+            "es": {
+              "heading": "La pista de Grand Central",
+              "paragraphs": [
+                "Ben Waldman preguntó al público qué gran éxito de los salones recreativos de Estados Unidos cumplía veinte años. Era más fácil de adivinar de lo que había previsto. Ya habían dado la respuesta en un vídeo. Era el 19 de abril de 2000 y Microsoft presentaba Pocket PC en la estación Grand Central de Nueva York. Steve Ballmer mostró equipos de Casio, Compaq, Hewlett-Packard y Symbol. Se esperaba que los fabricantes pidieran entre 299 y 599 dólares.",
+                "Según Waldman, vicepresidente de Microsoft, el ordenador de bolsillo ejecutaba mediante un emulador el código original de la recreativa Pac-Man. Su compañero Brian Shafer echó una partida. Waldman bromeó con que en veinte años Brian apenas había mejorado. Un poco antes habían mostrado la fluidez con que se desplazaba la imagen al apagar incendios en una oficina en Fire Drill."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma pista na estação Grand Central",
+              "paragraphs": [
+                "Ben Waldman perguntou à plateia qual sucesso dos fliperamas americanos estava completando vinte anos. Era mais fácil acertar do que ele imaginava. Um vídeo já tinha entregado a resposta. Era 19 de abril de 2000 e a Microsoft lançava o Pocket PC na estação Grand Central, em Nova York. Steve Ballmer mostrou aparelhos da Casio, Compaq, Hewlett-Packard e Symbol. A previsão era de que os fabricantes cobrassem de 299 a 599 dólares.",
+                "Segundo Waldman, vice-presidente da Microsoft, um emulador no computador de bolso rodava o código original do fliperama de Pac-Man. Seu colega Brian Shafer jogou uma partida. Waldman brincou que Brian pouco havia melhorado em vinte anos. Pouco antes, tinham mostrado como a imagem deslizava suavemente pela tela enquanto o jogador apagava incêndios no escritório em Fire Drill."
+              ]
+            },
+            "fr": {
+              "heading": "Un indice à Grand Central",
+              "paragraphs": [
+                "Ben Waldman a demandé au public quelle vedette des salles d’arcade américaines fêtait ses vingt ans. C’était plus facile à deviner qu’il ne l’avait prévu. Une vidéo avait déjà vendu la mèche. Le 19 avril 2000, Microsoft lançait le Pocket PC à la gare de Grand Central à New York. Steve Ballmer a présenté des machines de Casio, Compaq, Hewlett-Packard et Symbol. Les prix attendus chez les fabricants allaient de 299 à 599 dollars.",
+                "Waldman, vice-président de Microsoft, a expliqué qu’un émulateur sur l’ordinateur de poche exécutait le code d’origine de la borne Pac-Man. Son collègue Brian Shafer a fait une partie. En vingt ans, a plaisanté Waldman, Brian n’avait guère progressé. Un peu plus tôt, on avait pu apprécier la fluidité du défilement pendant que le joueur éteignait des incendies de bureau dans Fire Drill."
+              ]
+            },
+            "de": {
+              "heading": "Eine verräterische Szene im Bahnhof",
+              "paragraphs": [
+                "Ben Waldman fragte das Publikum, welcher Hit aus amerikanischen Spielhallen gerade zwanzig wurde. Die Frage war leichter als gedacht. Ein Video hatte die Antwort schon verraten. Am 19. April 2000 stellte Microsoft im New Yorker Bahnhof Grand Central Terminal den Pocket PC vor. Steve Ballmer zeigte Geräte von Casio, Compaq, Hewlett-Packard und Symbol. Die Hersteller würden dafür voraussichtlich 299 bis 599 Dollar verlangen.",
+                "Wie Microsoft-Vizepräsident Waldman erklärte, lief der Originalcode des Pac-Man-Automaten in einem Emulator auf dem Taschencomputer. Sein Kollege Brian Shafer spielte eine Runde. In zwanzig Jahren habe Brian kaum dazugelernt, scherzte Waldman. Kurz zuvor hatte das Publikum bei Fire Drill gesehen, wie flüssig das Bild beim Löschen von Bürobränden über den Schirm lief."
+              ]
+            },
+            "ja": {
+              "heading": "駅で先に流れた答え",
+              "paragraphs": [
+                "米国のゲームセンターで人気を博し、今年20歳になるゲームは何か。ベン・ウォルドマンが会場に投げかけたクイズは、思ったより簡単だった。先ほどの映像に答えが出てしまっていたのだ。2000年4月19日、マイクロソフトはニューヨークのグランドセントラル駅で Pocket PC を発表した。スティーブ・バルマーが披露したのはカシオ、コンパック、ヒューレット・パッカード、シンボルの端末。各社の販売価格は299～599ドルと見込まれた。",
+                "マイクロソフト副社長のウォルドマンによると、手のひらの端末ではエミュレーターを使い、パックマンの業務用ゲーム機のプログラムをそのまま動かしていた。同僚のブライアン・シェーファーが一ゲーム遊ぶと、20年前からちっとも腕が上がっていないとウォルドマンが冷やかした。少し前には Fire Drill でオフィスの火を消しながら、画面の滑らかなスクロールを見せていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "车站里提前揭晓的答案",
+              "paragraphs": [
+                "本·沃尔德曼问观众，哪款风靡美国街机厅的游戏今年满二十岁？这道题比他预想的简单，先前放的短片已经泄露了答案。2000年4月19日，微软在纽约中央车站推出 Pocket PC。史蒂夫·鲍尔默展示了卡西欧、康柏、惠普和讯宝的机型，预计各厂商定价在299到599美元之间。",
+                "据微软副总裁沃尔德曼介绍，掌上电脑正通过模拟器运行《吃豆人》街机的原版程序。同事布赖恩·谢弗玩了一局，沃尔德曼打趣说，二十年过去了，布赖恩的水平没什么长进。稍早他们还演示了 Fire Drill，玩家忙着扑灭办公室里的火，画面随之流畅滚动。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A score sent by hand",
+              "paragraphs": [
+                "Waldman promised that buyers that year could order a free Fun Pack online. The collection included Pac-Man, a PDF reader, a tip calculator and a trial of Bubblets. Its developer, oopdreams, had brought Bubblet to Windows CE in 1999. Six days after adding the final s to the name, the studio demonstrated and released the Pocket PC edition at the launch.",
+                "In Bubblets 1.1, tapping Codes in the statistics window turned results into codes players could type into a form on the studio’s website. The surviving table for the standard game lists Tommy B. with 5,604 points in a career of 268 games. Joe Ridenhour reached 5,124 in just five."
+              ]
+            },
+            "ru": {
+              "heading": "Как отправить рекорд вручную",
+              "paragraphs": [
+                "Уолдман обещал, что покупатели того года смогут бесплатно заказать через интернет сборник Fun Pack. Туда вошли Pac-Man, программа для чтения PDF, калькулятор чаевых и пробная версия Bubblets. Ещё в 1999 году студия oopdreams выпустила Bubblet для Windows CE. Через шесть дней после того, как к названию приписали букву s, на премьере Pocket PC студия показала и выпустила версию для новой платформы.",
+                "В Bubblets 1.1 кнопка Codes в окне статистики превращала результаты в коды. Их вручную вводили в форму на сайте студии. В сохранившейся таблице стандартного режима у игрока под именем Tommy B. лучший результат за 268 партий — 5604 очка. Джо Райденхаур набрал 5124 всего за пять партий."
+              ]
+            },
+            "es": {
+              "heading": "Un récord enviado a mano",
+              "paragraphs": [
+                "Waldman prometió que los compradores de ese año podrían encargar gratis por internet el Fun Pack. Incluía Pac-Man, un lector de PDF, una calculadora de propinas y una versión de prueba de Bubblets. El estudio oopdreams había llevado Bubblet a Windows CE en 1999. Seis días después de añadir la s final al nombre, presentó y publicó la edición para Pocket PC coincidiendo con el estreno de la plataforma.",
+                "En Bubblets 1.1, el botón Codes de la ventana de estadísticas convertía los resultados en códigos que se tecleaban en un formulario de la web del estudio. En la clasificación que se conserva del modo estándar, Tommy B. figura con un récord de 5.604 puntos en 268 partidas. Joe Ridenhour llegó a 5.124 en solo cinco."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um recorde enviado à mão",
+              "paragraphs": [
+                "Waldman prometeu que os compradores daquele ano poderiam encomendar pela internet um pacote gratuito, o Fun Pack. Vinham Pac-Man, um leitor de PDF, uma calculadora de gorjetas e uma versão de teste de Bubblets. A oopdreams já havia levado Bubblet ao Windows CE em 1999. Seis dias depois de acrescentar o s ao nome, o estúdio demonstrou e lançou a edição para Pocket PC na estreia da plataforma.",
+                "Em Bubblets 1.1, o botão Codes da janela de estatísticas convertia os resultados em códigos que o jogador digitava em um formulário no site do estúdio. Na tabela que restou do modo padrão, Tommy B. aparece com um recorde de 5.604 pontos em 268 partidas. Joe Ridenhour chegou a 5.124 em apenas cinco."
+              ]
+            },
+            "fr": {
+              "heading": "Un record transmis à la main",
+              "paragraphs": [
+                "Waldman a promis aux acheteurs de l’année qu’ils pourraient commander gratuitement en ligne un coffret Fun Pack. Il comprenait Pac-Man, un lecteur de PDF, une calculatrice pour les pourboires et une version d’essai de Bubblets. Le studio oopdreams avait porté Bubblet sur Windows CE en 1999. Six jours après avoir ajouté le s final au nom, il a présenté et publié la version Pocket PC pour le lancement de la plate-forme.",
+                "Dans Bubblets 1.1, le bouton Codes de la fenêtre de statistiques convertissait les résultats en codes à saisir dans un formulaire sur le site du studio. Au classement du mode standard encore consultable, Tommy B. affiche un record de 5 604 points en 268 parties. Joe Ridenhour a atteint 5 124 points en cinq parties seulement."
+              ]
+            },
+            "de": {
+              "heading": "Ein Rekord von Hand übermittelt",
+              "paragraphs": [
+                "Waldman versprach den Käufern des laufenden Jahres, sie könnten im Internet ein kostenloses Fun Pack bestellen. Es enthielt Pac-Man, einen PDF-Betrachter, einen Trinkgeldrechner und eine Testversion von Bubblets. Das Studio oopdreams hatte Bubblet 1999 auf Windows CE gebracht. Sechs Tage nachdem es dem Namen ein s angehängt hatte, führte es zum Start des Pocket PC die passende Fassung vor und veröffentlichte sie.",
+                "In Bubblets 1.1 verwandelte die Schaltfläche Codes im Statistikfenster die Ergebnisse in Zeichenfolgen. Diese tippte man in ein Formular auf der Website des Studios. In der erhaltenen Bestenliste des Standardmodus steht Tommy B. mit einem Rekord von 5.604 Punkten bei 268 Partien. Joe Ridenhour schaffte 5.124 in nur fünf Partien."
+              ]
+            },
+            "ja": {
+              "heading": "記録は手入力で送る",
+              "paragraphs": [
+                "ウォルドマンは、年内の購入者ならネットで無料の Fun Pack を注文できると約束した。内容はパックマンに PDF 閲覧ソフト、チップの計算機、Bubblets の体験版など。開発元の oopdreams は1999年に Bubblet の Windows CE 版を出していた。名前の末尾に s を加えた6日後、Pocket PC の発表会で専用版を実演し、公開した。",
+                "Bubblets 1.1 では統計画面の Codes に触れると成績がコードになり、それを開発元サイトの投稿欄に打ち込んだ。現存する標準モードの順位表で、Tommy B. の最高点は268ゲームで5,604点。ジョー・ライデンハワーはわずか5ゲームで5,124点を記録している。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "手动提交的高分",
+              "paragraphs": [
+                "沃尔德曼承诺，当年买机器的顾客可以在网上免费订购 Fun Pack。里面有《吃豆人》、PDF 阅读器、小费计算器和 Bubblets 试玩版。开发商 oopdreams 在1999年就推出了 Windows CE 版 Bubblet。给游戏名称末尾加上 s 的六天后，工作室在 Pocket PC 发布会上演示并推出了对应版本。",
+                "在 Bubblets 1.1 中，点统计窗口里的 Codes，成绩就会变成代码，由玩家手工填进工作室网站的表格。保存至今的标准模式排行榜上，Tommy B. 玩了268局，最高分为5604分。乔·赖登豪尔只玩了五局就拿到5124分。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7,
+              8
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two games beside the spreadsheet",
+              "paragraphs": [
+                "In May 2001 Microsoft reported that worldwide sales of Pocket PCs had passed a million before the platform’s first birthday. On 23 June 2003 the company introduced Windows Mobile 2003 for Pocket PCs. The software underneath was Windows CE .NET 4.2.",
+                "That August, in the Indonesian magazine InfoKomputer, Wahono drew attention to the change among the games. Solitaire now had company. In HP’s list of software for the h4150, Jawbreaker and Solitaire sit on the same page as Pocket Word and Pocket Excel."
+              ]
+            },
+            "ru": {
+              "heading": "Две игры по соседству с таблицами",
+              "paragraphs": [
+                "В мае 2001 года Microsoft сообщила, что ещё до первой годовщины Pocket PC во всём мире продали больше миллиона таких компьютеров. 23 июня 2003 года компания представила Windows Mobile 2003 для Pocket PC. В основе лежала операционная система Windows CE .NET 4.2.",
+                "В августе того года в индонезийском журнале InfoKomputer Вахоно обратил внимание на пополнение среди игр. У пасьянса появился сосед. В перечне программ для h4150, который опубликовала HP, Jawbreaker и Solitaire стоят на той же странице, что и Pocket Word с Pocket Excel."
+              ]
+            },
+            "es": {
+              "heading": "Dos juegos junto a la hoja de cálculo",
+              "paragraphs": [
+                "En mayo de 2001 Microsoft anunció que antes del primer aniversario de Pocket PC se habían vendido más de un millón de unidades en todo el mundo. El 23 de junio de 2003 presentó Windows Mobile 2003 para Pocket PC. La base era el sistema operativo Windows CE .NET 4.2.",
+                "Ese agosto, en la revista indonesia InfoKomputer, Wahono llamó la atención sobre una novedad entre los juegos. El solitario ya tenía compañía. En la lista de programas de HP para la h4150, Jawbreaker y Solitaire figuran en la misma página que Pocket Word y Pocket Excel."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dois jogos ao lado da planilha",
+              "paragraphs": [
+                "Em maio de 2001 a Microsoft anunciou que o Pocket PC havia superado a marca de um milhão de aparelhos vendidos no mundo antes do primeiro aniversário. Em 23 de junho de 2003 apresentou o Windows Mobile 2003 para Pocket PC. Por baixo dele rodava o sistema Windows CE .NET 4.2.",
+                "Em agosto daquele ano Wahono destacou na revista indonésia InfoKomputer uma novidade entre os jogos. A paciência agora tinha companhia. Na lista de programas da HP para o h4150, Jawbreaker e Solitaire dividem a página com o Pocket Word e o Pocket Excel."
+              ]
+            },
+            "fr": {
+              "heading": "Deux jeux à côté du tableur",
+              "paragraphs": [
+                "En mai 2001, Microsoft annonçait que les ventes mondiales de Pocket PC avaient dépassé le million avant le premier anniversaire de la plate-forme. Le 23 juin 2003, la société a présenté Windows Mobile 2003 pour Pocket PC. L’ensemble reposait sur le système Windows CE .NET 4.2.",
+                "En août, dans la revue indonésienne InfoKomputer, Wahono signalait du nouveau du côté des jeux. Le Solitaire avait désormais de la compagnie. Sur la liste des logiciels du h4150 publiée par HP, Jawbreaker et Solitaire figurent sur la même page que Pocket Word et Pocket Excel."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Spiele neben der Tabellenkalkulation",
+              "paragraphs": [
+                "Im Mai 2001 meldete Microsoft, dass sich der Pocket PC weltweit schon vor seinem ersten Geburtstag mehr als eine Million Mal verkauft hatte. Am 23. Juni 2003 stellte das Unternehmen Windows Mobile 2003 für Pocket PCs vor. Die Grundlage bildete das Betriebssystem Windows CE .NET 4.2.",
+                "Im August machte Wahono in der indonesischen Zeitschrift InfoKomputer auf einen Neuzugang bei den Spielen aufmerksam. Solitaire hatte Gesellschaft bekommen. In der Softwareliste von HP für den h4150 stehen Jawbreaker und Solitaire auf derselben Seite wie Pocket Word und Pocket Excel."
+              ]
+            },
+            "ja": {
+              "heading": "表計算ソフトの隣に2本",
+              "paragraphs": [
+                "2001年5月のマイクロソフトの発表によると、Pocket PC は発売1年を待たずに世界累計販売台数が100万台を超えた。2003年6月23日には Pocket PC 用の Windows Mobile 2003 が登場した。基盤となった OS は Windows CE .NET 4.2 だ。",
+                "同年8月、ワホノはインドネシアの雑誌 InfoKomputer でゲームの顔ぶれの変化に注目した。Solitaire に仲間ができたのだ。HP の h4150 用ソフト一覧では、Jawbreaker と Solitaire が Pocket Word や Pocket Excel と同じページに載っている。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "和电子表格并排的两款游戏",
+              "paragraphs": [
+                "2001年5月，微软宣布 Pocket PC 上市不到一周年，全球销量就已突破一百万台。2003年6月23日，微软推出了 Pocket PC 专用的 Windows Mobile 2003，底层采用 Windows CE .NET 4.2 操作系统。",
+                "那年8月，瓦霍诺在印度尼西亚杂志 InfoKomputer 上写到了游戏阵容的变化。纸牌有伴了。在惠普为 h4150 列出的软件清单里，Jawbreaker 和 Solitaire 与 Pocket Word、Pocket Excel 印在同一页。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              10,
+              11,
+              12,
+              13
+            ],
+            [
+              10,
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Three visits to the shop",
+              "paragraphs": [
+                "On 13 October 2003 the h4150 was on sale online in the US for $449. HP planned a German launch in mid-November at €699. Japan got it on 29 January 2004 for ¥44,800. It weighed 132 grams and had a 400 MHz processor and 64 MB of memory.",
+                "In December Geekzone’s M Freitas explained why it had taken three visits to the shop to settle on one. He had tried a Wi-Fi card in the SD slot of his older h3970 and returned it after trouble with the software. Now he wanted wireless networking built in, without losing Bluetooth or giving up the slot for a memory card."
+              ]
+            },
+            "ru": {
+              "heading": "Три похода в магазин",
+              "paragraphs": [
+                "13 октября 2003 года в США h4150 уже продавался через интернет за 449 долларов. В Германии HP собиралась выпустить его в середине ноября за 699 евро. В Японии он появился 29 января 2004 года за 44 800 иен. Весил аппарат 132 грамма, частота процессора составляла 400 МГц, объём памяти — 64 МБ.",
+                "В декабре обозреватель Geekzone М. Фрейтас рассказал, зачем ему понадобилось трижды сходить в магазин, прежде чем решиться на покупку. Для прежнего h3970 он купил карту Wi-Fi в разъём SD, но вернул её из-за проблем с программами. Теперь хотел встроенный Wi-Fi, а заодно сохранить Bluetooth и оставить разъём свободным для карты памяти."
+              ]
+            },
+            "es": {
+              "heading": "Tres visitas a la tienda",
+              "paragraphs": [
+                "El 13 de octubre de 2003 la h4150 ya se vendía por internet en Estados Unidos por 449 dólares. En Alemania HP preveía lanzarla a mediados de noviembre por 699 euros. A Japón llegó el 29 de enero de 2004 por 44.800 yenes. Pesaba 132 gramos y tenía un procesador de 400 MHz y 64 MB de memoria.",
+                "En diciembre, M. Freitas contó en Geekzone por qué había ido tres veces a la tienda antes de decidirse. Había probado una tarjeta wifi en la ranura SD de su anterior h3970 y la había devuelto por problemas con el software. Ahora quería wifi integrado, conservar el Bluetooth y dejar libre la ranura para una tarjeta de memoria."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Três visitas à loja",
+              "paragraphs": [
+                "Em 13 de outubro de 2003 o h4150 já estava à venda pela internet nos Estados Unidos por 449 dólares. Na Alemanha a HP planejava lançá-lo em meados de novembro por 699 euros. No Japão chegou em 29 de janeiro de 2004 por 44.800 ienes. Pesava 132 gramas e tinha um processador de 400 MHz e 64 MB de memória.",
+                "Em dezembro, M. Freitas contou no Geekzone por que foi três vezes à loja antes de se decidir. Ele havia testado um cartão de Wi-Fi na entrada SD de seu antigo h3970 e devolvido o acessório por problemas de software. Agora queria Wi-Fi integrado, manter o Bluetooth e deixar a entrada livre para um cartão de memória."
+              ]
+            },
+            "fr": {
+              "heading": "Trois passages en magasin",
+              "paragraphs": [
+                "Le 13 octobre 2003, le h4150 était en vente sur Internet aux États-Unis pour 449 dollars. HP prévoyait de le lancer en Allemagne à la mi-novembre au prix de 699 euros. Il est arrivé au Japon le 29 janvier 2004 pour 44 800 yens. Il pesait 132 grammes et disposait d’un processeur à 400 MHz et de 64 Mo de mémoire.",
+                "En décembre, M. Freitas a raconté sur Geekzone pourquoi il avait dû passer trois fois au magasin avant de se décider. Il avait essayé une carte Wi-Fi dans le logement SD de son ancien h3970 et l’avait rendue à cause de problèmes logiciels. Il voulait désormais le Wi-Fi intégré, garder le Bluetooth et laisser une place à sa carte mémoire."
+              ]
+            },
+            "de": {
+              "heading": "Drei Besuche im Laden",
+              "paragraphs": [
+                "Am 13. Oktober 2003 war der h4150 in den USA für 449 Dollar online zu haben. In Deutschland plante HP den Start für Mitte November zum Preis von 699 Euro. In Japan kam das Gerät am 29. Januar 2004 für 44.800 Yen heraus. Es wog 132 Gramm und hatte einen 400-MHz-Prozessor und 64 MB Arbeitsspeicher.",
+                "Im Dezember schilderte M. Freitas bei Geekzone, warum er sich erst nach drei Besuchen im Laden zum Kauf entschlossen hatte. Er hatte eine WLAN-Karte im SD-Steckplatz seines alten h3970 ausprobiert und wegen Softwareproblemen zurückgegeben. Nun wollte er eingebautes WLAN, Bluetooth behalten und den Steckplatz für eine Speicherkarte frei haben."
+              ]
+            },
+            "ja": {
+              "heading": "店に三度足を運ぶ",
+              "paragraphs": [
+                "2003年10月13日、米国では h4150 がすでにネットで449ドルで買えた。ドイツでは11月半ばに699ユーロで発売の予定だった。日本では2004年1月29日、4万4800円で発売。重さ132グラム、プロセッサーは400MHz、メモリーは64MBだった。",
+                "12月、Geekzone の M・フレイタスが、購入を決めるまでに店へ三度足を運んだ事情を明かした。以前の h3970 の SD スロットに無線 LAN カードを挿してみたが、ソフトに問題があり返品した。今度は無線 LAN 内蔵で Bluetooth も使えて、スロットはメモリーカード用に空けておきたかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "三次进店",
+              "paragraphs": [
+                "2003年10月13日，美国消费者已能上网花449美元买到 h4150。惠普计划11月中旬在德国以699欧元上市。日本的发售日是2004年1月29日，售价44800日元。机器重132克，处理器主频400兆赫，内存64兆字节。",
+                "12月，Geekzone 的 M·弗雷塔斯讲起自己为什么去了三次商店才下决心买。他给原来的 h3970 买过一张插在 SD 卡槽里的无线网卡，因软件问题退了货。这回他想要内置无线局域网，还想保留蓝牙，空出卡槽插存储卡。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              10,
+              14
+            ],
+            [
+              10,
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A spare battery in the cradle",
+              "paragraphs": [
+                "The h4150 fit in his shirt pocket. Four chrome buttons below the 3.5-inch colour touchscreen opened the calendar, contacts, inbox and iTask. Owners could reassign them. Between them was a five-way switch. HP even put a spare stylus in the box.",
+                "The cradle could charge a second battery while the iPAQ sat in it. Freitas tried Wi-Fi at San Jose airport in California and on the CaféNET network in Wellington. He got the free card slot he wanted. What he still wanted was twice as much memory."
+              ]
+            },
+            "ru": {
+              "heading": "Запасная батарея в подставке",
+              "paragraphs": [
+                "Аппарат помещался в нагрудном кармане рубашки. Четыре хромированные кнопки под цветным сенсорным экраном диагональю 3,5 дюйма открывали календарь, контакты, почту и программу iTask. Их можно было переназначить. Между ними стояла пятипозиционная клавиша. В коробку HP положила даже запасной стилус.",
+                "Пока iPAQ стоял в подставке, в ней же можно было заряжать второй аккумулятор. Фрейтас опробовал Wi-Fi в калифорнийском аэропорту Сан-Хосе и в сети CaféNET в Веллингтоне. Разъём под карту оказался свободен, как он и хотел. Теперь ему хотелось вдвое больше оперативной памяти."
+              ]
+            },
+            "es": {
+              "heading": "Una batería de repuesto en la base",
+              "paragraphs": [
+                "La h4150 le cabía en el bolsillo de la camisa. Cuatro botones cromados bajo la pantalla táctil en color de 3,5 pulgadas abrían el calendario, los contactos, la bandeja de entrada e iTask. Se podían reasignar. Entre ellos había un mando de cinco posiciones. HP hasta incluyó un lápiz de repuesto.",
+                "La base permitía cargar una segunda batería con la iPAQ puesta. Freitas probó el wifi en el aeropuerto de San José, en California, y en la red CaféNET de Wellington. Ya tenía libre la ranura para tarjetas, como quería. Lo que aún echaba en falta era el doble de memoria."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Bateria extra na base",
+              "paragraphs": [
+                "O h4150 cabia no bolso da camisa de Freitas. Quatro botões cromados sob a tela colorida de 3,5 polegadas, sensível ao toque, abriam o calendário, os contatos, a caixa de entrada e o iTask. Era possível mudar as funções. Entre eles ficava o controle de cinco posições. A HP incluiu até uma caneta de reserva na caixa.",
+                "Com o iPAQ encaixado na base, ainda dava para carregar outra bateria nela. Freitas testou o Wi-Fi no aeroporto de San Jose, na Califórnia, e na rede CaféNET de Wellington. Conseguiu a entrada livre para cartão que queria. Ainda sentia falta do dobro de memória."
+              ]
+            },
+            "fr": {
+              "heading": "Une batterie de secours sur le socle",
+              "paragraphs": [
+                "Le h4150 tenait dans sa poche de chemise. Quatre boutons chromés sous l’écran tactile couleur de 3,5 pouces ouvraient le calendrier, les contacts, la boîte de réception et iTask. On pouvait changer leurs fonctions. Au milieu se trouvait une commande à cinq positions. HP avait même prévu un stylet de rechange.",
+                "Le socle pouvait charger une deuxième batterie pendant que l’iPAQ y reposait. Freitas a essayé le Wi-Fi à l’aéroport de San José en Californie et sur le réseau CaféNET de Wellington. Il avait obtenu le logement libre qu’il souhaitait pour sa carte. Il aurait encore aimé disposer du double de mémoire."
+              ]
+            },
+            "de": {
+              "heading": "Ein Ersatzakku in der Dockingstation",
+              "paragraphs": [
+                "Der h4150 passte in seine Hemdtasche. Vier verchromte Tasten unter dem 3,5 Zoll großen Farb-Touchscreen öffneten Kalender, Kontakte, Posteingang und iTask. Die Belegung ließ sich ändern. Dazwischen saß eine Fünfwegetaste. HP legte sogar einen Ersatzstift bei.",
+                "Während der iPAQ in der Dockingstation steckte, konnte diese einen zweiten Akku laden. Freitas probierte das WLAN am Flughafen von San José in Kalifornien und im CaféNET in Wellington aus. Den gewünschten freien Kartensteckplatz hatte er nun. Was er sich noch wünschte, war doppelt so viel Arbeitsspeicher."
+              ]
+            },
+            "ja": {
+              "heading": "台座に予備の電池",
+              "paragraphs": [
+                "h4150 はシャツの胸ポケットに収まった。3.5型のカラータッチパネルの下には、予定表、連絡先、受信トレイ、iTask を開くクロムめっきのボタンが四つ。割り当ては変更できた。中央には5方向キーがあった。HP は予備のペンまで箱に入れていた。",
+                "台座は iPAQ を載せたまま、もう一つの電池も充電できた。フレイタスはカリフォルニア州のサンノゼ空港やウェリントンの CaféNET で無線 LAN を試した。希望どおりスロットも空いた。ただ、メモリーはこの倍欲しいというのが彼の感想だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "底座上的备用电池",
+              "paragraphs": [
+                "h4150 装得进他的衬衫口袋。3.5英寸彩色触摸屏下方有四颗镀铬按钮，分别打开日历、联系人、收件箱和 iTask，功能可以重新指定。中间是五向导航键。惠普甚至随盒附了一支备用笔。",
+                "iPAQ 放在底座上时，底座还能给第二块电池充电。弗雷塔斯在加州圣何塞机场和惠灵顿的 CaféNET 网络上都试过无线联网。卡槽终于如愿空了出来。他还希望内存能再大一倍。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "iphone-os",

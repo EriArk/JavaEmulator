@@ -61,3 +61,7 @@ The French META account checks a shipping invitation against a buyer’s choices
 ## 2026-12-20 · 09:39 UTC · Progress at 24 exhibits
 
 Across the first 24 exhibits the ledger has 298 reference rows. This counts appearances, including two editions of the same release when the language matters. One route has all six new stops. The ten languages include the two additional web editions. The earlier device-size checks used a smaller collection.
+
+## 2026-12-20 · 09:44 UTC · A sailing game, an organiser, a puzzle cartridge and a Finnish kit
+
+For bada the Wave’s sailing game leads to its two Polish authors. A Microsoft stage transcript and the developer’s own news trace the games in the Pocket PC offer. The German Game Master account separates surviving Spanish instructions and a patent drawing from uncertain retail details. A Finnish magazine and a Toronto owner describe the tabs on a Pokitto. The Squiddy authors compare the seventh level with its PICO-8 original, including an experiment with the turn per frame. Ten languages each, awaiting build and publication.

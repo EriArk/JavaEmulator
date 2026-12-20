@@ -1,0 +1,210 @@
+{
+  "id": "hartung",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.jungsi.de/hartung-game-master-hartung/",
+      "type": "secondary",
+      "language": "de",
+      "date": "2025-01-17",
+      "by": "Jungsi’s Corner",
+      "title": "Game Master [Hartung]",
+      "locator": "Opening paragraphs and photographs of the controls, battery bays and Space Castle cartridge",
+      "supports": "German distributor and conventional date, variants and cartridge, possible connections to Watara remain uncertain. Updated 28 August 2026.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.classic-computing.org/static/Load-Magazin-02-LQ-PDF.pdf#page=41",
+      "type": "primary",
+      "language": "de",
+      "date": "2013",
+      "by": "Marco Riebe / LOAD 02",
+      "title": "Hartung Game Master und SuperVision. Die Game Boys vom Wühltisch",
+      "locator": "p. 41, toy dealer and Christmas recollections",
+      "supports": "Riebe’s own shopping experience, cheaper software as well as hardware, Hartung Spiele and the later SuperVision.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.elotrolado.net/hilo_hilo-oficial-hartung-game-master_2449384",
+      "type": "primary",
+      "language": "es",
+      "date": "2022-02-27",
+      "by": "kaironman / ElOtroLado",
+      "title": "[HILO OFICIAL] Hartung Game Master",
+      "locator": "First post, Mi colección and Falling Block. Reply at 22:30",
+      "supports": "First Communion gift in 1992, owner’s speculation about Tetris, original and second machines, 1992–93 purchases, smaller pieces and hours played. Opening post updated in 2026.",
+      "passages": [
+        "card",
+        "1.2",
+        "2.1",
+        "2.2",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://i.imgur.com/dAhWGgA.jpg",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Game Master / kaironman",
+      "title": "Game Master Portable Game Console",
+      "locator": "Printed manual, Top of unit, Rear of unit, Bottom of unit and Fitting batteries. Photo in Mi colección",
+      "supports": "Tilted pad, two separate battery compartments, four AA cells, power switch, game pack port, buttons and sockets.",
+      "passages": [
+        "facts",
+        "2.1",
+        "3.1",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://i.imgur.com/OANJWiN.jpg",
+      "type": "manual",
+      "language": "es",
+      "date": null,
+      "by": "Game Master / kaironman",
+      "title": "Bloques que van cayendo",
+      "locator": "Spanish insert, Cómo jugar, numbered points 1 to 6. Mi colección, Manual en castellano",
+      "supports": "Start, left and right, A for rotation, B for fast descent, Select sound control as printed in this edition.",
+      "passages": [
+        "card",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.gamopat-forum.com/t41770-testgame-master",
+      "type": "secondary",
+      "language": "fr",
+      "date": "2012-04-09",
+      "by": "Lesarthois / Gamopat",
+      "title": "[test]Game Master",
+      "locator": "Console variants and first game test, Falling Block",
+      "supports": "One-way physical fit for Game Plus, three-square pieces and empty field after advancing a level.",
+      "passages": [
+        "card",
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://videogamekraken.com/game-master-by-hartung",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "The Video Game Kraken",
+      "title": "Game Master by Hartung",
+      "locator": "Systems Variation, German unit, Game Plus, Systema 2000 and cartridges",
+      "supports": "Case comparison and UK label, German dating, attribution of a similar Bon Treasure design.",
+      "passages": [
+        "3.1",
+        "3.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.consoledatabase.com/faq/hartung-game-master-faq-sylvain-de-chantal/",
+      "type": "secondary",
+      "language": "en",
+      "date": "2001-07",
+      "by": "Sylvain De Chantal / Console Database",
+      "title": "The Hartung Game Master Frequently Asked Questions",
+      "locator": "GM.01, §§1.0–2.0",
+      "supports": "Early inventory marks 1990 as uncertain. Reports white Game Plus cartridges fitting in one direction only.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://patents.google.com/patent/USD332804S/en",
+      "type": "primary",
+      "language": "en",
+      "date": "1993-01-26",
+      "by": "Kim-Hung Li / US Patent and Trademark Office",
+      "title": "Electronic game housing, USD332804S",
+      "locator": "Printed front page, claim, figures 1–2, filed 25 April 1991",
+      "supports": "Hong Kong assignee Bon Treasure Industrial, Li of Kowloon, casing drawings. Comparison with Game Master, no named commercial model in the patent.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.museodelvideojuego.com/consolas/hartung-game-master",
+      "type": "collection",
+      "language": "es",
+      "date": null,
+      "by": "Museo del Videojuego",
+      "title": "Ficha Técnica de la consola Hartung Game Master",
+      "locator": "Paragraph before Características and Display row below it",
+      "supports": "German attribution, 1990, exposed cartridge contacts, contradictory LCD widths.",
+      "passages": [
+        "facts",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://github.com/mamedev/mame/blob/1ddcb581da648c49696d11b126bcf783379a2bd8/src/mame/handheld/gmaster.cpp",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2026-10-09",
+      "by": "Peter Trauner and hap / MAME",
+      "title": "gmaster.cpp",
+      "locator": "Hardware notes, gmaster_state::main_map and set_visarea",
+      "supports": "61 by 64 visible area, two display controllers, monochrome panel, cartridge ROM. Date of source revision.",
+      "passages": [
+        "facts",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/emulation/comments/ximt2j/mame_improvements_to_the_hartung_game_master/",
+      "type": "developer",
+      "language": "en",
+      "date": "2022",
+      "by": "MameHaze / r/emulation",
+      "title": "MAME: Improvements to the Hartung Game Master / Systema 2000 handheld",
+      "locator": "Opening post, LCD controllers and processor flags",
+      "supports": "Credits hap with correcting the display controller emulation and CPU issues, UK name and approximate market date.",
+      "passages": [
+        "3.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.mamedev.org/?p=517",
+      "type": "developer",
+      "language": "en",
+      "date": "2022-09-28",
+      "by": "The MAME team",
+      "title": "MAME 0.248",
+      "locator": "Lead paragraph",
+      "supports": "Date of public release, NEC processor and eighteen games in emulation.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "1990 is the conventional approximate German date. Searches of German product and advert records did not establish a first-sale day or price. The French reviewer uses 1991. Hartung was the distributor in Germany. Li’s design has a circular control as well as many similarities, so its assignee is not credited with manufacturing the German set or designing its electronics.",
+    "The manual photographs belong to a second boxed unit. Treat the Spanish instructions as edition-specific. The owner’s parents asking about Tetris is explicitly a guess. Neither contemporary sales figures nor the programmer of Falling Block were established. The catalogues disagree over the screen and software count, so 61 by 64 and eighteen refer to MAME. No claim about a verified physical pixel count."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

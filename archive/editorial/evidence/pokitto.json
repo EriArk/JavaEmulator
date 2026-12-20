@@ -1,0 +1,168 @@
+{
+  "id": "pokitto",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://talk.pokitto.com/t/your-pokitto-show-it-to-the-world/493?page=4",
+      "type": "primary",
+      "language": "en",
+      "date": "2017-11-19",
+      "by": "MLXXXp and jonne / talk.pokitto.com",
+      "title": "Your Pokitto – Show it to the World!",
+      "locator": "Posts 64, 66 and 67 on 19 and 20 November",
+      "supports": "16 November arrival in Toronto. Tabs removed before assembly. Designer and owner discuss the resulting shape, grip, pocket and 2.5-inch poker card width.",
+      "passages": [
+        "card",
+        "facts"
+      ]
+    },
+    {
+      "url": "https://skrolli.fi/2018.1.peikonlehti.pdf#page=15",
+      "type": "contemporary report",
+      "language": "fi",
+      "date": "2018",
+      "by": "Hannu Viitala / Skrolli 2018.1",
+      "title": "Python luikertelee Pokittoon",
+      "locator": "pp. 15–16, Mikä Pokitto on?, parts photograph, sidebar and Koodin kehitys Pokittoon",
+      "supports": "Valola family experiment and DeBeer’s part, nearly €30,000 and €39 tier, 336 colour combinations, attachment tabs, 220 × 176 display, CPU and program flash.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.epressi.com/tiedotteet/talous/joukkorahoitettu-suomalainen-pelikonsoli-pokitto-esitellaan-kaliforniassa-tulevana-viikonloppuna.html",
+      "type": "primary",
+      "language": "fi",
+      "date": "2017-05-19",
+      "by": "Lahden Seudun Kehitys LADEC Oy / ePressi",
+      "title": "Joukkorahoitettu suomalainen pelikonsoli Pokitto esitellään Kaliforniassa tulevana viikonloppuna",
+      "locator": "Valola’s account and the two purchase options",
+      "supports": "Lahti, design with children, kit or assembled console, simulator and May campaign.",
+      "passages": [
+        "facts",
+        "1.1",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.pokitto.com/product/pokitto/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Pokitto",
+      "title": "Pokitto DIY Game Console",
+      "locator": "SKU 001 description, kit and options",
+      "supports": "Finnish shell, board, colour display and battery, no solder, 2 GB microSD in shop kit, assembled option.",
+      "passages": [
+        "facts",
+        "1.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://talk.pokitto.com/t/pokitto-simulator-first-release-try-programming-the-pokitto-for-yourself/156",
+      "type": "developer",
+      "language": "en",
+      "date": "2017-05-03",
+      "by": "Jonne Valola / talk.pokitto.com",
+      "title": "Pokitto Simulator first release",
+      "locator": "Posts 1 and 4",
+      "supports": "Early tool made public during the campaign at users’ request.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://talk.pokitto.com/t/game-squiddy/274",
+      "type": "developer",
+      "language": "en",
+      "date": "2017-05-31",
+      "by": "catsfolly, jonne and Aphrodite / talk.pokitto.com",
+      "title": "Squiddy",
+      "locator": "Posts 1–4, 8–16 on 31 May, 1 June, 19 July and 19 October",
+      "supports": "Hardware reply, Intellivision data, map and scrolling, later author exchange on Do Not Move. Proposed change in the rotation, 20 fps limit and executable added.",
+      "passages": [
+        "2.1",
+        "2.2",
+        "3.1",
+        "3.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.lexaloffle.com/bbs/?pid=40698",
+      "type": "developer",
+      "language": "en",
+      "date": "2017-02-12",
+      "by": "Aphrodite / Lexaloffle",
+      "title": "Squiddy 1.00",
+      "locator": "Commands, Rules and levels 1–7",
+      "supports": "PICO-8 original, rotation, arrow tiles, tentacles, automatic seventh level.",
+      "passages": [
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://github.com/catsfolly/Squiddy-pokitto/blob/5dc4134c4ac89b1dfeacb583b1fce57e0a6c1c30/Hello.cpp#L385",
+      "type": "developer",
+      "language": "en",
+      "date": "2017-05-31",
+      "by": "catsfolly / GitHub",
+      "title": "Squiddy for Pokitto, Hello.cpp",
+      "locator": "Lines 248, 369–396, 489–500, 550–574 and 596–604",
+      "supports": "Map controls, per-frame angle, alternating pivot with A, arrows acting on both objects and the 20 fps setting.",
+      "passages": [
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://talk.pokitto.com/t/start-3-download-games-game-loader/567",
+      "type": "manual",
+      "language": "en",
+      "date": "2017-10-22",
+      "by": "Jonne Valola / talk.pokitto.com",
+      "title": "Download Games & Game Loader",
+      "locator": "First post, Instructions, as subsequently edited",
+      "supports": "One program at a time. Card with multiple files, C at startup prompt for loader.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://github.com/pokitto/GameDisk/tree/3d1635b4be712e1ff397afa4b0ccb724014cec3f",
+      "type": "collection",
+      "language": "en",
+      "date": "2022-08-08",
+      "by": "Pokitto / GitHub",
+      "title": "GameDisk",
+      "locator": "4Puzzle/squiddy.pop and 9Old_disk/squiddy.bin",
+      "supports": "Two formats of Squiddy present in this later repository snapshot.",
+      "passages": [
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The surviving shop kit with a 2 GB card is not a packing list for every 2017 reward. The €39 early price includes delivery. Crowdfunding receipts have no direct conversion into unit sales. Valola reported testing the port, not every level. No physical Pokitto test was performed for this article.",
+    "The level can still finish without a move. The July exchange reports a visual discrepancy and an experiment, not a verified fix in the May source. No claim that the 2022 GameDisk contents shipped in every kit or that the community port is available for download from AbyssME. The loader post has later additions."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}
