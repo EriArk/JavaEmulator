@@ -1,0 +1,154 @@
+{
+  "id": "lavax",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.emsky.net/bbs/forum.php?mod=viewthread&tid=95",
+      "type": "developer",
+      "language": "zh-CN",
+      "date": "2004-08-30",
+      "by": "TOXIN Studio, posted by Lendy / 易码技术论坛",
+      "title": "☆★RPG联盟倾力奉献★☆《神州》LAVA版(1.07b)震撼出击！",
+      "locator": "《神州》RPG用户必读 signed 31 July, notes v1.04, 支持机型 through 下载方法, staff list, 装备打造系统, 补充说明",
+      "supports": "Shenzhou for Wenquxing developed in GVMaker, Lava 20k, supported models including NC3000, free space, Hotlink and three files, equipment and v1.00 to 1.04 bug fixes preserving saves.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "2.1",
+        "4.2",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.jiemian.com/article/1144843_qq.html",
+      "type": "interview",
+      "language": "zh-CN",
+      "date": "2017-03-02",
+      "by": "楚云帆 / 游研社 via 界面新闻",
+      "title": "文曲星和它的游戏时代",
+      "locator": "从GVBasic到LAVA, accounts of the creation of 神州, prize, later use of the engine and LEE’s career",
+      "supports": "LEE, PC-TOOLS, 2001 hiring, C inspiration, 2004 Lava attribution, GGV licence and virtual machine. FantasyDR, Hou Jie, Athlon, QQ, script changes, distribution of prize money and eventual sale of LavaX.",
+      "passages": [
+        "facts",
+        "1.1",
+        "1.2",
+        "2.1",
+        "2.2",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.jmecn.net/tutorial-for-beginners/preface-i-want-to-make-game.html",
+      "type": "developer",
+      "language": "zh-CN",
+      "date": null,
+      "by": "jME中文站",
+      "title": "前言：我想做游戏",
+      "locator": "jMonkeyEngine初学者教程（中文版）, sections 2 and 5 on the Wenquxing",
+      "supports": "Personal account of using BASIC, 6502 assembly language and Lava. Porting overhead, C syntax, bytecode and .lav files.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.emsky.net/bbs/forum.php?extra=page%3D1&mod=viewthread&tid=12320",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2005-12-29",
+      "by": "leesoft / 易码技术论坛",
+      "title": "[新闻] 首届全国LavaX编程大赛开始了！",
+      "locator": "Opening announcement and 参赛作品要求",
+      "supports": "Announcement credits Lee and dates LavaX to October 2003. Separate 2006 competition for LavaXBox with 240 × 160 minimum display, 256 colours and eight specified keys.",
+      "passages": [
+        "facts",
+        "1.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.emsky.net/bbs/forum.php?mod=viewthread&tid=4209",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2005-04-13",
+      "by": "donghui2199 / 易码技术论坛",
+      "title": "[注意]文曲星第3届GVmaker大赛 评比结果",
+      "locator": "Opening paragraph of the reposted results",
+      "supports": "By the third competition TOXIN Studio had made the 时空 role-playing game development kit available.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://tech.sina.com.cn/it2/2004-05-21/1034365142.shtml",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2004-05-21",
+      "by": "新浪科技",
+      "title": "文曲星WordNet真正的关联查询高手",
+      "locator": "企业连线, opening on 精英王NC3000, descriptions of the licensed dictionaries and WordNet",
+      "supports": "Recent model from Golden Global View, Cambridge and AHD, WordNet demonstration with three kinds of furniture.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://news.zol.com.cn/2005/0602/175221.shtml",
+      "type": "contemporary report",
+      "language": "zh-CN",
+      "date": "2005-06-02",
+      "by": "中关村在线",
+      "title": "网上买电子词典省30% 文曲星TC300仅195元！",
+      "locator": "厂商动态, price table, Wenquxing NC3000 row",
+      "supports": "Promotion quotes 620 yuan at 搜易得 versus 888 in the 国美大中 column.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.emsky.net/bbs/forum.php?mod=viewthread&tid=7643",
+      "type": "secondary",
+      "language": "zh-CN",
+      "date": "2005-07-11",
+      "by": "Reposted by gssasd / 易码技术论坛",
+      "title": "[转帖]可以在\"文曲星\"上完成的任务",
+      "locator": "LavaX系列 and list of LavaX1.4 RAM classes",
+      "supports": "Community classification of NC3000 at 20 KB and NC1020 at 8 KB in LavaX 1.4.",
+      "passages": [
+        "facts",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.gv.com.tw/invdoc/p02/YR109.pdf",
+      "type": "primary",
+      "language": "zh-TW",
+      "date": "2021-05-10",
+      "by": "遠見科技股份有限公司",
+      "title": "109年度年報",
+      "locator": "Printed pp. 2 and 79, PDF pp. 6 and 83",
+      "supports": "Official English company name Beijing Golden Global View and Wenquxing brand context.",
+      "passages": [
+        "facts"
+      ]
+    }
+  ],
+  "limits": [
+    "2004 on the card marks the NC3000, described as newly introduced in May 2004 and named in game instructions by August. No first sale day confirmed. Exclude NC3000+, and the Taiwanese 哈電族 namesake as evidence for mainland software. Promotional comparison is not a launch price, transaction or unit count. No reliable sell-through found. leesoft dates the LavaX project to October 2003 while the 2017 article dates Lava to 2004. Exact first build and naming sequence unresolved. Preserve both attributions, do not assume every Lava, GVmaker or LavaX build was interchangeable. The forum memory list is a repost, not a factory manual or total physical RAM. TOXIN’s original notice places the 1.04 update inside a 1.07b thread, with separate instructions up to 1.07a. The hotfix described is specifically 1.00 to 1.04. Magic_Save.dat is the installation spelling, with a transposition in a warning below it. No game files, art or manual text reproduced. No test or compatibility claim."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

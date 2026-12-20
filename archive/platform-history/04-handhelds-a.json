@@ -1124,12 +1124,24 @@
       "id": "supervision",
       "device": "Watara Supervision",
       "year": "1992",
-      "maker": "Watara",
+      "maker": "Watary Industries (Watara)",
       "country": "HK",
       "image": "design-concepts/platform-stickers/supervision.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://en.wikipedia.org/wiki/Watara_Supervision"
+        "https://www.diskman.com/presents/supervision/scans/Watara_Supervision_(Goldnation)_-_box_and_instructions.pdf",
+        "https://www.diskman.com/presents/supervision/scans/Supervision_announcement_-_EGM_41_December_1992.pdf",
+        "https://www.diskman.com/presents/supervision/scans/74297569.pdf",
+        "https://www.backoldgaming.com/data/medias/files/console-plus-n10/Console_Plus_-_n10.pdf#page=55",
+        "https://www.cool3c.com/article/130719",
+        "https://www.diskman.com/presents/supervision/scans/Watara_Supervision_(Goldnation)_-_official_price_list_and_order_form.pdf",
+        "https://www.diskman.com/presents/supervision/cball.htm",
+        "https://www.diskman.com/presents/supervision/scans/Supervision_TV-Link_(NTSC)_-_box_and_instructions.pdf",
+        "https://www.scmp.com/article/32540/sunday-june-6",
+        "https://www.scmp.com/article/38361/watarys-supervision-zooms-result-320pc",
+        "https://www.digitpress.com/faq/supervision.htm",
+        "https://www.classic-computing.org/static/Load-Magazin-02-LQ-PDF.pdf#page=41",
+        "https://www.scmp.com/article/98769/watary-issues-rights-after-posting-loss"
       ],
       "specs": {
         "display": "160 × 160 px",
@@ -1138,38 +1150,477 @@
       },
       "copy": {
         "en": {
-          "headline": "The other Game Boy rival",
-          "article": "In 1992, Hong Kong-based Watara offered the Supervision as a cheaper alternative to Nintendo's Game Boy. Its monochrome cartridge games appeared on a relatively large square screen; one familiar model even had a display that tilted upward. A TV-link accessory was another unusual idea. The console could not match Nintendo's game library or recognition, but it represents the many inventive challengers that briefly filled store shelves during the handheld boom."
+          "headline": "How far does it bend?",
+          "article": "The English instructions for this Supervision point out that the machine bends. The next column, in Dutch, goes a step further and tells you by how much. The square screen tilts through 30 degrees while the controls stay in your hands. In 1992 you could also buy a Supervision with no bend at all. That one had four separate buttons for directions."
         },
         "es": {
-          "headline": "La otra rival de Game Boy",
-          "article": "En 1992, la empresa Watara de Hong Kong presentó Supervision como alternativa más barata a Game Boy. Sus juegos en cartucho aparecían en una pantalla monocroma cuadrada, y uno de sus modelos permitía inclinar el display hacia arriba. También existió un accesorio para conectarla al televisor. Nunca igualó el catálogo ni la fama de Nintendo, pero representa a las ingeniosas rivales del auge de las portátiles."
+          "headline": "¿Cuánto se dobla?",
+          "article": "Las instrucciones en inglés de esta Supervision indican que la consola se puede doblar. La columna de al lado, en neerlandés, va un paso más allá y dice cuánto. La pantalla cuadrada se inclina 30 grados sin que los mandos se muevan de las manos. En 1992 también se podía comprar una Supervision rígida, con un botón independiente para cada una de las cuatro direcciones."
         },
         "pt-BR": {
-          "headline": "Outra rival do Game Boy",
-          "article": "Em 1992, a Watara de Hong Kong lançou o Supervision como alternativa mais barata ao Game Boy. Seus jogos em cartucho usavam uma tela monocromática quadrada; um modelo conhecido permitia inclinar a tela para cima. Havia até um acessório para ligar o portátil à TV. Ele não igualou o catálogo nem a fama da Nintendo, mas representa as alternativas criativas que surgiram durante a febre dos portáteis."
+          "headline": "Até onde ela dobra?",
+          "article": "O manual em inglês desta Supervision avisa que o aparelho é dobrável. A coluna ao lado, em holandês, dá um detalhe a mais. A tela quadrada inclina até 30 graus sem que os botões saiam debaixo dos dedos. Em 1992 também havia à venda uma Supervision rígida. Nessa, cada uma das quatro direções tinha seu próprio botão."
         },
         "ru": {
-          "headline": "Ещё один соперник Game Boy",
-          "article": "В 1992 году гонконгская Watara предложила Supervision как более дешёвую альтернативу Game Boy. Картриджные игры работали на сравнительно крупном квадратном монохромном экране, а у одной известной модели дисплей можно было наклонять вверх. Существовал даже аксессуар для подключения к телевизору. Supervision не смогла сравниться с каталогом и популярностью Nintendo, но сохранила дух множества изобретательных соперников портативного бума."
+          "headline": "А насколько она гнётся?",
+          "article": "В английской инструкции к этой Supervision сказано, что приставку можно согнуть. В соседней колонке по-нидерландски уточняют, насколько именно. Квадратный экран наклоняется на 30 градусов, а кнопки остаются под пальцами. В 1992 году в продаже была и такая Supervision, которая совсем не гнулась. У неё за каждое из четырёх направлений отвечала отдельная кнопка."
         },
         "fr": {
-          "headline": "Une autre rivale de la Game Boy",
-          "article": "En 1992, la société hongkongaise Watara proposa la Supervision comme alternative moins chère à la Game Boy. Ses jeux sur cartouche s'affichaient sur un écran monochrome presque carré ; certains modèles permettaient même de l'incliner. Un accessoire pour la télévision complétait l'ensemble. La console n'a rivalisé ni avec le catalogue ni avec la renommée de Nintendo, mais témoigne des concurrents inventifs de cette époque."
+          "headline": "Jusqu’où peut-on la plier ?",
+          "article": "La notice anglaise de cette Supervision signale que la console est pliable. La colonne d’à côté, en néerlandais, précise même jusqu’où. L’écran carré s’incline de 30 degrés tandis que les commandes restent sous les doigts. En 1992, on pouvait aussi acheter une Supervision tout d’un bloc. Elle avait quatre boutons séparés, un pour chaque direction."
         },
         "de": {
-          "headline": "Noch ein Game-Boy-Gegner",
-          "article": "1992 stellte Watara aus Hongkong den Supervision als günstigere Alternative zum Game Boy vor. Seine Modulspiele erschienen auf einem recht großen quadratischen Monochromdisplay; bei einer bekannten Ausführung ließ sich der Bildschirm hochklappen. Sogar ein TV-Adapter war erhältlich. An Nintendos Spieleauswahl und Bekanntheit kam die Konsole nicht heran, doch sie erinnert an die vielen erfinderischen Herausforderer des Handheld-Booms."
+          "headline": "Wie weit lässt sie sich biegen?",
+          "article": "In der englischen Anleitung steht, dass sich diese Supervision biegen lässt. Die Nachbarspalte auf Niederländisch verrät sogar, wie weit. Der quadratische Bildschirm lässt sich um 30 Grad neigen, während die Tasten unter den Fingern bleiben. 1992 gab es auch eine Supervision mit starrem Gehäuse zu kaufen. Sie hatte für jede der vier Richtungen eine eigene Taste."
         },
         "ja": {
-          "headline": "もう一つのゲームボーイ対抗機",
-          "article": "1992年、香港のWataraはゲームボーイより安価な選択肢としてSupervisionを発売した。カートリッジ式ゲームを大きめの正方形モノクロ画面に映し、画面を傾けられるモデルまであった。テレビ接続用の周辺機器も珍しい特徴だ。任天堂の作品数や知名度には及ばなかったが、携帯ゲーム機ブームに現れた工夫に富む挑戦者の一つだった。"
+          "headline": "どこまで曲がる？",
+          "article": "このSupervisionの英語の説明書には、本体を曲げられると書いてある。隣のオランダ語の欄には、どこまで曲がるかも出ている。操作ボタンに指を置いたまま、正方形の画面を30度傾けられる。1992年にはまったく曲がらないSupervisionも売っていた。そちらは上下左右に一つずつ、独立した四つのボタンを備えていた。"
         },
         "zh-CN": {
-          "headline": "另一位 Game Boy 挑战者",
-          "article": "1992 年，香港 Watara 推出 Supervision，试图以更低价格与 Game Boy 竞争。卡带游戏显示在较大的方形黑白屏幕上，某些机型甚至可以把屏幕向上倾斜，还推出过电视连接配件。它最终无法匹敌任天堂的游戏阵容和知名度，却代表了掌机热潮中许多富有创意的挑战者。"
+          "headline": "到底能弯多少？",
+          "article": "这台Supervision的英文说明书提醒玩家，机身可以弯折。旁边一栏的荷兰文还多写了个数。手指留在按键上，方形屏幕可以倾斜30度。1992年，市面上还有一款完全不能弯的Supervision。那一款的上下左右各有一颗独立的按键。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Brandon Cobb · Watara Supervision. Gebruiksaanwijzing / SuperVision Features / Crystball",
+        "Electronic Gaming Monthly · New $50 B&W System! · 1992-12",
+        "Brandon Cobb · Supervision. Reg. No. 1,782,806 · 1993-07-20",
+        "Consoles + · Supervision. Enfin une console portable à moins de 350 F. · 1992-06",
+        "Cool3c · 90年代香港生產活躍於歐洲的掌上型主機：Supervision · 2017-11-09",
+        "Brandon Cobb · Supervision. Official Price List / Hot Summer Special! · 1993",
+        "Diskman Presents · Crystball",
+        "Brandon Cobb · Supervision TV-Link",
+        "Oriental Daily News via South China Morning Post · Sunday, June 6 · 1993-06-08",
+        "South China Morning Post · Watary’s SuperVision zooms result by 320pc · 1993-07-28",
+        "Digital Press · The Watara Supervision Frequently Asked Questions · 2001-03-10",
+        "LOAD 02 · Hartung Game Master und SuperVision. Die Game Boys vom Wühltisch · 2013",
+        "South China Morning Post · Watary issues rights after posting loss · 1994-12-07"
+      ],
+      "sourceTopics": {
+        "en": [
+          "The Dutch note on the hinge",
+          "A letter from Cranbrook",
+          "The Watary name on file",
+          "A French price in small print",
+          "Two different cases",
+          "Goldnation’s summer order form",
+          "Cobb’s encounters with turtles",
+          "TV-Link wiring diagram",
+          "Orders from America",
+          "Watary reports in July 1993",
+          "A dealer near Salt Lake City",
+          "Marco Riebe waits for a call",
+          "The group’s 1994 loss"
+        ],
+        "ru": [
+          "Нидерландская пометка о наклоне",
+          "Письмо из Кранбрука",
+          "Watary в реестре товарных знаков",
+          "Цена мелким шрифтом во Франции",
+          "Два разных корпуса",
+          "Летний бланк заказа Goldnation",
+          "Кобб о черепахах в Crystball",
+          "Схема подключения TV-Link",
+          "Американские заказы",
+          "Июльский отчёт Watary 1993 года",
+          "Продавец из-под Солт-Лейк-Сити",
+          "Марко Рибе ждёт звонка",
+          "Убытки группы в 1994 году"
+        ],
+        "es": [
+          "La nota en neerlandés sobre la inclinación",
+          "Carta desde Cranbrook",
+          "Watary en el registro de marcas",
+          "El precio francés en letra pequeña",
+          "Dos carcasas distintas",
+          "El formulario de verano de Goldnation",
+          "Cobb y las tortugas",
+          "Diagrama de conexión del TV-Link",
+          "Pedidos de Estados Unidos",
+          "Informe de Watary de julio de 1993",
+          "Un vendedor cerca de Salt Lake City",
+          "Marco Riebe espera una llamada",
+          "Las pérdidas del grupo en 1994"
+        ],
+        "pt-BR": [
+          "A nota em holandês sobre a inclinação",
+          "Carta de Cranbrook",
+          "Watary no registro de marcas",
+          "Preço francês em letras miúdas",
+          "Dois formatos de aparelho",
+          "Formulário de verão da Goldnation",
+          "Cobb e as tartarugas",
+          "Esquema de conexão do TV-Link",
+          "Pedidos dos Estados Unidos",
+          "Balanço da Watary em julho de 1993",
+          "Um revendedor perto de Salt Lake City",
+          "Marco Riebe espera o telefonema",
+          "O prejuízo do grupo em 1994"
+        ],
+        "fr": [
+          "La précision en néerlandais sur l’inclinaison",
+          "Une lettre de Cranbrook",
+          "Watary au registre des marques",
+          "Le prix en petits caractères",
+          "Deux boîtiers différents",
+          "Le bon de commande estival de Goldnation",
+          "Cobb et les tortues",
+          "Schéma de branchement du TV-Link",
+          "Commandes américaines",
+          "Résultats de Watary en juillet 1993",
+          "Un revendeur près de Salt Lake City",
+          "Marco Riebe attend un appel",
+          "La perte du groupe en 1994"
+        ],
+        "de": [
+          "Neigungswinkel im niederländischen Text",
+          "Post aus Cranbrook",
+          "Watary im Markenregister",
+          "Der französische Preis im Kleingedruckten",
+          "Zwei verschiedene Gehäuse",
+          "Goldnations Sommerbestellschein",
+          "Cobb und die Schildkröten",
+          "Anschlussplan des TV-Link",
+          "Bestellungen aus den USA",
+          "Watarys Zahlen vom Juli 1993",
+          "Ein Händler bei Salt Lake City",
+          "Marco Riebe wartet auf den Anruf",
+          "Der Konzernverlust 1994"
+        ],
+        "ja": [
+          "オランダ語欄の角度表示",
+          "クランブルックからの手紙",
+          "商標登録のWatary表記",
+          "フランス広告の小さな値段表示",
+          "2種類の本体",
+          "ゴールドネーションの夏の注文用紙",
+          "コブが見つけたカメの役割",
+          "TV-Linkの接続図",
+          "米国からの注文",
+          "1993年7月の業績発表",
+          "ソルトレイクシティ近郊の販売店",
+          "電話を待つマルコ・リーベ",
+          "1994年のグループの赤字"
+        ],
+        "zh-CN": [
+          "荷兰文注明的角度",
+          "克兰布鲁克来信",
+          "商标记录中的Watary",
+          "法国广告里的小字标价",
+          "两种机身",
+          "Goldnation夏季订货单",
+          "科布与乌龟",
+          "TV-Link连接图",
+          "美国订单",
+          "Watary于1993年7月公布的业绩",
+          "盐湖城附近的经销商",
+          "马尔科·里贝等电话",
+          "集团1994年的亏损"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          5
+        ],
+        "facts": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              4,
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The one whose name I forget",
+              "paragraphs": [
+                "In December 1992 Electronic Gaming Monthly printed a letter from Courtney Edeburn in Cranbrook, Canada. What was that other black-and-white handheld? The name had slipped the reader’s mind. The editors identified it as the Supervision from Watary. The Hong Kong firm’s name ends in a Y. The brand below the screen ends in an A.",
+                "A French advert that June had shown the rigid model with a price of 349 francs in the small print. The one in the American magazine had a flexible joint, a black directional pad and two blue buttons. Its screen measured 61 millimetres each way."
+              ]
+            },
+            "ru": {
+              "heading": "Как же она называлась?",
+              "paragraphs": [
+                "В декабре 1992 года журнал Electronic Gaming Monthly напечатал письмо из канадского города Кранбрук. У Кортни Эдеберн был вопрос. Что это за другая карманная приставка с чёрно-белым экраном? Название вылетело из головы. В редакции узнали Supervision гонконгской фирмы Watary. Название фирмы заканчивается на Y, а марка под экраном — на A.",
+                "В июньской французской рекламе была приставка с цельным корпусом. Мелким шрифтом указана цена в 349 франков. На снимке в американском журнале у Supervision видны гибкая перемычка, чёрная крестовина и две голубые кнопки. Каждая сторона экрана у этой модели — 61 миллиметр."
+              ]
+            },
+            "es": {
+              "heading": "¿Cómo se llamaba aquella consola?",
+              "paragraphs": [
+                "En diciembre de 1992 Electronic Gaming Monthly publicó una carta de Courtney Edeburn desde Cranbrook, Canadá. ¿Cuál era aquella otra portátil en blanco y negro? Se le había olvidado el nombre. La redacción identificó la Supervision de Watary. El nombre de la empresa de Hong Kong acaba en Y. La marca bajo la pantalla termina en A.",
+                "Un anuncio francés de junio mostraba el modelo rígido con el precio de 349 francos en letra pequeña. La consola de la revista estadounidense tenía una articulación flexible, una cruceta negra y dos botones azules. La pantalla medía 61 milímetros de lado."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Como se chamava mesmo?",
+              "paragraphs": [
+                "Em dezembro de 1992 a revista Electronic Gaming Monthly publicou uma carta de Courtney Edeburn, de Cranbrook, no Canadá. Qual era aquele outro portátil em preto e branco? O nome tinha fugido da memória. A redação identificou a Supervision da Watary. O nome da empresa de Hong Kong termina em Y. A marca embaixo da tela termina em A.",
+                "Em junho um anúncio francês mostrava o modelo rígido com o preço de 349 francos em letras miúdas. O aparelho da revista americana tinha uma articulação flexível, um direcional preto em cruz e dois botões azuis. A tela media 61 milímetros de cada lado."
+              ]
+            },
+            "fr": {
+              "heading": "Comment s’appelait-elle déjà ?",
+              "paragraphs": [
+                "En décembre 1992, Electronic Gaming Monthly publie une lettre de Courtney Edeburn, de Cranbrook au Canada. Quelle était donc cette autre console portable en noir et blanc ? Impossible de retrouver son nom. La rédaction reconnaît la Supervision de Watary. Le nom de l’entreprise de Hong Kong finit par un Y, la marque sous l’écran par un A.",
+                "En juin, une publicité française présentait le modèle rigide, avec le prix de 349 francs en petits caractères. Sur la photo du magazine américain, la console possède une articulation souple, une croix directionnelle noire et deux boutons bleus. Son écran mesure 61 millimètres de côté."
+              ]
+            },
+            "de": {
+              "heading": "Wie hieß die noch gleich?",
+              "paragraphs": [
+                "Im Dezember 1992 druckte Electronic Gaming Monthly einen Brief von Courtney Edeburn aus Cranbrook in Kanada ab. Wie hieß bloß der andere Handheld mit Schwarz-Weiß-Bildschirm? Der Name wollte einfach nicht mehr einfallen. Die Redaktion erkannte die Supervision von Watary. Der Name der Firma aus Hongkong endet auf Y, die Marke unter dem Bildschirm auf A.",
+                "Eine französische Anzeige vom Juni zeigte das starre Modell. Im Kleingedruckten stand der Preis von 349 Francs. Auf dem Foto im US-Magazin hatte die Konsole ein biegsames Gelenk, ein schwarzes Steuerkreuz und zwei blaue Tasten. Ihr Bildschirm war 61 Millimeter breit und ebenso hoch."
+              ]
+            },
+            "ja": {
+              "heading": "何という名前だったっけ",
+              "paragraphs": [
+                "1992年12月の『Electronic Gaming Monthly』誌に、カナダのクランブルックからコートニー・エデバーンの手紙が載った。もう一つの白黒の携帯ゲーム機、名前がどうしても思い出せない。編集部の答えはWataryのSupervisionだった。香港の会社名の末尾はY。画面の下のブランド名はAで終わる。",
+                "同じ年の6月にフランスの広告に登場したのは曲がらない機種で、小さな字で349フランとあった。米国誌の写真のほうは曲がる継ぎ目に、黒い十字キーと青いボタンが二つ。画面は縦横ともに61ミリだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "名字一下想不起来了",
+              "paragraphs": [
+                "1992年12月，《Electronic Gaming Monthly》刊登了加拿大克兰布鲁克的读者科特尼·埃德伯恩的来信。还有一台黑白掌机，叫什么来着？名字怎么也想不起来了。编辑认出是香港公司Watary的Supervision。公司名末尾是Y，屏幕下方的品牌名则以A结尾。",
+                "同年6月，法国广告登的是机身不能弯的款式，小字标价349法郎。美国杂志照片里的掌机有一道能弯的接缝、黑色十字键和两颗蓝色按钮。这个型号的屏幕长宽各61毫米。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              6,
+              1
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A sale until the 31st of September",
+              "paragraphs": [
+                "In the US, distributor Goldnation listed model 9205 at $49.95 with earphones, four AA batteries and Crystball. A summer order form cut the price to $34.95. A misprint gave September an extra day. The deadline on the form was 31 September 1993.",
+                "Press A to send the ball up to break bricks. Guard the well at the bottom with a moving paddle. A hit on a turtle earns 80 points. Collector Brandon Cobb found a better reason to keep one around. On stages 20 and 30 the ball can get stuck bouncing in a loop. A passing turtle can knock it free."
+              ]
+            },
+            "ru": {
+              "heading": "Распродажа до 31 сентября",
+              "paragraphs": [
+                "В США фирма Goldnation предлагала модель 9205 за 49,95 доллара вместе с наушниками, четырьмя батарейками AA и игрой Crystball. В летнем бланке заказа цену снизили до 34,95 доллара. Из-за опечатки сентябрь стал на день длиннее. Скидка по бланку действовала до 31 сентября 1993 года.",
+                "Кнопкой A посылаешь шарик разбивать кирпичи. Внизу ракеткой прикрываешь колодец. За попадание в черепаху дают 80 очков. Коллекционер Брэндон Кобб заметил, что от неё бывает польза и поважнее. На 20-м и 30-м уровнях шарик может застрять, бесконечно повторяя один и тот же путь. Проползающая мимо черепаха способна его вызволить."
+              ]
+            },
+            "es": {
+              "heading": "Rebajas hasta el 31 de septiembre",
+              "paragraphs": [
+                "En Estados Unidos, la distribuidora Goldnation ofrecía el modelo 9205 por 49,95 dólares con auriculares, cuatro pilas AA y el juego Crystball. Un formulario de pedidos de verano rebajaba el precio a 34,95 dólares. Una errata alargó septiembre un día. Según el formulario, la oferta terminaba el 31 de septiembre de 1993.",
+                "Con el botón A se lanza la bola para romper ladrillos. Abajo, una paleta móvil protege la boca de un pozo. Acertarle a una tortuga vale 80 puntos. El coleccionista Brandon Cobb encontró otra buena razón para tenerla cerca. En los niveles 20 y 30 la bola puede quedar atrapada repitiendo siempre la misma trayectoria. Una tortuga que se cruce en su camino puede liberarla."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Promoção até 31 de setembro",
+              "paragraphs": [
+                "Nos Estados Unidos a distribuidora Goldnation oferecia o modelo 9205 por US$ 49,95, com fones de ouvido, quatro pilhas AA e o jogo Crystball. Um formulário de pedidos do verão baixou o preço para US$ 34,95. Um erro de impressão deu a setembro um dia a mais. No formulário, a oferta valia até 31 de setembro de 1993.",
+                "Com o botão A o jogador lança a bola para quebrar os tijolos. Lá embaixo, protege a boca do poço com uma raquete móvel. Acertar uma tartaruga vale 80 pontos. O colecionador Brandon Cobb descobriu outra boa razão para tê-la por perto. Nas fases 20 e 30, a bola pode ficar presa repetindo a mesma trajetória. Uma tartaruga de passagem consegue soltá-la."
+              ]
+            },
+            "fr": {
+              "heading": "En promotion jusqu’au 31 septembre",
+              "paragraphs": [
+                "Aux États-Unis, le distributeur Goldnation proposait le modèle 9205 à 49,95 dollars avec des écouteurs, quatre piles AA et le jeu Crystball. Un bon de commande estival ramenait le prix à 34,95 dollars. Une coquille a ajouté un jour au mois de septembre. Sur le bon, la promotion prenait fin le 31 septembre 1993.",
+                "La touche A lance la balle à l’assaut des briques. En bas de l’écran, on déplace une raquette pour couvrir l’ouverture d’un puits. Toucher une tortue rapporte 80 points. Le collectionneur Brandon Cobb lui a trouvé une autre utilité. Aux niveaux 20 et 30, la balle risque de rebondir indéfiniment sur le même trajet. Une tortue qui passe peut la délivrer."
+              ]
+            },
+            "de": {
+              "heading": "Sonderpreis bis zum 31. September",
+              "paragraphs": [
+                "In den USA bot der Vertrieb Goldnation das Modell 9205 mit Ohrhörern, vier AA-Batterien und dem Spiel Crystball für 49,95 Dollar an. Auf einem Bestellschein für den Sommer sank der Preis auf 34,95 Dollar. Ein Druckfehler schenkte dem September einen Tag. Auf dem Bestellschein endete die Aktion am 31. September 1993.",
+                "Mit A schickt man den Ball los, um Steine zu zertrümmern. Unten deckt ein beweglicher Schläger die Öffnung eines Schachts ab. Ein Treffer auf eine Schildkröte bringt 80 Punkte. Sammler Brandon Cobb entdeckte einen weiteren Vorteil. In den Leveln 20 und 30 kann der Ball endlos dieselbe Bahn ziehen. Eine vorbeikriechende Schildkröte kann ihn daraus befreien."
+              ]
+            },
+            "ja": {
+              "heading": "特売は9月31日まで",
+              "paragraphs": [
+                "米国の販売元ゴールドネーションの価格表では、9205型にイヤホンと単3電池4本、ゲーム『Crystball』が付いて49.95ドル。夏の注文用紙では34.95ドルに値下げしていた。誤植で9月が1日延びた。1993年9月31日までと印刷されている。",
+                "Aボタンで球を放ってブロックを崩し、画面下の井戸の口をラケットでふさぐ。カメに球を当てると80点だ。収集家のブランドン・コブはカメのもう一つの使い道に気づいた。20面と30面では球が同じ軌道を延々とたどることがある。そこにカメが通りかかると抜け出せるのだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "特价到9月31日",
+              "paragraphs": [
+                "美国经销商Goldnation的价目表上，9205型售价49.95美元，配耳机、四节五号电池和游戏《Crystball》。夏季订货单把价格降到了34.95美元。一处印刷错误让九月多了一天。截止日期印的是1993年9月31日。",
+                "按A键发球打砖块，移动挡板护住下方的井口。打中乌龟能得80分。收藏者布兰登·科布还发现了乌龟的另一项用处。第20关和第30关里，球有时会来来回回走同一条路线，怎么也出不去。乌龟爬过来，碰一下就能帮它脱困。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              8
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Where does the cartridge go?",
+              "paragraphs": [
+                "The TV-Link box shows a child on the floor playing Crystball on a television. Look closely at the instructions. The handheld’s usual cartridge slot is occupied by a plug shaped like a cartridge. The game itself goes into the base.",
+                "With everything switched on, you tilted the screen and rested the handheld in the cradle. Running on batteries took eight AAs, four in the Supervision and four in the base."
+              ]
+            },
+            "ru": {
+              "heading": "Куда вставлять картридж?",
+              "paragraphs": [
+                "На коробке TV-Link ребёнок лежит на полу и играет в Crystball на телевизоре. На схеме в инструкции видно, что гнездо для игр у него на приставке занято. Туда вставили штекер в форме картриджа. А сама игра отправилась в подставку.",
+                "Включив оба устройства, оставалось наклонить экран и уложить приставку в углубление подставки. Если обходиться без розетки, требовалось восемь батареек AA. Четыре для Supervision и столько же для TV-Link."
+              ]
+            },
+            "es": {
+              "heading": "¿Dónde va el cartucho?",
+              "paragraphs": [
+                "En la caja del TV-Link se ve a un niño en el suelo jugando a Crystball en el televisor. Al mirar las instrucciones se descubre que la ranura de la consola está ocupada por un conector con forma de cartucho. El juego se mete en la base.",
+                "Con los dos aparatos encendidos, se inclinaba la pantalla y se encajaba la consola en la base. Para jugar sin enchufe hacían falta ocho pilas AA, cuatro en la Supervision y cuatro en la base."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Onde entra o cartucho?",
+              "paragraphs": [
+                "Na caixa do TV-Link uma criança aparece deitada no chão jogando Crystball na televisão. Olhando de perto o manual, dá para ver que a entrada de cartuchos do portátil está ocupada por um conector em forma de cartucho. O jogo vai na base.",
+                "Com os dois aparelhos ligados, bastava inclinar a tela e acomodar o portátil no encaixe da base. Para jogar longe da tomada eram necessárias oito pilhas AA, quatro na Supervision e quatro na base."
+              ]
+            },
+            "fr": {
+              "heading": "Où mettre la cartouche ?",
+              "paragraphs": [
+                "Sur la boîte du TV-Link, un enfant couché par terre joue à Crystball sur un téléviseur. Or le dessin de la notice montre une prise en forme de cartouche dans la console, à la place habituelle du jeu. Le jeu lui-même se glisse dans le socle.",
+                "Une fois les deux appareils allumés, on inclinait l’écran et on posait la console dans le creux du socle. Pour se passer de prise de courant, il fallait huit piles AA, quatre pour la Supervision et quatre pour le socle."
+              ]
+            },
+            "de": {
+              "heading": "Wohin mit dem Spielmodul?",
+              "paragraphs": [
+                "Auf der Packung des TV-Link liegt ein Kind auf dem Boden und spielt Crystball auf dem Fernseher. Die Zeichnung in der Anleitung zeigt im Modulschacht des Handhelds einen Stecker in Form eines Spielmoduls. Das Spiel selbst steckt in der Basisstation.",
+                "Waren beide Geräte eingeschaltet, neigte man den Bildschirm und legte den Handheld in die Mulde der Basisstation. Für den Betrieb ohne Steckdose brauchte man acht AA-Batterien, vier für die Supervision und vier für die Basisstation."
+              ]
+            },
+            "ja": {
+              "heading": "カートリッジはどこへ？",
+              "paragraphs": [
+                "TV-Linkの箱には、床に寝そべってテレビで『Crystball』を遊ぶ子どもが写っている。説明書の図をよく見ると、ゲーム機のいつもの差し込み口にはカートリッジの形をしたプラグが入っている。ゲームそのものは台座に挿す。",
+                "両方の電源を入れたら、画面を傾けて本体を台座のくぼみに載せる。電池で遊ぶならSupervisionと台座に単3電池が4本ずつ、計8本必要だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "卡带该插在哪儿？",
+              "paragraphs": [
+                "TV-Link的包装盒上，一个孩子趴在地上对着电视玩《Crystball》。细看说明书上的图，平时插游戏卡的地方已经插了一个卡带形状的接头。真正的游戏卡要插进底座。",
+                "两个设备都打开电源后，把屏幕斜起来，将掌机放进底座的凹槽。要是不用插座，就得准备八节五号电池，掌机和底座各四节。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              9,
+              10,
+              13
+            ],
+            [
+              11,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Waiting for the shop to call",
+              "paragraphs": [
+                "In June 1993 Watary executive Liu Tin-chak put American orders at about half a million US dollars a month. In July the company credited demand for Supervision and its games with helping lift earnings. By September 1994 Watary as a whole had recorded a half-year loss.",
+                "Near Salt Lake City, dealer Matt Knudson recalled selling about twenty machines to friends and relatives. In Germany, Marco Riebe saw a Hartung advert and rushed to the toy shop after school. The shop was still waiting for its first delivery. The call he hoped for never came. At Christmas he unwrapped a Game Boy."
+              ]
+            },
+            "ru": {
+              "heading": "В ожидании звонка",
+              "paragraphs": [
+                "В июне 1993 года один из руководителей Watary Лю Тинчак оценивал заказы из США примерно в полмиллиона долларов в месяц. В июле компания сообщила, что спрос на Supervision и игры к ней помог увеличить прибыль. Но за полгода с апреля по сентябрь 1994 года Watary в целом уже понесла убытки.",
+                "Продавец Мэтт Кнудсон из окрестностей Солт-Лейк-Сити вспоминал, что продал друзьям и родным около двадцати приставок. А в Германии Марко Рибе увидел рекламу фирмы Hartung и после уроков помчался в магазин игрушек. Там ещё ждали первую поставку. Звонка из магазина Марко так и не дождался. На Рождество под обёрткой оказался Game Boy."
+              ]
+            },
+            "es": {
+              "heading": "Esperando la llamada de la tienda",
+              "paragraphs": [
+                "En junio de 1993 Liu Tin-chak, directivo de Watary, cifró los pedidos de Estados Unidos en unos 500 000 dólares al mes. En julio la compañía atribuyó parte del aumento de beneficios a la demanda de Supervision y sus juegos. En el semestre cerrado en septiembre de 1994 Watary en conjunto ya registraba pérdidas.",
+                "Cerca de Salt Lake City, el vendedor Matt Knudson recordaba haber vendido unas veinte consolas a familiares y amigos. En Alemania, Marco Riebe vio un anuncio de Hartung y corrió a la juguetería al salir de clase. Aún esperaban la primera entrega. La llamada que esperaba Marco nunca llegó. En Navidad abrió su regalo y encontró una Game Boy."
+              ]
+            },
+            "pt-BR": {
+              "heading": "À espera do telefonema",
+              "paragraphs": [
+                "Em junho de 1993, Liu Tin-chak, executivo da Watary, estimou os pedidos dos Estados Unidos em cerca de meio milhão de dólares por mês. Em julho, a empresa atribuiu parte do aumento dos lucros à procura pela Supervision e seus jogos. No semestre encerrado em setembro de 1994, a Watary como um todo já teve prejuízo.",
+                "Perto de Salt Lake City, o revendedor Matt Knudson se lembrava de ter vendido uns vinte aparelhos a parentes e amigos. Na Alemanha, Marco Riebe viu um anúncio da Hartung e correu para a loja de brinquedos na saída da escola. A loja ainda aguardava a primeira remessa. O telefonema que Marco esperava nunca veio. No Natal, ele abriu o presente e encontrou um Game Boy."
+              ]
+            },
+            "fr": {
+              "heading": "En attendant le coup de fil",
+              "paragraphs": [
+                "En juin 1993, Liu Tin-chak, un dirigeant de Watary, estimait les commandes américaines à un demi-million de dollars par mois. En juillet, la société attribuait une partie de la hausse de ses bénéfices à la demande de Supervision et de jeux. Au semestre clos en septembre 1994, l’ensemble du groupe était déjà déficitaire.",
+                "Près de Salt Lake City, le revendeur Matt Knudson se souvenait d’avoir vendu une vingtaine de consoles à ses proches. En Allemagne, Marco Riebe avait vu une publicité de Hartung et couru au magasin de jouets après l’école. On y attendait toujours la première livraison. Le coup de fil espéré n’est jamais venu. À Noël, sous le papier cadeau, Marco a trouvé une Game Boy."
+              ]
+            },
+            "de": {
+              "heading": "Warten auf den Anruf",
+              "paragraphs": [
+                "Im Juni 1993 bezifferte Watary-Manager Liu Tin-chak die Bestellungen aus den USA auf rund eine halbe Million Dollar im Monat. Im Juli führte die Firma ihren Gewinnanstieg auch auf die Nachfrage nach der Supervision und ihren Spielen zurück. Im Halbjahr bis September 1994 machte der Konzern insgesamt bereits Verlust.",
+                "Der Händler Matt Knudson aus der Gegend um Salt Lake City erinnerte sich, rund zwanzig Geräte an Freunde und Verwandte verkauft zu haben. In Deutschland sah Marco Riebe eine Anzeige von Hartung und eilte nach der Schule ins Spielwarengeschäft. Dort wartete man noch auf die erste Lieferung. Der erhoffte Anruf blieb aus. An Weihnachten packte Marco einen Game Boy aus."
+              ]
+            },
+            "ja": {
+              "heading": "店からの電話を待って",
+              "paragraphs": [
+                "1993年6月、Watary幹部のリウ・ティンチャクは米国から月に約50万米ドルの注文が来ると語った。7月には同社が増益の一因にSupervisionとそのゲームの売れ行きを挙げた。翌1994年9月までの半年間、グループ全体の収支はすでに赤字だった。",
+                "ソルトレイクシティ近郊の販売業者マット・クヌーソンは、友人や親戚に20台ほど売ったと振り返っている。ドイツのマルコ・リーベはハルトゥングの広告を見て、放課後おもちゃ屋に駆けつけた。店はまだ初回入荷を待っていた。期待した電話はかかってこなかった。クリスマスに包みを開けると、中にはゲームボーイが入っていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "等店里来电话",
+              "paragraphs": [
+                "1993年6月，Watary高管Liu Tin-chak说，美国每月的订单约为五十万美元。7月，公司把利润增长的部分功劳归于Supervision及其游戏的销路。到了截至1994年9月的半年里，整个集团已出现亏损。",
+                "盐湖城附近的经销商马特·克努森回忆，他向亲友卖出了约二十台。在德国，马尔科·里贝看见Hartung的广告，放学后就跑去玩具店。店里还在等第一批货。里贝盼的电话始终没来。圣诞节打开礼物一看，里面是一台Game Boy。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "mega-duck",

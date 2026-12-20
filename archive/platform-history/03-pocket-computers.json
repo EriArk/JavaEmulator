@@ -9713,15 +9713,21 @@
     {
       "id": "lavax",
       "device": "Wenquxing NC3000",
-      "year": "2000s",
+      "year": "2004",
       "maker": "Golden Global View",
       "country": "CN",
       "image": "design-concepts/platform-stickers/lavax.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.jiemian.com/article/1144843_qq.html",
         "https://www.emsky.net/bbs/forum.php?mod=viewthread&tid=95",
-        "https://www.emsky.net/bbs/forum.php?mod=viewthread&tid=7643"
+        "https://www.jiemian.com/article/1144843_qq.html",
+        "https://www.jmecn.net/tutorial-for-beginners/preface-i-want-to-make-game.html",
+        "https://www.emsky.net/bbs/forum.php?extra=page%3D1&mod=viewthread&tid=12320",
+        "https://www.emsky.net/bbs/forum.php?mod=viewthread&tid=4209",
+        "https://tech.sina.com.cn/it2/2004-05-21/1034365142.shtml",
+        "https://news.zol.com.cn/2005/0602/175221.shtml",
+        "https://www.emsky.net/bbs/forum.php?mod=viewthread&tid=7643",
+        "https://www.gv.com.tw/invdoc/p02/YR109.pdf"
       ],
       "specs": {
         "software": "Lava / GVmaker",
@@ -9729,38 +9735,507 @@
       },
       "copy": {
         "en": {
-          "headline": "From dictionary to game studio",
-          "article": "In China, the Wenquxing electronic dictionary attracted a community of young programmers. One of them, known as LEE, had worked as an electrician before joining the dictionary maker Golden Global View. In 2004 he developed Lava, a C-like language whose virtual machine let programs run across different models. The company subsequently adopted the technology as GVmaker. Owners of devices such as the NC3000 could download adventures like the role-playing game Shenzhou, complete with its own graphics and saved progress."
+          "headline": "Stuck after winning",
+          "article": "In the role-playing game Shenzhou (神州), winning a fight could leave you stranded. Some players beat the Elder of the Five Poisons and found that their hero could no longer move. TOXIN Studio had good news for owners of the Wenquxing NC3000 electronic dictionary. To go from version 1.00 to 1.04 they could replace just one file, Magic.lav. Even a game saved at the very spot where the hero froze could continue."
         },
         "ru": {
-          "headline": "Из словаря в игровую студию",
-          "article": "Китайские электронные словари Wenquxing собрали вокруг себя сообщество молодых программистов. Один из них, известный как LEE, до прихода в компанию Golden Global View работал электриком. В 2004 году он создал Lava — язык, похожий на C, с виртуальной машиной, позволявшей запускать программы на разных моделях словарей. Позднее компания развила эту технологию под именем GVmaker. Владельцы аппаратов вроде NC3000 могли загружать полноценные приключения, например ролевую игру «Шэньчжоу», с собственной графикой и сохранениями."
+          "headline": "После победы ни с места",
+          "article": "В китайской ролевой игре «Шэньчжоу» (神州) можно было победить Старейшину пяти ядов и застрять. Герой больше не двигался. Для тех, кто играл на электронном словаре Wenquxing NC3000, у авторов из TOXIN Studio была хорошая новость. Чтобы перейти с версии 1.00 на 1.04, хватало замены одного файла Magic.lav. Продолжить путь удавалось даже тем, кто сохранил игру на месте злополучной победы."
         },
         "es": {
-          "headline": "Del diccionario al estudio de videojuegos",
-          "article": "Los diccionarios electrónicos Wenquxing reunieron en China a una comunidad de jóvenes programadores. Uno de ellos, conocido como LEE, había sido electricista antes de entrar en Golden Global View, el fabricante. En 2004 creó Lava, un lenguaje parecido a C cuya máquina virtual permitía ejecutar programas en distintos modelos. La empresa adoptó después la tecnología con el nombre de GVmaker. En equipos como el NC3000 se podían descargar aventuras como Shenzhou, un juego de rol con gráficos propios y partidas guardadas."
+          "headline": "Inmóvil tras la victoria",
+          "article": "En el juego de rol chino Shenzhou (神州), ganar un combate podía dejar al protagonista clavado en el sitio. A algunos jugadores les ocurrió justo al derrotar al Anciano de los Cinco Venenos. TOXIN Studio tenía buenas noticias para quienes jugaban en el diccionario electrónico Wenquxing NC3000. Para pasar de la versión 1.00 a la 1.04 bastaba con sustituir un archivo, Magic.lav. Hasta los que habían guardado la partida en ese preciso lugar podían seguir adelante."
         },
         "pt-BR": {
-          "headline": "Do dicionário ao estúdio de jogos",
-          "article": "Na China, os dicionários eletrônicos Wenquxing reuniram uma comunidade de jovens programadores. Um deles, conhecido como LEE, havia trabalhado como eletricista antes de entrar na fabricante Golden Global View. Em 2004, criou Lava, uma linguagem semelhante a C cuja máquina virtual permitia rodar programas em vários modelos. Mais tarde, a empresa adotou a tecnologia com o nome GVmaker. Donos de aparelhos como o NC3000 podiam baixar aventuras como o RPG Shenzhou, com gráficos próprios e a possibilidade de salvar o progresso."
+          "headline": "Uma vitória que deixou o herói parado",
+          "article": "No RPG chinês Shenzhou (神州), ganhar uma luta podia deixar o herói preso no lugar. Alguns jogadores derrotavam o Ancião dos Cinco Venenos e já não conseguiam dar um passo. A TOXIN Studio tinha uma boa notícia para quem jogava no dicionário eletrônico Wenquxing NC3000. Para passar da versão 1.00 à 1.04, bastava trocar um arquivo, o Magic.lav. Até quem tinha salvado o jogo bem ali podia seguir viagem."
         },
         "fr": {
-          "headline": "Du dictionnaire au studio de jeux",
-          "article": "En Chine, les dictionnaires électroniques Wenquxing ont réuni une communauté de jeunes programmeurs. L’un d’eux, connu sous le nom de LEE, avait été électricien avant de rejoindre le fabricant Golden Global View. En 2004, il a créé Lava, un langage proche du C dont la machine virtuelle permettait d’exécuter un même programme sur plusieurs modèles. L’entreprise a ensuite adopté la technologie sous le nom de GVmaker. Sur des appareils comme le NC3000, on pouvait télécharger des aventures comme Shenzhou, un jeu de rôle avec ses propres graphismes et des sauvegardes."
+          "headline": "Cloué sur place après la victoire",
+          "article": "Dans le jeu de rôle chinois Shenzhou (神州), certains joueurs venaient de vaincre l’Ancien des Cinq Poisons quand leur héros se retrouvait incapable de faire un pas. TOXIN Studio avait une bonne nouvelle pour ceux qui jouaient sur le dictionnaire électronique Wenquxing NC3000. Pour passer de la version 1.00 à la 1.04, il suffisait de remplacer un seul fichier, Magic.lav. Même ceux qui avaient sauvegardé la partie à cet endroit précis pouvaient reprendre la route."
         },
         "de": {
-          "headline": "Vom Wörterbuch zum Spielestudio",
-          "article": "In China entstand rund um die elektronischen Wörterbücher von Wenquxing eine Gemeinschaft junger Programmierer. Einer von ihnen, bekannt als LEE, hatte als Elektriker gearbeitet, bevor er zum Hersteller Golden Global View kam. 2004 entwickelte er Lava, eine C-ähnliche Sprache, deren virtuelle Maschine Programme auf verschiedenen Modellen ausführte. Später übernahm die Firma die Technik unter dem Namen GVmaker. Auf Geräten wie dem NC3000 ließen sich Abenteuer wie das Rollenspiel Shenzhou mit eigener Grafik und speicherbaren Spielständen herunterladen."
+          "headline": "Nach dem Sieg wie festgefroren",
+          "article": "Im chinesischen Rollenspiel Shenzhou (神州) kam so mancher Held nach einem gewonnenen Kampf keinen Schritt mehr voran. Der Fehler trat nach dem Sieg über den Ältesten der Fünf Gifte auf. Für alle, die auf dem elektronischen Wörterbuch Wenquxing NC3000 spielten, hatte TOXIN Studio eine gute Nachricht. Beim Wechsel von Version 1.00 auf 1.04 genügte es, eine einzige Datei auszutauschen, Magic.lav. Selbst wer genau an dieser Stelle gespeichert hatte, konnte weiterspielen."
         },
         "ja": {
-          "headline": "電子辞書からゲーム制作へ",
-          "article": "中国では、文曲星（Wenquxing）の電子辞書をきっかけに若いプログラマーたちのコミュニティが生まれた。その一人、LEEは電気工として働いた後、辞書メーカーのGolden Global Viewに入社した。2004年に開発したLavaはCに似た言語で、仮想マシンを介して同じプログラムを複数の機種で動かせた。同社は後にこの技術をGVmakerとして採用した。NC3000などの利用者は、独自のグラフィックとセーブ機能を備えたRPG『Shenzhou』をダウンロードして遊ぶことができた。"
+          "headline": "勝ったのに動けない",
+          "article": "中国のロールプレイングゲーム『神州』には、戦いに勝つと主人公が一歩も動けなくなる不具合があった。相手は五毒長老。電子辞書の文曲星 NC3000 で遊んでいた人たちに、開発元の TOXIN Studio から朗報が届いた。バージョン 1.00 から 1.04 に更新するには、Magic.lav を一つ入れ替えればいい。動けなくなった場所でセーブした人も、そこから旅を続けることができた。"
         },
         "zh-CN": {
-          "headline": "从电子词典到游戏工作室",
-          "article": "在中国，文曲星电子词典聚集了一群年轻的程序员。其中一人网名 LEE，在加入词典厂商金远见（Golden Global View）之前曾做过电工。2004 年，他开发了一种类似 C 的语言 Lava，通过虚拟机让同一个程序能在不同机型上运行。公司后来采用了这项技术，取名为 GVmaker。NC3000 等机型的用户可以下载《神州》之类的角色扮演游戏，欣赏游戏自己的画面，也可以保存进度。"
+          "headline": "打赢了，走不动了",
+          "article": "在国产角色扮演游戏《神州》里，有的玩家好不容易打赢了五毒长老，主角却站在原地，一步也迈不出去。用文曲星 NC3000 电子词典玩这款游戏的人等来了 TOXIN Studio 的好消息。从 1.00 版升到 1.04 版，只换掉一个 Magic.lav 文件就行。哪怕存档时人已经卡在了那里，读档后照样能接着走。"
         }
-      }
+      },
+      "sourceLabels": [
+        "易码技术论坛 · ☆★RPG联盟倾力奉献★☆《神州》LAVA版(1.07b)震撼出击！ · 2004-08-30",
+        "游研社 via 界面新闻 · 文曲星和它的游戏时代 · 2017-03-02",
+        "jME中文站 · 前言：我想做游戏",
+        "易码技术论坛 · [新闻] 首届全国LavaX编程大赛开始了！ · 2005-12-29",
+        "易码技术论坛 · [注意]文曲星第3届GVmaker大赛 评比结果 · 2005-04-13",
+        "新浪科技 · 文曲星WordNet真正的关联查询高手 · 2004-05-21",
+        "中关村在线 · 网上买电子词典省30% 文曲星TC300仅195元！ · 2005-06-02",
+        "易码技术论坛 · [转帖]可以在\"文曲星\"上完成的任务 · 2005-07-11",
+        "遠見科技股份有限公司 · 109年度年報 · 2021-05-10"
+      ],
+      "sourceTopics": {
+        "en": [
+          "TOXIN’s Shenzhou update notes",
+          "LEE and the authors of Shenzhou",
+          "Learning Lava on a dictionary",
+          "Call for LavaXBox entries",
+          "The third GVmaker competition",
+          "WordNet on the NC3000",
+          "Online and shop prices",
+          "Memory available to LavaX 1.4",
+          "Golden Global View in the group"
+        ],
+        "ru": [
+          "Как TOXIN обновляла «Шэньчжоу»",
+          "LEE и авторы «Шэньчжоу»",
+          "Как учились Lava на словаре",
+          "Условия конкурса для LavaXBox",
+          "Третий конкурс GVmaker",
+          "WordNet в NC3000",
+          "Цены в интернете и в магазинах",
+          "Память для LavaX 1.4",
+          "Golden Global View в составе группы"
+        ],
+        "es": [
+          "Actualizaciones de Shenzhou según TOXIN",
+          "LEE y los autores de Shenzhou",
+          "Aprender Lava con un diccionario",
+          "Convocatoria de LavaXBox",
+          "Tercer concurso de GVmaker",
+          "WordNet en el NC3000",
+          "Precios en línea y en tiendas",
+          "Memoria para LavaX 1.4",
+          "Golden Global View dentro del grupo"
+        ],
+        "pt-BR": [
+          "Atualizações de Shenzhou pela TOXIN",
+          "LEE e os autores de Shenzhou",
+          "Aprendendo Lava no dicionário",
+          "Concurso para LavaXBox",
+          "Terceiro concurso de GVmaker",
+          "WordNet no NC3000",
+          "Preços na internet e nas lojas",
+          "Memória para LavaX 1.4",
+          "Golden Global View no grupo"
+        ],
+        "fr": [
+          "Les mises à jour de Shenzhou par TOXIN",
+          "LEE et les auteurs de Shenzhou",
+          "Apprendre Lava sur un dictionnaire",
+          "Appel à candidatures pour LavaXBox",
+          "Troisième concours GVmaker",
+          "WordNet sur le NC3000",
+          "Prix en ligne et en magasin",
+          "Mémoire pour LavaX 1.4",
+          "Golden Global View au sein du groupe"
+        ],
+        "de": [
+          "TOXIN über die Updates für Shenzhou",
+          "LEE und die Autoren von Shenzhou",
+          "Lava auf dem Wörterbuch lernen",
+          "Ausschreibung für LavaXBox",
+          "Dritter GVmaker-Wettbewerb",
+          "WordNet auf dem NC3000",
+          "Preise online und im Laden",
+          "Speicher für LavaX 1.4",
+          "Golden Global View im Konzern"
+        ],
+        "ja": [
+          "TOXIN による『神州』更新記録",
+          "LEE と『神州』の作者たち",
+          "電子辞書で Lava を学ぶ",
+          "LavaXBox 向け作品の募集",
+          "第3回 GVmaker コンテスト",
+          "NC3000 の WordNet",
+          "通販価格と店頭価格",
+          "LavaX 1.4 で使えるメモリー",
+          "グループ内の北京金遠見"
+        ],
+        "zh-CN": [
+          "TOXIN 的《神州》更新说明",
+          "LEE 和《神州》的作者们",
+          "在文曲星上学 Lava",
+          "LavaXBox 参赛要求",
+          "第三届 GVmaker 大赛",
+          "NC3000 的 WordNet 查询",
+          "网购价与卖场价",
+          "LavaX 1.4 可用内存",
+          "集团旗下的北京金远见"
+        ]
+      },
+      "citations": {
+        "card": [
+          1
+        ],
+        "facts": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          9
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "From Anyang to Beijing",
+              "paragraphs": [
+                "LEE worked as an electrician at a steel mill in Anyang, China. His utility PC-TOOLS for the Wenquxing PC1000 earned him a job at dictionary maker Golden Global View in Beijing in September 2001. His programming language Lava borrowed the syntax of C. Developers could compile a game once. A virtual machine on each compatible dictionary read the resulting instructions.",
+                "The dates come from two different accounts. In a competition announcement in 2005, leesoft traced LavaX back to October 2003. A 2017 article based on interviews dates Lava to 2004. Golden Global View licensed the technology from LEE. By August 2004 the makers of Shenzhou were already crediting the company’s GVmaker tools."
+              ]
+            },
+            "ru": {
+              "heading": "Из Аньяна в Пекин",
+              "paragraphs": [
+                "Программист под псевдонимом LEE работал электриком на сталелитейном заводе в китайском городе Аньяне. Он написал утилиту PC-TOOLS для электронного словаря Wenquxing PC1000. В сентябре 2001 года его за это взяли в пекинскую компанию Golden Global View, которая выпускала словари. Для своего языка Lava он позаимствовал синтаксис языка Си. Игру можно было скомпилировать один раз. Получившийся набор команд на каждой подходящей модели читала виртуальная машина.",
+                "Даты у двух рассказчиков разные. В объявлении о конкурсе в 2005 году участник форума leesoft вёл историю LavaX с октября 2003 года. Статья 2017 года по материалам интервью относит появление Lava к 2004 году. Golden Global View получила лицензию у LEE. Уже в августе 2004 года авторы «Шэньчжоу» писали, что пользовались инструментами GVmaker этой фирмы."
+              ]
+            },
+            "es": {
+              "heading": "De Anyang a Pekín",
+              "paragraphs": [
+                "LEE trabajaba como electricista en una acería de Anyang, en China. Gracias a PC-TOOLS, una utilidad que escribió para el diccionario Wenquxing PC1000, en septiembre de 2001 consiguió empleo en Pekín con el fabricante, Golden Global View. Para su lenguaje de programación Lava tomó prestada la sintaxis de C. Bastaba con compilar el juego una vez. En cada diccionario compatible, una máquina virtual leía las instrucciones resultantes.",
+                "Las fechas cambian según la fuente. En la convocatoria de un concurso en 2005, leesoft situaba los orígenes de LavaX en octubre de 2003. Un reportaje de 2017 basado en entrevistas fecha la aparición de Lava en 2004. Golden Global View obtuvo la licencia de LEE. En agosto de 2004 los creadores de Shenzhou ya mencionaban las herramientas GVmaker de la empresa en los créditos."
+              ]
+            },
+            "pt-BR": {
+              "heading": "De Anyang a Pequim",
+              "paragraphs": [
+                "LEE era eletricista em uma siderúrgica em Anyang, na China. O PC-TOOLS, um utilitário que ele criou para o dicionário Wenquxing PC1000, lhe rendeu um emprego em Pequim na fabricante Golden Global View em setembro de 2001. Para criar a linguagem de programação Lava, LEE se inspirou na sintaxe de C. Bastava compilar o jogo uma vez. Uma máquina virtual lia as instruções em cada dicionário compatível.",
+                "As datas variam conforme o relato. Ao anunciar um concurso em 2005, leesoft situou a origem de LavaX em outubro de 2003. Uma reportagem de 2017 baseada em entrevistas aponta 2004 como o ano de criação de Lava. A Golden Global View obteve a licença de LEE. Em agosto de 2004, os criadores de Shenzhou já citavam as ferramentas GVmaker da empresa nos créditos."
+              ]
+            },
+            "fr": {
+              "heading": "D’Anyang à Pékin",
+              "paragraphs": [
+                "LEE était électricien dans une aciérie d’Anyang, en Chine. Il écrivit un utilitaire, PC-TOOLS, pour le dictionnaire Wenquxing PC1000. En septembre 2001, ce travail lui valut une embauche chez le fabricant, Golden Global View, à Pékin. Son langage de programmation Lava empruntait sa syntaxe au C. Il suffisait de compiler le jeu une fois. Une machine virtuelle lisait les instructions obtenues sur chaque modèle compatible.",
+                "Les dates varient selon les récits. En annonçant un concours en 2005, leesoft faisait remonter les débuts de LavaX à octobre 2003. Un reportage de 2017 fondé sur des entretiens situe la naissance de Lava en 2004. Golden Global View en a obtenu la licence auprès de LEE. Dès août 2004, les auteurs de Shenzhou mentionnaient les outils GVmaker de la société au générique du jeu."
+              ]
+            },
+            "de": {
+              "heading": "Von Anyang nach Peking",
+              "paragraphs": [
+                "LEE arbeitete als Elektriker in einem Stahlwerk im chinesischen Anyang. Für das Wörterbuch Wenquxing PC1000 schrieb er das Hilfsprogramm PC-TOOLS. Das brachte ihm im September 2001 eine Stelle beim Hersteller Golden Global View in Peking ein. Für seine Programmiersprache Lava übernahm LEE die Syntax weitgehend von C. Ein Spiel musste man nur einmal kompilieren. Auf jedem geeigneten Wörterbuch las eine virtuelle Maschine die so entstandenen Befehle.",
+                "Zum Zeitpunkt gibt es unterschiedliche Angaben. In einer Wettbewerbsausschreibung von 2005 datierte leesoft die Anfänge von LavaX auf Oktober 2003. Ein Artikel von 2017, der auf Interviews beruht, nennt für Lava das Jahr 2004. Golden Global View erwarb eine Lizenz von LEE. Bereits im August 2004 nannten die Autoren von Shenzhou die GVmaker-Werkzeuge der Firma in den Spielunterlagen."
+              ]
+            },
+            "ja": {
+              "heading": "安陽から北京へ",
+              "paragraphs": [
+                "中国の安陽にある製鉄所で電気工をしていた LEE は、電子辞書の文曲星 PC1000 向けに PC-TOOLS というソフトを作った。これが縁で、2001年9月に北京の製造元、金遠見に採用された。LEE が考案したプログラミング言語 Lava は、C 言語の文法を取り入れている。ゲームを一度コンパイルすれば、対応する各機種の仮想マシンがその命令を読み取ってくれた。",
+                "誕生の時期は資料によって違う。2005年に leesoft が掲示板に載せたコンテストの告知では、LavaX の始まりは2003年10月。関係者に取材した2017年の記事では、Lava の誕生は2004年とある。金遠見は LEE からライセンスを取得した。2004年8月にはすでに、『神州』の作者が同社の開発ツール GVmaker を使ったと明記している。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "从安阳到北京",
+              "paragraphs": [
+                "LEE 原是河南安阳一家钢厂的电工。他给文曲星 PC1000 写了一款叫 PC-TOOLS 的工具软件。凭着这款软件，他在 2001 年 9 月进了生产文曲星的北京金远见公司。LEE 设计的编程语言 Lava 借鉴了 C 语言的语法。游戏编译一次，所得的指令就能交给各款适配机型上的虚拟机去执行。",
+                "说起诞生的年月，有两种说法。2005 年，leesoft 在论坛上发布比赛通知，把 LavaX 的历史追溯到 2003 年 10 月。2017 年的一篇访谈报道则把 Lava 的诞生记在 2004 年。金远见拿到了 LEE 的授权。到 2004 年 8 月，《神州》的作者已经在游戏说明里写明，用的是金远见提供的开发工具 GVmaker。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "How much dialogue would fit?",
+              "paragraphs": [
+                "Two students who knew each other by their screen names made Shenzhou. FantasyDR wrote most of the code and designed the battles. Athlon drew maps and wrote the story. They worked over QQ and a forum. Each learned the other’s real name only when it came time to collect a prize.",
+                "Athlon remembers budgeting for 65,535 lines of dialogue. Then FantasyDR told him the game engine could handle 4,096. About two thirds of the story had to go. There was still room for several endings and a few friends from the forum as characters."
+              ]
+            },
+            "ru": {
+              "heading": "Сколько поместится реплик",
+              "paragraphs": [
+                "Два студента знали друг друга по сетевым прозвищам. FantasyDR написал большую часть кода «Шэньчжоу» и придумал, как будут идти бои. Athlon рисовал карты и сочинял историю. Общались на форуме и в чате QQ. Настоящие имена друг друга узнали, только когда пришла пора получать премию.",
+                "По воспоминаниям Athlon, он рассчитывал на 65 535 реплик. Потом FantasyDR сообщил, что движок игры вмещает 4096. Пришлось вырезать около двух третей сюжета. Осталось несколько концовок, а среди персонажей можно было узнать друзей по форуму."
+              ]
+            },
+            "es": {
+              "heading": "¿Cuánto diálogo cabía?",
+              "paragraphs": [
+                "Dos estudiantes que solo se conocían por sus apodos en internet crearon Shenzhou. FantasyDR escribió la mayor parte del código y diseñó los combates. Athlon dibujó los mapas y escribió el guion. Trabajaban a través de un foro y del chat de QQ. Descubrieron sus nombres de verdad cuando llegó el momento de cobrar un premio.",
+                "Athlon recuerda que contaba con espacio para 65 535 líneas de diálogo. Luego FantasyDR le dijo que el motor del juego admitía 4096. Hubo que recortar unos dos tercios de la historia. Aun así quedaron varios finales y entre los personajes aparecían algunos amigos del foro."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Quanto diálogo cabia?",
+              "paragraphs": [
+                "Dois estudantes que só se conheciam pelo apelido na internet criaram Shenzhou. FantasyDR escreveu a maior parte do código e planejou as batalhas. Athlon desenhou os mapas e cuidou do roteiro. Os dois trabalhavam pelo fórum e pelo bate-papo do QQ. Só descobriram o nome verdadeiro um do outro na hora de receber um prêmio.",
+                "Athlon conta que esperava poder escrever 65.535 falas. Depois, FantasyDR avisou que o motor do jogo comportava 4.096. Foi preciso cortar cerca de dois terços do enredo. Ainda sobrou espaço para vários finais e para alguns amigos do fórum virarem personagens."
+              ]
+            },
+            "fr": {
+              "heading": "Combien de répliques ?",
+              "paragraphs": [
+                "Les deux étudiants qui ont créé Shenzhou se connaissaient par leurs pseudonymes. FantasyDR a écrit l’essentiel du code et conçu les combats. Athlon a dessiné les cartes et écrit le scénario. Ils travaillaient par l’intermédiaire d’un forum et de la messagerie QQ. Chacun a découvert le vrai nom de l’autre au moment de toucher un prix.",
+                "Athlon se souvient avoir prévu de la place pour 65 535 répliques. Puis FantasyDR lui a appris que le moteur du jeu en acceptait 4 096. Il a fallu sacrifier environ deux tiers de l’intrigue. Il restait de quoi proposer plusieurs dénouements et faire figurer quelques amis du forum parmi les personnages."
+              ]
+            },
+            "de": {
+              "heading": "Wie viel Platz für Dialoge blieb",
+              "paragraphs": [
+                "Die beiden Studenten hinter Shenzhou kannten einander nur unter ihren Nutzernamen. FantasyDR schrieb den Großteil des Codes und entwarf die Kämpfe. Athlon zeichnete die Karten und schrieb die Geschichte. Sie arbeiteten über ein Forum und den Chatdienst QQ zusammen. Erst als sie ein Preisgeld abholen sollten, erfuhren sie ihre richtigen Namen.",
+                "Athlon erinnert sich, dass er mit Platz für 65.535 Dialogzeilen gerechnet hatte. Dann eröffnete ihm FantasyDR, dass die Spiel-Engine nur 4.096 verkraftete. Rund zwei Drittel der Handlung fielen dem Rotstift zum Opfer. Es blieb Platz für mehrere Enden und für ein paar Freunde aus dem Forum, die im Spiel als Figuren auftraten."
+              ]
+            },
+            "ja": {
+              "heading": "せりふは何行まで？",
+              "paragraphs": [
+                "『神州』を作ったのは、お互いのハンドルネームしか知らない大学生の二人組だ。FantasyDR はプログラムの大半を書き、戦闘の仕組みを考えた。Athlon は地図とシナリオを担当した。連絡は掲示板とチャットソフトの QQ で取った。本名を知ったのは賞金を受け取るときだった。",
+                "Athlon は、せりふを65,535行まで書けるつもりでいたという。ところが後になって FantasyDR から、ゲームエンジンの上限は4,096行だと聞かされた。物語のおよそ3分の2を削った。それでも結末は複数あり、掲示板の仲間も何人か登場する。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "对白能写多少句",
+              "paragraphs": [
+                "做出《神州》的两个大学生起初只知道对方的网名。FantasyDR 写了大部分程序，设计了战斗机制。Athlon 画地图，写剧本。两人靠论坛和 QQ 一起干活，直到要领奖金了才知道对方的真名。",
+                "据 Athlon 回忆，他起初是按能写 65535 句对白来安排剧情的。后来 FantasyDR 告诉他，引擎只能容纳 4096 句。故事砍掉了约三分之二，最后还保住了几个不同的结局。论坛上的一些朋友也成了游戏里的角色。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A share for a school friend",
+              "paragraphs": [
+                "Shenzhou took the special prize of 5,000 yuan in the first GVmaker competition. Each author kept 2,000. FantasyDR sent the remaining 1,000 to Hou Jie, his old classmate who had helped him build the first version of the engine. By the third competition in April 2005, TOXIN had shared the tools for making more adventures.",
+                "LEE’s own competition for 2006 called for games and applications for LavaXBox. That meant a colour display of at least 240 × 160 pixels and eight specified keys. LEE later sold LavaX to a businessman in Beijing, who hired him to keep working on it."
+              ]
+            },
+            "ru": {
+              "heading": "Доля одноклассника",
+              "paragraphs": [
+                "На первом конкурсе GVmaker «Шэньчжоу» получила специальный приз в пять тысяч юаней. Авторы взяли себе по две тысячи. Оставшуюся тысячу FantasyDR отправил школьному товарищу Хоу Цзе, с которым написал первую версию движка. К третьему конкурсу в апреле 2005 года команда TOXIN уже поделилась инструментами для создания новых приключений.",
+                "На собственный конкурс 2006 года LEE ждал игры и программы для LavaXBox. Устройство должно было иметь цветной экран не меньше 240 × 160 точек и восемь определённых клавиш. Впоследствии LEE продал LavaX пекинскому предпринимателю. Тот нанял его для дальнейшей работы над проектом."
+              ]
+            },
+            "es": {
+              "heading": "La parte de un antiguo compañero",
+              "paragraphs": [
+                "Shenzhou ganó el premio especial de 5000 yuanes en el primer concurso de GVmaker. Los autores se quedaron con 2000 cada uno. FantasyDR envió los otros 1000 a Hou Jie, su compañero de escuela, con quien había creado la primera versión del motor. Para el tercer concurso, en abril de 2005, TOXIN ya había compartido las herramientas para crear nuevas aventuras.",
+                "LEE convocó su propio concurso para 2006. Se pedían juegos y aplicaciones para LavaXBox, con pantalla en color de al menos 240 × 160 píxeles y ocho teclas concretas. LEE acabó vendiendo LavaX a un empresario de Pekín que lo contrató para seguir trabajando en el proyecto."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A parte de um colega de escola",
+              "paragraphs": [
+                "Shenzhou levou o prêmio especial de 5 mil yuans no primeiro concurso de GVmaker. Cada autor ficou com 2 mil. FantasyDR enviou os mil restantes a Hou Jie, o colega de escola com quem tinha criado a primeira versão do motor. Na época do terceiro concurso, em abril de 2005, a TOXIN já havia compartilhado as ferramentas para criar outras aventuras.",
+                "LEE anunciou um concurso próprio para 2006. Os jogos e aplicativos deveriam rodar na plataforma LavaXBox, com tela colorida de pelo menos 240 × 160 pixels e oito teclas específicas. Mais tarde, LEE vendeu LavaX a um empresário de Pequim que o contratou para dar continuidade ao projeto."
+              ]
+            },
+            "fr": {
+              "heading": "La part d’un camarade de classe",
+              "paragraphs": [
+                "Shenzhou a remporté le prix spécial de 5 000 yuans au premier concours GVmaker. Les deux auteurs en ont gardé 2 000 chacun. FantasyDR a envoyé les 1 000 restants à Hou Jie, le camarade de lycée qui avait créé avec lui la première version du moteur. Dès le troisième concours, en avril 2005, TOXIN avait mis à disposition les outils pour créer d’autres aventures.",
+                "LEE a annoncé son propre concours pour 2006. Les jeux et les applications devaient tourner sur LavaXBox, avec un écran couleur d’au moins 240 × 160 pixels et huit touches bien précises. LEE a fini par vendre LavaX à un entrepreneur de Pékin qui l’a engagé pour poursuivre le travail."
+              ]
+            },
+            "de": {
+              "heading": "Der Anteil eines Schulfreundes",
+              "paragraphs": [
+                "Beim ersten GVmaker-Wettbewerb gewann Shenzhou den Sonderpreis von 5.000 Yuan. Die Autoren behielten je 2.000. Die übrigen 1.000 schickte FantasyDR an seinen Schulfreund Hou Jie, mit dem er die erste Fassung der Engine entwickelt hatte. Zum dritten Wettbewerb im April 2005 hatte TOXIN bereits die Werkzeuge für weitere Abenteuer freigegeben.",
+                "Für 2006 schrieb LEE einen eigenen Wettbewerb aus. Gesucht waren Spiele und Anwendungen für LavaXBox, also für Geräte mit einem Farbdisplay von mindestens 240 × 160 Pixeln und acht festgelegten Tasten. LEE verkaufte LavaX schließlich an einen Pekinger Unternehmer, der ihn für die weitere Arbeit daran einstellte."
+              ]
+            },
+            "ja": {
+              "heading": "同級生の取り分",
+              "paragraphs": [
+                "第1回 GVmaker コンテストで『神州』は特別賞の5,000元を獲得した。作者二人はそれぞれ2,000元ずつ受け取った。残る1,000元を FantasyDR はエンジンの原型を一緒に作った高校時代の同級生、侯傑に送った。2005年4月の第3回コンテストの頃には、TOXIN は新しい冒険を作るためのツールを公開していた。",
+                "LEE も2006年のコンテストを企画し、LavaXBox 向けのゲームやアプリを募集した。対象は240 × 160画素以上のカラー画面と指定の8個のキーを備えた機種だ。のちに LEE は北京の実業家に LavaX を売却した。買い手は LEE を雇って開発を続けてもらうことにした。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "分给老同学的一份",
+              "paragraphs": [
+                "首届 GVmaker 大赛上，《神州》拿了特等奖，奖金五千元。两位作者各拿两千元。剩下的一千元，FantasyDR 寄给了跟他一起做出引擎雏形的高中同学侯杰。到了 2005 年 4 月第三届比赛时，TOXIN 已经公布了《时空》开发工具包，其他人也能用它来编自己的冒险故事了。",
+                "LEE 自己也为 2006 年筹办了一场比赛，征集能在 LavaXBox 上跑的游戏和应用软件。参赛作品面向的机器要有至少 240 × 160 像素的彩屏，还得有八个指定的按键。后来 LEE 把 LavaX 卖给了北京的一位企业老板，对方聘请他继续维护 LavaX。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              6
+            ],
+            [
+              7,
+              8,
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "From chair to furniture",
+              "paragraphs": [
+                "In May 2004 a promotional article on Sina introduced the NC3000 to readers looking for help with English. It came with Cambridge and American Heritage dictionaries. Suppose you could name a chair, a desk or a bed in English, but had forgotten the word for the whole group. WordNet could lead you from any of them to “furniture”.",
+                "A June 2005 offer quoted 620 yuan online against 888 in shops. A comparison by enthusiasts that summer put the NC3000 in the 20 KB memory class for LavaX 1.4. The older NC1020 had 8 KB for the same purpose. Shenzhou required the 20 KB class."
+              ]
+            },
+            "ru": {
+              "heading": "От стула к мебели",
+              "paragraphs": [
+                "В мае 2004 года в рекламе на портале Sina рассказывали, чем полезен NC3000 для изучения английского. В нём были словари Cambridge и American Heritage. Скажем, вы помните слова chair, desk или bed. А как по-английски будет «мебель»? От любого из трёх слов система WordNet приводила к ответу furniture.",
+                "В июне 2005 года за словарь в интернете просили 620 юаней при цене в магазине 888 юаней. Тем же летом на форуме сравнили модели по объёму памяти для LavaX 1.4. У NC3000 её было 20 КБ, у прежней NC1020 всего 8 КБ. Для «Шэньчжоу» требовалось 20 КБ."
+              ]
+            },
+            "es": {
+              "heading": "¿Qué tienen en común una silla y una cama?",
+              "paragraphs": [
+                "En mayo de 2004 un artículo promocional de Sina presentaba las ventajas del NC3000 para estudiar inglés. Incluía diccionarios de Cambridge y American Heritage. Podías recordar cómo se decía silla, escritorio o cama en inglés y no dar con la palabra que los abarcaba a todos. WordNet te llevaba de cualquiera de ellos a «furniture».",
+                "En junio de 2005 una oferta anunciaba el diccionario a 620 yuanes en internet frente a 888 en tiendas. Ese verano los aficionados compararon la memoria disponible para LavaX 1.4. El NC3000 tenía 20 KB y el anterior NC1020, 8 KB. Shenzhou pedía 20 KB."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O que a cadeira e a cama têm em comum?",
+              "paragraphs": [
+                "Em maio de 2004, um texto publicitário no portal Sina mostrava como o NC3000 podia ajudar no estudo do inglês. O aparelho vinha com dicionários Cambridge e American Heritage. Digamos que você se lembrasse de como dizer cadeira, escrivaninha ou cama em inglês, mas tivesse esquecido a palavra que engloba tudo isso. O WordNet partia de qualquer uma das três e chegava a “furniture”.",
+                "Em junho de 2005, uma oferta anunciava o dicionário por 620 yuans na internet, contra 888 nas lojas. Naquele ano, os entusiastas compararam a memória disponível para LavaX 1.4. O NC3000 tinha 20 KB e o antigo NC1020, 8 KB. Shenzhou precisava de 20 KB."
+              ]
+            },
+            "fr": {
+              "heading": "De la chaise au mobilier",
+              "paragraphs": [
+                "En mai 2004, un article promotionnel sur le portail Sina présentait le NC3000 aux personnes qui étudiaient l’anglais. Il contenait les dictionnaires Cambridge et American Heritage. Vous connaissiez les mots anglais pour chaise, bureau ou lit, mais comment disait-on « mobilier » ? WordNet permettait de retrouver « furniture » à partir de l’un des trois.",
+                "En juin 2005, une offre proposait le dictionnaire à 620 yuans en ligne contre 888 en magasin. Cet été-là, des passionnés ont comparé la mémoire disponible pour LavaX 1.4. Le NC3000 disposait de 20 Ko, contre 8 Ko pour l’ancien NC1020. Shenzhou exigeait les 20 Ko."
+              ]
+            },
+            "de": {
+              "heading": "Vom Stuhl zum Möbelstück",
+              "paragraphs": [
+                "Im Mai 2004 warb ein Beitrag auf dem Portal Sina für den NC3000 als Hilfe beim Englischlernen. Wörterbücher von Cambridge und American Heritage waren dabei. Angenommen, dir fiel das englische Wort für Stuhl, Schreibtisch oder Bett ein. Aber wie hieß der Oberbegriff? Von jedem der drei Wörter führte WordNet zu „furniture“.",
+                "Im Juni 2005 warb ein Händler mit einem Onlinepreis von 620 Yuan gegenüber 888 im Laden. Im selben Sommer verglichen Fans den verfügbaren Speicher für LavaX 1.4. Beim NC3000 waren es 20 KB, beim älteren NC1020 nur 8 KB. Shenzhou brauchte die 20 KB."
+              ]
+            },
+            "ja": {
+              "heading": "椅子から家具を引く",
+              "paragraphs": [
+                "2004年5月、ポータルサイトの新浪に英語学習用の NC3000 を紹介する宣伝記事が載った。ケンブリッジとアメリカン・ヘリテージの辞書が入っている。椅子や机やベッドは英語で言えても、それらの総称が思い出せない。そんなときは、どの単語からでも WordNet を使って furniture にたどり着けた。",
+                "2005年6月の広告では、店頭価格888元に対して通販価格は620元。その夏、愛好家が LavaX 1.4 で使えるメモリーの量を機種別に比べている。NC3000 は20 KB、旧型の NC1020 は8 KB。『神州』には20 KB が必要だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "从椅子查到家具",
+              "paragraphs": [
+                "2004 年 5 月，新浪的一篇推广文章向学英语的读者介绍了文曲星精英王 NC3000。机器里装了《剑桥国际英语词典》和《AHD 美语大辞典》。假如只记得椅子、书桌或床的英文，偏偏想不起“家具”怎么说，用 WordNet 从这三个词中的任何一个出发，都能查到 furniture。",
+                "2005 年 6 月，一则促销消息列出的 NC3000 网购价是 620 元，卖场价是 888 元。那年夏天，星迷在论坛上按 LavaX 1.4 可用的内存给机型分了档。NC3000 有 20 KB，早先的 NC1020 只有 8 KB。《神州》要求的正是 20 KB 这一档。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A little luck at the forge",
+              "paragraphs": [
+                "The authors asked players to clear at least 235 KB on the dictionary. Hotlink transferred the Magic.pac package to the NC3000. Alongside the program came two files for the LavaData folder. GameSource.dat held the game’s resources and Magic_Save.dat kept track of your progress.",
+                "To make armour, you selected a suitable material in the inventory, pressed Y and chose what to make. Chance decided which of six grades you got. You could wear the new piece, put it away in a chest or try again while your materials lasted."
+              ]
+            },
+            "ru": {
+              "heading": "Удача в кузнице",
+              "paragraphs": [
+                "Авторы просили освободить на словаре хотя бы 235 КБ. Программа Hotlink переносила на NC3000 пакет Magic.pac. Помимо самой игры в нём лежали два файла для папки LavaData. В GameSource.dat хранились игровые материалы, в Magic_Save.dat записывался пройденный путь.",
+                "Чтобы смастерить доспехи, игрок выбирал в сумке подходящий материал, нажимал Y и указывал, что хочет получить. Какой из шести классов качества достанется вещи, решал случай. Обновку можно было примерить, убрать в сундук или, если остались материалы, попытать счастья ещё раз."
+              ]
+            },
+            "es": {
+              "heading": "Suerte en la forja",
+              "paragraphs": [
+                "Los autores recomendaban dejar al menos 235 KB libres en el diccionario. Hotlink transfería el paquete Magic.pac al NC3000. Junto al programa venían dos archivos para la carpeta LavaData. GameSource.dat contenía los recursos del juego y Magic_Save.dat guardaba la partida.",
+                "Para fabricar una armadura elegías un material adecuado en el inventario, pulsabas Y y escogías la pieza. El azar decidía cuál de los seis niveles de calidad te tocaba. Podías ponértela, guardarla en un cofre o volver a probar suerte mientras te quedaran materiales."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Sorte na forja",
+              "paragraphs": [
+                "Os autores pediam que o jogador deixasse ao menos 235 KB livres no dicionário. O Hotlink transferia o pacote Magic.pac para o NC3000. Junto com o programa vinham dois arquivos para a pasta LavaData. O GameSource.dat continha os recursos do jogo e o Magic_Save.dat guardava o progresso.",
+                "Para fazer uma armadura, você selecionava um material adequado no inventário, apertava Y e escolhia a peça. A sorte decidia qual dos seis níveis de qualidade ela teria. Dava para vestir a peça, guardá-la num baú ou tentar de novo enquanto houvesse material."
+              ]
+            },
+            "fr": {
+              "heading": "La chance du forgeron",
+              "paragraphs": [
+                "Les auteurs demandaient de libérer au moins 235 Ko sur le dictionnaire. Hotlink transférait l’archive Magic.pac au NC3000. Deux fichiers destinés au dossier LavaData accompagnaient le programme. GameSource.dat contenait les ressources du jeu et Magic_Save.dat la sauvegarde.",
+                "Pour fabriquer une pièce d’armure, il fallait sélectionner un matériau adéquat dans l’inventaire, appuyer sur Y et choisir la pièce. Le hasard lui attribuait l’un des six niveaux de qualité. On pouvait la porter, la ranger dans un coffre ou retenter sa chance tant qu’il restait des matériaux."
+              ]
+            },
+            "de": {
+              "heading": "Glück in der Schmiede",
+              "paragraphs": [
+                "Die Autoren baten darum, auf dem Wörterbuch mindestens 235 KB Platz zu schaffen. Hotlink übertrug das Paket Magic.pac auf den NC3000. Neben dem Programm enthielt es zwei Dateien für den Ordner LavaData. In GameSource.dat lagen die Spieldaten und in Magic_Save.dat der Spielstand.",
+                "Für ein Rüstungsteil wähltest du im Inventar ein passendes Material, drücktest Y und legtest fest, was du herstellen wolltest. Der Zufall entschied, welche der sechs Qualitätsstufen das Stück bekam. Du konntest es anlegen, in einer Truhe verstauen oder dein Glück noch einmal versuchen, solange das Material reichte."
+              ]
+            },
+            "ja": {
+              "heading": "鍛冶場で運試し",
+              "paragraphs": [
+                "作者は辞書に235 KB 以上の空きを用意するよう呼びかけた。Hotlink で NC3000 に転送するパッケージは Magic.pac。中にはプログラムのほかに、LavaData フォルダーに入れるファイルが二つあった。GameSource.dat がゲームの素材、Magic_Save.dat がセーブデータだ。",
+                "防具を作るときは持ち物の中から適切な材料を選び、Y を押して何を作るか決める。出来上がった品の等級は6段階あり、どれになるかは運次第。すぐに装備してもいいし、箱にしまってもいい。材料があれば、もう一度挑戦できた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "打造装备也得碰运气",
+              "paragraphs": [
+                "作者提醒玩家，先在机器里腾出至少 235 KB 的空间，再用 Hotlink 把 Magic.pac 装进 NC3000。包里除了程序，还有两个文件要放到 LavaData 目录下。GameSource.dat 装着游戏资源，Magic_Save.dat 里是玩家的存档。",
+                "想做件防具，就在物品栏里挑好材料，按 Y 键，选定要做的种类。成品有六个级别，拿到哪一级全凭运气。可以当场穿上，也可以收进箱子。手里还有材料，就能再试一次。"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

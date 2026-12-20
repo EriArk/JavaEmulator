@@ -7463,47 +7463,523 @@
       "image": "design-concepts/platform-stickers/pmb.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://github.com/siemens-mobile-hacks/pmb887x-emu",
-        "https://mobile.softpedia.com/phones/Siemens/Siemens-CX70.shtml"
+        "https://www.gsmarena.com/siemens_s65-review-14p5.php",
+        "https://www.mobile-review.com/review/siemens-s65.shtml",
+        "https://www.ixbt.com/mobile/review/siemens-s65.shtml",
+        "https://www.lightreading.com/network-technology/siemens-picks-infineon-chips",
+        "https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-14/DSA-265207.pdf",
+        "https://www.edn.com/siemens-c65-handset-tear-down-shows-a-commodity-device-can-be-packed-with-features/",
+        "https://github.com/siemens-mobile-hacks/pmb887x-emu/blob/dd0ab6e4fe5e1832ac37a01fee9d46185b36f410/README.md",
+        "https://mobile-review.com/review/siemens-cx70.shtml",
+        "https://www.teltarif.de/arch/2004/kw34/s14594.html"
       ],
       "specs": {
         "input": "Joystick and phone keypad",
-        "display": "132 × 176"
+        "display": "132 × 176",
+        "media": "RS-MMC · 32 MB"
       },
       "copy": {
         "en": {
-          "headline": "Games inside Siemens firmware",
-          "article": "In the early 2000s, Siemens sought to make the ordinary mobile phone a small multimedia device. Colour displays, polyphonic sound and emerging three-dimensional graphics were changing expectations of what could be played on a handset with physical keys. Alongside downloadable Java games, some models offered entertainment embedded in the phone's own software. The history of Siemens and related hardware platforms therefore survives not only in game archives, but also in the original handset firmware."
+          "headline": "The fourth game",
+          "article": "How many games came with a brand new Siemens S65? In September 2004, two reviewers counted three. They agreed on the names, too. There was Sea Battle, a game they might have played on squared paper at school, alongside Siemens 3D Rally and Worms. In November, Ivan Melnichuk at iXBT found another car race on his phone. It was called Crash'N'Burn."
         },
         "ru": {
-          "headline": "Игры в прошивках Siemens",
-          "article": "В начале 2000-х Siemens стремилась сделать обычный мобильный телефон небольшим мультимедийным устройством. Цветные экраны, полифония и появление трёхмерной графики постепенно меняли представление о том, во что можно играть на кнопочном аппарате. Помимо загружаемых Java-игр, отдельные модели имели развлечения, встроенные в собственное программное обеспечение телефона. Поэтому история Siemens и родственных аппаратных платформ сохранилась не только в архивах игр, но и в самих прошивках."
+          "headline": "Четвёртая игра",
+          "article": "Сколько игр было на новом Siemens S65? В сентябре 2004 года два обозревателя насчитали по три. Совпали даже названия. Помимо Siemens 3D Rally и Worms на телефоне был «Морской бой» Sea Battle, знакомый по школьным тетрадям в клетку. А в ноябре Иван Мельничук из iXBT обнаружил на своём экземпляре ещё одни гонки под названием Crash'N'Burn."
         },
         "es": {
-          "headline": "Juegos dentro del firmware de Siemens",
-          "article": "A principios de la década de 2000, Siemens intentó convertir el teléfono móvil corriente en un pequeño dispositivo multimedia. Las pantallas en color, el sonido polifónico y los gráficos tridimensionales emergentes estaban cambiando las expectativas sobre lo que se podía reproducir en un teléfono con teclas físicas. Además de los juegos Java descargables, algunos modelos ofrecían entretenimiento integrado en el propio software del teléfono. Por lo tanto, la historia de Siemens y las plataformas de hardware relacionadas sobrevive no sólo en los archivos de juegos, sino también en el firmware original del teléfono."
+          "headline": "El cuarto juego",
+          "article": "¿Cuántos juegos traía el Siemens S65? En septiembre de 2004, dos periodistas contaron tres cada uno. Coincidían hasta los títulos. Junto a Siemens 3D Rally y Worms estaba Sea Battle, la batalla naval de los cuadernos escolares de papel cuadriculado. En noviembre, Iván Melnichuk, de iXBT, encontró en su teléfono otro juego de carreras llamado Crash'N'Burn."
         },
         "pt-BR": {
-          "headline": "Jogos dentro do firmware Siemens",
-          "article": "No início dos anos 2000, a Siemens procurou transformar o telemóvel comum num pequeno dispositivo multimédia. Telas coloridas, som polifônico e gráficos tridimensionais emergentes estavam mudando as expectativas sobre o que poderia ser reproduzido em um aparelho com teclas físicas. Juntamente com os jogos Java para download, alguns modelos ofereciam entretenimento incorporado no software do próprio telefone. A história da Siemens e das plataformas de hardware relacionadas sobrevive, portanto, não apenas nos arquivos dos jogos, mas também no firmware original do aparelho."
+          "headline": "O quarto jogo",
+          "article": "Quantos jogos vinham no Siemens S65? Em setembro de 2004, dois jornalistas contaram três cada um. Até os títulos coincidiam. Ao lado de Siemens 3D Rally e Worms estava Sea Battle, a batalha naval dos tempos de escola, jogada em papel quadriculado. Em novembro, Ivan Melnichuk, do iXBT, encontrou no aparelho que testou outro jogo de corrida, o Crash'N'Burn."
         },
         "de": {
-          "headline": "Spiele in der Siemens-Firmware",
-          "article": "Anfang der 2000er Jahre wollte Siemens das gewöhnliche Mobiltelefon zu einem kleinen Multimedia-Gerät machen. Farbdisplays, polyphoner Klang und aufkommende dreidimensionale Grafiken veränderten die Erwartungen an das, was auf einem Mobiltelefon mit physischen Tasten abgespielt werden konnte. Neben herunterladbaren Java-Spielen boten einige Modelle Unterhaltung, die in die eigene Software des Telefons integriert war. Die Geschichte von Siemens und verwandten Hardwareplattformen ist daher nicht nur in Spielearchiven, sondern auch in der Original-Firmware des Mobiltelefons erhalten."
+          "headline": "Das vierte Spiel",
+          "article": "Wie viele Spiele waren auf einem neuen Siemens S65 vorinstalliert? Im September 2004 zählten zwei Tester jeweils drei. Sogar die Titel stimmten überein. Neben Siemens 3D Rally und Worms gab es Sea Battle, das aus der Schulzeit vertraute Schiffeversenken auf Karopapier. Im November entdeckte Iwan Melnitschuk von iXBT auf seinem Exemplar noch ein zweites Rennspiel namens Crash'N'Burn."
         },
         "fr": {
-          "headline": "Jeux dans le firmware Siemens",
-          "article": "Au début des années 2000, Siemens a cherché à faire du téléphone mobile ordinaire un petit appareil multimédia. Les écrans couleur, le son polyphonique et les graphiques tridimensionnels émergents modifiaient les attentes quant à ce qui pouvait être joué sur un combiné doté de touches physiques. Outre les jeux Java téléchargeables, certains modèles proposaient des divertissements intégrés au logiciel du téléphone. L'histoire de Siemens et des plates-formes matérielles associées survit donc non seulement dans les archives des jeux, mais également dans le firmware original du combiné."
+          "headline": "Le quatrième jeu",
+          "article": "Combien de jeux étaient livrés avec le Siemens S65 ? En septembre 2004, deux journalistes en ont compté trois chacun. Même les titres concordaient. Aux côtés de Siemens 3D Rally et de Worms figurait Sea Battle, la bataille navale des cahiers à petits carreaux de l’école. En novembre, Ivan Melnitchouk, d’iXBT, a découvert sur son exemplaire un autre jeu de course, Crash'N'Burn."
         },
         "ja": {
-          "headline": "Siemens ファームウェア内のゲーム",
-          "article": "2000 年代初頭、シーメンスは通常の携帯電話を小型のマルチメディア デバイスにしようとしました。カラー ディスプレイ、ポリフォニック サウンド、新たな 3 次元グラフィックスにより、物理キーを備えたハンドセットで何が再生できるかという期待が変わりました。ダウンロード可能な Java ゲームに加えて、一部のモデルでは、携帯電話自体のソフトウェアに埋め込まれたエンターテイメントが提供されていました。したがって、シーメンスと関連ハードウェア プラットフォームの歴史は、ゲーム アーカイブだけでなく、オリジナルの携帯電話のファームウェアにも残っています。"
+          "headline": "4本目のゲーム",
+          "article": "買ったばかりのシーメンスS65には、ゲームが何本入っていただろう。2004年9月、2人の記者がそれぞれの端末で数えたところ、どちらも3本。顔ぶれも同じだった。『Siemens 3D Rally』『Worms』、そして学校の方眼ノートで遊んだ海戦ゲームの『Sea Battle』だ。ところが11月、iXBTのイワン・メリニチュクが試した端末には、もう1本『Crash'N'Burn』というレースゲームが入っていた。"
         },
         "zh-CN": {
-          "headline": "藏在西门子固件里的游戏",
-          "article": "21 世纪初，西门子试图把普通手机变成小型多媒体设备。彩屏、和弦铃声和初露头角的三维图形，改变了人们对按键手机游戏的想象。除了可以下载的 Java 游戏，一些机型还把娱乐软件直接做进了系统。正因如此，西门子及其相关硬件平台的游戏历史，既保存在游戏档案里，也留在手机原本的固件中。"
+          "headline": "第四款游戏",
+          "article": "一部刚买来的西门子 S65 里有几款游戏？2004 年 9 月，两位评测者各自数出了三款，连名字都一样。除了《Siemens 3D Rally》和《Worms》，还有《Sea Battle》，也就是上学时在方格纸上玩的海战游戏。到了 11 月，iXBT 的伊万·梅利尼丘克在手里的样机上发现了另一款赛车游戏，名叫《Crash'N'Burn》。"
         }
-      }
+      },
+      "sourceLabels": [
+        "GSMArena · Just business. Siemens S65 review · 2004-09-14",
+        "Mobile-review · Обзор GSM-телефона Siemens S65 · 2004-09-08",
+        "iXBT · Обзор GSM-телефона Siemens S65 · 2004-11-29",
+        "Light Reading · Siemens Picks Infineon Chips · 2003-06-09",
+        "Datasheet Archive · PMB 8875. S-GOLDlite-Advanced Single-Chip GSM/GPRS Baseband Controller · 2004",
+        "EDN · Siemens C65 handset Tear Down shows a commodity device can be packed with features · 2005-12-12",
+        "siemens-mobile-hacks · pmb887x-emu",
+        "Mobile-review · Обзор GSM-телефона Siemens CX70 · 2004-11-01",
+        "teltarif.de · Das Siemens S65 kommt in den Handel · 2004-08-17"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Three games on the S65",
+          "Worms and loading times",
+          "A second racing game",
+          "Siemens chooses S-GOLD",
+          "Inside the PMB8875",
+          "The C65 circuit board",
+          "Models in the SGL group",
+          "Bowling and rally on the CX70",
+          "German launch prices"
+        ],
+        "ru": [
+          "Три игры на S65",
+          "Worms и время загрузки",
+          "Ещё одни гонки",
+          "Siemens выбирает S-GOLD",
+          "Устройство PMB8875",
+          "Плата C65",
+          "Модели группы SGL",
+          "Боулинг и ралли на CX70",
+          "Цены на старте продаж в Германии"
+        ],
+        "es": [
+          "Tres juegos en el S65",
+          "Worms y tiempos de carga",
+          "Otra carrera",
+          "Siemens elige S-GOLD",
+          "Interior del PMB8875",
+          "La placa del C65",
+          "Modelos del grupo SGL",
+          "Bolos y rally en el CX70",
+          "Precios de lanzamiento en Alemania"
+        ],
+        "pt-BR": [
+          "Três jogos no S65",
+          "Worms e tempo de carregamento",
+          "Mais uma corrida",
+          "Siemens escolhe S-GOLD",
+          "Por dentro do PMB8875",
+          "A placa do C65",
+          "Modelos do grupo SGL",
+          "Boliche e rali no CX70",
+          "Preços de lançamento na Alemanha"
+        ],
+        "fr": [
+          "Trois jeux sur le S65",
+          "Worms et temps de chargement",
+          "Un deuxième jeu de course",
+          "Siemens choisit S-GOLD",
+          "Au cœur du PMB8875",
+          "Le circuit imprimé du C65",
+          "Modèles du groupe SGL",
+          "Bowling et rallye sur le CX70",
+          "Prix de lancement en Allemagne"
+        ],
+        "de": [
+          "Drei Spiele auf dem S65",
+          "Worms und Ladezeiten",
+          "Ein zweites Rennspiel",
+          "Siemens setzt auf S-GOLD",
+          "Aufbau des PMB8875",
+          "Die Platine des C65",
+          "Modelle der SGL-Gruppe",
+          "Bowling und Rallye auf dem CX70",
+          "Preise zum Verkaufsstart"
+        ],
+        "ja": [
+          "S65のゲーム3本",
+          "『Worms』と起動時間",
+          "もう1本のレースゲーム",
+          "シーメンスのS-GOLD採用",
+          "PMB8875の構成",
+          "C65の基板",
+          "SGLグループの機種",
+          "CX70のボウリングとラリー",
+          "ドイツでの発売価格"
+        ],
+        "zh-CN": [
+          "S65 上的三款游戏",
+          "《Worms》与加载时间",
+          "第二款赛车游戏",
+          "西门子选用 S-GOLD",
+          "PMB8875 的内部结构",
+          "C65 的电路板",
+          "SGL 组机型",
+          "CX70 上的保龄球与拉力赛",
+          "德国上市价格"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3
+        ],
+        "facts": [
+          2,
+          7,
+          9
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A shared design",
+              "paragraphs": [
+                "In June 2003 Siemens announced it would use Infineon’s S-GOLD family of chips in its next generation of phones. Rick Dingle, in charge of platform development at Siemens Mobile, saw a practical advantage. Teams designing inexpensive GPRS phones and those building high-end EDGE models could work from a common architecture.",
+                "One chip illustrates how much the two jobs of making calls and running games had come to share. In the S-GOLDlite PMB8875 a single ARM926 processor served both the modem and applications. It could speed up Java code in hardware. In 2005 an analyst at Semiconductor Insights identified that part inside a Siemens C65."
+              ]
+            },
+            "ru": {
+              "heading": "Общая конструкция",
+              "paragraphs": [
+                "В июне 2003 года Siemens объявила, что в следующем поколении телефонов будет использовать микросхемы Infineon семейства S-GOLD. Рик Дингл, отвечавший в Siemens Mobile за разработку платформ, объяснил выгоду такого решения. Конструкторы недорогих аппаратов с GPRS и создатели старших моделей с поддержкой EDGE могли опереться на общую архитектуру.",
+                "На примере одной из микросхем хорошо видно, сколько общего у телефонного звонка и игры. В S-GOLDlite с индексом PMB8875 за работу модема и запуск приложений отвечал один и тот же процессор ARM926. Он же умел ускорять исполнение кода Java. В 2005 году аналитик Semiconductor Insights нашёл эту микросхему внутри Siemens C65."
+              ]
+            },
+            "es": {
+              "heading": "Un diseño en común",
+              "paragraphs": [
+                "En junio de 2003, Siemens anunció que usaría chips de la familia S-GOLD de Infineon en su próxima generación de teléfonos. Rick Dingle, responsable del desarrollo de plataformas de Siemens Mobile, explicó la ventaja. Los equipos que diseñaban teléfonos económicos con GPRS y los que trabajaban en modelos de gama alta con EDGE podrían partir de una misma arquitectura.",
+                "Un chip ilustra cuánto tenían en común una llamada y una partida. En el S-GOLDlite PMB8875 un único procesador ARM926 se ocupaba tanto del módem como de las aplicaciones. Incorporaba un acelerador para código Java. En 2005 un analista de Semiconductor Insights identificó ese chip en el interior de un Siemens C65."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um projeto em comum",
+              "paragraphs": [
+                "Em junho de 2003, a Siemens anunciou que usaria chips da família S-GOLD da Infineon na geração seguinte de celulares. Rick Dingle, responsável pelo desenvolvimento de plataformas na Siemens Mobile, explicou a vantagem. As equipes que projetavam aparelhos econômicos com GPRS e as que desenvolviam modelos de ponta com EDGE poderiam partir da mesma arquitetura.",
+                "Um dos chips mostra quanto uma ligação telefônica e uma partida tinham em comum. No S-GOLDlite PMB8875, o mesmo processador ARM926 cuidava do modem e dos aplicativos. Ele ainda acelerava a execução de código Java. Em 2005, um analista da Semiconductor Insights identificou esse chip dentro de um Siemens C65."
+              ]
+            },
+            "fr": {
+              "heading": "Une conception commune",
+              "paragraphs": [
+                "En juin 2003, Siemens annonce que sa prochaine génération de téléphones adoptera les puces de la famille S-GOLD d’Infineon. Rick Dingle, responsable du développement des plateformes chez Siemens Mobile, en explique l’intérêt. Les équipes chargées des modèles GPRS bon marché et celles qui concevaient les téléphones EDGE haut de gamme allaient pouvoir travailler sur une architecture commune.",
+                "Une puce illustre tout ce que pouvaient avoir en commun une partie de jeu et un appel téléphonique. Dans la S-GOLDlite PMB8875, le même processeur ARM926 gérait le modem et les applications. Il accélérait aussi l’exécution du code Java. En 2005, un analyste de Semiconductor Insights a identifié cette puce dans un Siemens C65."
+              ]
+            },
+            "de": {
+              "heading": "Ein gemeinsamer Bauplan",
+              "paragraphs": [
+                "Im Juni 2003 kündigte Siemens an, in der nächsten Handygeneration Chips aus Infineons S-GOLD-Familie einzusetzen. Rick Dingle, bei Siemens Mobile für die Plattformentwicklung zuständig, erklärte den Vorteil. Für preisgünstige GPRS-Handys und aufwendige Spitzenmodelle mit EDGE konnten die Entwicklerteams auf dieselbe Architektur zurückgreifen.",
+                "Wie viel ein Telefonat und eine Spielrunde gemeinsam hatten, zeigt der S-GOLDlite PMB8875. Ein einziger ARM926-Prozessor kümmerte sich um das Modem und die Anwendungen. Zudem konnte er die Ausführung von Java-Code beschleunigen. 2005 fand ein Analyst von Semiconductor Insights diesen Chip in einem Siemens C65."
+              ]
+            },
+            "ja": {
+              "heading": "設計の出発点は同じ",
+              "paragraphs": [
+                "2003年6月、シーメンスは次世代の携帯電話にインフィニオンのS-GOLDシリーズを採用すると発表した。シーメンス・モバイルでプラットフォームの開発を統括していたリック・ディングルによると、安価なGPRS対応機と上位のEDGE対応機を手がけるチームが共通の基本設計を使えることが利点だった。",
+                "通話とゲームにどれほど共通の仕組みがあったかは、チップの一つ、S-GOLDlite PMB8875を見ると分かる。モデムの制御とアプリの実行を1基のARM926プロセッサーがこなす。Javaのコードを高速に実行する仕組みまで備えていた。2005年、セミコンダクター・インサイツの調査員がシーメンスC65の中にこのチップを見つけた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "共同的设计基础",
+              "paragraphs": [
+                "2003 年 6 月，西门子宣布下一代手机将采用英飞凌的 S-GOLD 系列芯片。时任西门子移动平台研发负责人的里克·丁格尔解释了其中的好处。开发平价 GPRS 手机和高端 EDGE 机型的团队可以共用一套架构。",
+                "打电话和玩游戏能共用多少硬件？看看其中一款芯片 S-GOLDlite PMB8875 就能明白。管理调制解调器和运行应用程序的任务由同一颗 ARM926 处理器承担，它还内置了加速执行 Java 代码的功能。2005 年，Semiconductor Insights 的分析师在一部西门子 C65 里找到了这款芯片。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7
+            ],
+            [
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A family album",
+              "paragraphs": [
+                "The name PMB887x comes up again in the work of enthusiasts recreating the hardware of phones built around two chips, the PMB8875 and PMB8876. In their emulator the C65, S65 and CX70 all belong to the SGL group. Each gets its own entry.",
+                "On the CX70 animated characters appeared even outside the games. Leave the keypad unlocked and the phone idle for just over a minute and Phone Pilot might explain how to send a picture message. Igor Nemtsev liked the animation in AMF Xtreme Bowling and Siemens 3D Rally. He found it hard to steer with such small keys."
+              ]
+            },
+            "ru": {
+              "heading": "Семейный альбом",
+              "paragraphs": [
+                "Обозначение PMB887x взяли на вооружение энтузиасты, которые воссоздают в эмуляторе устройство телефонов на двух микросхемах этой серии, PMB8875 и PMB8876. Аппараты C65, S65 и CX70 в их списке относятся к одной группе SGL. На каждую модель отведена отдельная строка.",
+                "На CX70 с объёмной анимацией знакомились ещё до запуска игр. Стоило чуть больше минуты не трогать телефон с разблокированной клавиатурой, как помощник Phone Pilot принимался объяснять, например, как отправить MMS. Обозревателю Игорю Немцеву понравилась анимация в AMF Xtreme Bowling и Siemens 3D Rally. Вот только на маленьких клавишах было трудно рулить."
+              ]
+            },
+            "es": {
+              "heading": "Álbum de familia",
+              "paragraphs": [
+                "La denominación PMB887x reaparece en el trabajo de un grupo de aficionados que recrea el funcionamiento de los teléfonos equipados con el PMB8875 o el PMB8876. En su emulador, el C65, el S65 y el CX70 pertenecen al grupo SGL. Cada uno tiene su propia entrada.",
+                "En el CX70 aparecían personajes animados incluso fuera de los juegos. Si el teléfono pasaba algo más de un minuto sin actividad y con el teclado desbloqueado, el asistente Phone Pilot podía explicar cómo enviar un mensaje multimedia. A Ígor Némtsev le gustó la animación de AMF Xtreme Bowling y Siemens 3D Rally, aunque le costaba conducir con unas teclas tan pequeñas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Álbum de família",
+              "paragraphs": [
+                "O nome PMB887x reaparece no trabalho de um grupo de entusiastas que recria o funcionamento de celulares com o chip PMB8875 ou PMB8876. No emulador do grupo, os modelos C65, S65 e CX70 pertencem à família SGL. Cada aparelho ocupa uma linha na lista.",
+                "No CX70 apareciam personagens animados até fora dos jogos. Bastava deixar o telefone parado por pouco mais de um minuto com o teclado desbloqueado e o assistente Phone Pilot podia explicar como enviar uma mensagem multimídia. Igor Nemtsev gostou da animação em AMF Xtreme Bowling e Siemens 3D Rally, embora fosse difícil dirigir com teclas tão pequenas."
+              ]
+            },
+            "fr": {
+              "heading": "Album de famille",
+              "paragraphs": [
+                "On retrouve le nom PMB887x chez des passionnés qui reproduisent le fonctionnement des téléphones équipés de la puce PMB8875 ou de la PMB8876. Dans leur émulateur, les C65, S65 et CX70 appartiennent tous au groupe SGL. À chacun sa ligne dans la liste.",
+                "Sur le CX70, les personnages animés s’invitaient jusque dans les temps morts. Il suffisait de laisser le téléphone au repos un peu plus d’une minute, clavier déverrouillé, pour que l’assistant Phone Pilot explique par exemple comment envoyer un MMS. Igor Nemtsev a apprécié les animations d’AMF Xtreme Bowling et de Siemens 3D Rally. Il trouvait toutefois difficile de piloter avec de si petites touches."
+              ]
+            },
+            "de": {
+              "heading": "Familienalbum",
+              "paragraphs": [
+                "Der Name PMB887x begegnet uns bei einer Gruppe von Enthusiasten wieder, die die Hardware von Handys mit den Chips PMB8875 und PMB8876 nachbildet. In ihrem Emulator gehören C65, S65 und CX70 zur Gruppe SGL. Jedes Modell hat einen eigenen Eintrag.",
+                "Auf dem CX70 traten animierte Figuren auch außerhalb der Spiele auf. Ließ man das Handy bei ausgeschalteter Tastensperre etwas länger als eine Minute liegen, erklärte der Assistent Phone Pilot etwa den MMS-Versand. Dem Tester Igor Nemzew gefielen die Animationen in AMF Xtreme Bowling und Siemens 3D Rally. Mit den winzigen Tasten fiel ihm das Lenken allerdings schwer."
+              ]
+            },
+            "ja": {
+              "heading": "一族のアルバム",
+              "paragraphs": [
+                "PMB8875またはPMB8876を搭載した携帯電話のハードウェアを再現する愛好家たちが使っているのが、PMB887xという呼び名だ。彼らのエミュレーターの対応機種一覧にはC65、S65、CX70がSGLのグループに1機種ずつ並んでいる。",
+                "CX70ではゲームの外でもキャラクターが動き出した。キーロックをかけずに1分余り放っておくと、案内役のPhone PilotがMMSの送り方などを教えてくれた。イーゴリ・ネムツェフ記者は『AMF Xtreme Bowling』と『Siemens 3D Rally』のアニメーションを気に入った。ただ、小さなキーでハンドルを切るのは難しかったそうだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "家族相册",
+              "paragraphs": [
+                "一群爱好者着手模拟搭载 PMB8875 或 PMB8876 芯片的手机硬件，他们用了 PMB887x 这个统称。在模拟器的机型列表里，C65、S65 和 CX70 同属 SGL 一组，各占一行。",
+                "在 CX70 上，哪怕没进游戏，屏幕上的角色也会动起来。只要不锁键盘，把手机搁上一分多钟，Phone Pilot 小助手就可能跑来讲解如何发送彩信。评测者伊戈尔·涅姆采夫很喜欢《AMF Xtreme Bowling》和《Siemens 3D Rally》的动画，只是觉得用那么小的按键控制方向有点难。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Room for another race",
+              "paragraphs": [
+                "The games on the S65 were Java programs. Of the three that turned up in all the reviews, Worms won especially warm recommendations from both Melnichuk and Mobile-review’s Eldar Murtazin. Some Java applications took up to a minute to load in Murtazin’s test.",
+                "Owners could remove programs and use Download Assistant to add fresh ones. The phone sorted them into two folders. Games got one to themselves. In Applications the Survival Dictionary offered travellers useful phrases in five languages, starting from English."
+              ]
+            },
+            "ru": {
+              "heading": "Ещё одни гонки",
+              "paragraphs": [
+                "На S65 предустановленные игры были написаны на Java. Из трёх игр, которые встретились всем обозревателям, особенно тёплые отзывы и у Мельничука, и у Эльдара Муртазина из Mobile-review заслужила Worms. Порой запуска программы на Java приходилось ждать до минуты, заметил Муртазин.",
+                "Владелец мог удалять программы и загружать новые с помощью мастера Download Assistant. Телефон сам раскладывал их по двум папкам. Играм полагалась отдельная папка Games. А в соседней Applications путешественников ждал разговорник Survival Dictionary с переводом английских фраз на пять языков."
+              ]
+            },
+            "es": {
+              "heading": "Sitio para otra carrera",
+              "paragraphs": [
+                "Los juegos que traía el S65 estaban escritos en Java. De los tres que aparecían en todas las reseñas, Worms recibió elogios tanto de Melnichuk como de Eldar Murtazin, de Mobile-review. En las pruebas de Murtazin, algunas aplicaciones de Java tardaron hasta un minuto en abrirse.",
+                "El dueño podía eliminar programas y añadir otros con Download Assistant. El teléfono los distribuía entre dos carpetas. Los juegos tenían una para ellos solos. En la de aplicaciones, Survival Dictionary ofrecía a los viajeros frases útiles en inglés con traducción a cinco idiomas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Espaço para outra corrida",
+              "paragraphs": [
+                "Os jogos que acompanhavam o S65 eram escritos em Java. Dos três que apareciam em todas as análises, Worms recebeu elogios tanto de Melnichuk quanto de Eldar Murtazin, do Mobile-review. Durante os testes de Murtazin, alguns aplicativos Java levaram até um minuto para abrir.",
+                "O dono podia apagar programas e baixar outros com o Download Assistant. O telefone os distribuía em duas pastas. Os jogos tinham uma só para eles. Na pasta de aplicativos, o Survival Dictionary oferecia a viajantes uma seleção de frases úteis em inglês com tradução para cinco idiomas."
+              ]
+            },
+            "fr": {
+              "heading": "De la place pour une course de plus",
+              "paragraphs": [
+                "Les jeux livrés avec le S65 étaient écrits en Java. Parmi les trois titres communs à tous les essais, Worms a séduit aussi bien Melnitchouk qu’Eldar Mourtazine de Mobile-review. Lors des essais de ce dernier, certaines applications Java ont mis jusqu’à une minute à démarrer.",
+                "On pouvait supprimer des programmes et en ajouter avec Download Assistant. Le téléphone les répartissait dans deux dossiers. Les jeux avaient le leur. Dans le dossier des applications, le guide de conversation Survival Dictionary proposait aux voyageurs des expressions utiles en anglais traduites dans cinq langues."
+              ]
+            },
+            "de": {
+              "heading": "Platz für ein weiteres Rennen",
+              "paragraphs": [
+                "Die mitgelieferten Spiele auf dem S65 waren in Java geschrieben. Von den drei Titeln, die in allen Tests auftauchten, erhielt Worms besonders viel Lob von Melnitschuk und Eldar Murtasin von Mobile-review. Im Test von Murtasin ließen sich manche Java-Anwendungen beim Start bis zu einer Minute Zeit.",
+                "Die Besitzer konnten Programme löschen und über den Download-Assistenten neue hinzufügen. Das Handy verteilte sie auf zwei Ordner. Für die Spiele gab es einen eigenen. Bei den Anwendungen wartete das Survival Dictionary auf Reisende, ein Sprachführer mit nützlichen englischen Wendungen in fünf Übersetzungen."
+              ]
+            },
+            "ja": {
+              "heading": "レースをもう1本",
+              "paragraphs": [
+                "S65に入っていたのはJavaで書かれたゲームだった。どのレビューにも登場した3本のうち、メリニチュクもMobile-reviewのエルダル・ムルタジンも特に勧めていたのが『Worms』だ。ムルタジンのテストでは、起動に1分近くかかるJavaアプリもあった。",
+                "プログラムは削除でき、新しいものはDownload Assistantで追加できた。端末が自動で2つのフォルダーに振り分けてくれる。ゲームは専用のフォルダーへ。アプリのフォルダーには、旅行で役立つ英語の表現を5か国語に訳した会話集『Survival Dictionary』もあった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "再添一场比赛",
+              "paragraphs": [
+                "S65 预装的游戏都是用 Java 编写的。三款在各篇评测里都出现过的游戏当中，梅利尼丘克和 Mobile-review 的埃尔达尔·穆尔塔津尤其推荐《Worms》。穆尔塔津在测试中发现，有些 Java 应用启动起来要等上整整一分钟。",
+                "机主可以删除程序，也可以用 Download Assistant 下载新的程序。手机会自动把它们分到两个文件夹里。游戏独占一个。应用文件夹里则有一本旅行会话手册《Survival Dictionary》，把常用英语短句翻译成了五种语言。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              9,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The business phone",
+              "paragraphs": [
+                "When the S65 reached German shops in August 2004, Siemens recommended a price of €489. A Hamburg shop was already asking €380 without a contract. Business customers got email and the first megapixel camera in a Siemens phone.",
+                "The screen took up so much space that reaching the bottom keys with one hand was a stretch. Melnichuk found that shifting his grip down made the phone top-heavy. Raised dots marked the soft keys on either side of the joystick."
+              ]
+            },
+            "ru": {
+              "heading": "Для делового человека",
+              "paragraphs": [
+                "В августе 2004 года S65 появился в немецких магазинах. При рекомендованной цене в 489 евро один из магазинов Гамбурга уже продавал его за 380 евро без контракта. Деловым покупателям предлагали электронную почту и первую в телефонах Siemens мегапиксельную камеру.",
+                "Экран занимал так много места, что до нижних кнопок было трудно дотянуться одной рукой. Мельничук заметил, что если перехватить телефон пониже, верхняя часть начинает перевешивать. Две клавиши по бокам джойстика можно было нащупать по выпуклым точкам."
+              ]
+            },
+            "es": {
+              "heading": "Para gente de negocios",
+              "paragraphs": [
+                "Cuando el S65 llegó a las tiendas alemanas en agosto de 2004, Siemens recomendaba un precio de 489 euros. Una tienda de Hamburgo ya lo vendía por 380 sin contrato. Para el público empresarial traía correo electrónico y la primera cámara de más de un megapíxel en un teléfono Siemens.",
+                "La pantalla ocupaba tanto espacio que costaba alcanzar las teclas inferiores con una mano. Melnichuk observó que si lo sujetaba más abajo, el peso de la parte superior desequilibraba el teléfono. Gracias a unos puntos en relieve se podían localizar al tacto las teclas situadas a ambos lados de la palanca."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Para quem viajava a trabalho",
+              "paragraphs": [
+                "Quando o S65 chegou às lojas alemãs em agosto de 2004, o preço sugerido pela Siemens era de 489 euros. Uma loja em Hamburgo já vendia o aparelho por 380 euros sem contrato. Para o público empresarial, o celular trazia e-mail e a primeira câmera de mais de um megapixel em um telefone Siemens.",
+                "A tela ocupava tanto espaço que era difícil alcançar as últimas teclas com uma só mão. Melnichuk percebeu que, ao segurar o telefone mais embaixo, o peso da parte superior desequilibrava o aparelho. Pontos em relevo ajudavam a encontrar pelo tato as teclas de cada lado do joystick."
+              ]
+            },
+            "fr": {
+              "heading": "Pour la clientèle d’affaires",
+              "paragraphs": [
+                "En août 2004, quand le S65 est arrivé dans les magasins allemands, Siemens conseillait un prix de 489 euros. Une boutique de Hambourg le proposait déjà à 380 euros sans abonnement. La clientèle professionnelle découvrait la messagerie électronique et le premier capteur photo mégapixel sur un téléphone Siemens.",
+                "L’écran occupait tant de place qu’on peinait à atteindre les touches du bas d’une main. Melnitchouk a remarqué qu’en tenant le téléphone plus bas, le poids de la partie supérieure le déséquilibrait. Des points en relief permettaient de repérer au toucher les deux touches de part et d’autre du mini-joystick."
+              ]
+            },
+            "de": {
+              "heading": "Für Geschäftsleute",
+              "paragraphs": [
+                "Als das S65 im August 2004 in die deutschen Läden kam, lag die Preisempfehlung von Siemens bei 489 Euro. Ein Hamburger Händler bot es bereits für 380 Euro ohne Vertrag an. Geschäftskunden bekamen ein E-Mail-Programm und die erste Megapixelkamera in einem Siemens-Handy.",
+                "Das Display nahm so viel Platz ein, dass die unteren Tasten mit einer Hand schwer zu erreichen waren. Griff Melnitschuk weiter unten zu, bekam das Gerät oben Übergewicht. Die beiden Tasten links und rechts vom Joystick ließen sich an erhabenen Punkten ertasten."
+              ]
+            },
+            "ja": {
+              "heading": "ビジネス向けの1台",
+              "paragraphs": [
+                "2004年8月、ドイツでS65の販売が始まった。メーカー希望小売価格は489ユーロ。ハンブルクのある店では早くも回線契約なしで380ユーロの値をつけていた。仕事で使う人に向けてメール機能を用意し、シーメンスの携帯電話で初めてメガピクセルカメラを搭載した。",
+                "画面が大きな面積を占める分、片手では下のキーまで指が届きにくかった。メリニチュクが本体の下のほうを持ってみると、今度は上が重くて安定しない。ジョイスティックの両脇にあるキーは、表面の小さな突起を指で探れた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "商务人士的选择",
+              "paragraphs": [
+                "2004 年 8 月，S65 在德国上市，西门子的建议零售价是 489 欧元。汉堡一家商店已经开出了 380 欧元的裸机价。面向商务用户的 S65 提供电子邮件功能，还配备了西门子手机上的首款百万像素摄像头。",
+                "屏幕占的地方很大，单手操作很难够到底下的按键。梅利尼丘克试着把手往下挪，手机又变得头重脚轻。摇杆两侧的按键有几个凸起的小点，手指一摸就能找到。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A shortcut to the camera",
+              "paragraphs": [
+                "Push the joystick to the left to use the camera or right to open the inbox. Press straight down to bring up nine menu icons in three rows on the 132 × 176 pixel screen.",
+                "Behind a flap at the bottom sat a tiny 32 MB RS-MMC card for photos and video. A supplied adapter made it the size of a standard MMC card for use with a computer. On the phone the whole card appeared as one more folder."
+              ]
+            },
+            "ru": {
+              "heading": "Короткий путь к камере",
+              "paragraphs": [
+                "Отклоняешь джойстик влево, и включается камера. Вправо открывается папка входящих. Нажимаешь на него, и на экране в 132 на 176 точек появляются девять значков меню в три ряда.",
+                "За откидной защёлкой на нижнем торце пряталась крошечная карточка RS-MMC на 32 МБ для фотографий и видео. В комплекте был переходник, с которым она приобретала размер обычной MMC для чтения на компьютере. На телефоне вся карточка выглядела как ещё одна папка."
+              ]
+            },
+            "es": {
+              "heading": "Un atajo para la cámara",
+              "paragraphs": [
+                "Al inclinar la palanca hacia la izquierda se activaba la cámara. Hacia la derecha se abría la bandeja de entrada. Al presionarla, los nueve iconos del menú aparecían en tres filas en la pantalla de 132 × 176 píxeles.",
+                "Bajo una tapa en el borde inferior se escondía una diminuta tarjeta RS-MMC de 32 MB para fotos y videos. Con el adaptador incluido alcanzaba el tamaño de una MMC normal para poder leerla en la computadora. En el teléfono aparecía como una carpeta más."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Atalho para a câmera",
+              "paragraphs": [
+                "Bastava inclinar o joystick para a esquerda para ligar a câmera ou para a direita para abrir a caixa de entrada. Ao pressioná-lo, surgiam os nove ícones do menu em três fileiras na tela de 132 × 176 pixels.",
+                "Sob uma tampa na parte de baixo ficava um minúsculo cartão RS-MMC de 32 MB para fotos e vídeos. Um adaptador incluído na caixa dava a ele o tamanho de um cartão MMC comum para leitura no computador. No telefone, o cartão inteiro aparecia como mais uma pasta."
+              ]
+            },
+            "fr": {
+              "heading": "Un raccourci pour la photo",
+              "paragraphs": [
+                "Pousser le joystick vers la gauche activait l’appareil photo. Vers la droite, on ouvrait la boîte de réception. Une pression au centre faisait apparaître les neuf icônes du menu sur trois rangées à l’écran de 132 × 176 pixels.",
+                "Un volet sur la tranche inférieure cachait une minuscule carte RS-MMC de 32 Mo pour les photos et les vidéos. L’adaptateur fourni lui donnait les dimensions d’une carte MMC classique pour la lire sur ordinateur. Sur le téléphone, la carte entière apparaissait comme un dossier de plus."
+              ]
+            },
+            "de": {
+              "heading": "Direkt zur Kamera",
+              "paragraphs": [
+                "Ein Schubs am Joystick nach links schaltete die Kamera ein, nach rechts öffnete sich der Posteingang. Beim Druck auf die Mitte erschienen auf dem 132 × 176 Pixel großen Display neun Menüsymbole in drei Reihen.",
+                "Hinter einer Klappe an der Unterkante steckte eine winzige RS-MMC-Karte mit 32 MB für Fotos und Videos. Mit dem beiliegenden Adapter bekam sie für den Kartenleser am Computer das Format einer gewöhnlichen MMC. Auf dem Handy erschien die ganze Karte als ein weiterer Ordner."
+              ]
+            },
+            "ja": {
+              "heading": "カメラをすぐに起動",
+              "paragraphs": [
+                "ジョイスティックを左に倒せばカメラが起動し、右に倒せば受信箱が開いた。真ん中を押し込むと132×176画素の画面に9個のメニューアイコンが3段に並んだ。",
+                "底面のふたの奥には、写真や動画を保存する小さな32MBのRS-MMCカードが収まっていた。付属のアダプターに差せば、通常のMMCカードと同じサイズになってパソコンで読み取れる。携帯電話の画面ではカード全体が一つのフォルダーとして表示された。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "拍照的捷径",
+              "paragraphs": [
+                "摇杆往左一推就能开启摄像头，往右推则打开收件箱。按下摇杆，132 × 176 像素的屏幕上就会出现九个菜单图标，排成三行。",
+                "打开机身底部的小盖板，里面有一张小巧的 32 MB RS-MMC 存储卡，用来保存照片和视频。装上随附的转接器，它就跟普通 MMC 卡一样大，方便在电脑上读取。在手机上，整张卡显示为一个文件夹。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "wp7",
@@ -12446,56 +12922,563 @@
     },
     {
       "id": "motoezx",
-      "device": "Motorola MotoEZX",
-      "year": "2003",
+      "device": "Motorola ROKR E6",
+      "year": "2006",
       "maker": "Motorola",
       "country": "US",
       "image": "design-concepts/platform-stickers/motoezx.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.openembedded.org/wiki/MotorolaEzx",
+        "https://tech.sina.com.cn/mobile/n/2006-12-05/13271272444.shtml",
+        "https://tech.sina.com.cn/mobile/n/2006-12-05/13271272427.shtml",
         "https://www.mvista.com/en/about_press/detail/motorola-phones-run-montavista-linux",
-        "https://github.com/EXL/2048/tree/master/2048-EZX",
-        "https://github.com/EXL/NXEngine"
+        "https://www.openembedded.org/wiki/MotorolaEzx",
+        "https://tech.sina.com.cn/mobile/n/2006-11-28/09211259799.shtml",
+        "https://github.com/EXL/2048/commit/331bef37f24df8424ff6c44072cb41c7528c4252",
+        "https://github.com/EXL/2048/blob/242803ee283ccf312d538c902d74bb17e711cfa6/2048-EZX/ReadMe.md",
+        "https://github.com/EXL/2048/blob/242803ee283ccf312d538c902d74bb17e711cfa6/2048-EZX/2048-EZX.cpp",
+        "https://github.com/EXL/2048/blob/242803ee283ccf312d538c902d74bb17e711cfa6/src/2048.c",
+        "https://tech.sina.com.cn/mobile/n/2006-12-05/13271272428.shtml",
+        "https://tech.sina.com.cn/mobile/n/2006-12-05/13271272434.shtml",
+        "https://tech.sina.com.cn/mobile/n/2006-12-05/13271272424.shtml"
       ],
       "specs": {
-        "display": "240 × 320 touchscreen",
-        "media": "MPKG / PKG"
+        "display": "2.4″ · 240 × 320 px",
+        "software": "Linux",
+        "media": "SD",
+        "input": "Touchscreen"
       },
       "copy": {
         "ru": {
-          "headline": "Linux под кончиком стилуса",
-          "article": "Motorola начала продавать Linux-смартфоны в 2003 году, когда Android ещё не существовал как массовая мобильная система. К семейству EZX относились сенсорные аппараты A780 и E680, на которых энтузиасты искали способы запускать программы за пределами заводского каталога. Нативные проекты на SDL могли использовать экран и органы управления телефона. Даже годы спустя для EZX продолжали появляться порты, например движок игры Cave Story — NXEngine, продлевавший жизнь этим необычным карманным Linux-компьютерам."
+          "headline": "Не хватало двух кнопок",
+          "article": "Когда в 2006 году китайский обозреватель Чэнь Хуань взял в руки Motorola ROKR E6, на телефоне было четыре игры. Вставил карточку SD из коробки, и игр стало больше двадцати. А вот двух кнопок над экраном, знакомых по старому E680, больше не было. В игре их заменили прикосновения к экрану. Ощущения, по словам Чэня, были совсем другие."
         },
         "en": {
-          "headline": "Linux under the stylus",
-          "article": "Motorola began selling Linux smartphones in 2003, before Android existed as a consumer operating system. The EZX family included touch-oriented devices such as the A780 and E680, and enthusiasts explored ways to run software outside the manufacturer's original catalogue. Native SDL projects could take advantage of the display and controls. Even years later, developers were still targeting EZX with ports such as the Cave Story engine NXEngine, prolonging the life of these unusual pocket Linux computers."
+          "headline": "Two buttons short",
+          "article": "The Motorola ROKR E6 came with four games when Chen Huan tried it in China in 2006. Inserting the SD card from the box brought the count to more than twenty. Yet Chen missed something from the older E680. Two buttons above the screen had disappeared. On the E6 a player could tap the screen in their place. It felt quite different."
         },
         "es": {
-          "headline": "Linux a punta de lápiz",
-          "article": "Motorola comenzó a vender teléfonos inteligentes Linux en 2003, antes de que Android existiera como sistema operativo para consumidores. La familia EZX incluía dispositivos orientados al tacto como el A780 y el E680, y los entusiastas exploraron formas de ejecutar software fuera del catálogo original del fabricante. Los proyectos nativos de SDL podían aprovechar la pantalla y los controles. Incluso años después, los desarrolladores todavía estaban apuntando a EZX con ports como el motor Cave Story NXEngine, prolongando la vida de estos inusuales ordenadores de bolsillo Linux."
+          "headline": "Faltaban dos botones",
+          "article": "Cuando el periodista chino Chen Huan probó el Motorola ROKR E6 en 2006, encontró cuatro juegos en el teléfono. Al introducir la tarjeta SD que venía en la caja, la cifra superó los veinte. Aun así, Chen echó de menos los dos botones que tenía el antiguo E680 encima de la pantalla. El E6 permitía sustituirlos por toques en la pantalla, pero la sensación era muy distinta."
         },
         "pt-BR": {
-          "headline": "Linux na ponta da caneta",
-          "article": "A Motorola começou a vender smartphones Linux em 2003, antes do Android existir como um sistema operacional de consumo. A família EZX incluía dispositivos orientados para o toque, como o A780 e o E680, e entusiastas exploraram maneiras de executar software fora do catálogo original do fabricante. Projetos nativos da SDL poderiam aproveitar a tela e os controles. Mesmo anos depois, os desenvolvedores ainda estavam visando o EZX com portas como o mecanismo Cave Story NXEngine, prolongando a vida desses computadores Linux de bolso incomuns."
+          "headline": "Faltavam dois botões",
+          "article": "Quando o jornalista chinês Chen Huan testou o Motorola ROKR E6 em 2006, encontrou quatro jogos no celular. Bastou inserir o cartão SD que veio na caixa para passar de vinte. Ainda assim, Chen sentiu falta dos dois botões que ficavam acima da tela no antigo E680. No E6 dava para tocar na tela no lugar deles. A sensação era bem diferente."
         },
         "fr": {
-          "headline": "Linux au stylet",
-          "article": "Motorola a commencé à vendre des smartphones Linux en 2003, avant qu'Android n'existe en tant que système d'exploitation grand public. La famille EZX comprenait des appareils tactiles tels que l'A780 et l'E680, et les passionnés ont exploré des moyens d'exécuter des logiciels en dehors du catalogue original du fabricant. Les projets SDL natifs pouvaient tirer parti de l'affichage et des commandes. Même des années plus tard, les développeurs ciblent toujours EZX avec des portages tels que le moteur Cave Story NXEngine, prolongeant la vie de ces ordinateurs Linux de poche inhabituels."
+          "headline": "Deux boutons en moins",
+          "article": "Quand le journaliste chinois Chen Huan a essayé le Motorola ROKR E6 en 2006, il a trouvé quatre jeux dans le téléphone. Une fois la carte SD fournie en place, il y en avait plus de vingt. Mais les deux boutons au-dessus de l’écran de l’ancien E680 lui manquaient. Sur l’E6, on pouvait toucher l’écran à la place. La sensation était bien différente."
         },
         "de": {
-          "headline": "Linux unter dem Eingabestift",
-          "article": "Motorola begann 2003 mit dem Verkauf von Linux-Smartphones, bevor Android als Verbraucherbetriebssystem existierte. Die EZX-Familie umfasste touchorientierte Geräte wie das A780 und das E680, und Enthusiasten erforschten Möglichkeiten, Software außerhalb des ursprünglichen Katalogs des Herstellers auszuführen. Native SDL-Projekte konnten das Display und die Bedienelemente nutzen. Selbst Jahre später zielten Entwickler immer noch auf EZX mit Portierungen wie der Cave Story-Engine NXEngine ab, um die Lebensdauer dieser ungewöhnlichen Linux-Taschencomputer zu verlängern."
+          "headline": "Zwei Tasten zu wenig",
+          "article": "Als der chinesische Journalist Chen Huan 2006 das Motorola ROKR E6 testete, fand er vier Spiele auf dem Handy. Mit der beiliegenden SD-Karte waren es auf einmal über zwanzig. Trotzdem vermisste Chen die beiden Tasten über dem Display des älteren E680. Beim E6 konnte man an ihrer Stelle auf den Bildschirm tippen. Das fühlte sich für ihn ganz anders an."
         },
         "ja": {
-          "headline": "スタイラスで操るLinux",
-          "article": "Androidが消費者向けのオペレーティングシステムとして存在する前の2003年にモトローラはLinuxスマートフォンを販売し始めた。EZXファミリーにはA780やE680のようなタッチ指向デバイスが含まれており、エンジニアはメーカーのオリジナルカタログ以外のソフトウェアを実行する方法を探求した。ネイティブのSDLプロジェクトはディスプレイとコントロールを利用できた。数年後にも、開発者はまだEZXを標的として、Cave StoryエンジンNXEngineのようなポートを提供し、これらの珍しいポケットLinuxコンピュータの寿命を延ばした。"
+          "headline": "足りない2つのボタン",
+          "article": "2006年、中国の記者、陳歓がモトローラのROKR E6を試したとき、端末にはゲームが4本入っていた。箱に同梱されていたSDカードを差すと、一気に20本を超えた。それでも惜しかったのは旧機種E680の画面の上に付いていた2つのボタンだ。E6では代わりに画面をタップできたが、指に伝わる感触はまるで違った。"
         },
         "zh-CN": {
-          "headline": "笔尖下的 Linux",
-          "article": "在 Android 作为消费者操作系统存在之前,摩托罗拉在 2003 年开始销售 Linux 智能手机。 EZX 系列包括 A780 和 E680 等面向触摸的设备,爱好者们探索了在制造商原始目录之外运行软件的方法。 本地 SDL 项目可以利用显示和控制功能。 即使在几年后,开发者仍然针对 EZX 进行移植,例如 Cave Story 引擎 NXEngine,从而延长了这些不寻常的袖珍 Linux 计算机的使用寿命。"
+          "headline": "少了两颗按键",
+          "article": "2006 年，陈欢评测摩托罗拉 ROKR E6 时，在手机里找到了四款游戏。插上随盒附送的 SD 卡，游戏一下子多到了二十余款。可他还是惦记着老款 E680 屏幕上方的两颗按键。在 E6 上，玩游戏时可以点触屏幕来代替它们，手感却完全变了。"
         }
-      }
+      },
+      "sourceLabels": [
+        "IT.COM.CN, 新浪科技 · Linux新天王 摩托手写智能机E6详细评测(19) · 2006-12-05",
+        "IT.COM.CN, 新浪科技 · Linux新天王 摩托手写智能机E6详细评测(2) · 2006-12-05",
+        "Motorola PCS · Motorola Phones run MontaVista Linux · 2004-12-18",
+        "OpenEZX · MotorolaEzx",
+        "IT168.com, 新浪科技 · 超薄手写 MOTO智能娱乐机E6低价开卖 · 2006-11-28",
+        "EXL · [2048-EZX] Port 2048 game from 2048-MotoMAGX · 2021-05",
+        "EXL · 2048-EZX · 2022-01",
+        "EXL · 2048-EZX.cpp · 2022-01",
+        "EXL · 2048.c · 2022-01",
+        "IT.COM.CN, 新浪科技 · Linux新天王 摩托手写智能机E6详细评测(3) · 2006-12-05",
+        "IT.COM.CN, 新浪科技 · Linux新天王 摩托手写智能机E6详细评测(9) · 2006-12-05",
+        "IT.COM.CN, 新浪科技 · Linux新天王 摩托手写智能机E6详细评测 · 2006-12-05"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Four games, then over twenty",
+          "The missing keys",
+          "Motorola’s first Linux phones",
+          "The EZX family",
+          "Price in Guangzhou",
+          "From MotoMAGX to EZX",
+          "2048 photos and remote tests",
+          "Touch controls and menus",
+          "Merging the tiles",
+          "Four shortcuts",
+          "Handwriting and pinyin",
+          "The E6 and its predecessor"
+        ],
+        "ru": [
+          "От четырёх игр до двадцати с лишним",
+          "Исчезнувшие кнопки",
+          "Первые телефоны Motorola на Linux",
+          "Семейство EZX",
+          "Цена в Гуанчжоу",
+          "С MotoMAGX на EZX",
+          "Фотографии 2048 и удалённые испытания",
+          "Сенсорное управление и меню",
+          "Слияние плиток",
+          "Четыре значка быстрого доступа",
+          "Рукописный ввод и пиньинь",
+          "E6 и его предшественник"
+        ],
+        "es": [
+          "De cuatro juegos a más de veinte",
+          "Los botones que faltaban",
+          "Los primeros Motorola con Linux",
+          "La familia EZX",
+          "Precio en Cantón",
+          "De MotoMAGX a EZX",
+          "Fotos de 2048 y pruebas a distancia",
+          "Control táctil y menús",
+          "Cómo se unen las fichas",
+          "Cuatro accesos directos",
+          "Escritura manual y pinyin",
+          "El E6 y su antecesor"
+        ],
+        "pt-BR": [
+          "De quatro jogos a mais de vinte",
+          "Os botões que faltavam",
+          "Primeiros celulares Motorola com Linux",
+          "A família EZX",
+          "Preço em Guangzhou",
+          "Do MotoMAGX para o EZX",
+          "Fotos de 2048 e testes a distância",
+          "Controles por toque e menus",
+          "Como as peças se juntam",
+          "Quatro atalhos",
+          "Escrita à mão e pinyin",
+          "O E6 e seu antecessor"
+        ],
+        "fr": [
+          "De quatre jeux à plus de vingt",
+          "Les boutons disparus",
+          "Les premiers Motorola sous Linux",
+          "La famille EZX",
+          "Prix à Canton",
+          "De MotoMAGX à EZX",
+          "Photos de 2048 et essais à distance",
+          "Commandes tactiles et menus",
+          "Fusion des tuiles",
+          "Quatre raccourcis",
+          "Écriture manuscrite et pinyin",
+          "L’E6 et son prédécesseur"
+        ],
+        "de": [
+          "Von vier Spielen auf über zwanzig",
+          "Die fehlenden Tasten",
+          "Motorolas erste Linux-Handys",
+          "Die EZX-Familie",
+          "Preis in Guangzhou",
+          "Von MotoMAGX zu EZX",
+          "Fotos von 2048 und Tests aus der Ferne",
+          "Touchsteuerung und Menüs",
+          "Kacheln zusammenführen",
+          "Vier Schnellzugriffe",
+          "Handschrift und Pinyin",
+          "Das E6 und sein Vorgänger"
+        ],
+        "ja": [
+          "4本から20本以上に",
+          "消えた2つのボタン",
+          "モトローラ初期のLinux携帯",
+          "EZXシリーズ",
+          "広州の店頭価格",
+          "MotoMAGXからEZXへ",
+          "『2048』の写真と遠隔テスト",
+          "タッチ操作とメニュー",
+          "タイルの合体",
+          "4つのショートカット",
+          "手書きとピンイン",
+          "E6とその前身"
+        ],
+        "zh-CN": [
+          "从四款游戏到二十余款",
+          "消失的按键",
+          "摩托罗拉早期的 Linux 手机",
+          "EZX 家族",
+          "广州报价",
+          "从 MotoMAGX 到 EZX",
+          "《2048》照片与远程测试",
+          "触控操作和菜单",
+          "合并方块",
+          "四个快捷图标",
+          "手写和拼音",
+          "E6 与前代机型"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          12
+        ],
+        "facts": [
+          2,
+          5,
+          7,
+          10
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "One for work, one for play",
+              "paragraphs": [
+                "Motorola introduced its first Linux phone, the A760, in China in the autumn of 2003. Alongside an MP3 player it had a camera and the functions of a pocket organiser. Its successor, the A768, could open spreadsheets and presentations on the move.",
+                "Two more phones running MontaVista Linux followed. Motorola offered the A780 for business and the E680 for entertainment. Both turn up on the list of EZX phones kept by OpenEmbedded. They shipped with Linux 2.4. The OpenEZX team later worked on bringing Linux 2.6 to the family."
+              ]
+            },
+            "ru": {
+              "heading": "Один для работы, другой для развлечений",
+              "paragraphs": [
+                "Свой первый телефон на Linux компания Motorola выпустила в Китае осенью 2003 года. В модели A760 уживались проигрыватель MP3, камера и карманный органайзер. На следующем аппарате A768 уже можно было просматривать в дороге электронные таблицы и презентации.",
+                "Затем с системой MontaVista Linux вышли ещё два телефона. Деловым людям Motorola предлагала A780, любителям развлечений адресовала E680. Оба аппарата есть в списке моделей семейства EZX, который вели участники проекта OpenEmbedded. В продажу эти телефоны поступали с Linux 2.4. Позже команда OpenEZX занялась переносом на них Linux 2.6."
+              ]
+            },
+            "es": {
+              "heading": "Uno para trabajar y otro para jugar",
+              "paragraphs": [
+                "Motorola estrenó su primer teléfono con Linux, el A760, en China en el otoño de 2003. Traía un reproductor de MP3, una cámara y las funciones de una agenda electrónica. Su sucesor, el A768, permitía consultar hojas de cálculo y presentaciones durante un viaje.",
+                "Después llegaron dos teléfonos más con MontaVista Linux. Motorola ofrecía el A780 para los negocios y el E680 para el entretenimiento. Ambos figuran en la lista de teléfonos de la familia EZX que mantenía OpenEmbedded. Salieron a la venta con Linux 2.4. Más tarde el equipo de OpenEZX trabajó en adaptar Linux 2.6 a la familia."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um para trabalhar, outro para jogar",
+              "paragraphs": [
+                "A Motorola lançou o A760, seu primeiro celular com Linux, na China no segundo semestre de 2003, durante o outono local. Tinha um tocador de MP3, uma câmera e as funções de uma agenda eletrônica. No modelo seguinte, o A768, já dava para consultar planilhas e apresentações durante uma viagem.",
+                "Vieram mais dois celulares com MontaVista Linux. A Motorola oferecia o A780 para os negócios e o E680 para o entretenimento. Ambos aparecem na lista de aparelhos da família EZX mantida pelo projeto OpenEmbedded. Saíram de fábrica com Linux 2.4. Mais tarde, a equipe do OpenEZX trabalhou na adaptação do Linux 2.6 para a família."
+              ]
+            },
+            "fr": {
+              "heading": "Un pour le travail, l’autre pour les loisirs",
+              "paragraphs": [
+                "Motorola a lancé son premier téléphone sous Linux, l’A760, en Chine à l’automne 2003. Il réunissait un lecteur MP3, un appareil photo et les fonctions d’un agenda électronique. Sur son successeur, l’A768, on pouvait consulter en déplacement des feuilles de calcul et des présentations.",
+                "Deux autres téléphones sous MontaVista Linux ont suivi. Motorola destinait l’A780 à une clientèle d’affaires et l’E680 aux amateurs de divertissement. Tous deux figurent dans la liste des appareils de la famille EZX tenue par le projet OpenEmbedded. Livrés avec Linux 2.4, ils ont ensuite intéressé l’équipe d’OpenEZX qui travaillait à adapter Linux 2.6 à cette famille."
+              ]
+            },
+            "de": {
+              "heading": "Eins zum Arbeiten, eins zum Spielen",
+              "paragraphs": [
+                "Im Herbst 2003 brachte Motorola in China sein erstes Linux-Handy auf den Markt, das A760. Es bot einen MP3-Player, eine Kamera und die Funktionen eines elektronischen Terminkalenders. Auf dem Nachfolger A768 konnte man unterwegs Tabellen und Präsentationen ansehen.",
+                "Zwei weitere Handys mit MontaVista Linux folgten. Das A780 war für Geschäftsleute gedacht, beim E680 setzte Motorola auf Unterhaltung. Beide stehen auf der Liste der EZX-Geräte, die das Projekt OpenEmbedded führte. Ausgeliefert wurden die Telefone mit Linux 2.4. Später arbeitete das OpenEZX-Team daran, Linux 2.6 auf die Gerätefamilie zu bringen."
+              ]
+            },
+            "ja": {
+              "heading": "仕事用と遊び用",
+              "paragraphs": [
+                "2003年秋、モトローラは同社初のLinux携帯電話A760を中国で発売した。MP3プレーヤーやカメラに、電子手帳の機能も備えていた。後継機のA768では外出先で表計算やプレゼンテーションの資料を見ることもできた。",
+                "続いてMontaVista Linux搭載機が2台登場する。モトローラはビジネス向けにA780、娯楽向けにE680を用意した。どちらもOpenEmbeddedがまとめたEZXシリーズの機種一覧に載っている。出荷時に搭載していたのはLinux 2.4。のちにOpenEZXのチームがこのシリーズ向けにLinux 2.6の移植を進めた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一部办公，一部娱乐",
+              "paragraphs": [
+                "2003 年秋，摩托罗拉在中国推出了自家第一部 Linux 手机 A760。它集 MP3 播放器、相机和掌上记事本于一身。到了下一款 A768，出门在外也能查看电子表格和演示文稿了。",
+                "随后又来了两部搭载 MontaVista Linux 的手机。摩托罗拉将 A780 推向商务市场，E680 则主打娱乐。两款都在 OpenEmbedded 项目整理的 EZX 家族名单里。它们出厂时用的是 Linux 2.4，后来 OpenEZX 团队着手把 Linux 2.6 移植到这一系列手机上。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              6,
+              7
+            ],
+            [
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A phone at the other end of a webcam",
+              "paragraphs": [
+                "In May 2021 the developer EXL adapted a version of the number puzzle 2048 from Motorola’s MotoMAGX platform to EZX. The project’s photo album shows it running on the ROKR E6, the ROKR E2 and even the earlier E680.",
+                "The E680 belonged to a fellow enthusiast called Boxa. He set up a webcam and a computer running Windows XP. EXL could send button presses to the distant phone and watch what happened. Boxa also took the photograph of the game on his handset."
+              ]
+            },
+            "ru": {
+              "heading": "Телефон по ту сторону веб-камеры",
+              "paragraphs": [
+                "В мае 2021 года разработчик под псевдонимом EXL перенёс на EZX головоломку с числами 2048. За основу он взял свою версию для другой платформы Motorola под названием MotoMAGX. На фотографиях в альбоме проекта игру можно увидеть на экранах ROKR E6, ROKR E2 и даже старого E680.",
+                "Последний аппарат принадлежал другому энтузиасту под ником Boxa. Он подготовил для товарища компьютер с Windows XP и веб-камеру. EXL мог на расстоянии нажимать кнопки телефона и тут же видеть результат. Снимок игры на своём E680 тоже сделал Boxa."
+              ]
+            },
+            "es": {
+              "heading": "Al otro lado de la cámara web",
+              "paragraphs": [
+                "En mayo de 2021, un desarrollador conocido como EXL adaptó a EZX el rompecabezas numérico 2048 a partir de una versión para otra plataforma de Motorola, MotoMAGX. El álbum de fotos del proyecto lo muestra funcionando en los ROKR E6 y E2 e incluso en el veterano E680.",
+                "El E680 era de otro aficionado, Boxa. Preparó una cámara web y una computadora con Windows XP. Así EXL podía pulsar los botones del teléfono a distancia y ver al instante lo que sucedía. La foto del juego en su E680 también la tomó Boxa."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Do outro lado da webcam",
+              "paragraphs": [
+                "Em maio de 2021, o desenvolvedor conhecido como EXL adaptou o quebra-cabeça numérico 2048 para EZX. Partiu de uma versão para outra plataforma da Motorola, a MotoMAGX. O álbum de fotos do projeto mostra o jogo rodando nos modelos ROKR E6 e E2 e até no antigo E680.",
+                "O E680 pertencia a outro entusiasta, Boxa. Ele preparou uma webcam e um computador com Windows XP. Assim, EXL podia apertar os botões do telefone a distância e ver o resultado na hora. Boxa também tirou a foto do jogo em seu E680."
+              ]
+            },
+            "fr": {
+              "heading": "De l’autre côté de la webcam",
+              "paragraphs": [
+                "En mai 2021, le développeur connu sous le nom d’EXL a adapté le casse-tête numérique 2048 à EZX à partir d’une version conçue pour une autre plateforme Motorola, MotoMAGX. Les photos du projet montrent le jeu en action sur les ROKR E6 et E2 et même sur le vieux E680.",
+                "L’E680 appartenait à un autre passionné, Boxa. Il a installé une webcam et un ordinateur sous Windows XP. EXL pouvait ainsi actionner les touches du téléphone à distance et voir aussitôt le résultat. La photo du jeu sur l’E680 est également de Boxa."
+              ]
+            },
+            "de": {
+              "heading": "Am anderen Ende der Webcam",
+              "paragraphs": [
+                "Im Mai 2021 übertrug der Entwickler EXL das Zahlenrätsel 2048 von einer anderen Motorola-Plattform, MotoMAGX, auf EZX. Im Fotoalbum des Projekts sieht man das Spiel auf dem ROKR E6, dem ROKR E2 und sogar auf dem älteren E680 laufen.",
+                "Das E680 gehörte einem anderen Tüftler namens Boxa. Er stellte eine Webcam und einen Rechner mit Windows XP bereit. So konnte EXL aus der Ferne Tasten auf dem Handy betätigen und das Ergebnis gleich sehen. Auch das Foto vom Spiel auf seinem E680 hat Boxa gemacht."
+              ]
+            },
+            "ja": {
+              "heading": "ウェブカメラの向こうの端末",
+              "paragraphs": [
+                "2021年5月、EXLという名の開発者が数字パズル『2048』をEZXに移植した。元にしたのはモトローラの別のプラットフォーム、MotoMAGX向けの版だ。プロジェクトの写真にはROKR E6やROKR E2、それに旧機種E680で動くゲームが写っている。",
+                "E680の持ち主は仲間のBoxaだった。BoxaはウェブカメラとWindows XPのパソコンを用意した。これでEXLは離れた場所から携帯電話のボタンを押して、その結果をすぐに見ることができた。E680で動くゲームの写真もBoxaの撮影だ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "摄像头那一端的手机",
+              "paragraphs": [
+                "2021 年 5 月，网名 EXL 的开发者把数字益智游戏《2048》移植到 EZX 上，蓝本是摩托罗拉另一个平台 MotoMAGX 的版本。翻开项目相册，能看到游戏跑在 ROKR E6、ROKR E2 甚至更早的 E680 上。",
+                "那部 E680 的主人是另一位爱好者 Boxa。他架起摄像头，准备了一台运行 Windows XP 的电脑，让 EXL 能隔空按下手机按键，随即看到屏幕上的变化。游戏在这部 E680 上运行的照片也是 Boxa 拍的。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7,
+              8,
+              9
+            ],
+            [
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two tiles worth 32",
+              "paragraphs": [
+                "In one of EXL’s E6 screenshots the score stands at 16,024. Read the second column downwards and the tiles show 64, 32, 32 and 4. A move up would bring the two middle tiles together to make another 64.",
+                "There were two ways to make that move. Press up on the navigation pad or tap the middle of the top edge of the play area. Each of the four edges had its own touch zone. The menu let players save a game and even choose between square and rounded corners on the tiles."
+              ]
+            },
+            "ru": {
+              "heading": "Две плитки с числом 32",
+              "paragraphs": [
+                "На одном из снимков экрана E6, сделанных EXL, на счету уже 16 024 очка. Во втором столбце сверху вниз стоят числа 64, 32, 32 и 4. Если сделать ход вверх, две средние плитки сольются и получится ещё одна плитка с числом 64.",
+                "Такой ход можно было сделать двумя способами. Нажать вверх на навигационной клавише или коснуться середины верхнего края игрового поля. У каждой из четырёх сторон была своя зона для нажатия. В меню можно было сохранить партию и даже выбрать форму уголков у плиток, прямые или закруглённые."
+              ]
+            },
+            "es": {
+              "heading": "Dos fichas de 32",
+              "paragraphs": [
+                "En una de las capturas de pantalla del E6 que publicó EXL, el marcador llega a 16 024 puntos. En la segunda columna se leen de arriba abajo los números 64, 32, 32 y 4. Un movimiento hacia arriba uniría las dos fichas centrales para formar otro 64.",
+                "Ese movimiento se podía hacer de dos maneras. Bastaba con pulsar hacia arriba en el control de navegación o tocar el centro del borde superior del tablero. Cada lado tenía su propia zona táctil. El menú permitía guardar la partida e incluso elegir entre esquinas rectas o redondeadas para las fichas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Duas peças de 32",
+              "paragraphs": [
+                "Em uma das capturas de tela do E6 publicadas por EXL, o placar marca 16.024 pontos. Na segunda coluna, de cima para baixo, aparecem os números 64, 32, 32 e 4. Um movimento para cima juntaria as duas peças centrais e formaria outro 64.",
+                "Havia dois jeitos de fazer essa jogada. Bastava apertar para cima no direcional ou tocar no meio da borda superior do tabuleiro. Cada lado tinha sua própria área de toque. O menu permitia salvar a partida e até escolher entre cantos retos e arredondados para as peças."
+              ]
+            },
+            "fr": {
+              "heading": "Deux cases à 32",
+              "paragraphs": [
+                "Sur l’une des captures d’écran de l’E6 publiées par EXL, le compteur affiche 16 024 points. Dans la deuxième colonne, on lit de haut en bas les nombres 64, 32, 32 et 4. Un mouvement vers le haut réunirait les deux tuiles du milieu pour former un deuxième 64.",
+                "Deux gestes permettaient de jouer ce coup. On pouvait appuyer sur le haut de la commande de navigation ou toucher le milieu du bord supérieur du plateau. Chaque côté avait sa zone tactile. Le menu permettait de sauvegarder la partie et même de choisir entre des coins droits et arrondis pour les tuiles."
+              ]
+            },
+            "de": {
+              "heading": "Zweimal die 32",
+              "paragraphs": [
+                "Auf einer von EXLs Bildschirmaufnahmen vom E6 steht der Zähler bei 16.024 Punkten. In der zweiten Spalte stehen von oben nach unten die Zahlen 64, 32, 32 und 4. Ein Zug nach oben würde die beiden mittleren Kacheln zu einer weiteren 64 verschmelzen.",
+                "Für diesen Zug konnte man auf der Navigationstaste nach oben drücken oder in die Mitte des oberen Spielfeldrands tippen. Jede der vier Seiten hatte ihren eigenen berührungsempfindlichen Bereich. Im Menü ließ sich der Spielstand speichern. Sogar die Ecken der Kacheln konnte man nach Wunsch eckig lassen oder abrunden."
+              ]
+            },
+            "ja": {
+              "heading": "32のタイルが2枚",
+              "paragraphs": [
+                "EXLが公開したE6の画面の一つには16,024点のスコアが表示されている。左から2列目には上から64、32、32、4と並ぶ。ここで上に動かせば、真ん中の2枚が合体してもう1枚64ができる。",
+                "この一手には2通りの操作があった。方向キーの上を押すか、盤面の上辺の中央をタップする。四辺のそれぞれにタッチ操作を受け付ける部分があった。メニューでは途中保存ができ、タイルの角を丸くするか直角にするかまで選べた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "两块 32",
+              "paragraphs": [
+                "EXL 公布的一张 E6 截图上，分数已经达到 16,024 分。第二列从上往下依次是 64、32、32、4。下一步要是往上走，中间两块就会合成另一个 64。",
+                "这一步有两种走法。可以按导航键的上键，也可以点一下棋盘上边缘的中间位置。四条边各有一块触控区。菜单里可以保存进度，甚至还能选择方块用直角还是圆角。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              2,
+              5,
+              12
+            ],
+            [
+              2,
+              10,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Writing on the screen",
+              "paragraphs": [
+                "In November 2006 a retailer in Guangzhou was asking 3,788 yuan for the black ROKR E6. The phone was 14.5 mm thick. The stylus slid into the bottom, while the top had a standard 3.5 mm socket for headphones.",
+                "Across the top of the 2.4-inch screen sat four shortcuts for applications, contacts, messages and the dialler. In the Chinese messaging program you could write characters by hand. If a character escaped you, you could write its pronunciation in Latin letters using pinyin and pick it from a list."
+              ]
+            },
+            "ru": {
+              "heading": "Письмо на экране",
+              "paragraphs": [
+                "В ноябре 2006 года в Гуанчжоу за чёрный ROKR E6 просили 3788 юаней. В корпусе толщиной 14,5 мм снизу прятался стилус, а сверху нашлось место для обычного гнезда наушников диаметром 3,5 мм.",
+                "Вверху экрана диагональю 2,4 дюйма располагались четыре значка для вызова программ, контактов, сообщений и набора номера. В китайской версии при составлении сообщений иероглифы писали от руки. Если забыл, как пишется иероглиф, можно было тут же написать его звучание латиницей по системе пиньинь и выбрать нужный знак из списка."
+              ]
+            },
+            "es": {
+              "heading": "Escribir en la pantalla",
+              "paragraphs": [
+                "En noviembre de 2006, una tienda de Cantón pedía 3788 yuanes por el ROKR E6 negro. El teléfono tenía 14,5 mm de grosor. El lápiz se guardaba por abajo y arriba había una toma estándar de 3,5 mm para auriculares.",
+                "En la parte superior de la pantalla de 2,4 pulgadas había cuatro accesos directos para aplicaciones, contactos, mensajes y llamadas. La versión china permitía escribir caracteres a mano al redactar mensajes. Si no recordabas cómo se escribía uno, podías anotar su pronunciación en letras latinas con el sistema pinyin y elegirlo de una lista."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Escrita na tela",
+              "paragraphs": [
+                "Em novembro de 2006, uma loja em Guangzhou pedia 3.788 yuans pelo ROKR E6 preto. O telefone tinha 14,5 mm de espessura. A caneta ficava guardada na parte de baixo. Em cima havia uma entrada padrão de 3,5 mm para fones de ouvido.",
+                "No alto da tela de 2,4 polegadas ficavam quatro atalhos para aplicativos, contatos, mensagens e discador. Na versão chinesa, dava para escrever os caracteres à mão ao redigir mensagens. Se você esquecesse o traçado de um caractere, podia escrever a pronúncia em letras latinas pelo sistema pinyin e escolher o sinal em uma lista."
+              ]
+            },
+            "fr": {
+              "heading": "Écrire sur l’écran",
+              "paragraphs": [
+                "En novembre 2006, un magasin de Canton proposait le ROKR E6 noir à 3 788 yuans. Le téléphone faisait 14,5 mm d’épaisseur. Le stylet se rangeait par le bas et une prise casque standard de 3,5 mm occupait la tranche supérieure.",
+                "Quatre raccourcis en haut de l’écran de 2,4 pouces donnaient accès aux applications, aux contacts, aux messages et au clavier téléphonique. Dans la messagerie chinoise, on pouvait tracer les caractères à la main. En cas de trou de mémoire, il suffisait d’écrire la prononciation en lettres latines selon le système pinyin et de choisir le caractère dans une liste."
+              ]
+            },
+            "de": {
+              "heading": "Schreiben auf dem Display",
+              "paragraphs": [
+                "Im November 2006 verlangte ein Händler in Guangzhou 3.788 Yuan für das schwarze ROKR E6. Das Handy war 14,5 Millimeter dick. Unten schob man den Stift ins Gehäuse, oben fand sich eine gewöhnliche 3,5-Millimeter-Kopfhörerbuchse.",
+                "Oben auf dem 2,4-Zoll-Display lagen vier Symbole für Anwendungen, Kontakte, Nachrichten und die Wähltastatur. In der chinesischen Version konnte man Nachrichten von Hand schreiben. Fiel einem ein Schriftzeichen nicht ein, schrieb man die Aussprache in lateinischen Buchstaben nach dem Pinyin-System und wählte das Zeichen aus einer Liste."
+              ]
+            },
+            "ja": {
+              "heading": "画面に手書き",
+              "paragraphs": [
+                "2006年11月、広州のある店では黒いROKR E6に3,788元の値札が付いていた。厚さ14.5ミリの本体は、底面からペンを収納する作りで、上部には一般的な3.5ミリのヘッドホン端子があった。",
+                "2.4インチの画面の上部にはアプリ、連絡先、メッセージ、ダイヤルの4つのアイコンが並んだ。中国語版ではメッセージに漢字を手書きで入力できた。字形を思い出せないときは、発音をピンインでアルファベット表記すれば候補から漢字を選べた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "在屏幕上写字",
+              "paragraphs": [
+                "2006 年 11 月，广州一家商店给黑色 ROKR E6 开出的报价是 3788 元。机身厚 14.5 毫米，手写笔从底部插进去，顶部还有一个标准的 3.5 毫米耳机插孔。",
+                "2.4 英寸的屏幕顶端排着四个快捷图标，分别通往应用程序、联系人、信息和拨号界面。中文版编写短信时可以手写汉字。碰到提笔忘字的情况，直接在手写状态下写出拼音，就能从候选字中挑出想要的那个。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Playing by touch",
+              "paragraphs": [
+                "The surface of the screen sat flush with the case. Chen could reach the corners with a fingertip, even with the stylus put away. On the left edge were the controls for music and a slot for an SD card.",
+                "The card in Chen’s box included online games from the Chinese service Lianzhong. Some games connected over GPRS. For all that choice, Chen still preferred the feel of the two real buttons above the display of the E680."
+              ]
+            },
+            "ru": {
+              "heading": "Игра на ощупь",
+              "paragraphs": [
+                "Поверхность экрана шла вровень с корпусом. Чэнь легко дотягивался кончиком пальца даже до углов, оставив стилус на месте. На левом боку находились кнопки управления музыкой и гнездо для карты SD.",
+                "На карте из комплекта, который достался Чэню, были и сетевые игры китайского сервиса «Ляньчжун». Часть игр выходила в сеть по GPRS. При всём этом богатстве выбора обозревателю по-прежнему больше нравилось играть с двумя настоящими кнопками над экраном E680."
+              ]
+            },
+            "es": {
+              "heading": "Jugar al tacto",
+              "paragraphs": [
+                "La pantalla quedaba al ras de la carcasa. Chen alcanzaba las esquinas con la punta del dedo sin sacar el lápiz. En el lateral izquierdo estaban los controles de música y la ranura para la tarjeta SD.",
+                "En la tarjeta que recibió Chen había juegos en línea del servicio chino Lianzhong. Algunos títulos se conectaban por GPRS. Con todo ese surtido, el periodista seguía prefiriendo el tacto de los dos botones físicos del E680."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um jogo de tato",
+              "paragraphs": [
+                "A superfície da tela ficava nivelada com a carcaça. Chen alcançava os cantos com a ponta do dedo sem tirar a caneta do lugar. Na lateral esquerda ficavam os controles de música e a entrada para o cartão SD.",
+                "O cartão que veio na caixa de Chen trazia jogos on-line do serviço chinês Lianzhong. Alguns jogos usavam a conexão GPRS. Mesmo com tantas opções, o jornalista ainda preferia a sensação de apertar os dois botões físicos do E680."
+              ]
+            },
+            "fr": {
+              "heading": "Une question de toucher",
+              "paragraphs": [
+                "La surface de l’écran affleurait le boîtier. Chen pouvait atteindre les coins du bout du doigt sans sortir le stylet. Le côté gauche accueillait les commandes de musique et la fente pour la carte SD.",
+                "Sur la carte livrée avec le téléphone de Chen figuraient des jeux en ligne du service chinois Lianzhong. Certains jeux se connectaient par GPRS. Malgré tout ce choix, le journaliste préférait toujours le contact des deux boutons physiques de l’E680."
+              ]
+            },
+            "de": {
+              "heading": "Eine Frage des Tastgefühls",
+              "paragraphs": [
+                "Das Display schloss bündig mit dem Gehäuse ab. Chen erreichte die Ecken mit der Fingerspitze, ohne den Stift herauszunehmen. An der linken Seite lagen die Musiktasten und der Steckplatz für die SD-Karte.",
+                "Auf der mitgelieferten Karte fand Chen auch Onlinespiele des chinesischen Anbieters Lianzhong. Einige Titel bauten über GPRS eine Verbindung auf. Bei aller Auswahl blieb Chen dabei, dass sich das Spielen mit den zwei richtigen Tasten über dem Display des E680 besser anfühlte."
+              ]
+            },
+            "ja": {
+              "heading": "指先の感触",
+              "paragraphs": [
+                "画面と本体の間に段差がないので、陳記者はペンを取り出さなくても指先で隅まで操作できた。左側面には音楽再生用のボタンとSDカードの差し込み口が並んでいた。",
+                "記者の手元に届いたカードには、中国のサービス「聯衆」のオンラインゲームも入っていた。GPRSでネットに接続するゲームもあった。それだけ遊びの選択肢が増えても、陳記者はやはりE680の画面の上にある2つのボタンを押す感触が好きだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "指尖的手感",
+              "paragraphs": [
+                "屏幕跟机身表面齐平，陈欢不用抽出手写笔，指尖也能轻松点到角落。机身左侧除了音乐播放控制键，还有一个 SD 卡插槽。",
+                "陈欢收到的那张卡里有联众的在线游戏，还有一些通过 GPRS 联网的游戏。尽管选择多了这么多，他还是觉得按着 E680 屏幕上方那两颗实体键玩游戏更有意思。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "motomagx",

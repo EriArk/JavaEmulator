@@ -1,0 +1,154 @@
+{
+  "id": "pmb887x",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.gsmarena.com/siemens_s65-review-14p5.php",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2004-09-14",
+      "by": "Marek Lutonský / GSMArena",
+      "title": "Just business. Siemens S65 review",
+      "locator": "Page 5, file system and integrated games",
+      "supports": "Three Java MIDP 2.0 games on the review unit, childhood recollection of Sea Battle, memory card as a folder and travel applications.",
+      "passages": [
+        "card",
+        "3.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.mobile-review.com/review/siemens-s65.shtml",
+      "type": "contemporary review",
+      "language": "ru",
+      "date": "2004-09-08",
+      "by": "Эльдар Муртазин / Mobile-review",
+      "title": "Обзор GSM-телефона Siemens S65",
+      "locator": "Прорисовка главного меню, Производительность телефона and hardware description",
+      "supports": "Three preloaded titles, Worms recommendation, time to load some Java apps, 132 × 176 pixels, 1.3 megapixel camera, joystick shortcuts, tactile keys, RS-MMC card, adapter and dictionary.",
+      "passages": [
+        "card",
+        "facts",
+        "3.1",
+        "3.2",
+        "4.1",
+        "4.2",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.ixbt.com/mobile/review/siemens-s65.shtml",
+      "type": "contemporary review",
+      "language": "ru",
+      "date": "2004-11-29",
+      "by": "Иван Мельничук / iXBT",
+      "title": "Обзор GSM-телефона Siemens S65",
+      "locator": "Клавиатура, Интернет/игры, Download Assistant. Byline and date in article metadata",
+      "supports": "One-handed reach, four preloaded titles including Crash'N'Burn, enthusiasm for Worms, removal, installation and menu folders.",
+      "passages": [
+        "card",
+        "3.1",
+        "3.2",
+        "4.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.lightreading.com/network-technology/siemens-picks-infineon-chips",
+      "type": "primary",
+      "language": "en",
+      "date": "2003-06-09",
+      "by": "Siemens and Infineon / Light Reading",
+      "title": "Siemens Picks Infineon Chips",
+      "locator": "Joint release, opening and Rick Dingle statement",
+      "supports": "S-GOLD family agreement, shared architecture, GPRS and EDGE targets, Java games and business uses.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://datasheet.datasheetarchive.com/originals/distributors/Datasheets-14/DSA-265207.pdf",
+      "type": "primary",
+      "language": "en",
+      "date": "2004",
+      "by": "Infineon Technologies / Datasheet Archive",
+      "title": "PMB 8875. S-GOLDlite-Advanced Single-Chip GSM/GPRS Baseband Controller",
+      "locator": "Product brief, pages 1–2",
+      "supports": "ARM926 processor for modem and applications, Jazelle Java acceleration, integrated memory.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.edn.com/siemens-c65-handset-tear-down-shows-a-commodity-device-can-be-packed-with-features/",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2005-12-12",
+      "by": "Gregory A. Quirk, Semiconductor Insights / EDN",
+      "title": "Siemens C65 handset Tear Down shows a commodity device can be packed with features",
+      "locator": "Figure 2 and paragraph above it",
+      "supports": "Physical identification of a PMB8875 on a Siemens C65 board.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://github.com/siemens-mobile-hacks/pmb887x-emu/blob/dd0ab6e4fe5e1832ac37a01fee9d46185b36f410/README.md",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "siemens-mobile-hacks",
+      "title": "pmb887x-emu",
+      "locator": "README, What is this? and Supported hardware, Siemens SGL",
+      "supports": "Scope as a hardware emulator for two chip numbers, model-specific entries for C65, S65 and CX70. Separate SG2 group.",
+      "passages": [
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://mobile-review.com/review/siemens-cx70.shtml",
+      "type": "contemporary review",
+      "language": "ru",
+      "date": "2004-11-01",
+      "by": "Игорь Немцев / Mobile-review",
+      "title": "Обзор GSM-телефона Siemens CX70",
+      "locator": "Phone Pilot and two 3D games. Updated 2005-01-10",
+      "supports": "Idle tips on an unlocked CX70, characters, AMF Xtreme Bowling and Siemens 3D Rally, difficulty with small buttons.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.teltarif.de/arch/2004/kw34/s14594.html",
+      "type": "contemporary report",
+      "language": "de",
+      "date": "2004-08-17",
+      "by": "Marie-Anne Winter / teltarif.de",
+      "title": "Das Siemens S65 kommt in den Handel",
+      "locator": "Im Laden and Neuvorstellung",
+      "supports": "German list and retail prices without contract, first Siemens megapixel camera phone, business market and email.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    }
+  ],
+  "limits": [
+    "The C65 teardown identifies the PMB8875 on that board only. PMB887x is used here as a later hardware family label. The emulator list groups models but does not identify each S65 board revision, confirm games run or establish a retail platform name. No confidential service files used.",
+    "Contemporary S65 inventories disagree. These are preloaded Java titles on particular review sets, with no assertion about native firmware, the reason for the extra game or a universal bundle. Phone Pilot and bowling refer to the CX70 only. No claim of identical game binaries across the two models."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "id": "supervision",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.diskman.com/presents/supervision/scans/Watara_Supervision_(Goldnation)_-_box_and_instructions.pdf",
+      "type": "manual",
+      "language": "nl",
+      "date": null,
+      "by": "Goldnation USA / Brandon Cobb",
+      "title": "Watara Supervision. Gebruiksaanwijzing / SuperVision Features / Crystball",
+      "locator": "9205-USAN, box on scan 4, Dutch and English instructions side by side on 5 and 9",
+      "supports": "Watara logo, 9205, Made in China, 61 mm square, 25,600 pixels, A and B, four AA batteries, 30 degrees in Dutch column alone, Crystball well, controls, scores and turtle.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2",
+        "2.1",
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/supervision/scans/Supervision_announcement_-_EGM_41_December_1992.pdf",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1992-12",
+      "by": "Courtney Edeburn and editors / Electronic Gaming Monthly",
+      "title": "New $50 B&W System!",
+      "locator": "Letters, issue 41, clipping preserved by Brandon Cobb",
+      "supports": "Question from Cranbrook, BC, reply naming Watary, 160 × 160 pixels, photo of the two-part Watara model.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/supervision/scans/74297569.pdf",
+      "type": "primary",
+      "language": "en",
+      "date": "1993-07-20",
+      "by": "United States Patent and Trademark Office / Brandon Cobb",
+      "title": "Supervision. Reg. No. 1,782,806",
+      "locator": "Serial 74-297,569, single sheet",
+      "supports": "Fixtron as assignee of Hong Kong’s Watary Industries Limited, filing 24 July 1992, first use in commerce in May 1992.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.backoldgaming.com/data/medias/files/console-plus-n10/Console_Plus_-_n10.pdf#page=55",
+      "type": "primary",
+      "language": "fr",
+      "date": "1992-06",
+      "by": "AudioSonic France / Consoles +",
+      "title": "Supervision. Enfin une console portable à moins de 350 F.",
+      "locator": "No. 10, p. 55, ad and small print",
+      "supports": "349 francs suggested including tax as of 1 May, cartridges from 99 francs, rigid unit with four separate direction buttons.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.cool3c.com/article/130719",
+      "type": "secondary",
+      "language": "zh",
+      "date": "2017-11-09",
+      "by": "QK小虎 / Cool3c",
+      "title": "90年代香港生產活躍於歐洲的掌上型主機：Supervision",
+      "locator": "外型酷似Gameboy 遊戲主要由台灣與香港開發",
+      "supports": "1992 Hong Kong release history, European distribution, fixed and tilting designs, four separate buttons.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/supervision/scans/Watara_Supervision_(Goldnation)_-_official_price_list_and_order_form.pdf",
+      "type": "primary",
+      "language": "en",
+      "date": "1993",
+      "by": "Goldnation USA / Brandon Cobb",
+      "title": "Supervision. Official Price List / Hot Summer Special!",
+      "locator": "Scans 1 and 2, Model 9205 row and order deadline",
+      "supports": "Crystball with four AA cells and stereo earphones for $49.95, summer reduction to $34.95, misprinted September deadline in 1993.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/supervision/cball.htm",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "Brandon Cobb / Diskman Presents",
+      "title": "Crystball",
+      "locator": "Levels, notes below 30 layouts",
+      "supports": "Collector observed turtles changing paths on boards 20 and 30. Separate behaviour on losing all lives or beating the game.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.diskman.com/presents/supervision/scans/Supervision_TV-Link_(NTSC)_-_box_and_instructions.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Supervision / Brandon Cobb",
+      "title": "Supervision TV-Link",
+      "locator": "NTSC package scans 1 and 4, English leaflet 5–6, sections 1–4",
+      "supports": "Special connection cartridge, game slot on TV-Link, battery option using four AA in each, tilting into cradle.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.scmp.com/article/32540/sunday-june-6",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1993-06-08",
+      "by": "Oriental Daily News via South China Morning Post",
+      "title": "Sunday, June 6",
+      "locator": "Press digest published on 8 June, Watary International entry",
+      "supports": "Deputy chairman Liu Tin-chak on US orders worth about US$500,000 per month. No retail figure.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.scmp.com/article/38361/watarys-supervision-zooms-result-320pc",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1993-07-28",
+      "by": "South China Morning Post",
+      "title": "Watary’s SuperVision zooms result by 320pc",
+      "locator": "Company results for year to 31 March",
+      "supports": "Watary International Holdings attributed improved results in part to demand for handheld and software.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.digitpress.com/faq/supervision.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2001-03-10",
+      "by": "Matt Knudson via Sylvain De Chantal / Digital Press",
+      "title": "The Watara Supervision Frequently Asked Questions",
+      "locator": "SV.02 June 2001, dealer letter dated 10 March",
+      "supports": "First-person recollection of selling about twenty units to friends and family around Salt Lake and about fifty games.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.classic-computing.org/static/Load-Magazin-02-LQ-PDF.pdf#page=41",
+      "type": "primary",
+      "language": "de",
+      "date": "2013",
+      "by": "Marco Riebe / LOAD 02",
+      "title": "Hartung Game Master und SuperVision. Die Game Boys vom Wühltisch",
+      "locator": "p. 41, Hartung advert and Christmas",
+      "supports": "An after-school visit, shop assistant waiting for delivery, hoped-for call that never came. Game Boy for Christmas.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.scmp.com/article/98769/watary-issues-rights-after-posting-loss",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1994-12-07",
+      "by": "South China Morning Post",
+      "title": "Watary issues rights after posting loss",
+      "locator": "Half-year to September 1994",
+      "supports": "Losses reported at group level. No attribution to Supervision alone.",
+      "passages": [
+        "4.1"
+      ]
+    }
+  ],
+  "limits": [
+    "The hinge, Goldnation prices, Crystball manual and battery counts here refer to the pictured 9205 and its NTSC accessory. The printed price on the French ad covers a different, rigid Supervision. US trademark records name Watary Industries in Hong Kong. The shell says Watara and the box identifies manufacture in China.",
+    "The impossible 09/31/93 deadline is the printed text, not a proposed correction. The press digest reports orders, not copies sold. Individual dealers and families cannot establish national availability. Cobb’s gameplay observations are presented as his findings, without a claim to have tested all revisions."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}
