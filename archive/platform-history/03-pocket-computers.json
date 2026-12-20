@@ -2351,9 +2351,16 @@
       "image": "design-concepts/platform-stickers/psion3.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://collection.sciencemuseumgroup.org.uk/objects/co410080/psion-series-3-1991",
+        "https://www.jaapsch.net/psion/pdffiles/ipso5.pdf#page=69",
+        "https://www.jaapsch.net/psion/pdffiles/psionnews13.pdf#page=21",
+        "https://www.computinghistory.org.uk/det/63120/Chess/",
         "https://www.computinghistory.org.uk/det/57141/Psion-Series-3/",
-        "https://www.davros.org/psion/psionics/"
+        "https://collection.sciencemuseumgroup.org.uk/objects/co410080/psion-series-3-1991",
+        "https://www.davros.org/psion/psionics/intro.html",
+        "https://www.davros.org/psion/psionics/",
+        "https://www.retroisle.com/others/psion/series3/software.php",
+        "https://www.retroisle.com/others/psion/series3/Software/Games/Barbarians.pdf",
+        "https://archive.computerhistory.org/resources/access/text/2015/05/102702270-05-01-acc.pdf#page=16"
       ],
       "specs": {
         "display": "240 × 80 LCD",
@@ -2361,38 +2368,514 @@
       },
       "copy": {
         "en": {
-          "headline": "A pocket computer before smartphones",
-          "article": "In 1991, Britain's Psion released the Series 3, a folding pocket computer with a keyboard and its own OPL programming language. Owners could do more than manage documents: they could create applications and games to share with fellow enthusiasts. The later Series 5 continued this tradition on a new generation of EPOC, which would become the foundation of Symbian OS. Psion's story connects the independent culture of pocket computing with the next generation of mobile phones."
+          "headline": "A scorekeeper for four",
+          "article": "Mike O’Regan wrote his 1991 review of the Psion Series 3 on the machine itself. A few pages later he gave readers of the user group newsletter IPSO Facto a program to type in. It kept score at Scrabble, down to the bonus for playing every tile. O’Regan used four of the pocket computer’s calculator memories to store the scores. He reminded readers to replace the four players’ names with their own."
         },
         "ru": {
-          "headline": "Карманный компьютер до смартфонов",
-          "article": "В 1991 году британская Psion выпустила Series 3 — складной карманный компьютер с клавиатурой и собственным языком OPL. Владельцы могли не только работать с документами, но и создавать программы и игры, которыми обменивались с другими энтузиастами. Поздние Series 5 развили эту идею на новой версии EPOC, из которой впоследствии выросла Symbian OS. История Psion связывает культуру карманных компьютеров с будущим поколением смартфонов."
+          "headline": "Счёт на четверых",
+          "article": "В 1991 году Майк О’Риган написал обзор Psion Series 3 на самом карманном компьютере. Несколькими страницами дальше он предложил читателям клубного бюллетеня IPSO Facto набрать программу для подсчёта очков в «Скрэббле». Она учитывала даже премию за ход всеми фишками сразу. Счёт хранился в четырёх ячейках памяти встроенного калькулятора. О’Риган напомнил читателям поменять имена четырёх игроков в программе на свои."
         },
         "es": {
-          "headline": "Un ordenador de bolsillo antes del smartphone",
-          "article": "En 1991, la británica Psion lanzó la Serie 3, una computadora de bolsillo plegable con teclado y su propio lenguaje de programación OPL. Los propietarios podrían hacer más que gestionar documentos: podrían crear aplicaciones y juegos para compartir con otros entusiastas. La posterior Serie 5 continuó esta tradición en una nueva generación de EPOC, que se convertiría en la base del sistema operativo Symbian. La historia de Psion conecta la cultura independiente de la informática de bolsillo con la próxima generación de teléfonos móviles."
+          "headline": "Un marcador para cuatro",
+          "article": "Mike O’Regan escribió en 1991 su reseña de la Psion Series 3 en el propio ordenador de bolsillo. Unas páginas más adelante proponía a los lectores del boletín de usuarios IPSO Facto que teclearan un programa. Llevaba la cuenta de los puntos del Scrabble, incluida la bonificación por jugar todas las fichas. O’Regan guardaba los resultados en cuatro memorias de la calculadora del equipo. Recordó a los lectores que cambiaran los cuatro nombres por los suyos."
         },
         "pt-BR": {
-          "headline": "Um computador de bolso antes dos smartphones",
-          "article": "Em 1991, a britânica Psion lançou o Series 3, um computador de bolso dobrável com teclado e sua própria linguagem de programação OPL. Os proprietários poderiam fazer mais do que gerenciar documentos: poderiam criar aplicativos e jogos para compartilhar com outros entusiastas. A Série 5 posterior continuou esta tradição em uma nova geração de EPOC, que se tornaria a base do sistema operacional Symbian. A história da Psion conecta a cultura independente da computação de bolso com a próxima geração de telefones celulares."
+          "headline": "Um placar para quatro",
+          "article": "Em 1991 Mike O’Regan escreveu a resenha do Psion Series 3 no próprio computador de bolso. Algumas páginas adiante propôs aos leitores do boletim de usuários IPSO Facto que digitassem um programa. Ele marcava os pontos do Scrabble, até o bônus por usar todas as peças de uma vez. O’Regan guardava os resultados em quatro memórias da calculadora do aparelho. Lembrou aos leitores que trocassem os nomes dos quatro jogadores pelos seus."
         },
         "de": {
-          "headline": "Ein Taschencomputer vor der Smartphone-Ära",
-          "article": "1991 brachte das britische Unternehmen Psion die Serie 3 auf den Markt, einen faltbaren Taschencomputer mit Tastatur und eigener OPL-Programmiersprache. Besitzer könnten mehr tun, als nur Dokumente zu verwalten: Sie könnten Anwendungen und Spiele erstellen, um sie mit anderen Enthusiasten zu teilen. Die spätere Serie 5 setzte diese Tradition mit einer neuen EPOC-Generation fort, die die Grundlage des Symbian-Betriebssystems bilden sollte. Die Geschichte von Psion verbindet die unabhängige Kultur des Pocket-Computing mit der nächsten Generation von Mobiltelefonen."
+          "headline": "Ein Punktezähler für vier",
+          "article": "Mike O’Regan schrieb seinen Test des Psion Series 3 im Jahr 1991 auf dem Gerät selbst. Ein paar Seiten weiter gab er den Lesern der Anwenderzeitschrift IPSO Facto ein Programm zum Abtippen mit. Es zählte die Punkte beim Scrabble, einschließlich des Bonus für das Auslegen aller Steine. Für die Punktestände nutzte O’Regan vier Speicher des eingebauten Taschenrechners. Er erinnerte die Leser daran, die vier Spielernamen durch ihre eigenen zu ersetzen."
         },
         "fr": {
-          "headline": "Un ordinateur de poche avant les smartphones",
-          "article": "En 1991, la société britannique Psion a lancé la série 3, un ordinateur de poche pliable doté d'un clavier et de son propre langage de programmation OPL. Les propriétaires pourraient faire plus que gérer des documents : ils pourraient créer des applications et des jeux à partager avec d’autres passionnés. La dernière série 5 a poursuivi cette tradition sur une nouvelle génération d'EPOC, qui deviendra la base de Symbian OS. L'histoire de Psion relie la culture indépendante de l'informatique de poche à la prochaine génération de téléphones mobiles."
+          "headline": "Les scores de quatre joueurs",
+          "article": "En 1991, Mike O’Regan a rédigé son essai du Psion Series 3 sur la machine elle-même. Quelques pages plus loin, il proposait aux lecteurs du bulletin des utilisateurs IPSO Facto de saisir un programme. Il comptait les points au Scrabble, prime comprise quand on posait toutes ses lettres. O’Regan stockait les scores dans quatre mémoires de la calculatrice intégrée. Il rappelait aux lecteurs de remplacer les quatre prénoms des joueurs par les leurs."
         },
         "ja": {
-          "headline": "スマートフォン以前のポケットコンピューター",
-          "article": "1991 年、英国の Psion は、キーボードと独自の OPL プログラミング言語を備えた折りたたみポケット コンピューターであるシリーズ 3 をリリースしました。所有者はドキュメントを管理するだけではなく、他の愛好家と共有するアプリケーションやゲームを作成することもできます。後のシリーズ 5 では、Symbian OS の基礎となる新世代の EPOC でこの伝統が引き継がれました。サイオンの物語は、ポケット コンピューティングの独立した文化と次世代の携帯電話を結びつけます。"
+          "headline": "4人分の得点係",
+          "article": "マイク・オリーガンは1991年、Psion Series 3 の試用記をその端末で書いた。ユーザー会報 IPSO Facto の数ページ先には、読者が自分で打ち込めるプログラムも載せた。単語ゲームのスクラブルで、手持ちの駒を全部使ったときのボーナスまで計算してくれる。得点の保存には内蔵電卓の四つのメモリーを利用した。4人の名前は自分たちの名前に書き換えるようにと一言添えてある。"
         },
         "zh-CN": {
-          "headline": "智能手机之前的掌上电脑",
-          "article": "1991 年，英国 Psion 推出 Series 3，一台配有键盘、自带 OPL 编程语言的折叠式掌上电脑。除了管理文档，用户还可以编写应用和游戏，与同好分享。后来的 Series 5 在新一代 EPOC 上延续了这一传统，EPOC 又成为 Symbian OS 的基础。Psion 的经历把掌上电脑爱好者的独立创作文化与下一代手机联系在了一起。"
+          "headline": "四个人的记分员",
+          "article": "1991年，迈克·奥里根就在 Psion Series 3 上写了这台机器的评测。在用户会刊 IPSO Facto 里再翻几页，还有他请读者照着输入的一段程序。它能给拼字游戏 Scrabble 记分，连一次打完所有字母牌的奖励也算在内。奥里根借用内置计算器的四个存储单元保存得分，还提醒读者把四位玩家的姓名换成自己的。"
         }
-      }
+      },
+      "sourceLabels": [
+        "IPSO Facto · IPSO Review – Series 3 and Scrabble Scorer · 1991-11",
+        "Psion · Psion News, issue 13, with Series 3 Software & Accessories · 1992",
+        "Centre for Computing History · Chess · 1992",
+        "Centre for Computing History · Psion Series 3 · 1991",
+        "Science Museum Group · Psion Series 3, 1991 · 1991",
+        "Clive D. W. Feather · The Psionics Files – Introduction · 2009-03-27",
+        "Clive D. W. Feather · The Psionics Files",
+        "Retro Isle · Psion Series 3 Software",
+        "Damian Walker · Barbarians · 2010",
+        "Computer History Museum · Interview of Martin Riddiford and Show and Tell with Jim Fullalove · 2009-01-21 and 22"
+      ],
+      "sourceTopics": {
+        "en": [
+          "O’Regan’s test and Scrabble scorer",
+          "Greenford factory, Chess and trade-in",
+          "Chess cartridge in Cambridge",
+          "The original Series 3 and its slots",
+          "Science Museum’s 1991 Psion",
+          "Feather receives the manuals",
+          "The Psionics file index",
+          "Barbarians for the 128 KB model",
+          "Walker’s city of Fufluna",
+          "Riddiford on the hinge"
+        ],
+        "ru": [
+          "Обзор О’Ригана и счёт в «Скрэббле»",
+          "Фабрика в Гринфорде, Chess и скидка",
+          "Картридж Chess в Кембридже",
+          "Первый Series 3 и его разъёмы",
+          "Psion 1991 года в Музее науки",
+          "Фезеру присылают руководства",
+          "Указатель The Psionics Files",
+          "Barbarians для модели на 128 КБ",
+          "Город Фуфлуна у Уокера",
+          "Риддифорд о шарнире"
+        ],
+        "es": [
+          "Prueba y marcador de Scrabble de O’Regan",
+          "Fábrica de Greenford, Chess y descuento",
+          "Cartucho de Chess en Cambridge",
+          "La primera Series 3 y sus ranuras",
+          "La Psion de 1991 del Museo de Ciencias",
+          "Feather recibe los manuales",
+          "Índice de The Psionics Files",
+          "Barbarians en el modelo de 128 KB",
+          "La ciudad de Fufluna de Walker",
+          "Riddiford y la bisagra"
+        ],
+        "pt-BR": [
+          "Teste e placar de Scrabble de O’Regan",
+          "Fábrica de Greenford, Chess e desconto",
+          "Cartucho de Chess em Cambridge",
+          "O primeiro Series 3 e suas entradas",
+          "O Psion de 1991 do Museu de Ciências",
+          "Feather recebe os manuais",
+          "Índice de The Psionics Files",
+          "Barbarians para o modelo de 128 KB",
+          "A cidade de Fufluna de Walker",
+          "Riddiford sobre a dobradiça"
+        ],
+        "fr": [
+          "Essai et compteur de Scrabble d’O’Regan",
+          "Usine de Greenford, Chess et reprise",
+          "Cartouche Chess à Cambridge",
+          "Le premier Series 3 et ses logements",
+          "Le Psion de 1991 du musée des Sciences",
+          "Feather reçoit les manuels",
+          "Index des Psionics Files",
+          "Barbarians sur le modèle de 128 Ko",
+          "Fufluna dans le manuel de Walker",
+          "Riddiford et la charnière"
+        ],
+        "de": [
+          "O’Regans Test und Scrabble-Zähler",
+          "Werk in Greenford, Chess und Umtausch",
+          "Chess-Modul in Cambridge",
+          "Der erste Series 3 und seine Steckplätze",
+          "Psion von 1991 im Science Museum",
+          "Feather erhält die Handbücher",
+          "Verzeichnis der Psionics Files",
+          "Barbarians für das Modell mit 128 KB",
+          "Walkers Stadt Fufluna",
+          "Riddiford über das Scharnier"
+        ],
+        "ja": [
+          "オリーガンの試用記と得点計算",
+          "工場と Chess と下取り",
+          "ケンブリッジ所蔵の Chess",
+          "初代 Series 3 のスロット",
+          "科学博物館の1991年型",
+          "フェザーに届いた説明書",
+          "Psionics ファイル一覧",
+          "128KB 版の Barbarians",
+          "ウォーカーの町フフルナ",
+          "リディフォードが語るちょうつがい"
+        ],
+        "zh-CN": [
+          "奥里根的评测和记分程序",
+          "格林福德工厂、Chess 与以旧换新",
+          "剑桥收藏的 Chess 卡带",
+          "初代 Series 3 的插槽",
+          "科学博物馆的1991年款",
+          "费瑟收到开发手册",
+          "Psionics 文件目录",
+          "128KB 机型上的 Barbarians",
+          "沃克笔下的富弗卢纳城",
+          "里迪福德谈转轴"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          4
+        ],
+        "facts": [
+          1,
+          4,
+          5
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              4
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A listing on page 73",
+              "paragraphs": [
+                "In November 1991 O’Regan had been using his Series 3 for about four weeks. A cable let him send his review to a PC for publication. The journey from the printed page back into a Psion could take a little longer. Under the Program icon was an editor where the owner could type in the instructions for Scrabble Scorer in Psion’s own language, OPL.",
+                "A letter on a double-letter square went in twice. A double word took a 2 after the letters. Play all your tiles and you added an asterisk. The listing on page 73 of IPSO Facto also showed budding programmers how to put the scores on the screen using OPL’s graphics commands."
+              ]
+            },
+            "ru": {
+              "heading": "Программа на странице 73",
+              "paragraphs": [
+                "К ноябрю 1991 года О’Риган пользовался своим Series 3 около четырёх недель. Передать текст обзора на компьютер для публикации помог кабель. Обратная дорога с печатной страницы в Psion могла занять побольше времени. Под значком Program открывался редактор, в котором владелец мог набрать текст Scrabble Scorer на собственном языке программирования Psion под названием OPL.",
+                "Если клетка удваивала цену буквы, букву вводили дважды. Если удваивалась цена слова, после букв добавляли двойку. Выложил все фишки — ставь звёздочку. Заодно по тексту программы на странице 73 бюллетеня IPSO Facto новички могли разобраться, как вывести счёт на экран с помощью графических команд OPL."
+              ]
+            },
+            "es": {
+              "heading": "Un programa en la página 73",
+              "paragraphs": [
+                "En noviembre de 1991 O’Regan llevaba unas cuatro semanas con su Series 3. Por cable pudo pasar la reseña a un PC para publicarla. El viaje de vuelta de la página impresa a la Psion podía llevar algo más de tiempo. El icono Program abría un editor donde el dueño podía teclear las instrucciones de Scrabble Scorer en OPL, el lenguaje de programación de Psion.",
+                "Una letra en una casilla de doble valor se escribía dos veces. Para duplicar la palabra se añadía un 2 tras las letras. Quien jugara todas las fichas ponía un asterisco. El listado de la página 73 de IPSO Facto también enseñaba a los principiantes a mostrar la puntuación en pantalla con las órdenes gráficas de OPL."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um programa na página 73",
+              "paragraphs": [
+                "Em novembro de 1991 O’Regan usava seu Series 3 havia umas quatro semanas. Com um cabo, passou o texto para um PC para publicação. O caminho de volta, da página impressa para o Psion, podia levar um pouco mais de tempo. O ícone Program abria o editor em que o dono podia digitar o código de Scrabble Scorer em OPL, a linguagem de programação da Psion.",
+                "Uma letra numa casa de valor dobrado era digitada duas vezes. Para dobrar o valor da palavra, acrescentava-se um 2 depois das letras. Usou todas as peças? Era só pôr um asterisco. A listagem da página 73 do IPSO Facto também ensinava aos iniciantes a exibir o placar na tela com os comandos gráficos de OPL."
+              ]
+            },
+            "fr": {
+              "heading": "Un programme à la page 73",
+              "paragraphs": [
+                "En novembre 1991, O’Regan utilisait son Series 3 depuis quatre semaines environ. Un câble lui a permis de transférer son article sur un PC pour publication. Le chemin inverse, de la page imprimée au Psion, pouvait prendre un peu plus de temps. L’icône Program ouvrait un éditeur où l’on pouvait taper les instructions de Scrabble Scorer en OPL, le langage de programmation de Psion.",
+                "Sur une case « lettre compte double », on tapait deux fois la lettre. Pour doubler le mot, on ajoutait un 2 après les lettres. Toutes les lettres posées ? On ajoutait un astérisque. Le programme de la page 73 d’IPSO Facto montrait aussi aux débutants comment afficher les scores à l’aide des commandes graphiques de l’OPL."
+              ]
+            },
+            "de": {
+              "heading": "Ein Programm auf Seite 73",
+              "paragraphs": [
+                "Im November 1991 hatte O’Regan seinen Series 3 seit etwa vier Wochen. Über ein Kabel übertrug er den Test zur Veröffentlichung auf einen PC. Der Rückweg von der gedruckten Seite in einen Psion konnte etwas länger dauern. Hinter dem Symbol Program steckte ein Editor. Dort konnte der Besitzer die Anweisungen für Scrabble Scorer in Psions eigener Programmiersprache OPL eingeben.",
+                "Auf einem Feld mit doppeltem Buchstabenwert tippte man den Buchstaben zweimal ein. Für den doppelten Wortwert setzte man eine 2 ans Ende. Alle Steine gelegt? Dann kam ein Sternchen dazu. Der Programmtext auf Seite 73 von IPSO Facto zeigte Anfängern auch, wie sie die Punktestände mit den Grafikbefehlen von OPL auf den Bildschirm brachten."
+              ]
+            },
+            "ja": {
+              "heading": "73ページのプログラム",
+              "paragraphs": [
+                "1991年11月、オリーガンが Series 3 を使い始めて約4週間がたっていた。掲載用の原稿はケーブルでパソコンに送れた。その逆に、印刷されたページからサイオンに戻すにはもう少し時間がかかる。Program のアイコンからエディターを開き、サイオン独自の言語 OPL で書かれた Scrabble Scorer の命令を打ち込むのだ。",
+                "文字の点数が倍になるマスならその文字を2回入力。単語全体を倍にするには文字列の後ろに 2 を付けた。駒を全部使ったらアスタリスク。IPSO Facto 73ページのプログラムは、OPL の描画命令で得点を画面に出す手本にもなった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "第73页的程序",
+              "paragraphs": [
+                "到1991年11月，奥里根已用了约四周 Series 3。用一根线就能把稿子传到电脑上排印。反过来，从印好的纸页回到掌上电脑，可能要多花点时间。打开 Program 图标下的编辑器，机主就能逐行敲入用 Psion 自家编程语言 OPL 写的 Scrabble Scorer。",
+                "落在字母双倍计分格，就把那个字母输两遍。整词翻倍，就在字母后面加个 2。手上的牌全打完了，再加个星号。IPSO Facto 第73页的程序还给初学者示范了如何用 OPL 的绘图命令把比分显示在屏幕上。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              2,
+              3,
+              4
+            ],
+            [
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A chessboard in a cartridge",
+              "paragraphs": [
+                "Commercial software could come on a Solid State Disk, a small cartridge that slipped into either of two slots. The Centre for Computing History in Cambridge keeps a copy of Psion’s Chess from 1992 with its manual.",
+                "Psion advertised Chess for May that year. International Master William Hartston had provided commentary on fifty classic games. You could look straight down on the board or view the pieces in perspective. You could ask for a hint, take a move back or leave the Series 3 to play both sides."
+              ]
+            },
+            "ru": {
+              "heading": "Шахматная доска на картридже",
+              "paragraphs": [
+                "Покупные программы выпускали на маленьких картриджах Solid State Disk. У компьютера было два гнезда, подходило любое. В Центре истории вычислительной техники в Кембридже хранится экземпляр Chess от Psion за 1992 год вместе с инструкцией.",
+                "В каталоге Psion игра значилась среди майских новинок того года. Международный мастер Уильям Хартстон прокомментировал для неё полсотни классических партий. Можно было смотреть на доску сверху или разглядывать фигуры в перспективе. Можно было попросить подсказку, вернуть ход или предоставить Series 3 играть за обе стороны."
+              ]
+            },
+            "es": {
+              "heading": "Un tablero de ajedrez en cartucho",
+              "paragraphs": [
+                "Los programas comerciales se vendían en pequeños cartuchos llamados Solid State Disk, que entraban en cualquiera de las dos ranuras. El Centro de Historia de la Informática de Cambridge conserva un ejemplar de Chess, de Psion, de 1992 con su manual.",
+                "Psion anunciaba Chess para mayo de ese año. El maestro internacional William Hartston había comentado cincuenta partidas clásicas. Se podía ver el tablero desde arriba o las piezas en perspectiva, pedir una pista, deshacer una jugada o dejar que la Series 3 jugase con ambos colores."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um tabuleiro de xadrez no cartucho",
+              "paragraphs": [
+                "Os programas comerciais podiam vir num pequeno cartucho chamado Solid State Disk, que encaixava em qualquer uma das duas entradas. O Centro de História da Computação de Cambridge conserva uma cópia de Chess, da Psion, de 1992 com o manual.",
+                "A Psion anunciava Chess para maio daquele ano. O mestre internacional William Hartston havia comentado cinquenta partidas clássicas. Dava para ver o tabuleiro de cima ou as peças em perspectiva, pedir uma dica, desfazer um lance ou deixar o Series 3 jogar dos dois lados."
+              ]
+            },
+            "fr": {
+              "heading": "Un échiquier dans une cartouche",
+              "paragraphs": [
+                "Les logiciels du commerce pouvaient être livrés sur Solid State Disk, une petite cartouche qui se glissait dans l’un ou l’autre des deux logements. Le Centre for Computing History de Cambridge conserve un exemplaire de Chess, édité par Psion en 1992, avec sa notice.",
+                "Psion annonçait Chess pour le mois de mai. Le maître international William Hartston avait commenté cinquante parties classiques. On pouvait voir l’échiquier du dessus ou les pièces en perspective, demander un conseil, reprendre un coup ou laisser le Series 3 jouer les deux camps."
+              ]
+            },
+            "de": {
+              "heading": "Ein Schachbrett auf einem Steckmodul",
+              "paragraphs": [
+                "Kaufprogramme gab es auf einer Solid State Disk, einem kleinen Modul, das in beide Steckplätze passte. Das Centre for Computing History in Cambridge bewahrt ein Exemplar von Psions Chess aus dem Jahr 1992 samt Anleitung auf.",
+                "Psion kündigte Chess für Mai an. Der Internationale Meister William Hartston hatte fünfzig klassische Partien kommentiert. Man konnte das Brett von oben oder die Figuren in räumlicher Darstellung betrachten, um einen Tipp bitten, einen Zug zurücknehmen oder den Series 3 beide Seiten spielen lassen."
+              ]
+            },
+            "ja": {
+              "heading": "カートリッジの中のチェス盤",
+              "paragraphs": [
+                "市販ソフトには、Solid State Disk という小さなカートリッジで売られるものもあった。本体に二つあるスロットのどちらにも差し込めた。ケンブリッジのコンピューター史センターには、サイオンの1992年版 Chess が説明書とともに残っている。",
+                "サイオンはその年の5月発売と案内した。国際マスターのウィリアム・ハートストンが名局50局を解説。真上から盤を見ることも、斜めから駒を立体的に見ることもできた。ヒントを頼んだり、指し手を戻したり、Series 3 に白黒両方を任せたりもできた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "卡带里的国际象棋盘",
+              "paragraphs": [
+                "有的商业软件装在一种名叫 Solid State Disk 的小卡带里，机身上的两个插槽任选其一就能用。剑桥的计算机历史中心收藏着 Psion 在1992年发行的 Chess 卡带和说明书。",
+                "Psion 的目录预告这款游戏当年5月上市。国际大师威廉·哈特斯顿为五十盘经典对局撰写了解说。玩家可以俯视棋盘，也可以斜看立体棋子。可以要提示、悔棋，还能让 Series 3 兼执黑白双方。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What the manuals left out",
+              "paragraphs": [
+                "Clive Feather gathered information for OPL programmers from manuals, game source code and discussions on the Usenet network. After he posted the first Psionics Files, he got a surprise. David Wood at Psion arranged for a complete set of developer manuals to be sent to him. The collection even distinguishes the diary files of the original Series 3 from those of the 3a.",
+                "Years later Damian Walker still made room for the original screen in his strategy game Barbarians. His 2010 manual shows the city of Fufluna on a Series 3. With five inhabitants it produces six units of food and six of iron each turn. The player has twelve cities to defend. Run out of gold and soldiers start deserting."
+              ]
+            },
+            "ru": {
+              "heading": "Чего не было в руководствах",
+              "paragraphs": [
+                "Клайв Фезер собирал сведения для программистов на OPL по руководствам, исходным текстам игр и обсуждениям в сети Usenet. После публикации первой версии сборника The Psionics Files его ждал сюрприз. Дэвид Вуд из Psion распорядился выслать ему полный комплект руководств для разработчиков. В сборнике даже файлы ежедневника от первого Series 3 и от модели 3a описаны отдельно.",
+                "Много лет спустя Дамиан Уокер предусмотрел в своей стратегии Barbarians и версию для первого экрана. В руководстве 2010 года на снимке с Series 3 виден город Фуфлуна. При населении в пять человек он за ход производит шесть единиц продовольствия и шесть единиц железа. Защищать надо двенадцать городов. Кончится золото — солдаты начнут дезертировать."
+              ]
+            },
+            "es": {
+              "heading": "Lo que faltaba en los manuales",
+              "paragraphs": [
+                "Clive Feather reunió información para los programadores en OPL a partir de manuales, código fuente de juegos y debates en la red Usenet. Tras publicar la primera versión de The Psionics Files se llevó una sorpresa. David Wood, de Psion, hizo que le enviaran un juego completo de manuales de desarrollo. La colección hasta distingue los archivos de la agenda de la Series 3 original de los de la 3a.",
+                "Muchos años después Damian Walker preparó una versión de su juego de estrategia Barbarians para la pantalla original. Su manual de 2010 muestra la ciudad de Fufluna en una Series 3. Con cinco habitantes produce seis unidades de alimentos y seis de hierro por turno. Hay que defender doce ciudades. Si se acaba el oro, los soldados empiezan a desertar."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O que faltava nos manuais",
+              "paragraphs": [
+                "Clive Feather reuniu para os programadores de OPL informações de manuais, do código-fonte de jogos e de debates na rede Usenet. Depois de publicar a primeira versão de The Psionics Files, teve uma surpresa. David Wood, da Psion, providenciou o envio de uma coleção completa de manuais de desenvolvimento. O acervo distingue até os arquivos de agenda do Series 3 original dos do 3a.",
+                "Muitos anos depois, Damian Walker preparou uma versão do jogo de estratégia Barbarians para a tela original. Seu manual de 2010 mostra a cidade de Fufluna num Series 3. Com cinco habitantes, ela produz seis unidades de comida e seis de ferro por turno. São doze cidades para defender. Se acabar o ouro, os soldados começam a desertar."
+              ]
+            },
+            "fr": {
+              "heading": "Ce qui manquait dans les manuels",
+              "paragraphs": [
+                "Pour les programmeurs en OPL, Clive Feather a rassemblé des informations tirées de manuels, du code source de jeux et de discussions sur le réseau Usenet. Une surprise l’attendait après la publication de la première version des Psionics Files. David Wood, de Psion, lui a fait envoyer un jeu complet de manuels de développement. La collection distingue même les fichiers de l’agenda du Series 3 d’origine de ceux du 3a.",
+                "Bien des années plus tard, Damian Walker a prévu une version de son jeu de stratégie Barbarians pour l’écran d’origine. Son manuel de 2010 montre la ville de Fufluna sur un Series 3. Avec cinq habitants, elle produit six unités de nourriture et six de fer par tour. Il faut défendre douze villes. Quand l’or vient à manquer, les soldats commencent à déserter."
+              ]
+            },
+            "de": {
+              "heading": "Was in den Handbüchern fehlte",
+              "paragraphs": [
+                "Clive Feather sammelte für OPL-Programmierer Informationen aus Handbüchern, dem Quellcode von Spielen und Diskussionen im Usenet. Nach Veröffentlichung der ersten Psionics Files erlebte er eine Überraschung. David Wood von Psion ließ ihm einen vollständigen Satz Entwicklerhandbücher schicken. Die Sammlung unterscheidet sogar zwischen den Terminkalenderdateien des ursprünglichen Series 3 und denen des 3a.",
+                "Viele Jahre später gab es von Damian Walkers Strategiespiel Barbarians noch eine Fassung für das ursprüngliche Display. Sein Handbuch von 2010 zeigt auf einem Series 3 die Stadt Fufluna. Mit fünf Einwohnern produziert sie pro Runde sechs Einheiten Nahrung und sechs Einheiten Eisen. Zwölf Städte gilt es zu verteidigen. Geht das Gold aus, beginnen die Soldaten zu desertieren."
+              ]
+            },
+            "ja": {
+              "heading": "説明書の先を知るには",
+              "paragraphs": [
+                "クライブ・フェザーは OPL を使う人のため、説明書やゲームのソースコード、ネット上の Usenet の議論から情報を集めた。最初の The Psionics Files を公開すると、思いがけないことが起きた。サイオンのデビッド・ウッドが開発者向けマニュアル一式を送るよう手配してくれた。フェザーの資料は初代 Series 3 と 3a で予定表のファイル形式まで区別している。",
+                "ずっと後になっても、ダミアン・ウォーカーの戦略ゲーム Barbarians には初代の画面に合わせた版があった。2010年の説明書には Series 3 で見たフフルナの町が載っている。人口5で毎ターン食料6、鉄6を産出する。守るべき町は十二。金が尽きると兵士たちが逃げ出す。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "手册没写的事",
+              "paragraphs": [
+                "克莱夫·费瑟为 OPL 程序员从手册、游戏源代码和 Usenet 网络讨论中搜集资料。第一版 The Psionics Files 发布后，他收到一份意外的礼物。Psion 的戴维·伍德安排人给他寄来一整套开发者手册。费瑟的资料甚至分别记录了初代 Series 3 和 3a 的日程文件格式。",
+                "许多年后，达米安·沃克的策略游戏 Barbarians 仍为初代屏幕留了一个版本。2010年的说明书展示了 Series 3 上的富弗卢纳城。人口为五，每回合产出六单位粮食、六单位铁。玩家要守十二座城。黄金一耗尽，士兵就开始开小差。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              5,
+              10
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What to do with the hinge",
+              "paragraphs": [
+                "Designer Martin Riddiford liked a flat battery made by Duracell. Finding a replacement in a shop would be a problem. Two ordinary AA cells, on the other hand, would make the case too thick if they sat under the keys. He put them along the spine. As the lid opened, the battery compartment swung into place as a prop, tilting the keyboard towards the typist.",
+                "Riddiford remembered showing the model to the project leader, who saw a use for the strip of space at the hinge. Eight keys there gave instant access to the programs. O’Regan nearly dropped his Psion the first time it sprang open. He could type two or three times faster on the new QWERTY keyboard than on his old Organiser. The space bar was noisy."
+              ]
+            },
+            "ru": {
+              "heading": "Куда деть шарнир",
+              "paragraphs": [
+                "Дизайнеру Мартину Риддифорду нравилась плоская батарейка Duracell. Беда в том, что найти ей замену в магазине было бы сложно. А с двумя обычными батарейками АА под клавишами корпус вышел бы слишком толстым. Риддифорд уложил их вдоль сгиба. Когда открывалась крышка, батарейный отсек поворачивался и служил подставкой, наклоняя клавиатуру к владельцу.",
+                "Риддифорд вспоминал, как показал макет руководителю проекта. Тот нашёл применение свободной полоске у шарнира. Там разместились восемь клавиш быстрого вызова программ. Когда О’Риган первый раз открыл подпружиненную крышку, то чуть не выронил Psion. На новой клавиатуре QWERTY он печатал в два-три раза быстрее, чем на прежнем Organiser. Правда, клавиша пробела громко стучала."
+              ]
+            },
+            "es": {
+              "heading": "Qué hacer con la bisagra",
+              "paragraphs": [
+                "Al diseñador Martin Riddiford le gustaba una pila plana de Duracell. Lo difícil sería encontrar repuestos en una tienda. En cambio, con dos pilas AA corrientes bajo las teclas la carcasa quedaría demasiado gruesa. Las colocó a lo largo del lomo. Al abrir la tapa, el compartimento giraba y servía de apoyo para inclinar el teclado hacia el usuario.",
+                "Riddiford recordaba haber enseñado la maqueta al responsable del proyecto. Este vio qué hacer con la franja libre en la bisagra. Allí se instalaron ocho teclas de acceso directo a los programas. La primera vez que O’Regan abrió la tapa de resorte casi se le cayó la Psion. En el nuevo teclado QWERTY escribía dos o tres veces más rápido que en su antigua Organiser. La barra espaciadora era ruidosa."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O que fazer com a dobradiça",
+              "paragraphs": [
+                "O projetista Martin Riddiford gostou de uma pilha plana da Duracell. O difícil seria encontrar outra nas lojas. Já com duas pilhas AA comuns sob as teclas, a caixa ficaria grossa demais. Ele as colocou ao longo da dobra. Ao abrir a tampa, o compartimento girava e servia de apoio, inclinando o teclado na direção de quem ia digitar.",
+                "Riddiford se lembrava de ter mostrado o modelo ao responsável pelo projeto, que encontrou uma utilidade para a faixa livre na dobradiça. Ali entraram oito teclas de acesso direto aos programas. O’Regan quase deixou o Psion cair na primeira vez que a tampa se abriu com a força da mola. No teclado QWERTY novo ele digitava duas a três vezes mais rápido que no velho Organiser. A barra de espaço fazia barulho."
+              ]
+            },
+            "fr": {
+              "heading": "Que faire de la charnière ?",
+              "paragraphs": [
+                "Le designer Martin Riddiford avait un faible pour une pile plate de Duracell. Encore fallait-il pouvoir en trouver une de rechange en magasin. Deux piles AA ordinaires sous les touches auraient donné trop d’épaisseur au boîtier. Il les a placées le long de la charnière. À l’ouverture, leur logement pivotait et servait de béquille, inclinant le clavier vers l’utilisateur.",
+                "Riddiford se souvenait d’avoir montré la maquette au chef de projet. Celui-ci a trouvé une utilité à la bande libre le long de la charnière. On y a logé huit touches d’accès direct aux logiciels. O’Regan a failli lâcher son Psion la première fois que le couvercle s’est ouvert sous l’effet du ressort. Avec le nouveau clavier QWERTY, il tapait deux à trois fois plus vite que sur son ancien Organiser. La barre d’espace était bruyante."
+              ]
+            },
+            "de": {
+              "heading": "Wohin mit dem Scharnier?",
+              "paragraphs": [
+                "Dem Designer Martin Riddiford gefiel eine flache Batterie von Duracell. Nur wäre im Laden schwer Ersatz zu finden gewesen. Mit zwei gewöhnlichen Mignonzellen unter den Tasten wäre das Gehäuse zu dick geworden. Er legte sie längs an die Hinterkante. Beim Aufklappen schwenkte das Batteriefach in eine Stützposition und neigte die Tastatur zum Benutzer hin.",
+                "Riddiford erinnerte sich, wie er das Modell dem Projektleiter zeigte. Der wusste etwas mit dem freien Streifen am Scharnier anzufangen. Acht Tasten für den direkten Aufruf von Programmen fanden dort Platz. Als der Deckel zum ersten Mal aufsprang, hätte O’Regan seinen Psion fast fallen lassen. Mit der neuen QWERTY-Tastatur tippte er zwei- bis dreimal so schnell wie auf seinem alten Organiser. Die Leertaste klapperte laut."
+              ]
+            },
+            "ja": {
+              "heading": "ちょうつがいの空き地",
+              "paragraphs": [
+                "デザイナーのマーティン・リディフォードはデュラセルの平たい電池が気に入っていた。ただ、店で交換用を探すのが難しい。普通の単3電池2本をキーの下に入れると本体が厚くなる。そこで背の部分に並べた。ふたを開けると電池室が回り込んで支えになり、キーボードが手前に傾いた。",
+                "試作模型をプロジェクト責任者に見せたときのことを、リディフォードが振り返っている。責任者はちょうつがい沿いの細長い空きに目を留めた。ここに八つのアプリ呼び出しキーが収まった。オリーガンは初めてふたがばねで開いたとき、端末を落としそうになった。新しい QWERTY キーボードでは以前の Organiser の2～3倍の速さで打てた。スペースキーの音は大きかった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "转轴处的空位",
+              "paragraphs": [
+                "设计师马丁·里迪福德看中了一款金霸王扁电池，可用户很难在店里买到替换品。把两节普通五号电池放在键盘下，机身又会太厚。他把电池沿着机身后脊排开。掀开盖子，电池仓转过去成了支架，让键盘朝打字的人倾斜。",
+                "里迪福德回忆，把模型拿给项目负责人看时，对方一眼相中了转轴旁空出的一条位置。八个直接调用程序的按键就安在了那里。奥里根第一次打开机器时，盖子一弹，差点让他失手把机器摔了。新 QWERTY 键盘让他打字的速度达到旧款 Organiser 的两三倍。只是空格键声音很响。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "An old calculator worth £30",
+              "paragraphs": [
+                "At its factory in Greenford, England, Psion said its automated line could turn out a Series 3 circuit board every seventy seconds. A camera checked components against a stored picture, rejecting a chip with bent legs. Five teams fitted boards into plastic cases with their displays.",
+                "The original 1991 screen measured 240 × 80 pixels. Under a row of program icons, files hung in lists beneath the applications that opened them. In summer 1992 a British offer brought the 128 KB model down from £199.95 to £169.95 in exchange for an old calculator or organiser. Psion listed Boots and Harrods among the shops."
+              ]
+            },
+            "ru": {
+              "heading": "Старый калькулятор за 30 фунтов",
+              "paragraphs": [
+                "По данным Psion, на фабрике в английском Гринфорде каждые семьдесят секунд с автоматической линии сходила плата Series 3. Камера сравнивала детали с образцом в памяти и отбраковывала микросхемы с погнутыми ножками. Пять бригад устанавливали платы и экраны в пластиковые корпуса.",
+                "У модели 1991 года экран вмещал 240 × 80 пикселей. Значки программ выстроились в ряд, под каждым висел список файлов, которые он открывал. Летом 1992 года британцам предложили сдать старый калькулятор или органайзер и купить модель на 128 КБ за 169,95 фунта при обычной цене 199,95. Среди магазинов Psion указала Boots и Harrods."
+              ]
+            },
+            "es": {
+              "heading": "Una calculadora usada por 30 libras",
+              "paragraphs": [
+                "Según Psion, en la fábrica inglesa de Greenford salía una placa de la Series 3 de la línea automática cada setenta segundos. Una cámara comparaba los componentes con una imagen guardada en memoria y rechazaba los chips con patillas dobladas. Cinco equipos montaban las placas y las pantallas en carcasas de plástico.",
+                "La pantalla de 1991 tenía 240 × 80 píxeles. Bajo los iconos de los programas, dispuestos en fila, se desplegaban listas de sus archivos. En el verano de 1992 una oferta británica rebajaba el modelo de 128 KB de 199,95 a 169,95 libras a cambio de una calculadora o agenda electrónica usada. Entre las tiendas que citaba Psion estaban Boots y Harrods."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma calculadora velha valia 30 libras",
+              "paragraphs": [
+                "Segundo a Psion, a cada setenta segundos saía uma placa do Series 3 da linha automatizada de sua fábrica em Greenford, na Inglaterra. Uma câmera comparava os componentes com uma imagem na memória e rejeitava chips com pinos tortos. Cinco equipes montavam placas e telas nas caixas de plástico.",
+                "A tela de 1991 tinha 240 × 80 pixels. Sob os ícones dos programas, dispostos em fila, apareciam as listas de arquivos de cada um. No verão britânico de 1992, uma promoção baixou o preço do modelo de 128 KB de 199,95 para 169,95 libras em troca de uma calculadora ou agenda eletrônica antiga. A Psion citava as lojas Boots e Harrods."
+              ]
+            },
+            "fr": {
+              "heading": "Une vieille calculatrice valait 30 livres",
+              "paragraphs": [
+                "Selon Psion, la ligne automatisée de son usine de Greenford, en Angleterre, produisait une carte électronique du Series 3 toutes les soixante-dix secondes. Une caméra comparait les composants à une image en mémoire et écartait les puces aux pattes tordues. Cinq équipes montaient les cartes et les écrans dans les boîtiers en plastique.",
+                "L’écran de 1991 comptait 240 × 80 pixels. Sous les icônes des logiciels, alignées côte à côte, descendaient les listes de leurs fichiers. Au Royaume-Uni, à l’été 1992, la reprise d’une calculatrice ou d’un agenda électronique ramenait le prix du modèle de 128 Ko de 199,95 à 169,95 livres. Parmi les magasins cités par Psion figuraient Boots et Harrods."
+              ]
+            },
+            "de": {
+              "heading": "Ein alter Taschenrechner für 30 Pfund",
+              "paragraphs": [
+                "Laut Psion fertigte die automatische Anlage im englischen Greenford alle siebzig Sekunden eine Platine für den Series 3. Eine Kamera verglich Bauteile mit einem gespeicherten Bild und sortierte Chips mit verbogenen Beinchen aus. Fünf Teams bauten Platinen und Displays in Kunststoffgehäuse ein.",
+                "Das Display von 1991 hatte 240 × 80 Pixel. Unter den nebeneinander angeordneten Programmsymbolen standen die Listen der jeweiligen Dateien. Im Sommer 1992 sank der Preis für das Modell mit 128 KB bei einer britischen Umtauschaktion von 199,95 auf 169,95 Pfund, wenn man einen alten Taschenrechner oder Organizer abgab. Als Händler nannte Psion unter anderem Boots und Harrods."
+              ]
+            },
+            "ja": {
+              "heading": "古い電卓に30ポンドの価値",
+              "paragraphs": [
+                "サイオンによると、英国グリーンフォードの工場では自動ラインから70秒に1枚、Series 3 の基板が出てきた。カメラで部品を記憶済みの画像と照合し、足の曲がったチップをはねた。五つの班が基板と画面をプラスチック製の本体に組み込んだ。",
+                "1991年型の画面は240×80画素。横一列のプログラムアイコンの下に、それぞれが開くファイルの一覧が垂れ下がった。1992年夏の英国では、古い電卓か電子手帳を下取りに出すと、通常199.95ポンドの128KB版が169.95ポンドになった。サイオンが挙げた取扱店にはブーツやハロッズがあった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "旧计算器能抵三十英镑",
+              "paragraphs": [
+                "据 Psion 介绍，英国格林福德工厂的自动生产线每七十秒就能产出一块 Series 3 电路板。摄像头把零件与存好的图片对比，筛掉引脚弯曲的芯片。五个小组把电路板和屏幕装进塑料外壳。",
+                "1991年款的屏幕为240×80像素。程序图标横排一行，每个图标下方列着它能打开的文件。1992年夏，英国有一项以旧换新优惠，交出一台旧计算器或电子记事本，标价199.95英镑的128KB版就只要169.95英镑。Psion 列出的商家包括博姿和哈罗德百货。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "newton",

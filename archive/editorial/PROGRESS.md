@@ -73,3 +73,7 @@ The Epoch account checks the window in the case and the purpose of its white ins
 ## 2026-12-20 · 10:01 UTC · Dialling the dentist and changing sides at Connect Four
 
 The Portfolio’s manual, 2TIC, two Chinese patent applications and a surviving CBE backup help distinguish what could be done on the hardware from what was proposed. For Microvision, check the 1979 score against the rule sheet. For Thumby Color, follow the vibration through the loss sequence in Bust a Thumb. Four more exhibits and reference labels in eight shared and two web languages. Verified source structure, no new binary or deployment.
+
+## 2026-12-20 · 10:08 UTC · A timer, a hinge and a label promising 96 games
+
+Trace MicroRace’s petrol consumption in source, distinguish two SnowFish trial periods, and follow the ordinary AA cells that gave the Series 3 its tilting keyboard. For Brick Game, distinguish the Mark II pictured here from two documented purchases in Spain. The ten texts for each exhibit and the reference map pass the structural checks. This remains source work.

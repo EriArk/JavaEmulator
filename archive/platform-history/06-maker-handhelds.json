@@ -2549,49 +2549,452 @@
       "image": "design-concepts/platform-stickers/espboy.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://certification.oshwa.org/ru000001.html",
-        "https://community.espboy.com/t/espboy-description-and-discussion/20",
-        "https://www.espboy.com/"
+        "https://gist.github.com/corax89/9d1af8e3aac1d6616c990ff52503abf7/3d8f972ff9dcfd111c6ed5d38521eb1c7a68aba9",
+        "https://habr.com/ru/articles/459714/",
+        "https://habr.com/ru/articles/472114/",
+        "https://github.com/ESPboy-edu/ESPboy_little_game_engine",
+        "https://habr.com/ru/articles/469647/",
+        "https://www.hackster.io/news/espboy-is-a-12-open-source-and-hacker-friendly-retro-game-console-36a934b29d81",
+        "https://habr.com/ru/articles/500336/",
+        "https://certification.oshwa.org/ru000001.html"
       ],
       "specs": {
-        "display": "128 × 128 color TFT",
+        "display": "128 × 128 TFT",
         "processor": "ESP8266",
-        "connectivity": "Wi-Fi / expansion header"
+        "connectivity": "Wi-Fi"
       },
       "copy": {
         "en": {
-          "headline": "A little console with room to grow",
-          "article": "ESPboy grew from maker Roman Sokolov's idea of a pocket device for games, learning and electronic experiments. Its ESP8266 chip, color screen, Wi-Fi and expansion connector make it more than a fixed game console. The Little Game Engine even gives it a small programming environment and its own games, alongside other community projects. Swapping software or adding hardware is part of the fun: ESPboy is a playable workshop in your pocket."
+          "headline": "How far can you get on half a tank?",
+          "article": "In MicroRace the fuel gauge starts at 50 and goes up to 100. Try pulling over for a moment. Even at a complete standstill the car burns a unit every half second. In 2019 it took one small edit to make that tank last twice as long. Anyone who followed the link from Roman Sokolov’s guide to the ESPboy found the entire game laid out in a browser, ready to change."
         },
         "es": {
-          "headline": "Una consola que puede crecer",
-          "article": "ESPboy nació de la idea del creador Roman Sokolov: un dispositivo de bolsillo para jugar, aprender y experimentar con electrónica. Su chip ESP8266, pantalla en color, Wi-Fi y conector de expansión le permiten ser más que una consola fija. Little Game Engine aporta un pequeño entorno de programación y juegos propios, junto a otros proyectos comunitarios. Cambiar software o añadir módulos forma parte de la diversión: un taller jugable de bolsillo."
+          "headline": "¿Cuánto dura medio depósito?",
+          "article": "En MicroRace el indicador de combustible llega hasta 100 y la carrera empieza en 50. Prueba a parar un momento. Aunque el coche esté quieto, cada medio segundo gasta una unidad. En 2019, para que el depósito durara el doble, bastaba con retocar una línea del programa. Siguiendo el enlace de la guía de Roman Sokolov sobre la ESPboy, se abría en el navegador el código entero del juego, listo para modificarlo."
         },
         "pt-BR": {
-          "headline": "Um console que pode crescer",
-          "article": "ESPboy nasceu da ideia do criador Roman Sokolov de fazer um aparelho de bolso para jogar, aprender e experimentar eletrônica. O chip ESP8266, a tela colorida, o Wi-Fi e o conector de expansão fazem dele mais que um console fixo. O Little Game Engine oferece um ambiente pequeno de programação e jogos próprios. Trocar programas ou acrescentar módulos faz parte da diversão: uma oficina jogável no bolso."
+          "headline": "Até onde dá para ir com meio tanque?",
+          "article": "Em MicroRace o marcador de combustível vai até 100. Você larga com 50. Experimente encostar o carro. Mesmo parado, ele gasta uma unidade a cada meio segundo. Em 2019, para fazer o tanque durar o dobro, bastava mudar uma linha do programa. Quem seguia o link do guia de Roman Sokolov sobre o ESPboy encontrava no navegador o código inteirinho do jogo, pronto para mexer."
         },
         "ru": {
-          "headline": "Приставка, которую можно расширять",
-          "article": "ESPboy выросла из идеи разработчика Романа Соколова объединить в карманном гаджете игры, обучение и электронные эксперименты. Чип ESP8266, цветной экран, Wi-Fi и разъём расширения делают её больше, чем обычной приставкой. Little Game Engine добавляет собственные игры и небольшую среду разработки наряду с проектами сообщества. Менять программы или подключать новые модули — часть удовольствия. ESPboy — настоящая игровая мастерская в кармане."
+          "headline": "На сколько хватит полбака?",
+          "article": "В MicroRace можно остановиться и всё равно остаться без бензина. Каждые полсекунды из бака уходит единица топлива. На старте их пятьдесят, ровно полбака. В 2019 году удвоить запас хода можно было одной поправкой в программе. Стоило перейти по ссылке из статьи Романа Соколова о приставке ESPboy, и в браузере открывался весь исходный код гонки."
         },
         "fr": {
-          "headline": "Une console à faire évoluer",
-          "article": "ESPboy vient de l'idée de Roman Sokolov : un appareil de poche pour jouer, apprendre et expérimenter l'électronique. Sa puce ESP8266, son écran couleur, le Wi-Fi et le connecteur d'extension en font plus qu'une console figée. Little Game Engine lui apporte un petit environnement de création et des jeux propres. Changer les logiciels ou ajouter des modules fait partie du plaisir : un atelier jouable dans la poche."
+          "headline": "Jusqu’où va-t-on avec un demi-plein ?",
+          "article": "Dans MicroRace, la jauge va jusqu’à 100. Au départ, elle indique 50. Essayez de vous garer un instant. Même à l’arrêt, la voiture consomme une unité toutes les demi-secondes. En 2019, il suffisait de retoucher une ligne du programme pour doubler la durée du plein. Le lien donné par Roman Sokolov dans son guide de l’ESPboy ouvrait dans le navigateur tout le code du jeu, prêt à être modifié."
         },
         "de": {
-          "headline": "Eine Konsole, die mitwächst",
-          "article": "ESPboy entstand aus Roman Sokolovs Idee eines Taschengeräts zum Spielen, Lernen und Experimentieren. ESP8266-Chip, Farbbildschirm, WLAN und Erweiterungsanschluss machen es zu mehr als einer festen Konsole. Die Little Game Engine bringt eine kleine Programmierumgebung und eigene Spiele neben weiteren Community-Projekten. Neue Software oder Module auszuprobieren gehört zum Vergnügen: ESPboy ist eine spielbare Werkstatt für unterwegs."
+          "headline": "Wie weit reicht ein halber Tank?",
+          "article": "In MicroRace reicht die Tankanzeige bis 100. Beim Start steht sie auf 50. Halten Sie einmal kurz an. Auch im Stand verbraucht der Wagen jede halbe Sekunde eine Einheit. 2019 genügte eine einzige kleine Änderung am Programm, damit der Tank doppelt so lange hielt. Wer dem Link in Roman Sokolows Anleitung zum ESPboy folgte, hatte den gesamten Quelltext des Spiels im Browser vor sich und konnte gleich darin schreiben."
         },
         "ja": {
-          "headline": "拡張できる小さなゲーム機",
-          "article": "ESPboyは、開発者Roman Sokolovがゲーム、学習、電子工作を一つの携帯機にまとめようとした構想から生まれた。ESP8266、カラー画面、Wi-Fi、拡張端子を備え、固定されたゲーム機以上のことができる。Little Game Engineには独自ゲームと小さな開発環境があり、コミュニティの作品も広がる。ソフトを入れ替え、モジュールを増やす楽しさを持った、ポケットの工作室だ。"
+          "headline": "燃料半分でどこまで走れるか",
+          "article": "『MicroRace』は満タンで100、スタート時の燃料は50。ちょっと路肩に車を止めてみよう。動かなくても、半秒ごとに燃料が1ずつ減っていく。2019年にはプログラムを1か所書き換えるだけで、燃料を倍の時間もたせることができた。ロマン・ソコロフがESPboyの解説記事に載せたリンクをたどると、ブラウザーにゲームのソースコードが丸ごと現れ、その場で編集できたのだ。"
         },
         "zh-CN": {
-          "headline": "能够不断扩展的小主机",
-          "article": "ESPboy 源于创作者 Roman Sokolov 的想法：把游戏、学习和电子实验装进同一个口袋设备。ESP8266 芯片、彩色屏幕、Wi-Fi 和扩展接口让它不仅是一台固定用途的游戏机。Little Game Engine 提供小型编程环境和自己的游戏，社区也创造了其他项目。更换软件、加装模块本身就是乐趣：ESPboy 是一间可以玩耍的口袋工作室。"
+          "headline": "半箱油能跑多远？",
+          "article": "《MicroRace》的油表满格是100，发车时只有50。试试把车停在路边。哪怕车轮一动不动，每半秒照样耗掉一个单位的油。2019年，只要改动一行程序，就能让一箱油多撑一倍时间。顺着罗曼·索科洛夫在ESPboy教程里给出的链接点进去，浏览器里便是完整的游戏源代码，随手就能改。"
         }
-      }
+      },
+      "sourceLabels": [
+        "GitHub Gist · microrace.c · 2019-09-08",
+        "Хабр · Виртуальная машина на ESP8266 для запуска игр · 2019-07-11",
+        "Хабр · Игровая консоль и игры к ней своими руками. Little Game Engine + ESPboy · 2019-10-18",
+        "ESPboy · ESPboy_little_game_engine",
+        "Хабр · ESPboy гаджет для ретро игр и экспериментов с IoT · 2019-10-01",
+        "Hackster.io · ESPboy Is a $12 Open Source and Hacker-Friendly Retro Game Console",
+        "Хабр · Часть 2. Mодули и AppStore. ESPboy — гаджет для ретро игр и экспериментов с IoT · 2020-05-04",
+        "Open Source Hardware Association · ESPboy · RU000001 · 2020-06-01"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Fuel and road in MicroRace",
+          "Igor’s only Arduino",
+          "From the browser to a pocket",
+          "Installing Little Game Engine",
+          "Sokolov’s teaching experiment",
+          "Parts and connectors",
+          "Radio, GPS and Spectrum music",
+          "Open hardware certificate"
+        ],
+        "ru": [
+          "Топливо и дорога в MicroRace",
+          "Единственная Arduino Игоря",
+          "Из браузера в карман",
+          "Установка Little Game Engine",
+          "Как Соколов задумал учить детей",
+          "Детали и разъёмы",
+          "Радио, GPS и музыка со «Спектрума»",
+          "Сертификат открытого оборудования"
+        ],
+        "es": [
+          "El combustible y la carretera en MicroRace",
+          "La única Arduino de Igor",
+          "Del navegador al bolsillo",
+          "Instalar Little Game Engine",
+          "La idea educativa de Sokolov",
+          "Piezas y conectores",
+          "Radio, GPS y música del Spectrum",
+          "Certificado de hardware abierto"
+        ],
+        "pt-BR": [
+          "Combustível e pista em MicroRace",
+          "O único Arduino de Igor",
+          "Do navegador para o bolso",
+          "Instalação da Little Game Engine",
+          "Como Sokolov queria ensinar",
+          "Peças e conectores",
+          "Rádio, GPS e músicas do Spectrum",
+          "Certificado de hardware aberto"
+        ],
+        "fr": [
+          "Essence et chaussée de MicroRace",
+          "L’unique Arduino d’Igor",
+          "Du navigateur à la poche",
+          "Installer le Little Game Engine",
+          "L’idée pédagogique de Sokolov",
+          "Pièces et connecteurs",
+          "Radio, GPS et musique du Spectrum",
+          "Certificat de matériel libre"
+        ],
+        "de": [
+          "Sprit und Fahrbahn in MicroRace",
+          "Igors einziger Arduino",
+          "Vom Browser in die Tasche",
+          "Little Game Engine installieren",
+          "Sokolows Lehrversuch",
+          "Bauteile und Anschlüsse",
+          "Radio, GPS und Spectrum-Musik",
+          "Zertifikat für offene Hardware"
+        ],
+        "ja": [
+          "『MicroRace』の燃料と道路",
+          "イーゴリの1枚のArduino",
+          "ブラウザーからポケットへ",
+          "Little Game Engineの導入",
+          "ソコロフの教育実験",
+          "部品と端子",
+          "ラジオとGPSとSpectrumの音楽",
+          "オープンハードウェア認証"
+        ],
+        "zh-CN": [
+          "《MicroRace》的燃料与道路",
+          "伊戈尔唯一的Arduino",
+          "从浏览器到衣袋",
+          "安装Little Game Engine",
+          "索科洛夫的教学实验",
+          "零件与接口",
+          "收音机、GPS和Spectrum音乐",
+          "开源硬件认证"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          3
+        ],
+        "facts": [
+          3,
+          5,
+          8
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "One precious Arduino",
+              "paragraphs": [
+                "Igor, who signed his work corax89, had just one Arduino Uno. Each time he made a tiny change to a game he had to write the program to the board again. Worried he might wear it out, he set about inventing a machine in software that could run the game for him. The first attempt was painfully slow. It kept running out of memory.",
+                "By July 2019 he had a new machine, the Little Game Engine. One version ran in a browser. There he could write in a language much like C and watch the results. He also had a real handheld on his desk to try it on. Sokolov had sent him an ESPboy."
+              ]
+            },
+            "ru": {
+              "heading": "Единственная плата",
+              "paragraphs": [
+                "У Игоря, знакомого читателям Хабра под именем corax89, была одна-единственная Arduino Uno. Чуть поправишь игру, и надо заново прошивать плату. Игорь боялся её испортить и придумал написать программу, которая сама исполняла бы команды игры. Первый вариант работал до обидного медленно. Ещё и памяти постоянно не хватало.",
+                "К июлю 2019 года у Игоря была новая виртуальная машина, Little Game Engine. Одну её версию он написал для браузера. Там же можно было сочинять игры на языке, похожем на Си, и сразу смотреть, что получилось. А для опытов с настоящей карманной приставкой Соколов прислал ему свой ESPboy."
+              ]
+            },
+            "es": {
+              "heading": "Una sola Arduino",
+              "paragraphs": [
+                "Igor, que firmaba como corax89, tenía una única placa Arduino Uno. Cada vez que hacía un pequeño cambio en un juego le tocaba grabar de nuevo el programa en la placa. Temía estropearla. Se propuso crear una máquina de software que interpretara las instrucciones del juego. La primera versión era desesperadamente lenta y se quedaba sin memoria a cada rato.",
+                "En julio de 2019 Igor ya tenía otra máquina virtual, Little Game Engine. Una de sus versiones funcionaba en el navegador. Allí podía escribir un juego en un lenguaje parecido a C y probarlo al instante. También tenía a mano una consola de verdad para sus experimentos. Sokolov le había enviado una ESPboy."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um único Arduino",
+              "paragraphs": [
+                "Igor, que assinava como corax89, só tinha uma placa Arduino Uno. A cada ajuste mínimo em um jogo, lá ia ele gravar o programa na placa outra vez. Com receio de estragá-la, decidiu criar em software uma máquina capaz de executar as instruções do jogo. A primeira versão era de uma lentidão exasperante. E vivia ficando sem memória.",
+                "Em julho de 2019, Igor já tinha outra máquina virtual, a Little Game Engine. Uma das versões rodava no navegador. Ali ele podia escrever um jogo numa linguagem parecida com C e testar na hora. Para suas experiências com um portátil de verdade, Sokolov havia lhe enviado um ESPboy."
+              ]
+            },
+            "fr": {
+              "heading": "Une seule carte Arduino",
+              "paragraphs": [
+                "Igor, qui signait corax89, ne possédait qu’une carte Arduino Uno. La moindre retouche à un jeu l’obligeait à réécrire le programme dans la mémoire de la carte. De peur de l’user, il décida de créer une machine virtuelle qui exécuterait les instructions du jeu. La première version était d’une lenteur désespérante et manquait sans cesse de mémoire.",
+                "En juillet 2019, Igor disposait d’une nouvelle machine, le Little Game Engine. Une version tournait dans un navigateur. Il pouvait y écrire un jeu dans un langage proche du C et l’essayer aussitôt. Sur son bureau, il avait aussi une vraie console portable pour ses expériences. Sokolov lui avait envoyé un ESPboy."
+              ]
+            },
+            "de": {
+              "heading": "Der einzige Arduino",
+              "paragraphs": [
+                "Igor, der seine Arbeiten als corax89 veröffentlichte, hatte nur einen einzigen Arduino Uno. Für jede noch so kleine Änderung an einem Spiel musste er das Programm erneut auf die Platine schreiben. Aus Sorge um seinen Arduino beschloss er, eine Maschine zu programmieren, die selbst die Spielbefehle ausführen konnte. Der erste Versuch lief quälend langsam. Ständig ging der Speicher aus.",
+                "Im Juli 2019 hatte Igor eine neue virtuelle Maschine, die Little Game Engine. Eine Fassung lief im Browser. Dort konnte er in einer Sprache ähnlich wie C ein Spiel schreiben und sofort ausprobieren. Zum Testen stand ihm auch eine echte Handkonsole zur Verfügung. Sokolow hatte ihm einen ESPboy geschickt."
+              ]
+            },
+            "ja": {
+              "heading": "たった1枚のArduino",
+              "paragraphs": [
+                "corax89の名で活動していたイーゴリは、Arduino Unoを1枚しか持っていなかった。ゲームをほんの少し直すたびに、基板にプログラムを書き込み直す。壊してしまうのが心配で、ゲームの命令を実行する機械をソフトウェアで作ることにした。最初の試作機は気が遠くなるほど遅く、すぐにメモリーも足りなくなった。",
+                "2019年7月、イーゴリにはLittle Game Engineという新しい仮想マシンがあった。ブラウザー版では、Cに似た言語でゲームを書いてすぐに試せる。机の上には実験用の携帯ゲーム機もあった。ソコロフがESPboyを送ってくれたのだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "唯一的一块Arduino",
+              "paragraphs": [
+                "以corax89为网名的伊戈尔只有一块Arduino Uno。游戏稍有改动，就得把程序重新写进板子。他怕把板子用坏，决定用软件造一台能执行游戏指令的机器。第一次尝试的结果让人心焦，速度慢得出奇，内存还老是不够。",
+                "到2019年7月，伊戈尔有了新的虚拟机Little Game Engine。其中一个版本在浏览器里运行，可以用类似C的语言编写游戏，写完马上就能试。他的桌上还有一台用来做实验的真掌机。那是索科洛夫寄给他的ESPboy。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Five seconds by the roadside",
+              "paragraphs": [
+                "In October Sokolov posted links to more than twenty games. Choose MicroRace, click Compile and then Run. To take the race with you, start an ESPboy equipped with the engine while holding B. The console set up a Wi-Fi network of its own. Connect to it and a page in the browser let you copy the compiled game straight into the handheld’s memory.",
+                "Press up to accelerate, down to brake. Steer into a fuel pickup and you gain ten units, about five more seconds on the road if there’s room in the tank. Hit another car and you stop dead. The faster you were going, the more damage you risk.",
+                "Look closely at the road. Corax drew it a strip at a time. Up near the horizon he used a picture 32 dots wide. A little closer he doubled its width. Right under your wheels it stretched across the whole 128-dot screen."
+              ]
+            },
+            "ru": {
+              "heading": "Пять секунд на дороге",
+              "paragraphs": [
+                "В октябре Соколов опубликовал ссылки на два с лишним десятка игр. Выбираешь MicroRace, жмёшь Compile, потом Run. Чтобы забрать гонку с собой, на приставке с Little Game Engine при включении зажимали кнопку B. ESPboy поднимал собственную сеть Wi-Fi. Подключившись к ней, можно было прямо из браузера записать готовую игру в память приставки.",
+                "Стрелкой вверх прибавляешь газ, вниз тормозишь. Подобрал топливо на дороге, получаешь десять единиц. Если в баке хватит места, выиграл ещё секунд пять. Врезался в другую машину, встаёшь намертво. Чем выше скорость в момент удара, тем больше рискуешь разбить автомобиль.",
+                "Присмотритесь к асфальту. Игорь рисовал его полосками. У горизонта он брал картинку шириной в 32 точки, чуть ближе растягивал её вдвое, а у самых колёс она занимала уже все 128 точек экрана."
+              ]
+            },
+            "es": {
+              "heading": "Cinco segundos de carretera",
+              "paragraphs": [
+                "En octubre, Sokolov publicó enlaces a más de veinte juegos. Elegías MicroRace, pulsabas Compile y luego Run. Para llevarte la carrera a casa, encendías la ESPboy con el motor instalado y mantenías pulsado el botón B. La consola creaba su propia red wifi. Una vez conectado, podías copiar el juego compilado a la memoria de la consola desde una página del navegador.",
+                "Hacia arriba aceleras y hacia abajo frenas. Si recoges combustible por el camino, ganas diez unidades. Eso te da unos cinco segundos más si te cabe todo en el depósito. Si chocas con otro coche, te paras en seco. Cuanta más velocidad lleves, más daño puedes sufrir.",
+                "Fíjate en el asfalto. Corax lo dibujó franja a franja. Cerca del horizonte la imagen tenía 32 puntos de ancho. Un poco más cerca medía el doble. Bajo las ruedas ocupaba los 128 puntos de la pantalla."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Cinco segundos de estrada",
+              "paragraphs": [
+                "Em outubro, Sokolov publicou links para mais de vinte jogos. Era só escolher MicroRace, clicar em Compile e depois em Run. Para levar a corrida no bolso, você ligava o ESPboy com a Little Game Engine instalada, segurando o botão B. O console criava uma rede Wi-Fi própria. Depois de se conectar a ela, dava para copiar o jogo compilado para a memória do portátil pelo navegador.",
+                "Para cima acelera, para baixo freia. Pegar combustível no caminho rende dez unidades. Se couber tudo no tanque, são mais uns cinco segundos de corrida. Uma batida com outro carro faz você parar na hora. Quanto maior a velocidade, maior o estrago que a batida pode fazer.",
+                "Repare no asfalto. Corax o desenhou faixa por faixa. Perto do horizonte usou uma imagem com 32 pontos de largura. Um pouco mais perto, dobrou a largura. Bem embaixo das rodas, a imagem ocupava os 128 pontos da tela."
+              ]
+            },
+            "fr": {
+              "heading": "Cinq secondes de route",
+              "paragraphs": [
+                "En octobre, Sokolov publia des liens vers une bonne vingtaine de jeux. On choisissait MicroRace, puis on cliquait sur Compile et sur Run. Pour emporter la course avec soi, on allumait un ESPboy équipé du moteur en maintenant le bouton B enfoncé. La console créait son propre réseau Wi-Fi. Une fois la connexion établie, une page du navigateur permettait de copier le jeu compilé dans la mémoire de la console.",
+                "Flèche vers le haut pour accélérer, vers le bas pour freiner. Au passage, faites le plein de dix unités. Si le réservoir peut les contenir, vous gagnez environ cinq secondes de course. Un choc avec une autre voiture vous arrête net. Plus vous allez vite, plus vous risquez de dégâts.",
+                "Regardez la chaussée. Corax l’a dessinée bande par bande. À l’horizon, il a pris une image de 32 points de large. Un peu plus près, il a doublé sa largeur. Sous vos roues, elle occupe les 128 points de l’écran."
+              ]
+            },
+            "de": {
+              "heading": "Fünf Sekunden mehr auf der Straße",
+              "paragraphs": [
+                "Im Oktober veröffentlichte Sokolow Links zu gut zwanzig Spielen. Man wählte MicroRace, klickte auf Compile und dann auf Run. Wer das Rennen mitnehmen wollte, hielt beim Einschalten eines ESPboy mit installierter Engine die Taste B gedrückt. Die Konsole richtete ein eigenes WLAN ein. War die Verbindung hergestellt, ließ sich das fertige Spiel über eine Seite im Browser direkt in den Speicher der Konsole kopieren.",
+                "Mit dem Pfeil nach oben geben Sie Gas, mit dem Pfeil nach unten bremsen Sie. Unterwegs gibt es zehn Einheiten Sprit einzusammeln. Passen alle in den Tank, reicht das für etwa fünf weitere Sekunden. Bei einem Zusammenstoß mit einem anderen Wagen bleiben Sie schlagartig stehen. Je höher das Tempo, desto größer der mögliche Schaden.",
+                "Schauen Sie sich die Fahrbahn an. Corax zeichnete sie Streifen für Streifen. Am Horizont nahm er ein Bild von 32 Punkten Breite. Etwas näher verdoppelte er die Breite. Direkt unter den Rädern füllte das Bild alle 128 Punkte des Displays aus."
+              ]
+            },
+            "ja": {
+              "heading": "あと5秒走れる",
+              "paragraphs": [
+                "10月、ソコロフは20本を超えるゲームへのリンクを公開した。『MicroRace』を選び、Compile、Runの順にクリックする。外へ持ち出したければ、Little Game Engineの入ったESPboyのBボタンを押したまま電源を入れる。すると本体がWi-Fiのアクセスポイントになる。そのネットワークに接続し、ブラウザーからコンパイル済みのゲームを本体のメモリーにコピーできた。",
+                "上で加速、下でブレーキ。道路の燃料を拾うと10増える。タンクに余裕があれば、これであと5秒ほど走れる。ほかの車にぶつかると急停止。スピードが出ているほど大きな損傷を受けやすい。",
+                "路面に注目しよう。イーゴリは道を帯状に分けて描いた。地平線の近くでは横32ドットの絵を使い、少し手前では幅を2倍にする。タイヤの真下では画面いっぱいの128ドットに広がる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "路上多跑五秒",
+              "paragraphs": [
+                "10月，索科洛夫贴出了二十多款游戏的链接。选《MicroRace》，先点Compile，再点Run。要把赛车带出门，就在装好Little Game Engine的ESPboy上按住B键开机。掌机会建立自己的Wi-Fi网络。连上之后，通过浏览器里的网页就能把编译好的游戏直接复制到掌机里。",
+                "按上加速，按下刹车。在路上捡到燃料能补十个单位的油。只要油箱装得下，就能多跑五秒左右。撞上别的车，自己的车立刻停住。撞车时开得越快，车子可能伤得越重。",
+                "仔细看看路面。伊戈尔把公路分成一条条横带来画。地平线附近用的是一张宽32个像素的图。往近处挪一点，宽度就翻了一番。到了车轮底下，画面横跨屏幕全部128个像素。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              5
+            ],
+            [
+              3,
+              5,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Learning backwards",
+              "paragraphs": [
+                "Sokolov thought it took a beginner far too long to get from a bare circuit board to something worth showing a friend. He wanted children to have a working console in their hands early enough to wonder how it worked.",
+                "In October 2019 he put the cost of the parts at about $12 and allowed a couple of hours for soldering. A WeMos D1 Mini board with an ESP8266, a square colour display, eight buttons, a rechargeable battery and a light that could change colour all fitted in your pocket."
+              ]
+            },
+            "ru": {
+              "heading": "Учёба с другого конца",
+              "paragraphs": [
+                "По опыту Соколова, от голой платы на столе до первой поделки, которой можно похвастать перед друзьями, у новичка проходило слишком много времени. Хотелось поскорее дать ребёнку в руки работающую приставку. Тут уж он сам спросит, что у неё внутри.",
+                "В октябре 2019 года Соколов оценивал детали примерно в 12 долларов. На пайку отводил пару часов. Плата WeMos D1 Mini с микроконтроллером ESP8266, квадратный цветной экран, восемь кнопок, аккумулятор и разноцветный светодиод умещались в кармане."
+              ]
+            },
+            "es": {
+              "heading": "Aprender al revés",
+              "paragraphs": [
+                "A Sokolov le parecía que un principiante tardaba demasiado en pasar de una placa de circuitos a algo que enseñar a los amigos. Quería que los niños tuvieran cuanto antes una consola en las manos y empezaran a preguntarse cómo funcionaba.",
+                "En octubre de 2019 calculaba unos 12 dólares para las piezas y un par de horas de soldadura. Una placa WeMos D1 Mini con un ESP8266, una pantalla cuadrada en color, ocho botones, una batería recargable y un led que cambiaba de color cabían en un bolsillo."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Aprender de trás para a frente",
+              "paragraphs": [
+                "Sokolov achava que um iniciante levava tempo demais para passar de uma placa de circuito a algo que desse gosto de mostrar aos amigos. Queria pôr logo nas mãos da criança um console funcionando. Assim ela mesma teria curiosidade de saber o que havia dentro.",
+                "Em outubro de 2019, a conta de Sokolov dava cerca de 12 dólares pelas peças e um par de horas com o ferro de solda. Uma placa WeMos D1 Mini com um ESP8266, uma tela quadrada colorida, oito botões, uma bateria recarregável e um LED que mudava de cor cabiam no bolso."
+              ]
+            },
+            "fr": {
+              "heading": "Apprendre en commençant par la fin",
+              "paragraphs": [
+                "Entre le circuit imprimé tout nu et la première réalisation qu’on est fier de montrer à ses amis, le chemin paraissait bien long à Sokolov pour un débutant. Il voulait vite mettre entre les mains d’un enfant une console en état de marche. À l’enfant de se demander comment elle fonctionnait.",
+                "En octobre 2019, il estimait le prix des pièces à une douzaine de dollars et comptait deux bonnes heures de soudure. La carte WeMos D1 Mini avec son ESP8266, l’écran carré en couleur, les huit boutons, la batterie rechargeable et la diode qui changeait de couleur tenaient dans une poche."
+              ]
+            },
+            "de": {
+              "heading": "Vom fertigen Gerät zur ersten Frage",
+              "paragraphs": [
+                "Sokolow fand, dass es für Anfänger viel zu lange dauerte, bis aus einer nackten Platine etwas wurde, das man Freunden stolz zeigen konnte. Er wollte Kindern möglichst bald eine funktionierende Konsole in die Hand geben. Dann würden sie schon von selbst fragen, wie sie funktionierte.",
+                "Im Oktober 2019 veranschlagte er rund zwölf Dollar für die Bauteile und etwa zwei Stunden fürs Löten. Eine WeMos-D1-Mini-Platine mit ESP8266, ein quadratischer Farbbildschirm, acht Tasten, ein Akku und eine LED, die ihre Farbe wechseln konnte, passten in die Hosentasche."
+              ]
+            },
+            "ja": {
+              "heading": "完成品から学ぶ",
+              "paragraphs": [
+                "初心者がむき出しの基板から始めて、友達に自慢できるものを仕上げるまでには時間がかかりすぎる。ソコロフはそう考えた。早いうちに子供の手にちゃんと動くゲーム機を渡して、中がどうなっているのか興味を持ってもらいたかった。",
+                "2019年10月のソコロフの見積もりでは、部品代は約12ドル、はんだ付けに2時間ほど。ESP8266を載せたWeMos D1 Miniの基板、正方形のカラー画面、8個のボタン、充電池、色の変わるLEDが、みんなポケットに収まった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "倒过来学",
+              "paragraphs": [
+                "索科洛夫觉得，初学者从一块光秃秃的电路板起步，得花太久才能做出一件让自己忍不住想拿给朋友看的东西。他想早点让孩子拿到一台能玩的掌机。有了它，孩子自然会好奇里面是怎么回事。",
+                "2019年10月，索科洛夫算过一笔账，零件大约12美元，焊接要两个钟头左右。一块配有ESP8266的WeMos D1 Mini开发板、一块方形彩屏、八个按键、一块充电电池和一盏会变色的LED灯，统统能塞进衣袋。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              7
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A radio in the expansion socket",
+              "paragraphs": [
+                "By May 2020 Sokolov had plugged in a tuner and written the software to find FM stations. You listened through headphones. Another attachment gave you a choice of two screens, one to see where you were and the other to find your way back to a place saved in memory.",
+                "Even a disappointment produced an accessory. Sokolov barely had room for his ZX Spectrum emulator, let alone the extra sound chip he wanted to imitate. Thanks to Shiru’s experiments with sound, the ESPboy got a separate audio board and a program to play Spectrum music. On 1 June 2020 the Open Source Hardware Association registered version 3.7 under the number RU000001."
+              ]
+            },
+            "ru": {
+              "heading": "Радио в разъёме расширения",
+              "paragraphs": [
+                "К маю 2020 года Соколов подключил к приставке тюнер и наладил поиск станций в FM-диапазоне. Радио слушали в наушниках. С другим модулем можно было переключаться между двумя экранами. Один показывал, где находишься, второй вёл к точке, которую заранее занесли в память.",
+                "Одно дополнение появилось благодаря неудаче. Соколов еле уместил в памяти эмулятор ZX Spectrum. О том, чтобы вдобавок воспроизвести работу музыкального сопроцессора, пришлось забыть. Зато благодаря опытам Shiru у ESPboy появились отдельная звуковая плата и проигрыватель музыки со «Спектрума». 1 июня 2020 года Ассоциация открытого оборудования зарегистрировала версию 3.7 под номером RU000001."
+              ]
+            },
+            "es": {
+              "heading": "Una radio en el conector de expansión",
+              "paragraphs": [
+                "En mayo de 2020 Sokolov ya había conectado un sintonizador y programado la búsqueda de emisoras de FM. Se escuchaban por los auriculares. Otro accesorio ofrecía dos pantallas, una para ver dónde estabas y otra para orientarte hacia un lugar guardado en la memoria.",
+                "Incluso un contratiempo dio lugar a un accesorio. Sokolov apenas logró meter el emulador de ZX Spectrum en la memoria. No quedaba espacio para emular también el chip de sonido. Gracias a los experimentos de Shiru, la ESPboy consiguió una placa de audio aparte y un reproductor de música del Spectrum. El 1 de junio de 2020 la Open Source Hardware Association registró la versión 3.7 con el número RU000001."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um rádio no conector de expansão",
+              "paragraphs": [
+                "Em maio de 2020, Sokolov já havia ligado um sintonizador ao portátil e programado a busca de emissoras de FM. Para ouvir, era só pôr os fones. Outro acessório oferecia duas telas, uma que mostrava sua localização e outra que guiava você até um ponto salvo na memória.",
+                "Até um contratempo rendeu um acessório. Sokolov mal conseguiu encaixar o emulador de ZX Spectrum na memória. Faltou espaço para emular também o chip de som. Graças às experiências de Shiru, o ESPboy ganhou uma placa de áudio à parte e um programa para tocar músicas do Spectrum. Em 1º de junho de 2020, a Open Source Hardware Association registrou a versão 3.7 sob o número RU000001."
+              ]
+            },
+            "fr": {
+              "heading": "La radio sur le port d’extension",
+              "paragraphs": [
+                "En mai 2020, Sokolov avait branché un tuner et programmé la recherche des stations FM. On écoutait la radio au casque. Un autre accessoire proposait deux écrans, l’un pour savoir où l’on se trouvait, l’autre pour rejoindre un lieu enregistré en mémoire.",
+                "Même un échec lui valut un accessoire. Sokolov avait tout juste réussi à loger son émulateur de ZX Spectrum en mémoire. Impossible d’y simuler en plus la puce sonore. Grâce aux expériences de Shiru, l’ESPboy reçut une carte audio séparée et un programme pour écouter la musique du Spectrum. Le 1er juin 2020, l’Open Source Hardware Association inscrivit la version 3.7 sous le numéro RU000001."
+              ]
+            },
+            "de": {
+              "heading": "Ein Radio am Erweiterungsanschluss",
+              "paragraphs": [
+                "Bis Mai 2020 hatte Sokolow einen Tuner angeschlossen und einen Sendersuchlauf für UKW programmiert. Man hörte über Kopfhörer. Ein anderer Aufsatz bot zwei Ansichten. Die eine zeigte, wo man war, die andere wies den Weg zu einem gespeicherten Ort.",
+                "Selbst ein Rückschlag brachte Zubehör hervor. Sokolows Emulator für den ZX Spectrum passte gerade noch in den Speicher. Für die Nachbildung des Soundchips war kein Platz mehr. Dank Shirus Experimenten bekam der ESPboy eine eigene Audioplatine und ein Abspielprogramm für Musik vom Spectrum. Am 1. Juni 2020 verzeichnete die Open Source Hardware Association die Version 3.7 unter der Nummer RU000001."
+              ]
+            },
+            "ja": {
+              "heading": "拡張端子にラジオをつなぐ",
+              "paragraphs": [
+                "2020年5月までに、ソコロフはチューナーをつなぎ、FM放送局を探すプログラムを書いていた。音はヘッドホンで聞く。別の拡張モジュールには画面が2種類あり、現在地の表示と記録しておいた地点への道案内を切り替えられた。",
+                "失敗から生まれた周辺機器もある。ZX Spectrumのエミュレーターがどうにかメモリーに収まったものの、音源チップを再現する分まで余裕はなかった。そこでShiruの音の実験から、ESPboy用の独立した音声基板とSpectrumの音楽を再生するソフトが生まれた。2020年6月1日、Open Source Hardware Associationはバージョン3.7をRU000001の番号で登録した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "扩展口上接一台收音机",
+              "paragraphs": [
+                "到2020年5月，索科洛夫已经接上调谐器，写好了搜索调频电台的程序，戴上耳机就能收听。另一款配件提供两个画面，一个显示当前位置，另一个引导用户前往事先存好的地点。",
+                "有件配件还得归功于一次挫折。索科洛夫好不容易才把ZX Spectrum模拟器塞进内存，腾不出地方再去模拟音源芯片。后来靠着Shiru做的声音实验，ESPboy有了单独的音频板和播放Spectrum音乐的程序。2020年6月1日，开源硬件协会为3.7版登记了编号RU000001。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "makecode",

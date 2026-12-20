@@ -4827,48 +4827,435 @@
       "image": "design-concepts/platform-stickers/snowfish.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=2465635&stockid=002231",
+        "https://github.com/AloysHF/SnowFishEmu/blob/68d2b926e3c8851191e4c51ba3382e5b3cc2f4cb/docs/Game-Compatibility.md",
+        "https://gddhy.net/2021/jiu-ji-bo-wu-guan-ni-cai-i9/%E9%9B%AA%E9%B2%A4%E9%B1%BC%E8%BD%AF%E4%BB%B6%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.pdf#page=23",
+        "https://static.cninfo.com.cn/finalpage/2016-08-27/1202637417.PDF#page=26",
+        "https://static.cninfo.com.cn/finalpage/2015-05-14/1201011992.PDF#page=9",
+        "https://static.cninfo.com.cn/finalpage/2016-03-17/1202051557.PDF#page=4",
         "https://jingyan.baidu.com/article/e73e26c0ce691624adb6a7dc.html",
-        "https://github.com/AloysHF/SnowFishEmu"
+        "https://static.cninfo.com.cn/finalpage/2016-05-12/1202316664.PDF#page=118"
       ],
       "specs": {
         "software": "STEP",
+        "package": ".app",
         "input": "Keypad"
       },
       "copy": {
         "ru": {
-          "headline": "Игровой движок за цифровыми клавишами",
-          "article": "В 2008 году шанхайская SnowFish начала коммерческое внедрение мультимедийной платформы STEP. Она создавалась для рынка недорогих телефонов с разными процессорами и прошивками, владельцы которых тоже хотели загружать игры. В сохранившихся пакетах STEP находятся собственный код и графика, иногда вместе с отдельными файлами ресурсов. Это особая ветвь китайского мобильного ПО, не сводившаяся ни к обычной Java, ни к современным приложениям для смартфонов. За знакомой цифровой клавиатурой скрывалось совершенно другое устройство программного мира."
+          "headline": "Пять минут на пробу",
+          "article": "На пробу одной игры SnowFish отводилось пять минут, другой — всего одна. В игре о Троецарствии «三国危城无双» при проверке в эмуляторе на экране шёл обратный отсчёт в секундах. После обучения нажатием на решётку игрок вызывал первую волну врагов. Звёздочка открывала карту. Шанхайская компания SnowFish начала коммерческое использование своей платформы STEP в феврале 2008 года."
         },
         "en": {
-          "headline": "An engine behind the keypad",
-          "article": "Shanghai SnowFish brought its STEP multimedia platform into commercial use in 2008. It was intended for a market where inexpensive phones used a variety of processors and firmware, yet their owners still wanted downloadable games. Surviving STEP packages contain their own program and artwork, sometimes accompanied by additional resource files. They preserve a form of Chinese mobile software that was neither ordinary Java nor a modern smartphone app. The same familiar keypad concealed a very different technical world."
+          "headline": "Five minutes to try a battle",
+          "article": "One SnowFish game gave you five minutes to try it. Another allowed just one. In an emulator test of 三国危城无双, a game set in the Three Kingdoms, the seconds ticked away as the player prepared for battle. After the tutorial, the # key sent in the first wave of enemies. The * key brought up the map. Shanghai’s SnowFish had put its STEP platform into commercial use in February 2008."
         },
         "es": {
-          "headline": "Un motor detrás del teclado",
-          "article": "Shanghai SnowFish puso su plataforma multimedia STEP en uso comercial en 2008. Estaba destinada a un mercado donde los teléfonos baratos utilizaban una variedad de procesadores y firmware, pero sus propietarios todavía querían juegos descargables. Los paquetes STEP supervivientes contienen su propio programa y arte, a veces acompañados de archivos de recursos adicionales. Conservan una forma de software móvil chino que no era ni Java ordinario ni una aplicación moderna para teléfonos inteligentes. El mismo teclado familiar ocultaba un mundo técnico muy diferente."
+          "headline": "Cinco minutos para probar una batalla",
+          "article": "Un juego de SnowFish te daba cinco minutos para probarlo. Otro, solo uno. En una prueba con emulador de 三国危城无双, ambientado en la época de los Tres Reinos, la cuenta atrás avanzaba segundo a segundo mientras el jugador se preparaba para la batalla. Tras el tutorial, la tecla de almohadilla daba paso a la primera oleada de enemigos. El asterisco abría el mapa. SnowFish, de Shanghái, había empezado a comercializar su plataforma STEP en febrero de 2008."
         },
         "pt-BR": {
-          "headline": "Um motor por trás do teclado",
-          "article": "Shanghai SnowFish trouxe sua plataforma multimídia STEP para uso comercial em 2008. Ela foi destinada a um mercado onde telefones baratos usavam uma variedade de processadores e firmware, mas seus proprietários ainda queriam jogos para download. Os pacotes STEP sobreviventes contêm seu próprio programa e arte, às vezes acompanhados por arquivos de recursos adicionais. Eles preservam uma forma de software móvel chinês que não era nem Java comum nem um aplicativo moderno de smartphone. O mesmo teclado familiar escondia um mundo técnico muito diferente."
+          "headline": "Cinco minutos para testar uma batalha",
+          "article": "Um jogo da SnowFish dava cinco minutos para experimentar. Outro, só um. Num teste em emulador de 三国危城无双, ambientado na época dos Três Reinos, os segundos passavam em contagem regressiva enquanto o jogador se preparava para a batalha. Depois do tutorial, a tecla de cerquilha chamava a primeira onda de inimigos. O asterisco abria o mapa. A SnowFish, de Xangai, começou a comercializar a plataforma STEP em fevereiro de 2008."
         },
         "fr": {
-          "headline": "Un moteur derrière le clavier",
-          "article": "Shanghai SnowFish a commercialisé sa plateforme multimédia STEP en 2008. Elle était destinée à un marché où les téléphones bon marché utilisaient une variété de processeurs et de firmware, mais où leurs propriétaires voulaient toujours des jeux téléchargeables. Les paquets STEP survivants contiennent leurs propres programmes et illustrations, parfois accompagnés de fichiers de ressources supplémentaires. Ils préservent une forme de logiciel mobile chinois qui n'était ni Java ordinaire ni une application de smartphone moderne. Le même clavier familier cachait un monde technique très différent."
+          "headline": "Cinq minutes pour essayer une bataille",
+          "article": "Un jeu de SnowFish accordait cinq minutes d’essai. Un autre, une seule. Lors d’un test sur émulateur de 三国危城无双, un jeu situé à l’époque des Trois Royaumes, les secondes défilaient à rebours pendant les préparatifs de la bataille. Après le tutoriel, la touche dièse faisait arriver la première vague d’ennemis. L’astérisque ouvrait la carte. La société shanghaïenne SnowFish avait commencé à commercialiser sa plateforme STEP en février 2008."
         },
         "de": {
-          "headline": "Eine Engine hinter der Tastatur",
-          "article": "Shanghai SnowFish brachte seine Multimediaplattform STEP 2008 auf den Markt. In günstigen Handys steckten ganz unterschiedliche Prozessoren und Firmwareversionen, doch auch ihre Besitzer wollten Spiele herunterladen. Erhaltene STEP-Pakete enthalten Programmcode und Grafiken, manchmal auch zusätzliche Ressourcendateien. Sie dokumentieren eine Spielart chinesischer Mobilsoftware, die sich von gewöhnlichen Java-Spielen und heutigen Smartphone-Apps unterscheidet. Hinter der vertrauten Handytastatur steckte eine andere technische Welt."
+          "headline": "Fünf Minuten für eine Probeschlacht",
+          "article": "Ein Spiel von SnowFish gab den Spielern fünf Minuten zum Ausprobieren, ein anderes nur eine. Bei einem Emulatortest von 三国危城无双, einem Spiel aus der Zeit der Drei Reiche, lief der Sekundenzähler während der Vorbereitungen zur Schlacht rückwärts. Nach der Einführung rief die Rautetaste die erste Welle von Gegnern auf den Plan. Die Sterntaste öffnete die Karte. Die Firma SnowFish aus Shanghai hatte ihre Plattform STEP im Februar 2008 auf den Markt gebracht."
         },
         "ja": {
-          "headline": "キーの裏側のゲームエンジン",
-          "article": "Shanghai SnowFish は 2008 年に STEP マルチメディアプラットフォームを商用化しました。安価な携帯電話が様々なプロセッサとファームウェアを使用する市場に向けられましたが、持ち主はまだダウンロード可能なゲームを求めていました。生き残った STEP パッケージは独自のプログラムとアートワークを含み、時には追加のリソースファイルを伴います。通常の Java でも現代のスマートフォンアプリケーションでもない中国のモバイルソフトウェアの形を保持しています。同じ親しみやすいキーボードは非常に異なる技術世界を隠しています。"
+          "headline": "戦いを試せるのは5分間",
+          "article": "SnowFishのゲームには5分間試せるものも、1分しか試せないものもあった。三国時代を舞台にした『三国危城无双』のエミュレーター試験では、戦いの準備中にも残り時間が1秒ずつ減っていった。練習を終えて「#」キーを押すと敵の第一波がやってくる。「*」キーで地図が開く。上海のSnowFishが携帯向けのSTEPを商用化したのは2008年2月だった。"
         },
         "zh-CN": {
-          "headline": "键盘背后的游戏引擎",
-          "article": "2008年,上海雪鱼公司推出了STEP多媒体平台,其目标市场是低成本手机使用各种处理器和固件,但用户仍然希望下载游戏。 现存的STEP软件包包含了自己的程序和艺术作品,有时还附带了额外的资源文件。 它们保留了一种中国移动软件的形式,既不是普通的Java,也不是现代智能手机应用程序,同样熟悉的键盘隐藏着一个非常不同的技术世界。"
+          "headline": "试打一仗，限时五分钟",
+          "article": "在雪鲤鱼的游戏里，有的试玩时间是五分钟，有的只有一分钟。SnowFishEmu 团队用模拟器测试《三国危城无双》时，玩家还在备战，倒计时已经一秒一秒往下走。过了教学关，按井号键就能让第一波敌人出场，按星号键则能打开地图。上海雪鲤鱼在2008年2月将手机应用平台 STEP 正式投入商用。"
         }
-      }
+      },
+      "sourceLabels": [
+        "SnowFishEmu · Game Compatibility · 2026-12-20",
+        "copy preserved by gddhy · 上海雪鲤鱼计算机科技有限公司 产品服务介绍 · 2009-07",
+        "巨潮资讯网 · 对奥维通信股份有限公司关于《中国证监会行政许可项目审查一次反馈意见通知书》（161325号）的回复之专项核查意见 · 2016-08-27",
+        "巨潮资讯网 · 奥维通信股份有限公司拟收购上海雪鲤鱼计算机科技有限公司股权项目资产评估报告 · 2015-05-08",
+        "巨潮资讯网 · 关于深圳证券交易所《关于对奥维通信股份有限公司的重组问询函》的回复 · 2016-03-17",
+        "百度经验 · 国产MTK手机各平台软件使用和安装 · 2014-03-02",
+        "巨潮资讯网 · 发行股份及支付现金购买资产并募集配套资金暨关联交易报告书（草案） · 2016-05-12"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Timed trials and help screens",
+          "The STEP download menu",
+          "Yu Simin’s first games",
+          "From Game Village to STEP",
+          "A deal with phone makers",
+          "The Application folder",
+          "Paying players by month"
+        ],
+        "ru": [
+          "Таймеры и подсказки",
+          "Меню загрузки STEP",
+          "Первые игры Юй Сымина",
+          "От Game Village к STEP",
+          "Договорённость с производителями",
+          "Папка Application",
+          "Сколько игроков платили каждый месяц"
+        ],
+        "es": [
+          "Pruebas cronometradas y ayudas",
+          "Menú de descargas de STEP",
+          "Los primeros juegos de Yu Simin",
+          "De Game Village a STEP",
+          "Acuerdo con los fabricantes",
+          "Carpeta Application",
+          "Jugadores de pago por mes"
+        ],
+        "pt-BR": [
+          "Testes com tempo marcado e dicas",
+          "Menu de downloads do STEP",
+          "Os primeiros jogos de Yu Simin",
+          "Do Game Village ao STEP",
+          "Acordo com os fabricantes",
+          "Pasta Application",
+          "Jogadores pagantes por mês"
+        ],
+        "fr": [
+          "Essais chronométrés et aide",
+          "Menu de téléchargement de STEP",
+          "Premiers jeux de Yu Simin",
+          "De Game Village à STEP",
+          "Accord avec les fabricants",
+          "Dossier Application",
+          "Joueurs payants par mois"
+        ],
+        "de": [
+          "Zeitlimits und Spielhilfen",
+          "Downloadmenü von STEP",
+          "Yu Simins erste Spiele",
+          "Von Game Village zu STEP",
+          "Abmachung mit den Herstellern",
+          "Ordner Application",
+          "Zahlende Spieler pro Monat"
+        ],
+        "ja": [
+          "体験時間とヘルプ画面",
+          "STEPのダウンロードメニュー",
+          "俞思敏の初期作品",
+          "ゲーム村からSTEPへ",
+          "端末メーカーとの取引",
+          "Applicationフォルダー",
+          "月別の課金者数"
+        ],
+        "zh-CN": [
+          "试玩时间与操作提示",
+          "STEP 下载菜单",
+          "俞思敏早期作品",
+          "从游戏村到 STEP",
+          "与手机厂商的合作",
+          "Application 文件夹",
+          "各月付费用户数"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          4
+        ],
+        "facts": [
+          1,
+          2,
+          4,
+          6
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              3,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A student’s games on China Mobile",
+              "paragraphs": [
+                "While studying computer science at Tongji University, Yu Simin wrote the mobile Java games 沙漠之鹰 and 深入敌后. China Mobile offered them through its 百宝箱 service, the Treasure Chest. After graduation in 2005, Yu and Cheng Xueping founded SnowFish in Shanghai.",
+                "In 2007 Yu wrote an emulator that let phones with MediaTek chips run games for the Famicom and NES. SnowFish advertised Game Village for play with the screen upright or sideways. Yu also worked on a way to add programs to phones whose owners had previously been limited to whatever the manufacturer put inside."
+              ]
+            },
+            "ru": {
+              "heading": "Студенческие игры в каталоге China Mobile",
+              "paragraphs": [
+                "Ещё когда Юй Сыминь изучал информатику в университете Тунцзи, он написал для мобильных телефонов две игры на Java — «沙漠之鹰» и «深入敌后». Оператор China Mobile предлагал их через свой сервис «百宝箱», «Сундук с сокровищами». В 2005 году, окончив университет, Юй вместе с Чэн Сюэпином основал в Шанхае компанию SnowFish.",
+                "В 2007 году Юй написал эмулятор, с которым на телефонах с микросхемами MediaTek можно было запускать игры для приставок Famicom и NES. В рекламе своего эмулятора Game Village компания обещала, что играть можно и с вертикальным экраном, и повернув телефон набок. А ещё Юй занимался тем, как добавлять программы на телефоны, владельцам которых прежде приходилось довольствоваться заводским набором."
+              ]
+            },
+            "es": {
+              "heading": "Los juegos de un estudiante en China Mobile",
+              "paragraphs": [
+                "Mientras estudiaba informática en la Universidad de Tongji, Yu Simin escribió dos juegos en Java para móviles, 沙漠之鹰 y 深入敌后. China Mobile los ofrecía a través de su servicio 百宝箱, «Cofre del tesoro». Tras graduarse en 2005, Yu fundó SnowFish en Shanghái junto con Cheng Xueping.",
+                "En 2007 Yu escribió un emulador que permitía ejecutar juegos de Famicom y NES en teléfonos con chips de MediaTek. SnowFish anunciaba que con Game Village se podía jugar con la pantalla en vertical o en horizontal. Yu también trabajó en una forma de añadir programas a móviles cuyos dueños hasta entonces tenían que conformarse con los que venían de fábrica."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Os jogos de um estudante na China Mobile",
+              "paragraphs": [
+                "Quando estudava computação na Universidade Tongji, Yu Simin escreveu dois jogos em Java para celular, 沙漠之鹰 e 深入敌后. A China Mobile oferecia os dois no serviço 百宝箱, “Baú do Tesouro”. Depois de se formar em 2005, Yu fundou a SnowFish em Xangai com Cheng Xueping.",
+                "Em 2007, Yu escreveu um emulador que permitia rodar jogos de Famicom e NES em celulares com chips da MediaTek. A SnowFish anunciava que com o Game Village dava para jogar com a tela em pé ou deitada. Yu também trabalhou num jeito de acrescentar programas a celulares cujos donos até então tinham de se contentar com o que vinha de fábrica."
+              ]
+            },
+            "fr": {
+              "heading": "Les jeux d’un étudiant chez China Mobile",
+              "paragraphs": [
+                "Alors qu’il étudiait l’informatique à l’université Tongji, Yu Simin a écrit deux jeux en Java pour téléphones, 沙漠之鹰 et 深入敌后. China Mobile les proposait sur son service 百宝箱, le « Coffre au trésor ». Après avoir obtenu son diplôme en 2005, Yu a fondé SnowFish à Shanghai avec Cheng Xueping.",
+                "En 2007, Yu a écrit un émulateur qui permettait aux téléphones équipés de puces MediaTek de faire tourner des jeux Famicom et NES. SnowFish annonçait qu’avec Game Village on pouvait jouer à la verticale comme à l’horizontale. Yu cherchait aussi le moyen d’ajouter des programmes aux téléphones dont les propriétaires devaient jusque-là se contenter des logiciels installés en usine."
+              ]
+            },
+            "de": {
+              "heading": "Die Spiele eines Studenten bei China Mobile",
+              "paragraphs": [
+                "Noch während seines Informatikstudiums an der Tongji-Universität schrieb Yu Simin die beiden Java-Handyspiele 沙漠之鹰 und 深入敌后. China Mobile bot sie über seinen Dienst 百宝箱 an, die „Schatztruhe“. Nach seinem Abschluss 2005 gründete Yu mit Cheng Xueping in Shanghai die Firma SnowFish.",
+                "2007 schrieb Yu einen Emulator für Famicom- und NES-Spiele auf Handys mit MediaTek-Chips. SnowFish warb damit, dass man mit Game Village im Hoch- und Querformat spielen konnte. Yu arbeitete auch an einer Möglichkeit, Programme auf Handys nachzuladen, deren Besitzer sich bisher mit der Ausstattung ab Werk begnügen mussten."
+              ]
+            },
+            "ja": {
+              "heading": "学生のゲームが中国移動のカタログに",
+              "paragraphs": [
+                "同済大学でコンピューター科学を学んでいた俞思敏は、在学中に携帯電話向けJavaゲーム『沙漠之鹰』と『深入敌后』を作った。中国移動は両作を「百宝箱」というサービスで提供した。2005年、大学を卒業した俞は程雪平とともに上海で雪鯉魚（SnowFish）を創業した。",
+                "2007年、俞はメディアテック製チップを搭載した携帯でファミコンやNESのゲームを動かすエミュレーターを書いた。SnowFishは「ゲーム村（Game Village）」なら縦画面でも横画面でも遊べるとうたっていた。俞はもう一つ、工場出荷時のソフトしか使えなかった携帯に、後からプログラムを追加する仕組みにも取り組んだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "大学生的游戏进了移动百宝箱",
+              "paragraphs": [
+                "俞思敏还在同济大学读计算机专业时，就用 Java 写出了《沙漠之鹰》和《深入敌后》等手机游戏。中国移动的“百宝箱”里能找到这些作品。2005年毕业后，俞思敏和程雪平在上海创办了雪鲤鱼。",
+                "2007年，俞思敏写了一个模拟器，让采用联发科芯片的手机也能运行红白机和 NES 的游戏。雪鲤鱼在介绍自家模拟器“游戏村”时，特别提到横竖屏都能玩。俞思敏还着手解决另一个问题。有些手机原先只能用出厂时装好的软件，怎样才能让机主自己往里添程序？"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              2,
+              4,
+              5
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The fourth line in the menu",
+              "paragraphs": [
+                "SnowFish called the system STEP. In a company presentation, three applications appear on a list read from a memory card. The fourth line says 更多应用, More applications. Choose it and the phone sends its specifications to a server. Back comes a list of suitable downloads. The new program goes onto the card and the phone reads the list again.",
+                "A guide posted on Baidu in 2014 described a second route. Put the .app file into a folder named Application on the card, then open the phone’s games list. The author added a warning. Another platform used the very same file ending."
+              ]
+            },
+            "ru": {
+              "heading": "Четвёртая строчка в меню",
+              "paragraphs": [
+                "Систему назвали STEP. На схеме из презентации SnowFish телефон считывает с карты памяти список из трёх приложений. Четвёртая строчка — 更多应用, «Ещё приложения». Если её выбрать, телефон передаст свои характеристики серверу. В ответ придёт список подходящих программ. Выбранная программа попадёт на карту, и телефон снова прочтёт список.",
+                "В инструкции, опубликованной на Baidu в 2014 году, описан ещё один путь. Файл с расширением .app нужно было положить на карту в папку Application, а затем открыть на телефоне список игр. Автор предупреждал, что по одним только трём буквам игру не опознаешь. Такое же расширение было у программ для другой платформы."
+              ]
+            },
+            "es": {
+              "heading": "La cuarta línea del menú",
+              "paragraphs": [
+                "SnowFish llamó STEP al sistema. En un esquema de la empresa, el teléfono lee de la tarjeta de memoria una lista de tres aplicaciones. En la cuarta línea pone 更多应用, «Más aplicaciones». Al elegirla, el móvil envía sus características a un servidor, que le devuelve una selección de descargas compatibles. El programa elegido se guarda en la tarjeta y el teléfono vuelve a leer la lista.",
+                "Una guía publicada en Baidu en 2014 describía otra vía. Había que poner el archivo .app en una carpeta llamada Application en la tarjeta y abrir la lista de juegos del móvil. El autor advertía de que otra plataforma usaba exactamente la misma extensión."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A quarta linha do menu",
+              "paragraphs": [
+                "A SnowFish chamou o sistema de STEP. Num diagrama da empresa, o celular lê no cartão de memória uma lista de três aplicativos. A quarta linha diz 更多应用, “Mais aplicativos”. Ao selecionar essa opção, o telefone envia suas características a um servidor e recebe de volta uma lista de downloads compatíveis. O programa escolhido vai para o cartão e o celular lê a lista de novo.",
+                "Um guia publicado no Baidu em 2014 descrevia outro caminho. Era preciso colocar o arquivo .app em uma pasta chamada Application no cartão e abrir a lista de jogos do celular. O autor fazia uma ressalva. Outra plataforma usava exatamente a mesma extensão."
+              ]
+            },
+            "fr": {
+              "heading": "La quatrième ligne du menu",
+              "paragraphs": [
+                "SnowFish a appelé ce système STEP. Sur un schéma de l’entreprise, le téléphone lit sur la carte mémoire une liste de trois applications. La quatrième ligne indique 更多应用, « Plus d’applications ». Quand on la choisit, le téléphone envoie ses caractéristiques à un serveur qui renvoie une liste de téléchargements adaptés. Le programme choisi rejoint la carte et le téléphone relit la liste.",
+                "Un guide publié sur Baidu en 2014 décrivait une autre méthode. Il fallait placer le fichier .app dans un dossier nommé Application sur la carte, puis ouvrir la liste des jeux du téléphone. L’auteur ajoutait une mise en garde. Une autre plateforme utilisait exactement la même extension."
+              ]
+            },
+            "de": {
+              "heading": "Die vierte Zeile im Menü",
+              "paragraphs": [
+                "SnowFish nannte das System STEP. Auf einer Abbildung des Unternehmens liest das Handy eine Liste mit drei Anwendungen von der Speicherkarte. In der vierten Zeile steht 更多应用, „Weitere Anwendungen“. Wählt man sie aus, übermittelt das Telefon seine technischen Daten an einen Server und erhält eine Liste passender Downloads zurück. Das ausgewählte Programm kommt auf die Karte und das Handy liest die Liste erneut.",
+                "Eine 2014 auf Baidu veröffentlichte Anleitung beschrieb einen zweiten Weg. Man legte die .app-Datei auf der Speicherkarte in einem Ordner namens Application ab und öffnete dann die Spieleliste des Handys. Der Verfasser warnte, dass eine andere Plattform genau dieselbe Dateiendung benutzte."
+              ]
+            },
+            "ja": {
+              "heading": "メニューの4行目",
+              "paragraphs": [
+                "SnowFishはその仕組みをSTEPと名付けた。同社の説明図では、携帯がメモリーカードから読み出した一覧にアプリが3本並んでいる。4行目には「更多应用」、ほかのアプリとある。そこを選ぶと端末の仕様がサーバーに送られ、対応するソフトの一覧が返ってくる。選んだアプリはカードに保存され、携帯はもう一度一覧を読み直す。",
+                "2014年に百度に掲載された手引きには、別の方法もある。拡張子が.appのファイルをカードのApplicationフォルダーに入れ、携帯のゲーム一覧を開く。筆者は、ほかのプラットフォームでも同じ拡張子を使うので注意するよう書き添えている。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "菜单的第四行",
+              "paragraphs": [
+                "雪鲤鱼把这套系统叫作 STEP。在公司的一张示意图里，手机从存储卡读出一张列有三个应用的清单。第四行写着“更多应用”。选中它，手机就把自身参数发给服务器，换回一份适合这部机器的下载列表。选好的程序存进卡里，手机再读一遍清单。",
+                "2014年，百度经验上的一篇指南还介绍了另一条路。把后缀为 .app 的文件放进存储卡的 Application 文件夹，再打开手机里的游戏列表。作者特意提醒，还有别的平台也用这个后缀，光看三个字母未必能认准。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "How to earn a place on the phone",
+              "paragraphs": [
+                "In 2011 SnowFish turned STEP into a game store called 小鱼乐园, Little Fish Playground. Its offer to manufacturers was to replace software that took up a lot of memory with more compact alternatives at no charge. In return, the store would come installed on new phones.",
+                "SnowFish stopped putting new money into this part of the business in 2014. The games still had paying customers. A corporate filing counted 2,282,109 of them in January 2014 and 911,651 in December 2015. That December players paid mobile operators more than nine million yuan. Only an agreed share went to SnowFish."
+              ]
+            },
+            "ru": {
+              "heading": "Как попасть в новый телефон",
+              "paragraphs": [
+                "В 2011 году из STEP вырос магазин игр «小鱼乐园», «Площадка маленькой рыбки». У SnowFish было предложение к производителям. Она бесплатно заменит программы, занимающие много памяти, более компактными. В обмен на это новые телефоны будут выходить с уже установленным магазином.",
+                "С 2014 года SnowFish перестала вкладывать в это направление новые средства. А игроки по-прежнему платили за игры. По данным отчёта о работе магазина, в январе 2014 года таких игроков было 2 282 109, в декабре 2015 года — 911 651. За тот декабрь операторы связи получили от них больше девяти миллионов юаней. Самой SnowFish причиталась только оговорённая в договоре доля."
+              ]
+            },
+            "es": {
+              "heading": "Cómo hacerse un hueco en el teléfono",
+              "paragraphs": [
+                "En 2011 SnowFish convirtió STEP en una tienda de juegos llamada 小鱼乐园, «El parque del pececito». La empresa ofrecía sustituir gratis los programas que ocupaban mucha memoria por otros más compactos. A cambio, los fabricantes entregarían los móviles nuevos con la tienda ya instalada.",
+                "En 2014 SnowFish dejó de invertir dinero nuevo en esa rama del negocio. Los juegos seguían teniendo clientes de pago. Un informe empresarial contabilizó 2 282 109 en enero de 2014 y 911 651 en diciembre de 2015. Solo en aquel diciembre los jugadores pagaron a los operadores más de nueve millones de yuanes. A SnowFish le correspondía la parte fijada por contrato."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Como ganhar espaço no celular",
+              "paragraphs": [
+                "Em 2011, a SnowFish transformou o STEP numa loja de jogos chamada 小鱼乐园, “Parque do Peixinho”. Ofereceu aos fabricantes trocar de graça os programas que ocupavam muita memória por alternativas mais compactas. Em troca, os celulares novos já sairiam da fábrica com a loja instalada.",
+                "Em 2014, a SnowFish parou de fazer novos investimentos nessa área. Os jogos continuavam a ter clientes pagantes. Um relatório empresarial registrou 2.282.109 em janeiro de 2014 e 911.651 em dezembro de 2015. Só naquele mês de dezembro, os jogadores pagaram mais de nove milhões de yuans às operadoras. À SnowFish cabia a parcela definida em contrato."
+              ]
+            },
+            "fr": {
+              "heading": "Gagner sa place sur le téléphone",
+              "paragraphs": [
+                "En 2011, SnowFish a transformé STEP en boutique de jeux sous le nom de 小鱼乐园, « Le parc du petit poisson ». L’entreprise proposait aux fabricants de remplacer gratuitement les logiciels gourmands en mémoire par des versions plus compactes. En échange, les téléphones sortiraient d’usine avec la boutique déjà installée.",
+                "En 2014, SnowFish a cessé d’investir dans cette activité. Les jeux avaient encore des clients payants. Un rapport en dénombre 2 282 109 en janvier 2014 et 911 651 en décembre 2015. Pour ce seul mois de décembre, les joueurs ont versé plus de neuf millions de yuans aux opérateurs mobiles. Seule la part prévue au contrat revenait à SnowFish."
+              ]
+            },
+            "de": {
+              "heading": "Ein Platz auf dem Telefon",
+              "paragraphs": [
+                "2011 machte SnowFish aus STEP einen Spieleladen namens 小鱼乐园, „Spielplatz des kleinen Fisches“. Den Handyherstellern bot die Firma an, speicherhungrige Programme kostenlos durch sparsamere Alternativen zu ersetzen. Dafür sollten neue Telefone mit vorinstalliertem Laden ausgeliefert werden.",
+                "Ab 2014 investierte SnowFish kein neues Geld mehr in diesen Geschäftszweig. Zahlende Kunden für die Spiele gab es weiterhin. Ein Unternehmensbericht zählte im Januar 2014 noch 2.282.109 und im Dezember 2015 immerhin 911.651. Allein in jenem Dezember zahlten die Spieler den Mobilfunkbetreibern mehr als neun Millionen Yuan. An SnowFish ging der vertraglich vereinbarte Anteil."
+              ]
+            },
+            "ja": {
+              "heading": "携帯に居場所を作るには",
+              "paragraphs": [
+                "2011年、SnowFishはSTEPを「小鱼乐园」というゲームストアに発展させた。小さな魚の遊び場という意味だ。携帯メーカーに対しては、メモリーを多く使うソフトを無償で省メモリーのものに置き換えると提案した。引き換えに新品の携帯にストアを入れて出荷してもらった。",
+                "2014年からSnowFishはこの事業への新規投資をやめた。それでもゲームにお金を払う人はいた。企業の開示資料によれば、2014年1月に228万2,109人、2015年12月にも91万1,651人いた。その12月だけで、プレイヤーが通信事業者に支払った額は900万元を超えた。SnowFishが受け取るのは契約で決めた取り分だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "怎样在新手机里占个位置",
+              "paragraphs": [
+                "2011年，雪鲤鱼把 STEP 升级成了游戏商店“小鱼乐园”。公司给手机厂商开出了一个条件。原先占用内存大的软件，由雪鲤鱼免费换成更省内存的版本。作为交换，厂商同意让新手机出厂就带着小鱼乐园。",
+                "从2014年起，雪鲤鱼不再给这项业务追加投入。玩家仍在付费。企业披露的月度数据里，2014年1月有2,282,109名付费用户，2015年12月还有911,651人。光是那年12月，玩家付给电信运营商的信息费就超过900万元。雪鲤鱼拿到的是合同约定的那一份。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "One minute at the pool table",
+              "paragraphs": [
+                "The shorter trial belonged to 公主台球2008, a pool game. In an offline test by the SnowFishEmu project, the player had to answer a question about the trial and another about sound to get to the character selection screen.",
+                "Even two editions of a game about Cao Cao’s tomb offered different advice. In 巨作RPG曹操冢 the help box explained how to dig. Equip the shovel and hold down OK or 5. In the deluxe edition 曹操冢超豪华版 the help bar used its space to tell the player that 3 opened the large map."
+              ]
+            },
+            "ru": {
+              "heading": "Минута за бильярдным столом",
+              "paragraphs": [
+                "Одну пробную минуту давали в бильярде «公主台球2008». Команда SnowFishEmu запустила игру в эмуляторе без подключения к сети. Чтобы дойти до выбора персонажа, нужно было ответить на два вопроса. Первый касался пробной игры, второй — звука.",
+                "Даже в двух изданиях игры о гробнице Цао Цао на экране появлялись разные подсказки. В «巨作RPG曹操冢» справка объясняла, как копать землю. Надо было взять лопату и зажать кнопку OK или цифру 5. В расширенном издании «曹操冢超豪华版» строка подсказки сообщала, что цифра 3 открывает большую карту."
+              ]
+            },
+            "es": {
+              "heading": "Un minuto en la mesa de billar",
+              "paragraphs": [
+                "La prueba de un minuto era la del juego de billar 公主台球2008. El equipo de SnowFishEmu lo probó sin conexión en su emulador. Antes de elegir personaje había que responder a dos preguntas, una sobre la partida de prueba y otra sobre el sonido.",
+                "Hasta dos ediciones del juego sobre la tumba de Cao Cao daban consejos distintos. En 巨作RPG曹操冢 la ayuda explicaba cómo cavar. Había que equiparse con la pala y mantener pulsada la tecla OK o el 5. En la edición de lujo 曹操冢超豪华版 la barra de ayuda indicaba que el 3 abría el mapa grande."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um minuto na mesa de sinuca",
+              "paragraphs": [
+                "O teste de um minuto era do jogo de sinuca 公主台球2008. A equipe do SnowFishEmu rodou o jogo no emulador sem conexão com a rede. Para chegar à escolha de personagem era preciso responder a duas perguntas, uma sobre a partida de teste e outra sobre o som.",
+                "Até duas edições do jogo sobre a tumba de Cao Cao davam dicas diferentes. Em 巨作RPG曹操冢 a ajuda ensinava a cavar. Era preciso equipar a pá e segurar a tecla OK ou o número 5. Na edição de luxo 曹操冢超豪华版 a barra de dicas informava que a tecla 3 abria o mapa grande."
+              ]
+            },
+            "fr": {
+              "heading": "Une minute au billard",
+              "paragraphs": [
+                "La minute d’essai était celle du jeu de billard 公主台球2008. L’équipe de SnowFishEmu l’a testé hors ligne dans son émulateur. Pour arriver au choix du personnage, il fallait répondre à deux questions, l’une sur la partie d’essai, l’autre sur le son.",
+                "Même deux éditions du jeu sur le tombeau de Cao Cao donnaient des conseils différents. Dans 巨作RPG曹操冢, l’aide expliquait comment creuser. Il fallait s’équiper de la pelle et maintenir la touche OK ou le 5 enfoncé. Dans l’édition de luxe 曹操冢超豪华版, le bandeau d’aide indiquait que le 3 ouvrait la grande carte."
+              ]
+            },
+            "de": {
+              "heading": "Eine Minute am Billardtisch",
+              "paragraphs": [
+                "Die einminütige Probezeit gehörte zum Billardspiel 公主台球2008. Das Team von SnowFishEmu testete es offline im Emulator. Bis zur Auswahl der Spielfigur musste der Spieler zwei Fragen beantworten, eine zur Proberunde und eine zum Ton.",
+                "Selbst zwei Ausgaben des Spiels um Cao Caos Grab zeigten unterschiedliche Tipps. In 巨作RPG曹操冢 erklärte die Hilfe, wie man gräbt. Man musste die Schaufel ausrüsten und OK oder die 5 gedrückt halten. In der Luxusausgabe 曹操冢超豪华版 verriet die Hilfeleiste, dass die 3 die große Karte öffnete."
+              ]
+            },
+            "ja": {
+              "heading": "ビリヤード台での1分間",
+              "paragraphs": [
+                "1分間のお試しがあったのはビリヤードゲーム『公主台球2008』だ。SnowFishEmuのチームがエミュレーターでオフライン試験をした際、キャラクターを選ぶ前に体験プレイとサウンドについての二つの問いに答える必要があった。",
+                "曹操の墓を題材にしたゲームでは、版によって画面のヒントが違った。『巨作RPG曹操冢』のヘルプには、シャベルを装備して決定キーか5を長押しすると地面を掘れるとある。豪華版の『曹操冢超豪华版』では、ヒント欄に3で大きな地図が開くと表示された。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "台球桌前的一分钟",
+              "paragraphs": [
+                "只给一分钟试玩的是《公主台球2008》。SnowFishEmu 团队在模拟器里离线测试时，要先回应两次提示，一次问是否试玩，一次问是否开启声音，接下来才是角色选择画面。",
+                "就连围绕曹操墓展开的同一款游戏，不同版本给的提示也有区别。《巨作RPG曹操冢》的帮助框教人挖地。先装备铲子，再长按确定键或数字键5。到了《曹操冢超豪华版》，提示栏里写的则是按3可以查看大地图。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "mrp",

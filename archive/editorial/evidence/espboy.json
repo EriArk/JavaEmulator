@@ -1,0 +1,138 @@
+{
+  "id": "espboy",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://gist.github.com/corax89/9d1af8e3aac1d6616c990ff52503abf7/3d8f972ff9dcfd111c6ed5d38521eb1c7a68aba9",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-09-08",
+      "by": "Corax / GitHub Gist",
+      "title": "microrace.c",
+      "locator": "September revision of 14 July source. Header, drawRoad, step, init and main",
+      "supports": "Initial fuel 50, limit 100, timer 4 resets to 500 ms independently of speed. Ten per pickup. Opponent resets speed, damage uses speed/4. Three widths and three drawing passes.",
+      "passages": [
+        "card",
+        "2.2",
+        "2.3"
+      ]
+    },
+    {
+      "url": "https://habr.com/ru/articles/459714/",
+      "type": "developer",
+      "language": "ru",
+      "date": "2019-07-11",
+      "by": "corax89 / Хабр",
+      "title": "Виртуальная машина на ESP8266 для запуска игр",
+      "locator": "Opening, Предыстория, Технические характеристики ESP Little Game Engine, listing below",
+      "supports": "Only Arduino Uno, repeated flashing and memory limits, CHIP-8 routines, JavaScript tools, ESPboy provided by RomanS, game of sticks.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://habr.com/ru/articles/472114/",
+      "type": "developer",
+      "language": "ru",
+      "date": "2019-10-18",
+      "by": "Роман Соколов (RomanSk) / Хабр",
+      "title": "Игровая консоль и игры к ней своими руками. Little Game Engine + ESPboy",
+      "locator": "Opening, game links including MicroRace, instructions above Краткая спецификация",
+      "supports": "Compiler and Run buttons, browser emulator, game list, B on boot, Wi-Fi access point and file transfer to SPIFFS. Eight buttons, ESP8266, display.",
+      "passages": [
+        "card",
+        "facts",
+        "2.1",
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://github.com/ESPboy-edu/ESPboy_little_game_engine",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "ESPboy",
+      "title": "ESPboy_little_game_engine",
+      "locator": "README, How to compile for ESPboy, Games in package and file uploader",
+      "supports": "Credits Igor with original LGE. Separate firmware and compiled games. ESP8266 D1 mini, SPIFFS, game examples.",
+      "passages": [
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://habr.com/ru/articles/469647/",
+      "type": "developer",
+      "language": "ru",
+      "date": "2019-10-01",
+      "by": "Роман Соколов (RomanSk) / Хабр",
+      "title": "ESPboy гаджет для ретро игр и экспериментов с IoT",
+      "locator": "Opening, inspiration and teaching by reverse engineering",
+      "supports": "Parts price and time estimate, TFT, rechargeable battery and LED, other handhelds as inspiration and the educational intent.",
+      "passages": [
+        "facts",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.hackster.io/news/espboy-is-a-12-open-source-and-hacker-friendly-retro-game-console-36a934b29d81",
+      "type": "contemporary report",
+      "language": "en",
+      "date": null,
+      "by": "Cameron Coward / Hackster.io",
+      "title": "ESPboy Is a $12 Open Source and Hacker-Friendly Retro Game Console",
+      "locator": "Second and third paragraphs",
+      "supports": "D1 Mini, circuit board, colour LED, power, modules and firmware.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://habr.com/ru/articles/500336/",
+      "type": "developer",
+      "language": "ru",
+      "date": "2020-05-04",
+      "by": "Роман Соколов (RomanSk) / Хабр",
+      "title": "Часть 2. Mодули и AppStore. ESPboy — гаджет для ретро игр и экспериментов с IoT",
+      "locator": "FM радио, GPS навигатор, DAC модуль для проигрывания музыки",
+      "supports": "Radio, station search, headphone output, two GPS screens, problem fitting AY on a Spectrum emulator and separate player credited to Shiru.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://certification.oshwa.org/ru000001.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2020-06-01",
+      "by": "Open Source Hardware Association",
+      "title": "ESPboy · RU000001",
+      "locator": "Certificate, project description and version",
+      "supports": "Roman Sokolov, Russia, v3.7, date and modular nature.",
+      "passages": [
+        "facts",
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The game URL attached to the October article passes the Gist ID to the browser SDK. The Gist API identifies the author account as corax89 and supplies the dated code. The hardware README lists a selection, not a shipping inventory. The five seconds per pickup is nominal at the stated timer interval, not a measured time on a board.",
+    "The builder’s first post estimated a couple of hours. The later OSHWA description estimates one hour. The $12 figure refers to components. Neither the certificate nor the project posts establish either a retail launch or units sold. The later online firmware shop is distinct from the file uploader."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

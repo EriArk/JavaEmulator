@@ -1,0 +1,182 @@
+{
+  "id": "brick",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://pc-1.ru/i_shop/audio_foto_video_bu/z561865",
+      "type": "collection",
+      "language": "ru",
+      "date": null,
+      "by": "PC-1",
+      "title": "Портативная игра Brick Game E-23 Plus Mark II",
+      "locator": "Item Z561865, photographs 1078894 and 1078895",
+      "supports": "Used unit, visible controls, 96 variations, two AA cells. No period price inferred.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://pc-1.ru/pic/big/1078895.jpg",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "E-Star / PC-1",
+      "title": "Super",
+      "locator": "Z561865, close-up of LCD and frame",
+      "supports": "Score 0, vertical bar of four cells in NEXT, speed 6, level 3 and decorative border.",
+      "passages": [
+        "card"
+      ]
+    },
+    {
+      "url": "https://pc-1.ru/pic/big/1078894.jpg",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "E-Star / PC-1",
+      "title": "Brick Game 96 in 1",
+      "locator": "Z561865, lower front panel and buttons",
+      "supports": "E-23 Plus Mark II sticker, smiling figure and markings including 机之宝.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://github.com/mamedev/mame/blob/74875f30a743b98d01efeeae0c760b515f4d954b/src/mame/handheld/hh_ht11xx.cpp",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2026-08-11",
+      "by": "David Haywood / MAME",
+      "title": "hh_ht11xx.cpp",
+      "locator": "brke23p2, input ports, ROM regions and registration comment",
+      "supports": "10 by 20 cells plus other segments, controls, program 4096 bytes, melody 640, E-Star, year and caveat.",
+      "passages": [
+        "facts",
+        "1.2",
+        "4.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://threadreaderapp.com/scrolly/1643526982460755968",
+      "type": "secondary",
+      "language": "ru",
+      "date": "2023-04-05",
+      "by": "Dendy Forever / Thread Reader App",
+      "title": "Игры, которые сажают кинескоп",
+      "locator": "Thread on Brick Game citing Paper Man, posts on E-Star",
+      "supports": "Taiwan attribution, early E-23, later Mark II and grouping variants across several models.",
+      "passages": [
+        "facts",
+        "1.1",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://mamedev.emulab.it/haze/2023-twenty-twenty-three/",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "David Haywood",
+      "title": "2023 – A Big Year for Arcade Progress",
+      "locator": "Three paragraphs before Other Progress to Build Upon",
+      "supports": "First Brick Game in MAME, estimate for the 96 in 1 model and types of games.",
+      "passages": [
+        "card",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://videoconsolas.jimdofree.com/juguetes-electr%C3%B3nicos/modern-hand-helds/brick-game/",
+      "type": "primary",
+      "language": "es",
+      "date": null,
+      "by": "Humbert Sanz i Vaqué / Videoconsolas",
+      "title": "Brick Game",
+      "locator": "Mis Brick Game, Mi relación con estas consolas and Videojuegos",
+      "supports": "Owner’s models, places and years of purchase, prices, frequency of use and games listed.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://habr.com/ru/articles/773040/",
+      "type": "technical reconstruction",
+      "language": "ru",
+      "date": "2023-11-13",
+      "by": "Azya / Хабр",
+      "title": "Так какой же процессор использовался в играх Brick Game? Часть 2",
+      "locator": "Super Brick Game E-23 PLUS MARK II 96 IN 1, die comparison and Эмулятор",
+      "supports": "Taiwanese attribution, 1993 Holtek die, display wiring, first 01 on emulated screen and absence of sound.",
+      "passages": [
+        "facts",
+        "1.1",
+        "4.1",
+        "4.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.reddit.com/r/MAME/comments/18rhi5h",
+      "type": "developer",
+      "language": "en",
+      "date": "2023-12",
+      "by": "David Haywood (MameHaze) / r/MAME",
+      "title": "MAME is starting to emulate a “Brick Game” handheld",
+      "locator": "Author’s comment on Christmas Day work",
+      "supports": "Copyright on chip, virtual lamps in MAME, permission for screen drawing and early audio gap.",
+      "passages": [
+        "4.1",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://github.com/azya52/BrickEmuPy/commit/90ecebd4be51d2c3cc3e7933231b6cd4364e6cdb",
+      "type": "developer",
+      "language": "en",
+      "date": "2024-01-20",
+      "by": "azya52 / BrickEmuPy",
+      "title": "add sound support",
+      "locator": "Changes to E23PlusMarkII96in1 profile and sound data",
+      "supports": "Separate melody file and sound handling for this model.",
+      "passages": [
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://github.com/azya52/BrickEmuPy/blob/07fca03ac50ce39e13190de4f058ed65d5b6af22/assets/E23PlusMarkII96in1.brick",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2026-11-24",
+      "by": "azya52 / BrickEmuPy",
+      "title": "E23PlusMarkII96in1.brick",
+      "locator": "Model, key bindings and sound settings",
+      "supports": "96 in 1 model and surviving separate melody configuration.",
+      "passages": [
+        "facts",
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Russian technical and collector accounts identify E-Star with Taiwan. The 1993 catalogue date follows MAME and the copyright seen on one chip. Other dies carry 1996. Chinese, Russian and English searches yielded no contemporary E-Star price sheet, dated launch announcement or original manual for this revision. Neither plant nor program authorship established. Chip numbering varies between projects.",
+    "Haywood estimates a maximum, not an exact count. The Spanish buyer lists two different models. The catalogue photograph proves a display state, not a default setting. The 2024 sound change concerns BrickEmuPy alone. MAME still flags imperfect timing."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

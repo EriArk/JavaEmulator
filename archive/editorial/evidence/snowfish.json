@@ -1,0 +1,129 @@
+{
+  "id": "snowfish",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://github.com/AloysHF/SnowFishEmu/blob/68d2b926e3c8851191e4c51ba3382e5b3cc2f4cb/docs/Game-Compatibility.md",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2026-12-20",
+      "by": "AloysHF / SnowFishEmu",
+      "title": "Game Compatibility",
+      "locator": "Commit 68d2b926, scripted tests, lines 47–49 and 70",
+      "supports": "Recorded five-minute 三国危城无双 trial and # and * controls, one-minute 公主台球2008 trial and character selection, help text for two 曹操冢 builds. Conditions are offline emulator tests.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://gddhy.net/2021/jiu-ji-bo-wu-guan-ni-cai-i9/%E9%9B%AA%E9%B2%A4%E9%B1%BC%E8%BD%AF%E4%BB%B6%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.pdf#page=23",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2009-07",
+      "by": "上海雪鲤鱼计算机科技有限公司 / copy preserved by gddhy",
+      "title": "上海雪鲤鱼计算机科技有限公司 产品服务介绍",
+      "locator": "Title, pp. 2, 6, 8–9, 18–23 and 25–28, especially diagrams 23 and 26",
+      "supports": "Cover marked July 2009, cities and staff, Game Village in two orientations, STEP pitch, handset and server responsibilities, card list and download loop. Both diagrams and product artwork inspected in the PDF.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://static.cninfo.com.cn/finalpage/2016-08-27/1202637417.PDF#page=26",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2016-08-27",
+      "by": "华普天健会计师事务所 / 巨潮资讯网",
+      "title": "对奥维通信股份有限公司关于《中国证监会行政许可项目审查一次反馈意见通知书》（161325号）的回复之专项核查意见",
+      "locator": "Printed pp. 24–25, PDF pp. 25–26, 俞思敏简历",
+      "supports": "Yu Simin’s university projects and distribution, cofounder Cheng Xueping, post-graduation work, 2007 emulator and application framework, 2011 store work.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://static.cninfo.com.cn/finalpage/2015-05-14/1201011992.PDF#page=9",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2015-05-08",
+      "by": "北京天健兴业资产评估有限公司 / 巨潮资讯网",
+      "title": "奥维通信股份有限公司拟收购上海雪鲤鱼计算机科技有限公司股权项目资产评估报告",
+      "locator": "Printed pp. 7–8, PDF pp. 8–9, company chronology",
+      "supports": "May 2005 founding, 2007 Game Village and February 2008 commercial use of STEP. Document date on cover.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://static.cninfo.com.cn/finalpage/2016-03-17/1202051557.PDF#page=4",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2016-03-17",
+      "by": "奥维通信股份有限公司 / 巨潮资讯网",
+      "title": "关于深圳证券交易所《关于对奥维通信股份有限公司的重组问询函》的回复",
+      "locator": "Printed pp. 3–4 and 38, 小鱼乐园业务",
+      "supports": "STEP project and commercial date, smaller software for manufacturers in exchange for storefront placement, 2011 change, no new investment from 2014.",
+      "passages": [
+        "2.1",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://jingyan.baidu.com/article/e73e26c0ce691624adb6a7dc.html",
+      "type": "archive",
+      "language": "zh-CN",
+      "date": "2014-03-02",
+      "by": "h653835477 / 百度经验",
+      "title": "国产MTK手机各平台软件使用和安装",
+      "locator": "雪鲤鱼平台的格式, final paragraphs",
+      "supports": "Application directory on memory card, .APP suffix, games list and warning about a separate platform using the same suffix.",
+      "passages": [
+        "facts",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://static.cninfo.com.cn/finalpage/2016-05-12/1202316664.PDF#page=118",
+      "type": "primary",
+      "language": "zh-CN",
+      "date": "2016-05-12",
+      "by": "奥维通信股份有限公司 / 巨潮资讯网",
+      "title": "发行股份及支付现金购买资产并募集配套资金暨关联交易报告书（草案）",
+      "locator": "Printed pp. 103–104 and 118, table for 小鱼乐园 and note below it",
+      "supports": "Store roles, examples of feature-phone games, exact monthly user and payer counts, payments to carriers and separate contractual share for SnowFish.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The image represents SnowFishEmu with an illustrated handset. No identified physical model. This is a single platform account. Dates refer to commercial use of STEP, not the founding or launch of every game. Product slides are a sales presentation preserved by a phone collector. Their title sheet dates a revision and one reproduced Game Village screen carries a later copyright range. The diagrams are proposals, not a universal set of labels. Application as a folder name comes from a user guide and may vary. No APK, payment or operator service was tested.",
+    "The profile and figures come from disclosures connected with a proposed acquisition, not a determination that the transaction closed. Service totals cover the feature-phone channel, not all company users. End of new investment does not establish a shutdown date. The game tests are separate offline reconstructions. The filename (终身)三国危城无双, prefix SanguoTD8, is kept distinct from the 2016 filing’s 塔防之乱舞三国. No full playthrough, actual historical price, universal trial length or physical handset result inferred."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

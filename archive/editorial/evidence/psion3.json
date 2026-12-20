@@ -1,0 +1,164 @@
+{
+  "id": "psion3",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.jaapsch.net/psion/pdffiles/ipso5.pdf#page=69",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "1991-11",
+      "by": "Mike O’Regan / IPSO Facto",
+      "title": "IPSO Review – Series 3 and Scrabble Scorer",
+      "locator": "Vol. V no. 9, pp. 65, 69–73, original user group newsletter scan",
+      "supports": "Author wrote on his Series 3, used serial link for publication, almost dropped it, compared typing speeds, noisy space bar, shortcut keys and printed his four-player OPL scoring program with custom names, bonuses and calculator memories.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.jaapsch.net/psion/pdffiles/psionnews13.pdf#page=21",
+      "type": "primary",
+      "language": "en",
+      "date": "1992",
+      "by": "Psion",
+      "title": "Psion News, issue 13, with Series 3 Software & Accessories",
+      "locator": "Summer 1992, pp. 1, 3, 4, 14 and 17, April insert on PDF pp. 21 and 25, original scans",
+      "supports": "Greenford optical checks, one board every 70 seconds and five assembly cells. OPL and C, UK calculator exchange at £169.95 for 128K versus £199.95, retailers, SSD and Chess offer from May. William Hartston commentary on 50 games and 2D or 3D views.",
+      "passages": [
+        "2.1",
+        "2.2",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.computinghistory.org.uk/det/63120/Chess/",
+      "type": "collection",
+      "language": "en",
+      "date": "1992",
+      "by": "Centre for Computing History",
+      "title": "Chess",
+      "locator": "Object 63120, Psion 3, publisher Psion PLC",
+      "supports": "Surviving game on Solid State Disk with manual.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.computinghistory.org.uk/det/57141/Psion-Series-3/",
+      "type": "collection",
+      "language": "en",
+      "date": "1991",
+      "by": "Centre for Computing History",
+      "title": "Psion Series 3",
+      "locator": "Object 57141, display, Program and SSD",
+      "supports": "1991, 128K and 256K models, program editor, OPL, EPOC, 240 × 80 screen, icons with files below, two slots. Series 3a in 1993.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "2.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co410080/psion-series-3-1991",
+      "type": "collection",
+      "language": "en",
+      "date": "1991",
+      "by": "Science Museum Group",
+      "title": "Psion Series 3, 1991",
+      "locator": "Object 1995-1752 and parts",
+      "supports": "British maker, 1991 production, two AA cells, original programming manual and storage booklet.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.davros.org/psion/psionics/intro.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2009-03-27",
+      "by": "Clive D. W. Feather",
+      "title": "The Psionics Files – Introduction",
+      "locator": "Audience, versions and Legalisms",
+      "supports": "Community knowledge about Series 3 and 3a OPL from manuals, game sources and Usenet, followed by David Wood’s intervention. Distinguishes original machine and 3s.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.davros.org/psion/psionics/",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "Clive D. W. Feather",
+      "title": "The Psionics Files",
+      "locator": "File index",
+      "supports": "Separate formats for Agenda and Agenda on 3a, PIC files and unfinished documents.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.retroisle.com/others/psion/series3/software.php",
+      "type": "archive",
+      "language": "en",
+      "date": null,
+      "by": "Retro Isle",
+      "title": "Psion Series 3 Software",
+      "locator": "Barbarians, Damian Walker, model 3",
+      "supports": "Separate version for 128K and 256K original Series 3, distinct from 3x archive, link to manual.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.retroisle.com/others/psion/series3/Software/Games/Barbarians.pdf",
+      "type": "developer",
+      "language": "en",
+      "date": "2010",
+      "by": "Damian Walker",
+      "title": "Barbarians",
+      "locator": "Rules, Information About Your Empire, illustration marked Series 3 classic, PDF p. 2",
+      "supports": "Twelve cities, command over resources, city of Fufluna income and population, gold and desertion. Manual covers several distinct platforms.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://archive.computerhistory.org/resources/access/text/2015/05/102702270-05-01-acc.pdf#page=16",
+      "type": "interview",
+      "language": "en",
+      "date": "2009-01-21 and 22",
+      "by": "Martin Riddiford with Jim Fullalove, interviewed by Marc Weber / Computer History Museum",
+      "title": "Interview of Martin Riddiford and Show and Tell with Jim Fullalove",
+      "locator": "X5712.2010, pp. 16–18",
+      "supports": "Rejected flat cell, battery geometry, supporting keyboard and the project lead’s suggestion for the shortcut strip after seeing a working model.",
+      "passages": [
+        "4.1",
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "IPSO Facto and Psion News were read from rendered scans. The summer exchange promotion is not the launch price or a measure of sales. The board interval is Psion's production claim, not finished machines or orders. No original-model sales total verified. The design interview names the programme lead as Ken Carmine, a spelling not independently corroborated. William Hartston is credited as commentator. No author attribution inferred from earlier Psion chess products. Barbarians is documented in 2010, not part of the 1991 package. Series 3a reviews are not evidence of original hardware."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}
