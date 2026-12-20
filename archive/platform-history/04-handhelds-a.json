@@ -1888,14 +1888,14 @@
             "ja": {
               "heading": "龍山の値札",
               "paragraphs": [
-                "2001年11月、韓国でGP32が発売される少し前に、『東亜日報』が価格を比べている。ソウルの龍山電気街でゲームボーイアドバンスは13万ウォン前後。ゲームパークがGP32につけた値段は25万ウォン。ある地元の販売関係者は、値段の高さとゲームの少なさから、出足は鈍いだろうと見ていた。",
+                "韓国でGP32が発売された2001年11月の少し前に、『東亜日報』が価格を比べている。ソウルの龍山電気街でゲームボーイアドバンスは13万ウォン前後。ゲームパークがGP32につけた値段は25万ウォン。ある地元の販売関係者は、値段の高さとゲームの少なさから、出足は鈍いだろうと見ていた。",
                 "3.5インチの画面とスマートメディア用のスロットを備え、単3電池2本で動く。初期型の画面を見るには外からの光が必要だった。HEXUSで実機を試したジョー・シールズは、上部の左右のボタンの反応が鈍いと感じた。一方、左手の親指の下にある小さな8方向スティックは、ほんの少し動かしただけで反応した。"
               ]
             },
             "zh-CN": {
               "heading": "龙山的标价",
               "paragraphs": [
-                "2001 年 11 月，GP32 在韩国上市前夕，《东亚日报》比较了两台掌机的价格。在首尔龙山电子商街，买台 Game Boy Advance 大约要 13 万韩元。GamePark 给自家掌机开出的价格是 25 万韩元。当地一位商家认为，价格高、游戏少，起初来买的人恐怕不多。",
+                "GP32 于 2001 年 11 月在韩国上市。就在上市前不久，《东亚日报》比较了两台掌机的价格。在首尔龙山电子商街，买台 Game Boy Advance 大约要 13 万韩元。GamePark 给自家掌机开出的价格是 25 万韩元。当地一位商家认为，价格高、游戏少，起初来买的人恐怕不多。",
                 "两节五号电池为这台掌机供电。机身上有一块 3.5 英寸的屏幕和一个 SmartMedia 卡槽。早期型号的屏幕要靠外界光线才能看清。为 HEXUS 测试机器时，乔·希尔兹觉得肩键反应有些迟钝。左手拇指下的八向小摇杆倒是稍微一动就有反应。"
               ]
             }
@@ -1917,7 +1917,7 @@
               "heading": "Send for a CD",
               "paragraphs": [
                 "In April 2002 a GamePark representative told Game Donga that sales had been modest. The machine had found enthusiasts among middle and high school pupils. The company hoped that somewhere among the games people made for fun, someone would come up with a reason to buy a GP32.",
-                "For 9 April GamePark announced a site where amateurs could get tools for Windows and ask the company’s developers questions. Registration was free. Trying a program on the PC was one thing. To turn it into something the handheld could run, the instructions advised sending away for a free CD from ARM. The trial compiler lasted about six weeks."
+                "For 9 April GamePark announced a site where amateurs could get tools for Windows and ask the company’s developers questions. Registration was free. Trying a program on the PC was one thing. To turn it into something the handheld could run, the instructions advised requesting a free CD from ARM. The trial compiler lasted about six weeks."
               ]
             },
             "ru": {
@@ -1928,21 +1928,21 @@
               ]
             },
             "es": {
-              "heading": "Pida el CD por correo",
+              "heading": "Pide el CD a ARM",
               "paragraphs": [
                 "En abril de 2002 un representante de GamePark reconoció en Game Donga que las ventas habían sido modestas. La consola había encontrado seguidores entre los estudiantes de secundaria. La empresa esperaba que a alguien que hacía juegos por afición se le ocurriera uno por el que mereciera la pena comprar una GP32.",
                 "GamePark anunció para el 9 de abril la apertura de un sitio donde los aficionados podrían obtener herramientas para Windows y consultar a los desarrolladores de la empresa. El registro era gratuito. Se podía probar el programa en el PC. Para convertirlo en un archivo que pudiera ejecutar la consola, las instrucciones aconsejaban solicitar a ARM un CD gratuito. La versión de prueba del compilador duraba unas seis semanas."
               ]
             },
             "pt-BR": {
-              "heading": "Peça um CD pelo correio",
+              "heading": "Peça um CD à ARM",
               "paragraphs": [
                 "Em abril de 2002, um representante da GamePark reconheceu em entrevista à Game Donga que as vendas tinham sido modestas. O portátil havia conquistado fãs entre alunos dos últimos anos do ensino fundamental e do ensino médio. A empresa esperava que alguém que fazia jogos por diversão inventasse um pelo qual valesse a pena comprar um GP32.",
                 "A GamePark anunciou para 9 de abril a abertura de um site onde amadores poderiam obter ferramentas para Windows e tirar dúvidas com os desenvolvedores da empresa. O cadastro era gratuito. Dava para testar o programa no PC. Para transformá-lo em um arquivo que rodasse no portátil, as instruções recomendavam pedir à ARM um CD gratuito. A versão de avaliação do compilador durava cerca de seis semanas."
               ]
             },
             "fr": {
-              "heading": "Commandez le CD par courrier",
+              "heading": "Demandez le CD à ARM",
               "paragraphs": [
                 "En avril 2002, un représentant de GamePark reconnaissait dans Game Donga que les ventes étaient modestes. La console avait trouvé des adeptes parmi les collégiens et les lycéens. L’entreprise espérait que parmi tous ceux qui créaient des jeux pour le plaisir, quelqu’un en imaginerait un qui donnerait envie d’acheter une GP32.",
                 "Pour le 9 avril, GamePark annonçait l’ouverture d’un site où les amateurs pourraient obtenir des outils pour Windows et poser leurs questions aux développeurs de la société. L’inscription était gratuite. On pouvait essayer son programme sur PC. Pour en tirer un fichier exécutable sur la console, le mode d’emploi conseillait de commander un CD gratuit auprès d’ARM. La version d’essai du compilateur durait environ six semaines."
@@ -2171,7 +2171,7 @@
               ]
             },
             "zh-CN": {
-              "heading": "nem 画的座机",
+              "heading": "nem 画的战机",
               "paragraphs": [
                 "在另一场比赛 GBAX 上，获得第二名的是《Squad 14》。程序作者哈拉尔德来自挪威，17 岁，网名 Metellius。他向《GP32:zine》回忆了自己如何入门。他读了 Rico 写的用图块制作游戏的教程，每天还要在 #gp32dev 聊天室里追着作者问上好几回。",
                 "哈拉尔德记得自己在叔叔家玩过射击游戏《1942》。做自己的版本时，他亲手画了绝大部分图像。部分飞机和爆炸效果来自 SpriteLib，玩家驾驶的飞机由一位叫 nem 的画师绘制。哈拉尔德最想加入的功能之一就是存档。他很讨厌每次坐下来玩都得从头开始。"
@@ -3418,7 +3418,7 @@
               ]
             },
             "es": {
-              "heading": "El volumen cambia de arma",
+              "heading": "Cambiar de arma con los botones de volumen",
               "paragraphs": [
                 "Cuando GamePark Holdings anunció la GP2X en Corea del Sur en octubre de 2005, prometió seguir aceptando juegos creados por los propios jugadores. La portátil salió a la venta en noviembre. La F-100 negra tenía una palanca bajo el pulgar izquierdo. La F-200 blanca con pantalla táctil llegó después.",
                 "En noviembre de 2006 la revista finlandesa Pelit situaba el precio de la F-100 en 189 euros. En la reseña elogiaba la nitidez de la pantalla de 3,5 pulgadas, pero señalaba que la palanca digital tenía demasiado recorrido e ignoraba los movimientos cortos. Hasta los controles de volumen podían hacer otra cosa en un juego. En la versión de Doom que probó la revista servían para cambiar de arma. La consola funcionaba con dos pilas AA. Se podían copiar programas en una tarjeta SD por USB o con un lector de tarjetas."
@@ -3455,7 +3455,7 @@
             "zh-CN": {
               "heading": "音量键能换武器",
               "paragraphs": [
-                "2005 年 10 月，GamePark Holdings 在韩国公布 GP2X 时，承诺会继续接纳玩家自己开发的游戏。掌机于 11 月上市。黑色 F-100 的左手拇指下方是摇杆，配有触摸屏的白色 F-200 是后来的机型。",
+                "2005 年 10 月，GamePark Holdings 在韩国公布 GP2X 时，承诺会继续接纳玩家自己开发的游戏。掌机于 11 月上市。握住黑色 F-100 时，左手拇指下方就是摇杆。配有触摸屏的白色 F-200 是后来的机型。",
                 "2006 年 11 月，芬兰杂志《Pelit》给出的 F-100 售价是 189 欧元。评测者喜欢那块清晰的 3.5 英寸屏幕，但也指出数字摇杆行程太长，稍微拨动一下没反应。就连音量键在游戏里也可以另有用途。在杂志测试的《Doom》版本里，音量键能切换武器。掌机使用两节五号电池。通过 USB 连接或使用读卡器，都能把程序写入 SD 卡。"
               ]
             }
@@ -3475,56 +3475,56 @@
             "en": {
               "heading": "Two seconds of English",
               "paragraphs": [
-                "By early 2008 Game Meca put annual GP2X sales at around 20,000, three quarters abroad, mostly in Europe. Company head Lee Beom-hong had a surprise for anyone counting players. Of about 5,000 units a year sold in Korea across the series, he reckoned only 1,500 to 2,000 went as games machines alone. The rest came bundled with an English vocabulary program called 깜빡이.",
+                "By early 2008 Game Meca put annual GP2X sales at around 20,000, three quarters abroad, mostly in Europe. GamePark Holdings chief Lee Beom-hong had a surprise for anyone counting players. Of about 5,000 units a year sold in Korea across the series, he reckoned only 1,500 to 2,000 went as games machines alone. The rest came bundled with an English vocabulary program called 깜빡이.",
                 "An English word appeared for two seconds, its Korean meaning for one. The man behind Voca Master GP2X, Im Hyeong-taek, traced the idea back to a frustrating winter break spent with a vocabulary book at the university library. In 1992 he programmed a 386 with a monochrome monitor to show 500 words. A run through the list took 25 minutes."
               ]
             },
             "ru": {
               "heading": "Две секунды на английский",
               "paragraphs": [
-                "В начале 2008 года издание Game Meca оценивало годовые продажи семейства GP2X примерно в 20 тысяч штук. Три четверти уходили за рубеж, в основном в Европу. Для тех, кто взялся бы подсчитывать игроков, у главы компании Ли Бом Хона нашёлся сюрприз. Из пяти тысяч аппаратов в год, проданных в Корее, по его оценке, только полторы-две тысячи продавались просто как игровые приставки. Остальные шли в комплекте с программой «깜빡이» для заучивания английских слов.",
+                "В начале 2008 года издание Game Meca оценивало годовые продажи семейства GP2X примерно в 20 тысяч штук. Три четверти уходили за рубеж, в основном в Европу. Для тех, кто взялся бы подсчитывать игроков, у главы GamePark Holdings Ли Бом Хона нашёлся сюрприз. Из пяти тысяч аппаратов в год, проданных в Корее, по его оценке, только полторы-две тысячи продавались просто как игровые приставки. Остальные шли в комплекте с программой «깜빡이» для заучивания английских слов.",
                 "На две секунды на экране появлялось английское слово, на одну — его корейский перевод. Создатель Voca Master GP2X Им Хён Тхэк вспоминал зимние каникулы, когда без особого успеха зубрил слова по книжке в университетской библиотеке. Тогда и пришла идея. В 1992 году он запрограммировал компьютер с процессором 386 и монохромным монитором на показ пятисот слов. Весь список проходил перед глазами за 25 минут."
               ]
             },
             "es": {
               "heading": "Dos segundos de inglés",
               "paragraphs": [
-                "A principios de 2008 Game Meca estimaba las ventas anuales de la familia GP2X en unas 20 000 unidades. Tres cuartas partes se vendían en el extranjero, sobre todo en Europa. Lee Beom-hong, máximo responsable de la empresa, tenía una sorpresa para quien quisiera contar jugadores. Calculaba que de las 5000 unidades anuales vendidas en Corea, solo entre 1500 y 2000 se vendían exclusivamente como consolas. El resto incluía un programa para memorizar vocabulario inglés llamado 깜빡이.",
+                "A principios de 2008 Game Meca estimaba las ventas anuales de la familia GP2X en unas 20 000 unidades. Tres cuartas partes se vendían en el extranjero, sobre todo en Europa. Lee Beom-hong, máximo responsable de GamePark Holdings, tenía una sorpresa para quien quisiera contar jugadores. Calculaba que de las 5000 unidades anuales vendidas en Corea, solo entre 1500 y 2000 se vendían exclusivamente como consolas. El resto incluía un programa para memorizar vocabulario inglés llamado 깜빡이.",
                 "La palabra en inglés aparecía dos segundos y su significado en coreano, uno. Im Hyeong-taek, creador de Voca Master GP2X, remontaba la idea a unas frustrantes vacaciones de invierno con un libro de vocabulario en la biblioteca de la universidad. En 1992 programó un 386 con monitor monocromo para que mostrara 500 palabras. Recorrer la lista llevaba 25 minutos."
               ]
             },
             "pt-BR": {
               "heading": "Dois segundos de inglês",
               "paragraphs": [
-                "No início de 2008, o site Game Meca estimava as vendas anuais da família GP2X em cerca de 20 mil unidades. Três quartos das vendas eram no exterior, principalmente na Europa. Lee Beom-hong, presidente da empresa, tinha uma surpresa para quem quisesse contar jogadores. Das cerca de 5 mil unidades vendidas por ano na Coreia, calculava que só entre 1.500 e 2 mil saíam apenas como videogames. As demais vinham com um programa para memorizar palavras em inglês chamado 깜빡이.",
+                "No início de 2008, o site Game Meca estimava as vendas anuais da família GP2X em cerca de 20 mil unidades. Três quartos das vendas eram no exterior, principalmente na Europa. Lee Beom-hong, presidente da GamePark Holdings, tinha uma surpresa para quem quisesse contar jogadores. Das cerca de 5 mil unidades vendidas por ano na Coreia, calculava que só entre 1.500 e 2 mil saíam apenas como videogames. As demais vinham com um programa para memorizar palavras em inglês chamado 깜빡이.",
                 "A palavra em inglês aparecia por dois segundos e o significado em coreano, por um. Im Hyeong-taek, criador do Voca Master GP2X, contou que a ideia nasceu durante umas férias de inverno frustrantes, passadas na biblioteca da universidade com um livro de vocabulário. Em 1992, ele programou um 386 com monitor monocromático para exibir 500 palavras. Percorrer a lista levava 25 minutos."
               ]
             },
             "fr": {
               "heading": "Deux secondes d’anglais",
               "paragraphs": [
-                "Début 2008, Game Meca estimait les ventes annuelles de la famille GP2X à environ 20 000 exemplaires, dont les trois quarts à l’étranger, surtout en Europe. Le dirigeant de la société, Lee Beom-hong, réservait une surprise à qui voulait compter les joueurs. Sur les quelque 5 000 appareils vendus chaque année en Corée, il estimait que seuls 1 500 à 2 000 se vendaient comme simples consoles. Les autres étaient livrés avec 깜빡이, un logiciel de mémorisation du vocabulaire anglais.",
+                "Début 2008, Game Meca estimait les ventes annuelles de la famille GP2X à environ 20 000 exemplaires, dont les trois quarts à l’étranger, surtout en Europe. Le dirigeant de GamePark Holdings, Lee Beom-hong, réservait une surprise à qui voulait compter les joueurs. Sur les quelque 5 000 appareils vendus chaque année en Corée, il estimait que seuls 1 500 à 2 000 se vendaient comme simples consoles. Les autres étaient livrés avec 깜빡이, un logiciel de mémorisation du vocabulaire anglais.",
                 "Un mot anglais s’affichait deux secondes, sa traduction coréenne une seconde. Im Hyeong-taek, à l’origine de Voca Master GP2X, faisait remonter son idée à de pénibles vacances d’hiver passées avec un livre de vocabulaire à la bibliothèque universitaire. En 1992, il avait programmé un 386 à écran monochrome pour afficher 500 mots. Il fallait 25 minutes pour parcourir la liste."
               ]
             },
             "de": {
               "heading": "Zwei Sekunden Englisch",
               "paragraphs": [
-                "Anfang 2008 schätzte Game Meca den Jahresabsatz der GP2X-Reihe auf rund 20 000 Geräte. Drei Viertel gingen ins Ausland, vor allem nach Europa. Für alle, die Spieler zählen wollten, hatte Firmenchef Lee Beom-hong eine Überraschung. Von den rund 5 000 Geräten, die jährlich in Korea verkauft wurden, gingen seiner Schätzung nach nur 1 500 bis 2 000 als reine Spielkonsolen über den Ladentisch. Den übrigen lag ein Englisch-Vokabeltrainer namens 깜빡이 bei.",
+                "Anfang 2008 schätzte Game Meca den Jahresabsatz der GP2X-Reihe auf rund 20 000 Geräte. Drei Viertel gingen ins Ausland, vor allem nach Europa. Für alle, die Spieler zählen wollten, hatte Lee Beom-hong, der Chef von GamePark Holdings, eine Überraschung. Von den rund 5 000 Geräten, die jährlich in Korea verkauft wurden, gingen seiner Schätzung nach nur 1 500 bis 2 000 als reine Spielkonsolen über den Ladentisch. Den übrigen lag ein Englisch-Vokabeltrainer namens 깜빡이 bei.",
                 "Zwei Sekunden lang erschien ein englisches Wort, eine Sekunde lang seine koreanische Bedeutung. Im Hyeong-taek, der Mann hinter Voca Master GP2X, erinnerte sich an frustrierende Winterferien mit einem Vokabelbuch in der Universitätsbibliothek. Dort kam ihm die Idee. 1992 programmierte er einen 386er mit Monochrombildschirm so, dass er 500 Wörter anzeigte. Ein Durchlauf dauerte 25 Minuten."
               ]
             },
             "ja": {
               "heading": "英語は2秒間",
               "paragraphs": [
-                "2008年初め、『ゲームメカ』はGP2Xシリーズの年間販売台数を約2万台とし、4分の3が海外、主に欧州で売れたと報じた。プレイヤーの数を知りたい人には、イ・ボムホン社長の話は意外だろう。韓国で年に約5千台売れるうち、ゲーム機単体で売れたのは1,500〜2千台ほど。残りには英単語暗記ソフト『깜빡이』がついていたという。",
+                "2008年初め、『ゲームメカ』はGP2Xシリーズの年間販売台数を約2万台とし、4分の3が海外、主に欧州で売れたと報じた。プレイヤーの数を知りたい人には、ゲームパークホールディングスのイ・ボムホン社長の話は意外だろう。韓国で年に約5千台売れるうち、ゲーム機単体で売れたのは1,500〜2,000台ほど。残りには英単語暗記ソフト『깜빡이』がついていたという。",
                 "英単語を2秒間、韓国語の意味を1秒間表示する。Voca Master GP2Xの考案者イム・ヒョンテクは、大学の図書館で単語帳と格闘した冬休みに思いついたと振り返っている。1992年、モノクロ画面の386パソコンに500語を表示するプログラムを書いた。一巡するのに25分かかった。"
               ]
             },
             "zh-CN": {
               "heading": "英语占两秒",
               "paragraphs": [
-                "2008 年初，Game Meca 估计 GP2X 系列每年售出约 2 万台，四分之三销往海外，主要是欧洲。要是想据此估算玩家人数，公司负责人 Lee Beom-hong（이범홍）还提供了一个意外的数字。他估计，在韩国每年售出的约 5000 台机器中，只有 1500 至 2000 台是单独作为游戏机卖出的。其余的都搭售了一款名为《깜빡이》的英语背单词软件。",
+                "2008 年初，Game Meca 估计 GP2X 系列每年售出约 2 万台，四分之三销往海外，主要是欧洲。要是想据此估算玩家人数，GamePark Holdings 负责人 Lee Beom-hong（이범홍）还提供了一个意外的数字。他估计，在韩国每年售出的约 5000 台机器中，只有 1500 至 2000 台是单独作为游戏机卖出的。其余的都搭售了一款名为《깜빡이》的英语背单词软件。",
                 "屏幕先显示两秒钟英语单词，再显示一秒钟韩语释义。Voca Master GP2X 的设计者 Im Hyeong-taek（임형택）回忆说，这个点子来自一个让他备受挫折的寒假。当时他正在大学图书馆里抱着单词书苦读。1992 年，他在一台配单色显示器的 386 电脑上编程，让屏幕轮流显示 500 个单词，一轮用时 25 分钟。"
               ]
             }
@@ -3615,7 +3615,7 @@
             "en": {
               "heading": "Typing with the stick",
               "paragraphs": [
-                "What you put on the card was up to you. Martin Richards used a laptop to load a 2 GB card with his own software. Joyterm let him send commands to Linux and read the replies. He could open it from Utilities or write a little script to start it from Games.",
+                "What you put on the card was up to you. Martin Richards used a laptop to load a 2 GB card with his own software. Joyterm let him send commands to Linux and read the replies. He could open it from the Utility menu or write a little script to start it from the Game menu.",
                 "There was a shortcut to that lowercase a. Hold Select and move the stick up to pick a group of four characters, then right to choose the letter. A wrong first move could be undone with B. Richards still found the two shoulder buttons more reliable."
               ]
             },
@@ -3629,7 +3629,7 @@
             "es": {
               "heading": "Escribir con la palanca",
               "paragraphs": [
-                "Cada cual elegía cómo llenar la tarjeta. Martin Richards usó un portátil para copiar sus propios programas en una tarjeta de 2 GB. Joyterm le permitía enviar órdenes a Linux y leer las respuestas. Podía abrirlo desde Utilidades o escribir un pequeño guion para iniciarlo desde Juegos.",
+                "Cada cual elegía cómo llenar la tarjeta. Martin Richards usó un portátil para copiar sus propios programas en una tarjeta de 2 GB. Joyterm le permitía enviar órdenes a Linux y leer las respuestas. Podía abrirlo desde el menú de utilidades o escribir un pequeño script para iniciarlo desde el menú de juegos.",
                 "Había un atajo para aquella a minúscula. Manteniendo pulsado Select, había que mover la palanca hacia arriba para elegir un grupo de cuatro caracteres y luego a la derecha para seleccionar la letra. B permitía deshacer el primer movimiento si era incorrecto. A Richards le seguían pareciendo más fiables los dos botones superiores."
               ]
             },
@@ -3717,7 +3717,7 @@
           "article": "Присмотритесь, как по экрану Wiz плывут точки. В Boomshine2x коснуться экрана можно лишь один раз за раунд. В месте касания происходит взрыв. Каждая точка, которую он заденет, тоже взорвётся. Чтобы набрать нужное число взрывов, придётся угадать, где окажутся точки через мгновение. На этой корейской приставке игру запускали прямо из меню встроенных игр. У игр на Flash было собственное меню."
         },
         "fr": {
-          "headline": "Une seule touche par manche",
+          "headline": "Un seul appui par manche",
           "article": "Regardez les points qui flottent sur l’écran de la Wiz. Dans Boomshine2x, vous ne pouvez toucher l’écran qu’une fois par manche. Le contact déclenche une explosion. Chaque point atteint explose à son tour. Pour obtenir le nombre d’explosions voulu, il faut prévoir où seront les points un instant plus tard. Sur cette portable coréenne, on lançait la partie depuis le menu des jeux intégrés. Les jeux en Flash avaient leur propre menu."
         },
         "de": {
@@ -3932,7 +3932,7 @@
             "ja": {
               "heading": "消えた二つ目の十字キー",
               "paragraphs": [
-                "右側の四つのボタンは妙に間隔が狭い。初期の試作機ではここも十字キーだった。2008年8月、ベルリンの見本市IFAで、ドイツの販売代理店を担当するEvilDragonが十字の向かい合った端を同時に押してみた。四つのボタンが全部押されてしまう。『Das Handheldblog』が引用した追記には、エミュレーターで『スーパーマリオワールド』の最初の面もクリアできなかったとある。",
+                "右側の四つのボタンは妙に間隔が狭い。初期の試作機ではここも十字キーだった。2008年8月、ベルリンの見本市IFAで、ドイツで販売代理を務めるEvilDragonが十字の向かい合った端を同時に押してみた。四つのボタンが全部押されてしまう。『Das Handheldblog』が引用した追記には、エミュレーターで『スーパーマリオワールド』の最初の面もクリアできなかったとある。",
                 "英国の販売代理店のクレイグ・ロスウェルは、プレイヤーに意見を出すよう呼びかけたと『Pocket Gamer』に語った。EvilDragonはユーザーの不満をゲームパークホールディングスに直接伝えた。2009年7月にダミアン・マクフェランがWizを試したときには、四つのボタンは独立していた。間隔にもすぐ慣れたという。ただし左の十字キーはややふにゃふにゃしていた。"
               ]
             },
@@ -4110,7 +4110,7 @@
               "heading": "Когда отказал диск",
               "paragraphs": [
                 "Робертс пишет, что после поломки жёсткого диска потерял исходный код. Поэтому версия 1.12 осталась для него последней.",
-                "В архиве OpenHandhelds сохранилась запись о версии 1.12 для Wiz от 28 июля 2009 года. В ней перечислены двенадцать уровней и семь режимов игры. Теперь мы знаем, какую версию можно было скачать. А вот номер той, что покупатель получал вместе с новой приставкой, остаётся неизвестным."
+                "В архиве OpenHandhelds сохранилась запись о версии 1.12 для Wiz от 28 июля 2009 года. В ней указано, что у игры двенадцать уровней и семь режимов. Теперь мы знаем, какую версию можно было скачать. А вот номер той, что покупатель получал вместе с новой приставкой, остаётся неизвестным."
               ]
             },
             "es": {
@@ -4659,7 +4659,7 @@
       "copy": {
         "en": {
           "headline": "When a thumb lifts",
-          "article": "The Korean phone game Push Stone has a line of code for the moment your thumb leaves a key. An arrow sets the character in motion. Releasing it stops the walk. OK tells the character to push. In 2005 the developers at GAMEVIL singled out that little signal from the keypad. Their earlier platform, GVM, lacked a way to report the release. Its successor GNEX supplied one. Four years later someone put it to work in this puzzle."
+          "article": "The Korean phone game Push Stone has a line of code for the moment your thumb leaves a key. An arrow sets the character in motion. Releasing it stops the walk. OK tells the character to push. In 2005 the developers at GAMEVIL singled out the signal sent when a key was released. The older platform, GVM, had no way to report it. Its successor GNEX supplied one. Four years later someone put it to work in this puzzle."
         },
         "ru": {
           "headline": "Когда палец отпускает клавишу",
@@ -4667,19 +4667,19 @@
         },
         "es": {
           "headline": "Al levantar el pulgar",
-          "article": "El código de Push Stone, un juego coreano para móviles, reserva una línea para el instante en que levantas el pulgar. Una flecha pone al personaje en marcha. Al soltarla, se detiene. Con la tecla OK empuja una piedra. En 2005 los desarrolladores de GAMEVIL destacaron esa señal del teclado. Su antigua plataforma, GVM, no avisaba al soltar la tecla. Su sucesora, GNEX, sí lo hacía. Cuatro años después, alguien aprovechó la novedad en este rompecabezas."
+          "article": "El código de Push Stone, un juego coreano para móviles, reserva una línea para el instante en que levantas el pulgar. Una flecha pone al personaje en marcha. Al soltarla, se detiene. Con la tecla OK empuja una piedra. En 2005 los desarrolladores de GAMEVIL destacaron la señal que enviaba el teclado al soltar una tecla. La plataforma anterior, GVM, no la emitía. Su sucesora, GNEX, sí lo hacía. Cuatro años después, alguien aprovechó la novedad en este rompecabezas."
         },
         "pt-BR": {
           "headline": "Quando o polegar sai da tecla",
-          "article": "No código do jogo coreano Push Stone há uma linha para o instante em que o polegar sai da tecla. Uma seta põe o personagem em movimento. Ao soltar a seta, ele para. A tecla OK manda empurrar a pedra. Em 2005, a equipe da GAMEVIL destacou esse sinal vindo do teclado. A plataforma anterior, GVM, não avisava quando o jogador soltava a tecla. A sucessora GNEX já fazia isso. Quatro anos depois, o recurso apareceu nesse quebra-cabeça."
+          "article": "No código do jogo coreano Push Stone há uma linha para o instante em que o polegar sai da tecla. Uma seta põe o personagem em movimento. Ao soltar a seta, ele para. A tecla OK manda empurrar a pedra. Em 2005, a equipe da GAMEVIL destacou o sinal que o teclado enviava ao se soltar uma tecla. A plataforma anterior, GVM, não dava esse aviso. A sucessora GNEX já fazia isso. Quatro anos depois, o recurso apareceu nesse quebra-cabeça."
         },
         "fr": {
           "headline": "Quand le pouce se lève",
-          "article": "Dans Push Stone, un jeu coréen pour téléphone, une ligne de code est prévue pour l’instant où le pouce quitte la touche. Une flèche met le personnage en marche. On la relâche, il s’arrête. Avec OK, il pousse une pierre. En 2005, les développeurs de GAMEVIL avaient relevé ce petit signal du clavier. Leur ancienne plateforme, GVM, ne signalait pas le relâchement d’une touche. Sa remplaçante, GNEX, le faisait. Quatre ans plus tard, ce jeu de réflexion en tirait parti."
+          "article": "Dans Push Stone, un jeu coréen pour téléphone, une ligne de code est prévue pour l’instant où le pouce quitte la touche. Une flèche met le personnage en marche. On la relâche, il s’arrête. Avec OK, il pousse une pierre. En 2005, les développeurs de GAMEVIL avaient relevé le signal envoyé quand on relâchait une touche. L’ancienne plateforme, GVM, ne le transmettait pas. Sa remplaçante, GNEX, le faisait. Quatre ans plus tard, ce jeu de réflexion en tirait parti."
         },
         "de": {
           "headline": "Wenn der Daumen loslässt",
-          "article": "Im koreanischen Handyspiel Push Stone gibt es eine Zeile Code für den Augenblick, in dem sich der Daumen von der Taste hebt. Eine Pfeiltaste setzt die Figur in Bewegung. Lässt man los, bleibt sie stehen. Mit OK schiebt sie einen Stein. Auf dieses kleine Signal der Tastatur hatte das Team von GAMEVIL schon 2005 hingewiesen. Die ältere Plattform GVM meldete das Loslassen der Taste noch nicht. Ihr Nachfolger GNEX konnte es. Vier Jahre später nutzte dieses Rätselspiel die Funktion."
+          "article": "Im koreanischen Handyspiel Push Stone gibt es eine Zeile Code für den Augenblick, in dem sich der Daumen von der Taste hebt. Eine Pfeiltaste setzt die Figur in Bewegung. Lässt man los, bleibt sie stehen. Mit OK schiebt sie einen Stein. Auf das Signal beim Loslassen einer Taste hatte das Team von GAMEVIL schon 2005 hingewiesen. Auf der älteren Plattform GVM fehlte diese Funktion. Ihr Nachfolger GNEX bot sie. Vier Jahre später nutzte dieses Rätselspiel die Funktion."
         },
         "ja": {
           "headline": "親指を離す瞬間",

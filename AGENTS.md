@@ -70,3 +70,21 @@ review by ID. Preserve stable navigation IDs, update both manuscripts
 and all editions together, and check the Android assets, signed update
 and rendered showcase against the same revision before claiming parity.
 Do not regenerate copy from earlier editorial snapshots.
+
+## Museum research and translations
+
+Use archive/editorial/README.md and its evidence ledgers for museum work.
+Preserve stable exhibit, route, stop, game and journal IDs. For a factual
+edit, open the relevant passages in original-market sources, check the
+specific edition or model and update the claim locators and limitations.
+Keep the short label, longer reading, exhibit facts and tour scenes distinct.
+Do not add guesses as facts or claim a source was read via a second-hand
+description. Keep credits, image rights, game licences and history separate.
+
+Apply approved copy to the canonical data, manuscripts, all eight shared
+locales and both additional web languages. Check names, quantities, dates
+and attribution across languages. Verify the compiled edition, content
+updates over an existing cache and direct links on the built site. Exercise
+a stop, exhibit, references, return and optional game with and without a
+local copy. Run the historical checks in archive/editorial/README.md and
+record coverage, unresolved questions, build and deployment separately.

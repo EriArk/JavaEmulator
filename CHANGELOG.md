@@ -50,6 +50,14 @@ different launchers. The website staging import matched all translated
 exhibits and the tour 07 browser journey passed in ten languages.
 See the [review ledger](archive/editorial/review.tsv) for later coverage.
 
+At 0a9884a3 all 216 stops have revised narration and citations. The last
+two tours follow dictionary owners who wrote games in school and the
+changing role of a button. A separate Playdate note shows how to serve
+a drink in Root Bear and where to check the controls. In a private Android
+build the new text remained available after fetching the older note.
+The [45 game records](archive/editorial/games) document package and
+version checks ahead of the next signed update.
+
 ## 2026-12-19 — Save controls from the editor
 
 **[1.0.0 RC 10](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.10) (build 353).** A game’s layout can be saved from its

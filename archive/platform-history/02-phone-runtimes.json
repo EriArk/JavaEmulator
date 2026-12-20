@@ -42,7 +42,7 @@
       "copy": {
         "en": {
           "headline": "A wheel you could fill in yourself",
-          "article": "On Samsung’s SCH-W770 you could make a game of drawing lots. Open Games under Anycall Functions, pick the G-Fun wheel and type in the possible outcomes. Spin it with the stylus or shake the phone from side to side. The touchscreen pictured here represents the Yuna’s Haptic family. Its manual tells us how to play. It leaves open which games, if any, used the Korean platforms WIPI or SK-VM."
+          "article": "On Samsung’s SCH-W770 you could make a game of drawing lots. Open Games under Anycall Functions, pick the G-Fun wheel and type in the possible outcomes. Spin it with the stylus or shake the phone from side to side. The touchscreen pictured here represents the Yuna’s Haptic family. The SCH-W770 manual tells us how to play. It leaves open which games, if any, used the Korean platforms WIPI or SK-VM."
         },
         "es": {
           "headline": "Una ruleta a la medida de cada sorteo",
@@ -235,17 +235,17 @@
               ]
             },
             "fr": {
-              "heading": "Seuls les jeux fonctionnaient",
+              "heading": "Seule la rubrique Jeux fonctionnait",
               "paragraphs": [
                 "Quelques jours après avoir reçu un téléphone en cadeau, un internaute signant achor ouvrait un site pour les autres utilisateurs. L’annonce date du 4 avril 2002. Le cadeau était un Samsung SCH-X460. Le site s’adressait donc pour l’instant aux abonnés du service 011 de SK Telecom dont le téléphone utilisait le même logiciel pour exécuter les programmes, SK-VM.",
                 "Dans NATE, il fallait maintenir la touche de menu enfoncée, choisir l’option 4 et taper m.achor.net. Des trois rubriques, Utilitaires, Jeux et Divers, seule celle des jeux fonctionnait. L’accès au site était gratuit. SK Telecom facturait toujours l’utilisation de NATE. Deux jours plus tard, une réponse signée bothers déclinait l’invitation. Le téléphone coûtait déjà bien assez cher."
               ]
             },
             "de": {
-              "heading": "Nur die Spiele funktionierten",
+              "heading": "Nur die Rubrik Spiele funktionierte",
               "paragraphs": [
                 "Unter dem Namen achor kündigte am 4. April 2002 jemand eine neue Website für Handynutzer an. Das eigene Handy war erst vor ein paar Tagen als Geschenk angekommen. Das Geschenk war ein Samsung SCH-X460. Vorerst richtete sich die Seite deshalb an Kunden des 011-Dienstes von SK Telecom, auf deren Telefonen dieselbe Software zum Ausführen von Programmen lief, SK-VM.",
-                "In NATE hielt man die Menütaste gedrückt, wählte Punkt 4 und gab m.achor.net ein. Von den drei Rubriken Hilfsprogramme, Spiele und Sonstiges funktionierten nur die Spiele. Die Seite selbst kostete nichts. SK Telecom berechnete weiterhin Gebühren für NATE. Zwei Tage später sagte jemand unter dem Namen bothers dankend ab. Das Telefon sei ohnehin schon teuer genug."
+                "In NATE hielt man die Menütaste gedrückt, wählte Punkt 4 und gab m.achor.net ein. Von den drei Rubriken „Hilfsprogramme“, „Spiele“ und „Sonstiges“ war nur „Spiele“ aktiv. Die Seite selbst kostete nichts. SK Telecom berechnete weiterhin Gebühren für NATE. Zwei Tage später sagte jemand unter dem Namen bothers dankend ab. Das Telefon sei ohnehin schon teuer genug."
               ]
             },
             "ja": {
@@ -515,10 +515,10 @@
               ]
             },
             "fr": {
-              "heading": "Une touche pour le féliciter",
+              "heading": "Un appui pour le féliciter",
               "paragraphs": [
                 "Le menu Anycall proposait aussi ses propres jeux. Dans 벅스헌터 터치, il fallait choisir le bon matériel pour exterminer moustiques, mouches ou cafards avant la fin du temps imparti. Pour jouer avec son animal virtuel, il fallait d’abord adopter un chiot.",
-                "À l’achat du téléphone, on disposait de 10 000 G en monnaie de jeu. À l’animalerie, on pouvait choisir la race du chiot et même régler son tempérament. Quand on lui demandait de s’asseoir ou de donner la patte, il lui arrivait de refuser. Une tape sur son image le félicitait. Trois tapes rapides le punissaient."
+                "À l’achat du téléphone, on disposait de 10 000 G en monnaie de jeu. À l’animalerie, on pouvait choisir la race du chiot et même régler son tempérament. Quand on lui demandait de s’asseoir ou de donner la patte, il lui arrivait de refuser. Pour le féliciter, on touchait son image une fois. Pour le punir, trois fois de suite, très vite."
               ]
             },
             "de": {

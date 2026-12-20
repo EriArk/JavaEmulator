@@ -44,7 +44,8 @@
       "editionPhotos": "Game icon and phone photographs from the author’s project",
       "editionIcon": "Original game icon and AbyssME screen captures",
       "editionSprite": "Enlarged doughnut sprite and AbyssME screen captures",
-      "editionFrames": "AbyssME screen captures, cropped or scaled for the gallery"
+      "editionFrames": "AbyssME screen captures, cropped or scaled for the gallery",
+      "emulatedFrame": "Emulated frame"
     },
     "es": {
       "device": "Dispositivo",
@@ -79,7 +80,8 @@
       "editionPhotos": "Icono y fotos del teléfono del proyecto del autor",
       "editionIcon": "Icono original del juego y capturas de AbyssME",
       "editionSprite": "Imagen ampliada del dónut y capturas de AbyssME",
-      "editionFrames": "Capturas de AbyssME recortadas o ajustadas al tamaño de la galería"
+      "editionFrames": "Capturas de AbyssME recortadas o ajustadas al tamaño de la galería",
+      "emulatedFrame": "Imagen emulada"
     },
     "pt-BR": {
       "device": "Dispositivo",
@@ -114,7 +116,8 @@
       "editionPhotos": "Ícone e fotos do celular do projeto do autor",
       "editionIcon": "Ícone original do jogo e capturas de tela do AbyssME",
       "editionSprite": "Imagem ampliada da rosquinha e capturas de tela do AbyssME",
-      "editionFrames": "Capturas de tela do AbyssME recortadas ou redimensionadas para a galeria"
+      "editionFrames": "Capturas de tela do AbyssME recortadas ou redimensionadas para a galeria",
+      "emulatedFrame": "Imagem emulada"
     },
     "ru": {
       "device": "Устройство",
@@ -149,7 +152,8 @@
       "editionPhotos": "Значок и фотографии телефона из проекта автора игры",
       "editionIcon": "Оригинальный значок игры и снимки экрана в AbyssME",
       "editionSprite": "Увеличенное изображение пончика из игры и снимки экрана в AbyssME",
-      "editionFrames": "Снимки экрана в AbyssME, подогнанные под размер галереи"
+      "editionFrames": "Снимки экрана в AbyssME, подогнанные под размер галереи",
+      "emulatedFrame": "Кадр в эмуляторе"
     },
     "fr": {
       "device": "Appareil",
@@ -184,7 +188,8 @@
       "editionPhotos": "Icône et photos du téléphone issues du projet de l’auteur",
       "editionIcon": "Icône du jeu et captures d’écran dans AbyssME",
       "editionSprite": "Dessin du beignet agrandi et captures d’écran dans AbyssME",
-      "editionFrames": "Captures d’écran dans AbyssME, recadrées ou redimensionnées pour la galerie"
+      "editionFrames": "Captures d’écran dans AbyssME, recadrées ou redimensionnées pour la galerie",
+      "emulatedFrame": "Image émulée"
     },
     "de": {
       "device": "Gerät",
@@ -219,7 +224,8 @@
       "editionPhotos": "Symbol und Handyfotos aus dem Projekt des Autors",
       "editionIcon": "Originalsymbol des Spiels und Bildschirmfotos aus AbyssME",
       "editionSprite": "Vergrößertes Donut-Sprite und Bildschirmfotos aus AbyssME",
-      "editionFrames": "Bildschirmfotos aus AbyssME, für die Galerie zugeschnitten oder skaliert"
+      "editionFrames": "Bildschirmfotos aus AbyssME, für die Galerie zugeschnitten oder skaliert",
+      "emulatedFrame": "Bild im Emulator"
     },
     "ja": {
       "device": "機器",
@@ -254,7 +260,8 @@
       "editionPhotos": "作者のプロジェクトにあるアイコンと携帯電話の写真",
       "editionIcon": "オリジナルのゲームアイコンと AbyssME の画面写真",
       "editionSprite": "ドーナツのスプライトを拡大した画像と AbyssME の画面写真",
-      "editionFrames": "ギャラリー用にトリミングまたはサイズ変更した AbyssME の画面写真"
+      "editionFrames": "ギャラリー用にトリミングまたはサイズ変更した AbyssME の画面写真",
+      "emulatedFrame": "エミュレーターの画面"
     },
     "zh-CN": {
       "device": "设备",
@@ -289,7 +296,8 @@
       "editionPhotos": "图标和手机照片来自游戏作者的项目",
       "editionIcon": "游戏原版图标及 AbyssME 截图",
       "editionSprite": "放大的甜甜圈精灵图及 AbyssME 截图",
-      "editionFrames": "AbyssME 截图，已按图集尺寸裁切或缩放"
+      "editionFrames": "AbyssME 截图，已按图集尺寸裁切或缩放",
+      "emulatedFrame": "模拟器画面"
     }
   },
   "countries": {

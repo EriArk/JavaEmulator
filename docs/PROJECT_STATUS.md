@@ -35,6 +35,16 @@ sources and back in all ten languages, from a 320-pixel phone view
 up to a desktop. This checkpoint predates the final app build, signed
 update and deployment. [Subsequent work](../archive/editorial/PROGRESS.md).
 
+At 0a9884a3 all [36 routes](../archive/editorial/routes) have
+216 revised stops in ten languages. The [game research](../archive/editorial/games)
+covers all 45 editions and their package checksums. Updated game copy is
+staged locally for the next signed catalogue. At 8e5fc058 a private API 30
+emulator run passed seven offline and delivery checks. Downloading the old
+Playdate note from catalogue 24 opened the revised Root Bear text and
+its three references. A separate link opened Playdate's own references.
+The staged web note opened in ten locales. No new APK or website was
+published at this checkpoint.
+
 ## Per-game saving and settings navigation (2026-12-19)
 
 **[1.0.0 RC 10](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.10) (build 353).** The shared game editors save a layout,

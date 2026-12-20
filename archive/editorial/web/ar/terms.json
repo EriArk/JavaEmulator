@@ -32,7 +32,8 @@
     "editionPhotos": "الأيقونة وصور الهاتف من مشروع مطوّر اللعبة",
     "editionIcon": "أيقونة اللعبة الأصلية ولقطات شاشة من AbyssME",
     "editionSprite": "رسم الدونات مكبّرًا ولقطات شاشة من AbyssME",
-    "editionFrames": "لقطات شاشة من AbyssME قُصّت أو عُدّل حجمها لتناسب المعرض"
+    "editionFrames": "لقطات شاشة من AbyssME قُصّت أو عُدّل حجمها لتناسب المعرض",
+    "emulatedFrame": "الصورة في المحاكي"
   },
   "countries": {
     "FI": "فنلندا",

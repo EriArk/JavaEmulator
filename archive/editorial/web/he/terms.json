@@ -32,7 +32,8 @@
     "editionPhotos": "הסמל ותמונות הטלפון מתוך המיזם של יוצר המשחק",
     "editionIcon": "הסמל המקורי של המשחק וצילומי מסך מתוך AbyssME",
     "editionSprite": "איור מוגדל של הדונאט וצילומי מסך מתוך AbyssME",
-    "editionFrames": "צילומי מסך מתוך AbyssME שנחתכו או הותאמו לגודל הגלריה"
+    "editionFrames": "צילומי מסך מתוך AbyssME שנחתכו או הותאמו לגודל הגלריה",
+    "emulatedFrame": "תמונה באמולטור"
   },
   "countries": {
     "FI": "פינלנד",

@@ -2,7 +2,7 @@
 
 **An Interactive Archive of Pocket Gaming History.**
 
-Short, readable historical portraits for AbyssME's platform gallery. The style is deliberately restrained: **one device image, one headline, one compact paragraph, and a few facts** — closer to a *Gran Turismo 7* vehicle description than an encyclopedia page.
+**Editorial edition of 20 December 2026.** All 90 exhibits have a concise label, a separate reading and a [record of the evidence and limits](../editorial/evidence). The eight app languages also appear on the site, with [Arabic and Hebrew](../editorial/web) in addition. The same [compiler](../../tools/archive/museum_edition.py) prepares both products. See the [editorial guide](../editorial/README.md) before changing the text.
 
 Layout changes use the authored headline and article in full in the selected language. The exhibit view reads the same record as the quick history card. Revise editorial copy only as a separate, explicitly requested edit.
 
@@ -23,11 +23,11 @@ Museum halls are curated in [halls.json](halls.json). Each exhibit ID belongs to
 | File | Covered platforms | Cards |
 | --- | --- | ---: |
 | [01-public.json](01-public.json) | Nokia 6230, Sony Ericsson T610, Nokia 6600, Nokia N-Gage | 4 |
-| [02-phone-runtimes.json](02-phone-runtimes.json) | Samsung Anycall Yuna's Haptic (representative), Nokia 215 (representative handset), Nokia 6300, Palm Pre, ZTE Open, Nokia 8110 4G, Sharp J-SH51, NEC N503i, Samsung Z1, Fujitsu F-01A, Casio A3012CA, HTC Smart, BlackBerry Bold 9700, Siemens S65, Nokia Lumia 800, Samsung Wave S8500, T-Mobile Sidekick II, SnowFish / STEP, Mythroad / Sky-Mobi MRP, Coolbar / CBE, In-Fusio ExEn, BlackBerry Z10, Adobe Flash Player, Motorola MotoEZX, Motorola MotoMAGX | 25 |
-| [03-pocket-computers.json](03-pocket-computers.json) | Palm III, HP iPAQ h4150, Apple iPhone (first generation), Atari Portfolio, Psion Series 3, Newton MessagePad, Zodiac, Nokia 9000 Communicator, Nokia N900, Nokia N9, Jolla Phone, BBK A-Series, Wenquxing NC1020, Sharp Zaurus SL-C3000, Casio fx-9860G, Casio fx-CG50 (Prizm family), TI-Nspire CX II CAS, Wenquxing NC3000 | 18 |
-| [04-handhelds-a.json](04-handhelds-a.json) | Dingoo A320, Gemei A330, Aquaplus P/ECE, GamePark GP32, Watara Supervision, Mega Duck / Cougar Boy, GP2X F100, GP2X Wiz, Caanoo, GVM / GNEX, Letcool N350JP | 11 |
-| [05-handhelds-b.json](05-handhelds-b.json) | Cybiko Classic, Bit Corporation Gamate, TimeTop GameKing, Tiger Telematics Gizmondo, Hartung Game Master, Epoch Game Pocket Computer, Milton Bradley Microvision, E-23 Plus Mark II, Tamagotchi P1 / P2, Game & Watch Donkey Kong II, Batman: The Animated Series, R-Zone HeadGear, Game.com, Playdate, VTech V.Smile Cyber Pocket, LeapFrog Leapster, Zeebo, LeapFrog Didj, Leapster Explorer, Microsoft Zune HD | 20 |
-| [06-maker-handhelds.json](06-maker-handhelds.json) | Arduboy / Arduboy FX, Gamebuino Classic, Pokitto, Original Thumby, Thumby Color, ESPboy (Little Game Engine), Adafruit PyBadge, PewPew Lite FeatherWing, PicoPad, Pimoroni PicoSystem, Gamebuino META, Tiny Arcade | 12 |
+| [02-phone-runtimes.json](02-phone-runtimes.json) | Samsung Anycall Yuna’s Haptic, Nokia 215, Nokia 6300, Palm Pre, ZTE Open, Nokia 8110 4G, Sharp J-SH51, NEC N503i, Samsung Z1, Fujitsu F-01A, Casio A3012CA, HTC Smart, BlackBerry Bold 9700, Siemens S65, Nokia Lumia 800, Samsung Wave S8500, T-Mobile Sidekick II, SnowFish / STEP, K-Touch E329, Nicai i9, Sagem myX-6, BlackBerry Z10, Adobe Flash Player, Motorola ROKR E6, Motorola ROKR Z6 | 25 |
+| [03-pocket-computers.json](03-pocket-computers.json) | Palm III, HP iPAQ h4150, Apple iPhone (first generation), Atari Portfolio, Psion Series 3, Newton MessagePad, Zodiac, Nokia 9000 Communicator, Nokia N900, Nokia N9, Jolla Phone, BBK A-Series, Wenquxing NC1020, Sharp Zaurus SL-C3000, Casio fx-9860GII, Casio fx-CG50 (Prizm family), TI-Nspire CX II CAS, Wenquxing NC3000 | 18 |
+| [04-handhelds-a.json](04-handhelds-a.json) | Dingoo A320, Gemei A330, Aquaplus P/ECE, GamePark GP32, Watara Supervision, Mega Duck / Cougar Boy, GP2X F-100, GP2X Wiz, Caanoo, GVM / GNEX, Letcool N350JP | 11 |
+| [05-handhelds-b.json](05-handhelds-b.json) | Cybiko Classic, Bit Corporation Gamate, TimeTop GameKing GM-218, Tiger Telematics Gizmondo, Hartung Game Master, Epoch Game Pocket Computer, Milton Bradley Microvision, E-23 Plus Mark II 96 in 1, Tamagotchi P1 / P2, Game & Watch Donkey Kong II (JR-55), Batman: The Animated Series (72-505), R-Zone HeadGear (71-201), Game.com (71-516), Playdate, VTech V.Smile Cyber Pocket, LeapFrog Leapster, Zeebo, LeapFrog Didj, Leapster Explorer, Microsoft Zune HD | 20 |
+| [06-maker-handhelds.json](06-maker-handhelds.json) | Arduboy / Arduboy FX, Gamebuino Classic, Pokitto, Original Thumby, Thumby Color, ESPboy (Little Game Engine), Adafruit PyBadge, PewPew Lite FeatherWing, Picopad, Pimoroni PicoSystem, Gamebuino META, Tiny Arcade | 12 |
 | [localization.json](localization.json) | UI labels, country names, translated specifications and date-period labels | — |
 
 The remaining planned platforms can use **the same format** once their exact representative devices and source materials are settled. Nokia Asha/Series 40 is intentionally represented by the existing Java ME shelf rather than counted as an extra platform.
@@ -47,7 +47,7 @@ The set matches `app/src/main/java/ru/playsoftware/j2meloader/util/AppLanguage.j
 | `ja` | 日本語 |
 | `zh-CN` | 简体中文 |
 
-Every card stores `copy[locale].headline` and `copy[locale].article`, with no English placeholders in the other locales. Generic UI words and **descriptive technical values** are translated separately in `localization.json`. Model names, CPU identifiers, file extensions, numerical dimensions and other genuine technical names remain unchanged.
+The quick label uses `copy[locale].headline` and `copy[locale].article`. Each section has a purpose, heading, paragraphs in each language and references into the same ordered list. The label and fact panel have their own citations. Translate source subjects in `sourceTopics`, preserving the source's original title in its bibliography. Keep the labels, countries and descriptive technical values in `localization.json`. Consult a current record before adding fields to the abbreviated example.
 
 ## Format and example
 

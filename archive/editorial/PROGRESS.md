@@ -217,3 +217,7 @@ The Bubblets score table has more than one entry with the same name. The rewritt
 ## 2026-12-20 · 13:07 UTC · From the schoolbag to the last button on the tour
 
 All 36 tours now have six edited stops each in eight Android and two additional website languages. Chinese dictionary owners, the Fu Mo Ji tool release and a comparison of Lava memory limits inform route 32. Route 36 follows the changing jobs of a button, from Indy 500 to the two games visitors can try at the end. The edition and referral tests ran locally. Deployment and independent language checks are pending.
+
+## 2026-12-20 · 13:12 UTC · A key release, a screen size and a game called 2003
+
+Read fourteen more exhibits across the ten editions. The BBK panel now labels the 159 × 96 figure as an emulated frame. The NC recording and timing in the Chinese interview are separate from published sales. Other corrections identify the Finnish N900 key pairs, the game called 2003, the exact GP2X labels and the controls required to start a Cybiko match. Recorded editorial and regression rules and the API 30 Playdate check.
