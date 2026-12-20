@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.firefly",
+  "platform": 31,
+  "title": "Firefly",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "Firefly.zip",
+  "sha256": "649e1f88c09462a823d712d6a83319e9b4c1104224e9bd226521fc862aaae245",
+  "size": 3029,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/firefly/Firefly.zip",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/firefly",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/firefly/main.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "Firefly · main.py",
+      "locator": "The pad.A branch, cooldown, player.color and the bug and goal loops",
+      "supports": "The arrows steer. A moves the player 18 pixels up. The colour returns to mint when the dash is ready. Touching a moving bar returns the player to the bottom."
+    }
+  ],
+  "limits": [
+    "A dash can jump a bar but does not grant immunity. The cooldown counts updates rather than elapsed seconds."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/firefly/frames/01.png",
+        "size": 185,
+        "sha256": "4c74eba327aae05b8f03d099bf0b8a75a1e64e126ac4e644c4b02adfcdc8ae01"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/firefly/frames/02.png",
+        "size": 187,
+        "sha256": "89df5eff75a4ea98a7d7ab2bfd1b2fb03b31a05add136bd3624a1422c6f6e817"
+      }
+    ],
+    "thumbnailSHA256": "4c74eba327aae05b8f03d099bf0b8a75a1e64e126ac4e644c4b02adfcdc8ae01"
+  }
+}

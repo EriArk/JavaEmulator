@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.coral-shift",
+  "platform": 31,
+  "title": "CoralShift",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "CoralShift.zip",
+  "sha256": "d54def6098b4c48dcd67fb0204b577d0745810396ac6827463e11741ffbed489",
+  "size": 3132,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/coral-shift/CoralShift.zip",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/coral-shift",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/coral-shift/main.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "CoralShift · main.py",
+      "locator": "rotate, pad.A.is_pressed, cursor update and row completion test",
+      "supports": "Arrows move the cursor. With A held the selected row or column turns cyclically in the chosen direction. Each row must have a uniform colour. B restores the current pattern."
+    }
+  ],
+  "limits": [
+    "A single colour per column does not meet the victory test. The directional input is detected on a new press."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/coral-shift/frames/01.png",
+        "size": 193,
+        "sha256": "a10f6e207f3b16c1a36510dfaeb679084364bdc95a940a6f0ab6b612c8ddfa01"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/coral-shift/frames/02.png",
+        "size": 196,
+        "sha256": "53229b60954610a75631fb32130d0f938c07e6209db48270ad48a35188792959"
+      }
+    ],
+    "thumbnailSHA256": "a10f6e207f3b16c1a36510dfaeb679084364bdc95a940a6f0ab6b612c8ddfa01"
+  }
+}

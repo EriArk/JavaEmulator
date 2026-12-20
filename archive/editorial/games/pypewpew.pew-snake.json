@@ -1,0 +1,57 @@
+{
+  "id": "pypewpew.pew-snake",
+  "platform": 45,
+  "title": "Snake",
+  "version": "f7df821143f1",
+  "author": "Radomir Dopieralski",
+  "license": "CC BY-SA 4.0",
+  "file": "Snake.zip",
+  "sha256": "4fcf00ebf8da5af9f901ebfab9b2ca2ad892c26d2022fbdebcb8254896555768",
+  "size": 1665,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-snake/Snake.zip",
+  "source": "https://github.com/pypewpew/game-snake/tree/f7df821143f14353c6ff23cca1fe042e589b4a87",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/pypewpew/game-snake/blob/f7df821143f14353c6ff23cca1fe042e589b4a87/snake.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-03-02",
+      "by": "Radomir Dopieralski",
+      "title": "Snake · snake.py",
+      "locator": "Starting coordinates, game_speed, direction checks, modulo arithmetic and apple collision",
+      "supports": "The snake starts at (2, 4), heading right towards food at (6, 4). Movement wraps at eight. Every apple raises the pace by 0.2 ticks per second. A collision with the trail ends play."
+    }
+  ],
+  "limits": [
+    "These are positions on the eight by eight matrix, not physical distances. This is Radomir Dopieralski’s 2019 script. Gallery frames are cropped or scaled, CC BY-SA 4.0."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-snake/frames/01.png",
+        "size": 415,
+        "sha256": "7b83506bb08f38472816146315abfaf4457c9adc30866334d4da3d72a3cdb73e"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-snake/frames/02.png",
+        "size": 458,
+        "sha256": "a92afc998310496816510f08b4730abbad94b0fabfaac5f948926caeeb5ded0a"
+      }
+    ],
+    "thumbnailSHA256": "c4ee88a99cd04681f0f373e9366a84141916f69a4f2b4a883d6e37c861181935"
+  }
+}

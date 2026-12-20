@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.cloud-sort",
+  "platform": 18,
+  "title": "CloudSort",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "CloudSort.ipk",
+  "sha256": "e337749dd154847ebf56d1240e8b7d257216bceacba278be24121c1a66d55b8c",
+  "size": 3092,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/cloud-sort/CloudSort.ipk",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/cloud-sort",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/cloud-sort/game.js",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "CloudSort · game.js",
+      "locator": "reset, move and the stacks.every test",
+      "supports": "Three stacks have three clouds each and two start empty. Only the top cloud moves. A pile accepts its own colour or a first cloud and holds at most three."
+    }
+  ],
+  "limits": [
+    "The small dots above the piles are not a required order of colours. Any three uniform piles pass the test."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/cloud-sort/frames/01.png",
+        "size": 15641,
+        "sha256": "257214d53ffbfea2c9f47d8856ab0902009a12931b41db638e832b6270fbe228"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/cloud-sort/frames/02.png",
+        "size": 15352,
+        "sha256": "6e3f66efa298dbece69d3a91713d7dd3bc011d70a34c9bbd3d63ec5ee1a03bc2"
+      }
+    ],
+    "thumbnailSHA256": "bce8b923445b74c4d1ab6a22382d95b50e2bb75fb641504c606e49b3ca1a04e2"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.ink-tide",
+  "platform": 69,
+  "title": "InkTide",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "InkTide.uf2",
+  "sha256": "36b0f307570da606680061831d4b3c93bdefbd3bbb113c12d7919c17c955bad0",
+  "size": 3584,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/ink-tide/InkTide.uf2",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/ink-tide",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/56bc634454c03771df340648a8289ee2fc377f00/archive/games/ink-tide/game.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "InkTide · game.c",
+      "locator": "pick, edge and repeated flood passes on an 8 by 8 board",
+      "supports": "Left and Right cycle through five colours. A changes the region connected to the top left through matching sides. Adjacent squares of the chosen colour then join the region. Completion requires one colour across the board."
+    }
+  ],
+  "limits": [
+    "Touching corners alone never joins two regions. The counter tracks recolourings and has no move limit."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/ink-tide/frames/01.png",
+        "size": 474,
+        "sha256": "8ac11fcb06abdd8c784927f62b809191850b68349039e44f3c2b7256b20ec9df"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/ink-tide/frames/02.png",
+        "size": 480,
+        "sha256": "9249b6891989147494cb3504763f2597573d745066e27c01b7bc3feda8da5dd0"
+      }
+    ],
+    "thumbnailSHA256": "d196d7d751bc5ac7853af9ac332be2b09dc0eeee312ea44c24013a314cbb7739"
+  }
+}

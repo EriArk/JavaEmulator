@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.orbit-stop",
+  "platform": 69,
+  "title": "OrbitStop",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "OrbitStop.uf2",
+  "sha256": "dffaa7351735a171f0937cf920a266251ff4fa86ee8f9a21f33357df968a3645",
+  "size": 3584,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/orbit-stop/OrbitStop.uf2",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/orbit-stop",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/56bc634454c03771df340648a8289ee2fc377f00/archive/games/orbit-stop/game.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "OrbitStop · game.c",
+      "locator": "px and py positions, current, target, diff, hits, dir, tick and lives",
+      "supports": "A hit on any of three adjacent green positions advances the arc and reverses the direction. From the fifth hit the interval between steps halves. A miss reduces lives."
+    }
+  ],
+  "limits": [
+    "The marker reverses on a successful press. The third miss ends the attempt, not the third press."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/orbit-stop/frames/01.png",
+        "size": 458,
+        "sha256": "0fd5ecfec3e560fb11fd8bd4bc6588b74c06b19d679131345a0b493b84a28794"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/orbit-stop/frames/02.png",
+        "size": 460,
+        "sha256": "b9db3d7a0b6004e732654b4c313f8eea2756ae686a991018c256e533d8809996"
+      }
+    ],
+    "thumbnailSHA256": "d7307e77fa88fd78964057c82d7d1b449ef7f7dc09a8bca022837bad9685b092"
+  }
+}

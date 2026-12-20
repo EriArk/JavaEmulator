@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.switch-rail",
+  "platform": 82,
+  "title": "SwitchRail",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "SwitchRail.bin",
+  "sha256": "8f92ee7a82226706a6f678a6426878a50c05a74ed1d0e46d9a3eb5c92239f2a5",
+  "size": 1060,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/switch-rail/SwitchRail.bin",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/switch-rail",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/56bc634454c03771df340648a8289ee2fc377f00/archive/games/switch-rail/game.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "SwitchRail · game.c",
+      "locator": "lane, gap, edge input and wall update",
+      "supports": "A resets to the middle track and the first opening is there. Up or Down changes one track per press. After eight passages the barrier advances three units per tick instead of two."
+    }
+  ],
+  "limits": [
+    "The code permits the middle track to stay open for consecutive barriers. The first opening is fixed, unlike subsequent ones."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/switch-rail/frames/01.png",
+        "size": 347,
+        "sha256": "5f94b90ab2de86252fad9e8a9c2324746919f89d7c9e9ca5b83445bacb86af50"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/switch-rail/frames/02.png",
+        "size": 395,
+        "sha256": "32a13529eab7290c6450d9312c082dd94a6640eb4e75acf8ae3bd70b9815ad8d"
+      }
+    ],
+    "thumbnailSHA256": "cf08db739bd779a696d5d148cdc332c140b2512c9cad563b3d974b7a2140d098"
+  }
+}

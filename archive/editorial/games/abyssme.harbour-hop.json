@@ -1,0 +1,67 @@
+{
+  "id": "abyssme.harbour-hop",
+  "platform": 18,
+  "title": "HarbourHop",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "HarbourHop.ipk",
+  "sha256": "9a7ad0558938dbc6701549e3630fec594e919c49b2c89d9a38db97adf9f8ee86",
+  "size": 3012,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/harbour-hop/HarbourHop.ipk",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/harbour-hop",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/harbour-hop/game.js",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "HarbourHop · game.js",
+      "locator": "reset, move, water.map and the row collision test",
+      "supports": "The beacon is in the centre of the far bank. Pink obstacles advance with every turn. The middle row travels the other way. Waiting is a turn."
+    },
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/microkit/pocket.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "AbyssME · pocket.html",
+      "locator": "tap and aim",
+      "supports": "Tapping the boat passes its own tile to aim. Both offsets are then zero."
+    }
+  ],
+  "limits": [
+    "One tap in a direction advances one cell. A tap on a safe square cannot freeze the obstacles."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/harbour-hop/frames/01.png",
+        "size": 11238,
+        "sha256": "c4b12f3edd5d2461de85233aa5accc33f66885dcad82050679b3581de4ef803b"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/harbour-hop/frames/02.png",
+        "size": 10611,
+        "sha256": "dae179ddcb433aa797495ef6ac6df6b8b913433264daf95392984f32c9bdfb2f"
+      }
+    ],
+    "thumbnailSHA256": "5c4ff78ade1cff73fa8264d188c9ef2385abb6a3bdd8ff998498e44809a2320f"
+  }
+}

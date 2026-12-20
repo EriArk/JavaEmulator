@@ -185,3 +185,7 @@ Twenty game editions now have source and image records. Re-read the C, JavaScrip
 ## 2026-12-20 · 12:40 UTC · Press a key, send a file or challenge a rider
 
 Three tours follow actual actions through the phone and console interface. Match the 6600 and both N-Gage machines with contemporary reviews, use Tiger’s phone book and the single Resident Evil 2 save, and tell local Bluetooth races apart from uploaded runs on N-Gage Arena. Recorded testimony about unfinished software is kept separate from release evidence. Checked 18 stops in the ten language files. Game copy through OrbitStop remains on disk pending signing.
+
+## 2026-12-20 · 12:46 UTC · Eleven pocket games from TideLock to HarbourHop
+
+Verified the distribution digest for each edition and matched the package to its published code and two frame records. Read the movement rules to distinguish a brief upward dash from invulnerability and a turn spent waiting from a pause. Game copy through HarbourHop is staged locally in ten languages. This commit records the evidence without changing downloads.

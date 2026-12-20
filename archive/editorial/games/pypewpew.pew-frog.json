@@ -1,0 +1,57 @@
+{
+  "id": "pypewpew.pew-frog",
+  "platform": 45,
+  "title": "Frog",
+  "version": "a676f1ff2a88",
+  "author": "Radomir Dopieralski",
+  "license": "CC BY-SA 4.0",
+  "file": "Frog.zip",
+  "sha256": "5a44638aead1dc56dd5b386119ac45fb6729bd4f58932d997f3c3291a589616a",
+  "size": 1718,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-frog/Frog.zip",
+  "source": "https://github.com/pypewpew/game-frog/tree/a676f1ff2a8801eaaa990ab9c9a88f3511d47757",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/pypewpew/game-frog/blob/a676f1ff2a8801eaaa990ab9c9a88f3511d47757/frog.py",
+      "type": "developer",
+      "language": "en",
+      "date": "2019-03-02",
+      "by": "Radomir Dopieralski",
+      "title": "Frog · frog.py",
+      "locator": "Rows 0, 3, 4 and 7, pressing latch, moving strips on rows 1, 2, 5 and 6 and old_pixel",
+      "supports": "A press registers one movement and must be released before the next one. Rows 3 and 4 are stationary grass. Moving pairs and single dots share the collision colour. The display is eight cells high."
+    }
+  ],
+  "limits": [
+    "A hit ends the game, reaching the top does not. Do not promise a new stage or a winning screen. The script identifies the single dots as pedestrians. Gallery frames are cropped or scaled, CC BY-SA 4.0."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-frog/frames/01.png",
+        "size": 683,
+        "sha256": "79f1df96ec20505f920c6232158de2a461b72dd37c1754132ab05d7159360c58"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/4fb5e5a4d8aa501ddf4b317f10a11a307f15879a/archive/games/pew-frog/frames/02.png",
+        "size": 702,
+        "sha256": "8637475931319fc4aeddb021220c51518f5ed26077bac416f4b49806b02644cb"
+      }
+    ],
+    "thumbnailSHA256": "2b6d32389f2844f0c99bbee845e87c2b8631649c71493f6c89dd81943c99f3bb"
+  }
+}

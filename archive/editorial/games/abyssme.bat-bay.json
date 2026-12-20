@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.bat-bay",
+  "platform": 83,
+  "title": "BatBay",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "BatBay.bin",
+  "sha256": "d591ec0ad1fa773644b33b9f2b97ea7d407ed3d390ae6786dcd291ac3c8010ab",
+  "size": 836,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/bat-bay/BatBay.bin",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/bat-bay",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/56bc634454c03771df340648a8289ee2fc377f00/archive/games/bat-bay/game.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "BatBay · game.c",
+      "locator": "Serve, dx reflection at y = 54 and hits counter",
+      "supports": "A serves. The paddle moves horizontally. Returning the ball on its left side sends it left, and on the right sends it right. Hits count successful returns. The coloured strip has no collision test."
+    }
+  ],
+  "limits": [
+    "The top row is decorative. There are no breakable bricks or opponent in this build."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/bat-bay/frames/01.png",
+        "size": 228,
+        "sha256": "2cde3add592ead63a1908ae6bc8dcf6db527aff4c50e0624043fd857a2fa7d40"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/bat-bay/frames/02.png",
+        "size": 192,
+        "sha256": "9bd301337a1fc16fee0c0131df194e4274a7e8cda2d78927ce7ff2eee38c561f"
+      }
+    ],
+    "thumbnailSHA256": "2cde3add592ead63a1908ae6bc8dcf6db527aff4c50e0624043fd857a2fa7d40"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "abyssme.gem-trail",
+  "platform": 83,
+  "title": "GemTrail",
+  "version": "1.0.0",
+  "author": "AbyssME contributors",
+  "license": "MIT",
+  "file": "GemTrail.bin",
+  "sha256": "698707df349c1ca1c0b25c84b17703c0a7c76d75702bb6e2e94e72ace865ae3c",
+  "size": 1182,
+  "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/gem-trail/GemTrail.bin",
+  "source": "https://github.com/EriArk/JavaEmulator/tree/56bc634454c03771df340648a8289ee2fc377f00/archive/games/gem-trail",
+  "checked": "2026-12-20",
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ],
+  "references": [
+    {
+      "url": "https://github.com/EriArk/JavaEmulator/blob/56bc634454c03771df340648a8289ee2fc377f00/archive/games/gem-trail/game.c",
+      "type": "developer",
+      "language": "en",
+      "date": "2026-12-12",
+      "by": "AbyssME contributors",
+      "title": "GemTrail · game.c",
+      "locator": "gems and trail bit masks, edge input, over and count",
+      "supports": "Each of the six rows has two gems, for a total of twelve. Moving to a visited square ends play. A clears the path and may mirror the positions."
+    }
+  ],
+  "limits": [
+    "The coloured trail never shortens. An attempted step off the board is ignored. Reset can change the orientation."
+  ],
+  "media": {
+    "imageCredit": "editionFrames",
+    "frames": [
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/gem-trail/frames/01.png",
+        "size": 355,
+        "sha256": "a449a860f9540494a44ab8e79155d83bd0d229491ca219fef3bf853eb71e585e"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EriArk/JavaEmulator/56bc634454c03771df340648a8289ee2fc377f00/archive/games/gem-trail/frames/02.png",
+        "size": 380,
+        "sha256": "dd04db27b59d61d6777be41fa33b6ad2f4ab65b6faa52cc4c9debea397fdcea1"
+      }
+    ],
+    "thumbnailSHA256": "a449a860f9540494a44ab8e79155d83bd0d229491ca219fef3bf853eb71e585e"
+  }
+}
