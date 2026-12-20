@@ -1,0 +1,164 @@
+{
+  "id": "picopad",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.8bity.cz/2023/picopad-open-source-game-console-kit/",
+      "type": "contemporary review",
+      "language": "cs",
+      "date": "2023-06-10",
+      "by": "Martin / 8bity.cz",
+      "title": "Stavebnice herní konzolky Picopad",
+      "locator": "First four paragraphs and the photographs of the assembly",
+      "supports": "Purchase from Pájeníčko.cz, 849 Kč including VAT in early June, three boards, parts already fitted, alignment of buttons, screen moved, first boot. His own kit.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.lupa.cz/clanky/picopad-je-ceska-otevrena-herni-konzole-podilel-se-na-ni-tvurce-legendarni-hry-vlak/",
+      "type": "contemporary report",
+      "language": "cs",
+      "date": "2023-06-20",
+      "by": "Jan Sedlák / Lupa.cz",
+      "title": "Picopad je česká otevřená herní konzole. Podílel se na ní tvůrce legendární hry Vlak",
+      "locator": "Opening, contents of the kit and multiprogram",
+      "supports": "Designer’s involvement with Pájeníčko.cz, soldering, 16 preloaded games including Vlak in the version covered in June. RP2040.",
+      "passages": [
+        "card",
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://picopad.eu/cs/zaciname-picopad.pdf#page=3",
+      "type": "manual",
+      "language": "cs",
+      "date": null,
+      "by": "Picopad",
+      "title": "Začínáme s herní konzolí Picopad",
+      "locator": "Page 3, §1.1 Picopad",
+      "supports": "Standard version, Raspberry Pi Pico, RP2040, two-inch IPS, 240 × 320 panel, cross and four action buttons, microSD slot and battery.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://breatharian.eu/sw/vlak/index.html",
+      "type": "developer",
+      "language": "cs",
+      "date": null,
+      "by": "Miroslav Němeček",
+      "title": "Hra Vlak (The Train)",
+      "locator": "Introduction, DOS 1.00 and PicoPad 2.20 sections",
+      "supports": "Game objective, 29 May 1993 distribution with DOSMAN, art and x86 assembler, DOS 2.00 graphics on ST7789, 16-colour 320 × 200 area, 16 × 16 tiles, 8 March 2023 release with first PicoLibSDK.",
+      "passages": [
+        "facts",
+        "2.1",
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://github.com/Panda381/PicoLibSDK/blob/3fdc771a7d0ae46cb0eefb6da3db3677b3ec5d51/PicoPad/GAME/TRAIN/src/levels.h",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Miroslav Němeček / PicoLibSDK",
+      "title": "TRAIN · levels.h · 3fdc771",
+      "locator": "LEVNUM, CRY, EMP, WAL, LOC and GAT",
+      "supports": "Fifty playable scenes, zero is a demo. CRY is a crystal, LOC faces right.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://github.com/Panda381/PicoLibSDK/blob/3fdc771a7d0ae46cb0eefb6da3db3677b3ec5d51/PicoPad/GAME/TRAIN/src/levels.cpp",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Miroslav Němeček / PicoLibSDK",
+      "title": "TRAIN · levels.cpp · 3fdc771",
+      "locator": "Levels[1] lines 26–38, Solution[1] lines 786–788",
+      "supports": "Board count of 12 + 8 + 4 crystals. Positions and first turns of the stored route. Lower right gate.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://github.com/Panda381/PicoLibSDK/blob/3fdc771a7d0ae46cb0eefb6da3db3677b3ec5d51/PicoPad/GAME/TRAIN/src/game.cpp",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Miroslav Němeček / PicoLibSDK",
+      "title": "TRAIN · game.cpp · 3fdc771",
+      "locator": "Collect item, HelpLevel and KEY_X, lines 470–504 and 597–711",
+      "supports": "Each pickup adds a wagon. X resets the scene, executes the stored solution and reinitialises it.",
+      "passages": [
+        "facts",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://chiptron.cz/ceska-herni-konzole-picopad-dobyva-cesko-a-slovensko-a-zalusk-si-dela-na-celou-evropu-i-svet/",
+      "type": "contemporary review",
+      "language": "cs",
+      "date": "2023-07-03",
+      "by": "Petr Šrámek / Chiptron.cz",
+      "title": "Picopad: herní konzole a stavebnice s Raspberry Pi Pico",
+      "locator": "Lekce první, Lekce třetí",
+      "supports": "Preloaded software and alternative UF2 upload with BOOTSEL and USB.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://github.com/MakerClassCZ/picogame/tree/11c4a657f649314aa88590c696cc36aa2460221a/games/picoracer",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Maker Class",
+      "title": "PicoRacer · 11c4a65",
+      "locator": "Quick rules, metadata.json and code.py, lap replay and drawing",
+      "supports": "Single player, one more replay after each of four laps. Ghosts interpolate sampled positions.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://github.com/MakerClassCZ/picogame/tree/11c4a657f649314aa88590c696cc36aa2460221a/games/picowing",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Maker Class",
+      "title": "Pico Wing · 11c4a65",
+      "locator": "Quick rules, metadata.json and code.py, shooting and cooling",
+      "supports": "A fires, overheating locks out further shots, release and cool between bursts.",
+      "passages": [
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The March date is a software release. The June reports show that kits could be bought by then. No date for a first retail shipment is inferred. The two-inch panel is specified in portrait order by the hardware guide and in landscape order by the game developer. The latter’s detailed DOS section and 2.20 port notes take precedence over the 320 × 240 caption at the top of his page. The creator explicitly describes x86 assembly for DOS 1.00, contrary to a remark in Lupa about a home-made language.",
+    "The train example reads release notes and a pinned SDK tree, not a dump of the exact multiprogram in a customer’s unit. The 24 crystals were counted on the first playable map. The two Maker Class ZIP packages match the signed catalogue digests. Their files were compared against the pinned source tree. They do not establish Vlak availability in the Archive."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

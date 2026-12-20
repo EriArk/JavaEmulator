@@ -1,0 +1,204 @@
+{
+  "id": "tigerlcd",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://i.ebayimg.com/images/g/-VYAAOSwLulkE-nP/s-l1600.jpg",
+      "type": "manual",
+      "language": "en",
+      "date": "1992",
+      "by": "Tiger Electronics / eBay item 234935800059",
+      "title": "Batman The Animated Series LCD Game",
+      "locator": "US booklet, pp. 17–18, battery installation and check diagram",
+      "supports": "Two AA cells, ACL, many overlapping LCD poses and four bombs at the bottom, words SCORE and TIMER.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.ebay.com/itm/234935800059",
+      "type": "manual",
+      "language": "en",
+      "date": "1992",
+      "by": "Tiger Electronics / eBay item 234935800059",
+      "title": "Batman The Animated Series LCD Game",
+      "locator": "Photographs of front, model number and rear imprint",
+      "supports": "Model 72-505, ©1992 Tiger Electronics and DC Comics, Vernon Hills address, printed in Hong Kong. Date is the booklet imprint.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://handheldempire.com/game.jsp?game=1673",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "Handheld Empire",
+      "title": "Tiger: Batman The Animated Series",
+      "locator": "Entry 1673, both original photographs",
+      "supports": "Single display, case colours, running figure, skyline, three game buttons, sound, score and two AA cells.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/handheld/hh_sm510.cpp#L11224-L11305",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2026-10-09",
+      "by": "hap and Henrik Algestam / MAME",
+      "title": "hh_sm510.cpp",
+      "locator": "Header, tbatmana controls, configuration, program and registration",
+      "supports": "Sharp SM511, custom segments, separate vector screen and external background, controls and byte counts.",
+      "passages": [
+        "facts",
+        "1.2",
+        "3.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.vice.com/en/article/tiger-electronics-emulator-internet-archive/",
+      "type": "primary",
+      "language": "en",
+      "date": "2018-03-19",
+      "by": "Matthew Gault / VICE",
+      "title": "Relive the Golden Age of Tiger Electronics Handhelds Thanks to the Internet Archive",
+      "locator": "First and fifth paragraphs",
+      "supports": "Personal recollection of Ninja Gaiden in waiting rooms, start-up display and tilting Tiger games in sunlight.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://retrocdn.net/images/f/f3/GamePro_US_052.pdf#page=196",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "1993-11",
+      "by": "Lance Boyle / GamePro",
+      "title": "Tiger Puts the Bite on Hand Held Games",
+      "locator": "No. 52, printed pp. 192, 194, PDF pp. 196, 200",
+      "supports": "Lebovitz on studios and magazines, US headquarters staff, Jurassic Park timing, price comparison and two photographs including Batman Returns.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.handheldmuseum.com/Tiger/BatmanReturns.htm",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "Handheld Museum",
+      "title": "Tiger Batman Returns",
+      "locator": "Model line and product photograph",
+      "supports": "Different Batman Returns game, model 78-507.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.handheldmuseum.com/Tiger/BatmanAnimated.htm",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "Handheld Museum",
+      "title": "Tiger Batman The Animated Series",
+      "locator": "Caption and retail package front",
+      "supports": "Game based on the television series, model, year, casing and front of US card.",
+      "passages": [
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.mobygames.com/game/165945/batman-the-animated-series/",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "MobyGames",
+      "title": "Batman: The Animated Series",
+      "locator": "Moby ID 165945, dedicated handheld, transcription of back of US package",
+      "supports": "Joker’s laughing bomb, Riddler’s puzzles, Poison Ivy’s plants and Mr. Freeze’s gun. Not the Game Boy edition.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Xe2MW1bs2lE",
+      "type": "primary",
+      "language": "en",
+      "date": "2020-08-24",
+      "by": "GettingYourNerdOn",
+      "title": "LCD Longplay - Batman: The Animated Series (Tiger Electronics 1992)",
+      "locator": "Controls in the author’s written description",
+      "supports": "Jump, speed and throw or attack. Only the text description used.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://zappa.brainiac.com/cdyer/faqs/hhldv125.htm",
+      "type": "collection",
+      "language": "en",
+      "date": "1998-01-04",
+      "by": "Clinton R. Dyer",
+      "title": "Handheld Games FAQ",
+      "locator": "Version 12.5, Tiger list under Batman Animated",
+      "supports": "1992 catalogue date, model 72-505, two AA batteries and one player.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://github.com/mamedev/mame/commit/91c61667b8361b8c90e036bd0da4f7ceb9ef0aae",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-05-17",
+      "by": "MAME",
+      "title": "New working machine added",
+      "locator": "Batman: The Animated Series (Tiger handheld)",
+      "supports": "Contribution credited to hap and Sean Riddle.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.mamedev.org/releases/whatsnew_0198.txt",
+      "type": "developer",
+      "language": "en",
+      "date": "2018-05-30",
+      "by": "MAME",
+      "title": "0.198",
+      "locator": "New working machines",
+      "supports": "Release credit for the specific Tiger game.",
+      "passages": [
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The 1992 date follows the booklet, Dyer and MAME. The Strong’s Google Arts & Culture entry 110.3335 says 1990 but does not give a matching model number. No launch month, specific retail price or named designer was established for 72-505. GamePro’s estimate applies to the line, and its picture shows Batman Returns.",
+    "Only the booklet cover, imprint, battery page and part of the facing page were available in the seller’s photographs. The back of the package is quoted by MobyGames. No stage order or scoring rules inferred. Gault recalls another title. Technical figures are from the preservation project. No imagery, game code or manuals reproduced here."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

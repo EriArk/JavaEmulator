@@ -3985,10 +3985,21 @@
       "image": "design-concepts/platform-stickers/n9000.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://www.digi.no/artikler/nokias-multimobiltelefon-er-her/345443",
+        "https://www.mgroeber.de/nathan/news96/nok0815.html",
+        "https://www.tek.fi/fi/uutiset-blogit/insinoorien-ja-arkkitehtien-tampere",
+        "https://mgroeber.de/nathan/news96/nokia0313.html",
+        "https://www.mobilephonemuseum.com/phone-detail/nokia-9000-communicator",
+        "https://www.mgroeber.de/nokia-9000-sdk-a-geos-developers-perspective.html",
+        "https://www.mgroeber.de/nokia_d.html",
+        "https://www.mgroeber.de/aos.htm",
+        "https://github.com/mgroeber9110/nokia9000-apps/blob/a622c888cd31745060c9aac03ad1686d0d7bbf23/Same/same.gp",
+        "https://github.com/mgroeber9110/nokia9000-apps/blob/a622c888cd31745060c9aac03ad1686d0d7bbf23/Same/PROCESS/process.goc",
+        "https://groups.google.com/g/comp.os.geos.misc/c/-rOl3pqwEeg",
+        "https://www.globenewswire.com/news-release/2001/06/19/1844751/0/en/The-Nokia-9210-Communicator-is-now-shipping.html",
         "https://bluewaysw.github.io/pcgeos/Devices/Nokia9000/ngrabbag.html",
-        "https://www.mgroeber.de/nokia.html",
-        "https://collection.sciencemuseumgroup.org.uk/objects/co8439032/nokia-9000-communicator-mobile-phone",
-        "https://ithistory.org/hardware/nokia-9000-communicator"
+        "https://www.independent.co.uk/life-style/into-the-web-without-any-wires-1329959.html",
+        "https://yle.fi/a/3-6811504"
       ],
       "specs": {
         "display": "640 × 200",
@@ -3997,38 +4008,576 @@
       },
       "copy": {
         "en": {
-          "headline": "A computer inside a phone",
-          "article": "In 1996, Nokia introduced the Communicator 9000. Closed, it resembled a rather large telephone; opened, it revealed a wide display and full keyboard. PEN/GEOS powered email, fax, documents and installable software. A small library of native games existed alongside its business tools. These unusual devices remind us that the convergence of computing, communication and pocket entertainment began well before Symbian, touchscreen interfaces and the familiar modern idea of what a smartphone should look like."
+          "headline": "On the way to Norway",
+          "article": "On 4 September 1996 the Nokia 9000 Communicator appeared in Norwegian newspaper ads. How soon could you buy one? Reporter Pål Leveraas got two answers from Nokia. In Stockholm, Sara Kullgren said the first shipments would reach Norway that day. In Norway, Otto Kaufmann expected another fortnight before supplies were reliable. He put the price of this folding telephone, fax and computer at 11,000 to 12,000 kroner before any subsidy."
         },
         "ru": {
-          "headline": "Компьютер под крышкой телефона",
-          "article": "В 1996 году Nokia представила Communicator 9000. В закрытом состоянии он выглядел как большой телефон, но стоило раскрыть корпус — появлялись широкий экран и полноценная клавиатура. Внутри работала PEN/GEOS, позволявшая использовать почту, факс, документы и дополнительные программы. Небольшая библиотека нативных игр существовала рядом с деловыми инструментами. Эти аппараты напоминают, что объединение компьютера, телефона и развлечений началось ещё до Symbian, сенсорных экранов и привычного понятия смартфона."
+          "headline": "По дороге в Норвегию",
+          "article": "4 сентября 1996 года в норвежских газетах появилась реклама Nokia 9000 Communicator. Когда его можно купить? Пол Леверос получил два ответа. В Стокгольме Сара Кульгрен сказала, что первые партии прибудут в Норвегию в тот же день. В Норвегии Отто Кауфманн ожидал стабильных поставок через две недели. За телефон, факс и компьютер в одном складном корпусе он назвал цену от 11 до 12 тысяч крон без учёта возможной субсидии."
         },
         "es": {
-          "headline": "Un ordenador dentro de un teléfono",
-          "article": "En 1996, Nokia presentó el Communicator 9000. Cerrado, parecía un teléfono bastante grande. Al abrirlo aparecían una pantalla ancha y un teclado completo. PEN/GEOS permitía enviar correos y faxes, trabajar con documentos e instalar programas. Junto a las herramientas de oficina había un pequeño catálogo de juegos nativos. Estos singulares aparatos recuerdan que la informática, la comunicación y el entretenimiento de bolsillo empezaron a confluir mucho antes de Symbian, las pantallas táctiles y la idea que hoy tenemos de un teléfono inteligente."
+          "headline": "De camino a Noruega",
+          "article": "El 4 de septiembre de 1996 los diarios noruegos anunciaban el Nokia 9000 Communicator. ¿Cuándo se podría comprar? El periodista Pål Leveraas obtuvo dos respuestas de Nokia. Desde Estocolmo, Sara Kullgren dijo que las primeras remesas llegarían ese día. En Noruega, Otto Kaufmann calculaba dos semanas más para regularizar el suministro. El teléfono, fax y ordenador plegable costaría entre 11.000 y 12.000 coronas antes de posibles subvenciones."
         },
         "pt-BR": {
-          "headline": "Um computador dentro de um telefone",
-          "article": "Em 1996, a Nokia apresentou o Communicator 9000. Fechado, parecia um telefone um tanto grande. Ao abri-lo, apareciam uma tela larga e um teclado completo. O PEN/GEOS permitia enviar e-mails e fax, trabalhar com documentos e instalar programas. Ao lado das ferramentas de trabalho, havia um pequeno catálogo de jogos nativos. Esses aparelhos incomuns lembram que a computação, a comunicação e a diversão de bolso começaram a se encontrar muito antes do Symbian, das telas sensíveis ao toque e da ideia que hoje fazemos de um smartphone."
+          "headline": "A caminho da Noruega",
+          "article": "Em 4 de setembro de 1996, os jornais noruegueses anunciavam o Nokia 9000 Communicator. Quando daria para comprar? O jornalista Pål Leveraas ouviu duas respostas da Nokia. Em Estocolmo, Sara Kullgren disse que as primeiras remessas chegariam naquele dia. Na Noruega, Otto Kaufmann previa mais duas semanas até regularizar o abastecimento. O telefone, fax e computador dobrável sairia por 11 mil a 12 mil coroas antes de eventuais subsídios."
         },
         "fr": {
-          "headline": "Un ordinateur dans un téléphone",
-          "article": "En 1996, Nokia présente le Communicator 9000. Fermé, il ressemble à un téléphone plutôt encombrant. Ouvert, il dévoile un écran large et un clavier complet. PEN/GEOS permet de gérer le courrier électronique, les fax et les documents, et d’installer des logiciels. Un petit catalogue de jeux natifs côtoie les outils de travail. Ces appareils singuliers rappellent que l’informatique, les communications et le jeu de poche se rejoignaient déjà bien avant Symbian, les écrans tactiles et le smartphone tel qu’on le connaît aujourd’hui."
+          "headline": "En route pour la Norvège",
+          "article": "Le 4 septembre 1996, les journaux norvégiens font de la publicité pour le Nokia 9000 Communicator. Quand pourra-t-on l’acheter ? Le journaliste Pål Leveraas obtient deux réponses de Nokia. À Stockholm, Sara Kullgren annonce les premières livraisons pour le jour même. En Norvège, Otto Kaufmann prévoit encore quinze jours avant un approvisionnement régulier. Ce téléphone, fax et ordinateur pliant coûtera de 11 000 à 12 000 couronnes hors subvention éventuelle."
         },
         "de": {
-          "headline": "Ein Computer im Telefon",
-          "article": "1996 stellte Nokia den Communicator 9000 vor. Zugeklappt sah er wie ein recht großes Telefon aus. Klappte man ihn auf, kamen ein breites Display und eine vollständige Tastatur zum Vorschein. Unter PEN/GEOS konnte man E-Mails und Faxe verschicken, Dokumente bearbeiten und Programme installieren. Neben den Büroanwendungen gab es eine kleine Auswahl nativer Spiele. Diese ungewöhnlichen Geräte erinnern daran, dass Computer, Kommunikation und Unterhaltung für unterwegs schon lange vor Symbian, Touchscreens und unserer heutigen Vorstellung vom Smartphone zusammenfanden."
+          "headline": "Unterwegs nach Norwegen",
+          "article": "Am 4. September 1996 warben norwegische Zeitungen für den Nokia 9000 Communicator. Wann konnte man ihn kaufen? Reporter Pål Leveraas bekam von Nokia zwei Antworten. In Stockholm kündigte Sara Kullgren die ersten Lieferungen noch für denselben Tag an. In Norwegen rechnete Otto Kaufmann mit zwei weiteren Wochen bis zur regelmäßigen Belieferung. Für Telefon, Fax und Computer zum Aufklappen nannte er 11.000 bis 12.000 Kronen vor möglichen Zuschüssen."
         },
         "ja": {
-          "headline": "電話の中のコンピューター",
-          "article": "1996年、ノキアはCommunicator 9000を発表した。閉じていると少し大ぶりな電話に見えるが、開くと横長の画面とフルキーボードが現れる。PEN/GEOS上で電子メールやファクスを送ったり、文書を扱ったり、ソフトを追加したりできた。仕事用のツールの傍らには、この端末向けに作られたゲームも少数ながらそろっていた。こうしたユニークな端末を振り返ると、コンピューターと通信、携帯ゲームがひとつになり始めたのは、Symbianやタッチ画面、そして今おなじみのスマートフォンが登場するずっと前だったことがわかる。"
+          "headline": "ノルウェーへの道中",
+          "article": "1996年9月4日、ノルウェーの新聞に Nokia 9000 Communicator の広告が載った。いつ買えるのか。ポール・レヴェロース記者はノキアから2通りの答えを得た。ストックホルムのサラ・クルグレンによれば初荷はその日着く。ノルウェーのオットー・カウフマンは安定供給まであと2週間と見ていた。電話、ファクス、コンピューターを一つに折り畳んだ価格は、補助があればそれを引く前で1万1千～1万2千クローネだった。"
         },
         "zh-CN": {
-          "headline": "藏在电话里的电脑",
-          "article": "1996 年，诺基亚推出了 Communicator 9000。合上时，它像一部个头偏大的电话；翻开后，宽屏幕和全键盘就展现在眼前。PEN/GEOS 系统可以收发电子邮件和传真、处理文档，还能安装软件。除了办公工具，用户也能玩到少量专为这款设备开发的游戏。这些与众不同的设备提醒着人们，计算、通信和掌上娱乐早已开始走到一起，那时还没有 Symbian、触屏界面，也没有今天人们所熟悉的智能手机。"
+          "headline": "去挪威的路上",
+          "article": "1996 年 9 月 4 日，挪威报纸登出了诺基亚 9000 Communicator 的广告。什么时候能买到？记者波尔·莱韦罗斯从诺基亚得到了两个回答。在斯德哥尔摩，萨拉·屈尔格伦说首批货当天抵达挪威。在挪威，奥托·考夫曼估计再过两周供货才会稳定。这台把电话、传真机和电脑折在一起的机器，补贴前报价为 1.1 万至 1.2 万挪威克朗。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Digi.no · Nokias multimobiltelefon er her · 1996-09-04",
+        "Nokia Mobile Phones, preserved on Nathan’s GEOS Page · Nokia starts sales of the Nokia 9000 Communicator · 1996-08-15",
+        "TEK · Insinöörien ja arkkitehtien Tampere · 2018-03-29",
+        "Geoworks, preserved on Nathan’s GEOS Page · Geoworks, Nokia and Intel Introduce Next-Generation Device for Advanced Mobile Communications · 1996-03-13",
+        "Mobile Phone Museum · Nokia 9000 Communicator",
+        "Handheld Systems · Nokia 9000 SDK – a (Geos) Developer’s Perspective · 1997-03-22",
+        "Marcus Gröber · Programme für den Nokia 9000/9110 Communicator",
+        "Marcus Gröber · AOS files for the Nokia Communicator",
+        "Marcus Gröber and the GEOS Same team · Same, application parameters",
+        "Marcus Gröber and the GEOS Same team · Same, game logic",
+        "PR Newswire, archived on comp.os.geos.misc · Geoworks Operating System Provides the Foundation for Nokia’s Newest Communicator · 1998-03-18",
+        "Nokia Oyj · The Nokia 9210 Communicator is now shipping · 2001-06-19",
+        "GEOS development documentation, preserved by FreeGEOS · Nokia 9000/9000i/9110 Communicator Fact Sheet",
+        "The Independent · Into the Web without any wires ...",
+        "Yle · Oliko sinulla RinGo, ”banaani” tai ”venttikymppi”? Näistä Nokia muistetaan · 2013-09-03"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Norway waits for stock",
+          "First GSM shipments",
+          "Engineers in Tampere",
+          "Geoworks at CeBIT",
+          "Shared contacts",
+          "Gröber’s development kit",
+          "Seven Same collaborators",
+          "Direct installation",
+          "The 9000 target",
+          "How Same scores",
+          "GEOS on the 9110",
+          "Symbian on the 9210",
+          "Usable screen area",
+          "British browsing test",
+          "Yle on the first model"
+        ],
+        "ru": [
+          "Поставки в Норвегию",
+          "Первые поставки для сетей GSM",
+          "Инженеры Тампере",
+          "Geoworks на CeBIT",
+          "Общая адресная книга",
+          "Набор разработчика у Грёбера",
+          "Семь соавторов Same",
+          "Установка из браузера",
+          "Сборка для 9000",
+          "Подсчёт очков в Same",
+          "GEOS в модели 9110",
+          "Symbian в модели 9210",
+          "Полезная площадь экрана",
+          "Британский тест браузера",
+          "Yle о первой модели"
+        ],
+        "es": [
+          "Noruega espera existencias",
+          "Primeros envíos para GSM",
+          "Ingenieros de Tampere",
+          "Geoworks en CeBIT",
+          "Contactos compartidos",
+          "El kit de Gröber",
+          "Siete autores de Same",
+          "Instalación directa",
+          "Versión para el 9000",
+          "Puntuación de Same",
+          "GEOS en el 9110",
+          "Symbian en el 9210",
+          "Superficie útil de pantalla",
+          "Prueba británica de navegación",
+          "Yle y el primer modelo"
+        ],
+        "pt-BR": [
+          "A espera na Noruega",
+          "Primeiras remessas para GSM",
+          "Engenheiros de Tampere",
+          "A Geoworks na CeBIT",
+          "Contatos em comum",
+          "O kit de Gröber",
+          "Sete autores de Same",
+          "Instalação direta",
+          "Versão para o 9000",
+          "Pontos em Same",
+          "GEOS no 9110",
+          "Symbian no 9210",
+          "Área útil da tela",
+          "Teste britânico de navegação",
+          "A Yle e o primeiro modelo"
+        ],
+        "fr": [
+          "La Norvège attend les stocks",
+          "Premières livraisons pour le GSM",
+          "Les ingénieurs de Tampere",
+          "Geoworks au CeBIT",
+          "Carnet d’adresses partagé",
+          "Le kit de Gröber",
+          "Sept coauteurs de Same",
+          "Installation directe",
+          "Version pour le 9000",
+          "Les points de Same",
+          "GEOS sur le 9110",
+          "Symbian sur le 9210",
+          "Surface utile de l’écran",
+          "Essai britannique du navigateur",
+          "Le premier modèle selon Yle"
+        ],
+        "de": [
+          "Norwegen wartet auf Nachschub",
+          "Erste GSM-Lieferungen",
+          "Ingenieure in Tampere",
+          "Geoworks auf der CeBIT",
+          "Gemeinsame Kontakte",
+          "Gröbers Entwicklungspaket",
+          "Sieben Mitwirkende an Same",
+          "Direkte Installation",
+          "Zielgerät 9000",
+          "Punkte in Same",
+          "GEOS auf dem 9110",
+          "Symbian auf dem 9210",
+          "Nutzbare Bildschirmfläche",
+          "Britischer Browsertest",
+          "Yle über das erste Modell"
+        ],
+        "ja": [
+          "ノルウェーでの入荷待ち",
+          "GSM 市場への初出荷",
+          "タンペレの技術者",
+          "CeBIT での Geoworks",
+          "共通の連絡先",
+          "グレーバーの開発キット",
+          "Same を作った7人",
+          "直接インストール",
+          "対象機種 9000",
+          "Same の得点計算",
+          "9110 の GEOS",
+          "9210 の Symbian",
+          "画面の有効領域",
+          "英国でのブラウザー試用",
+          "Yle が伝える初代機"
+        ],
+        "zh-CN": [
+          "挪威等货到",
+          "首批 GSM 市场供货",
+          "坦佩雷的工程师",
+          "CeBIT 上的 Geoworks",
+          "共享通讯录",
+          "格勒贝尔的开发套件",
+          "《Same》的七位合作者",
+          "直接安装",
+          "目标机型 9000",
+          "《Same》的计分法",
+          "9110 上的 GEOS",
+          "9210 上的 Symbian",
+          "屏幕可用区域",
+          "英国上网测试",
+          "Yle 回顾初代机"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          2,
+          3,
+          4,
+          5,
+          13
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two ways into one address book",
+              "paragraphs": [
+                "Nokia developed the Communicator in Tampere, Finland. In February 1995 it had announced a $7.5 million investment in the American software company Geoworks. It also held a seat on the board. At CeBIT in Hanover on 13 March 1996, Geoworks disclosed what it had been doing with Nokia and Intel. Its GEOS 3.0 system ran the computer inside the 9000.",
+                "Dial a number with the lid closed or open it and look up a fax recipient. The two sides shared a list of contacts. Outside programmers could use it too. GEOS gave them access to names, phone numbers and mail addresses, along with a log of recent calls, faxes and data connections."
+              ]
+            },
+            "ru": {
+              "heading": "Два входа в одну адресную книгу",
+              "paragraphs": [
+                "Свой Communicator компания Nokia разработала в финском Тампере. Ещё в феврале 1995 года она объявила, что вкладывает 7,5 миллиона долларов в американскую компанию Geoworks. У Nokia было и место в совете директоров. 13 марта 1996 года на выставке CeBIT в Ганновере Geoworks раскрыла результат работы с Nokia и Intel. Компьютером внутри модели 9000 управляла её система GEOS 3.0.",
+                "Можно набрать номер, не раскрывая корпуса, а можно открыть крышку и выбрать получателя факса. По обе стороны крышки список контактов один и тот же. Заглянуть в него могли и программы сторонних разработчиков. GEOS давала им доступ к именам, телефонам и почтовым адресам, а заодно к журналу недавних звонков, факсов и сеансов передачи данных."
+              ]
+            },
+            "es": {
+              "heading": "Dos entradas a una agenda",
+              "paragraphs": [
+                "Nokia desarrolló el Communicator en Tampere, Finlandia. En febrero de 1995 había anunciado una inversión de 7,5 millones de dólares en la empresa estadounidense de software Geoworks. También tenía un puesto en su consejo. El 13 de marzo de 1996, en la feria CeBIT de Hannover, Geoworks reveló el resultado de su trabajo con Nokia e Intel. Su sistema GEOS 3.0 gobernaba el ordenador que llevaba dentro el 9000.",
+                "Se podía marcar un número con la tapa cerrada o abrirla y buscar el destinatario de un fax. La lista de contactos era la misma por ambos lados. GEOS también daba a los programas de terceros acceso a los nombres, teléfonos y direcciones de correo, junto con un registro de llamadas, faxes y conexiones de datos recientes."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Duas entradas para a mesma agenda",
+              "paragraphs": [
+                "A Nokia desenvolveu o Communicator em Tampere, na Finlândia. Em fevereiro de 1995, havia anunciado um investimento de 7,5 milhões de dólares na empresa americana de software Geoworks. Tinha também um lugar no conselho da empresa. Em 13 de março de 1996, na feira CeBIT em Hannover, a Geoworks revelou o resultado do trabalho com a Nokia e a Intel. Seu sistema GEOS 3.0 comandava o computador dentro do 9000.",
+                "Dava para discar com a tampa fechada ou abri-la para procurar o destinatário de um fax. A lista de contatos era a mesma dos dois lados. O GEOS também dava a programas de terceiros acesso a nomes, números e endereços de correio, além de um registro de chamadas, faxes e conexões de dados recentes."
+              ]
+            },
+            "fr": {
+              "heading": "Deux accès au même carnet d’adresses",
+              "paragraphs": [
+                "Nokia a mis au point le Communicator à Tampere, en Finlande. En février 1995, la société avait annoncé un investissement de 7,5 millions de dollars dans l’éditeur américain de logiciels Geoworks, au conseil duquel elle siégeait aussi. Le 13 mars 1996, au salon CeBIT de Hanovre, Geoworks dévoile le résultat du travail avec Nokia et Intel. Son système GEOS 3.0 pilote l’ordinateur logé dans le 9000.",
+                "On peut composer un numéro appareil fermé ou l’ouvrir pour chercher le destinataire d’un fax. Les deux faces partagent la même liste de contacts. GEOS donne aussi aux applications tierces accès aux noms, numéros et adresses de courrier, ainsi qu’à un journal des derniers appels, fax et connexions de données."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Wege ins selbe Adressbuch",
+              "paragraphs": [
+                "Nokia entwickelte den Communicator im finnischen Tampere. Im Februar 1995 hatte die Firma eine Beteiligung von 7,5 Millionen Dollar am amerikanischen Softwareunternehmen Geoworks angekündigt. Nokia hatte auch einen Sitz im Verwaltungsrat. Auf der CeBIT in Hannover zeigte Geoworks am 13. März 1996 das Ergebnis der Zusammenarbeit mit Nokia und Intel. Der Rechner im 9000 lief mit dem hauseigenen System GEOS 3.0.",
+                "Man konnte bei geschlossenem Deckel eine Nummer wählen oder ihn aufklappen und den Empfänger eines Faxes heraussuchen. Beide Seiten griffen auf dieselbe Kontaktliste zu. Auch Fremdprogramme bekamen über GEOS Zugang zu Namen, Rufnummern und Mailadressen sowie einem Protokoll der jüngsten Anrufe, Faxe und Datenverbindungen."
+              ]
+            },
+            "ja": {
+              "heading": "一つのアドレス帳に二つの入り口",
+              "paragraphs": [
+                "ノキアが Communicator を開発したのはフィンランドのタンペレだった。1995年2月には米国のソフト会社 Geoworks に750万ドル出資すると発表し、同社の取締役会にも席を持っていた。1996年3月13日、ハノーバーの見本市 CeBIT で Geoworks はノキアとインテルとの共同作業の成果を明かした。9000 に内蔵されたコンピューターを動かすのは同社の GEOS 3.0 だった。",
+                "ふたを閉じたまま電話をかけても、開いてファクスの宛先を探しても、連絡先は共通だった。外部の開発者にもこの名簿が使えた。GEOS を通して名前や電話番号、メールアドレス、最近の通話やファクス、データ通信の記録を参照できた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一本通讯录，两个入口",
+              "paragraphs": [
+                "诺基亚在芬兰坦佩雷开发了 Communicator。1995 年 2 月，诺基亚宣布向美国软件公司 Geoworks 投资 750 万美元，还在其董事会占有一个席位。1996 年 3 月 13 日，在汉诺威 CeBIT 展会上，Geoworks 公布了与诺基亚、英特尔合作的成果。9000 内部的电脑运行的是它的 GEOS 3.0 系统。",
+                "合上盖子打电话，或打开盖子找传真收件人，用的都是同一份联系人名单。外部开发者也能用这份名单。借助 GEOS，程序可以查阅姓名、电话、邮件地址，还能读取最近的通话、传真和数据连接记录。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              6
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Writing for a phone without owning one",
+              "paragraphs": [
+                "In March 1997 Marcus Gröber published a guide to programming the 9000. He had done the work on a PC with an emulator. A training and support package cost $8,000. Since January there had also been a $100 evaluation kit. To someone who already knew GEOS, one change was soon apparent. A familiar desktop program generally needed work before the phone could run it.",
+                "One reason was the way programs started. Lists under headings such as Extras took the place of a file manager. The owner could fetch a package from a server or start a transfer from a PC over a cable or infrared link. Gröber went on to offer his own page of programs to install straight from the Communicator’s browser."
+              ]
+            },
+            "ru": {
+              "heading": "Как писать для телефона без телефона",
+              "paragraphs": [
+                "В марте 1997 года Маркус Грёбер опубликовал статью о программировании для Nokia 9000. Всю работу он проделал на компьютере с эмулятором. Набор с обучением и поддержкой стоил 8000 долларов. В январе появился ещё и ознакомительный вариант за 100. Знаток GEOS сразу замечал одну перемену. Привычную настольную программу для телефона обычно приходилось переделывать.",
+                "Дело было в том числе в запуске. Место диспетчера файлов заняли списки программ в разделах вроде Extras. Владелец мог загрузить пакет с сервера или дать телефону команду забрать его с компьютера по кабелю или через инфракрасный порт. Позже Грёбер завёл свою страницу с программами для установки прямо из браузера Communicator."
+              ]
+            },
+            "es": {
+              "heading": "Programar para un teléfono sin tenerlo",
+              "paragraphs": [
+                "En marzo de 1997 Marcus Gröber publicó un artículo sobre cómo programar para el 9000. Había trabajado en un PC con un emulador. El paquete con formación y asistencia costaba 8000 dólares. Desde enero había también una edición de prueba de 100 dólares. Un veterano de GEOS pronto descubría que, para funcionar en el teléfono, sus programas de escritorio solían necesitar retoques.",
+                "Una razón era la forma de abrirlos. En lugar del gestor de archivos había listas de programas en apartados como Extras. El usuario podía descargar un paquete de un servidor o pedir al teléfono que lo trajera de un PC por cable o infrarrojos. Gröber acabó montando su propia página para instalar programas desde el navegador del Communicator."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Programar para um telefone sem ter um",
+              "paragraphs": [
+                "Em março de 1997, Marcus Gröber publicou um artigo sobre como programar para o 9000. Fez o trabalho em um PC com um emulador. O pacote com treinamento e suporte custava US$ 8 mil. Desde janeiro havia também uma edição de avaliação por US$ 100. Quem conhecia o GEOS logo percebia que seus programas de computador em geral precisavam de ajustes para rodar no telefone.",
+                "Um dos motivos era a forma de abrir os programas. Listas em seções como Extras ocupavam o lugar do gerenciador de arquivos. O usuário podia baixar um pacote de um servidor ou pedir ao telefone que o buscasse em um PC por cabo ou infravermelho. Mais tarde Gröber montou uma página para instalar seus programas pelo navegador do Communicator."
+              ]
+            },
+            "fr": {
+              "heading": "Programmer pour un téléphone sans en avoir un",
+              "paragraphs": [
+                "En mars 1997, Marcus Gröber publie un article sur la programmation du 9000. Il a travaillé sur PC avec un émulateur. Le forfait avec formation et assistance coûte 8 000 dollars. Depuis janvier, il existe aussi un kit d’évaluation à 100 dollars. Les habitués de GEOS s’aperçoivent vite qu’il faut généralement retoucher leurs logiciels de bureau pour les faire tourner sur le téléphone.",
+                "Le mode de lancement y est pour quelque chose. Des listes de programmes dans des rubriques comme Extras remplacent le gestionnaire de fichiers. On peut télécharger un logiciel depuis un serveur ou demander au téléphone de le récupérer sur un PC par câble ou infrarouge. Gröber créera sa propre page de programmes à installer directement depuis le navigateur du Communicator."
+              ]
+            },
+            "de": {
+              "heading": "Für ein Telefon programmieren, ohne eines zu haben",
+              "paragraphs": [
+                "Im März 1997 veröffentlichte Marcus Gröber einen Aufsatz über die Programmierung des 9000. Gearbeitet hatte er am PC mit einem Emulator. Das Paket mit Schulung und Betreuung kostete 8.000 Dollar. Seit Januar gab es auch eine Testausgabe für 100 Dollar. GEOS-Kenner merkten rasch, dass sie ihre gewohnten PC-Programme für das Telefon meist anpassen mussten.",
+                "Das lag unter anderem am Programmstart. An die Stelle eines Dateimanagers traten Listen unter Rubriken wie Extras. Man konnte ein Paket von einem Server laden oder das Telefon veranlassen, es per Kabel oder Infrarot vom PC zu holen. Gröber richtete später eine eigene Seite ein, von der sich Programme direkt über den Browser des Communicator installieren ließen."
+              ]
+            },
+            "ja": {
+              "heading": "実機なしで電話のソフトを作る",
+              "paragraphs": [
+                "1997年3月、マルクス・グレーバーは 9000 向けのプログラミング記事を発表した。作業に使ったのはパソコンとエミュレーターだった。研修とサポート込みの開発キットは8,000ドル。1月からは100ドルの評価版も出ていた。GEOS に慣れた人なら、パソコンで使っていたソフトを電話で動かすにはたいてい手直しが要ることに気づく。",
+                "一つの理由は起動方法だった。ファイル管理ソフトに代わり、Extras などの項目にプログラムが並ぶ。サーバーから直接入手するか、電話の側から指示してケーブルや赤外線でパソコンから取り込む。のちにグレーバーは Communicator のブラウザーから直接インストールできる自作ソフトのページを設けた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "手上没有手机，照样给手机写程序",
+              "paragraphs": [
+                "1997 年 3 月，马库斯·格勒贝尔发表了一篇为 9000 编程的文章。他在电脑上用模拟器做完了这项工作。含培训和支持的开发套件要 8000 美元，从 1 月开始还有 100 美元的评估版。熟悉 GEOS 的人很快就会发现，把常用的桌面程序搬到手机上，通常得动手改一改。",
+                "其中一个原因是启动程序的方式变了。文件管理器让位于 Extras 等栏目下的程序列表。用户可以直接从服务器下载，也可以在手机上发出指令，通过线缆或红外线从电脑取回软件。后来格勒贝尔建了自己的软件页面，直接用 Communicator 的浏览器就能安装。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7,
+              8,
+              9
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              11,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Seven faces behind a puzzle",
+              "paragraphs": [
+                "Among them was Same. Its About screen credited the seven collaborators on the GEOS edition with their photographs. The Nokia package identifies version 1.1. In the preserved source, the line that selects a target machine for the Nokia edition names the 9000.",
+                "Move the cursor with the arrows and press Enter on a group of matching tiles. Tiles must share an edge. Columns slide left into any gaps, then the tiles fall. One pair earns a single point. Keep four tiles together and they earn nine. The scoring rule rewards patience.",
+                "The 9110 still used GEOS in 1998. In June 2001 Nokia announced shipments of the 9210 with Symbian OS."
+              ]
+            },
+            "ru": {
+              "heading": "Семь лиц за одной головоломкой",
+              "paragraphs": [
+                "Была на ней и игра Same. В окне сведений об игре стояли фотографии всех семи соавторов версии для GEOS. В пакете для Nokia указана версия 1.1. А в сохранившихся исходниках в строке выбора целевой модели Nokia стоит именно 9000.",
+                "Стрелками подводишь курсор к группе одинаковых плиток и нажимаешь Enter. Соседи должны соприкасаться стороной. Столбцы сдвигаются влево на место пустых, а плитки оседают. За пару получишь одно очко. Дождёшься, пока соберётся четвёрка, и заработаешь девять.",
+                "В 1998 году модель 9110 ещё работала под управлением GEOS. В июне 2001 года Nokia объявила о поставках следующего Communicator, модели 9210 с системой Symbian OS."
+              ]
+            },
+            "es": {
+              "heading": "Siete caras tras un rompecabezas",
+              "paragraphs": [
+                "Entre ellos estaba Same. En la ventana de créditos aparecían las fotos de los siete colaboradores de la edición para GEOS. El paquete de Nokia lleva el número de versión 1.1. En el código conservado, la línea que define el modelo de destino de la edición Nokia indica el 9000.",
+                "Se mueve el cursor con las flechas y se pulsa Intro sobre un grupo de fichas iguales que compartan un lado. Las columnas se desplazan a la izquierda para llenar huecos y las fichas caen. Una pareja vale un punto. Si se espera a reunir cuatro fichas, valen nueve.",
+                "El 9110 aún usaba GEOS en 1998. En junio de 2001 Nokia anunció los envíos del 9210 con Symbian OS."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Sete rostos por trás de um quebra-cabeça",
+              "paragraphs": [
+                "Um deles era Same. A janela de créditos trazia fotos dos sete colaboradores da edição para GEOS. O pacote da Nokia indica a versão 1.1. No código preservado, a linha que escolhe o aparelho de destino da edição Nokia aponta para o 9000.",
+                "Com as setas, leve o cursor até um grupo de peças iguais e aperte Enter. As peças precisam compartilhar um lado. As colunas deslizam para a esquerda para ocupar os espaços vazios e as peças caem. Um par vale um ponto. Se esperar até juntar quatro peças, ganha nove.",
+                "Em 1998, o 9110 ainda usava GEOS. Em junho de 2001, a Nokia anunciou o início das entregas do 9210 com Symbian OS."
+              ]
+            },
+            "fr": {
+              "heading": "Sept visages derrière un casse-tête",
+              "paragraphs": [
+                "On y trouve notamment Same. La fenêtre des crédits montre les photos des sept coauteurs de la version GEOS. Le fichier d’installation pour Nokia indique la version 1.1. Dans le code conservé, la ligne qui définit le modèle visé par l’édition Nokia désigne bien le 9000.",
+                "On déplace le curseur avec les flèches et on appuie sur Entrée sur un groupe de tuiles identiques. Elles doivent se toucher par un côté. Les colonnes se décalent vers la gauche pour combler les vides et les tuiles tombent. Une paire rapporte un point. Attendre de réunir quatre tuiles en rapporte neuf.",
+                "En 1998, le 9110 tourne toujours sous GEOS. En juin 2001, Nokia annonce les livraisons du 9210 sous Symbian OS."
+              ]
+            },
+            "de": {
+              "heading": "Sieben Gesichter hinter einem Denkspiel",
+              "paragraphs": [
+                "Darunter war Same. Das Infofenster zeigte Fotos der sieben Mitwirkenden an der GEOS-Fassung. Das Nokia-Paket trägt die Versionsnummer 1.1. Im erhaltenen Quelltext steht in der Zeile für das Zielgerät der Nokia-Fassung ausdrücklich der 9000.",
+                "Mit den Pfeiltasten fährt man eine Gruppe gleicher Steine an und drückt die Eingabetaste. Die Steine müssen eine Kante gemeinsam haben. Spalten rücken nach links in die Lücken und Steine fallen herab. Ein Paar bringt einen Punkt. Wer wartet, bis vier zusammenliegen, bekommt neun.",
+                "Der 9110 verwendete 1998 noch GEOS. Im Juni 2001 meldete Nokia die Auslieferung des 9210 mit Symbian OS."
+              ]
+            },
+            "ja": {
+              "heading": "パズルを作った7人の顔",
+              "paragraphs": [
+                "そこに『Same』もあった。作品情報の画面には GEOS 版を手がけた7人の顔写真が並ぶ。ノキア用の配布ファイルに記された版は1.1。現存するソースコードでノキア版の対象機種を指定する行には、確かに 9000 とある。",
+                "矢印キーで同じタイルの集まりにカーソルを置き、Enter を押す。辺でつながっているのが条件だ。空いた列を左に詰め、上のタイルが落ちる。2枚消すと1点。4枚集まるのを待てば9点になる。",
+                "1998年の 9110 は引き続き GEOS を使った。2001年6月にはノキアが Symbian OS 搭載の 9210 の出荷を発表した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一道谜题背后的七张脸",
+              "paragraphs": [
+                "其中就有《Same》。游戏的「关于」画面放着参与制作 GEOS 版的七个人的照片。诺基亚安装包里写着版本号 1.1。留存至今的源代码里，给诺基亚版指定目标机型的那一行，写的正是 9000。",
+                "用方向键把光标移到一组相同的方块上，按回车。方块之间要有一条边相接。剩下的列向左填补空列，上面的方块落下。消掉一对得一分，耐心等到四块凑在一起就能得九分。",
+                "1998 年的 9110 仍用 GEOS。到了 2001 年 6 月，诺基亚宣布搭载 Symbian OS 的 9210 开始出货。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              5,
+              13,
+              14,
+              15
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A narrow view of the web",
+              "paragraphs": [
+                "At 397 grams the 9000 just about fitted the inside pocket of a jacket, according to a reviewer in The Independent. Closed, it looked like a thick Nokia 2110. Inside the lid was a screen 640 pixels wide but only 200 high, facing a QWERTY keyboard.",
+                "Of that width, 80 pixels went to the status panel on the left. Commands took space on the right. The screen ignored a fingertip. A dedicated Internet key offered mail, the web, Telnet and a terminal."
+              ]
+            },
+            "ru": {
+              "heading": "Узкое окно в интернет",
+              "paragraphs": [
+                "По оценке обозревателя The Independent, во внутренний карман пиджака аппарат весом 397 граммов помещался впритык. Закрытый, он напоминал располневшую Nokia 2110. С внутренней стороны крышки напротив клавиатуры QWERTY открывался экран шириной 640 точек при высоте всего 200.",
+                "Из этой ширины 80 точек уходило на полосу состояния слева. Справа занимали место команды. На прикосновение пальца экран не реагировал. Отдельная клавиша Internet открывала меню с почтой, веб-страницами, службой Telnet и терминалом."
+              ]
+            },
+            "es": {
+              "heading": "Una ventana estrecha a la web",
+              "paragraphs": [
+                "El 9000 pesaba 397 gramos y, según una reseña de The Independent, cabía por los pelos en el bolsillo interior de una chaqueta. Cerrado parecía un Nokia 2110 más grueso. Dentro, frente al teclado QWERTY, tenía una pantalla de 640 píxeles de ancho por solo 200 de alto.",
+                "De esa anchura, 80 píxeles se reservaban a la zona de estado de la izquierda. Las órdenes ocupaban espacio a la derecha. La pantalla no respondía al dedo. Una tecla Internet ofrecía correo, web, Telnet y terminal."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma janela estreita para a web",
+              "paragraphs": [
+                "Com 397 gramas, o 9000 cabia por pouco no bolso interno de um paletó, segundo uma avaliação do jornal The Independent. Fechado, lembrava um Nokia 2110 mais grosso. Aberto, exibia uma tela de 640 pixels de largura por apenas 200 de altura, de frente para um teclado QWERTY.",
+                "Dessa largura, 80 pixels ficavam para o painel de estado à esquerda. Os comandos ocupavam espaço à direita. A tela não reagia ao toque do dedo. Uma tecla Internet dava acesso ao correio, à web, ao Telnet e ao terminal."
+              ]
+            },
+            "fr": {
+              "heading": "Une fenêtre étroite sur le Web",
+              "paragraphs": [
+                "Avec ses 397 grammes, le 9000 tient tout juste dans la poche intérieure d’une veste, selon l’essai de The Independent. Fermé, il ressemble à un Nokia 2110 qui aurait pris de l’épaisseur. À l’intérieur du couvercle, un écran de 640 pixels de large sur seulement 200 de haut fait face au clavier QWERTY.",
+                "Sur cette largeur, 80 pixels sont réservés au panneau d’état de gauche. Les commandes prennent de la place à droite. L’écran reste insensible au doigt. Une touche Internet propose le courrier, le Web, Telnet et un terminal."
+              ]
+            },
+            "de": {
+              "heading": "Ein schmales Fenster ins Netz",
+              "paragraphs": [
+                "Mit 397 Gramm passte der 9000 laut einem Test in The Independent gerade noch in die Innentasche eines Sakkos. Zugeklappt sah er wie ein dickeres Nokia 2110 aus. Im Deckel lag gegenüber der QWERTY-Tastatur ein Bildschirm mit 640 Pixeln Breite und nur 200 Pixeln Höhe.",
+                "Von der Breite gingen links 80 Pixel für die Statusanzeige ab. Rechts brauchten die Befehle Platz. Auf Fingerberührung reagierte der Bildschirm nicht. Eine eigene Internet-Taste bot Mail, Web, Telnet und ein Terminal zur Auswahl."
+              ]
+            },
+            "ja": {
+              "heading": "ウェブをのぞく細い窓",
+              "paragraphs": [
+                "9000 の重さは397グラム。英紙インディペンデントの試用記事によれば、上着の内ポケットにぎりぎり収まった。閉じると Nokia 2110 に厚みを加えた姿だ。開くと QWERTY キーボードの向かいに、横640ドット、縦はわずか200ドットの画面が現れた。",
+                "左の状態表示に幅80ドットを使い、右にはコマンドが並んだ。指で触れても画面は反応しない。専用の Internet キーでメール、ウェブ、Telnet、端末を選べた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一扇窄窄的网页窗口",
+              "paragraphs": [
+                "9000 重 397 克。据英国《独立报》的评测，勉强能塞进西装内袋。合上像加厚的诺基亚 2110。打开后，QWERTY 键盘对面是盖子里的屏幕，宽 640 像素，高只有 200 像素。",
+                "左边的状态栏占去 80 像素，右边的命令区还要占一部分。用手指碰屏幕没有反应。按专用的 Internet 键，可以选择邮件、网页、Telnet 和终端。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              14
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Clear print, slow pages",
+              "paragraphs": [
+                "The reviewer liked the crisp text and could zoom in on a detail of a picture. Calling up live pages went poorly. It was hard to tell where the trouble lay between the mobile network, the internet provider and the phone itself. The recommended British price was £1,350.",
+                "When Nokia announced the first shipments on 15 August, it said that quantities would be limited. Priority went to countries where mobile phones were common and GSM networks offered data services. Three weeks later, readers in Norway could see the ads."
+              ]
+            },
+            "ru": {
+              "heading": "Чёткие буквы и медленные страницы",
+              "paragraphs": [
+                "Обозревателю понравилось, как чётко виден текст. На картинке можно было увеличить нужную деталь. А вот страницы из сети загружались плохо. Понять, где именно возникала заминка, у сотового оператора, провайдера или в самом телефоне, было трудно. Рекомендованная цена в Британии составляла 1350 фунтов.",
+                "Объявляя 15 августа о первых отгрузках, Nokia предупредила, что аппаратов поначалу будет мало. Первыми их получат страны, где распространены мобильные телефоны и в сетях GSM работают службы передачи данных. Три недели спустя жители Норвегии уже читали рекламу."
+              ]
+            },
+            "es": {
+              "heading": "Letras nítidas y páginas lentas",
+              "paragraphs": [
+                "La reseña elogiaba la nitidez del texto y la posibilidad de ampliar un detalle de una imagen. Las páginas en línea cargaban mal. Costaba saber si la culpa era de la red móvil, del proveedor de internet o del teléfono. El precio recomendado en el Reino Unido era de 1350 libras.",
+                "Cuando Nokia anunció los primeros envíos el 15 de agosto, avisó de que las cantidades serían limitadas. Daría prioridad a los países con muchos usuarios de móvil y redes GSM con servicios de datos. Tres semanas después los lectores noruegos ya podían ver los anuncios."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Letras nítidas e páginas lentas",
+              "paragraphs": [
+                "A avaliação elogiou a nitidez do texto e a opção de ampliar um detalhe da imagem. As páginas da rede carregavam mal. Era difícil saber se o problema estava na rede celular, no provedor de internet ou no telefone. No Reino Unido, o preço sugerido era de 1.350 libras.",
+                "Ao anunciar as primeiras remessas em 15 de agosto, a Nokia avisou que as quantidades seriam limitadas. Teriam prioridade os países com muitos usuários de celular e serviços de dados nas redes GSM. Três semanas depois os leitores noruegueses já podiam ver os anúncios."
+              ]
+            },
+            "fr": {
+              "heading": "Des lettres nettes, des pages lentes",
+              "paragraphs": [
+                "L’essai salue la netteté des caractères et la possibilité de grossir un détail dans une image. Le chargement des pages en ligne se passe mal. Difficile de départager le réseau mobile, le fournisseur d’accès et le téléphone. Le prix conseillé au Royaume-Uni atteint 1 350 livres.",
+                "En annonçant ses premières livraisons le 15 août, Nokia prévient que les quantités seront limitées. La priorité ira aux pays où le mobile est répandu et où les réseaux GSM proposent des services de données. Trois semaines plus tard, les lecteurs norvégiens découvrent les annonces."
+              ]
+            },
+            "de": {
+              "heading": "Scharfe Schrift, langsame Seiten",
+              "paragraphs": [
+                "Im Test gefielen die scharfe Schrift und die Möglichkeit, Bilddetails zu vergrößern. Das Laden von Seiten aus dem Netz klappte schlecht. Ob es am Mobilfunknetz, dem Internetanbieter oder dem Telefon lag, ließ sich schwer sagen. Der britische Richtpreis betrug 1.350 Pfund.",
+                "Als Nokia am 15. August den Lieferbeginn meldete, kündigte die Firma begrenzte Stückzahlen an. Vorrang hatten Länder mit vielen Mobilfunknutzern und Datendiensten im GSM-Netz. Drei Wochen später sahen die Leser in Norwegen schon die Anzeigen."
+              ]
+            },
+            "ja": {
+              "heading": "文字は鮮明、ページはゆっくり",
+              "paragraphs": [
+                "記事は文字の鮮明さを評価していた。画像の一部を拡大して見ることもできた。一方、実際にネットからページを読み込むと調子が悪かった。携帯網、接続業者、電話機のどこが原因か判断しかねたという。英国での希望小売価格は1,350ポンドだった。",
+                "8月15日、ノキアは初出荷を告げるとともに、当面は品薄になると伝えた。携帯電話が普及し GSM 網でデータ通信ができる国から優先する方針だった。その3週間後、ノルウェーの新聞に広告が載った。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "字迹清晰，网页缓慢",
+              "paragraphs": [
+                "评测者很喜欢清晰的文字，还能把图片的局部放大细看。实际联网加载网页却不顺利。很难判断问题出在移动网络、互联网接入商还是手机本身。英国的建议零售价是 1350 英镑。",
+                "8 月 15 日，诺基亚宣布首批发货时就提醒大家，开始时数量有限。手机普及、GSM 网络能提供数据服务的国家优先。三周后，挪威读者就看到了广告。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "maemo",

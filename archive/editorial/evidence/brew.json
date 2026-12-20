@@ -1,0 +1,189 @@
+{
+  "id": "brew",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://m.inews24.com/v/52281",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2001-12-09",
+      "by": "국순신 / 아이뉴스24",
+      "title": "KTF, ‘모바일 포트리스 게임’ 제공",
+      "locator": "Three paragraphs, especially 모빌샵→KTF 추천게임",
+      "supports": "Single and Double modes, two players on one phone, download price of 1,500 won, compatible models and menu path.",
+      "passages": [
+        "card",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.inews24.com/view/49666",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2001-11-08",
+      "by": "김윤경 / 아이뉴스24",
+      "title": "KTF, 9일부터 브루 상용서비스",
+      "locator": "Opening, device list and 브루, 어떻게 상품화되나",
+      "supports": "Service due 9 November after trial with 5,000 people, two models on sale, about 60 applications, download and usage charges, offline play.",
+      "passages": [
+        "card",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.qualcomm.com/news/releases/2001/01/qualcomm-opens-cdma-market-leading-software-developers",
+      "type": "primary",
+      "language": "en",
+      "date": "2001-01-30",
+      "by": "Qualcomm",
+      "title": "Qualcomm Opens Up CDMA Market to Leading Software Developers",
+      "locator": "First paragraphs, language support and development tools",
+      "supports": "Expansion of BREW, CDMA devices, provision for outside developers, native C and C++ applications and support for Java integration.",
+      "passages": [
+        "card",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.etnews.com/200203190036",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2002-03-20",
+      "by": "김용석 / 전자신문",
+      "title": "〈모바일 비즈 콘퍼런스 2002〉Tech트랙-브루와 멀티팩",
+      "locator": "KTF development team leader 백칠현",
+      "supports": "Qualcomm’s distribution with its chips, KTF’s own user interface, Mobile Shop client and download server.",
+      "passages": [
+        "1.1",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.qualcomm.com/news/releases/2003/05/ktf-renews-commitment-qualcomms-brew-solution-extending-contract-offer-brew",
+      "type": "primary",
+      "language": "en",
+      "date": "2003-05-21",
+      "by": "Qualcomm",
+      "title": "KTF Renews Commitment to Qualcomm’s BREW Solution by Extending Contract to Offer BREW-Based Services in South Korea",
+      "locator": "Opening paragraphs on magic n multipack",
+      "supports": "November 2001 commercial launch confirmed retrospectively.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/detail/5625",
+      "type": "primary",
+      "language": "ko",
+      "date": "2004-01-06",
+      "by": "다음커뮤니케이션 / Kakao",
+      "title": "다음, KTF와 제휴해 무선게임 강화",
+      "locator": "Opening and 폰세상",
+      "supports": "Web selection for direct delivery to KTF phones, about fifty games, 초밥의 달인 and 동전쌓기.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.qualcomm.com/news/releases/2002/09/qualcomm-congratulates-verizon-wireless-launch-get-it-now-sm",
+      "type": "primary",
+      "language": "en",
+      "date": "2002-09-23",
+      "by": "Qualcomm",
+      "title": "Qualcomm Congratulates Verizon Wireless on the Launch of Get It Now",
+      "locator": "San Diego dateline, paragraphs 1–3. Site header reads September 22",
+      "supports": "17 June nationwide introduction of downloads, integrated billing, September switch from BREW Shop to Get It Now.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1135271/000104746905008334/a2154290z10-k.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2005-03-30",
+      "by": "JAMDAT Mobile Inc. / US SEC",
+      "title": "Form 10-K for the year ended December 31, 2004",
+      "locator": "Item 1, JAMDAT Bowling, and operating overview. Signature date",
+      "supports": "Get It Now sales from 2002, billing choices, JAMDAT Bowling 2 real-time multiplayer, family share of company revenue across platforms in 2003 and 2004.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.qualcomm.com/news/releases/2010/01/market-launch-brew-mobile-platform-open-operating-system-be-accompanied",
+      "type": "primary",
+      "language": "en",
+      "date": "2010-01-05",
+      "by": "Qualcomm",
+      "title": "Market Launch of Brew Mobile Platform Open Operating System to Be Accompanied by Host of New OEM and Developer Support Benefits from Qualcomm",
+      "locator": "Opening and paragraph on low-cost smartphones",
+      "supports": "Brew MP operating system and aim to reach lower-priced phones.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.eprice.com.tw/mobile/talk/4542/4394103/1/rv/htc-smart-launch/",
+      "type": "contemporary report",
+      "language": "zh-TW",
+      "date": "2010-04-02",
+      "by": "Jason (tunacat) / ePrice 比價王",
+      "title": "[新品] HTC Smart 搭中華電 單機價 7,900",
+      "locator": "Press event, HTC Smart 重點整理, game caption and 消費訊息",
+      "supports": "Taiwanese launch offer with Chunghwa Telecom, price, colours, resistive touchscreen, games, third-party app limits and smart fortwo drawing.",
+      "passages": [
+        "facts",
+        "4.1",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.eprice.com.tw/mobile/talk/4542/4363929/1/rv/htc-smart-review/",
+      "type": "contemporary review",
+      "language": "zh-TW",
+      "date": "2010-02-25",
+      "by": "Jason (tunacat) / ePrice 比價王",
+      "title": "HTC Smart 試玩：用新系統的大眾觸控機",
+      "locator": "Photographs of front keys and captions, discussion of Sense and Scene",
+      "supports": "Button shape, contextual functions and application grid.",
+      "passages": [
+        "facts",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.manuallib.com/download/HTC-SMART-USER-GUIDE%283%29.PDF#page=113",
+      "type": "manual",
+      "language": "en",
+      "date": "2010",
+      "by": "HTC Corporation / ManualLib",
+      "title": "Your HTC Smart. User guide",
+      "locator": "Copyright p. 3, controls pp. 14–15 and 30, Java pp. 113–114",
+      "supports": "Back/Home function on the main home screen, menu, Java games and application installation. Year follows copyright.",
+      "passages": [
+        "facts",
+        "4.2",
+        "5.1"
+      ]
+    }
+  ],
+  "limits": [
+    "The KTF trial and commercial service, Verizon’s 2002 store rollout and the 2010 Brew MP phone are separate historical settings. Dates follow announcement datelines where given. Korean menu and game names are translated for readability. No inference that a Korean KTF title or a US BREW game ran on this HTC. JAMDAT’s figure covers the series across platforms, not one operator or edition.",
+    "The source photo identifies HTC Smart, not the country of sale of that specimen. Hardware and offer use contemporary Taiwanese reporting, with a separate English manual. Java installation support and the limitation on native downloads concern the reported market. The bundled minigames are described by activity, not assigned package formats. No new handset tests, draw outcome or current shop availability established."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

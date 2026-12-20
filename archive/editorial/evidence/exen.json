@@ -1,0 +1,182 @@
+{
+  "id": "exen",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://cosconor.fr/GSM/Divers/Mobiles%20Magazine/2002/Numero%2056.pdf#page=28",
+      "type": "interview",
+      "language": "fr",
+      "date": "2002-12",
+      "by": "Pierre Mainguenaud / Mobiles Magazine",
+      "title": "Dis Mobiles magazine, comment fait-on un jeu ?",
+      "locator": "No. 56, printed and PDF p. 28. Interview with Philippe Tesson, Jésus Martinez and Carole Faure of Kaolink, caption and illustrated plans",
+      "supports": "July commission, August start, length, Game Boy Advance reference, approximate storage comparison, one-key limitation, sketches, SFR distribution from 2 December. Original French page inspected.",
+      "passages": [
+        "card",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://cosconor.fr/GSM/Divers/Mobiles%20Magazine/2003/Numero%2058.pdf#page=52",
+      "type": "contemporary review",
+      "language": "fr",
+      "date": "2003-02",
+      "by": "Arnaud Wissart / Mobiles Magazine",
+      "title": "Crash Bandicoot d’In-Fusio. Suivez le coyote !",
+      "locator": "No. 58, printed and PDF p. 52. Panasonic GD87, test, price box and captions",
+      "supports": "Directional control versus number keys, moves, four worlds and 60 crystals, automatically scrolling races, SFR exclusive, two opening levels, charge per further level and score update. Original French page inspected.",
+      "passages": [
+        "card",
+        "2.2",
+        "3.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.lightreading.com/business-management/panasonic-plays-with-in-fusio",
+      "type": "primary",
+      "language": "en",
+      "date": "2002-09-12",
+      "by": "In-Fusio / Light Reading",
+      "title": "Panasonic Plays With In-Fusio",
+      "locator": "Opening Bordeaux dispatch and Panasonic statement",
+      "supports": "Execution Engine in the handset, local play, downloads, GD67 across Europe and ExEn 2.0 colour capability.",
+      "passages": [
+        "card",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://norecess464.com/articles/interview-jvtek/index.html",
+      "type": "interview",
+      "language": "en",
+      "date": "2024-08-07",
+      "by": "Dr JVtek and NoRecess / NoRecess464",
+      "title": "The long conversation with Dr JVtek",
+      "locator": "Section 4, In-Fusio, and a CV with a CD in it. Date of French broadcast as recorded on edited English transcript",
+      "supports": "Arnaud’s account of applying around 2000, CD and stack of applications, small monochrome screens, break-out and adventure games, risk of handset crashes.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://wakkatobakka.github.io/exen-game-archive/history/index.html",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "ExEn Archive",
+      "title": "Making games for ExEn",
+      "locator": "Working at In-Fusio, interview credit",
+      "supports": "Full name Arnaud Storq, alias NoRecess, and early work in Bordeaux. Identity also checked against NoRecess464 site credits.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.01net.com/astuces/offrez-de-vrais-jeux-a-votre-mobile-226203.html",
+      "type": "contemporary report",
+      "language": "fr",
+      "date": "2003-12-11",
+      "by": "Valérie Quélier / 01net",
+      "title": "Offrez de vrais jeux à votre mobile",
+      "locator": "ExEn section, list of game slots, Catalogue and Récupérer commands",
+      "supports": "Overwriting score, retrieving purchased levels, Orange’s December rate for games and levels, WAP and SMS charges.",
+      "passages": [
+        "3.2",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.presseportal.ch/fr/pm/100004308/100462342",
+      "type": "primary",
+      "language": "fr",
+      "date": "2003-04-28",
+      "by": "SAGEM Communication Austria Gmbh / Presseportal",
+      "title": "SAGEM myX-6: Un téléphone mobile multimédia tri-bande avec caméra numérique intégrée de haute qualité et écran TFT 65'000 couleurs",
+      "locator": "French release, Vienna, features and availability",
+      "supports": "Manufacturer, 2003, 128 × 160 TFT display, 640 × 480 camera, downloadable games, French company. Swiss offer, not a French price.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.lesmobiles.com/test/sagem-myx-6",
+      "type": "contemporary review",
+      "language": "fr",
+      "date": "2003-06-27",
+      "by": "La Rédac / LesMobiles",
+      "title": "Test : Sagem myX-6",
+      "locator": "Ecran 65.536 couleurs et MMS, Appareil photo numérique intégré and functions",
+      "supports": "In-Fusio downloads, Jeux, no side keys, infrared port and camera controls, timer options, sepia and photo contacts.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.20minutes.fr/high-tech/21978-20031203-high-tech-le-multimedia-en-pack",
+      "type": "contemporary report",
+      "language": "fr",
+      "date": "2003-12-03",
+      "by": "20 Minutes",
+      "title": "Le multimédia en pack",
+      "locator": "First paragraph, Orange package. Original publication date, marked updated March 2006",
+      "supports": "Orange subscription price in France and camera features of that model.",
+      "passages": [
+        "facts",
+        "4.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://gsmonline.pl/artykuly/sagem-my-x6-test-recenzja",
+      "type": "contemporary review",
+      "language": "pl",
+      "date": "2003-06-06",
+      "by": "GSMONLINE.PL",
+      "title": "Test Sagem my-X6",
+      "locator": "Gry",
+      "supports": "Built-in Puzzle and MegaBox Conquest, separately downloadable In-Fusio games, lack of conventional Java application installation on the Polish review unit.",
+      "passages": [
+        "facts",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://wakkatobakka.github.io/exen-game-archive/games/crash-bandicoot/index.html",
+      "type": "secondary",
+      "language": "en",
+      "date": null,
+      "by": "ExEn Archive",
+      "title": "Crash Bandicoot",
+      "locator": "The game, Development and Release and reception",
+      "supports": "Identification of the 2002 ExEn edition and references to the French magazine pages, cross-checked using both original issues.",
+      "passages": [
+        "card",
+        "2.1"
+      ]
+    }
+  ],
+  "limits": [
+    "The sticker is an Orange-branded Sagem myX-6. It does not identify the exact subscription, country of sale or firmware. The Orange tariff and the Polish game list give separate examples. Neither is evidence for Crash Bandicoot on this device. The cited Crash offer was exclusive to SFR and the game was tested on a Panasonic GD87. Panasonic GD67 is a distinct model in the engine launch announcement.",
+    "Do not transfer the ExEn revision number between models, the one-button restriction to every edition, or the team’s estimate to an actual measured file size. Three roles are named for the Kaolink conversation but individual answers are unsigned. Storq’s Bordeaux memories concern his own early work. The French interview with him is cited via his edited English transcript. No new game test or restoration of the operator’s network was made."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

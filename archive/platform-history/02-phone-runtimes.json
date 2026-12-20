@@ -4420,47 +4420,553 @@
       "image": "design-concepts/platform-stickers/brew.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.qualcomm.com/news/onq/2010/02/2009-was-year-smartphone-what-can-we-expect-moving-forward",
-        "https://www.qualcomm.com/news/releases/2010/01/market-launch-brew-mobile-platform-open-operating-system-be-accompanied"
+        "https://m.inews24.com/v/52281",
+        "https://www.inews24.com/view/49666",
+        "https://www.qualcomm.com/news/releases/2001/01/qualcomm-opens-cdma-market-leading-software-developers",
+        "https://www.etnews.com/200203190036",
+        "https://www.qualcomm.com/news/releases/2003/05/ktf-renews-commitment-qualcomms-brew-solution-extending-contract-offer-brew",
+        "https://www.kakaocorp.com/page/detail/5625",
+        "https://www.qualcomm.com/news/releases/2002/09/qualcomm-congratulates-verizon-wireless-launch-get-it-now-sm",
+        "https://www.sec.gov/Archives/edgar/data/1135271/000104746905008334/a2154290z10-k.htm",
+        "https://www.qualcomm.com/news/releases/2010/01/market-launch-brew-mobile-platform-open-operating-system-be-accompanied",
+        "https://www.eprice.com.tw/mobile/talk/4542/4394103/1/rv/htc-smart-launch/",
+        "https://www.eprice.com.tw/mobile/talk/4542/4363929/1/rv/htc-smart-review/",
+        "https://www.manuallib.com/download/HTC-SMART-USER-GUIDE%283%29.PDF#page=113"
       ],
       "specs": {
         "software": "Brew Mobile Platform",
-        "formats": "MOD / MIF / BAR"
+        "display": "2.8″ QVGA",
+        "input": "Touchscreen",
+        "processor": "300 MHz"
       },
       "copy": {
         "en": {
-          "headline": "Beyond mobile Java",
-          "article": "In the early 2000s, Qualcomm offered handset makers and mobile operators an alternative to Java through BREW, an environment for delivering applications containing native code to compatible phones. Games could draw on device capabilities within a separate system of software distribution. The platform later evolved towards touch-oriented products, including the HTC Smart. BREW belongs to an era when two outwardly similar telephones could contain very different software worlds, with their own games, editions and communities of players."
+          "headline": "Two players, one Korean phone",
+          "article": "In December 2001 South Korea’s KTF offered two ways to play Mobile Fortress. Single was for practice. Double put two players on the same phone. The game cost 1,500 won to download, and once it was on the handset there was no charge for staying in the game. KTF had opened an application shop a month earlier for phones running Qualcomm’s BREW software."
         },
         "ru": {
-          "headline": "Игры за пределами Java",
-          "article": "В начале 2000-х Qualcomm предложила производителям и операторам альтернативу мобильной Java: среду BREW, позволявшую распространять приложения с нативным кодом на совместимых телефонах. Игры могли использовать возможности конкретного железа и существовали в отдельной системе доставки контента. С развитием платформы появились и сенсорные аппараты, такие как HTC Smart. Сегодня BREW напоминает о времени, когда одинаковые с виду телефоны могли скрывать совершенно разные игровые миры."
+          "headline": "Два игрока на один телефон",
+          "article": "В декабре 2001 года южнокорейский оператор KTF предложил два режима игры Mobile Fortress. В одиночном можно было потренироваться. В парном двое играли на одном телефоне. Загрузка стоила 1500 вон. После неё за время в игре платить не приходилось. Всего за месяц до этого KTF открыл магазин приложений для телефонов с программной платформой BREW от Qualcomm."
         },
         "es": {
-          "headline": "Más allá de Java móvil",
-          "article": "A principios de la década de 2000, Qualcomm ofreció a los fabricantes de teléfonos y operadores móviles una alternativa a Java a través de BREW, un entorno para entregar aplicaciones que contienen código nativo a teléfonos compatibles. Los juegos podrían aprovechar las capacidades de los dispositivos dentro de un sistema separado de distribución de software. Posteriormente, la plataforma evolucionó hacia productos táctiles, incluido el HTC Smart. BREW pertenece a una era en la que dos teléfonos aparentemente similares podían contener mundos de software muy diferentes, con sus propios juegos, ediciones y comunidades de jugadores."
+          "headline": "Dos jugadores y un teléfono coreano",
+          "article": "En diciembre de 2001 la operadora surcoreana KTF ofrecía dos formas de jugar a Mobile Fortress. Single servía para practicar. Double permitía jugar a dos personas en el mismo teléfono. La descarga costaba 1500 wones y, una vez guardado el juego, no se cobraba por el tiempo de partida. Un mes antes KTF había abierto una tienda de aplicaciones para teléfonos con el software BREW de Qualcomm."
         },
         "pt-BR": {
-          "headline": "Além do Java móvel",
-          "article": "No início dos anos 2000, a Qualcomm ofereceu aos fabricantes de celulares e às operadoras móveis uma alternativa ao Java por meio do BREW, um ambiente para entrega de aplicativos contendo código nativo para telefones compatíveis. Os jogos poderiam aproveitar as capacidades dos dispositivos dentro de um sistema separado de distribuição de software. A plataforma evoluiu posteriormente para produtos orientados ao toque, incluindo o HTC Smart. O BREW pertence a uma época em que dois telefones aparentemente semelhantes podiam conter mundos de software muito diferentes, com seus próprios jogos, edições e comunidades de jogadores."
+          "headline": "Dois jogadores e um celular coreano",
+          "article": "Em dezembro de 2001, a operadora sul-coreana KTF oferecia duas maneiras de jogar Mobile Fortress. Single servia para treinar. Em Double, duas pessoas jogavam no mesmo celular. Baixar o jogo custava 1.500 wones. Depois de salvar o jogo no aparelho, não se pagava pelo tempo de partida. Um mês antes, a KTF havia aberto uma loja de aplicativos para celulares com o software BREW da Qualcomm."
         },
         "fr": {
-          "headline": "Au-delà du Java mobile",
-          "article": "Au début des années 2000, Qualcomm a proposé aux fabricants de téléphones et aux opérateurs mobiles une alternative à Java via BREW, un environnement permettant de fournir des applications contenant du code natif aux téléphones compatibles. Les jeux pourraient s’appuyer sur les capacités des appareils au sein d’un système distinct de distribution de logiciels. La plateforme a ensuite évolué vers des produits tactiles, dont le HTC Smart. BREW appartient à une époque où deux téléphones apparemment similaires pouvaient contenir des mondes logiciels très différents, avec leurs propres jeux, éditions et communautés de joueurs."
+          "headline": "Deux joueurs, un téléphone coréen",
+          "article": "En décembre 2001, l’opérateur sud-coréen KTF propose deux façons de jouer à Mobile Fortress. En mode Single, on s’entraîne. En mode Double, on joue à deux sur le même téléphone. Le téléchargement coûte 1 500 wons. Une fois le jeu sur l’appareil, le temps passé à jouer est gratuit. Un mois plus tôt, KTF avait ouvert une boutique d’applications pour les téléphones équipés du logiciel BREW de Qualcomm."
         },
         "de": {
-          "headline": "Jenseits von mobilem Java",
-          "article": "In den frühen 2000er Jahren bot Qualcomm Mobiltelefonherstellern und Mobilfunkbetreibern mit BREW eine Alternative zu Java an, einer Umgebung zur Bereitstellung von Anwendungen mit nativem Code für kompatible Telefone. Spiele könnten auf Gerätefunktionen innerhalb eines separaten Softwareverteilungssystems zurückgreifen. Später entwickelte sich die Plattform hin zu berührungsorientierten Produkten, darunter dem HTC Smart. BREW gehört zu einer Zeit, in der zwei äußerlich ähnliche Telefone sehr unterschiedliche Softwarewelten mit eigenen Spielen, Editionen und Spielergemeinschaften enthalten konnten."
+          "headline": "Zwei Spieler, ein koreanisches Handy",
+          "article": "Im Dezember 2001 bot der südkoreanische Mobilfunkanbieter KTF zwei Spielarten von Mobile Fortress an. Single war zum Üben gedacht. Bei Double spielten zwei Personen am selben Handy. Der Download kostete 1.500 Won. War das Spiel erst auf dem Gerät, fielen für die Spielzeit keine Gebühren an. Einen Monat zuvor hatte KTF einen App-Shop für Handys mit Qualcomms Software BREW eröffnet."
         },
         "ja": {
-          "headline": "モバイル Java を超えて",
-          "article": "2000 年代初頭、クアルコムは、ネイティブ コードを含むアプリケーションを互換性のある携帯電話に配信するための環境である BREW を通じて、Java の代替手段を携帯電話メーカーと携帯電話事業者に提供しました。ゲームは、ソフトウェア配布の別のシステム内のデバイスの機能を利用することができます。このプラットフォームは後に、HTC Smart などのタッチ指向の製品に向けて進化しました。 BREW は、外見的には似ている 2 台の電話機に、独自のゲーム、エディション、プレイヤーのコミュニティを持つ、まったく異なるソフトウェアの世界を含めることができた時代に属しています。"
+          "headline": "韓国の携帯一台で二人対戦",
+          "article": "2001年12月、韓国の通信会社KTFは『モバイル・ポトリス』に二つの遊び方を用意した。シングルは一人で練習するモード。ダブルでは一台の携帯を二人で使う。ダウンロードは1,500ウォンで、端末に保存すれば遊ぶ時間に応じた料金はかからない。KTFはその一か月前、クアルコムのソフトウェアBREWを搭載した携帯向けにアプリの店を開いていた。"
         },
         "zh-CN": {
-          "headline": "手机 Java 之外",
-          "article": "21 世纪初，高通向手机厂商和运营商推出 BREW，为 Java 之外提供了另一种选择。通过这套体系，含有原生代码的应用可以分发到兼容手机上，游戏也能利用设备自身的性能。平台后来扩展到 HTC Smart 等面向触控的产品。当时，两部外观相似的手机可能拥有截然不同的软件世界，各有各的游戏、版本和玩家社群，BREW 便是这样一个世界。"
+          "headline": "两个人，一部韩国手机",
+          "article": "2001年12月，韩国运营商 KTF 为《Mobile Fortress》提供了两种玩法。单人模式用来练习，双人模式让两个人共用一部手机。下载花1500韩元。游戏存进手机以后，玩多久都不另计时收费。就在一个月前，KTF 刚为搭载高通 BREW 软件的手机开设了应用商店。"
         }
-      }
+      },
+      "sourceLabels": [
+        "아이뉴스24 · KTF, ‘모바일 포트리스 게임’ 제공 · 2001-12-09",
+        "아이뉴스24 · KTF, 9일부터 브루 상용서비스 · 2001-11-08",
+        "Qualcomm · Qualcomm Opens Up CDMA Market to Leading Software Developers · 2001-01-30",
+        "전자신문 · 〈모바일 비즈 콘퍼런스 2002〉Tech트랙-브루와 멀티팩 · 2002-03-20",
+        "Qualcomm · KTF Renews Commitment to Qualcomm’s BREW Solution by Extending Contract to Offer BREW-Based Services in South Korea · 2003-05-21",
+        "Kakao · 다음, KTF와 제휴해 무선게임 강화 · 2004-01-06",
+        "Qualcomm · Qualcomm Congratulates Verizon Wireless on the Launch of Get It Now · 2002-09-23",
+        "US SEC · Form 10-K for the year ended December 31, 2004 · 2005-03-30",
+        "Qualcomm · Market Launch of Brew Mobile Platform Open Operating System to Be Accompanied by Host of New OEM and Developer Support Benefits from Qualcomm · 2010-01-05",
+        "ePrice 比價王 · [新品] HTC Smart 搭中華電 單機價 7,900 · 2010-04-02",
+        "ePrice 比價王 · HTC Smart 試玩：用新系統的大眾觸控機 · 2010-02-25",
+        "ManualLib · Your HTC Smart. User guide · 2010"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Mobile Fortress for two",
+          "KTF’s first phones and fees",
+          "Qualcomm invites developers",
+          "Inside Mobile Shop",
+          "November launch in Korea",
+          "Daum’s games from the web",
+          "BREW Shop becomes Get It Now",
+          "JAMDAT’s bowling revenue",
+          "A new Brew operating system",
+          "Taiwan launch and prize cars",
+          "HTC Smart’s silver menu key",
+          "HTC’s guide to buttons and Java"
+        ],
+        "ru": [
+          "Mobile Fortress на двоих",
+          "Первые аппараты и тарифы KTF",
+          "Qualcomm приглашает разработчиков",
+          "Как работал Mobile Shop",
+          "Ноябрьский запуск в Корее",
+          "Игры с сайта Daum",
+          "Из BREW Shop в Get It Now",
+          "Доходы JAMDAT от боулинга",
+          "Новая операционная система Brew",
+          "Продажи и розыгрыш машин на Тайване",
+          "Серебристая клавиша меню HTC Smart",
+          "Клавиши и Java в инструкции HTC"
+        ],
+        "es": [
+          "Mobile Fortress para dos",
+          "Primeros móviles y tarifas de KTF",
+          "Qualcomm invita a los desarrolladores",
+          "Cómo funcionaba Mobile Shop",
+          "Estreno en Corea en noviembre",
+          "Juegos desde la web de Daum",
+          "De BREW Shop a Get It Now",
+          "Ingresos de JAMDAT por los bolos",
+          "El nuevo sistema operativo Brew",
+          "Estreno y sorteo de coches en Taiwán",
+          "La tecla plateada del HTC Smart",
+          "Teclas y Java en el manual de HTC"
+        ],
+        "pt-BR": [
+          "Mobile Fortress a dois",
+          "Primeiros aparelhos e tarifas da KTF",
+          "Qualcomm convida os desenvolvedores",
+          "Como funcionava o Mobile Shop",
+          "Estreia em novembro na Coreia",
+          "Jogos pelo site Daum",
+          "De BREW Shop a Get It Now",
+          "Receita da JAMDAT com o boliche",
+          "O novo sistema operacional Brew",
+          "Estreia e sorteio de carros em Taiwan",
+          "A tecla prateada do HTC Smart",
+          "Teclas e Java no manual da HTC"
+        ],
+        "fr": [
+          "Mobile Fortress à deux",
+          "Premiers téléphones et tarifs de KTF",
+          "Qualcomm fait appel aux développeurs",
+          "Le fonctionnement de Mobile Shop",
+          "Lancement en Corée en novembre",
+          "Les jeux du site Daum",
+          "De BREW Shop à Get It Now",
+          "Recettes du bowling de JAMDAT",
+          "Le nouveau système d’exploitation Brew",
+          "Lancement et voitures à gagner à Taïwan",
+          "La touche argentée du HTC Smart",
+          "Touches et Java dans le guide HTC"
+        ],
+        "de": [
+          "Mobile Fortress zu zweit",
+          "Erste KTF-Handys und Preise",
+          "Qualcomm lädt Entwickler ein",
+          "So funktionierte der Mobile Shop",
+          "Start in Korea im November",
+          "Spiele von der Daum-Website",
+          "Aus BREW Shop wird Get It Now",
+          "JAMDATs Bowling-Umsatz",
+          "Das neue Betriebssystem Brew",
+          "Marktstart und Autoverlosung in Taiwan",
+          "Die silberne Menütaste des HTC Smart",
+          "Tasten und Java im HTC-Handbuch"
+        ],
+        "ja": [
+          "2人で遊ぶモバイル・ポトリス",
+          "KTFの初期端末と料金",
+          "クアルコムの開発者募集",
+          "モバイルショップの仕組み",
+          "韓国での11月のサービス開始",
+          "Daumのウェブからゲームを選ぶ",
+          "BREW ShopからGet It Nowへ",
+          "JAMDATのボウリング収入",
+          "新OSのBrew MP",
+          "台湾での発売と車の抽選",
+          "HTC Smartの銀色のメニューキー",
+          "HTCの説明書にあるキーとJava"
+        ],
+        "zh-CN": [
+          "两个人玩的 Mobile Fortress",
+          "KTF 首批手机与资费",
+          "高通邀请开发者",
+          "Mobile Shop 的运作方式",
+          "韩国十一月上线",
+          "在 Daum 网页上选游戏",
+          "BREW Shop 更名为 Get It Now",
+          "JAMDAT 的保龄球收入",
+          "新的 Brew 操作系统",
+          "台湾上市与汽车抽奖",
+          "HTC Smart 的银色菜单键",
+          "HTC 手册中的按键与 Java"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3
+        ],
+        "facts": [
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The shop behind an icon",
+              "paragraphs": [
+                "In January 2001 Qualcomm invited outside developers to write applications for phones built around its chips. It called the software that ran them Binary Runtime Environment for Wireless, or BREW. A programmer could write a game in C or C++ and have the processor run the resulting code directly.",
+                "KTF put its own menus on top. It tried the service with 5,000 people before launching Magic n Multipack in South Korea in November 2001. The first customers had a choice of about sixty applications and just two phones in shops, Samsung’s SPH-X2700 and LG’s CX-300KB."
+              ]
+            },
+            "ru": {
+              "heading": "Что скрывалось за значком магазина",
+              "paragraphs": [
+                "В январе 2001 года Qualcomm пригласила сторонних разработчиков писать приложения для телефонов на её микросхемах. Среду для запуска программ назвали Binary Runtime Environment for Wireless, сокращённо BREW. Разработчик мог написать игру на языке C или C++, а полученный после компиляции код исполнял сам процессор телефона.",
+                "Меню для этой системы южнокорейский оператор KTF сделал своё. Прежде чем открыть в ноябре 2001 года службу Magic n Multipack, он опробовал её с пятью тысячами участников. У первых покупателей на выбор было около шестидесяти приложений и всего две модели телефонов в продаже, Samsung SPH-X2700 и LG CX-300KB."
+              ]
+            },
+            "es": {
+              "heading": "La tienda detrás de un icono",
+              "paragraphs": [
+                "En enero de 2001 Qualcomm invitó a desarrolladores externos a crear aplicaciones para teléfonos con sus chips. Llamó al entorno de ejecución Binary Runtime Environment for Wireless, abreviado BREW. Un programador podía escribir un juego en C o C++ y el procesador del teléfono ejecutaba directamente el código resultante de la compilación.",
+                "KTF añadió sus propios menús. Probó el servicio con 5000 personas antes de lanzar Magic n Multipack en Corea del Sur en noviembre de 2001. Los primeros clientes podían elegir entre unas sesenta aplicaciones y solo dos modelos de teléfono a la venta, el Samsung SPH-X2700 y el LG CX-300KB."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A loja por trás de um ícone",
+              "paragraphs": [
+                "Em janeiro de 2001, a Qualcomm convidou desenvolvedores de fora da empresa a criar aplicativos para celulares com seus chips. Deu ao ambiente de execução o nome Binary Runtime Environment for Wireless, ou BREW. Um programador podia escrever um jogo em C ou C++ e o processador do celular executava diretamente o código resultante da compilação.",
+                "A KTF acrescentou menus próprios. Testou o serviço com 5 mil pessoas antes de lançar o Magic n Multipack na Coreia do Sul, em novembro de 2001. Os primeiros clientes tinham cerca de sessenta aplicativos à escolha e só dois modelos de celular nas lojas, o Samsung SPH-X2700 e o LG CX-300KB."
+              ]
+            },
+            "fr": {
+              "heading": "Une boutique derrière une icône",
+              "paragraphs": [
+                "En janvier 2001, Qualcomm invite des développeurs extérieurs à créer des applications pour les téléphones équipés de ses puces. L’environnement qui les fait tourner s’appelle Binary Runtime Environment for Wireless, en abrégé BREW. On peut écrire un jeu en C ou en C++ et faire exécuter le code obtenu après compilation directement par le processeur du téléphone.",
+                "KTF y ajoute ses propres menus et fait essayer le service à 5 000 personnes avant de lancer Magic n Multipack en Corée du Sud en novembre 2001. Les premiers clients ont le choix entre une soixantaine d’applications et seulement deux modèles de téléphones en magasin, le Samsung SPH-X2700 et le LG CX-300KB."
+              ]
+            },
+            "de": {
+              "heading": "Ein Laden hinter einem Symbol",
+              "paragraphs": [
+                "Im Januar 2001 lud Qualcomm externe Entwickler ein, Anwendungen für Handys mit seinen Chips zu schreiben. Die Laufzeitumgebung nannte das Unternehmen Binary Runtime Environment for Wireless, kurz BREW. Ein Entwickler konnte ein Spiel in C oder C++ schreiben. Den beim Kompilieren erzeugten Code führte der Prozessor des Handys direkt aus.",
+                "KTF fügte eigene Menüs hinzu. Vor dem Start von Magic n Multipack in Südkorea im November 2001 erprobte der Anbieter den Dienst mit 5.000 Personen. Die ersten Kunden hatten die Wahl zwischen rund sechzig Anwendungen und gerade einmal zwei Handymodellen im Handel, dem Samsung SPH-X2700 und dem LG CX-300KB."
+              ]
+            },
+            "ja": {
+              "heading": "アイコンの向こうの店",
+              "paragraphs": [
+                "2001年1月、クアルコムは自社のチップを使う携帯向けのアプリ開発に社外のプログラマーを招いた。アプリを動かす仕組みの名はBinary Runtime Environment for Wireless、略してBREW。CやC++でゲームを書き、コンパイルしてできたコードを携帯のプロセッサーが直接実行できた。",
+                "KTFはそこに独自のメニューを加えた。5,000人が参加した試験を経て、2001年11月に韓国でMagic n Multipackを開始。最初の利用者が選べたアプリは約60本、店頭に並んだ対応機はサムスンSPH-X2700とLG CX-300KBの2機種だけだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "图标背后的商店",
+              "paragraphs": [
+                "2001年1月，高通邀请外部开发者为采用自家芯片的手机编写应用。高通给运行这些程序的环境取名 Binary Runtime Environment for Wireless，简称 BREW。开发者可以用 C 或 C++ 写游戏，编译后的代码由手机处理器直接执行。",
+                "KTF 在上面加了自己的菜单。经过5000人试用，Magic n Multipack 于2001年11月在韩国正式推出。第一批顾客有约六十款应用可选，店里能买到的配套手机却只有两款，三星 SPH-X2700 和 LG CX-300KB。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              4
+            ],
+            [
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Choosing a game away from the phone",
+              "paragraphs": [
+                "To find Mobile Fortress, players opened Mobile Shop and chose KTF’s recommended games. The phone connected to KTF’s server, fetched the program and kept a copy to play offline.",
+                "By January 2004 customers could also look for a game on a computer. The Korean web portal Daum offered around fifty titles, including games about making sushi and stacking coins. Its site explained how each one worked. Pick a game on the web and the download went to the phone."
+              ]
+            },
+            "ru": {
+              "heading": "Как выбрать игру без телефона",
+              "paragraphs": [
+                "Чтобы найти Mobile Fortress, нужно было открыть на телефоне магазин Mobile Shop и выбрать раздел рекомендованных игр KTF. Аппарат связывался с сервером оператора, загружал программу и сохранял её в памяти. Теперь можно было играть без подключения к сети.",
+                "В январе 2004 года выбрать игру можно было уже за компьютером. Корейский интернет-портал Daum предложил около полусотни игр. В одной предстояло готовить суши, в другой строить башенку из монет. На сайте объясняли, как устроена каждая игра. Выбираешь на веб-странице, а загрузка идёт на телефон."
+              ]
+            },
+            "es": {
+              "heading": "Elegir un juego lejos del teléfono",
+              "paragraphs": [
+                "Para encontrar Mobile Fortress había que abrir Mobile Shop y elegir la sección de juegos recomendados de KTF. El móvil se conectaba al servidor de la operadora, descargaba el programa y guardaba una copia para jugar sin conexión.",
+                "En enero de 2004 ya se podía buscar un juego desde el ordenador. El portal coreano Daum ofrecía unos cincuenta títulos. En uno se preparaba sushi y en otro se apilaban monedas. La página explicaba cómo se jugaba a cada uno. Se elegía en la web y la descarga llegaba al teléfono."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Escolher o jogo longe do celular",
+              "paragraphs": [
+                "Para achar Mobile Fortress, bastava abrir o Mobile Shop e escolher os jogos recomendados pela KTF. O aparelho se conectava ao servidor da operadora, baixava o programa e guardava uma cópia para jogar sem conexão.",
+                "Em janeiro de 2004 já dava para procurar um jogo no computador. O portal coreano Daum oferecia uns cinquenta títulos. Em um deles o jogador preparava sushi e em outro empilhava moedas. O site explicava como jogar cada um. A escolha era feita na web e o jogo chegava ao celular."
+              ]
+            },
+            "fr": {
+              "heading": "Choisir un jeu loin du téléphone",
+              "paragraphs": [
+                "Pour trouver Mobile Fortress, on ouvre Mobile Shop et on sélectionne les jeux recommandés par KTF. Le téléphone se connecte au serveur de l’opérateur, télécharge le programme et en conserve une copie pour jouer hors connexion.",
+                "En janvier 2004, on peut aussi chercher son jeu sur ordinateur. Le portail coréen Daum propose une cinquantaine de titres. Dans l’un, on prépare des sushis. Dans l’autre, on empile des pièces de monnaie. Le site explique comment jouer à chacun. On choisit sur le Web et le téléchargement arrive sur le téléphone."
+              ]
+            },
+            "de": {
+              "heading": "Ein Spiel am Computer aussuchen",
+              "paragraphs": [
+                "Um Mobile Fortress zu finden, öffnete man den Mobile Shop und wählte die Spielempfehlungen von KTF. Das Handy nahm Verbindung zum Server des Anbieters auf, lud das Programm herunter und speicherte eine Kopie zum Spielen ohne Netzverbindung.",
+                "Im Januar 2004 konnte man sich ein Spiel auch am Computer aussuchen. Das koreanische Webportal Daum bot rund fünfzig Titel an. In einem bereitete man Sushi zu, in einem anderen stapelte man Münzen. Die Website erklärte jeweils die Spielregeln. Man wählte im Web aus und der Download kam aufs Handy."
+              ]
+            },
+            "ja": {
+              "heading": "携帯を手にせずゲームを選ぶ",
+              "paragraphs": [
+                "『モバイル・ポトリス』を探すには、携帯でモバイルショップを開き、KTFのおすすめゲームを選ぶ。端末がKTFのサーバーに接続してプログラムを取り込み、通信なしで遊べるように保存した。",
+                "2004年1月にはパソコンでもゲームを探せるようになっていた。韓国のポータルサイトDaumが用意したのは、すしを握ったり硬貨を積み上げたりするゲームなど約50本。遊び方の解説を読み、ウェブで選ぶと、ダウンロード先は携帯だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "在电脑上挑手机游戏",
+              "paragraphs": [
+                "要找《Mobile Fortress》，玩家先在手机上打开 Mobile Shop，再选 KTF 推荐游戏。手机会连上运营商的服务器，下载程序，存在本机，离线也能玩。",
+                "到2004年1月，用户也能坐在电脑前挑游戏了。韩国门户网站 Daum 提供了约五十款游戏，有的让人做寿司，有的要把硬币一枚枚叠起来。网站上有每款游戏的玩法介绍。在网页上选好，游戏就下载到手机里。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7
+            ],
+            [
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Bowling on the phone bill",
+              "paragraphs": [
+                "In the United States, Verizon Wireless began offering BREW downloads nationwide in June 2002. In September customers who knew where to find BREW Shop saw a different name on the screen, Get It Now. The same system handled delivery and billing.",
+                "JAMDAT sold games there for a single payment or a monthly fee on the phone bill. Its bowling game became a favourite. The sequel let people bowl against one another in real time. In 2003 the bowling series across all platforms accounted for a quarter of JAMDAT’s revenue."
+              ]
+            },
+            "ru": {
+              "heading": "Боулинг в счёте за связь",
+              "paragraphs": [
+                "В США оператор Verizon Wireless в июне 2002 года открыл загрузку приложений BREW по всей стране. В сентябре абоненты увидели на экране знакомого магазина BREW Shop новое название Get It Now. Одна и та же система отвечала за доставку программ и расчёты с покупателями.",
+                "Компания JAMDAT продавала здесь игры за разовый или ежемесячный платёж, который попадал в счёт за телефон. Хитом стал боулинг. В продолжении можно было соревноваться друг с другом в реальном времени. В 2003 году серия игр в боулинг на всех платформах принесла JAMDAT четверть выручки."
+              ]
+            },
+            "es": {
+              "heading": "Una partida de bolos en la factura",
+              "paragraphs": [
+                "En Estados Unidos, Verizon Wireless empezó a ofrecer descargas de BREW en todo el país en junio de 2002. En septiembre, donde antes aparecía BREW Shop, sus clientes vieron un nuevo nombre, Get It Now. El mismo sistema se encargaba de distribuir las aplicaciones y facturarlas.",
+                "JAMDAT vendía allí juegos con un pago único o una cuota mensual en la factura telefónica. Su juego de bolos se convirtió en uno de los favoritos. La secuela permitía competir en tiempo real. En 2003 la serie de bolos, sumadas todas las plataformas, aportó una cuarta parte de los ingresos de JAMDAT."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Boliche na conta de telefone",
+              "paragraphs": [
+                "Nos Estados Unidos, em junho de 2002, a Verizon Wireless começou a oferecer downloads de BREW em todo o país. Em setembro os clientes encontraram um novo nome na tela onde antes aparecia BREW Shop, Get It Now. O mesmo sistema cuidava da entrega e da cobrança.",
+                "A JAMDAT vendia jogos ali por um pagamento único ou uma mensalidade na conta do celular. Seu jogo de boliche virou um dos favoritos. A sequência permitia que os jogadores se enfrentassem em tempo real. Em 2003 a série de boliche, somadas todas as plataformas, respondeu por um quarto da receita da JAMDAT."
+              ]
+            },
+            "fr": {
+              "heading": "Du bowling sur la facture",
+              "paragraphs": [
+                "Aux États-Unis, Verizon Wireless ouvre les téléchargements BREW dans tout le pays en juin 2002. En septembre, les abonnés voient apparaître un nouveau nom à la place de BREW Shop sur leur écran, Get It Now. Le même système assure la distribution et la facturation.",
+                "JAMDAT y vend ses jeux avec un paiement unique ou un abonnement mensuel sur la facture de téléphone. Son jeu de bowling figure parmi les favoris. La suite permet de s’affronter en temps réel. En 2003, toutes plateformes confondues, la série de bowling représente un quart du chiffre d’affaires de JAMDAT."
+              ]
+            },
+            "de": {
+              "heading": "Bowling auf der Telefonrechnung",
+              "paragraphs": [
+                "In den USA bot Verizon Wireless ab Juni 2002 landesweit BREW-Downloads an. Im September stand dort, wo die Kunden bisher den BREW Shop fanden, ein anderer Name auf dem Display, Get It Now. Dasselbe System regelte Auslieferung und Abrechnung.",
+                "JAMDAT verkaufte dort Spiele gegen eine einmalige oder monatliche Gebühr auf der Telefonrechnung. Zu den beliebtesten Titeln gehörte das Bowlingspiel. Im Nachfolger konnte man in Echtzeit gegeneinander antreten. 2003 erwirtschaftete JAMDAT mit der Bowlingserie über alle Plattformen hinweg ein Viertel seines Umsatzes."
+              ]
+            },
+            "ja": {
+              "heading": "電話の請求書にボウリング代",
+              "paragraphs": [
+                "米国ではベライゾン・ワイヤレスが2002年6月に全米でBREWのダウンロードサービスを始めた。9月になると、画面のBREW Shopの位置にGet It Nowという新しい名前が現れた。配信も料金の請求も同じ仕組みが受け持った。",
+                "JAMDATはここでゲームを売り、買い切り代金か月額料金を電話代と一緒に請求した。人気を集めたのがボウリングゲームだ。続編ではリアルタイム対戦が可能になった。2003年には、全プラットフォームを合わせたボウリングシリーズの売り上げが同社の売上高の4分の1を占めた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "电话账单上的保龄球",
+              "paragraphs": [
+                "在美国，Verizon Wireless 于2002年6月向全美用户提供 BREW 下载服务。到了九月，顾客发现手机屏幕上原来写着 BREW Shop 的地方换了个名字，叫 Get It Now。分发应用和计费由同一套系统负责。",
+                "JAMDAT 在这里卖游戏，可以一次买断，也能按月付费，费用记在电话账单上。它的保龄球游戏颇受欢迎，续作还支持实时对战。2003年，保龄球系列在各平台的收入合计占 JAMDAT 营收的四分之一。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              9,
+              10
+            ],
+            [
+              11,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A back button that opens a menu",
+              "paragraphs": [
+                "By 2010 Qualcomm was promoting a whole operating system for affordable phones, Brew Mobile Platform. HTC used it in the Smart. In Taiwan, Chunghwa Telecom announced red, white and black versions at a suggested price of NT$7,900 without a contract.",
+                "Under the 2.8-inch touchscreen, a thin silver strip opened a menu of options. The large arrow below it took you back. Press that same arrow on the main home screen and a grid of applications appeared, nine at a time."
+              ]
+            },
+            "ru": {
+              "heading": "Кнопка «Назад» открывает меню",
+              "paragraphs": [
+                "К 2010 году Qualcomm предлагала уже целую операционную систему для недорогих телефонов, Brew Mobile Platform. На ней работал HTC Smart. На Тайване оператор Chunghwa Telecom объявил о выпуске красной, белой и чёрной моделей. Рекомендованная цена без контракта составляла 7900 новых тайваньских долларов.",
+                "Под сенсорным экраном диагональю 2,8 дюйма тянулась тонкая серебристая полоска. Нажмёшь на неё — откроется меню действий. Большая стрелка ниже возвращала на шаг назад. Если же нажать её на главном экране, появлялись значки приложений, по девять на странице."
+              ]
+            },
+            "es": {
+              "heading": "La tecla de retroceso que abría un menú",
+              "paragraphs": [
+                "En 2010 Qualcomm ya ofrecía un sistema operativo completo para móviles económicos, Brew Mobile Platform. HTC lo utilizó en el Smart. En Taiwán, Chunghwa Telecom anunció versiones en rojo, blanco y negro a un precio recomendado de 7900 dólares taiwaneses sin contrato.",
+                "Bajo la pantalla táctil de 2,8 pulgadas, una fina franja plateada abría un menú de opciones. La gran flecha de debajo servía para volver atrás. Al pulsar esa misma flecha en la pantalla principal aparecía una cuadrícula de aplicaciones, de nueve en nueve."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O botão de voltar que abria um menu",
+              "paragraphs": [
+                "Em 2010, a Qualcomm já oferecia um sistema operacional completo para aparelhos baratos, o Brew Mobile Platform. A HTC o adotou no Smart. Em Taiwan, a Chunghwa Telecom anunciou versões em vermelho, branco e preto com preço sugerido de 7.900 dólares taiwaneses sem contrato.",
+                "Sob a tela de toque de 2,8 polegadas, uma faixa prateada e fina abria um menu de opções. A seta grande logo abaixo servia para voltar. Ao apertar essa mesma seta na tela inicial principal, aparecia uma grade de aplicativos, nove por página."
+              ]
+            },
+            "fr": {
+              "heading": "Une touche de retour qui ouvre un menu",
+              "paragraphs": [
+                "En 2010, Qualcomm propose un système d’exploitation complet pour téléphones abordables, Brew Mobile Platform. HTC l’adopte pour son Smart. À Taïwan, Chunghwa Telecom annonce des modèles rouge, blanc et noir au prix conseillé de 7 900 dollars taïwanais sans abonnement.",
+                "Sous l’écran tactile de 2,8 pouces, une fine barre argentée donne accès à un menu d’options. La grande flèche en dessous permet de revenir en arrière. Sur l’écran d’accueil principal, une pression sur cette même flèche fait apparaître une grille d’applications, neuf par page."
+              ]
+            },
+            "de": {
+              "heading": "Eine Zurücktaste öffnet das Menü",
+              "paragraphs": [
+                "2010 bot Qualcomm mit Brew Mobile Platform ein komplettes Betriebssystem für günstige Handys an. HTC setzte es im Smart ein. In Taiwan kündigte Chunghwa Telecom eine rote, eine weiße und eine schwarze Variante für empfohlene 7.900 Taiwan-Dollar ohne Vertrag an.",
+                "Unter dem 2,8-Zoll-Touchscreen öffnete ein Druck auf einen schmalen silbernen Streifen das Optionsmenü. Mit dem großen Pfeil darunter ging es einen Schritt zurück. Drückte man denselben Pfeil auf dem Hauptstartbildschirm, erschien eine Übersicht mit neun Anwendungen pro Seite."
+              ]
+            },
+            "ja": {
+              "heading": "メニューを開く戻るボタン",
+              "paragraphs": [
+                "2010年にはクアルコムは低価格機向けにBrew Mobile PlatformというOSを丸ごと用意していた。これを採用したのがHTC Smartだ。台湾の中華電信は赤、白、黒の3色を発表した。回線契約なしの推奨価格は7,900台湾ドルだった。",
+                "2.8インチのタッチパネルの下にある銀色の細い帯を押すと、オプションメニューが開く。その下の大きな矢印は一つ前に戻るボタンだ。ところがホームのメイン画面でこの矢印を押すと、アプリが1ページに9個ずつ並んで現れた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "按返回键打开菜单",
+              "paragraphs": [
+                "到了2010年，高通为平价手机推出了完整的操作系统 Brew Mobile Platform。宏达电的 HTC Smart 就用这套系统。在台湾，中华电信发布了红、白、黑三款，单机建议售价为7900元新台币。",
+                "2.8英寸触摸屏下面有一道细长的银色按键，按下就能打开选项菜单。再下面的大箭头用来返回上一步。可在主屏幕首页按下同一个箭头，出现的却是应用程序九宫格，每页九个。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              10,
+              12
+            ],
+            [
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A chance to win a different smart",
+              "paragraphs": [
+                "The Taiwanese phone came with three games. You could match pairs from memory, whack moles or toss rings. To add games, owners could install Java programs. At the Taiwanese launch, ePrice reported that users could not install third-party applications written directly for Brew MP.",
+                "Registering a new phone online brought a chance to win another smart. The Taiwanese promotion offered two smart fortwo cars in a prize draw for buyers who registered by 28 June."
+              ]
+            },
+            "ru": {
+              "heading": "Ещё один smart в придачу",
+              "paragraphs": [
+                "В тайваньском телефоне было три игры. Можно было по памяти искать пары, колотить кротов или набрасывать кольца. Пополнить коллекцию можно было играми на Java. Как выяснил на местной премьере корреспондент ePrice, установить стороннее приложение, написанное специально для Brew MP, пользователю было нельзя.",
+                "А зарегистрировав покупку на сайте до 28 июня, можно было выиграть ещё один smart. Среди покупателей телефона на Тайване разыгрывали два автомобиля smart fortwo."
+              ]
+            },
+            "es": {
+              "heading": "La oportunidad de ganar otro smart",
+              "paragraphs": [
+                "El modelo taiwanés incluía tres juegos. Había que recordar parejas, golpear topos o lanzar aros. Se podían añadir juegos en Java. En la presentación en Taiwán, ePrice informó de que el usuario no podía instalar aplicaciones de terceros escritas directamente para Brew MP.",
+                "Registrar la compra en Internet daba la oportunidad de ganar otro smart. La promoción taiwanesa sorteaba dos coches smart fortwo entre los compradores que se registraran hasta el 28 de junio."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma chance de ganhar outro smart",
+              "paragraphs": [
+                "O modelo taiwanês vinha com três jogos. Dava para combinar pares de memória, acertar toupeiras ou atirar argolas. Era possível acrescentar jogos em Java. No lançamento em Taiwan, o ePrice informou que o usuário não podia instalar aplicativos de terceiros escritos diretamente para o Brew MP.",
+                "Quem registrasse a compra na internet tinha a chance de ganhar outro smart. A promoção em Taiwan sorteava dois carros smart fortwo entre os compradores que se cadastrassem até 28 de junho."
+              ]
+            },
+            "fr": {
+              "heading": "Un autre smart à gagner",
+              "paragraphs": [
+                "Le modèle taïwanais propose trois jeux. On peut retrouver des paires de mémoire, taper sur des taupes ou lancer des anneaux. Pour étoffer sa collection, on peut installer des jeux Java. Lors du lancement à Taïwan, ePrice précise que l’utilisateur ne peut pas installer d’applications tierces écrites directement pour Brew MP.",
+                "En enregistrant son achat sur Internet, on peut gagner un autre smart. La campagne taïwanaise met en jeu deux voitures smart fortwo par tirage au sort parmi les acheteurs inscrits au plus tard le 28 juin."
+              ]
+            },
+            "de": {
+              "heading": "Die Chance auf einen zweiten smart",
+              "paragraphs": [
+                "Auf dem taiwanischen Modell waren drei Spiele installiert. Man konnte sich Paare merken, Maulwürfe treffen oder Ringe werfen. Weitere Spiele ließen sich in Java installieren. Zur Vorstellung in Taiwan berichtete ePrice, dass Nutzer keine eigens für Brew MP geschriebenen Anwendungen von Drittanbietern installieren konnten.",
+                "Wer seinen Kauf online registrierte, konnte noch einen smart gewinnen. In Taiwan wurden unter den Käufern, die sich bis zum 28. Juni anmeldeten, zwei Autos vom Typ smart fortwo verlost."
+              ]
+            },
+            "ja": {
+              "heading": "もう一台のsmartが当たる",
+              "paragraphs": [
+                "台湾向けには神経衰弱、もぐらたたき、輪投げの3本が入っていた。自分で増やせるのはJavaのゲーム。現地発表会を取材したePriceによれば、Brew MP向けに直接書かれた他社製アプリを利用者がインストールすることはできなかった。",
+                "購入情報をウェブで登録すると、もう一台のsmartが当たるチャンスがあった。台湾で6月28日までに登録した購入者への抽選賞品は、自動車のsmart fortwoが2台だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "再抽一辆 smart",
+              "paragraphs": [
+                "台湾版手机内置了三款游戏，分别是记忆配对、打地鼠和套圈圈。想添新游戏，可以安装 Java 程序。据 ePrice 在台湾发布会上的报道，用户无法自行安装第三方为 Brew MP 编写的原生应用。",
+                "买了手机再上网登记，还有机会赢得另一部 smart。台湾这场活动以6月28日为登记截止日，抽奖送出的是两辆 smart fortwo 汽车。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "blackberry",
@@ -6897,55 +7403,554 @@
     },
     {
       "id": "exen",
-      "device": "In-Fusio ExEn",
-      "year": "2000s",
-      "maker": "In-Fusio",
+      "device": "Sagem myX-6",
+      "year": "2003",
+      "maker": "Sagem",
       "country": "FR",
       "image": "design-concepts/platform-stickers/exen.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://github.com/zdiemer/exen-reloaded",
+        "https://cosconor.fr/GSM/Divers/Mobiles%20Magazine/2002/Numero%2056.pdf#page=28",
+        "https://cosconor.fr/GSM/Divers/Mobiles%20Magazine/2003/Numero%2058.pdf#page=52",
+        "https://www.lightreading.com/business-management/panasonic-plays-with-in-fusio",
+        "https://norecess464.com/articles/interview-jvtek/index.html",
         "https://wakkatobakka.github.io/exen-game-archive/history/index.html",
-        "https://wakkatobakka.github.io/exen-game-archive/"
+        "https://www.01net.com/astuces/offrez-de-vrais-jeux-a-votre-mobile-226203.html",
+        "https://www.presseportal.ch/fr/pm/100004308/100462342",
+        "https://www.lesmobiles.com/test/sagem-myx-6",
+        "https://www.20minutes.fr/high-tech/21978-20031203-high-tech-le-multimedia-en-pack",
+        "https://gsmonline.pl/artykuly/sagem-my-x6-test-recenzja",
+        "https://wakkatobakka.github.io/exen-game-archive/games/crash-bandicoot/index.html"
       ],
       "specs": {
-        "software": "ExEn V2",
-        "input": "Keypad"
+        "software": "In-Fusio ExEn",
+        "display": "128 × 160 px",
+        "input": "Phone keypad"
       },
       "copy": {
         "ru": {
-          "headline": "Crash Bandicoot в мобильнике",
-          "article": "Французская In-Fusio встраивала ExEn в совместимые телефоны: игры можно было загрузить и запускать без постоянного подключения к сети. В 2002 году в Европе появился Panasonic GD67 со вторым поколением движка. Тогда же студия Kaolink превратила Crash Bandicoot в небольшой двухмерный платформер для ExEn. Позднее на платформу пришли Лара Крофт, Worms и другие знакомые персонажи. Это были самостоятельные мобильные интерпретации известных игр, а не просто уменьшенные копии консольных оригиналов."
+          "headline": "Прыжок по диагонали одной кнопкой",
+          "article": "На телефоне Panasonic GD87 Арно Виссару с трудом давались прыжки по диагонали в Crash Bandicoot. Французский обозреватель перешёл с центральной клавиши на цифровые. За несколько недель до этого разработчики из студии Kaolink объяснили, в чём сложность. В телефонной версии игра должна была обходиться одной нажатой клавишей за раз. В декабре 2002 года французский оператор SFR предложил её абонентам на платформе ExEn, разработанной компанией In-Fusio в Бордо."
         },
         "en": {
-          "headline": "Crash Bandicoot on a phone",
-          "article": "French company In-Fusio built ExEn into compatible handsets so players could download games and run them locally. Panasonic's GD67 arrived in Europe in 2002 with the second generation of the engine. That same year, Kaolink adapted Crash Bandicoot into a small two-dimensional platform game for ExEn. Studios later brought Lara Croft, Worms and other familiar characters to the format. These were bespoke mobile interpretations, rather than simply console games squeezed unchanged onto a tiny screen."
+          "headline": "A diagonal jump with one key",
+          "article": "On a Panasonic GD87, Arnaud Wissart struggled with diagonal jumps in Crash Bandicoot. The French reviewer switched from the central pad to the number keys. The team at Kaolink had explained the difficulty a few weeks earlier. Their phone game had to work with one key at a time. In December 2002 French operator SFR offered the game on ExEn, a system developed in Bordeaux by In-Fusio."
         },
         "fr": {
-          "headline": "Crash Bandicoot sur téléphone",
-          "article": "La société française In-Fusio a intégré ExEn dans des téléphones portables compatibles afin que les joueurs puissent télécharger des jeux et les exécuter localement. La GD67 de Panasonic est arrivée en Europe en 2002 avec la deuxième génération du moteur. La même année, Kaolink a adapté Crash Bandicoot en un petit jeu de plateforme en deux dimensions pour ExEn. Les studios ont ensuite apporté Lara Croft, Worms et d'autres personnages familiers au format."
+          "headline": "Sauter en diagonale avec une seule touche",
+          "article": "Sur un Panasonic GD87, Arnaud Wissart peine à faire sauter Crash Bandicoot en diagonale. Le journaliste français abandonne le pavé central pour les touches numériques. Quelques semaines plus tôt, l’équipe de Kaolink avait expliqué la difficulté. Sur le téléphone, il fallait pouvoir jouer en n’appuyant que sur une touche à la fois. En décembre 2002, SFR propose le jeu sur ExEn, une plateforme développée à Bordeaux par In-Fusio."
         },
         "es": {
-          "headline": "Crash Bandicoot en el móvil",
-          "article": "La compañía francesa In-Fusio incorporó ExEn en teléfonos compatibles para que los jugadores pudieran descargar juegos y ejecutarlos localmente. La GD67 de Panasonic llegó a Europa en 2002 con la segunda generación del motor. Ese mismo año, Kaolink adaptó Crash Bandicoot en un pequeño juego de plataformas bidimensional para ExEn. Los estudios más tarde trajeron a Lara Croft, Worms y otros personajes conocidos al formato. Estas fueron interpretaciones móviles a medida, en lugar de simplemente juegos de consola apretados sin cambios en una pequeña pantalla."
+          "headline": "Un salto diagonal con una sola tecla",
+          "article": "A Arnaud Wissart le costaba dar saltos en diagonal en Crash Bandicoot con un Panasonic GD87. El crítico francés dejó el mando central y pasó a las teclas numéricas. Unas semanas antes, el equipo de Kaolink había explicado la dificultad. El juego debía funcionar pulsando una sola tecla a la vez. En diciembre de 2002 la operadora francesa SFR lo ofreció en ExEn, un sistema desarrollado en Burdeos por In-Fusio."
         },
         "pt-BR": {
-          "headline": "Crash Bandicoot no celular",
-          "article": "O GD67 da Panasonic chegou à Europa em 2002 com a segunda geração do motor. Nesse mesmo ano, a Kaolink adaptou Crash Bandicoot em um pequeno jogo de plataforma bidimensional para o ExEn. Estudos mais tarde trouxeram Lara Croft, Worms e outros personagens familiares para o formato. Essas foram interpretações móveis sob medida, ao invés de simplesmente jogos de console pressionados sem alterações em uma tela minúscula."
+          "headline": "Um salto na diagonal com uma tecla só",
+          "article": "Arnaud Wissart teve dificuldade para saltar na diagonal em Crash Bandicoot no Panasonic GD87. O crítico francês trocou o direcional central pelas teclas numéricas. Semanas antes, a equipe da Kaolink havia explicado o desafio. Era preciso jogar no celular apertando uma única tecla por vez. Em dezembro de 2002 a operadora francesa SFR ofereceu o jogo no ExEn, sistema desenvolvido em Bordeaux pela In-Fusio."
         },
         "de": {
-          "headline": "Crash Bandicoot auf dem Handy",
-          "article": "Das französische Unternehmen In-Fusio baute ExEn in kompatible Handys ein, damit Spieler Spiele herunterladen und lokal ausführen konnten. Panasonics GD67 kam 2002 mit der zweiten Generation der Engine in Europa an. Im selben Jahr adaptierte Kaolink Crash Bandicoot zu einem kleinen zweidimensionalen Plattformspiel für ExEn. Studios brachten später Lara Croft, Worms und andere bekannte Charaktere in das Format. Dies waren maßgeschneiderte mobile Interpretationen, anstatt einfach Konsolenspiele, die unverändert auf einen winzigen Bildschirm gedrückt wurden."
+          "headline": "Mit einer Taste schräg springen",
+          "article": "Auf dem Panasonic GD87 tat sich Arnaud Wissart in Crash Bandicoot schwer mit den Sprüngen in die Diagonale. Der französische Tester wechselte vom zentralen Steuerkreuz zu den Zifferntasten. Das Team von Kaolink hatte die Schwierigkeit wenige Wochen zuvor beschrieben. Auf dem Handy durfte man immer nur eine Taste auf einmal drücken. Im Dezember 2002 bot der französische Mobilfunkanbieter SFR das Spiel für ExEn an, eine Entwicklung von In-Fusio aus Bordeaux."
         },
         "ja": {
-          "headline": "携帯電話で遊ぶクラッシュ・バンディクー",
-          "article": "フランスの In-Fusio 社は ExEn を互換ハンドセットに組み込み、プレイヤーがゲームをダウンロードしてローカルで実行できるようにした。 パナソニックの GD67 は 2002 年にエンジンの第二世代と共にヨーロッパに到着した。 同じ年に Kaolink は Crash Bandicoot を ExEn 用の小さな二次元プラットフォームゲームに変換した。 スタジオは後に Lara Croft、Worms などの知られざるキャラクターをフォーマットに加えた。これらは小さなスクリーンに変更なしに圧縮されたコンソールゲームではなく、モバイルに特化した解釈であった。"
+          "headline": "キー一つで斜めにジャンプ",
+          "article": "パナソニックGD87で『クラッシュ・バンディクー』を試したフランスの記者アルノー・ウィサールは、斜めに跳ぶのに苦労して、中央の方向キーから数字キーに切り替えた。その難しさを、数週間前に開発元のカオリンクが語っている。携帯では一度に一つのキーしか押せない。2002年12月、フランスの通信会社SFRはボルドーのインフュジオが開発したExEn向けにこのゲームを配信した。"
         },
         "zh-CN": {
-          "headline": "手机上的《古惑狼》",
-          "article": "法国 In-Fusio 公司将 ExEn 嵌入到兼容手机中,玩家可以下载游戏并在本地运行。 2002 年,松下的 GD67 在欧洲推出了第二代引擎。 同年,Kaolink 将 Crash Bandicoot 改编成 ExEn 的小型二维平台游戏,后来,工作室将 Lara Croft、Worms 和其他熟悉的角色引入了 ExEn 格式。"
+          "headline": "一个按键怎么斜着跳？",
+          "article": "法国记者阿尔诺·维萨尔在松下 GD87 上试玩《古惑狼》，发现斜跳很费劲，索性放弃中间的方向键，改用数字键。几周前，开发商 Kaolink 已经道出了难处。手机上的游戏得让人一次只按一个键就能玩。2002年12月，法国运营商 SFR 在 ExEn 平台推出了这款游戏。ExEn 出自波尔多的 In-Fusio 公司。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Mobiles Magazine · Dis Mobiles magazine, comment fait-on un jeu ? · 2002-12",
+        "Mobiles Magazine · Crash Bandicoot d’In-Fusio. Suivez le coyote ! · 2003-02",
+        "Light Reading · Panasonic Plays With In-Fusio · 2002-09-12",
+        "NoRecess464 · The long conversation with Dr JVtek · 2024-08-07",
+        "ExEn Archive · Making games for ExEn",
+        "01net · Offrez de vrais jeux à votre mobile · 2003-12-11",
+        "Presseportal · SAGEM myX-6: Un téléphone mobile multimédia tri-bande avec caméra numérique intégrée de haute qualité et écran TFT 65'000 couleurs · 2003-04-28",
+        "LesMobiles · Test : Sagem myX-6 · 2003-06-27",
+        "20 Minutes · Le multimédia en pack · 2003-12-03",
+        "GSMONLINE.PL · Test Sagem my-X6 · 2003-06-06",
+        "ExEn Archive · Crash Bandicoot"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Kaolink’s plans for Crash",
+          "Wissart’s Panasonic GD87 test",
+          "What ExEn did on a phone",
+          "NoRecess remembers Bordeaux",
+          "Arnaud Storq’s early work",
+          "Recovering levels and paying Orange",
+          "Sagem presents the myX-6",
+          "The camera control and menu icons",
+          "Price with an Orange subscription",
+          "Games in the Polish test",
+          "Identifying the ExEn edition"
+        ],
+        "ru": [
+          "Планы уровней от Kaolink",
+          "Тест Виссара на Panasonic GD87",
+          "Что делала ExEn в телефоне",
+          "NoRecess вспоминает Бордо",
+          "Ранние работы Арно Сторка",
+          "Возврат уровней и тариф Orange",
+          "Sagem представляет myX-6",
+          "Управление камерой и значки меню",
+          "Цена с контрактом Orange",
+          "Игры в польском обзоре",
+          "Какая версия вышла для ExEn"
+        ],
+        "es": [
+          "Los planos de Crash de Kaolink",
+          "La prueba de Wissart en un Panasonic GD87",
+          "Cómo funcionaba ExEn en el móvil",
+          "NoRecess recuerda Burdeos",
+          "Primeros trabajos de Arnaud Storq",
+          "Recuperar niveles y pagar a Orange",
+          "Sagem presenta el myX-6",
+          "Mandos de la cámara e iconos del menú",
+          "Precio con contrato de Orange",
+          "Juegos de la prueba polaca",
+          "Identificación de la edición ExEn"
+        ],
+        "pt-BR": [
+          "Mapas de Crash da Kaolink",
+          "O teste de Wissart no Panasonic GD87",
+          "Como o ExEn funcionava no celular",
+          "NoRecess relembra Bordeaux",
+          "Primeiros trabalhos de Arnaud Storq",
+          "Recuperação de fases e tarifas da Orange",
+          "A Sagem apresenta o myX-6",
+          "Controles da câmera e ícones do menu",
+          "Preço com plano da Orange",
+          "Jogos no teste polonês",
+          "Identificação da edição para ExEn"
+        ],
+        "fr": [
+          "Les plans de Crash chez Kaolink",
+          "L’essai de Wissart sur Panasonic GD87",
+          "Le rôle d’ExEn dans le téléphone",
+          "NoRecess se souvient de Bordeaux",
+          "Les débuts d’Arnaud Storq",
+          "Récupérer ses niveaux et payer Orange",
+          "Sagem présente le myX-6",
+          "Commandes photo et icônes du menu",
+          "Prix avec abonnement Orange",
+          "Les jeux de l’essai polonais",
+          "Identification de la version ExEn"
+        ],
+        "de": [
+          "Kaolinks Entwürfe für Crash",
+          "Wissarts Test auf dem Panasonic GD87",
+          "Was ExEn auf dem Handy tat",
+          "NoRecess über seine Zeit in Bordeaux",
+          "Arnaud Storqs frühe Arbeiten",
+          "Level wiederherstellen und Orange-Tarife",
+          "Sagem stellt das myX-6 vor",
+          "Kamerasteuerung und Menüsymbole",
+          "Preis mit Orange-Vertrag",
+          "Spiele im polnischen Test",
+          "Zuordnung der ExEn-Fassung"
+        ],
+        "ja": [
+          "カオリンクのステージ設計図",
+          "ウィサールのGD87実機テスト",
+          "携帯でのExEnの役割",
+          "NoRecessが語るボルドー時代",
+          "アルノー・ストルクの初期作品",
+          "ステージの再取得とオランジュの料金",
+          "サジェムのmyX-6発表",
+          "カメラ操作とメニューアイコン",
+          "オランジュ契約時の価格",
+          "ポーランドのレビューに登場したゲーム",
+          "ExEn版の特定"
+        ],
+        "zh-CN": [
+          "Kaolink 的关卡设计图",
+          "维萨尔在松下 GD87 上的评测",
+          "ExEn 在手机上的作用",
+          "NoRecess 回忆在波尔多的日子",
+          "阿尔诺·斯托克的早期作品",
+          "恢复关卡与 Orange 资费",
+          "萨基姆发布 myX-6",
+          "相机操作与菜单图标",
+          "Orange 合约价",
+          "波兰评测中的游戏",
+          "辨认 ExEn 版本"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3,
+          11
+        ],
+        "facts": [
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              4,
+              5
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "An envelope that went to the top",
+              "paragraphs": [
+                "Around 2000 a young programmer in Toulon applied for a job at In-Fusio in Bordeaux. Arnaud Storq, known as NoRecess, slipped a CD of his demos and source code into the envelope with his résumé. As he heard later from the head of personnel, his application kept going to the top of the pile. Put it anywhere else and the others slid off.",
+                "Storq made a brick-breaking game and an adventure for tiny monochrome screens. He remembered an unusually large testing effort. A bug in a game could bring down the whole phone. Manufacturers built In-Fusio’s Execution Engine, ExEn for short, into their handsets. Once the player had downloaded a game, it could run without a continuous connection."
+              ]
+            },
+            "ru": {
+              "heading": "Конверт наверху стопки",
+              "paragraphs": [
+                "Около 2000 года молодой программист из Тулона решил устроиться в компанию In-Fusio в Бордо. Арно Сторк, известный под именем NoRecess, вложил в конверт с резюме компакт-диск со своими демопрограммами и исходным кодом. Как позже рассказал ему начальник отдела кадров, резюме всё время оказывалось наверху стопки. Стоило положить конверт ниже, как остальные с него съезжали.",
+                "Сторк делал для крошечных чёрно-белых экранов игру, где надо было разбивать кирпичи, и приключенческую игру. Ему запомнилось, сколько сил уходило на проверку. Ошибка в игре могла привести к зависанию всего телефона. В аппарат ещё на заводе встраивали разработанную In-Fusio среду исполнения программ Execution Engine, сокращённо ExEn. После загрузки игра могла работать без постоянной связи с сетью."
+              ]
+            },
+            "es": {
+              "heading": "El sobre que siempre quedaba arriba",
+              "paragraphs": [
+                "Hacia el año 2000, un joven programador de Tolón solicitó trabajo en In-Fusio, en Burdeos. Arnaud Storq, conocido como NoRecess, metió en el sobre con su currículum un CD con sus demos y su código fuente. Según le contó después el responsable de personal, su solicitud siempre acababa encima del montón. Si la ponían más abajo, los demás sobres resbalaban.",
+                "Storq hizo un juego de romper ladrillos y una aventura para diminutas pantallas monocromas. Se le quedó grabado el enorme esfuerzo dedicado a las pruebas. Un fallo en el juego podía bloquear todo el teléfono. Los fabricantes integraban en el aparato el motor de ejecución de In-Fusio, Execution Engine o ExEn. Una vez descargado el juego, se podía jugar sin conexión permanente."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O envelope que sempre ia parar no topo",
+              "paragraphs": [
+                "Por volta de 2000, um jovem programador de Toulon se candidatou a uma vaga na In-Fusio, em Bordeaux. Arnaud Storq, conhecido como NoRecess, colocou no envelope do currículo um CD com suas demonstrações e o código-fonte. Segundo lhe contou depois o chefe de pessoal, seu currículo sempre acabava no topo da pilha. Quando ficava mais embaixo, os outros envelopes escorregavam.",
+                "Storq fez um jogo de quebrar tijolos e uma aventura para telas minúsculas em preto e branco. Ele se lembrava do enorme esforço dedicado aos testes. Uma falha no jogo podia travar o celular inteiro. Os fabricantes instalavam no aparelho o mecanismo de execução da In-Fusio, o Execution Engine ou ExEn. Depois de baixar um jogo, dava para jogar sem ficar conectado à rede."
+              ]
+            },
+            "fr": {
+              "heading": "L’enveloppe en haut de la pile",
+              "paragraphs": [
+                "Vers 2000, un jeune programmeur de Toulon postule chez In-Fusio à Bordeaux. Arnaud Storq, alias NoRecess, glisse dans l’enveloppe de son CV un CD de ses démos avec leur code source. Le directeur des ressources humaines lui racontera plus tard que sa candidature revenait toujours en haut de la pile. Dès qu’on la mettait plus bas, les autres enveloppes glissaient.",
+                "Storq réalise un casse-briques et un jeu d’aventure pour de minuscules écrans monochromes. Il se souvient de l’ampleur des tests. Un bogue dans un jeu pouvait bloquer tout le téléphone. Les constructeurs intégraient le moteur d’exécution d’In-Fusio, Execution Engine ou ExEn, dans leurs appareils. Une fois le jeu téléchargé, on pouvait jouer sans rester connecté."
+              ]
+            },
+            "de": {
+              "heading": "Der Umschlag ganz oben",
+              "paragraphs": [
+                "Um das Jahr 2000 bewarb sich ein junger Programmierer aus Toulon bei In-Fusio in Bordeaux. Arnaud Storq, bekannt als NoRecess, steckte zu seinem Lebenslauf eine CD mit Demos und Quellcode in den Umschlag. Vom Personalchef erfuhr er später, warum seine Bewerbung immer ganz oben auf dem Stapel landete. Legte man sie weiter nach unten, rutschten die übrigen Umschläge herunter.",
+                "Storq entwickelte ein Spiel, in dem man Ziegelsteine zerschlagen musste, und ein Abenteuer für winzige Schwarzweißbildschirme. In Erinnerung blieb ihm der enorme Testaufwand. Ein Fehler im Spiel konnte das ganze Telefon lahmlegen. Die Hersteller bauten die Laufzeitumgebung von In-Fusio, die Execution Engine oder kurz ExEn, in ihre Handys ein. Nach dem Herunterladen lief das Spiel ohne ständige Netzverbindung."
+              ]
+            },
+            "ja": {
+              "heading": "いつも一番上に来る封筒",
+              "paragraphs": [
+                "2000年頃、トゥーロンに住む若いプログラマーがボルドーのインフュジオの求人に応募した。NoRecessことアルノー・ストルクは、履歴書と一緒に自作のデモとソースコードを収めたCDを封筒に入れた。後に人事部長から聞いた話では、彼の封筒はいつも応募書類の山の一番上に来た。下に置くと、ほかの封筒が滑り落ちてしまうのだ。",
+                "ストルクは小さな白黒画面向けにブロック崩しやアドベンチャーゲームを作った。記憶に残っているのはテストにかけた労力の大きさだ。ゲームのバグで携帯そのものが止まりかねなかった。インフュジオの実行環境、Execution Engineを略したExEnは、メーカーが携帯に組み込んでいた。ゲームは一度ダウンロードすれば、通信を続けなくても遊べた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "总在最上面的信封",
+              "paragraphs": [
+                "2000年前后，住在土伦的年轻程序员阿尔诺·斯托克向波尔多的 In-Fusio 投了份简历。他常用网名 NoRecess，寄简历时往信封里塞了一张光盘，里面有自己的演示作品和源代码。后来人事主管告诉他，他的简历总在那一摞的最上面。放在下面，别的信封就会滑下来。",
+                "斯托克给小小的黑白屏幕做过打砖块游戏和冒险游戏。让他印象深刻的是测试花的功夫。游戏里一个错误，就可能让整部手机死机。厂商把 In-Fusio 的执行引擎 Execution Engine，简称 ExEn，预装在手机里。游戏下载完，无须一直联网也能玩。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              11
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Three crystals on each level",
+              "paragraphs": [
+                "In July 2002 In-Fusio asked Kaolink to adapt the Game Boy Advance version of Crash Bandicoot. In an interview with Mobiles Magazine, Philippe Tesson, Jésus Martinez and Carole Faure estimated that the handheld gave them about 150 times as much space as the phone. The colour and monochrome versions took about three and a half months to make.",
+                "The magazine printed a hand-drawn plan of a level. Arrows traced the jumps over pits. In the finished game there were twenty levels with three crystals apiece, from the desert to volcanic terrain. In one race per world the scenery kept moving, forcing the player to keep up."
+              ]
+            },
+            "ru": {
+              "heading": "Три кристалла на каждом уровне",
+              "paragraphs": [
+                "В июле 2002 года In-Fusio предложила студии Kaolink приспособить для телефонов версию Crash Bandicoot с портативной приставки Game Boy Advance. В интервью журналу Mobiles Magazine Филипп Тессон, Хесус Мартинес и Кароль Фор прикинули, что места под игру у них было раз в 150 меньше, чем на приставке. На цветные и чёрно-белые версии ушло около трёх с половиной месяцев.",
+                "Журнал напечатал нарисованный от руки план уровня. Стрелки показывали, как перепрыгивать через ямы. В готовой игре было двадцать уровней, от пустыни до вулканов, и на каждом по три кристалла. В каждом мире встречалась гонка. Декорации всё время ехали вбок, и игроку приходилось поспевать за ними."
+              ]
+            },
+            "es": {
+              "heading": "Tres cristales por nivel",
+              "paragraphs": [
+                "En julio de 2002 In-Fusio encargó a Kaolink la adaptación para móviles de la versión de Crash Bandicoot para Game Boy Advance. En una entrevista con Mobiles Magazine, Philippe Tesson, Jésus Martinez y Carole Faure calcularon que disponían de unas 150 veces menos espacio que en la consola portátil. Preparar las versiones en color y en blanco y negro les llevó unos tres meses y medio.",
+                "La revista publicó el plano de un nivel dibujado a mano. Las flechas indicaban cómo saltar los fosos. El juego terminado tenía veinte niveles, del desierto a los volcanes, con tres cristales en cada uno. En cada mundo había una carrera en la que el escenario se desplazaba sin parar y el jugador tenía que seguirle el ritmo."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Três cristais por fase",
+              "paragraphs": [
+                "Em julho de 2002, a In-Fusio pediu à Kaolink que adaptasse para celular a versão de Crash Bandicoot para Game Boy Advance. Em entrevista à Mobiles Magazine, Philippe Tesson, Jésus Martinez e Carole Faure calcularam que tinham cerca de 150 vezes menos espaço que no portátil. Levaram uns três meses e meio para produzir as versões em cores e em preto e branco.",
+                "A revista publicou o mapa de uma fase desenhado à mão. Setas indicavam como saltar sobre os buracos. O jogo pronto tinha vinte fases, do deserto aos vulcões, com três cristais em cada uma. Em cada mundo havia uma corrida em que o cenário se deslocava sem parar e o jogador tinha de acompanhar o ritmo."
+              ]
+            },
+            "fr": {
+              "heading": "Trois cristaux par niveau",
+              "paragraphs": [
+                "En juillet 2002, In-Fusio demande à Kaolink d’adapter sur mobile la version Game Boy Advance de Crash Bandicoot. Interrogés par Mobiles Magazine, Philippe Tesson, Jésus Martinez et Carole Faure estiment disposer d’environ 150 fois moins de place que sur la console portable. La réalisation des versions en couleur et en noir et blanc leur prend près de trois mois et demi.",
+                "Le magazine publie le plan d’un niveau dessiné à la main. Des flèches indiquent les sauts à faire au-dessus des fosses. Le jeu terminé compte vingt niveaux, du désert aux volcans, avec trois cristaux à récupérer dans chacun. Chaque monde comprend une course où le décor défile sans interruption. Au joueur de suivre le rythme."
+              ]
+            },
+            "de": {
+              "heading": "Drei Kristalle pro Level",
+              "paragraphs": [
+                "Im Juli 2002 gab In-Fusio bei Kaolink eine Handyfassung von Crash Bandicoot in Auftrag. Als Vorlage diente das Spiel für den Game Boy Advance. Im Gespräch mit Mobiles Magazine schätzten Philippe Tesson, Jésus Martinez und Carole Faure den verfügbaren Platz auf etwa ein Hundertfünfzigstel des Speicherplatzes auf der Handheldkonsole. Für die Farb- und Schwarzweißfassungen brauchten sie rund dreieinhalb Monate.",
+                "Die Zeitschrift druckte den handgezeichneten Plan eines Levels ab. Pfeile markierten die Sprünge über die Gruben. Im fertigen Spiel gab es zwanzig Level mit je drei Kristallen, von der Wüste bis zur Vulkanlandschaft. In jeder Welt lief bei einem Rennen die Kulisse unaufhörlich weiter. Wer spielte, musste Schritt halten."
+              ]
+            },
+            "ja": {
+              "heading": "各ステージにクリスタルが三つ",
+              "paragraphs": [
+                "2002年7月、インフュジオはカオリンクに『クラッシュ・バンディクー』のゲームボーイアドバンス版を携帯向けに作り直すよう依頼した。『Mobiles Magazine』の取材に応じたフィリップ・テソン、ヘスス・マルティネス、キャロル・フォールによると、使える容量は携帯ゲーム機の約150分の1。カラー版と白黒版の制作には合わせて約3か月半かかった。",
+                "誌面には手描きのステージ設計図が載っている。穴を跳び越す軌道が矢印で描かれていた。完成したゲームは砂漠から火山地帯まで全20ステージ。各ステージにクリスタルが三つずつある。各ワールドに一度のレースでは、背景が横に流れ続け、置いていかれないように走ることになる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "每关三颗水晶",
+              "paragraphs": [
+                "2002年7月，In-Fusio 委托 Kaolink 把 Game Boy Advance 版《古惑狼》改编成手机游戏。菲利普·泰松、赫苏斯·马丁内斯和卡萝尔·福尔在接受《Mobiles Magazine》采访时估算，可用的存储空间只有掌机版的约一百五十分之一。做完彩色和黑白版本，总共花了约三个半月。",
+                "杂志刊出了一张手绘关卡图，箭头标明了跳过深坑的路线。成品从沙漠到火山区共有二十关，每关三颗水晶。每个世界都有一场竞速，场景不停地横向移动，玩家得赶紧跟上。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              2
+            ],
+            [
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The price of a score",
+              "paragraphs": [
+                "In Wissart’s test for the February 2003 issue, SFR charged €1.50 plus download time for the first two levels. Each further level took a text message. It took another to update the online scoreboard.",
+                "Later that year Valérie Quélier warned readers about the empty slots shown in the ExEn games menu. Put a new game in an occupied slot and the old score vanished. At least the Catalogue menu had a command called Récupérer, or Retrieve, for levels the player had already bought."
+              ]
+            },
+            "ru": {
+              "heading": "Сколько стоит рекорд",
+              "paragraphs": [
+                "В февральском номере за 2003 год Виссар привёл расценки SFR. За первые два уровня брали полтора евро плюс стоимость соединения на время загрузки. За каждый следующий полагалось отправить SMS. Ещё одно сообщение уходило на обновление сетевой таблицы рекордов.",
+                "В конце того же года Валери Келье предостерегла читателей, которые выбирали место для загрузки игры в меню ExEn. Если записать игру в занятую ячейку, прежний результат пропадёт. А вот уже купленные уровни можно было вернуть. Для этого в каталоге была команда Récupérer, «Восстановить»."
+              ]
+            },
+            "es": {
+              "heading": "El precio de un récord",
+              "paragraphs": [
+                "En su prueba para el número de febrero de 2003, Wissart detalló las tarifas de SFR. Los dos primeros niveles costaban 1,50 euros más el tiempo de conexión durante la descarga. Cada nivel adicional requería un SMS y hacía falta otro para actualizar la clasificación en línea.",
+                "A finales de ese año Valérie Quélier advertía a sus lectores de la importancia de elegir una casilla libre en el menú de juegos de ExEn. Si se guardaba el juego nuevo en una casilla ocupada, se perdía la puntuación anterior. Al menos en el menú Catalogue estaba la opción Récupérer, que permitía recuperar los niveles ya comprados."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O preço de um recorde",
+              "paragraphs": [
+                "Na análise publicada na edição de fevereiro de 2003, Wissart detalhou as tarifas da SFR. As duas primeiras fases custavam 1,50 euro mais o tempo de conexão para baixar o jogo. Cada fase adicional exigia um SMS. Para atualizar o placar on-line, ia mais uma mensagem.",
+                "No fim do ano, Valérie Quélier chamou a atenção dos leitores para os espaços livres no menu de jogos do ExEn. Se alguém gravasse um jogo novo numa posição ocupada, a pontuação anterior sumia. Pelo menos o menu Catalogue tinha a opção Récupérer, que permitia recuperar as fases já compradas."
+              ]
+            },
+            "fr": {
+              "heading": "Le prix d’un record",
+              "paragraphs": [
+                "Dans son essai du numéro de février 2003, Wissart détaille les tarifs de SFR. Les deux premiers niveaux coûtent 1,50 euro, plus le temps de connexion pour le téléchargement. Il faut envoyer un SMS par niveau supplémentaire et un autre pour mettre à jour le classement en ligne.",
+                "En fin d’année, Valérie Quélier attire l’attention de ses lecteurs sur les places libres dans le menu des jeux ExEn. Installer un jeu à un emplacement déjà occupé efface le score précédent. Heureusement, la commande Récupérer du menu Catalogue permet de retrouver les niveaux déjà achetés."
+              ]
+            },
+            "de": {
+              "heading": "Was ein Rekord kostete",
+              "paragraphs": [
+                "In seinem Test für die Februarausgabe 2003 nannte Wissart die Preise von SFR. Die ersten beiden Level kosteten 1,50 Euro zuzüglich der Verbindungszeit für den Download. Für jedes weitere Level war eine SMS fällig, für den Eintrag in die Online-Bestenliste noch eine.",
+                "Ende des Jahres riet Valérie Quélier ihren Lesern, auf die freien Plätze im ExEn-Spielemenü zu achten. Wer einen belegten Platz überschrieb, verlor seine bisherige Punktzahl. Immerhin konnte man im Menü Catalogue mit dem Befehl Récupérer bereits gekaufte Level wieder abrufen."
+              ]
+            },
+            "ja": {
+              "heading": "記録を載せる料金",
+              "paragraphs": [
+                "2003年2月号のレビューでウィサールが紹介したSFRの料金は、最初の2ステージが1.50ユーロにダウンロード中の通信料。次からは1ステージごとにSMSを1通送り、オンラインの得点表を更新するにはさらに1通送る仕組みだった。",
+                "その年の暮れ、バレリー・ケリエはExEnのゲームメニューで空き欄をよく確かめるよう読者に呼びかけた。使用中の欄に新しいゲームを入れると、それまでの得点が消えてしまう。購入済みのステージなら、CatalogueメニューのRécupérerという項目から再取得できた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "上一次榜要多少钱？",
+              "paragraphs": [
+                "维萨尔在2003年2月号的评测里列出了 SFR 的收费标准。头两关1.50欧元，下载期间的通信费另算。之后每多玩一关要发一条短信，更新一次网上排行榜还得再发一条。",
+                "当年年底，瓦莱丽·凯利耶提醒读者留意 ExEn 游戏菜单里的空位。把新游戏存进已经占用的位置，原来的得分就没了。好在买过的关卡还能找回来。打开 Catalogue 目录，选择 Récupérer，也就是「恢复」即可。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              7,
+              8,
+              9
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A camera with no shutter button on the side",
+              "paragraphs": [
+                "The Sagem myX-6 here bears the Orange logo. In December 2003 the newspaper 20 Minutes priced it at about €80 with a subscription in France. There were no keys on either side. On the right edge, the testers at LesMobiles found only an infrared port.",
+                "Open Photo and the central control took on two jobs. Up and down adjusted the zoom, left and right the brightness. The self-timer offered five, ten or fifteen seconds. A portrait taken with the 640 × 480 camera could be tinted sepia or attached to a contact so it appeared when that person called."
+              ]
+            },
+            "ru": {
+              "heading": "Камера без кнопки на боку",
+              "paragraphs": [
+                "На этом Sagem myX-6 виден логотип Orange. В декабре 2003 года газета 20 Minutes оценила его примерно в 80 евро при подключении к оператору во Франции. По бокам у телефона не было ни одной кнопки. Справа обозреватели LesMobiles нашли только инфракрасный порт.",
+                "В меню Photo у центральной клавиши появлялись две задачи. Нажатия вверх и вниз меняли масштаб, влево и вправо — яркость. Таймер давал фотографу пять, десять или пятнадцать секунд. Снятый камерой на 640 × 480 точек портрет можно было тонировать под сепию или прикрепить к записи в телефонной книге. Тогда при звонке на экране появлялось лицо знакомого."
+              ]
+            },
+            "es": {
+              "heading": "Una cámara sin botón lateral de disparo",
+              "paragraphs": [
+                "El Sagem myX-6 de la imagen lleva el logotipo de Orange. En diciembre de 2003, según el diario 20 Minutes, costaba en Francia unos 80 euros con contrato. No tenía teclas en los laterales. En el borde derecho, el equipo de LesMobiles solo encontró un puerto de infrarrojos.",
+                "Al abrir Photo, el mando central asumía dos funciones. Arriba y abajo ajustaban el zoom, izquierda y derecha el brillo. El temporizador daba a elegir entre cinco, diez y quince segundos. Un retrato tomado con la cámara de 640 × 480 píxeles se podía teñir de sepia o asociar a un contacto para verlo cuando llamara esa persona."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma câmera sem botão de disparo na lateral",
+              "paragraphs": [
+                "O Sagem myX-6 da foto traz o logotipo da Orange. Em dezembro de 2003, o jornal 20 Minutes informou que custava cerca de 80 euros na França com um plano da operadora. Não havia teclas nas laterais. À direita, a equipe do LesMobiles encontrou apenas uma porta de infravermelho.",
+                "Ao abrir Photo, o direcional central assumia duas funções. Para cima e para baixo, ajustava o zoom. Para os lados, o brilho. O temporizador dava cinco, dez ou quinze segundos de espera. Um retrato feito com a câmera de 640 × 480 pixels podia ganhar um tom sépia ou ser associado a um contato para aparecer na tela quando a pessoa ligasse."
+              ]
+            },
+            "fr": {
+              "heading": "Un appareil photo sans déclencheur latéral",
+              "paragraphs": [
+                "Le Sagem myX-6 présenté ici porte le logo d’Orange. En décembre 2003, le quotidien 20 Minutes le donne à environ 80 euros avec abonnement en France. Aucune touche sur les côtés. Sur la tranche droite, les testeurs de LesMobiles ne trouvent qu’un port infrarouge.",
+                "Dans le menu Photo, la commande centrale a deux fonctions. En haut et en bas, on règle le zoom. À gauche et à droite, la luminosité. Le retardateur laisse cinq, dix ou quinze secondes. Un portrait pris en 640 × 480 pixels peut être teinté de sépia ou associé à un contact pour s’afficher quand la personne appelle."
+              ]
+            },
+            "de": {
+              "heading": "Eine Kamera ohne seitlichen Auslöser",
+              "paragraphs": [
+                "Auf dem abgebildeten Sagem myX-6 ist das Logo von Orange zu sehen. Im Dezember 2003 gab die Tageszeitung 20 Minutes den französischen Vertragspreis mit rund 80 Euro an. An den Seiten gab es keine Tasten. Rechts fanden die Tester von LesMobiles lediglich eine Infrarotschnittstelle.",
+                "Im Menü Photo übernahm die zentrale Steuertaste zwei Aufgaben. Oben und unten regelte man den Zoom, links und rechts die Helligkeit. Der Selbstauslöser ließ fünf, zehn oder fünfzehn Sekunden Zeit. Ein Porträt der Kamera mit 640 × 480 Pixeln konnte man in Sepiatöne tauchen oder einem Kontakt zuordnen, damit es bei dessen Anruf erschien."
+              ]
+            },
+            "ja": {
+              "heading": "側面にシャッターボタンがないカメラ",
+              "paragraphs": [
+                "写真のサジェムmyX-6にはオランジュのロゴがある。2003年12月の新聞『20 Minutes』によれば、フランスで回線契約とセットなら約80ユーロだった。両側面にキーは一つもなく、LesMobilesの記者が右側に見つけたのは赤外線ポートだけだった。",
+                "Photoを開くと、中央の操作キーは二役をこなした。上下でズーム、左右で明るさを調整する。セルフタイマーは5秒、10秒、15秒から選べた。640×480画素のカメラで撮った顔写真はセピア色に加工したり、電話帳に登録して着信時に表示させたりできた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "侧面没有快门键的拍照手机",
+              "paragraphs": [
+                "图中这部萨基姆 myX-6 印着 Orange 的标志。法国报纸《20 Minutes》在2003年12月报道，办入网合约买这部手机约需80欧元。手机两侧都没有按键。LesMobiles 的评测人员在右侧只找到了一个红外接口。",
+                "打开 Photo 菜单，中间的方向键就有了两项任务。上下调变焦倍数，左右调亮度。自拍倒计时可选5秒、10秒或15秒。用640 × 480像素的相机拍了人像，可以调成棕褐色，也可以配给通讯录里的联系人，对方来电时就会显示照片。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              8,
+              10
+            ],
+            [
+              2,
+              6,
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What was in the games menu?",
+              "paragraphs": [
+                "In France the testers found Jeux among the animated menu icons. A Polish reviewer recorded two games built into the handset, Puzzle and MegaBox Conquest. There was a separate option to download In-Fusio games.",
+                "In December 2003 Orange charged €2.50 for an ExEn game plus the WAP connection. Extra levels cost 35 cents plus the text message. Wissart’s deal for Crash Bandicoot belonged to another operator. At the time of his review that offer was exclusive to SFR."
+              ]
+            },
+            "ru": {
+              "heading": "Что было в меню игр",
+              "paragraphs": [
+                "Среди оживающих значков меню французские обозреватели нашли Jeux, «Игры». А в польском обзоре перечислены две встроенные игры, Puzzle и MegaBox Conquest. Отдельно можно было загружать игры In-Fusio.",
+                "В декабре 2003 года Orange брал за игру для ExEn два с половиной евро плюс стоимость соединения по WAP. Дополнительные уровни стоили 35 центов плюс цена SMS. Условия, на которых Виссар играл в Crash Bandicoot, действовали у другого оператора. На момент выхода обзора предложение было доступно только у SFR."
+              ]
+            },
+            "es": {
+              "heading": "¿Qué había en el menú de juegos?",
+              "paragraphs": [
+                "Entre los iconos animados del menú, los críticos franceses encontraron Jeux, «Juegos». Una reseña polaca enumeraba dos juegos incluidos en el teléfono, Puzzle y MegaBox Conquest. Aparte, había una opción para descargar juegos de In-Fusio.",
+                "En diciembre de 2003 Orange cobraba 2,50 euros por un juego de ExEn más la conexión WAP. Los niveles adicionales costaban 35 céntimos más el SMS. La oferta de Crash Bandicoot que había probado Wissart correspondía a otra operadora. Cuando se publicó su reseña era exclusiva de SFR."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O que havia no menu de jogos?",
+              "paragraphs": [
+                "Entre os ícones animados do menu, a equipe francesa encontrou Jeux, «Jogos». Uma análise polonesa registrou dois jogos que já vinham no celular, Puzzle e MegaBox Conquest. Uma opção à parte permitia baixar jogos da In-Fusio.",
+                "Em dezembro de 2003 a Orange cobrava 2,50 euros por um jogo de ExEn mais a conexão WAP. As fases extras custavam 35 centavos de euro mais o SMS. A oferta de Crash Bandicoot testada por Wissart era de outra operadora. Quando a análise saiu, era exclusiva da SFR."
+              ]
+            },
+            "fr": {
+              "heading": "Qu’y avait-il au menu Jeux ?",
+              "paragraphs": [
+                "En France, les testeurs repèrent Jeux parmi les icônes animées du menu. En Pologne, un essai relève deux jeux intégrés au téléphone, Puzzle et MegaBox Conquest. Une option distincte permet de télécharger des jeux In-Fusio.",
+                "En décembre 2003, Orange facture le jeu ExEn 2,50 euros, plus la connexion WAP. Les niveaux supplémentaires coûtent 35 centimes, plus le SMS. L’offre Crash Bandicoot dont parlait Wissart venait d’un autre opérateur. Au moment du test, c’était une exclusivité SFR."
+              ]
+            },
+            "de": {
+              "heading": "Was stand im Spielemenü?",
+              "paragraphs": [
+                "Die französischen Tester fanden unter den animierten Menüsymbolen den Eintrag Jeux, Spiele. Ein polnischer Test nennt zwei fest eingebaute Spiele, Puzzle und MegaBox Conquest. Daneben gab es die Möglichkeit, Spiele von In-Fusio herunterzuladen.",
+                "Im Dezember 2003 berechnete Orange für ein ExEn-Spiel 2,50 Euro zuzüglich der WAP-Verbindung. Weitere Level kosteten 35 Cent plus SMS. Das von Wissart beschriebene Angebot für Crash Bandicoot kam von einem anderen Anbieter. Zur Zeit seines Tests gab es das Spiel exklusiv bei SFR."
+              ]
+            },
+            "ja": {
+              "heading": "ゲームメニューの中身",
+              "paragraphs": [
+                "フランスの記者は動くメニューアイコンの中にJeux、つまりゲームを見つけた。ポーランドのレビューには内蔵ゲームとして『Puzzle』と『MegaBox Conquest』の2本が挙がっている。別にインフュジオのゲームをダウンロードする項目もあった。",
+                "2003年12月、オランジュではExEnのゲーム1本が2.50ユーロにWAP通信料、追加ステージは35セントにSMS送信料だった。ウィサールが紹介した『クラッシュ・バンディクー』は別の会社のサービスで、取材当時はSFRの独占配信だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "游戏菜单里有什么？",
+              "paragraphs": [
+                "法国评测人员在会动的菜单图标里找到了 Jeux，也就是「游戏」。波兰的一篇评测列出了两款内置游戏，Puzzle 和 MegaBox Conquest。另有一个选项可以下载 In-Fusio 的游戏。",
+                "2003年12月，Orange 的 ExEn 游戏每款收费2.50欧元，另收 WAP 通信费。追加关卡收费35欧分，短信费另算。维萨尔体验的《古惑狼》来自另一家运营商。评测发表时，这项服务由 SFR 独家提供。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "bb10",

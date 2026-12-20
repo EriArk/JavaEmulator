@@ -4029,7 +4029,7 @@
     },
     {
       "id": "picopad",
-      "device": "PicoPad",
+      "device": "Picopad",
       "maker": "Pájeníčko",
       "country": "CZ",
       "year": "2023",
@@ -4037,48 +4037,464 @@
       "imageAvailability": "private",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://github.com/Pajenicko/Picopad",
-        "https://github.com/MakerClassCZ/picogame"
+        "https://www.8bity.cz/2023/picopad-open-source-game-console-kit/",
+        "https://www.lupa.cz/clanky/picopad-je-ceska-otevrena-herni-konzole-podilel-se-na-ni-tvurce-legendarni-hry-vlak/",
+        "https://picopad.eu/cs/zaciname-picopad.pdf#page=3",
+        "https://breatharian.eu/sw/vlak/index.html",
+        "https://github.com/Panda381/PicoLibSDK/blob/3fdc771a7d0ae46cb0eefb6da3db3677b3ec5d51/PicoPad/GAME/TRAIN/src/levels.h",
+        "https://github.com/Panda381/PicoLibSDK/blob/3fdc771a7d0ae46cb0eefb6da3db3677b3ec5d51/PicoPad/GAME/TRAIN/src/levels.cpp",
+        "https://github.com/Panda381/PicoLibSDK/blob/3fdc771a7d0ae46cb0eefb6da3db3677b3ec5d51/PicoPad/GAME/TRAIN/src/game.cpp",
+        "https://chiptron.cz/ceska-herni-konzole-picopad-dobyva-cesko-a-slovensko-a-zalusk-si-dela-na-celou-evropu-i-svet/",
+        "https://github.com/MakerClassCZ/picogame/tree/11c4a657f649314aa88590c696cc36aa2460221a/games/picoracer",
+        "https://github.com/MakerClassCZ/picogame/tree/11c4a657f649314aa88590c696cc36aa2460221a/games/picowing"
       ],
       "specs": {
         "processor": "RP2040",
         "display": "320 × 240 ST7789",
-        "input": "D-pad, A/B/X/Y"
+        "input": "← ↑ ↓ → · A B X Y"
       },
       "copy": {
         "en": {
-          "headline": "A Pico with game controls",
-          "article": "The Czech PicoPad project gave the inexpensive RP2040 microcontroller a color display, a directional pad and four action buttons. Instead of imposing a single development environment, the open hardware attracted projects written in C, Arduino tools and Python. Its expansion connector also exposed signals for external sensors and electronics. A learner could start with a small game and then build an accessory that changed how the console behaved, using the same device for both software and hardware experiments."
+          "headline": "Two of the three boards make the case",
+          "article": "A Picopad kit came with three printed circuit boards. Only one needed soldering. The other two boards, complete with lettering, became the front and back of the console. In June 2023 the Czech shop Pájeníčko.cz charged 849 crowns for the kit. Fit the buttons carefully. A switch a fraction out of place might miss its hole in the front panel."
         },
         "ru": {
-          "headline": "Raspberry Pi Pico с игровыми кнопками",
-          "article": "Чешский проект PicoPad снабдил недорогой микроконтроллер RP2040 цветным экраном, крестовиной и четырьмя игровыми кнопками. Открытое устройство не ограничивалось одной средой разработки: для него появились проекты на C, Arduino и Python. Разъём расширения позволял подключать внешние датчики и другую электронику. Можно было начать с небольшой игры, а затем собрать собственное дополнение, меняющее поведение консоли, используя один аппарат для программных и аппаратных экспериментов."
+          "headline": "Две платы на корпус",
+          "article": "В коробке с чешской приставкой Picopad лежали три печатные платы. Паять нужно было только одну. Две другие, уже с надписями, служили передней и задней крышками. В июне 2023 года такой набор стоил в магазине Pájeníčko.cz 849 крон. Особенно аккуратно приходилось припаивать кнопки. Чуть сдвинешь в сторону, и кнопка уже не попадёт в отверстие на передней панели."
         },
         "es": {
-          "headline": "Una Pico con mandos de juego",
-          "article": "El proyecto checo PicoPad dio al barato microcontrolador RP2040 una pantalla a color, un panel direccional y cuatro botones de acción. En lugar de imponer un único entorno de desarrollo, el hardware abierto atrajo proyectos escritos en C, herramientas Arduino y Python. Su conector de expansión también exponía señales para sensores externos y electrónica. Un estudiante podía comenzar con un pequeño juego y luego construir un accesorio que cambiaba el comportamiento de la consola, usando el mismo dispositivo para experimentos de software y hardware."
+          "headline": "Dos placas para la carcasa",
+          "article": "La caja del kit checo Picopad traía tres placas de circuito impreso. Solo había que soldar componentes en una. Las otras dos, con los rótulos ya impresos, hacían de tapa delantera y trasera. En junio de 2023 la tienda Pájeníčko.cz pedía 849 coronas por el kit. Había que colocar los botones con mucho tino para que encajaran en los orificios de la tapa."
         },
         "pt-BR": {
-          "headline": "Um Pico com controles de jogo",
-          "article": "O projeto checo PicoPad deu ao microcontrolador barato RP2040 uma tela colorida, um painel direcional e quatro botões de ação. Em vez de impor um único ambiente de desenvolvimento, o hardware aberto atraiu projetos escritos em C, ferramentas Arduino e Python. Seu conector de expansão também expunha sinais para sensores externos e eletrônicos. Um aluno podia começar com um pequeno jogo e, em seguida, construir um acessório que mudasse o comportamento do console, usando o mesmo dispositivo para experimentos de software e hardware."
+          "headline": "Duas placas para a carcaça",
+          "article": "Na caixa do kit tcheco Picopad vinham três placas de circuito impresso. Só uma delas precisava de solda. As outras duas, já com as inscrições, formavam a frente e a traseira do console. Em junho de 2023, a loja Pájeníčko.cz vendia o kit por 849 coroas tchecas. Um botão soldado um pouquinho fora do lugar podia não passar pela abertura da tampa."
         },
         "de": {
-          "headline": "Ein Pico mit Spielsteuerung",
-          "article": "Das tschechische PicoPad-Projekt gab dem preiswerten RP2040-Mikrocontroller ein Farbdisplay, ein Richtungspad und vier Aktionstasten. Anstatt eine einzige Entwicklungsumgebung aufzuerlegen, zog die offene Hardware Projekte an, die in C, Arduino-Tools und Python geschrieben wurden. Sein Erweiterungsstecker stellte auch Signale für externe Sensoren und Elektronik bereit. Ein Lerner konnte mit einem kleinen Spiel beginnen und dann ein Zubehör bauen, das das Verhalten der Konsole veränderte, indem er dasselbe Gerät für Software- und Hardware-Experimente verwendete."
+          "headline": "Zwei Platinen fürs Gehäuse",
+          "article": "Drei Leiterplatten lagen im Picopad-Bausatz. Nur für eine brauchte man den Lötkolben. Die beiden anderen, schon fertig beschriftet, bildeten Vorder- und Rückseite der Konsole. Im Juni 2023 kostete der Bausatz beim tschechischen Händler Pájeníčko.cz 849 Kronen. Beim Anlöten der Tasten war Augenmaß gefragt. Schon ein kleiner Versatz und die Taste passte nicht mehr durch die Öffnung in der Frontplatte."
         },
         "fr": {
-          "headline": "Un Pico avec des commandes de jeu",
-          "article": "Le projet tchèque PicoPad a doté le microcontrôleur bon marché RP2040 d’un écran couleur, d’une croix directionnelle et de quatre boutons d’action. Ce matériel ouvert a accueilli des projets en C, en Python ou réalisés avec les outils Arduino. Un connecteur d’extension donnait également accès aux signaux nécessaires aux capteurs et aux circuits externes. Sur un même appareil, on pouvait commencer par écrire un petit jeu, puis construire un accessoire qui changeait le comportement de la console."
+          "headline": "Deux circuits imprimés pour le boîtier",
+          "article": "Dans le coffret du Picopad, on trouvait trois circuits imprimés. Le fer à souder ne servait que pour l’un d’eux. Les deux autres, déjà sérigraphiés, formaient les faces avant et arrière de la console. En juin 2023, la boutique tchèque Pájeníčko.cz vendait le kit 849 couronnes. Un bouton soudé un peu de travers risquait de manquer son ouverture dans la façade."
         },
         "ja": {
-          "headline": "ゲーム操作ボタンを備えたPico",
-          "article": "チェコの PicoPad プロジェクトは、安価な RP2040 マイクロコントローラにカラーディスプレイ、方向パッド、4つのアクションボタンを付け加えた。単一の開発環境を強制する代わりに、オープンハードウェアはC、Arduinoツール、Pythonで書かれたプロジェクトを引き付けた。その拡張コネクタは、外部センサと電子機器の信号も公開した。学習者は、小さなゲームから始め、コンソールの振る舞いを変えるアクセサリを作ることができ、ソフトウェアとハードウェアの両方の実験に同じデバイスを使用することができた。"
+          "headline": "基板が2枚あればケースになる",
+          "article": "チェコの携帯ゲーム機Picopadのキットにはプリント基板が3枚入っていた。はんだ付けが必要なのは1枚だけ。残る2枚には文字が印刷してあり、そのまま本体の表と裏のパネルになる。2023年6月、Pájeníčko.czでの価格は849チェココルナ。ボタンの位置が少しでもずれると、パネルの穴にうまく収まらない。"
         },
         "zh-CN": {
-          "headline": "带游戏按键的 Pico",
-          "article": "捷克的PicoPad项目为低成本的RP2040微控制器提供了彩色显示屏、方向键和四个操作按钮。 开放的硬件吸引了用C、Arduino工具和Python编写的项目,而不是强加一个单一的开发环境。 其扩展连接器还为外部传感器和电子设备提供了信号。 学习者可以从一个小游戏开始,然后使用同一设备进行软件和硬件实验,制作改变游戏机行为的附件。"
+          "headline": "两块电路板拼成外壳",
+          "article": "捷克掌机 Picopad 的套件里有三块印刷电路板，只有一块需要动烙铁。另外两块已经印好了字，正好做前后盖。2023 年 6 月，捷克网店 Pájeníčko.cz 给这套零件标价 849 克朗。焊按键时得格外仔细，稍微偏一点就可能对不上前盖的开孔。"
         }
-      }
+      },
+      "sourceLabels": [
+        "8bity.cz · Stavebnice herní konzolky Picopad · 2023-06-10",
+        "Lupa.cz · Picopad je česká otevřená herní konzole. Podílel se na ní tvůrce legendární hry Vlak · 2023-06-20",
+        "Picopad · Začínáme s herní konzolí Picopad",
+        "Miroslav Němeček · Hra Vlak (The Train)",
+        "PicoLibSDK · TRAIN · levels.h · 3fdc771",
+        "PicoLibSDK · TRAIN · levels.cpp · 3fdc771",
+        "PicoLibSDK · TRAIN · game.cpp · 3fdc771",
+        "Chiptron.cz · Picopad: herní konzole a stavebnice s Raspberry Pi Pico · 2023-07-03",
+        "Maker Class · PicoRacer · 11c4a65",
+        "Maker Class · Pico Wing · 11c4a65"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Martin assembles his kit",
+          "Sixteen games in June",
+          "The basic model",
+          "Němeček on the two editions",
+          "Key to the map",
+          "Crystals and the first route",
+          "How X plays the solution",
+          "First boot and BOOTSEL",
+          "Replaying each lap",
+          "Cooling the gun"
+        ],
+        "ru": [
+          "Мартин собирает приставку",
+          "Июньский набор из 16 игр",
+          "Базовая модель",
+          "Немечек о двух версиях",
+          "Обозначения на карте",
+          "Кристаллы и первый маршрут",
+          "Как X показывает решение",
+          "Первый запуск и BOOTSEL",
+          "Повторы кругов",
+          "Охлаждение пушки"
+        ],
+        "es": [
+          "Martin monta su consola",
+          "Dieciséis juegos en junio",
+          "El modelo básico",
+          "Němeček sobre las dos versiones",
+          "Leyenda del mapa",
+          "Cristales y primer recorrido",
+          "Cómo muestra X la solución",
+          "Primer arranque y BOOTSEL",
+          "Repetición de cada vuelta",
+          "Enfriar el cañón"
+        ],
+        "pt-BR": [
+          "Martin monta o console",
+          "Dezesseis jogos em junho",
+          "Modelo básico",
+          "Němeček fala das duas versões",
+          "Legenda do mapa",
+          "Cristais e primeiro trajeto",
+          "Como X mostra a solução",
+          "Primeira partida e BOOTSEL",
+          "Replay de cada volta",
+          "Resfriamento do canhão"
+        ],
+        "fr": [
+          "Martin monte sa console",
+          "Seize jeux en juin",
+          "Le modèle de base",
+          "Les deux versions selon Němeček",
+          "Légende du plan",
+          "Cristaux et premier trajet",
+          "La solution avec X",
+          "Premier démarrage et BOOTSEL",
+          "Le détail des tours",
+          "Refroidissement du canon"
+        ],
+        "de": [
+          "Martin baut sein Gerät",
+          "Sechzehn Spiele im Juni",
+          "Das Grundmodell",
+          "Němeček über beide Fassungen",
+          "Zeichenerklärung",
+          "Kristalle und erste Strecke",
+          "Lösung mit X",
+          "Erster Start und BOOTSEL",
+          "Wiederholung jeder Runde",
+          "Abkühlen der Kanone"
+        ],
+        "ja": [
+          "マルティンの組み立て記",
+          "6月の収録作16本",
+          "標準モデル",
+          "作者が語る二つの版",
+          "マップの記号",
+          "水晶と最初の経路",
+          "Xで解き方を表示",
+          "初回起動とBOOTSEL",
+          "周回ごとのリプレイ",
+          "機関砲の冷却"
+        ],
+        "zh-CN": [
+          "马丁的组装记录",
+          "六月的十六款游戏",
+          "基础型号",
+          "作者谈两个版本",
+          "地图符号",
+          "水晶与第一条路线",
+          "按 X 演示解法",
+          "首次开机与 BOOTSEL",
+          "每圈的回放",
+          "机炮冷却"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          1,
+          2,
+          3,
+          4,
+          7
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1
+            ],
+            [
+              1,
+              3,
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Moving the screen by hand",
+              "paragraphs": [
+                "Martin, who described building his Picopad on 8bity.cz, had a surprise when he tried the front panel. The screen sat just off centre. He eased it off its board, shifted it a little and stuck it back down. The socket for the microSD card and the battery charge controller had arrived already soldered in place.",
+                "Behind the two-inch screen sat a Raspberry Pi Pico. It came programmed. Martin’s console worked the first time he turned it on. To load a different program, you could hold down BOOTSEL as you plugged in the USB cable. The Picopad then appeared on the computer as a drive."
+              ]
+            },
+            "ru": {
+              "heading": "Как подвинуть экран",
+              "paragraphs": [
+                "Мартин, автор блога 8bity.cz, примерил переднюю крышку и обнаружил, что экран стоит чуть в стороне от окошка. Пришлось осторожно отклеить его от платы, сдвинуть и снова приклеить. А вот разъём для карты microSD и контроллер зарядки аккумулятора уже припаяли до него.",
+                "За двухдюймовым экраном стояла плата Raspberry Pi Pico с готовой прошивкой. У Мартина приставка заработала с первого включения. Чтобы записать другую программу, при подключении кабеля USB нужно было зажать BOOTSEL. Тогда компьютер видел Picopad как обычный накопитель."
+              ]
+            },
+            "es": {
+              "heading": "Un retoque a mano",
+              "paragraphs": [
+                "Al probar la tapa delantera, Martin, que contó cómo montó su Picopad en 8bity.cz, vio que la pantalla quedaba algo descentrada. La despegó con cuidado de la placa, la movió un poco y volvió a pegarla. El conector de la tarjeta microSD y el controlador de carga de la batería venían soldados de fábrica.",
+                "Detrás de la pantalla de dos pulgadas había una Raspberry Pi Pico ya programada. A Martin le funcionó a la primera. Para cargar otro programa podía mantener pulsado BOOTSEL al conectar el cable USB. El ordenador reconocía entonces la consola como una unidad de almacenamiento."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um ajuste na tela",
+              "paragraphs": [
+                "Martin contou no site 8bity.cz como montou seu Picopad. Ao experimentar a tampa da frente, percebeu que a tela estava um pouco fora do centro. Com cuidado, descolou a tela da placa, acertou a posição e colou de novo. O soquete do cartão microSD e o controlador de carga da bateria já vinham soldados.",
+                "Atrás da tela de duas polegadas ficava uma Raspberry Pi Pico já programada. O console de Martin funcionou de primeira. Para gravar outro programa, bastava segurar BOOTSEL ao conectar o cabo USB. O computador passava a reconhecer o Picopad como uma unidade de armazenamento."
+              ]
+            },
+            "fr": {
+              "heading": "Un écran à décaler",
+              "paragraphs": [
+                "Sur 8bity.cz, Martin raconte le montage de son Picopad. En présentant la façade, il remarque que l’écran tombe un peu à côté du cadre. Il le décolle doucement de son circuit, le décale et le recolle. Le lecteur de carte microSD et le contrôleur de charge de la batterie, eux, sont déjà soudés.",
+                "Derrière l’écran de deux pouces se trouve une carte Raspberry Pi Pico déjà programmée. La console de Martin fonctionne dès le premier essai. Pour charger un autre programme, on maintient BOOTSEL enfoncé en branchant le câble USB. L’ordinateur voit alors le Picopad comme un disque amovible."
+              ]
+            },
+            "de": {
+              "heading": "Den Bildschirm ein Stück verrücken",
+              "paragraphs": [
+                "Auf 8bity.cz beschreibt Martin, wie er sein Picopad zusammenbaute. Als er die Frontplatte auflegte, saß der Bildschirm nicht ganz mittig im Ausschnitt. Er löste ihn vorsichtig von der Platine, rückte ihn zurecht und klebte ihn wieder fest. Der Schacht für die microSD-Karte und der Laderegler für den Akku waren schon angelötet.",
+                "Hinter dem zwei Zoll großen Bildschirm saß ein fertig programmierter Raspberry Pi Pico. Martins Konsole lief auf Anhieb. Wer ein anderes Programm aufspielen wollte, hielt beim Einstecken des USB-Kabels BOOTSEL gedrückt. Der Rechner erkannte das Picopad dann als Laufwerk."
+              ]
+            },
+            "ja": {
+              "heading": "画面を少しずらす",
+              "paragraphs": [
+                "8bity.czで組み立ての様子を紹介したマルティンは、表のパネルを当てたところで、画面が窓の中心から外れているのに気づいた。そっと画面を基板からはがし、位置をずらして貼り直した。microSDカードのソケットとバッテリーの充電制御用ICはすでにはんだ付けされていた。",
+                "2インチの画面の裏に収まるのは、プログラムを書き込み済みのRaspberry Pi Pico。マルティンの手元では初めて電源を入れたときからちゃんと動いた。別のプログラムを入れるときは、BOOTSELを押しながらUSBケーブルをつなぐ。するとパソコンからはPicopadがドライブとして見える。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "把屏幕挪一挪",
+              "paragraphs": [
+                "马丁在 8bity.cz 上记下了自己组装 Picopad 的经过。试装前盖时，他发现屏幕没对准窗口，只好小心地把屏幕从电路板上揭下来，挪一点再粘回去。microSD 卡槽和电池充电控制器倒是出厂前就焊好了。",
+                "两英寸屏幕背后是一块预先写好程序的 Raspberry Pi Pico。马丁第一次开机就成功了。要换个程序，可以按住 BOOTSEL 接上 USB 线，电脑就会把 Picopad 识别成一个移动磁盘。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              2,
+              4
+            ],
+            [
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A game from a file manager",
+              "paragraphs": [
+                "In June the Czech news site Lupa counted sixteen games in the bundle. One was Vlak, Czech for “train”. Its author, Miroslav Němeček, had helped develop the Picopad. His first version of Vlak went out on 29 May 1993 with DOS Manažer, a utility for managing files on a PC.",
+                "Němeček drew the graphics in Deluxe Paint. Thirty years later the version for Picopad still used the sixteen colours and 16 × 16 tiles of the DOS game. The display had room for 240 lines. The old artwork took up 200. Němeček published the port on 8 March 2023 with the first release of his PicoLibSDK programming library."
+              ]
+            },
+            "ru": {
+              "heading": "Игра из файлового менеджера",
+              "paragraphs": [
+                "В июне чешское издание Lupa насчитало в комплекте шестнадцать игр. Среди них был «Поезд», по-чешски Vlak. Его автор Мирослав Немечек участвовал и в разработке самой приставки. Первую версию игры он выпустил 29 мая 1993 года вместе с файловым менеджером DOS Manažer для ПК.",
+                "Картинки Немечек рисовал в Deluxe Paint. Через тридцать лет в версии для Picopad по-прежнему было шестнадцать цветов и те же клеточки по 16 × 16 точек, что и в игре для DOS. На экране помещалось 240 строк, а старой графике хватало двухсот. Порт вышел 8 марта 2023 года вместе с первой версией библиотеки для программистов PicoLibSDK."
+              ]
+            },
+            "es": {
+              "heading": "Un juego en el gestor de archivos",
+              "paragraphs": [
+                "En junio la publicación checa Lupa contó dieciséis juegos en la consola. Uno era Vlak, «tren» en checo. Su autor, Miroslav Němeček, había participado en el desarrollo de Picopad. La primera versión del juego salió el 29 de mayo de 1993 con DOS Manažer, un gestor de archivos para PC.",
+                "Němeček dibujó los gráficos en Deluxe Paint. Treinta años después, la adaptación para Picopad conservaba los dieciséis colores y las casillas de 16 × 16 píxeles del juego de DOS. De las 240 líneas de la pantalla, los gráficos originales ocupaban 200. Němeček publicó la adaptación el 8 de marzo de 2023 junto con la primera versión de su biblioteca de programación PicoLibSDK."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um jogo no gerenciador de arquivos",
+              "paragraphs": [
+                "Em junho, o site tcheco Lupa contou dezesseis jogos no console. Um deles era Vlak, «trem» em tcheco. O autor, Miroslav Němeček, ajudou a desenvolver o Picopad. A primeira versão do jogo saiu em 29 de maio de 1993 com o DOS Manažer, um gerenciador de arquivos para PC.",
+                "Němeček desenhou os gráficos no Deluxe Paint. Trinta anos depois, a adaptação para o Picopad mantinha as dezesseis cores e as peças de 16 × 16 pixels do jogo de DOS. A tela tinha 240 linhas e os desenhos antigos ocupavam 200. Němeček publicou a adaptação em 8 de março de 2023 junto com a primeira versão de sua biblioteca de programação PicoLibSDK."
+              ]
+            },
+            "fr": {
+              "heading": "Un jeu livré avec un gestionnaire de fichiers",
+              "paragraphs": [
+                "En juin, le site tchèque Lupa recense seize jeux sur la console. Parmi eux, Vlak, « train » en tchèque. Son auteur, Miroslav Němeček, a participé à la conception du Picopad. La première version du jeu est sortie le 29 mai 1993 avec DOS Manažer, un gestionnaire de fichiers pour PC.",
+                "Němeček avait dessiné les graphismes dans Deluxe Paint. Trente ans plus tard, le portage sur Picopad conserve les seize couleurs et les cases de 16 × 16 pixels du jeu sous DOS. L’écran offre 240 lignes, les dessins d’époque en occupent 200. Němeček publie le portage le 8 mars 2023 avec la première version de sa bibliothèque de programmation PicoLibSDK."
+              ]
+            },
+            "de": {
+              "heading": "Ein Spiel als Beigabe zum Dateimanager",
+              "paragraphs": [
+                "Die tschechische Redaktion von Lupa zählte im Juni sechzehn vorinstallierte Spiele. Eines hieß Vlak, auf Deutsch „Zug“. Sein Autor Miroslav Němeček hatte an der Entwicklung des Picopad mitgewirkt. Die erste Fassung seines Spiels erschien am 29. Mai 1993 zusammen mit DOS Manažer, einem Dateimanager für den PC.",
+                "Němeček zeichnete die Grafiken in Deluxe Paint. Dreißig Jahre später verwendete die Picopad-Fassung noch die sechzehn Farben und die 16 × 16 Pixel großen Felder des DOS-Spiels. Der Bildschirm hatte 240 Zeilen, die alten Grafiken belegten 200. Němeček veröffentlichte die Portierung am 8. März 2023 zusammen mit der ersten Ausgabe seiner Programmbibliothek PicoLibSDK."
+              ]
+            },
+            "ja": {
+              "heading": "ファイル管理ソフトのおまけ",
+              "paragraphs": [
+                "6月にチェコのニュースサイトLupaが紹介した本体には16本のゲームが入っていた。そのひとつがチェコ語で「列車」を意味する『Vlak』。作者のミロスラフ・ニェメチェクはPicopadの開発にも携わった。ゲームの初版は1993年5月29日、パソコン用ファイル管理ソフト『DOS Manažer』に同梱されて世に出た。",
+                "絵を描くのに使ったのはDeluxe Paint。30年後のPicopad版にも、DOS版の16色、1マス16×16ピクセルの絵が受け継がれた。画面の縦240ラインのうち、昔の絵が使うのは200ライン。ニェメチェクは2023年3月8日、自作の開発用ライブラリーPicoLibSDKの初版と一緒に移植版を公開した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "文件管理器附送的游戏",
+              "paragraphs": [
+                "捷克媒体 Lupa 6 月报道的那台掌机里装了十六款游戏，其中一款叫《Vlak》，捷克语里是火车的意思。作者米罗斯拉夫·涅梅切克也参与了 Picopad 的研发。早在 1993 年 5 月 29 日，他就随电脑文件管理器 DOS Manažer 发布了游戏的第一版。",
+                "涅梅切克用 Deluxe Paint 画的图。三十年后，Picopad 移植版仍沿用 DOS 版的十六色画面，每格 16 × 16 像素。屏幕纵向有 240 行，旧画面占了 200 行。2023 年 3 月 8 日，他随自己编写的程序库 PicoLibSDK 的首个版本一起发布了移植版。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              5,
+              6,
+              7
+            ],
+            [
+              4,
+              6,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Watch the engine turn",
+              "paragraphs": [
+                "On the first of fifty levels, crystals lie in three rows. There are twelve at the top, eight in the middle and four below. Each adds a wagon to the train. If you run straight through the middle row, the difficulty is getting your tail out of the way when you come back for the rest.",
+                "Press X and watch. The engine goes on past the last crystal in the middle row, turns up and collects the top row from right to left. That leaves room to double back below. The game has a solution written out as a string of moves for each level. After the demonstration, you get the same puzzle back."
+              ]
+            },
+            "ru": {
+              "heading": "Следите за паровозом",
+              "paragraphs": [
+                "На первом из пятидесяти уровней кристаллы лежат в три ряда. Двенадцать сверху, восемь в середине, четыре внизу. Каждый кристалл добавляет по вагону. Поезд как раз стоит напротив среднего ряда. Проехать его по прямой легко. А как потом вернуться за остальными, если путь преграждает собственный хвост?",
+                "Нажмите X. Паровоз проскочит ещё несколько клеток за последним кристаллом среднего ряда, повернёт вверх и пройдёт верхний ряд справа налево. Теперь есть где развернуться и спуститься к нижнему. Для каждой задачи в игре записана целая последовательность ходов. Когда показ закончится, вам снова дадут решить ту же задачу."
+              ]
+            },
+            "es": {
+              "heading": "Fíjate en el giro de la locomotora",
+              "paragraphs": [
+                "En el primero de los cincuenta niveles hay tres filas de cristales. Doce arriba, ocho en el centro y cuatro abajo. Cada uno añade un vagón al tren. Es fácil recoger los del centro en línea recta. Lo difícil es volver a por los demás sin chocar con el último tramo del tren.",
+                "Pulsa X. La locomotora deja atrás el último cristal del centro, avanza un poco más y sube. Recorre la fila superior de derecha a izquierda. Así le queda sitio para girar y bajar. El juego guarda una secuencia de movimientos para resolver cada nivel. Al terminar la demostración te toca a ti resolver el mismo problema."
+              ]
+            },
+            "pt-BR": {
+              "heading": "De olho na curva do trem",
+              "paragraphs": [
+                "Na primeira das cinquenta fases, os cristais estão em três fileiras. Doze no alto, oito no meio e quatro embaixo. Cada um acrescenta um vagão ao trem. É fácil pegar os do meio em linha reta. A dificuldade vem na hora de voltar para buscar os outros sem bater nos próprios vagões.",
+                "Aperte X. A locomotiva passa pelo último cristal do meio, segue mais um pouco e sobe. Percorre a fileira de cima da direita para a esquerda. Agora tem espaço para fazer a curva e descer. O jogo guarda uma sequência de movimentos para resolver cada fase. Terminada a demonstração, a mesma fase recomeça para você tentar."
+              ]
+            },
+            "fr": {
+              "heading": "Au tournant, suivez la locomotive",
+              "paragraphs": [
+                "Dans le premier des cinquante niveaux, les cristaux forment trois rangées. Douze en haut, huit au milieu, quatre en bas. Chaque cristal ajoute un wagon au train. Pour ramasser ceux du milieu, il suffit d’aller tout droit. Reste à revenir chercher les autres sans percuter ses propres wagons.",
+                "Appuyez sur X. La locomotive dépasse le dernier cristal de la rangée centrale, avance encore un peu, puis monte. Elle parcourt la rangée du haut de droite à gauche. Voilà de quoi faire demi-tour et redescendre. Le jeu contient pour chaque niveau une solution écrite coup par coup. Après la démonstration, à vous de résoudre la même énigme."
+              ]
+            },
+            "de": {
+              "heading": "Wo die Lok abbiegt",
+              "paragraphs": [
+                "Im ersten der fünfzig Level liegen die Kristalle in drei Reihen. Zwölf oben, acht in der Mitte, vier unten. Jeder Kristall hängt dem Zug einen Wagen an. Durch die mittlere Reihe geht es einfach geradeaus. Schwierig wird die Rückfahrt, wenn die eigenen Wagen den Weg versperren.",
+                "Drücken Sie X. Die Lok fährt noch ein Stück über den letzten Kristall der Mitte hinaus, biegt nach oben ab und fährt die obere Reihe von rechts nach links ab. So bleibt Platz zum Wenden und Herunterfahren. Für jedes Rätsel ist eine Lösung Zug um Zug gespeichert. Nach der Vorführung dürfen Sie sich erneut am selben Rätsel versuchen."
+              ]
+            },
+            "ja": {
+              "heading": "機関車はどこで曲がる？",
+              "paragraphs": [
+                "全50面の第1面には、水晶が上に12個、真ん中に8個、下に4個並んでいる。拾うたびに貨車が1両増える。真ん中の列はまっすぐ進めば取れる。残りを取りに戻る頃には、自分の貨車が行く手をふさぐ。",
+                "Xを押してみよう。機関車は真ん中の列の最後の水晶を取っても、少し先まで進んでから上に曲がる。上の列を右から左に通れば、折り返して下へ向かう余地ができる。各面の解き方が一手ずつ記録されていて、お手本が終わるともう一度同じ面に挑戦できる。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "看车头在哪儿拐弯",
+              "paragraphs": [
+                "游戏有五十关。第一关的水晶分三排，上面十二颗，中间八颗，下面四颗。每捡一颗，火车就多一节车厢。直开过去就能收完中间一排。等到回头去捡剩下的水晶，自己的车厢就挡道了。",
+                "按一下 X。车头捡完中间一排的最后一颗水晶，还往前开了几格才向上拐。接着从右往左穿过最上面一排，这就有地方掉头往下开了。每一关的解法都按步骤存在游戏里。演示结束，同一关又回到你手里。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              9
+            ],
+            [
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Four cars you’ve driven before",
+              "paragraphs": [
+                "In the Archive, try a different kind of replay. On the fifth lap of PicoRacer by Maker Class there are five cars on the track. Four are following the lines you drove on the previous laps.",
+                "In the same team’s Pico Wing, try firing in short bursts. Keep A pressed too long and the gun overheats. Let go to give it a chance to cool."
+              ]
+            },
+            "ru": {
+              "heading": "За рулём каждой из пяти машин",
+              "paragraphs": [
+                "В Архиве можно посмотреть повтор другого рода. На пятом круге в PicoRacer от Maker Class по трассе едут пять машин. Четыре из них повторяют ваши заезды на предыдущих кругах.",
+                "В другой игре той же команды, Pico Wing, пригодится умение вовремя отпускать кнопку. Если слишком долго держать A, пушка перегреется. Давайте ей остывать между очередями."
+              ]
+            },
+            "es": {
+              "heading": "Ya has conducido esos cuatro coches",
+              "paragraphs": [
+                "El Archivo ofrece otra clase de repetición. En la quinta vuelta de PicoRacer, de Maker Class, hay cinco coches en el circuito. Cuatro siguen las trayectorias que trazaste en las vueltas anteriores.",
+                "En Pico Wing, del mismo equipo, conviene disparar en ráfagas cortas. Si dejas pulsado A demasiado tiempo, el cañón se recalienta. Suelta el botón para que se enfríe."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Você já pilotou os outros quatro carros",
+              "paragraphs": [
+                "No Arquivo dá para ver outro tipo de replay. Na quinta volta de PicoRacer, do grupo Maker Class, há cinco carros na pista. Quatro deles repetem os trajetos que você fez nas voltas anteriores.",
+                "Em Pico Wing, da mesma equipe, vale a pena atirar em rajadas curtas. Segurar A por muito tempo superaquece o canhão. Solte o botão para esfriá-lo."
+              ]
+            },
+            "fr": {
+              "heading": "Vous avez déjà conduit les quatre autres voitures",
+              "paragraphs": [
+                "Dans les Archives, PicoRacer de Maker Class propose de revoir vos propres manœuvres. Au cinquième tour, il y a cinq voitures sur la piste. Quatre reprennent les trajectoires que vous avez suivies aux tours précédents.",
+                "Dans Pico Wing, de la même équipe, mieux vaut tirer par courtes rafales. Maintenez A trop longtemps et le canon surchauffe. Relâchez le bouton pour le laisser refroidir."
+              ]
+            },
+            "de": {
+              "heading": "Vier Autos, die Sie schon gefahren sind",
+              "paragraphs": [
+                "Im Archiv finden Sie eine andere Art der Wiederholung. In der fünften Runde von PicoRacer von Maker Class fahren fünf Autos auf der Strecke. Vier folgen Ihren Fahrspuren aus den vorigen Runden.",
+                "In Pico Wing vom selben Team lohnen sich kurze Feuerstöße. Wer A zu lange gedrückt hält, überhitzt die Kanone. Lassen Sie die Taste zum Abkühlen los."
+              ]
+            },
+            "ja": {
+              "heading": "ほかの4台も自分の走り",
+              "paragraphs": [
+                "アーカイブにはひと味違うリプレイがある。Maker Classの『PicoRacer』は5周目になるとコースに車が5台。うち4台はそれまでに自分が走った軌跡をたどる。",
+                "同じチームの『Pico Wing』では短く区切って撃とう。Aを押し続けると機関砲が過熱してしまう。ボタンを離すと冷めていく。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "另外四辆车也是你开的",
+              "paragraphs": [
+                "档案馆里还有另一种回放。Maker Class 开发的《PicoRacer》跑到第五圈时，赛道上会有五辆车。其中四辆沿着你前四圈开过的路线行驶。",
+                "同一团队的《Pico Wing》适合短点射。按住 A 太久，机炮就会过热。记得松开按键让它冷却。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "picosystem",
