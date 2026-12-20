@@ -1,0 +1,153 @@
+{
+  "id": "cybiko",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.rigpix.com/rfgadgets/cybiko_classic_manual.pdf#page=19",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Cybiko, Inc. / RigPix",
+      "title": "On-Line Guide. Your Totally Wireless Inter-Tainment Computer! Version 1.3.57",
+      "locator": "CY6411, pp. 5–7, 9–10, 12, 14, 19–23, 39–40 and 44–46",
+      "supports": "Shortcut keys, received signals in suspend mode, maze rules and joining procedure, Cy-B care and development, file exchange, CyberLoad, CY6411 display, keyboard and local radio.",
+      "passages": [
+        "card",
+        "facts",
+        "2.1",
+        "2.2",
+        "3.2",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.vedomosti.ru/newspaper/articles/2000/03/28/russkaya-igrushka-dlya-generation-y",
+      "type": "interview",
+      "language": "ru",
+      "date": "2000-03-28",
+      "by": "Юрий Грановский / Ведомости",
+      "title": "Русская игрушка для Generation Y",
+      "locator": "Questions about the idea, funding, Generation Y and the design team",
+      "supports": "Yang’s recollection of his 1998 hospital stay, US incorporation, 12–16 age group, Russian development, Chernov’s software role and production in Taiwan.",
+      "passages": [
+        "facts",
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.latimes.com/archives/la-xpm-2000-jul-13-fi-52184-story.html",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2000-07-13",
+      "by": "Peter Svensson / Associated Press in Los Angeles Times",
+      "title": "Teen Gadget Offers Chat, Runs Games, Even Plays Matchmaker",
+      "locator": "Wisniewski, PC connection and match criteria",
+      "supports": "US company, age group, free downloads by cable and reviewer’s experience of profiles and vibration.",
+      "passages": [
+        "facts",
+        "1.2",
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://artsandculture.google.com/asset/electronic-toy-cybiko-cybiko-inc/mQE1DEDqIvmXmw",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "The Strong National Museum of Play / Google Arts & Culture",
+      "title": "Electronic toy:Cybiko",
+      "locator": "Object 112.8527, description and details",
+      "supports": "2000 Cybiko, Inc. example, Taiwan, teen market, short-range radio, stylus and QWERTY keyboard, Classic and Xtreme names.",
+      "passages": [
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.gameindustry.com/reviews/game-review/cybiko-wireless-game-device/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2000-05-31",
+      "by": "Jevon Jenkins / Gameindustry.com",
+      "title": "Cybiko wireless game device",
+      "locator": "E3 account, feedback on the keyboard and price",
+      "supports": "Contemporary $129 quote, keyboard compared to Palm and chat by radio.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://archive.svoboda.org/programs/sc/2001/sc.041001.asp",
+      "type": "interview",
+      "language": "ru",
+      "date": "2001-04-10",
+      "by": "Александр Костинский et al. / Радио Свобода",
+      "title": "Cybiko: беседа с Дэвидом Яном",
+      "locator": "Questions about cost and music",
+      "supports": "Yang puts the price at $99, describes a free game or application each day from a team in Russia, ten artists and animators and two full-time composers.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://news.itmo.ru/ru/news/7659/",
+      "type": "interview",
+      "language": "ru",
+      "date": "2018-07-04",
+      "by": "Наталья Блинникова / ИТМО",
+      "title": "Основатель ABBYY Давид Ян: «Мы не открываем новые потребности, мы удовлетворяем их по-другому»",
+      "locator": "Lecture transcript, О проекте Cybiko",
+      "supports": "Yang recalls CyLandia-style characters visiting another unit and returning with children. His later sales claim is excluded.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.kommersant.ru/doc/1284486",
+      "type": "contemporary report",
+      "language": "ru",
+      "date": "2002-09-23",
+      "by": "Евгений Карасюк / Коммерсантъ Секрет Фирмы",
+      "title": "Русские игры на американских горках",
+      "locator": "Retail orders, Christmas shipments and Продолжение следует",
+      "supports": "Components for 400,000, 250,000 on time, late stock, work of Cybiko Wireless Applications and Games with mobile companies.",
+      "passages": [
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.vedomosti.ru/newspaper/articles/2002/07/11/cybiko-gotovyat-k-prodazhe",
+      "type": "contemporary report",
+      "language": "ru",
+      "date": "2002-07-11",
+      "by": "Юрий Грановский / Ведомости",
+      "title": "Cybiko готовят к продаже",
+      "locator": "Two-year estimate, description of divisions",
+      "supports": "Fewer than half a million units reported over the first two years, sales and games treated separately.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "US denotes the original target market and company registration. The design team included Russian staff, manufacturing in Taiwan. No single physical unit’s origin inferred from the picture. David Yang is credited in the story rather than listed as the manufacturer.",
+    "The manual covers CY6411 and CyOS 1.3.57. No claim about factory loading, all Classic revisions, the Xtreme or compatibility today. Neither the press nor the museum agree on a single radio range. The manual gives conditional estimates in feet. Do not infer nationwide school rules from anecdotes.",
+    "The reported two-year estimate, one seasonal shipment and Yang’s 2018 recollection of 450,000 US sales in four months are different measures, with no independently verified sell-through total. The 2002 accounts differ on the split’s timing and structure. No claim that Motorola talks produced an acquisition. Daily publication is Yang’s account, not an audit of every date."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

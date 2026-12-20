@@ -41,3 +41,7 @@ At 3653eccc the private build matched 101 Museum assets, catalogue 24 and the st
 ## 2026-12-20 · 09:08 UTC · A second fingerprint for the two additional web languages
 
 Arabic and Hebrew use the same chapter boundaries and references as the Android edition. The import verifies both the shared revision and a second digest including the web texts and terms. Five compiler tests passed, including a comparison of the original Android export before and after preparing the website. Live pages have not changed.
+
+## 2026-12-20 · 09:09 UTC · Nokia at Gorbushka, Cybiko mazes and two Korean software families
+
+The 6230 instructions describe where a downloaded game can disappear. A contemporaneous Finnish interview and the Nokia reports cover one quarter and one market. Samsung’s SCH-W770 manual documents NATE and a pet game without proving its runtime. Sinjisoft’s July 2003 technical paper and June announcement move GNEX to 2003. Cybiko’s handbook explains how two nearby players change the maze. Ten language editions, with scope notes for the sales estimates. The earlier Japan route passed in ten local browser layouts including Arabic and Hebrew. These four new articles are still in source.

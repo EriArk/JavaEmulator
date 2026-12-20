@@ -1,0 +1,161 @@
+{
+  "id": "wipi-skvm",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.yna.co.kr/view/AKR20090522178300017",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2009-05-24",
+      "by": "박대한 / 연합뉴스",
+      "title": "삼성전자 '연아의 햅틱' 출시",
+      "locator": "Opening, My Diary and colours",
+      "supports": "Samsung touchscreen family and three model codes, Kim Yuna, diary, stickers, MMS, price range.",
+      "passages": [
+        "card",
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://downloadcenter.samsung.com/content/UM/201001/20100119103425921/SCH-W770_User_manual_Rev1.3.pdf",
+      "type": "manual",
+      "language": "ko",
+      "date": "2010-01",
+      "by": "Samsung Electronics",
+      "title": "SCH-W770 사용설명서",
+      "locator": "GH68-23046A Rev. 1.3, printed pp. 68, 81, 101–104, 114–115 (PDF pp. 70, 83, 103–106, 116–117)",
+      "supports": "SK Telecom, NATE, ⓜPlayon and local launch, puppy and training, in-game allowance, game menus, design and spin controls in 행운의 복불복 (G-Fun).",
+      "passages": [
+        "card",
+        "facts",
+        "4.2",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.newswire.co.kr/newsRead.php?no=447573",
+      "type": "primary",
+      "language": "ko",
+      "date": "2009-12-22",
+      "by": "Samsung Electronics / 뉴스와이어",
+      "title": "삼성전자 ‘연아의 햅틱’ 100만대 돌파",
+      "locator": "Opening three paragraphs of manufacturer release",
+      "supports": "Late May launch, Kim Yuna, aggregate domestic sales claim in December.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://bl.achor.net/board/freeboard/3833/",
+      "type": "primary",
+      "language": "ko",
+      "date": "2002-04-04",
+      "by": "achor / Achor.net",
+      "title": "m.achor.net 모바일 서비스 시작",
+      "locator": "Notice, device list and 6 April 2002 reply by bothers",
+      "supports": "Gift, compatibility, NATE key sequence, site sections, distinction between site and network fees, one reader’s reaction.",
+      "passages": [
+        "1.1",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.inews24.com/view/58106",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2002-02-22",
+      "by": "정종오 / 아이뉴스24",
+      "title": "SK텔레콤-XCE, 무선인터넷 플랫폼 SK-VM 단말기 130만대 돌파",
+      "locator": "Opening, development and final two paragraphs",
+      "supports": "SK Telecom and XCE, J2ME specification, first Samsung model in August 2001, reported handset milestone and types of software.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.gamemeca.com/view.php?gid=40200",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2002-05-29",
+      "by": "임재청 / 게임메카",
+      "title": "창세기전, 이제는 휴대폰 모바일게임으로 즐긴다!",
+      "locator": "Launch, side story, ranking and menu",
+      "supports": "28 May release on KTF Multipack, Tomb of Hero spelling, PC series, price, national scores and path. SKT service still a plan.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.gamemeca.com/view.php?gid=39395",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2003-01-17",
+      "by": "원병우 / 게임메카",
+      "title": "소프트맥스, 본격적인 모바일 사업 진출",
+      "locator": "Second and final paragraphs",
+      "supports": "Softmax claim of 100,000 KTF downloads. KTF and SKT colour SK-VM availability, 1,500 won charged on download.",
+      "passages": [
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.yna.co.kr/view/AKR20080704182300003",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2008-07-07",
+      "by": "류현성 / 연합뉴스",
+      "title": "무선인터넷 플랫폼 ‘위피(WIPI)’란",
+      "locator": "Opening and paragraphs on languages and duplicate development",
+      "supports": "Multiple carriers, separate versions, purpose of WIPI and C and Java support.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.etnews.com/200507250045",
+      "type": "contemporary report",
+      "language": "ko",
+      "date": "2005-07-28",
+      "by": "김태훈 / 전자신문",
+      "title": "[휴대폰 & 솔루션]주요 솔루션-XCE",
+      "locator": "Print p. 35, second paragraph",
+      "supports": "XCE provided the Java component of SK Telecom’s WIPI implementation.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148659867",
+      "type": "primary",
+      "language": "ko",
+      "date": "2008-12-10",
+      "by": "방송통신위원회 / 대한민국 정책브리핑",
+      "title": "휴대폰 위피 탑재 의무 없어진다",
+      "locator": "Decision of the 42nd meeting, first four paragraphs",
+      "supports": "TTA standard, April 2005 obligation for operators and choice from 1 April 2009.",
+      "passages": [
+        "3.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The Yuna’s Haptic illustration represents a family, not a certified variant. Only the SCH-W770 SK Telecom manual was used for controls. Revision 1.3 explicitly allows differences by software version. Neither the drawing, the manual nor the dates establish that a specific game runs on WIPI or SK-VM on this handset. The software field therefore names the documented download service.",
+    "The post is one person’s account, not proof that downloads worked. The KTF download count and Samsung sales total are separate company statements. No model-specific sales total established. The original game’s title follows the contemporary report. July was a proposed SKT date. Later availability is documented, not an exact launch date. The 2005 XCE profile’s earlier claim about commercialisation is not used to date the first SK Telecom handset."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}
