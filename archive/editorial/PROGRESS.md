@@ -125,3 +125,7 @@ The fx-9860GII shown here now carries its 2009 date, with the first fx-9860G in 
 ## 2026-12-20 · 11:20 UTC · Where a dot goes and what a byte buys
 
 Two walks, twelve stops. Milton Bradley’s instructions, an unfinished virtual cat and Pope’s prototype point to the details that give movement away. For the next walk the numbered Sudoku J2ME 0.1 package was verified by hash and its 80 distinct puzzle lines counted before comparing the icon. The memory figures for Connect Four, Barbarians, Brick Game and Ardynia are scoped to their editions. Ten languages checked in source.
+
+## 2026-12-20 · 11:27 UTC · Browser games, mobile animation and school hardware
+
+The new exhibits trace a documented edge in Canabalt, the difference between Nokia 6300 and 6300i, a Prizm demo tested both on a simulator and on an fx-CG20, and what a Didj buyer had to download. Checked the text and references across eight app and two additional web languages. Local website pass at 4836293e matched the source export, including the initial five reviewed tours. No change to the live site or installed catalogues.

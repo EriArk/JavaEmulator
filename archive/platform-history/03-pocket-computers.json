@@ -8531,11 +8531,22 @@
       "image": "design-concepts/platform-stickers/prizm.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://edu.casio.com/products/graphic/fxcg50/",
-        "https://github.com/joserodpt/emuCasioCalc",
-        "https://www.datamath.org/Related/Casio/fx-CG10.htm",
+        "https://www.cemetech.net/forum/viewtopic.php?highlight=&t=7382",
         "https://www.cemetech.net/downloads/files/732/x732",
-        "https://edu.casio.com/products/cg/comchart.html"
+        "https://newatlas.com/science/casio-unveils-next-gen-graphing-calculator/",
+        "https://www.datamath.org/Related/Casio/fx-CG10.htm",
+        "https://news.mynavi.jp/article/20120210-a118/",
+        "https://www.gpstudios.com/games/view/gravity-duck",
+        "https://www.planet-casio.com/Fr/programmes/programme1856-5-gravityduck-pierrotll-jeux-add-ins.html",
+        "https://www.planet-casio.com/Fr/forums/topic15099-1-gravity-duck-debarque-sur-graph-90e.html",
+        "https://edu.casio.com/intl/support/downloads/",
+        "https://www.prnewswire.com/news-releases/casio-raises-bar-for-education-tools-with-new-prizm-graphing-calculator-300387112.html",
+        "https://weekly.ascii.jp/elem/000/001/557/1557193/",
+        "https://akatuki-724.blogspot.com/2017/10/fx-cg50_30.html",
+        "https://www.casio.com/content/dam/casio/global/support/manuals/calculators/pdf/004-en/f/fx-CG50_Soft_v300_EN.pdf",
+        "https://www.planet-casio.com/Fr/programmes/programme4299-1-laser-logic-calamari-jeux-reflexion.html",
+        "https://education.casio.co.uk/support/faqs/?hsLang=en-us",
+        "https://www.casio-education.fr/produits/graph-90-e/"
       ],
       "specs": {
         "display": "384 × 216 px",
@@ -8543,38 +8554,578 @@
       },
       "copy": {
         "ru": {
-          "headline": "Гравитация на цветном калькуляторе",
-          "article": "Первые Casio Prizm появились в 2011 году с цветным экраном, призванным сделать математические графики понятнее. Для независимых программистов этот дисплей стал ещё и новым полем для игр. В 2012-м появился порт Gravity Duck: стрелки и клавиша SHIFT позволяли проходить сорок уровней головоломки, меняя направление гравитации. В 2017 году семейство продолжил fx-CG50. Так экран, созданный для наглядного изучения функций, оказался основой для карманных платформеров."
+          "headline": "Утке нужен калькулятор",
+          "article": "Когда в феврале 2012 года программист под псевдонимом PierrotLL показал пробную версию Gravity Duck, собственного калькулятора Casio Prizm у него не было. На виртуальном калькуляторе утка двигалась со скоростью 50 кадров в секунду. Читатель под именем gbl08ma попробовал игру на своём fx-CG20. Счётчик показывал 14 кадров, изредка 15. При такой скорости, добавил читатель, играть легко."
         },
         "en": {
-          "headline": "Gravity on a color calculator",
-          "article": "Casio's first Prizm models arrived in 2011 with a full-color screen intended to make mathematical graphs easier to understand. Independent programmers immediately gained a much richer canvas for games. In 2012, a community port of Gravity Duck used the calculator's arrow keys and SHIFT button to move through forty gravity-changing puzzle stages. A later generation, the fx-CG50 of 2017, continued the same family. Color graphs had become the unlikely foundation of a pocket platform game."
+          "headline": "A duck in need of a calculator",
+          "article": "When PierrotLL showed a demo of Gravity Duck in February 2012, the programmer didn’t own a Casio Prizm. The duck moved at 50 frames a second on a simulated calculator. A reader called gbl08ma tried it on an fx-CG20 and reported a reading of 14 frames a second, sometimes 15. At that speed, the reader added, the game was easy to play."
         },
         "es": {
-          "headline": "Gravedad en una calculadora a color",
-          "article": "Los primeros modelos Prizm de Casio llegaron en 2011 con una pantalla en color pensada para leer mejor las gráficas matemáticas. Los programadores independientes vieron enseguida nuevas posibilidades para los juegos. En 2012, una adaptación de Gravity Duck permitía recorrer cuarenta niveles de rompecabezas con cambios de gravedad usando las flechas y la tecla SHIFT. La fx-CG50 continuó la familia en 2017. Una pantalla para trazar curvas de colores había dado lugar a un juego de plataformas de bolsillo."
+          "headline": "Un pato en busca de calculadora",
+          "article": "Cuando PierrotLL mostró una demo de Gravity Duck en febrero de 2012, el programador no tenía una Casio Prizm. En una calculadora virtual, el pato se movía a 50 fotogramas por segundo. Un lector que firmaba como gbl08ma lo probó en su fx-CG20 y contó que el marcador daba 14 fotogramas, a veces 15. A esa velocidad, añadió, era fácil jugar."
         },
         "pt-BR": {
-          "headline": "Gravidade em uma calculadora colorida",
-          "article": "Os primeiros modelos Prizm da Casio chegaram em 2011 com uma tela colorida para facilitar a leitura de gráficos matemáticos. Os programadores independentes ganharam novas possibilidades para criar jogos. Em 2012, uma adaptação de Gravity Duck feita pela comunidade usava as setas e a tecla SHIFT para percorrer quarenta fases com mudanças de gravidade. A fx-CG50 deu continuidade à família em 2017. Uma tela feita para traçar curvas coloridas tinha virado o palco de um jogo de plataforma de bolso."
+          "headline": "Um pato à procura de calculadora",
+          "article": "Quando mostrou uma demonstração de Gravity Duck em fevereiro de 2012, o programador PierrotLL não tinha uma Casio Prizm. Numa calculadora virtual, o pato se movia a 50 quadros por segundo. Um leitor chamado gbl08ma testou o jogo em sua fx-CG20 e contou que o marcador indicava 14 quadros, às vezes 15. Naquela velocidade, acrescentou, era fácil jogar."
         },
         "fr": {
-          "headline": "La gravité sur une calculatrice couleur",
-          "article": "Les premières Casio Prizm sont arrivées en 2011 avec un écran couleur destiné à rendre les courbes mathématiques plus lisibles. Les programmeurs indépendants y ont vu de nouvelles possibilités de jeu. En 2012, un portage amateur de Gravity Duck utilisait les flèches et la touche SHIFT pour parcourir quarante niveaux de casse-tête où la gravité changeait de sens. La fx-CG50 a prolongé cette famille en 2017. Un écran prévu pour les courbes en couleur accueillait désormais un jeu de plateformes de poche."
+          "headline": "Un canard en quête de calculatrice",
+          "article": "En février 2012, quand PierrotLL présenta une démo de Gravity Duck, le programmeur n’avait pas de Casio Prizm. Sur une calculatrice virtuelle, le canard se déplaçait à raison de 50 images par seconde. Un lecteur du nom de gbl08ma essaya le jeu sur sa fx-CG20. Le compteur indiquait 14 images, parfois 15. À cette vitesse, ajouta-t-il, le jeu était facile."
         },
         "de": {
-          "headline": "Schwerkraft auf dem Farbrechner",
-          "article": "Casios erste Prizm-Modelle erschienen 2011 mit einem Farbbildschirm, der mathematische Graphen anschaulicher machen sollte. Für unabhängige Spieleentwickler eröffneten sich damit neue Möglichkeiten. In einer 2012 von der Community portierten Version von Gravity Duck steuerte man mit Pfeiltasten und SHIFT durch vierzig Rätselstufen, in denen die Schwerkraft ihre Richtung wechselte. Der fx-CG50 führte die Modellfamilie 2017 fort. Farbige Funktionsgraphen hatten den Weg für ein Plattformspiel im Taschenformat geebnet."
+          "headline": "Eine Ente sucht einen Taschenrechner",
+          "article": "Als PierrotLL im Februar 2012 eine Demo von Gravity Duck vorstellte, besaß der Programmierer selbst keinen Casio Prizm. Auf einem simulierten Taschenrechner bewegte sich die Ente mit 50 Bildern pro Sekunde. Ein Leser namens gbl08ma probierte das Spiel auf seinem fx-CG20 aus. Der Zähler zeigte 14 Bilder an, manchmal 15. Bei diesem Tempo, fügte er hinzu, war das Spiel leicht."
         },
         "ja": {
-          "headline": "カラー電卓で重力を体験",
-          "article": "カシオが2011年に発売した初代Prizmシリーズは、数式のグラフを見やすくするためにカラー画面を搭載した。ゲームを作る人たちにも新しい表現の場が生まれた。2012年に有志が移植した『Gravity Duck』では、矢印キーとSHIFTキーを使い、重力の向きが変わる40のパズルステージを進んだ。2017年のfx-CG50もこのシリーズの一台だ。グラフを色分けするための画面が、思いがけず携帯アクションゲームの舞台になった。"
+          "headline": "アヒルに電卓を",
+          "article": "2012年2月に『Gravity Duck』の体験版を披露したとき、プログラマーのPierrotLLはカシオのPrizmを持っていなかった。パソコンで再現した電卓ではアヒルが毎秒50コマで動く。読者のgbl08maが手持ちのfx-CG20で試すと、表示は毎秒14コマ、時々15コマだった。この速さなら簡単に遊べる、とも書き添えた。"
         },
         "zh-CN": {
-          "headline": "彩屏计算器上的重力游戏",
-          "article": "卡西欧首批 Prizm 机型于 2011 年问世。原本为了便于阅读数学图形而配备的彩屏，也给独立游戏开发者带来了更丰富的表现空间。2012 年，社区移植了《Gravity Duck》，玩家用方向键和 SHIFT 键闯过四十个重力方向不断变化的解谜关卡。2017 年的 fx-CG50 延续了这一系列。为彩色函数图像准备的屏幕，就这样成了一款口袋平台跳跃游戏的舞台。"
+          "headline": "给鸭子找台计算器",
+          "article": "2012年2月，程序员PierrotLL展示《Gravity Duck》试玩版时，自己还没有卡西欧Prizm计算器。在模拟器上，鸭子以每秒50帧的速度移动。网名叫gbl08ma的读者在自己的fx-CG20上试了试，回帖说计数器显示每秒14帧，偶尔到15帧。他还补充了一句，这个速度玩起来挺容易。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Cemetech · [Prizm] Gravity Duck · 2012-02-03",
+        "Cemetech · Gravity Duck · 2012-04-07",
+        "New Atlas · Casio unveils next gen graphing calculator · 2010-10-11",
+        "Datamath Calculator Museum · CASIO fx-CG10 (Prizm) · 2011-03-16",
+        "マイナビニュース · カシオ、高精細カラー液晶を搭載したグラフ関数電卓「fx-CG20」を発表 · 2012-02-10",
+        "GP Studios · Gravity Duck · 2010-10-07",
+        "Planète Casio · Gravityduck · 2012-02-03",
+        "Planète Casio · Gravity Duck débarque sur Graph 90+E ! · 2018-04-08",
+        "Casio · OS Updates & Add-ins",
+        "PR Newswire · Casio Raises Bar For Education Tools With New PRIZM™ Graphing Calculator · 2017-01-09",
+        "週刊アスキー · カシオ、立体図形の描画や解析ができる関数電卓「fx-CG50」 · 2017-09-26",
+        "高機能電卓の情報 · いいぞう、fx-CG50 ! · 2017-10-30",
+        "Casio · fx-CG50 Software User’s Guide, version 3.00",
+        "Planète Casio · Laser Logic · 2022-10-10",
+        "Casio Education UK · FAQs",
+        "CASIO Éducation France · Graph 90+E"
+      ],
+      "sourceTopics": {
+        "en": [
+          "The first demo and a reader’s test",
+          "PierrotLL’s April game and source",
+          "The first Prizm announcement",
+          "The fx-CG10 at Datamath",
+          "The Japanese fx-CG20 and Picture Plot",
+          "Woblyware’s browser game",
+          "The French archive and version 0.9",
+          "Repairs for the Graph 90+E",
+          "Members of the fx-CG50 family",
+          "Casio America’s price and design",
+          "Three-dimensional graphs in Japan",
+          "A shopper checks Japanese stock",
+          "G3A files over USB",
+          "Laser Logic in color",
+          "British schools and the CG100",
+          "Graph 90+E in French classrooms"
+        ],
+        "ru": [
+          "Первая демоверсия и проверка читателя",
+          "Апрельская версия и исходный код PierrotLL",
+          "Анонс первого Prizm",
+          "Модель fx-CG10 в музее Datamath",
+          "Японский fx-CG20 и Picture Plot",
+          "Браузерная игра Woblyware",
+          "Французский архив и версия 0.9",
+          "Исправления для Graph 90+E",
+          "Модели семейства fx-CG50",
+          "Цена и дизайн по данным Casio America",
+          "Трёхмерные графики в Японии",
+          "Наличие в магазинах Японии",
+          "Файлы G3A по USB",
+          "Цветная Laser Logic",
+          "Британские школы и CG100",
+          "Graph 90+E на уроках во Франции"
+        ],
+        "es": [
+          "Primera demo y prueba de un lector",
+          "Juego y código de PierrotLL en abril",
+          "El anuncio de la primera Prizm",
+          "La fx-CG10 en Datamath",
+          "La fx-CG20 japonesa y Picture Plot",
+          "El juego de navegador de Woblyware",
+          "El archivo francés y la versión 0.9",
+          "Correcciones para la Graph 90+E",
+          "Modelos de la familia fx-CG50",
+          "Precio y diseño según Casio America",
+          "Gráficas tridimensionales en Japón",
+          "Disponibilidad en tiendas japonesas",
+          "Archivos G3A por USB",
+          "Laser Logic en color",
+          "Las escuelas británicas y la CG100",
+          "La Graph 90+E en las aulas francesas"
+        ],
+        "pt-BR": [
+          "Primeira demonstração e teste de um leitor",
+          "Jogo e código de PierrotLL em abril",
+          "O anúncio da primeira Prizm",
+          "A fx-CG10 no Datamath",
+          "A fx-CG20 japonesa e o Picture Plot",
+          "O jogo de navegador da Woblyware",
+          "O arquivo francês e a versão 0.9",
+          "Correções para a Graph 90+E",
+          "Modelos da família fx-CG50",
+          "Preço e desenho segundo a Casio America",
+          "Gráficos em três dimensões no Japão",
+          "Estoque nas lojas japonesas",
+          "Arquivos G3A por USB",
+          "Laser Logic em cores",
+          "As escolas britânicas e a CG100",
+          "A Graph 90+E nas aulas francesas"
+        ],
+        "fr": [
+          "La première démo testée par un lecteur",
+          "Jeu et code source de PierrotLL en avril",
+          "L’annonce de la première Prizm",
+          "La fx-CG10 au musée Datamath",
+          "La fx-CG20 japonaise et Picture Plot",
+          "Le jeu sur navigateur de Woblyware",
+          "Les archives françaises et la version 0.9",
+          "Correctifs pour la Graph 90+E",
+          "Modèles de la famille fx-CG50",
+          "Prix et forme selon Casio America",
+          "Graphiques en trois dimensions au Japon",
+          "Disponibilité dans les boutiques japonaises",
+          "Fichiers G3A par USB",
+          "Laser Logic en couleur",
+          "Les écoles britanniques et la CG100",
+          "La Graph 90+E dans les classes françaises"
+        ],
+        "de": [
+          "Erste Demo und Lesertest",
+          "PierrotLLs Aprilversion mit Quelltext",
+          "Ankündigung des ersten Prizm",
+          "Der fx-CG10 im Datamath-Museum",
+          "Der japanische fx-CG20 und Picture Plot",
+          "Woblywares Browserspiel",
+          "Das französische Archiv und Version 0.9",
+          "Korrekturen für den Graph 90+E",
+          "Modelle der fx-CG50-Familie",
+          "Preis und Form laut Casio America",
+          "Dreidimensionale Graphen in Japan",
+          "Verfügbarkeit in japanischen Geschäften",
+          "G3A-Dateien über USB",
+          "Laser Logic in Farbe",
+          "Britische Schulen und der CG100",
+          "Der Graph 90+E in Frankreichs Schulen"
+        ],
+        "ja": [
+          "最初の体験版と読者の報告",
+          "PierrotLLの4月版とソースコード",
+          "初代Prizmの発表",
+          "Datamath所蔵のfx-CG10",
+          "日本版fx-CG20とピクチャープロット",
+          "Woblywareのブラウザーゲーム",
+          "フランスのアーカイブと0.9版",
+          "Graph 90+E向けの修正",
+          "fx-CG50シリーズの機種",
+          "米国発表時の価格と外観",
+          "日本発表時の3Dグラフ",
+          "発売直後の販売店の様子",
+          "USB経由のG3Aファイル",
+          "『Laser Logic』のカラー化",
+          "英国の学校とCG100",
+          "フランスの教室のGraph 90+E"
+        ],
+        "zh-CN": [
+          "首个试玩版与读者实测",
+          "PierrotLL的四月版及源代码",
+          "首款Prizm的发布消息",
+          "Datamath博物馆的fx-CG10",
+          "日本版fx-CG20与图片描点",
+          "Woblyware的网页游戏",
+          "法国存档与0.9版",
+          "针对Graph 90+E的修正",
+          "fx-CG50系列机型",
+          "卡西欧美国公司的定价与设计",
+          "日本发布的三维图形功能",
+          "日本上市后的店铺库存",
+          "用USB传输G3A文件",
+          "彩色版《Laser Logic》",
+          "英国学校与CG100",
+          "法国课堂上的Graph 90+E"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          4,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A fountain on the graph",
+              "paragraphs": [
+                "Casio unveiled its Prizm fx-CG10 in October 2010. It reached the US market in January 2011. The color screen gave a point in a graph the same color as its value in a spreadsheet. Picture Plot let students mark the arc of a fountain on a photograph and fit a curve to the points.",
+                "When Japan’s Mynavi News covered the fx-CG20 in February 2012, the examples included a sequence showing the blades of a wind turbine. Even the pairs of brackets in an equation got different colors. Casio set 2 March for the Japanese release. The paper expected a price near 25,000 yen."
+              ]
+            },
+            "ru": {
+              "heading": "Фонтан на графике",
+              "paragraphs": [
+                "В октябре 2010 года Casio представила Prizm fx-CG10. В январе 2011-го калькулятор появился на американском рынке. На его цветном экране точка на графике и соответствующее число в таблице получали один и тот же цвет. В приложении Picture Plot ученики могли отметить на фотографии несколько точек вдоль струи фонтана и провести по ним кривую.",
+                "В феврале 2012 года японское издание Mynavi News рассказывало о модели fx-CG20. Среди примеров была серия снимков лопастей ветрогенератора в движении. Даже пары скобок в формулах выделялись разными цветами. Выход в Японии назначили на 2 марта. Журналисты ожидали цену около 25 тысяч иен."
+              ]
+            },
+            "es": {
+              "heading": "Una fuente en la gráfica",
+              "paragraphs": [
+                "Casio presentó la Prizm fx-CG10 en octubre de 2010. Llegó al mercado estadounidense en enero de 2011. En la pantalla, un punto de la gráfica tenía el mismo color que su valor en la hoja de cálculo. Con Picture Plot los alumnos podían marcar en una foto varios puntos a lo largo del chorro de una fuente y ajustar una curva a esos puntos.",
+                "En febrero de 2012, entre los ejemplos que presentó la publicación japonesa Mynavi News al hablar de la fx-CG20, había una secuencia de fotos de las aspas de un aerogenerador. Hasta los pares de paréntesis de una fórmula aparecían en distintos colores. Casio fijó la salida en Japón para el 2 de marzo. La publicación esperaba un precio de unos 25.000 yenes."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um chafariz no gráfico",
+              "paragraphs": [
+                "A Casio apresentou a Prizm fx-CG10 em outubro de 2010. A calculadora chegou ao mercado americano em janeiro de 2011. Na tela, um ponto no gráfico tinha a mesma cor do valor correspondente na planilha. Com o Picture Plot, os alunos podiam marcar pontos ao longo do jato de um chafariz numa foto e ajustar uma curva a esses pontos.",
+                "Em fevereiro de 2012 o site japonês Mynavi News apresentou a fx-CG20. Um dos exemplos era uma sequência de imagens das pás de uma turbina eólica em movimento. Até os pares de parênteses de uma fórmula ganhavam cores diferentes. A Casio marcou o lançamento japonês para 2 de março. O site estimou o preço em cerca de 25 mil ienes."
+              ]
+            },
+            "fr": {
+              "heading": "Un jet d’eau sur le graphique",
+              "paragraphs": [
+                "Casio dévoila sa Prizm fx-CG10 en octobre 2010. Elle arriva sur le marché américain en janvier 2011. À l’écran, un point du graphique avait la même couleur que sa valeur dans le tableur. Avec Picture Plot, les élèves pouvaient marquer des points le long du jet d’eau d’une fontaine sur une photo et ajuster une courbe à ces points.",
+                "En février 2012, parmi les exemples retenus par le site japonais Mynavi News pour présenter la fx-CG20 figurait une série de clichés des pales d’une éolienne en mouvement. Même les paires de parenthèses d’une formule se distinguaient par leur couleur. Casio annonçait la sortie japonaise pour le 2 mars. Le site prévoyait un prix de 25 000 yens environ."
+              ]
+            },
+            "de": {
+              "heading": "Eine Fontäne im Schaubild",
+              "paragraphs": [
+                "Casio stellte den Prizm fx-CG10 im Oktober 2010 vor. Im Januar 2011 kam er in den USA auf den Markt. Auf dem Bildschirm hatte ein Punkt im Diagramm dieselbe Farbe wie sein Wert in der Tabelle. Mit Picture Plot konnten Schüler auf einem Foto Punkte entlang eines Wasserstrahls markieren und eine Kurve an diese Punkte anpassen.",
+                "Als die japanische Redaktion von Mynavi News im Februar 2012 den fx-CG20 vorstellte, gehörte zu den Beispielen eine Bildfolge mit den rotierenden Flügeln eines Windrads. Sogar die Klammerpaare in einer Formel bekamen eigene Farben. Casio kündigte den japanischen Verkaufsstart für den 2. März an. Die Redaktion rechnete mit einem Preis um 25.000 Yen."
+              ]
+            },
+            "ja": {
+              "heading": "グラフに浮かぶ噴水",
+              "paragraphs": [
+                "カシオは2010年10月にPrizm fx-CG10を発表し、2011年1月に米国市場に送り出した。画面にはグラフ上の点と表計算の対応する数値が同じ色で表示される。ピクチャープロットを使えば、噴水の写真に水の軌跡をたどって点を打ち、点の並びに合う曲線を描くことができた。",
+                "2012年2月に日本のマイナビニュースがfx-CG20を紹介した際には、風力発電機の羽根が回る様子を捉えた連続写真も例に挙がった。数式の括弧まで対ごとに色分けされる。カシオが発表した国内発売日は3月2日。予想価格は約2万5千円だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "图上的喷泉",
+              "paragraphs": [
+                "卡西欧在2010年10月公布了Prizm fx-CG10，2011年1月在美国上市。屏幕上，图上的点和电子表格里对应的数值用同一种颜色显示。学生可以用Picture Plot功能，沿着喷泉照片里的水柱打几个点，再根据这些点拟合出一条曲线。",
+                "2012年2月，日本媒体Mynavi News介绍fx-CG20时，举的例子包括一组风力发电机叶片旋转的连续照片。连公式里一对对括号都能用不同颜色区分。卡西欧把日本上市日期定在3月2日，媒体估计售价在2.5万日元左右。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              2,
+              6,
+              7
+            ],
+            [
+              1,
+              2,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A new job for SHIFT",
+              "paragraphs": [
+                "In Woblyware’s 2010 browser game Gravity Duck, the X key reversed gravity. PierrotLL began a Prizm version in November 2011. Here the arrows moved the duck. SHIFT sent it falling toward the ceiling. A gravity well could turn the journey sideways on the way to a golden egg.",
+                "The 7 April 2012 download contained GravityDuck.g3a and the source code. OPTN brought up the frame counter. All forty stages were there. A little flourish between them was missing. The programmer had run out of space in memory to load the growing duck and the fade to black."
+              ]
+            },
+            "ru": {
+              "heading": "Новая работа для SHIFT",
+              "paragraphs": [
+                "В браузерной игре Gravity Duck студии Woblyware 2010 года нажатие X меняло направление силы тяжести. В ноябре 2011 года PierrotLL взялся за версию для Prizm. Уткой управляли стрелками. Стоило нажать SHIFT, и она падала на потолок. По пути к золотому яйцу гравитационная воронка могла отправить её вбок.",
+                "В архиве от 7 апреля 2012 года лежали файл GravityDuck.g3a и исходный код. По клавише OPTN появлялся счётчик кадров. Все сорок уровней были на месте. Пропала маленькая сценка между ними. В памяти не хватило места для анимации, в которой утка вырастает, а экран гаснет."
+              ]
+            },
+            "es": {
+              "heading": "Otro oficio para SHIFT",
+              "paragraphs": [
+                "En Gravity Duck, el juego de navegador de Woblyware de 2010, la tecla X invertía la gravedad. PierrotLL empezó la versión para Prizm en noviembre de 2011. Aquí las flechas movían al pato. Con SHIFT caía hacia el techo. De camino al huevo de oro, un pozo de gravedad podía lanzarlo de lado.",
+                "La descarga del 7 de abril de 2012 incluía GravityDuck.g3a y el código fuente. OPTN mostraba el contador de fotogramas. Estaban los cuarenta niveles. Faltaba un pequeño detalle entre uno y otro. Al programador no le quedaba memoria para cargar la animación en que el pato crecía y la pantalla se fundía a negro."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Outra função para SHIFT",
+              "paragraphs": [
+                "No jogo de navegador Gravity Duck, lançado pela Woblyware em 2010, a tecla X invertia a gravidade. PierrotLL começou a versão para Prizm em novembro de 2011. Aqui as setas moviam o pato. Com SHIFT, ele caía em direção ao teto. No caminho até o ovo de ouro, um poço de gravidade podia jogá-lo de lado.",
+                "O pacote de 7 de abril de 2012 trazia o arquivo GravityDuck.g3a e o código-fonte. OPTN mostrava o contador de quadros. As quarenta fases estavam lá. Faltava um detalhe na passagem de uma para outra. O programador ficou sem memória para carregar a animação em que o pato crescia e a tela escurecia."
+              ]
+            },
+            "fr": {
+              "heading": "Un nouveau rôle pour SHIFT",
+              "paragraphs": [
+                "Dans Gravity Duck, un jeu sur navigateur de Woblyware paru en 2010, la touche X inversait la gravité. PierrotLL entama son adaptation sur Prizm en novembre 2011. Les flèches déplaçaient le canard et SHIFT le faisait tomber vers le plafond. En route vers l’œuf d’or, un puits de gravité pouvait l’envoyer sur le côté.",
+                "L’archive du 7 avril 2012 contenait GravityDuck.g3a et le code source. OPTN affichait le nombre d’images par seconde. Les quarante niveaux étaient là. Il manquait une petite animation entre eux. Le programmeur n’avait plus assez de mémoire pour y faire tenir le canard qui grandissait et le fondu au noir."
+              ]
+            },
+            "de": {
+              "heading": "Ein neuer Auftrag für SHIFT",
+              "paragraphs": [
+                "Im Browserspiel Gravity Duck von Woblyware aus dem Jahr 2010 kehrte die Taste X die Schwerkraft um. PierrotLL begann im November 2011 mit der Prizm-Fassung. Hier bewegten die Pfeiltasten die Ente. Mit SHIFT fiel sie zur Decke. Auf dem Weg zum goldenen Ei konnte ein Schwerkraftfeld sie zur Seite schleudern.",
+                "Das Archiv vom 7. April 2012 enthielt GravityDuck.g3a und den Quelltext. OPTN blendete die Bildrate ein. Alle vierzig Level waren dabei. Ein kleines Detail beim Übergang fehlte. Für die wachsende Ente und die Schwarzblende hatte der Programmierer keinen Platz mehr im Speicher."
+              ]
+            },
+            "ja": {
+              "heading": "SHIFTの新しい役目",
+              "paragraphs": [
+                "Woblywareが2010年に発表したブラウザーゲーム『Gravity Duck』では、Xキーで重力を逆転させた。PierrotLLがPrizm版を作り始めたのは2011年11月。矢印キーでアヒルを動かし、SHIFTで天井に向かって落とす。金の卵を目指す途中で重力の井戸に触れると、真横に飛ばされることもある。",
+                "2012年4月7日の配布ファイルにはGravityDuck.g3aとソースコードが入っていた。OPTNを押すと毎秒のコマ数が出る。全40面がそろったものの、場面の切り替わりでちょっとした演出が抜けた。アヒルが大きくなる動きと暗転を読み込むメモリーが足りなかったという。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "SHIFT的新差事",
+              "paragraphs": [
+                "Woblyware在2010年推出的网页游戏《Gravity Duck》，用X键反转重力。2011年11月，PierrotLL开始做Prizm版。方向键负责移动鸭子。按下SHIFT，它就朝天花板落去。去捡金蛋的路上，遇到重力井，鸭子还可能横着飞出去。",
+                "2012年4月7日的下载包里有GravityDuck.g3a和源代码。按OPTN就能调出帧数显示。四十关一关没少，少的是关卡之间的一小段过场。内存不够，装不下鸭子变大和画面渐暗的动画。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              7,
+              8,
+              9,
+              16
+            ],
+            [
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Where did the words go?",
+              "paragraphs": [
+                "In 2018 the duck reached the Graph 90+E, a French member of the fx-CG50 family. As a developer called Lephenixnoir recalled, Nemhardy had begun adapting the game about a year earlier. Some builds lost the text. In others the words stayed and the pictures vanished.",
+                "At first only Critor had a Graph 90+E to try it on. On 8 April Lephenixnoir reported fixing the way the game called a system function and loaded its pictures. Nemhardy confirmed the result on the calculator."
+              ]
+            },
+            "ru": {
+              "heading": "Куда делись слова",
+              "paragraphs": [
+                "В 2018 году утка добралась до Graph 90+E, французской модели семейства fx-CG50. По воспоминаниям разработчика под именем Lephenixnoir, его коллега Nemhardy взялся за перенос примерно годом раньше. В одних сборках пропадал текст. В других слова оставались, зато исчезали картинки.",
+                "Поначалу из всей компании только у Critor был Graph 90+E для проверки. 8 апреля Lephenixnoir сообщил, что поправил обращение игры к системной функции и загрузку картинок. Nemhardy проверил результат на калькуляторе."
+              ]
+            },
+            "es": {
+              "heading": "¿Adónde fueron las letras?",
+              "paragraphs": [
+                "En 2018 el pato llegó a la Graph 90+E, un modelo francés de la familia fx-CG50. Según contó el programador Lephenixnoir, Nemhardy había empezado la adaptación un año antes. En algunas versiones desaparecía el texto. En otras quedaban las letras y se esfumaban las imágenes.",
+                "Al principio solo Critor tenía una Graph 90+E para hacer pruebas. El 8 de abril Lephenixnoir anunció que había corregido la llamada a una función del sistema y la carga de imágenes. Nemhardy comprobó el resultado en la calculadora."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Cadê as letras?",
+              "paragraphs": [
+                "Em 2018 o pato chegou à Graph 90+E, um modelo francês da família fx-CG50. Segundo o programador Lephenixnoir, Nemhardy tinha começado a adaptação cerca de um ano antes. Em algumas versões sumia o texto. Em outras as letras ficavam, mas as imagens desapareciam.",
+                "A princípio, só Critor tinha uma Graph 90+E para testar o jogo. Em 8 de abril Lephenixnoir contou que corrigira a chamada de uma função do sistema e o carregamento das imagens. Nemhardy conferiu o resultado na calculadora."
+              ]
+            },
+            "fr": {
+              "heading": "Où sont passées les lettres ?",
+              "paragraphs": [
+                "En 2018 le canard arriva sur la Graph 90+E, modèle français de la famille fx-CG50. D’après le développeur Lephenixnoir, Nemhardy avait entamé l’adaptation environ un an plus tôt. Certaines versions perdaient le texte à l’écran. Dans d’autres, les lettres restaient et les images disparaissaient.",
+                "Au début, seul Critor disposait d’une Graph 90+E pour les essais. Le 8 avril, Lephenixnoir raconta avoir corrigé l’appel à une fonction du système et le chargement des images. Nemhardy valida le résultat sur la calculatrice."
+              ]
+            },
+            "de": {
+              "heading": "Wo sind die Buchstaben hin?",
+              "paragraphs": [
+                "2018 erreichte die Ente den Graph 90+E, ein französisches Modell der fx-CG50-Familie. Wie der Entwickler Lephenixnoir berichtete, hatte Nemhardy etwa ein Jahr zuvor mit der Anpassung begonnen. In manchen Fassungen fehlte der Text. In anderen blieben die Buchstaben und die Bilder verschwanden.",
+                "Anfangs hatte nur Critor einen Graph 90+E zum Testen. Am 8. April berichtete Lephenixnoir von zwei Korrekturen am Aufruf einer Systemfunktion und am Laden der Bilder. Nemhardy bestätigte das Ergebnis auf dem Taschenrechner."
+              ]
+            },
+            "ja": {
+              "heading": "消えた文字の行方",
+              "paragraphs": [
+                "2018年には、fx-CG50シリーズのフランス向けモデルGraph 90+Eにもアヒルが登場した。開発者のLephenixnoirによると、Nemhardyが移植に着手したのはその約一年前だった。試作版によっては文字が表示されない。文字が残ったと思ったら、今度は絵が消えた。",
+                "当初、試せる実機を持っていたのは仲間の中でCritorだけだった。4月8日、Lephenixnoirはシステムの機能を呼び出す箇所と画像の読み込み方を直したと報告した。Nemhardyが実機で動作を確認した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "文字去哪儿了",
+              "paragraphs": [
+                "2018年，鸭子又来到了fx-CG50家族面向法国市场的Graph 90+E上。按开发者Lephenixnoir的回忆，Nemhardy大约在一年前就开始动手移植了。有的版本编译出来不显示文字。换个版本，文字保住了，图却不见了。",
+                "起初，几个人里只有Critor手头有Graph 90+E能试。4月8日，Lephenixnoir发帖说，他改正了一处系统功能的调用方式和图片的加载方法。Nemhardy在计算器上验证了结果。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              4,
+              10,
+              11
+            ],
+            [
+              10,
+              11,
+              12
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Three shapes at once",
+              "paragraphs": [
+                "The pictured fx-CG50 has straighter sides than the tapered fx-CG10. Both have 384 × 216 dots on the screen. On the CG50 a student could plot three shapes at once, turn a cylinder to look at it from above or cut it with a plane to see the section.",
+                "In January 2017 Casio America announced a spring release at a suggested $99.99. In Japan it went on sale on 20 October. Ten days later the blogger akatuki wrote that many of the cheaper online shops would have to order it from the manufacturer."
+              ]
+            },
+            "ru": {
+              "heading": "Три фигуры сразу",
+              "paragraphs": [
+                "У изображённого на фотографии fx-CG50 боковые грани прямее, чем у сужавшегося к одному концу fx-CG10. Разрешение экрана у обоих одинаковое, 384 × 216 точек. На CG50 школьник мог построить сразу три фигуры, повернуть цилиндр, чтобы заглянуть сверху, или рассечь его плоскостью и увидеть сечение.",
+                "В январе 2017 года американское отделение Casio пообещало выпустить модель весной по рекомендованной цене 99,99 доллара. В Японии продажи начались 20 октября. Десять дней спустя блогер akatuki писал, что многие интернет-магазины с низкими ценами ещё только собирались заказывать калькулятор у производителя."
+              ]
+            },
+            "es": {
+              "heading": "Tres figuras a la vez",
+              "paragraphs": [
+                "La fx-CG50 de la foto tiene los laterales más rectos que la fx-CG10, que se estrechaba hacia un extremo. Ambas tienen una pantalla de 384 × 216 puntos. En la CG50 se podían dibujar tres figuras a la vez, girar un cilindro para verlo desde arriba o cortarlo con un plano para ver la sección.",
+                "En enero de 2017 Casio America anunció un lanzamiento en primavera a un precio recomendado de 99,99 dólares. En Japón salió a la venta el 20 de octubre. Diez días después, el bloguero akatuki escribió que muchas tiendas en línea con precios bajos tendrían que encargarla al fabricante."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Três figuras de uma vez",
+              "paragraphs": [
+                "A fx-CG50 da foto tem as laterais mais retas do que a fx-CG10, que se estreitava numa das pontas. A tela das duas tem 384 × 216 pontos. Na CG50 dava para desenhar três figuras ao mesmo tempo, girar um cilindro para vê-lo de cima ou cortá-lo com um plano para ver a seção.",
+                "Em janeiro de 2017 a Casio America anunciou o lançamento para a primavera dos Estados Unidos, com preço sugerido de US$ 99,99. No Japão as vendas começaram em 20 de outubro. Dez dias depois o blogueiro akatuki escreveu que muitas lojas on-line com preços baixos ainda teriam de encomendar a calculadora ao fabricante."
+              ]
+            },
+            "fr": {
+              "heading": "Trois figures à la fois",
+              "paragraphs": [
+                "La fx-CG50 en photo a des côtés plus droits que la fx-CG10 à la silhouette effilée. Toutes deux affichent 384 × 216 points. Sur la CG50, on pouvait représenter trois figures à la fois, faire tourner un cylindre pour le voir de dessus ou le couper par un plan pour en observer la section.",
+                "En janvier 2017, Casio America annonça une sortie au printemps au prix conseillé de 99,99 dollars. Au Japon, les ventes débutèrent le 20 octobre. Dix jours plus tard, le blogueur akatuki racontait que bon nombre de boutiques en ligne pratiquant des prix bas devaient encore passer commande au fabricant."
+              ]
+            },
+            "de": {
+              "heading": "Drei Körper auf einmal",
+              "paragraphs": [
+                "Der abgebildete fx-CG50 hat geradere Seiten als der schmal zulaufende fx-CG10. Beide Bildschirme haben 384 × 216 Punkte. Auf dem CG50 konnte man drei Körper gleichzeitig darstellen, einen Zylinder zur Ansicht von oben drehen oder mit einer Ebene schneiden, um die Schnittfläche zu sehen.",
+                "Im Januar 2017 kündigte Casio America den Verkaufsstart für das Frühjahr an. Die Preisempfehlung lag bei 99,99 US-Dollar. In Japan begann der Verkauf am 20. Oktober. Zehn Tage später schrieb der Blogger akatuki, dass viele günstige Onlinehändler den Rechner erst beim Hersteller bestellen mussten."
+              ]
+            },
+            "ja": {
+              "heading": "立体を三つ同時に",
+              "paragraphs": [
+                "写真のfx-CG50は、片側が細くなっているfx-CG10に比べて側面がまっすぐだ。画面はどちらも384 × 216ドット。CG50では三つの立体を同時に描き、円柱を回して上から眺めたり、平面で切った断面を調べたりできた。",
+                "2017年1月、米国のカシオは春に希望小売価格99.99ドルで発売すると発表した。日本では10月20日に発売された。十日後、ブログ執筆者のakatukiは、安値を付けた通販店の多くがメーカーからの取り寄せだったと書いている。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一次画三个立体",
+              "paragraphs": [
+                "照片里的fx-CG50两侧更直，fx-CG10的机身则向一头收窄。两款屏幕都是384 × 216点阵。用CG50能同时画出三个立体，转动圆柱从上面观察，还能用平面把它切开，看看截面。",
+                "2017年1月，卡西欧美国公司宣布这款计算器将于春季上市，建议零售价为99.99美元。日本开卖是在10月20日。十天后，博主akatuki写道，网上不少报价低的店铺还得向厂家订货。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              13,
+              14
+            ],
+            [
+              14,
+              15
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The second file",
+              "paragraphs": [
+                "Connected to a computer, the CG50 offered a USB Flash option. Its storage appeared as a drive. Copying a G3A file to the top level added an application to the menu. The puzzle game Laser Logic also needed a file called LASER.dat there.",
+                "In March 2025 the programmer calamari added CG50 support. The beam players steered with mirrors and splitters through sixty puzzles turned red. For that September Casio’s British education team was already advising schools to start new classes with the CG100 while continuing to use the CG50 in existing ones."
+              ]
+            },
+            "ru": {
+              "heading": "Второй файл",
+              "paragraphs": [
+                "При подключении к компьютеру CG50 предлагал выбрать USB Flash. Память калькулятора становилась видна как диск. Если скопировать файл G3A прямо на него, вне папок, в меню появлялось новое приложение. Для головоломки Laser Logic туда же нужно было положить файл LASER.dat.",
+                "В марте 2025 года программист под псевдонимом calamari добавил поддержку CG50. Луч, который игрок направлял зеркалами и делителями в шестидесяти задачах, стал красным. А к сентябрю британское отделение Casio уже советовало школам брать для новых классов CG100. Тем, кто начал учиться с CG50, предлагали продолжать с ним."
+              ]
+            },
+            "es": {
+              "heading": "El segundo archivo",
+              "paragraphs": [
+                "Al conectarla a un ordenador, la CG50 ofrecía la opción USB Flash. Su memoria aparecía como una unidad de disco. Bastaba copiar un archivo G3A en el nivel superior, fuera de las carpetas, para añadir una aplicación al menú. El juego de lógica Laser Logic requería además un archivo llamado LASER.dat en ese mismo lugar.",
+                "En marzo de 2025 el programador calamari añadió una versión para la CG50. El rayo que se dirigía con espejos y divisores en sesenta problemas pasó a ser rojo. Para ese septiembre Casio ya aconsejaba a las escuelas británicas usar la CG100 en los nuevos grupos. Los que habían empezado con la CG50 podían seguir con ella."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O segundo arquivo",
+              "paragraphs": [
+                "Ao se conectar a um computador, a CG50 oferecia a opção USB Flash. A memória aparecia como uma unidade de disco. Bastava copiar um arquivo G3A para a raiz da unidade, fora das pastas, para acrescentar um aplicativo ao menu. O jogo Laser Logic precisava também de um arquivo chamado LASER.dat no mesmo lugar.",
+                "Em março de 2025 o programador calamari acrescentou suporte à CG50. O feixe que o jogador dirigia com espelhos e divisores em sessenta desafios ganhou a cor vermelha. Para aquele mês de setembro a Casio já recomendava às escolas britânicas começar as turmas novas com a CG100. Quem já usava a CG50 podia continuar com ela."
+              ]
+            },
+            "fr": {
+              "heading": "Le deuxième fichier",
+              "paragraphs": [
+                "Reliée à un ordinateur, la CG50 proposait l’option USB Flash. Sa mémoire apparaissait comme un disque. Pour ajouter une application au menu, il suffisait de copier un fichier G3A à la racine de ce disque, en dehors de tout dossier. Le jeu de réflexion Laser Logic exigeait aussi un fichier nommé LASER.dat au même endroit.",
+                "En mars 2025, le programmeur calamari rendit le jeu compatible avec la CG50. Le rayon qu’on dirigeait à l’aide de miroirs et de séparateurs dans soixante énigmes prit une couleur rouge. Pour la rentrée de septembre, Casio conseillait déjà aux écoles britanniques d’équiper les nouvelles classes de CG100. Celles qui utilisaient la CG50 pouvaient la garder."
+              ]
+            },
+            "de": {
+              "heading": "Die zweite Datei",
+              "paragraphs": [
+                "Am Computer bot der CG50 die Option USB Flash an. Sein Speicher erschien als Laufwerk. Kopierte man eine G3A-Datei auf die oberste Ebene des Laufwerks, erschien ein neues Programm im Menü. Das Denkspiel Laser Logic brauchte dort zusätzlich eine Datei namens LASER.dat.",
+                "Im März 2025 baute der Programmierer calamari Unterstützung für den CG50 ein. Der Strahl, den man in sechzig Aufgaben mit Spiegeln und Strahlteilern lenkte, wurde rot. Für den Schulbeginn im September empfahl Casio britischen Schulen schon den CG100 für neue Klassen. Wer mit dem CG50 begonnen hatte, konnte ihn weiterverwenden."
+              ]
+            },
+            "ja": {
+              "heading": "もう一つのファイル",
+              "paragraphs": [
+                "CG50をパソコンにつなぎ、USB Flashを選ぶと、保存用メモリーがドライブとして現れる。フォルダーの外の一番上の階層にG3Aファイルを置けば、メニューにアプリが加わる。パズルゲーム『Laser Logic』には同じ場所にLASER.datというファイルも必要だった。",
+                "2025年3月、プログラマーのcalamariがCG50に対応させた。全60問のパズルで鏡やビームスプリッターを使って導く光線に赤い色が付いた。その年の9月に新学期を迎える英国の学校に、カシオは新しいクラスでCG100を採用し、すでにCG50を使っているクラスではそのまま使い続けるよう勧めていた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "第二个文件",
+              "paragraphs": [
+                "把CG50接到电脑上，选USB Flash，计算器的存储空间就显示为一个盘。把G3A文件直接放在最外层，不进任何文件夹，菜单里就多了一个应用。解谜游戏《Laser Logic》还得在同一位置放一个名为LASER.dat的文件。",
+                "2025年3月，程序员calamari为游戏增加了对CG50的支持。六十道谜题里，玩家用镜子和分束器引导的激光变成了红色。到了那年9月开学，卡西欧已经建议英国学校给新班级配CG100，原来用CG50上课的班级可以继续用。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "nspire",

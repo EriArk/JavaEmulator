@@ -1,0 +1,246 @@
+{
+  "id": "casio-prizm",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.cemetech.net/forum/viewtopic.php?highlight=&t=7382",
+      "type": "developer",
+      "language": "en",
+      "date": "2012-02-03",
+      "by": "PierrotLL and gbl08ma / Cemetech",
+      "title": "[Prizm] Gravity Duck",
+      "locator": "Opening message with April updates and first reply on 3 February",
+      "supports": "PierrotLL wrote the initial build in November 2011 without a physical Prizm, observed 50 frames per second in emulation. Reader reported 14 or 15 on an fx-CG20 and found it easy to play. Menu work in April, missing growing duck and fades.",
+      "passages": [
+        "card",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.cemetech.net/downloads/files/732/x732",
+      "type": "developer",
+      "language": "en",
+      "date": "2012-04-07",
+      "by": "PierrotLL / Cemetech",
+      "title": "Gravity Duck",
+      "locator": "Archive entry, controls and technical details. Linked x732 package README.txt and src/engine.c lines 157–185, 330–364",
+      "supports": "Arrow keys, SHIFT and OPTN, 40 stages, golden eggs and gravity wells, GravityDuck.g3a with README and source, omitted animation. Archive identifies Woblyware as Flash author. Code switches horizontal and vertical movement in gravity wells.",
+      "passages": [
+        "card",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://newatlas.com/science/casio-unveils-next-gen-graphing-calculator/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2010-10-11",
+      "by": "Paul Ridden / New Atlas",
+      "title": "Casio unveils next gen graphing calculator",
+      "locator": "PRIZM announcement, Picture Plot and projected availability",
+      "supports": "fx-CG10 announcement in October 2010, January 2011 US plans, color matching, USB connections and graphing over images.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.datamath.org/Related/Casio/fx-CG10.htm",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2011-03-16",
+      "by": "Joerg Woerner / Datamath Calculator Museum",
+      "title": "CASIO fx-CG10 (Prizm)",
+      "locator": "Calculator data and introduction",
+      "supports": "January 2011, 384 × 216 display, fountain and bridge examples, spreadsheet and graph colors.",
+      "passages": [
+        "facts",
+        "1.1",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://news.mynavi.jp/article/20120210-a118/",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2012-02-10",
+      "by": "マイナビニュース",
+      "title": "カシオ、高精細カラー液晶を搭載したグラフ関数電卓「fx-CG20」を発表",
+      "locator": "Launch date and market estimate, 括弧の自動色付け and ピクチャープロット",
+      "supports": "Japanese launch planned 2 March at roughly 25,000 yen. Colored parentheses, fountain and wind turbine images for plotting.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.gpstudios.com/games/view/gravity-duck",
+      "type": "collection",
+      "language": "en",
+      "date": "2010-10-07",
+      "by": "Woblyware / GP Studios",
+      "title": "Gravity Duck",
+      "locator": "Game overview and keyboard controls",
+      "supports": "Original Woblyware game offered in 2010, X for gravity, 40 levels and eggs. Date of host listing.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.planet-casio.com/Fr/programmes/programme1856-5-gravityduck-pierrotll-jeux-add-ins.html",
+      "type": "developer",
+      "language": "fr",
+      "date": "2012-02-03",
+      "by": "PierrotLL / Planète Casio",
+      "title": "Gravityduck",
+      "locator": "Description and version 0.9, updated 8 April 2018",
+      "supports": "Flash adaptation, initial and updated dates, 40 levels, memory and transition details, Graph 90+E update.",
+      "passages": [
+        "2.1",
+        "2.2",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.planet-casio.com/Fr/forums/topic15099-1-gravity-duck-debarque-sur-graph-90e.html",
+      "type": "developer",
+      "language": "fr",
+      "date": "2018-04-08",
+      "by": "Lephenixnoir / Planète Casio",
+      "title": "Gravity Duck débarque sur Graph 90+E !",
+      "locator": "First post",
+      "supports": "Port-specific development story. Nemhardy, Critor, text and bitmap rendering, testing and fixes.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://edu.casio.com/intl/support/downloads/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Casio",
+      "title": "OS Updates & Add-ins",
+      "locator": "fx-CG50 Series, compatible models",
+      "supports": "Official family groups fx-CG50 with GRAPH90+ E and fx-CG50 AU.",
+      "passages": [
+        "facts",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.prnewswire.com/news-releases/casio-raises-bar-for-education-tools-with-new-prizm-graphing-calculator-300387112.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2017-01-09",
+      "by": "Casio America / PR Newswire",
+      "title": "Casio Raises Bar For Education Tools With New PRIZM™ Graphing Calculator",
+      "locator": "Casio’s US release, design, 3D graphs and price",
+      "supports": "CG10 tapered vs CG50 squarer body, spring sales plan at suggested US$99.99, cylinder and section views.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://weekly.ascii.jp/elem/000/001/557/1557193/",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2017-09-26",
+      "by": "行正和義 / 週刊アスキー",
+      "title": "カシオ、立体図形の描画や解析ができる関数電卓「fx-CG50」",
+      "locator": "Release details and hardware",
+      "supports": "Japan 20 October launch announced, up to three 3D graphs, rotation, sections, 384 × 216 screen, USB, four AAA cells.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://akatuki-724.blogspot.com/2017/10/fx-cg50_30.html",
+      "type": "primary",
+      "language": "ja",
+      "date": "2017-10-30",
+      "by": "akatuki / 高機能電卓の情報",
+      "title": "いいぞう、fx-CG50 !",
+      "locator": "Opening and remarks on online retailers",
+      "supports": "20 October Japanese release and an observer’s experience finding limited stock and special-order listings. No wider sales claim.",
+      "passages": [
+        "facts",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.casio.com/content/dam/casio/global/support/manuals/calculators/pdf/004-en/f/fx-CG50_Soft_v300_EN.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Casio",
+      "title": "fx-CG50 Software User’s Guide, version 3.00",
+      "locator": "Chapter 13, pp. 13-4, 13-7–13-9 (PDF pp. 444, 447–449)",
+      "supports": "Select USB Flash, open drive, copy G3A to root to add an application to the main menu.",
+      "passages": [
+        "facts",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.planet-casio.com/Fr/programmes/programme4299-1-laser-logic-calamari-jeux-reflexion.html",
+      "type": "developer",
+      "language": "fr",
+      "date": "2022-10-10",
+      "by": "calamari / Planète Casio",
+      "title": "Laser Logic",
+      "locator": "Bilingual instructions, release notes posted by Calamari on 29 March and 5 April 2025",
+      "supports": "Version 1.3 added color support for CG50 and related calculators, red laser, mirrors and beam splitters, 60 puzzles and separate LASER.dat at top level. Current listing is 1.4.",
+      "passages": [
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://education.casio.co.uk/support/faqs/?hsLang=en-us",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Casio Education UK",
+      "title": "FAQs",
+      "locator": "General fx-CG100 FAQs, “How long can I continue to purchase fx-CG50?”",
+      "supports": "Planned discontinuation from September 2025 and UK advice to continue with installed CG50 units or start new classes with CG100.",
+      "passages": [
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.casio-education.fr/produits/graph-90-e/",
+      "type": "primary",
+      "language": "fr",
+      "date": null,
+      "by": "CASIO Éducation France",
+      "title": "Graph 90+E",
+      "locator": "French secondary education range and product description",
+      "supports": "Graph 90+E is marketed for French classrooms with a color display.",
+      "passages": [
+        "3.1"
+      ]
+    }
+  ],
+  "limits": [
+    "The year is the pictured fx-CG50, not the earlier Prizm. October 2010 is an unveiling for the CG10. The 2011 US appearance is supported by a contemporary announcement and Datamath, despite a Japanese retrospective using October 2010 as launch. Accounts give different bundled image counts, omitted. Japanese price for CG20 was a forecast. The CG50 price in the US was suggested, and the Japanese retail account is one writer’s experience. Sales by model and worldwide date of last sale unconfirmed. British school guidance does not establish global discontinuation. OPTN is documented on the published port. The early performance numbers refer to the demo and personal reports only. The amended Graph 90+E version and original Prizm package are separate. No assumption about other calculators or apps running these exact editions. Gravity Duck’s Flash origin and calculator versions are credited independently. Equipment is identified by the credited Quinticdot photograph, with its attribution and license kept in the picture ledger."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

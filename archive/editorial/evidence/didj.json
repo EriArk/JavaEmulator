@@ -1,0 +1,165 @@
+{
+  "id": "didj",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://t7.leapfrog.com/images/d/Didj.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "2008",
+      "by": "LeapFrog Enterprises",
+      "title": "Didj Custom Gaming System. Product Guide & Instructions",
+      "locator": "605-11234-B, sheets 1–3. Getting Started, Instructions For Play, JetPack Heroes, Country Selection",
+      "supports": "Age range, first-run settings and profiles, CD-ROM and USB transfer, free game, four operations, badges and Micromods, separate examples of spelling and multiplication practice.",
+      "passages": [
+        "card",
+        "facts",
+        "2.1",
+        "2.2",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.awn.com/news/leapfrog-lets-games-begin-new-web-connected-gaming-handhelds-available-now",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2008-07-07",
+      "by": "Annemarie Moody / Animation World Network",
+      "title": "LeapFrog Lets the Games Begin: New Web-Connected Gaming Handhelds Available Now",
+      "locator": "LeapFrog announcement, US retail prices and launch software at end",
+      "supports": "Leapster2 and Didj sold side by side, age ranges, prices, Sonic and August plans for selecting learning content. Date and byline in AWN news index.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.mygamer.com/leapster-didj-hardware-review/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2009-01-14",
+      "by": "SquallSnake / MyGamer",
+      "title": "Leapster – DIDJ Hardware Review",
+      "locator": "The Sonic the Hedgehog cartridge and comparison with Sonic X toward end",
+      "supports": "Gold rings interrupt the run for a spelling round. Jetpack download, controls and cartridges. Byline from article metadata.",
+      "passages": [
+        "card"
+      ]
+    },
+    {
+      "url": "https://abcnews.com/Technology/story?id=5593380&page=1",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2008-08-16",
+      "by": "ABC News",
+      "title": "Leapster grows up with Didj",
+      "locator": "Third and fourth paragraphs, controls and drills",
+      "supports": "No touchscreen. Additional shoulder keys, configurable spelling words or multiplication factors depending on game.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.engadget.com/2008-02-05-leapfrog-intros-web-connected-leapster2-and-didj-handhelds.html",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2008-02-05",
+      "by": "Darren Murph / Engadget",
+      "title": "LeapFrog intros web-connected Leapster2 and Didj handhelds",
+      "locator": "Panel specification",
+      "supports": "320 × 240 display and US introductory prices.",
+      "passages": [
+        "facts"
+      ]
+    },
+    {
+      "url": "https://dadomatic.com/leapfrog-hops-up-to-the-didj/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2008-11-23",
+      "by": "Chris Brogan / Dad-O-Matic",
+      "title": "LeapFrog Hops Up to the Didj",
+      "locator": "Family evaluation of supplied unit",
+      "supports": "Six-year-old Violette’s earlier Leapster, Jetpack download and reaction to Hannah Montana. Her father compares Connect to iTunes.",
+      "passages": [
+        "1.1",
+        "2.1",
+        "2.2",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://stephanieoppenheim.com/2008/09/didj/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2008-09-24",
+      "by": "Stephanie Oppenheim / Stephanie Oppenheim on Toys",
+      "title": "Didj",
+      "locator": "Original test report",
+      "supports": "Test family liked the spelling feature and encountered loading problems. The reviewer also had trouble.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1138951/000119312510036359/d10k.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2010",
+      "by": "LeapFrog Enterprises / SEC",
+      "title": "Form 10-K for the fiscal year ended December 31, 2009",
+      "locator": "Item 1, paragraph on the Didj custom gaming system",
+      "supports": "2008 introduction, fifteen games and Star Wars: The Clone Wars.",
+      "passages": [
+        "facts",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://leapfrog.happyfox.com/kb/article/158-1792/",
+      "type": "primary",
+      "language": "en",
+      "date": "2017-01-01",
+      "by": "LeapFrog Support",
+      "title": "Why does my Didj always say it needs a tune up?",
+      "locator": "Opening note and incomplete first sync",
+      "supports": "Last sales in 2010. Recurring tune-up message could reflect an incomplete first connection.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://leapfrog.happyfox.com/kb/article/716-1213/",
+      "type": "primary",
+      "language": "en",
+      "date": "2023-11-08",
+      "by": "LeapFrog Support",
+      "title": "I cannot find the LeapFrog Connect software for my device.",
+      "locator": "First group of devices, including Didj",
+      "supports": "End of Connect for Didj on 1 April 2018. Existing content remains on the handheld.",
+      "passages": [
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The 2008 guide and family report establish a free JetPack Heroes transfer. Included does not imply a preinstalled copy on every unit. The guide gives examples of configurable assignments across titles. Selecting the week’s spelling words was announced for August, after retail availability.",
+    "The two families describe individual experiences. No general rate or cause of download failures can be inferred. LeapFrog dates the end of software support separately from the last hardware sales. Present service availability was not tested on a device."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

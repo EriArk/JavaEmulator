@@ -1,0 +1,177 @@
+{
+  "id": "flash-lite",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0305/09/n_janime.html",
+      "type": "interview",
+      "language": "ja",
+      "date": "2003-05-09",
+      "by": "斎藤健二 / ITmedia",
+      "title": "Flashで携帯はどう変わる？～ジェイ・アニメの505i対応",
+      "locator": "Interview with 高山晃 and producer 佐藤道明, 基本は待ち受け画像の進化形 and Webとの親和性の高い、Flash",
+      "supports": "Work on i世界名作劇場 for 505i, 10 KB GIF and 20 KB Flash experiences, meadow gradient and bitmap, scrolling movement, wallpaper and limits on inline input.",
+      "passages": [
+        "card",
+        "1.1",
+        "1.2",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.docomo.ne.jp/info/news_release/page/20030408a.html",
+      "type": "primary",
+      "language": "ja",
+      "date": "2003-04-08",
+      "by": "NTTドコモ",
+      "title": "大幅に機能向上した505iシリーズの開発",
+      "locator": "Macromedia Flashの搭載",
+      "supports": "505i announcement and animation on i-mode sites.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/keyword/27172.html",
+      "type": "secondary",
+      "language": "ja",
+      "date": "2005-12-27",
+      "by": "大和 哲 / ケータイ Watch",
+      "title": "ケータイ用語の基礎知識 第256回：Flash Lite とは",
+      "locator": "Japanese adoption chronology",
+      "supports": "Flash Lite as the mobile player and version 1.0 on the 505i series.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.itmedia.co.jp/mobile/0304/09/n_tetflash.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2003-04-09",
+      "by": "吉岡 徹 / ITmedia",
+      "title": "動く壁紙、クイズ、ゲーム──Flash、QVGA対応サイト続々",
+      "locator": "Opening count and サイバード、5種類のコンテンツを505i向けに用意",
+      "supports": "101 of 121 announced sites touted Flash, two named Flash games from Cybird for a 300-yen monthly service.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/14503.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2003-06-20",
+      "by": "関口 聖 / ケータイ Watch",
+      "title": "ドコモ夏野氏、「次期FOMAではFlashの容量を拡大」",
+      "locator": "Macromedia Flash Conference report and Q-JAM demonstration",
+      "supports": "Natsuno on requests to lift the 20 KB limit and promised increase for later FOMA, Index quiz over mobile and projected screen.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.globenewswire.com/news-release/2006/11/28/1848656/0/en/Nokia-gives-consumers-greater-choice-with-four-new-mobile-phones.html",
+      "type": "primary",
+      "language": "en",
+      "date": "2006-11-28",
+      "by": "Nokia / GlobeNewswire",
+      "title": "Nokia gives consumers greater choice with four new mobile phones",
+      "locator": "Amsterdam, Nokia 6300 - Clean styling, compact size",
+      "supports": "Stainless steel frame, thickness under 13.1 mm and estimated €250 before taxes and subsidies.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.globenewswire.com/news-release/2007/04/19/101076/0/fi/files/201569/0/results2007q1f.pdf#page=2",
+      "type": "primary",
+      "language": "fi",
+      "date": "2007-04-19",
+      "by": "Nokia / GlobeNewswire",
+      "title": "Nokian tammi-maaliskuun 2007 tulostiedote",
+      "locator": "Pages 2 and 5, first quarter shipments",
+      "supports": "First 6300 shipments in Q1 2007.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.teltarif.de/arch/2007/kw22/s26083.html",
+      "type": "contemporary review",
+      "language": "de",
+      "date": "2007-05-28",
+      "by": "Stefanie Frevert-Schönherr / teltarif.de",
+      "title": "Das Nokia 6300 im Alltags-Test",
+      "locator": "Neuvorstellung and Gute Telefonier-Eigenschaften",
+      "supports": "Two-inch display and resolution, flat number keys, clear pressure point and reach of edge keys.",
+      "passages": [
+        "facts",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.formeeting.it/download/Devices-with-FL-pre-installed.pdf",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": "2008-10-03",
+      "by": "Bill Perry / Adobe, preserved by formeeting.it",
+      "title": "Nokia handsets that have Adobe Flash Lite pre-installed (Announced)",
+      "locator": "Version 2.5, p. 1. Series 40 3rd Edition Feature Pack 2, 6300 column. Compare 5th Edition Feature Pack 1, 6300i",
+      "supports": "Visual inspection of the table confirms 2.0 and 240 × 320 entries for standalone player, wallpaper and screensaver. Browser cell blank. 6300i shows 3.0.",
+      "passages": [
+        "facts",
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.smartphone.ua/tests/nokia_6300_-_horosho_pererabotannoe_staroe_1809.html",
+      "type": "contemporary review",
+      "language": "ru",
+      "date": "2007-11-26",
+      "by": "Редакція Smartphone.ua",
+      "title": "Nokia 6300 - Хорошо переработанное старое",
+      "locator": "Снаружи and ...и внутри",
+      "supports": "Two side lights for incoming messages, Series 40, Flash Lite 2.0, SWF on screen and as screensaver.",
+      "passages": [
+        "facts",
+        "4.2",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/13551.html",
+      "type": "contemporary report",
+      "language": "ja",
+      "date": "2003-04-09",
+      "by": "関口 聖 / ケータイ Watch",
+      "title": "サイバード、505i対応でパワーアップした「デジタル所さん」",
+      "locator": "懸賞パズラー paragraph",
+      "supports": "Mechanics of the two games including the face-down memory pairs and slot machine, monthly price.",
+      "passages": [
+        "2.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The GIF frame count is this studio’s experience. The data cap and limits on keyboard input apply to the 2003 505i example. Titles and fee are taken from Cybird’s announcement as reported by ITmedia, not a play test. Q-JAM was presented in a Flash conference keynote. The report does not specify a handset or say that every participant used Flash Lite.",
+    "Do not attribute the Japanese games to Nokia. The 6300 and 6300i have different editions of Flash Lite. No in-browser playback inferred from the empty browser field. The price was Nokia’s estimate in November 2006, before tax and subsidy. The Finnish report dates actual shipments. Nokia’s frame specification takes precedence over the Ukrainian writer’s guess at the metal."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

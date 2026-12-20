@@ -1,0 +1,179 @@
+{
+  "id": "adobe-flash",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.gamedeveloper.com/design/tuning-canabalt",
+      "type": "developer",
+      "language": "en",
+      "date": "2010-09-29",
+      "by": "Adam Saltsman / Game Developer",
+      "title": "Tuning Canabalt",
+      "locator": "The Dimensions, jump and obstacle discussion, final paragraph on building hitboxes",
+      "supports": "Flash version, Flixel, 480 × 160 game view, doubling on web, jump height, two-pixel obstacles and eight-pixel allowance beyond a roof.",
+      "passages": [
+        "card",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.newgrounds.com/portal/view/510303",
+      "type": "developer",
+      "language": "en",
+      "date": "2009-09-02",
+      "by": "AdamAtomic, Danny Baranowsky and Cameron Taylor / Newgrounds",
+      "title": "Canabalt",
+      "locator": "Uploaded date, controls, Author Comments and Credits. Page since updated",
+      "supports": "Creator’s five-day estimate, jump keys, music, upload and front page date. The page credits a later Haxe/HTML5 port.",
+      "passages": [
+        "card",
+        "3.2",
+        "4.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://www.wired.com/story/history-of-macromedia-flash/",
+      "type": "interview",
+      "language": "en",
+      "date": "2019-09-18",
+      "by": "Will Bedingfield / WIRED",
+      "title": "The rise and fall of Flash, the annoying plugin that shaped the modern web",
+      "locator": "Interviews with Jonathan Gay and Tom Fulp, SmartSketch to Flash section",
+      "supports": "1995 trade show, early drawing and animation software, FutureSplash Animator, December 1996 Macromedia purchase, free browser player, tweening, ActionScript and Newgrounds.",
+      "passages": [
+        "facts",
+        "1.1",
+        "1.2",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/796343/000110465906066129/a06-20717_110q.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2006-10-11",
+      "by": "Adobe Systems Incorporated / US SEC",
+      "title": "Form 10-Q",
+      "locator": "Note 2, Acquisitions. Date from signature",
+      "supports": "Acquisition of Macromedia completed on December 3, 2005.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://helpx.adobe.com/animate/desktop/introduction-to-animate/documents.html",
+      "type": "manual",
+      "language": "en",
+      "date": "2026-03-27",
+      "by": "Adobe",
+      "title": "Work with Multiple File Types in Animate",
+      "locator": "About Animate files",
+      "supports": "Editable FLA document and compiled SWF for publishing to a page, distinct from the player.",
+      "passages": [
+        "facts",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.newgrounds.com/bbs/topic/1544355/1",
+      "type": "developer",
+      "language": "en",
+      "date": "2025-04-06",
+      "by": "Tom Fulp / Newgrounds",
+      "title": "The Portal 25th Anniversary",
+      "locator": "Launch account, edited April 7",
+      "supports": "Submissions by email in 1999, Ross helping automate the process, April 6, 2000 launch, instant publishing, votes and reviews.",
+      "passages": [
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.cultofmac.com/news/interview-makers-of-canabalt-talk-about-bringing-their-hit-flash-game-to-iphone-and-ipod-touch",
+      "type": "interview",
+      "language": "en",
+      "date": "2009-10-12",
+      "by": "Craig Grannell / Cult of Mac",
+      "title": "Interview: Makers of Canabalt Talk About Bringing Their Hit Flash Game to iPhone and iPod touch",
+      "locator": "Opening questions to Adam Saltsman and Eric Johnson",
+      "supports": "Web version before iPhone, Experimental Gameplay Project, one week allowed, one action, six grey tones and rooftop escape.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://www.adobe.com/products/flashplayer/end-of-life.html",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Adobe",
+      "title": "Adobe Flash Player EOL General Information",
+      "locator": "What does Flash Player EOL mean and timeline",
+      "supports": "Support ended December 31, 2020. Player began blocking Flash content January 12, 2021.",
+      "passages": [
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.newgrounds.com/bbs/topic/1538142/1",
+      "type": "developer",
+      "language": "en",
+      "date": "2024-09-13",
+      "by": "Tom Fulp / Newgrounds",
+      "title": "Ruffle & Flash Preservation Update",
+      "locator": "Opening of staff post",
+      "supports": "Newgrounds uses Ruffle to run Flash in the browser.",
+      "passages": [
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://ruffle.rs/compatibility",
+      "type": "developer",
+      "language": "en",
+      "date": null,
+      "by": "Ruffle project",
+      "title": "ActionScript Compatibility",
+      "locator": "Language and API, AVM 1 and AVM 2",
+      "supports": "Emulation supports different generations of ActionScript with known limitations. No percentage guarantees.",
+      "passages": [
+        "facts",
+        "2.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://ruffle.rs/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Ruffle project",
+      "title": "Ruffle - Flash Emulator",
+      "locator": "Project introduction",
+      "supports": "Open-source Flash Player emulator for browsers and desktop.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The decade on the label is the browser gaming era. Macromedia Flash predates Adobe’s purchase. The FLA example describes a common authoring route, not a requirement or a claim that Canabalt used that workflow. The illustration is a generic browser scene, not a capture of this game.",
+    "Five days is Saltsman’s own estimate in the portal comment. Seven days was the rule for the challenge. The September date belongs to this upload, not necessarily the original web premiere. The page now identifies an HTML5 port, not proof of Ruffle compatibility or of the original binary being served. The dates of support and player blocking are distinct."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

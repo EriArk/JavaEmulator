@@ -9164,7 +9164,15 @@
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
         "https://t7.leapfrog.com/images/d/Didj.pdf",
-        "https://github.com/vs-sr-dev/didjemu/blob/cbc47ea9d3e99a0610e1849ef0bd9f85bbf30565/docs/DIDJ_PLATFORM.md"
+        "https://www.awn.com/news/leapfrog-lets-games-begin-new-web-connected-gaming-handhelds-available-now",
+        "https://www.mygamer.com/leapster-didj-hardware-review/",
+        "https://abcnews.com/Technology/story?id=5593380&page=1",
+        "https://www.engadget.com/2008-02-05-leapfrog-intros-web-connected-leapster2-and-didj-handhelds.html",
+        "https://dadomatic.com/leapfrog-hops-up-to-the-didj/",
+        "https://stephanieoppenheim.com/2008/09/didj/",
+        "https://www.sec.gov/Archives/edgar/data/1138951/000119312510036359/d10k.htm",
+        "https://leapfrog.happyfox.com/kb/article/158-1792/",
+        "https://leapfrog.happyfox.com/kb/article/716-1213/"
       ],
       "specs": {
         "display": "320 × 240 px",
@@ -9173,38 +9181,447 @@
       },
       "copy": {
         "en": {
-          "headline": "A school lesson inside a jetpack adventure",
-          "article": "LeapFrog put a directional pad, two action buttons and shoulder buttons around the Didj’s color screen in 2008. The included JetPack Heroes let players steer a flying hero through a side-scrolling world, then stop to answer questions. Cartridges brought other adventures to the same machine. At home, a USB connection to LeapFrog Connect let families choose learning material for supported games and transfer rewards back to the handheld."
+          "headline": "A spelling lesson at full speed",
+          "article": "Sonic runs, jumps and fights Dr. Eggman. Pick up one of the big gold rings and the race stops for a spelling game. Then off he goes again. LeapFrog put this version of Sonic the Hedgehog on a cartridge for the Didj in 2008. In games that practised spelling, a family could choose the very words coming up on the next spelling test."
         },
         "ru": {
-          "headline": "Урок с реактивным ранцем",
-          "article": "В 2008 году LeapFrog выпустила Didj с цветным экраном, крестовиной, двумя кнопками действий и плечевыми кнопками. В комплектной JetPack Heroes игрок вёл героя по уровню и останавливался, чтобы ответить на вопросы. Для других игр служили картриджи. Дома через USB и LeapFrog Connect можно было выбирать учебный материал для совместимых игр и переносить награды на консоль."
+          "headline": "Диктант на полном ходу",
+          "article": "Соник бежит, прыгает, сражается с доктором Эггманом. Стоит подобрать большое золотое кольцо, как гонка прерывается. Нужно правильно написать слова, и можно мчаться дальше. Эту версию Sonic the Hedgehog компания LeapFrog выпустила на картридже для Didj в 2008 году. В играх на правописание родители могли задать как раз те слова, которые будут на ближайшем диктанте."
         },
         "es": {
-          "headline": "Una lección con mochila propulsora",
-          "article": "LeapFrog lanzó la Didj en 2008 con pantalla a color, cruceta y botones laterales. En JetPack Heroes, el juego incluido, los jugadores recorrían un nivel y se detenían a contestar preguntas. Los cartuchos ampliaban el catálogo. Mediante USB y LeapFrog Connect, las familias podían elegir material educativo para los juegos compatibles y transferir recompensas a la consola."
+          "headline": "Ortografía a toda velocidad",
+          "article": "Sonic corre, salta y se enfrenta al doctor Eggman. En cuanto recoge uno de los anillos grandes de oro, se detiene la carrera. Un breve ejercicio de ortografía y vuelta a correr. LeapFrog lanzó esta versión de Sonic the Hedgehog en cartucho para la Didj en 2008. En los juegos de ortografía la familia podía elegir las palabras del próximo dictado de clase."
         },
         "pt-BR": {
-          "headline": "Uma aula com mochila a jato",
-          "article": "A LeapFrog lançou o Didj em 2008 com tela colorida, direcional e botões de ombro. Em JetPack Heroes, que vinha com o aparelho, o jogador percorria fases e parava para responder a perguntas. Outros jogos vinham em cartuchos. Com uma conexão USB e o LeapFrog Connect, as famílias podiam escolher conteúdo educativo para os jogos compatíveis e transferir recompensas."
+          "headline": "Ditado em alta velocidade",
+          "article": "Sonic corre, pula e enfrenta o Dr. Eggman. Basta pegar uma das argolas douradas grandes para a corrida parar. É hora de acertar a grafia de algumas palavras. Depois, pé na estrada de novo. A LeapFrog lançou essa versão de Sonic the Hedgehog em cartucho para o Didj em 2008. Nos jogos de ortografia, a família podia escolher as palavras do próximo ditado da escola."
         },
         "fr": {
-          "headline": "Une leçon en réacteur dorsal",
-          "article": "LeapFrog lance la Didj en 2008 avec un écran couleur, une croix directionnelle et des boutons de tranche. Dans JetPack Heroes, fourni avec la console, on parcourt des niveaux entrecoupés de questions. Les autres jeux se présentent sur cartouche. Une liaison USB avec LeapFrog Connect permet aux familles de choisir des exercices pour les jeux compatibles et de transférer des récompenses."
+          "headline": "Une dictée à toute allure",
+          "article": "Sonic court, saute et affronte le Dr Eggman. Qu’il attrape un grand anneau d’or et la course s’interrompt le temps d’un jeu d’orthographe. Puis il repart de plus belle. LeapFrog a sorti cette version de Sonic the Hedgehog sur cartouche pour la Didj en 2008. Dans les jeux d’orthographe, les parents pouvaient choisir les mots de la prochaine dictée en classe."
         },
         "de": {
-          "headline": "Eine Schulstunde mit Düsenrucksack",
-          "article": "LeapFrog brachte den Didj 2008 mit Farbdisplay, Steuerkreuz und Schultertasten heraus. Im mitgelieferten JetPack Heroes steuert man eine Figur durch seitlich scrollende Level und beantwortet unterwegs Fragen. Weitere Spiele erschienen auf Steckmodulen. Über USB und LeapFrog Connect konnten Familien Lerninhalte für unterstützte Spiele auswählen und Belohnungen auf das Gerät übertragen."
+          "headline": "Diktat in vollem Lauf",
+          "article": "Sonic rennt, springt und kämpft gegen Dr. Eggman. Sobald er einen der großen goldenen Ringe einsammelt, hält er für ein kurzes Rechtschreibspiel an. Dann saust er gleich weiter. LeapFrog brachte diese Fassung von Sonic the Hedgehog 2008 als Spielmodul für den Didj heraus. Für Rechtschreibspiele konnten Eltern genau die Wörter auswählen, die im nächsten Diktat in der Schule drankamen."
         },
         "ja": {
-          "headline": "ジェットパックで遊びながら学ぶ",
-          "article": "2008年発売のDidjは、カラー画面の両側に方向キーとアクションボタンを備えた学習用携帯ゲーム機。同梱のJetPack Heroesでは横スクロールのステージを進み、途中で問題に答える。追加のゲームはカートリッジで供給された。USBでLeapFrog Connectにつなぐと、対応ソフトの学習内容を選んだり、ごほうびを本体に転送したりできた。"
+          "headline": "全速力でつづりの練習",
+          "article": "ソニックが走り、跳び、Dr.エッグマンと戦う。ところが大きな金のリングを取ると、いったん足を止めて英単語のつづりに挑戦。終わればまた全速力で駆け出す。2008年にリープフロッグがDidj用カートリッジで発売した『Sonic the Hedgehog』の一場面だ。つづりを練習するゲームでは、今度の学校の小テストに出る単語を家族が選んでおけた。"
         },
         "zh-CN": {
-          "headline": "背着喷气背包上课",
-          "article": "LeapFrog 于 2008 年推出 Didj，在彩色屏幕两侧安排了方向键和动作键，机身上还有肩键。内置的 JetPack Heroes 让玩家操纵英雄穿过横向卷轴关卡，途中停下来答题。其他游戏通过卡带提供。家庭用户可以用 USB 连接 LeapFrog Connect，为兼容游戏选择学习内容，并把奖励传回掌机。"
+          "headline": "跑得正快，停下来拼个词",
+          "article": "索尼克一路奔跑、跳跃，和蛋头博士交手。捡到大金环，脚步就得停一停，玩完一轮拼写游戏，再继续飞奔。这是跳蛙公司在2008年为Didj推出的《Sonic the Hedgehog》卡带里的情景。玩练习拼写的游戏时，家长可以把学校下次听写要考的单词挑出来给孩子练。"
         }
-      }
+      },
+      "sourceLabels": [
+        "LeapFrog Enterprises · Didj Custom Gaming System. Product Guide & Instructions · 2008",
+        "Animation World Network · LeapFrog Lets the Games Begin: New Web-Connected Gaming Handhelds Available Now · 2008-07-07",
+        "MyGamer · Leapster – DIDJ Hardware Review · 2009-01-14",
+        "ABC News · Leapster grows up with Didj · 2008-08-16",
+        "Engadget · LeapFrog intros web-connected Leapster2 and Didj handhelds · 2008-02-05",
+        "Dad-O-Matic · LeapFrog Hops Up to the Didj · 2008-11-23",
+        "Stephanie Oppenheim on Toys · Didj · 2008-09-24",
+        "SEC · Form 10-K for the fiscal year ended December 31, 2009 · 2010",
+        "LeapFrog Support · Why does my Didj always say it needs a tune up? · 2017-01-01",
+        "LeapFrog Support · I cannot find the LeapFrog Connect software for my device. · 2023-11-08"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Transferring JetPack Heroes",
+          "Two handhelds in July",
+          "Sonic and the gold rings",
+          "Two more buttons",
+          "Engadget on the display",
+          "Violette tries the Didj",
+          "Oppenheim’s test family",
+          "Fifteen titles in the annual report",
+          "Last hardware sales",
+          "When Connect ended"
+        ],
+        "ru": [
+          "Как загружали JetPack Heroes",
+          "Две июльские новинки",
+          "Соник и золотые кольца",
+          "Две новые кнопки",
+          "Engadget об экране",
+          "Виолетта пробует Didj",
+          "Семейное испытание у Оппенгейм",
+          "Пятнадцать игр в годовом отчёте",
+          "Последние продажи Didj",
+          "Когда отключили Connect"
+        ],
+        "es": [
+          "Cómo se descargaba JetPack Heroes",
+          "Dos portátiles en julio",
+          "Sonic y los anillos de oro",
+          "Dos botones más",
+          "La pantalla según Engadget",
+          "Violette prueba la Didj",
+          "La familia que probó la Didj para Oppenheim",
+          "Quince juegos en el informe anual",
+          "Últimas ventas de la consola",
+          "Fin de Connect"
+        ],
+        "pt-BR": [
+          "Como baixar JetPack Heroes",
+          "Dois portáteis em julho",
+          "Sonic e as argolas douradas",
+          "Dois botões a mais",
+          "A tela na Engadget",
+          "Violette testa o Didj",
+          "A família que testou para Oppenheim",
+          "Quinze jogos no relatório anual",
+          "Últimos aparelhos vendidos",
+          "Fim do Connect"
+        ],
+        "fr": [
+          "Transfert de JetPack Heroes",
+          "Deux consoles en juillet",
+          "Sonic et les anneaux d’or",
+          "Deux boutons de plus",
+          "L’écran vu par Engadget",
+          "Violette essaie la Didj",
+          "La famille témoin d’Oppenheim",
+          "Quinze jeux au rapport annuel",
+          "Dernières ventes de consoles",
+          "Arrêt de Connect"
+        ],
+        "de": [
+          "JetPack Heroes übertragen",
+          "Zwei Handhelds im Juli",
+          "Sonic und die goldenen Ringe",
+          "Zwei zusätzliche Tasten",
+          "Engadget zum Bildschirm",
+          "Violette probiert den Didj aus",
+          "Oppenheims Testfamilie",
+          "Fünfzehn Spiele im Jahresbericht",
+          "Die letzten Geräte im Handel",
+          "Das Ende von Connect"
+        ],
+        "ja": [
+          "『JetPack Heroes』の転送",
+          "7月の新機種2台",
+          "ソニックと金のリング",
+          "増えたボタンは二つ",
+          "Engadgetが伝えた画面仕様",
+          "ヴィオレットが遊んだ感想",
+          "オッペンハイムが試用を頼んだ家族",
+          "年次報告書の15本",
+          "本体の販売終了",
+          "Connectの提供終了"
+        ],
+        "zh-CN": [
+          "传入《JetPack Heroes》",
+          "7月的两款新机",
+          "索尼克和金环",
+          "多了两个按键",
+          "Engadget报道的屏幕规格",
+          "维奥莱特试玩Didj",
+          "奥本海姆的家庭试用记",
+          "年报中的十五款游戏",
+          "硬件停售时间",
+          "Connect停止服务"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "facts": [
+          1,
+          2,
+          4,
+          5,
+          8
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              6
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Too good at Leapster",
+              "paragraphs": [
+                "At six, Violette could beat every game she had for her Leapster. Her father, Chris Brogan, thought winning so easily had taken the fun out of playing. When LeapFrog sent him a Didj to review in 2008, he had a player ready.",
+                "That July American shops had two new LeapFrog handhelds. At $69.99 the Leapster2 was for ages four to eight. The $89.99 Didj was for six to ten. Two extra buttons sat under the index fingers. The screen no longer responded to a stylus."
+              ]
+            },
+            "ru": {
+              "heading": "Слишком легко побеждать",
+              "paragraphs": [
+                "В шесть лет Виолетта уже запросто проходила все свои игры на Leapster. Её отец Крис Броган заметил, что дочке стало скучно побеждать. Когда в 2008 году фирма LeapFrog прислала ему на пробу новую приставку Didj, испытательница была наготове.",
+                "В июле того года в американских магазинах появились сразу две карманные приставки LeapFrog. Leapster2 за 69,99 доллара предназначалась детям от четырёх до восьми лет, а Didj за 89,99 доллара — от шести до десяти. Под указательными пальцами у старших оказалось ещё две кнопки. Экран на стилус больше не отзывался."
+              ]
+            },
+            "es": {
+              "heading": "Ganar era demasiado fácil",
+              "paragraphs": [
+                "A sus seis años, Violette ya se pasaba todos los juegos que tenía para la Leapster. Su padre, Chris Brogan, notaba que, de tanto ganar sin esfuerzo, se aburría. Cuando LeapFrog le envió una Didj en 2008 para que escribiera una reseña, ya tenía quien la probara.",
+                "En julio de aquel año llegaron dos portátiles de LeapFrog a las tiendas estadounidenses. La Leapster2 costaba 69,99 dólares y era para niños de cuatro a ocho años. La Didj, de 89,99 dólares, iba dirigida a los de seis a diez. Tenía dos botones más, bajo los índices, y la pantalla ya no respondía al lápiz."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Ficou fácil demais ganhar",
+              "paragraphs": [
+                "Aos seis anos, Violette já zerava todos os jogos que tinha para o Leapster. O pai, Chris Brogan, achava que, de tão fácil, ganhar tinha perdido a graça. Quando a LeapFrog mandou um Didj para ele avaliar em 2008, já havia quem topasse testar o aparelho.",
+                "Em julho daquele ano, as lojas dos Estados Unidos receberam dois portáteis da LeapFrog. O Leapster2, de US$ 69,99, era para crianças de quatro a oito anos. O Didj, de US$ 89,99, atendia à faixa de seis a dez. Tinha dois botões a mais, bem debaixo dos indicadores, e a tela já não respondia à caneta."
+              ]
+            },
+            "fr": {
+              "heading": "À force de gagner",
+              "paragraphs": [
+                "À six ans, Violette venait à bout de tous ses jeux sur Leapster. Son père, Chris Brogan, la voyait se lasser de gagner aussi facilement. Quand LeapFrog lui a envoyé une Didj en 2008 pour qu’il en rende compte, il avait déjà trouvé sa testeuse.",
+                "En juillet, deux consoles portables de LeapFrog sont arrivées dans les magasins américains. La Leapster2, à 69,99 dollars, visait les quatre à huit ans. La Didj, à 89,99 dollars, s’adressait aux six à dix ans. Les plus grands trouvaient deux boutons supplémentaires sous leurs index. L’écran ne réagissait plus au stylet."
+              ]
+            },
+            "de": {
+              "heading": "Gewinnen war zu leicht",
+              "paragraphs": [
+                "Mit sechs schaffte Violette schon alle Spiele, die sie für ihren Leapster hatte. Ihr Vater Chris Brogan fand, dass ihr das Gewinnen so langsam langweilig wurde. Als LeapFrog ihm 2008 einen Didj zur Besprechung schickte, stand die Testerin schon bereit.",
+                "Im Juli kamen zwei neue Handhelds von LeapFrog in die amerikanischen Läden. Der Leapster2 für 69,99 Dollar richtete sich an Vier- bis Achtjährige, der Didj für 89,99 Dollar an Sechs- bis Zehnjährige. Die Größeren hatten unter den Zeigefingern zwei zusätzliche Tasten. Auf den Stift reagierte der Bildschirm nicht mehr."
+              ]
+            },
+            "ja": {
+              "heading": "勝つのも飽きた",
+              "paragraphs": [
+                "6歳のヴィオレットは、持っているLeapsterのゲームをどれも楽々とクリアしてしまう。父のクリス・ブローガンの目には、あまりに簡単に勝てて退屈そうに映った。2008年、リープフロッグからレビュー用にDidjが届いたとき、試してくれる人はすぐそばにいた。",
+                "その年の7月、米国の店頭には同社の新しい携帯ゲーム機が2台並んだ。4～8歳向けのLeapster2は69.99ドル。6～10歳向けのDidjは89.99ドル。年上の子が握るDidjには左右の人さし指の下にボタンが一つずつ増え、画面はペンに反応しなくなった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "赢得太轻松",
+              "paragraphs": [
+                "六岁的维奥莱特已经能轻松打通手头所有的Leapster游戏。父亲克里斯·布罗根看得出来，赢得这么容易，女儿都觉得没意思了。2008年，跳蛙寄来一台Didj请他写评测，家里正好有个现成的小玩家。",
+                "当年7月，跳蛙的两款新掌机一起摆上了美国商店的货架。Leapster2面向四到八岁的孩子，售价69.99美元。Didj卖89.99美元，给六到十岁的孩子玩。大孩子两手的食指下各多了一个按键，屏幕也不再响应触控笔了。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A game still in the box?",
+              "paragraphs": [
+                "The first question was where you lived. The answer affected how the machine pronounced and spelt certain words. Three children could each keep a nickname and school grade on the same Didj. To play the game that came with it, the Brogans had to go to the computer.",
+                "A CD installed LeapFrog Connect. A USB cable carried JetPack Heroes across to the handheld for free. Its villain, Gooracha, had kidnapped the creatures that lit up a planet. Getting them back took a jetpack and the four rules of arithmetic."
+              ]
+            },
+            "ru": {
+              "heading": "Где же игра из комплекта?",
+              "paragraphs": [
+                "Сначала Didj спрашивала, в какой стране вы живёте. От ответа зависело, как приставка произносит и пишет некоторые слова. На троих детей хватало одной Didj. Каждый указывал свой псевдоним и класс. А за игрой, которая полагалась к приставке, Броганам пришлось идти к компьютеру.",
+                "С диска устанавливали программу LeapFrog Connect. Через неё по кабелю USB на приставку бесплатно загружали JetPack Heroes. Злодей Гурача похитил существ, которые снабжали целую планету светом. Чтобы их выручить, требовались реактивный ранец и знание четырёх действий арифметики."
+              ]
+            },
+            "es": {
+              "heading": "¿Dónde está el juego de regalo?",
+              "paragraphs": [
+                "Lo primero que preguntaba la Didj era en qué país vivía el jugador. De la respuesta dependían la pronunciación y la escritura de algunas palabras. Hasta tres niños podían guardar su apodo y su curso en una misma consola. Para jugar al título de regalo, los Brogan tuvieron que ir al ordenador.",
+                "Un CD instalaba el programa LeapFrog Connect. Por el cable USB pasaba a la consola el juego gratuito JetPack Heroes. El malvado Gooracha había secuestrado a las criaturas que iluminaban un planeta. Para rescatarlas hacían falta una mochila propulsora y las cuatro operaciones aritméticas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Cadê o jogo que vinha junto?",
+              "paragraphs": [
+                "Logo de saída, o Didj perguntava em que país a criança morava. A resposta influía na pronúncia e na grafia de algumas palavras. Até três crianças podiam registrar o apelido e o ano escolar no mesmo aparelho. Para jogar o título que vinha com o Didj, a família Brogan teve de ir até o computador.",
+                "Um CD instalava o LeapFrog Connect. Pelo cabo USB, o jogo gratuito JetPack Heroes passava para o portátil. O vilão Gooracha tinha raptado as criaturas que iluminavam um planeta inteiro. Para resgatá-las, era preciso usar uma mochila a jato e as quatro operações da aritmética."
+              ]
+            },
+            "fr": {
+              "heading": "Où est le jeu offert ?",
+              "paragraphs": [
+                "Dès l’allumage, la Didj demandait dans quel pays on habitait. De la réponse dépendaient la prononciation et l’orthographe de certains mots. Trois enfants pouvaient enregistrer chacun un surnom et leur classe sur la même console. Pour essayer le jeu offert, les Brogan ont dû passer par l’ordinateur.",
+                "Un CD installait LeapFrog Connect. Le câble USB servait à transférer gratuitement JetPack Heroes sur la console. Le terrible Gooracha avait enlevé les créatures qui éclairaient toute une planète. Pour les délivrer, il fallait un réacteur dorsal et la maîtrise des quatre opérations."
+              ]
+            },
+            "de": {
+              "heading": "Wo steckt das mitgelieferte Spiel?",
+              "paragraphs": [
+                "Zuerst fragte der Didj nach dem Wohnland. Davon hing ab, wie er manche Wörter aussprach und schrieb. Drei Kinder konnten jeweils einen Spitznamen und ihre Klassenstufe auf einem einzigen Gerät speichern. Für das mitgelieferte Spiel musste Familie Brogan erst an den Computer.",
+                "Von CD installierte man LeapFrog Connect. Über das USB-Kabel kam JetPack Heroes kostenlos auf den Didj. Der Schurke Gooracha hatte die Wesen entführt, die einen ganzen Planeten mit Licht versorgten. Wer sie befreien wollte, brauchte einen Raketenrucksack und die vier Grundrechenarten."
+              ]
+            },
+            "ja": {
+              "heading": "おまけのゲームはどこに",
+              "paragraphs": [
+                "電源を入れると、まず住んでいる国を聞かれた。答えによって一部の単語の発音やつづりが変わる。1台に3人分のニックネームと学年を登録できた。さて、付属のゲームで遊ぼうと、ブローガン親子はパソコンの前に移った。",
+                "CDからLeapFrog Connectをインストール。USBケーブルで無料の『JetPack Heroes』を本体に転送する。悪者のグーラチャは、星全体を照らす生き物たちをさらってしまった。救出に必要なのは背中にしょったジェットパックと、足し算、引き算、掛け算、割り算だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "附送的游戏在哪儿",
+              "paragraphs": [
+                "头一次开机，Didj先问住在哪个国家。答案会影响某些单词的发音和拼法。一台机器能记下三个孩子各自的昵称和年级。想玩随机器附送的游戏，布罗根一家还得走到电脑前。",
+                "用光盘装好LeapFrog Connect，再通过USB线把免费的《JetPack Heroes》传到掌机上。反派古拉查抓走了给整颗星球带来光明的小生灵。要去救它们，得背上喷气背包，还得会加减乘除。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              1
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "What ten right answers bought",
+              "paragraphs": [
+                "Ten correct answers in a row could earn a badge worth points called Bitz. Back at the computer a player could spend them on extras. JetPack Heroes offered new spaceships, secret keys and changes of scenery.",
+                "Parents had business at the computer too. They could pick the seven and eight times tables or draw up a spelling list from over ten thousand words, depending on the game. In September toy critic Stephanie Oppenheim reported that a parent in her test family loved that idea. Both households had trouble loading the Didj."
+              ]
+            },
+            "ru": {
+              "heading": "Что давали за десять верных ответов",
+              "paragraphs": [
+                "За десять правильных ответов подряд можно было получить значок. У каждого значка была своя цена в очках Bitz. Их тратили за компьютером. Для JetPack Heroes предлагались новые космические корабли, секретные ключи и даже смена декораций.",
+                "У родителей за компьютером тоже были дела. В одной игре можно было задать таблицу умножения на семь и восемь, в другой — составить диктант из словаря на десять с лишним тысяч слов. В сентябре обозревательница игрушек Стефани Оппенгейм рассказывала про семью, которой дала опробовать Didj. Один из родителей особенно хвалил затею с диктантом. Правда, трудности с загрузкой возникли и у них, и у самой Оппенгейм."
+              ]
+            },
+            "es": {
+              "heading": "El premio por diez aciertos",
+              "paragraphs": [
+                "Diez aciertos seguidos podían valer una insignia. Cada insignia tenía un valor en puntos, los Bitz. En el ordenador se canjeaban por extras. Para JetPack Heroes había nuevas naves espaciales, llaves secretas y cambios de escenario.",
+                "Los padres también tenían tarea en el ordenador. Según el juego, podían elegir las tablas del siete y del ocho o preparar un dictado con más de diez mil palabras a su disposición. En septiembre la crítica de juguetes Stephanie Oppenheim contó que en la familia que probó la Didj había gustado especialmente la idea del dictado. Tanto ella como la familia tuvieron problemas para descargar contenido."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O prêmio por dez acertos",
+              "paragraphs": [
+                "Dez acertos seguidos podiam render uma medalha. Cada medalha valia uma quantidade de pontos, os Bitz. No computador, dava para trocar os pontos por novidades. Em JetPack Heroes havia naves espaciais, chaves secretas e novos cenários.",
+                "Os pais também tinham o que fazer no computador. Dependendo do jogo, podiam escolher as tabuadas do sete e do oito ou montar um ditado com um banco de mais de dez mil palavras. Em setembro, a crítica de brinquedos Stephanie Oppenheim contou que a ideia do ditado tinha conquistado um dos pais da família que testou o Didj. Tanto a família quanto a própria Stephanie tiveram dificuldade para baixar conteúdo."
+              ]
+            },
+            "fr": {
+              "heading": "Le prix de dix bonnes réponses",
+              "paragraphs": [
+                "Dix bonnes réponses à la suite pouvaient rapporter un badge. Chaque badge valait un certain nombre de points, les Bitz. De retour à l’ordinateur, on les échangeait contre des accessoires. JetPack Heroes proposait des vaisseaux spatiaux, des clés secrètes et de nouveaux décors.",
+                "Les parents avaient aussi leur tour à l’ordinateur. Selon le jeu, ils pouvaient choisir les tables de sept et de huit ou préparer une dictée en puisant dans un répertoire de plus de dix mille mots. En septembre, la critique de jouets Stephanie Oppenheim racontait qu’un des parents de la famille qui testait la console avait adoré l’idée de la dictée. Mais la famille et la critique avaient eu du mal à charger du contenu sur la Didj."
+              ]
+            },
+            "de": {
+              "heading": "Der Lohn für zehn richtige Antworten",
+              "paragraphs": [
+                "Für zehn richtige Antworten in Folge konnte man ein Abzeichen bekommen. Jedes war eine bestimmte Anzahl an Punkten wert, die Bitz hießen. Am Computer tauschte man sie gegen Extras ein. Bei JetPack Heroes gab es Raumschiffe, geheime Schlüssel und neue Kulissen.",
+                "Auch die Eltern hatten am Computer zu tun. Je nach Spiel konnten sie die Siebener- und Achterreihe auswählen oder aus über zehntausend Wörtern eine Liste fürs Diktat zusammenstellen. Im September berichtete Spielzeugkritikerin Stephanie Oppenheim, wie gut die Idee mit dem Diktat bei einem Elternteil ihrer Testfamilie ankam. Sowohl die Familie als auch Oppenheim selbst hatten Schwierigkeiten, Inhalte auf den Didj zu laden."
+              ]
+            },
+            "ja": {
+              "heading": "10問連続正解のごほうび",
+              "paragraphs": [
+                "例えば10問続けて正解するとバッジがもらえる。バッジごとにBitzというポイントが付き、パソコンで景品と交換できた。『JetPack Heroes』なら宇宙船や秘密の鍵を手に入れたり、背景を変えたりできる。",
+                "親にもパソコンでやることがあった。ゲームによっては九九の七の段と八の段を指定したり、1万語以上から書き取りの問題を選んだりできた。9月におもちゃ評論家のステファニー・オッペンハイムは、試用を頼んだ家庭で親がこの単語選びをいたく気に入ったと書いている。ただ、その家族も彼女自身も、本体にデータを入れるのに苦労した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "连对十题的奖励",
+              "paragraphs": [
+                "连答对十道题，就有机会拿到一枚徽章。每枚徽章都值一定数目的Bitz积分，回到电脑前就能换东西。《JetPack Heroes》里可以换新飞船、秘密钥匙，还能换掉游戏背景。",
+                "家长在电脑上也有事可做。有的游戏可以指定练习乘七和乘八，有的可以从一万多个单词里挑一组练听写。9月，玩具评论家斯蒂芬妮·奥本海姆写道，试用家庭里有位家长尤其喜欢自选单词的主意。不过，这家人和她自己都在往Didj里传内容时碰到了麻烦。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              6
+            ],
+            [
+              8,
+              9,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Violette’s choice",
+              "paragraphs": [
+                "Brogan grumbled about having to install yet another program, until he realised he did much the same thing with iTunes. Violette loved JetPack Heroes. The Hannah Montana game LeapFrog sent along made less of an impression. She didn’t like the show either.",
+                "LeapFrog counted fifteen Didj games in its report for 2009, among them Star Wars: The Clone Wars. It last sold the handheld in 2010. Connect for Didj lasted until 1 April 2018. Whatever a family had loaded by then stayed on the machine."
+              ]
+            },
+            "ru": {
+              "heading": "Что выбрала Виолетта",
+              "paragraphs": [
+                "Броган поворчал, что опять приходится ставить на компьютер какую-то программу. А потом вспомнил, что сам делает примерно то же самое с iTunes. Виолетте очень понравилась JetPack Heroes. Присланная вместе с приставкой Hannah Montana увлекла её меньше. Впрочем, и сериал она не любила.",
+                "В отчёте за 2009 год LeapFrog насчитала для Didj пятнадцать игр, среди них Star Wars: The Clone Wars. Последние приставки компания продала в 2010 году. Программа Connect для Didj продержалась до 1 апреля 2018 года. Всё, что семья успела загрузить, осталось на приставке."
+              ]
+            },
+            "es": {
+              "heading": "La elección de Violette",
+              "paragraphs": [
+                "Brogan protestó por tener que instalar otro programa más, hasta que cayó en la cuenta de que hacía algo muy parecido con iTunes. A Violette le encantó JetPack Heroes. Le hizo menos gracia el juego de Hannah Montana que también les envió LeapFrog. Tampoco le gustaba la serie.",
+                "LeapFrog contó quince juegos de Didj en su informe de 2009, entre ellos Star Wars: The Clone Wars. Vendió las últimas consolas en 2010. Connect para Didj duró hasta el 1 de abril de 2018. Lo que cada familia había descargado hasta entonces se quedó en la consola."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A escolha de Violette",
+              "paragraphs": [
+                "Brogan reclamou de ter de instalar mais um programa, até se dar conta de que fazia praticamente a mesma coisa com o iTunes. Violette adorou JetPack Heroes. O jogo da Hannah Montana que a LeapFrog mandou junto agradou menos. Ela também não gostava da série.",
+                "No relatório de 2009, a LeapFrog contou quinze jogos de Didj, entre eles Star Wars: The Clone Wars. A empresa vendeu os últimos aparelhos em 2010. O Connect para Didj durou até 1º de abril de 2018. Tudo que a família tinha baixado até então ficou no portátil."
+              ]
+            },
+            "fr": {
+              "heading": "Le choix de Violette",
+              "paragraphs": [
+                "Brogan a râlé à l’idée d’installer un logiciel de plus. Puis il s’est souvenu qu’il faisait à peu près la même chose avec iTunes. Violette a adoré JetPack Heroes. Le jeu Hannah Montana, lui aussi envoyé par LeapFrog, l’a moins séduite. Elle n’aimait pas non plus la série.",
+                "Dans son rapport pour 2009, LeapFrog comptait quinze jeux sur Didj, dont Star Wars: The Clone Wars. La société a vendu les dernières consoles en 2010. Connect pour Didj a tenu jusqu’au 1er avril 2018. Les familles ont gardé sur la console ce qu’elles y avaient déjà chargé."
+              ]
+            },
+            "de": {
+              "heading": "Violettes Wahl",
+              "paragraphs": [
+                "Brogan schimpfte erst über das zusätzliche Programm, bis ihm einfiel, dass er mit iTunes ganz ähnlich verfuhr. Violette war von JetPack Heroes begeistert. Das Spiel Hannah Montana, das LeapFrog mitgeschickt hatte, kam weniger gut an. Die Serie mochte sie allerdings auch nicht.",
+                "Im Geschäftsbericht für 2009 zählte LeapFrog fünfzehn Didj-Spiele, darunter Star Wars: The Clone Wars. Die letzten Geräte verkaufte die Firma 2010. Connect für den Didj hielt sich bis zum 1. April 2018. Was die Familie bis dahin auf das Gerät geladen hatte, blieb dort."
+              ]
+            },
+            "ja": {
+              "heading": "ヴィオレットのお気に入り",
+              "paragraphs": [
+                "またソフトを一つ増やすのかとぼやいたブローガンだが、自分もiTunesで似たことをしていると気づいた。娘は『JetPack Heroes』に夢中。リープフロッグが一緒に送ってきた『Hannah Montana』のほうは今ひとつだった。そもそもテレビ番組も好きではなかったそうだ。",
+                "リープフロッグの2009年度の報告書によれば、Didjには『Star Wars: The Clone Wars』など15本のゲームがあった。同社が本体を最後に販売したのは2010年。Didj用のConnectは2018年4月1日に提供を終え、それまでに転送したデータは本体に残った。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "维奥莱特的选择",
+              "paragraphs": [
+                "布罗根嫌又得装一个程序，转念一想，自己用iTunes不也差不多嘛。维奥莱特爱上了《JetPack Heroes》，对跳蛙一起寄来的《Hannah Montana》就没那么热心了。她本来也不喜欢这部电视剧。",
+                "跳蛙的2009年年报里，Didj名下共有十五款游戏，包括《Star Wars: The Clone Wars》。公司最后一次销售这款掌机是在2010年。Didj版Connect一直延续到2018年4月1日。此前家家户户传到掌机里的内容都留了下来。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "explorer",

@@ -1101,47 +1101,543 @@
       "image": "design-concepts/platform-stickers/flash.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.formeeting.it/download/Devices-with-FL-pre-installed.pdf"
+        "https://www.itmedia.co.jp/mobile/0305/09/n_janime.html",
+        "https://www.docomo.ne.jp/info/news_release/page/20030408a.html",
+        "https://k-tai.watch.impress.co.jp/cda/article/keyword/27172.html",
+        "https://www.itmedia.co.jp/mobile/0304/09/n_tetflash.html",
+        "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/14503.html",
+        "https://www.globenewswire.com/news-release/2006/11/28/1848656/0/en/Nokia-gives-consumers-greater-choice-with-four-new-mobile-phones.html",
+        "https://www.globenewswire.com/news-release/2007/04/19/101076/0/fi/files/201569/0/results2007q1f.pdf#page=2",
+        "https://www.teltarif.de/arch/2007/kw22/s26083.html",
+        "https://www.formeeting.it/download/Devices-with-FL-pre-installed.pdf",
+        "https://www.smartphone.ua/tests/nokia_6300_-_horosho_pererabotannoe_staroe_1809.html",
+        "https://k-tai.watch.impress.co.jp/cda/article/news_toppage/13551.html"
       ],
       "specs": {
-        "software": "Flash Lite",
+        "display": "240 × 320 px",
+        "software": "Flash Lite 2.0",
         "content": "SWF",
         "input": "Phone keypad"
       },
       "copy": {
         "en": {
-          "headline": "Animation in a tiny pocket",
-          "article": "In the 2000s, Flash was everywhere on the web. Flash Lite adapted parts of that animation and interactive-content world for mobile phones, where memory and processing power were far smaller. It appeared across different handset families and could drive menus, animations and small games. Each phone's supported Flash Lite version and keys still mattered. The result was a curious bridge between early web creativity and the age of downloadable mobile apps."
+          "headline": "Twenty kilobytes for a meadow",
+          "article": "The grass didn’t look like grass. At the Japanese studio Janime.com, a team making animations for mobile phones had tried painting a meadow with a smooth gradient of greens. Producer Sato told ITmedia they ended up using a bitmap drawing instead. The trick was to keep that texture and still fit the whole moving scene into a 20 KB Flash file."
         },
         "es": {
-          "headline": "Animación en el bolsillo",
-          "article": "En los años 2000, Flash estaba por todas partes en la web. Flash Lite adaptó parte de ese mundo de animación y contenido interactivo a teléfonos con poca memoria y potencia. Apareció en distintas familias de dispositivos y sirvió para menús, animaciones y pequeños juegos. La versión de Flash Lite y las teclas admitidas cambiaban entre modelos. Fue un curioso puente entre la web creativa y las aplicaciones móviles."
+          "headline": "Veinte kilobytes para un prado",
+          "article": "La hierba no parecía hierba. En el estudio japonés Janime.com, un equipo de animación para móviles había probado a pintar un prado con un suave degradado de verdes. El productor Sato contó a ITmedia que al final recurrieron a un dibujo en mapa de bits. El reto era conservar esa textura y meter toda la escena en movimiento en un archivo Flash de 20 KB."
         },
         "pt-BR": {
-          "headline": "Animação no bolso",
-          "article": "Nos anos 2000, o Flash estava em toda a web. O Flash Lite adaptou parte daquele universo de animações e conteúdo interativo para celulares com pouca memória e processamento. Apareceu em várias famílias de aparelhos e serviu para menus, animações e pequenos jogos. A versão do Flash Lite e as teclas disponíveis variavam conforme o modelo. Foi uma ponte curiosa entre a web criativa e os aplicativos móveis."
+          "headline": "Vinte quilobytes para um campo",
+          "article": "A grama não parecia grama. No estúdio japonês Janime.com, uma equipe de animação para celulares tentou pintar um campo com um degradê suave de tons de verde. O produtor Sato contou ao site ITmedia que acabaram recorrendo a um desenho em bitmap. O desafio era preservar a textura da grama e ainda fazer a cena inteira em movimento caber num arquivo Flash de 20 KB."
         },
         "ru": {
-          "headline": "Анимация в кармане",
-          "article": "В 2000-х Flash был повсюду в интернете. Flash Lite перенёс часть этого мира анимации и интерактивного контента на телефоны с куда меньшей памятью и мощностью. Его использовали для меню, роликов и небольших игр на разных моделях. При этом версия Flash Lite и доступные клавиши зависели от устройства. Так появилась необычная связь между ранним творческим вебом и будущими мобильными приложениями."
+          "headline": "Двадцать килобайт на луг",
+          "article": "Трава никак не походила на траву. В японской студии Janime.com для анимации на мобильных телефонах попробовали нарисовать луг с плавными переходами от одного оттенка зелёного к другому. В итоге, как рассказал изданию ITmedia продюсер Сато, пришлось взять растровый рисунок. Художникам хотелось сохранить фактуру травы и при этом уместить всю сцену в движении в двадцать килобайт, отведённых под файл Flash."
         },
         "fr": {
-          "headline": "L'animation au fond de la poche",
-          "article": "Dans les années 2000, Flash était partout sur le Web. Flash Lite a adapté une partie de cet univers animé et interactif aux téléphones bien moins puissants. On le retrouvait sur plusieurs familles de mobiles, pour des menus, des animations et de petits jeux. La version du moteur et les touches disponibles variaient selon l'appareil. C'était un pont singulier entre le Web créatif et les applications mobiles."
+          "headline": "Vingt kilo-octets pour un pré",
+          "article": "L’herbe ne ressemblait pas à de l’herbe. Au studio japonais Janime.com, une équipe d’animation pour mobiles avait essayé de peindre un pré avec un doux dégradé de verts. Le producteur Sato a raconté à ITmedia qu’elle avait finalement choisi un dessin en mode point. Le défi était de préserver la texture de l’herbe et de faire tenir toute la scène animée dans un fichier Flash de 20 Ko."
         },
         "de": {
-          "headline": "Animation für die Hosentasche",
-          "article": "In den 2000ern war Flash überall im Web. Flash Lite brachte einen Teil dieser animierten und interaktiven Welt auf Handys mit sehr wenig Speicher und Rechenleistung. Auf verschiedenen Geräten diente es für Menüs, Animationen und kleine Spiele. Unterstützte Versionen und Tasten unterschieden sich je nach Modell. So entstand eine ungewöhnliche Brücke zwischen kreativem frühem Web und mobilen Apps."
+          "headline": "Zwanzig Kilobyte für eine Wiese",
+          "article": "Das Gras sah einfach nicht nach Gras aus. Im japanischen Studio Janime.com hatte ein Team für Handyanimationen versucht, eine Wiese mit einem sanften Verlauf aus Grüntönen zu malen. Wie Produzent Sato ITmedia erzählte, griff man schließlich zu einer Pixelzeichnung. Die Kunst bestand darin, die Struktur des Grases zu erhalten und die ganze bewegte Szene in einer 20 Kilobyte kleinen Flash-Datei unterzubringen."
         },
         "ja": {
-          "headline": "ポケットの中のアニメーション",
-          "article": "2000年代、Flashはウェブの至る所にあった。Flash Liteはそのアニメーションと双方向コンテンツの一部を、メモリーや処理能力の限られた携帯電話へ持ち込んだ。メニュー、動画的な演出、小さなゲームなどに利用されたが、対応バージョンやキー操作は機種ごとに異なる。初期ウェブ文化と携帯アプリの時代をつなぐ、独特の存在だった。"
+          "headline": "草原に使えるのは20KB",
+          "article": "草がどうも草らしく見えない。携帯用のアニメーションを作っていたジェイ・アニメ・ドットコムの制作陣は、草原を緑のグラデーションで表現してみた。結局、ビットマップで描いた絵を使ったとプロデューサーの佐藤道明はITmediaに語っている。草の質感を残しながら、動きも含めて一場面を20KBのFlashファイルに収める工夫が必要だった。"
         },
         "zh-CN": {
-          "headline": "口袋里的动画",
-          "article": "2000 年代，Flash 曾遍布互联网。Flash Lite 把其中一部分动画和交互内容带到了内存与性能都十分有限的手机上。不同机型用它制作菜单、动画和小游戏，但支持的版本及按键各不相同。它成为早期创意网页与后来移动应用之间一座有趣的桥梁。"
+          "headline": "一片草地只有 20 KB",
+          "article": "草看起来总不像草。日本 Janime.com 工作室制作手机动画时，试着用深浅渐变的绿色画了一片草地。制作人佐藤道明告诉 ITmedia，最后他们还是用上了一幅位图。难就难在既要留下草地的质感，又要把整个场景连同动画塞进一个 20 KB 的 Flash 文件。"
         }
-      }
+      },
+      "sourceLabels": [
+        "ITmedia · Flashで携帯はどう変わる？～ジェイ・アニメの505i対応 · 2003-05-09",
+        "NTTドコモ · 大幅に機能向上した505iシリーズの開発 · 2003-04-08",
+        "ケータイ Watch · ケータイ用語の基礎知識 第256回：Flash Lite とは · 2005-12-27",
+        "ITmedia · 動く壁紙、クイズ、ゲーム──Flash、QVGA対応サイト続々 · 2003-04-09",
+        "ケータイ Watch · ドコモ夏野氏、「次期FOMAではFlashの容量を拡大」 · 2003-06-20",
+        "GlobeNewswire · Nokia gives consumers greater choice with four new mobile phones · 2006-11-28",
+        "GlobeNewswire · Nokian tammi-maaliskuun 2007 tulostiedote · 2007-04-19",
+        "teltarif.de · Das Nokia 6300 im Alltags-Test · 2007-05-28",
+        "Adobe, preserved by formeeting.it · Nokia handsets that have Adobe Flash Lite pre-installed (Announced) · 2008-10-03",
+        "Редакція Smartphone.ua · Nokia 6300 - Хорошо переработанное старое · 2007-11-26",
+        "ケータイ Watch · サイバード、505i対応でパワーアップした「デジタル所さん」 · 2003-04-09"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Sato on drawing grass",
+          "DoCoMo announces the 505i series",
+          "Flash Lite 1.0 in Japan",
+          "101 sites announce Flash",
+          "Q-JAM and the 20 KB limit",
+          "Nokia’s Amsterdam announcement",
+          "First 6300 shipments",
+          "A test of the flat keys",
+          "Perry compares Nokia models",
+          "SWF as a screensaver",
+          "Cybird’s two puzzle site games"
+        ],
+        "ru": [
+          "Сато о том, как рисовали траву",
+          "Анонс серии 505i у DoCoMo",
+          "Flash Lite 1.0 в Японии",
+          "Поддержка Flash на 101 сайте",
+          "Q-JAM и предел в 20 КБ",
+          "Анонс Nokia в Амстердаме",
+          "Первые поставки 6300",
+          "Испытание плоских клавиш",
+          "Перри сравнивает модели Nokia",
+          "Заставка из файла SWF",
+          "Две игры Cybird для сайта головоломок"
+        ],
+        "es": [
+          "Sato y el dibujo de la hierba",
+          "DoCoMo presenta la serie 505i",
+          "Flash Lite 1.0 en Japón",
+          "101 sitios anuncian Flash",
+          "Q-JAM y el límite de 20 KB",
+          "Nokia en Ámsterdam",
+          "Primeros envíos del 6300",
+          "Prueba del teclado plano",
+          "Perry compara modelos Nokia",
+          "Un SWF como salvapantallas",
+          "Los dos juegos de Cybird"
+        ],
+        "pt-BR": [
+          "Sato e o desenho da grama",
+          "A DoCoMo apresenta a série 505i",
+          "Flash Lite 1.0 no Japão",
+          "101 sites anunciam Flash",
+          "Q-JAM e o limite de 20 KB",
+          "Nokia em Amsterdã",
+          "Primeiras entregas do 6300",
+          "Teste do teclado plano",
+          "Perry compara modelos Nokia",
+          "SWF como proteção de tela",
+          "Os dois jogos da Cybird"
+        ],
+        "fr": [
+          "Sato et le dessin de l’herbe",
+          "DoCoMo annonce la série 505i",
+          "Flash Lite 1.0 au Japon",
+          "101 sites annoncent Flash",
+          "Q-JAM et la limite de 20 Ko",
+          "Nokia à Amsterdam",
+          "Premières livraisons du 6300",
+          "Essai du clavier plat",
+          "Perry compare les modèles Nokia",
+          "Un SWF en économiseur d’écran",
+          "Les deux jeux de Cybird"
+        ],
+        "de": [
+          "Sato über das Zeichnen von Gras",
+          "DoCoMo kündigt die 505i-Serie an",
+          "Flash Lite 1.0 in Japan",
+          "101 Websites mit Flash",
+          "Q-JAM und die 20-KB-Grenze",
+          "Nokia in Amsterdam",
+          "Erste Auslieferung des 6300",
+          "Flache Tasten im Test",
+          "Perry vergleicht Nokia-Modelle",
+          "SWF als Bildschirmschoner",
+          "Die beiden Spiele von Cybird"
+        ],
+        "ja": [
+          "佐藤道明が語る草の描き方",
+          "ドコモの505iシリーズ発表",
+          "日本のFlash Lite 1.0",
+          "Flash対応の101サイト",
+          "Q-JAMと20KBの制限",
+          "アムステルダムでのノキアの発表",
+          "6300の出荷開始",
+          "平らなキーの試用記",
+          "ペリーのノキア機種比較表",
+          "SWFのスクリーンセーバー",
+          "サイバードのゲーム2本"
+        ],
+        "zh-CN": [
+          "佐藤道明谈画草地",
+          "DoCoMo 发布 505i 系列",
+          "日本的 Flash Lite 1.0",
+          "101 个网站宣布支持 Flash",
+          "Q-JAM 和 20 KB 限制",
+          "诺基亚在阿姆斯特丹发布新机",
+          "6300 首批出货",
+          "试用平整的按键",
+          "佩里对比诺基亚机型",
+          "用 SWF 当屏保",
+          "Cybird 的两款游戏"
+        ]
+      },
+      "citations": {
+        "card": [
+          1
+        ],
+        "facts": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "An animation you could keep",
+              "paragraphs": [
+                "In April 2003 NTT DoCoMo announced that its 505i phones would play Flash animations on i-mode pages. They used Flash Lite 1.0, Macromedia’s player for mobile devices. Phone processors and memory could only handle a subset of the desktop features. An animation could start as soon as you opened the page. You could save it like a picture and put it on the phone’s standby screen.",
+                "Janime.com had been making animated GIFs for phones. A 10 KB limit had left room for about three frames. In one of its new Flash pieces the background scrolled past as a character travelled along an S-shaped path. On the actual phones the motion could be less smooth than on a computer."
+              ]
+            },
+            "ru": {
+              "heading": "Анимация на память",
+              "paragraphs": [
+                "В апреле 2003 года японский оператор NTT DoCoMo объявил, что на телефонах серии 505i можно будет смотреть анимацию Flash прямо на страницах i-mode. За это отвечал мобильный проигрыватель Macromedia Flash Lite 1.0. Из-за нехватки памяти и вычислительной мощности в него перенесли лишь часть возможностей компьютерной версии. Ролик оживал, едва открывалась страница. Его можно было сохранить как картинку и вывести на экран в режиме ожидания.",
+                "В Janime.com прежде делали для телефонов анимированные картинки GIF. В десять килобайт помещалось от силы три кадра. В одной из новых работ на Flash уже двигался фон, а персонаж выписывал на нём букву S. На самих телефонах движение не всегда получалось таким плавным, как на компьютере."
+              ]
+            },
+            "es": {
+              "heading": "Una animación para llevarse",
+              "paragraphs": [
+                "En abril de 2003, NTT DoCoMo anunció que los teléfonos de la serie 505i reproducirían animaciones Flash en las páginas de i-mode. Usaban Flash Lite 1.0, el reproductor de Macromedia para móviles. La memoria y el procesador solo daban para una parte de las funciones de ordenador. La animación podía empezar al abrir la página. Podías guardarla como una imagen y ponerla en la pantalla de espera.",
+                "En Janime.com hacían antes GIF animados para móviles. En 10 KB cabían unos tres fotogramas. En una de las nuevas piezas en Flash, el fondo se desplazaba mientras un personaje trazaba una S. En los teléfonos el movimiento podía ser menos fluido que en el ordenador."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma animação para guardar",
+              "paragraphs": [
+                "Em abril de 2003, a NTT DoCoMo anunciou que os celulares da série 505i exibiriam animações Flash nas páginas do i-mode. Usavam o Flash Lite 1.0, o reprodutor da Macromedia para celulares. A memória e o processador só davam conta de parte dos recursos da versão para computador. A animação podia começar assim que a página abria. Dava para salvá-la como imagem e colocá-la na tela de espera.",
+                "A Janime.com já fazia GIFs animados para celulares. Em 10 KB cabiam cerca de três quadros. Em uma das novas animações em Flash, o fundo se deslocava enquanto um personagem traçava um S. Nos celulares, o movimento nem sempre era tão suave quanto no computador."
+              ]
+            },
+            "fr": {
+              "heading": "Une animation à garder",
+              "paragraphs": [
+                "En avril 2003, NTT DoCoMo a annoncé que les téléphones de la série 505i liraient les animations Flash sur les pages i-mode. Ils utilisaient Flash Lite 1.0, le lecteur de Macromedia pour mobiles. La mémoire et le processeur ne permettaient de reprendre qu’une partie des fonctions de la version pour ordinateur. L’animation pouvait démarrer dès l’ouverture de la page. On pouvait l’enregistrer comme une image et l’afficher sur l’écran de veille.",
+                "Janime.com créait déjà des GIF animés pour téléphones. Avec une limite de 10 Ko, trois images environ tenaient dans un fichier. Dans une des nouvelles animations Flash, le décor défilait tandis qu’un personnage dessinait un S. Sur les téléphones, le mouvement pouvait être moins fluide que sur ordinateur."
+              ]
+            },
+            "de": {
+              "heading": "Eine Animation zum Mitnehmen",
+              "paragraphs": [
+                "Im April 2003 kündigte NTT DoCoMo für seine 505i-Handys Flash-Animationen auf i-mode-Seiten an. Dafür hatten die Telefone Macromedias mobilen Player Flash Lite 1.0. Speicher und Prozessor reichten nur für einen Teil der Funktionen der Computerversion. Beim Öffnen der Seite konnte die Animation gleich loslaufen. Man konnte sie wie ein Bild speichern und auf dem Bereitschaftsbildschirm anzeigen lassen.",
+                "Janime.com hatte zuvor animierte GIFs für Handys gemacht. Bei einer Grenze von 10 KB war nach etwa drei Bildern Schluss. In einer der neuen Flash-Arbeiten zog die Landschaft vorbei, während eine Figur eine S-Kurve beschrieb. Auf den Telefonen lief die Bewegung mitunter weniger flüssig als am Computer."
+              ]
+            },
+            "ja": {
+              "heading": "持ち帰れるアニメーション",
+              "paragraphs": [
+                "2003年4月、NTTドコモは505iシリーズでiモードのページにFlashアニメーションを表示できると発表した。搭載したのはマクロメディアの携帯向けプレーヤーFlash Lite 1.0。メモリーや処理能力に応じてパソコン版の機能を絞ったものだ。ページを開くとすぐに絵が動き出す。画像と同じように保存し、待ち受け画面にも使えた。",
+                "ジェイ・アニメでは、それまで携帯用にアニメーションGIFを作っていた。10KBの制限では3コマほどが精いっぱいだった。新しいFlash作品には、背景が流れる中を登場人物がS字を描いて動くものもあった。実機ではパソコンほど滑らかに動かないこともあった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "能带走的动画",
+              "paragraphs": [
+                "2003 年 4 月，NTT DoCoMo 宣布 505i 系列手机能在 i-mode 页面上播放 Flash 动画。手机里装的是 Macromedia 的移动播放器 Flash Lite 1.0。受内存和处理器性能所限，它只保留了电脑版的部分功能。一打开页面，画面就能动起来。用户可以像保存图片一样把动画存下来，放到待机屏幕上。",
+                "Janime.com 原先给手机做的是 GIF 动画。限额只有 10 KB，大约能放三帧。在一部新做的 Flash 动画里，背景不断滚动，角色沿着 S 形路线移动。到了真机上，动作有时没有电脑上那么流畅。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "When the keys worked",
+              "paragraphs": [
+                "Of the 121 sites announced for the 505i series, 101 advertised Flash support. There was a catch for anyone planning a game. An animation embedded in the text of a page couldn’t respond to key presses. For interaction the Flash content had to open separately.",
+                "Cybird announced two Flash games for its subscription puzzle site. In Puni no E-awase you turned over pictures one at a time, trying to remember where the pairs were. Pata Pata Slot was a simple slot machine. Access to the site cost 300 yen a month."
+              ]
+            },
+            "ru": {
+              "heading": "Когда работают кнопки",
+              "paragraphs": [
+                "Для серии 505i анонсировали 121 сайт. На 101 из них обещали поддержку Flash. Для тех, кто собирался делать игры, была одна тонкость. Встроенная в страницу анимация не реагировала на нажатия клавиш. Для взаимодействия с ней файл Flash требовалось открыть отдельно.",
+                "Для своего сайта с головоломками компания Cybird анонсировала две игры на Flash. В Puni no E-awase нужно было переворачивать картинки и по памяти собирать пары. Pata Pata Slot изображала игровой автомат. Месяц доступа ко всему сайту стоил 300 иен."
+              ]
+            },
+            "es": {
+              "heading": "Cuándo respondían las teclas",
+              "paragraphs": [
+                "De los 121 sitios anunciados para la serie 505i, 101 ofrecían compatibilidad con Flash. Había un detalle importante para quien quisiera hacer un juego. Una animación integrada en una página no podía responder a las teclas. Para interactuar con ella había que abrirla aparte.",
+                "Cybird anunció dos juegos Flash para su sitio de puzles por suscripción. En Puni no E-awase se daba la vuelta a las imágenes para emparejarlas de memoria. Pata Pata Slot simulaba una máquina tragaperras. El acceso al sitio costaba 300 yenes al mes."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Quando as teclas funcionavam",
+              "paragraphs": [
+                "Dos 121 sites anunciados para a série 505i, 101 prometiam suporte a Flash. Havia um detalhe para quem quisesse fazer jogos. Uma animação dentro da página não respondia às teclas. Para interagir com ela, era preciso abri-la à parte.",
+                "A Cybird anunciou dois jogos em Flash para seu site de quebra-cabeças por assinatura. Em Puni no E-awase, o jogador virava figuras e tentava fazer pares de memória. Pata Pata Slot imitava um caça-níqueis. O acesso ao site custava 300 ienes por mês."
+              ]
+            },
+            "fr": {
+              "heading": "Quand les touches répondaient",
+              "paragraphs": [
+                "Sur les 121 sites annoncés pour les 505i, 101 se disaient compatibles avec Flash. Pour les créateurs de jeux, un détail comptait. Une animation intégrée à la page ne réagissait pas aux touches. Il fallait ouvrir le contenu Flash à part pour pouvoir interagir avec lui.",
+                "Cybird a annoncé deux jeux Flash pour son site de casse-tête sur abonnement. Dans Puni no E-awase, on retournait des images pour en retrouver les paires de mémoire. Pata Pata Slot simulait une machine à sous. L’accès au site coûtait 300 yens par mois."
+              ]
+            },
+            "de": {
+              "heading": "Wann die Tasten funktionierten",
+              "paragraphs": [
+                "Von den 121 angekündigten Websites für die 505i-Serie warben 101 mit Flash-Unterstützung. Für Spieleentwickler gab es einen Haken. Eine in die Seite eingebettete Animation reagierte nicht auf Tastendrücke. Für die Steuerung musste man den Flash-Inhalt separat öffnen.",
+                "Cybird kündigte für seine Rätselseite im Abonnement zwei Flash-Spiele an. Bei Puni no E-awase deckte man Bilder auf und musste sich merken, wo die passenden Paare lagen. Pata Pata Slot stellte einen Spielautomaten dar. Der Zugang zur Seite kostete 300 Yen im Monat."
+              ]
+            },
+            "ja": {
+              "heading": "キーが効くのはどんなとき？",
+              "paragraphs": [
+                "505iシリーズ向けに発表された121サイトのうち、101サイトがFlash対応を掲げた。ゲームを作るには注意点があった。ページに埋め込んだアニメーションではキー入力を受け取れない。操作するにはFlashのコンテンツを単独で開く必要があった。",
+                "サイバードは月額300円の「懸賞パズラー」向けに、Flashのゲームを2本発表した。「ぷにの絵あわせ」は伏せた絵をめくってペアを探す神経衰弱。「パタパタスロット」は手軽なスロットゲームだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "什么时候能用按键",
+              "paragraphs": [
+                "面向 505i 系列公布的 121 个网站中，有 101 个宣称支持 Flash。想做游戏的人得留意一点。嵌在页面里的动画接收不到按键输入。要让它响应操作，就得单独打开 Flash 内容。",
+                "Cybird 为月费 300 日元的益智游戏站「懸賞パズラー」公布了两款 Flash 游戏。《ぷにの絵あわせ》要翻开扣着的图片，凭记忆找出配对的两张。《パタパタスロット》则是一款简单的老虎机游戏。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              5
+            ],
+            [
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A quiz on two screens",
+              "paragraphs": [
+                "At a Flash conference in Tokyo that June, the company Index demonstrated Q-JAM. A question projected onto the big screen also appeared on phones connected to a special website. As people answered on their phones, the audience could see the responses on the big screen.",
+                "DoCoMo’s Takeshi Natsuno told the same conference what people wanted most from him. They wanted bigger files. He promised a higher limit for the next generation of FOMA phones."
+              ]
+            },
+            "ru": {
+              "heading": "Викторина на двух экранах",
+              "paragraphs": [
+                "В июне на конференции Flash в Токио компания Index показала викторину Q-JAM. Вопрос, который проецировали на большой экран, появлялся и на телефонах участников, зашедших на специальный сайт. Стоило отправить ответ с телефона, и результат тут же отражался на экране в зале.",
+                "На той же конференции Такэси Нацуно из DoCoMo рассказал, с какой просьбой к нему обращались чаще всего. Авторам хотелось больше места под файлы. Нацуно пообещал поднять предел для следующего поколения телефонов FOMA."
+              ]
+            },
+            "es": {
+              "heading": "Un concurso en dos pantallas",
+              "paragraphs": [
+                "En una conferencia sobre Flash en Tokio aquel mes de junio, la empresa Index presentó Q-JAM. Una pregunta proyectada en la pantalla grande también aparecía en los móviles conectados a una web. A medida que los participantes contestaban desde sus teléfonos, el público veía las respuestas en la pantalla de la sala.",
+                "En la misma conferencia, Takeshi Natsuno, de DoCoMo, contó qué petición se repetía más. Le pedían admitir archivos más grandes. Prometió subir el límite en la siguiente generación de teléfonos FOMA."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um quiz em duas telas",
+              "paragraphs": [
+                "Em junho daquele ano, numa conferência sobre Flash em Tóquio, a empresa Index apresentou o Q-JAM. A pergunta projetada no telão também aparecia nos celulares conectados a um site. À medida que os participantes respondiam pelo telefone, o público via as respostas no telão.",
+                "Na mesma conferência, Takeshi Natsuno, da DoCoMo, contou qual era o pedido mais frequente. Queriam poder usar arquivos maiores. Ele prometeu aumentar o limite na próxima geração de celulares FOMA."
+              ]
+            },
+            "fr": {
+              "heading": "Un quiz sur deux écrans",
+              "paragraphs": [
+                "Lors d’une conférence sur Flash à Tokyo en juin de la même année, la société Index a présenté Q-JAM. La question projetée sur grand écran apparaissait aussi sur les téléphones connectés à un site dédié. À mesure que les participants répondaient sur leur téléphone, la salle voyait les réponses sur le grand écran.",
+                "À la même conférence, Takeshi Natsuno, de DoCoMo, a raconté ce qu’on lui demandait le plus souvent. On voulait des fichiers plus gros. Il a promis de relever la limite sur la prochaine génération de téléphones FOMA."
+              ]
+            },
+            "de": {
+              "heading": "Ein Quiz auf zwei Bildschirmen",
+              "paragraphs": [
+                "Auf einer Flash-Konferenz in Tokio im Juni desselben Jahres zeigte die Firma Index das Quiz Q-JAM. Die Frage auf der Leinwand erschien auch auf den Handys, die eine eigens eingerichtete Website aufgerufen hatten. Sobald die Teilnehmer per Handy antworteten, sah das Publikum die Reaktionen auf der Leinwand.",
+                "Auf derselben Konferenz erzählte Takeshi Natsuno von DoCoMo, welche Bitte er am häufigsten zu hören bekam. Die Dateien sollten größer sein dürfen. Er versprach, die Grenze bei der nächsten Generation von FOMA-Handys anzuheben."
+              ]
+            },
+            "ja": {
+              "heading": "二つの画面でクイズ",
+              "paragraphs": [
+                "同年6月、東京で開かれたFlashの会議で、インデックスが「Q-JAM」を披露した。会場のスクリーンに映ったクイズの問題が、専用サイトを開いた携帯にも出てくる。参加者が手元の携帯で答えると、回答の様子がすぐに大画面に映し出された。",
+                "同じ会議でドコモの夏野剛が、いちばん多く寄せられた要望について語った。もっと大きなファイルを使いたいという声だった。次のFOMAでは上限を引き上げると約束した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "两块屏幕一起答题",
+              "paragraphs": [
+                "同年 6 月，在东京举办的一场 Flash 大会上，Index 公司演示了问答游戏 Q-JAM。投影到会场大屏幕上的题目，也出现在打开专用网站的手机上。参与者拿手机答题，台下观众立刻就能从大屏幕上看到作答情况。",
+                "会上，DoCoMo 的夏野刚谈起了大家向他提得最多的要求。人们希望能用更大的文件。他答应在下一代 FOMA 手机上提高文件大小上限。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              10
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A frame of steel",
+              "paragraphs": [
+                "In Amsterdam in November 2006 Nokia announced the 6300, a handset less than 13.1 mm thick with a stainless steel frame. The company estimated a price of €250 before taxes and subsidies. The first phones shipped in early 2007.",
+                "Two lights on the sides announced new messages. Below the two-inch display was a flat number pad. In a test for teltarif.de, Stefanie Frevert-Schönherr liked the distinct feel of a key press. She thought people with large hands might take a while to get used to the keys along the edge."
+              ]
+            },
+            "ru": {
+              "heading": "Стальная рамка",
+              "paragraphs": [
+                "В ноябре 2006 года в Амстердаме Nokia представила модель 6300 толщиной меньше 13,1 мм с рамкой из нержавеющей стали. По оценке компании, телефон должен был стоить 250 евро без учёта налогов и субсидий. Поставки начались в первом квартале 2007 года.",
+                "О сообщениях оповещали два огонька по бокам. Под двухдюймовым экраном располагалась плоская цифровая клавиатура. Штефани Фреверт-Шёнхерр из немецкого издания teltarif.de понравилось, как отчётливо чувствуется нажатие. По её мнению, людям с крупными руками пришлось бы приноровиться к крайним кнопкам."
+              ]
+            },
+            "es": {
+              "heading": "Un marco de acero",
+              "paragraphs": [
+                "En noviembre de 2006, Nokia presentó en Ámsterdam el 6300, de menos de 13,1 mm de grosor y con marco de acero inoxidable. Calculaba un precio de 250 euros antes de impuestos y subvenciones. Los envíos empezaron en el primer trimestre de 2007.",
+                "Dos luces en los laterales avisaban de los mensajes. Bajo la pantalla de dos pulgadas había un teclado numérico plano. En su prueba para teltarif.de, Stefanie Frevert-Schönherr valoró lo bien que se notaba cada pulsación. En su opinión, quienes tuvieran las manos grandes necesitarían acostumbrarse a las teclas de los bordes."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma moldura de aço",
+              "paragraphs": [
+                "Em novembro de 2006, em Amsterdã, a Nokia apresentou o 6300, com menos de 13,1 mm de espessura e moldura de aço inoxidável. A empresa estimava o preço em 250 euros antes de impostos e subsídios. As entregas começaram no primeiro trimestre de 2007.",
+                "Duas luzes nas laterais avisavam da chegada de mensagens. Abaixo da tela de duas polegadas ficava um teclado numérico plano. Em um teste para o site teltarif.de, Stefanie Frevert-Schönherr gostou da resposta tátil das teclas. Na avaliação dela, quem tivesse mãos grandes precisaria se acostumar às teclas das bordas."
+              ]
+            },
+            "fr": {
+              "heading": "Un cadre en acier",
+              "paragraphs": [
+                "En novembre 2006 à Amsterdam, Nokia a présenté le 6300, un téléphone de moins de 13,1 mm d’épaisseur doté d’un cadre en acier inoxydable. Le fabricant estimait son prix à 250 euros avant taxes et subventions. Les livraisons ont débuté au premier trimestre 2007.",
+                "Deux voyants sur les côtés annonçaient les messages. Sous l’écran de deux pouces, le clavier numérique était plat. Lors d’un essai pour teltarif.de, Stefanie Frevert-Schönherr a apprécié la sensation très nette sous le doigt en appuyant sur une touche. À son avis, les grandes mains auraient besoin de s’habituer aux touches des bords."
+              ]
+            },
+            "de": {
+              "heading": "Ein Rahmen aus Stahl",
+              "paragraphs": [
+                "Im November 2006 stellte Nokia in Amsterdam das 6300 vor, ein weniger als 13,1 mm dickes Handy mit Edelstahlrahmen. Nokia veranschlagte 250 Euro vor Steuern und Zuschüssen. Im ersten Quartal 2007 begann die Auslieferung.",
+                "Zwei Lichter an den Seiten meldeten neue Nachrichten. Unter dem zwei Zoll großen Display lag eine flache Zifferntastatur. Stefanie Frevert-Schönherr gefiel im Test für teltarif.de der deutliche Druckpunkt der Tasten. Menschen mit großen Händen bräuchten ihrer Einschätzung nach etwas Übung mit den äußeren Tasten."
+              ]
+            },
+            "ja": {
+              "heading": "ステンレスの枠",
+              "paragraphs": [
+                "2006年11月、ノキアがアムステルダムで発表した6300は厚さ13.1mm未満で、ステンレスの枠を備えていた。税金や補助金を含めない想定価格は250ユーロ。出荷は2007年第1四半期に始まった。",
+                "側面の二つのランプが新着メッセージを知らせた。2インチの画面の下には平らな数字キーが並ぶ。ドイツのteltarif.deで試用したシュテファニー・フレーファート＝シェーンヘルは、キーを押したときの手応えを評価した。手の大きな人は端のキーに慣れるまで少し時間がかかりそうだとも指摘した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "不锈钢边框",
+              "paragraphs": [
+                "2006 年 11 月，诺基亚在阿姆斯特丹发布了 6300，机身厚度不到 13.1 毫米，配有不锈钢边框。厂商预估售价为 250 欧元，未计税费和补贴。首批手机于 2007 年第一季度出货。",
+                "机身两侧的两盏灯用来提示新消息。两英寸屏幕下方是平整的数字键盘。德国网站 teltarif.de 的施特凡妮·弗雷弗特-申赫尔试用后，很喜欢按键清晰的触感。她觉得手大的人可能需要花点时间适应边缘的按键。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              9,
+              10
+            ],
+            [
+              9
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "One letter makes a difference",
+              "paragraphs": [
+                "The 6300 could play SWF files and use them as screensavers. In an Adobe handset chart, Bill Perry listed three uses of Flash Lite 2.0 on this phone. The standalone player, wallpaper and screensaver all had 240 × 320 pixels to work with.",
+                "Look up the almost identically named 6300i in the same chart and you’ll find it in another row. Nokia supplied that model with Flash Lite 3.0."
+              ]
+            },
+            "ru": {
+              "heading": "Разница в одну букву",
+              "paragraphs": [
+                "На Nokia 6300 можно было смотреть ролики SWF и ставить их на заставку. В таблице совместимости Билл Перри из Adobe указал для этой модели три применения Flash Lite 2.0. У отдельного проигрывателя, обоев и экранной заставки в распоряжении было по 240 × 320 точек.",
+                "А вот модель 6300i с почти таким же названием в той же таблице придётся поискать в другой строке. На неё Nokia ставила Flash Lite 3.0."
+              ]
+            },
+            "es": {
+              "heading": "Una letra de diferencia",
+              "paragraphs": [
+                "En el 6300 se podían ver archivos SWF y usarlos de salvapantallas. En su tabla de compatibilidad, Bill Perry, de Adobe, recogió tres usos de Flash Lite 2.0 en este móvil. El reproductor independiente, el fondo de pantalla y el salvapantallas disponían de 240 × 320 píxeles cada uno.",
+                "Si buscas el 6300i, de nombre casi idéntico, en la misma tabla, lo encontrarás en otra fila. En ese modelo Nokia instalaba Flash Lite 3.0."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma letra faz diferença",
+              "paragraphs": [
+                "O 6300 reproduzia arquivos SWF e podia usá-los como proteção de tela. Na tabela de compatibilidade da Adobe, Bill Perry listou três usos do Flash Lite 2.0 nesse aparelho. O reprodutor independente, o papel de parede e a proteção de tela dispunham de 240 × 320 pixels cada um.",
+                "Quem procura o 6300i, de nome quase idêntico, na mesma tabela vai encontrá-lo em outra linha. Nesse modelo a Nokia instalava o Flash Lite 3.0."
+              ]
+            },
+            "fr": {
+              "heading": "À une lettre près",
+              "paragraphs": [
+                "Le 6300 pouvait lire les fichiers SWF et s’en servir comme économiseurs d’écran. Dans son tableau de compatibilité, Bill Perry, d’Adobe, a relevé trois usages de Flash Lite 2.0 sur ce téléphone. Le lecteur autonome, le fond d’écran et l’économiseur d’écran disposaient chacun de 240 × 320 pixels.",
+                "Cherchez le 6300i, au nom presque identique, dans ce même tableau. Vous le trouverez sur une autre ligne. Nokia livrait ce modèle avec Flash Lite 3.0."
+              ]
+            },
+            "de": {
+              "heading": "Ein Buchstabe Unterschied",
+              "paragraphs": [
+                "Das 6300 spielte SWF-Dateien ab und konnte sie als Bildschirmschoner nutzen. Bill Perry von Adobe verzeichnete in seiner Übersicht drei Einsatzmöglichkeiten für Flash Lite 2.0 auf diesem Telefon. Dem eigenständigen Player, dem Hintergrundbild und dem Bildschirmschoner standen jeweils 240 × 320 Pixel zur Verfügung.",
+                "Wer in derselben Tabelle nach dem fast gleichnamigen 6300i sucht, findet es in einer anderen Zeile. Nokia lieferte dieses Modell mit Flash Lite 3.0 aus."
+              ]
+            },
+            "ja": {
+              "heading": "一文字の違い",
+              "paragraphs": [
+                "6300ではSWFファイルを再生し、スクリーンセーバーに設定することもできた。アドビのビル・ペリーがまとめた対応機種表で6300の欄を見ると、Flash Lite 2.0の用途が三つ挙がっている。単独のプレーヤー、壁紙、スクリーンセーバーのいずれも240×320画素を使えた。",
+                "型番がよく似た6300iは、同じ表の別の段に載っている。こちらにノキアが搭載したのはFlash Lite 3.0だった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一个字母的差别",
+              "paragraphs": [
+                "6300 能播放 SWF 文件，也能拿它们当屏幕保护程序。Adobe 的比尔·佩里在手机兼容表里列出了 Flash Lite 2.0 在这款手机上的三种用途。独立播放器、壁纸和屏幕保护程序都能使用 240 × 320 像素的画面。",
+                "在同一张表里查找型号只差一个字母的 6300i，要换一行才找得到。诺基亚给那款手机装的是 Flash Lite 3.0。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "palm-webos",
@@ -10938,7 +11434,16 @@
       "image": "design-concepts/platform-stickers/adobeflash.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://www.gamedeveloper.com/design/tuning-canabalt",
+        "https://www.newgrounds.com/portal/view/510303",
+        "https://www.wired.com/story/history-of-macromedia-flash/",
+        "https://www.sec.gov/Archives/edgar/data/796343/000110465906066129/a06-20717_110q.htm",
+        "https://helpx.adobe.com/animate/desktop/introduction-to-animate/documents.html",
+        "https://www.newgrounds.com/bbs/topic/1544355/1",
+        "https://www.cultofmac.com/news/interview-makers-of-canabalt-talk-about-bringing-their-hit-flash-game-to-iphone-and-ipod-touch",
         "https://www.adobe.com/products/flashplayer/end-of-life.html",
+        "https://www.newgrounds.com/bbs/topic/1538142/1",
+        "https://ruffle.rs/compatibility",
         "https://ruffle.rs/"
       ],
       "specs": {
@@ -10947,38 +11452,525 @@
       },
       "copy": {
         "ru": {
-          "headline": "Эпоха браузерных игр",
-          "article": "В 2000-х Flash превратил веб-браузер в неожиданную игровую платформу. Независимые авторы публиковали небольшие проекты на порталах, обменивались экспериментами и создавали игры, которые можно было открыть почти без установки. Эта свобода породила собственную культуру юмора, головоломок, анимации и необычных механик. После прекращения поддержки Flash Player многие игры оказались недоступны привычным способом. Сохранять Flash — значит помнить эпоху, когда целая игровая индустрия выросла прямо внутри веб-страниц."
+          "headline": "Восемь точек за краем крыши",
+          "article": "В игре Canabalt на Flash можно было выбежать за край крыши и всё ещё успеть прыгнуть. Геймдизайнер Адам Солтсман продлил опору на восемь невидимых точек за правым краем каждого здания. Игрок, опоздавший с нажатием на долю секунды, получал шанс добраться до следующей крыши. Позже Солтсман рассказал, сколько пришлось потрудиться, чтобы игра с одним действием казалась честной."
         },
         "en": {
-          "headline": "The era of browser games",
-          "article": "In the 2000s, Flash turned the web browser into an unexpected gaming platform. Independent creators published small projects on game portals, shared experiments and made games that could be opened with almost no installation. That freedom encouraged a culture of humour, puzzles, animation and unconventional mechanics. When Flash Player reached the end of its life, many titles became inaccessible through familiar means. Preserving Flash recalls an era when an entire creative gaming scene grew inside ordinary web pages."
+          "headline": "Eight pixels past the edge",
+          "article": "In the Flash game Canabalt, you could run right off the edge of a roof and still jump. Designer Adam Saltsman let the ground extend eight invisible pixels beyond the right side of each building. A player who hit the key a fraction too late got to scramble onto the next rooftop. Saltsman later explained how much work went into making a game with one action feel fair."
         },
         "es": {
-          "headline": "La era de los juegos de navegador",
-          "article": "En los años 2000, los portales de Flash eran lugares donde se descubrían juegos con un clic. Los autores independientes compartían puzles, bromas y experimentos que a menudo cabían en una sola página. Tras el fin de Flash Player, conservar los archivos y sus recursos permite volver a jugar a parte de ese catálogo."
+          "headline": "Ocho píxeles más allá del borde",
+          "article": "En Canabalt, un juego en Flash, podías pasar de largo el borde de una azotea y todavía te daba tiempo a saltar. El diseñador Adam Saltsman había prolongado el suelo ocho píxeles invisibles a la derecha de cada edificio. Si pulsabas la tecla una fracción de segundo tarde, aún podías alcanzar la siguiente azotea. Saltsman contó después cuánto trabajo costaba que un juego con una sola acción pareciera justo."
         },
         "pt-BR": {
-          "headline": "A era dos jogos de navegador",
-          "article": "Nos anos 2000, bastava abrir uma página para descobrir um jogo em Flash. Autores independentes publicavam quebra-cabeças, animações e experiências com o mouse e o teclado em portais dedicados. O fim do Flash Player mudou a forma de acessar esses jogos. Preservar os arquivos e seus recursos ajuda a manter viva essa cena."
+          "headline": "Oito pixels além da beirada",
+          "article": "Em Canabalt, um jogo em Flash, dava para passar correndo da beirada de um prédio e ainda pular. O designer Adam Saltsman estendeu o piso oito pixels invisíveis além da extremidade direita de cada prédio. Quem apertasse a tecla uma fração de segundo tarde demais ainda tinha chance de chegar ao próximo telhado. Saltsman contou depois o trabalho que deu para fazer um jogo com uma única ação parecer justo."
         },
         "fr": {
-          "headline": "L’époque des jeux sur navigateur",
-          "article": "Dans les années 2000, on découvrait souvent un jeu Flash en ouvrant simplement une page web. Les créateurs indépendants partageaient sur des portails leurs jeux de réflexion, animations et expériences à la souris ou au clavier. La fin de Flash Player a changé cet accès. Conserver les fichiers et leurs ressources permet de retrouver une partie de cette scène."
+          "headline": "Huit pixels au-delà du bord",
+          "article": "Dans Canabalt, un jeu en Flash, on pouvait dépasser le bord d’un toit en courant et avoir encore le temps de sauter. Le concepteur Adam Saltsman avait prolongé le sol de huit pixels invisibles à droite de chaque immeuble. Une fraction de seconde de retard sur la touche laissait encore une chance d’atteindre le toit suivant. Saltsman a raconté depuis tout le travail nécessaire pour donner un sentiment d’équité dans un jeu à une seule commande."
         },
         "de": {
-          "headline": "Die Zeit der Browserspiele",
-          "article": "In den 2000er-Jahren genügte oft ein Klick auf einer Webseite, um ein Flash-Spiel zu starten. Unabhängige Entwickler teilten auf Spieleportalen Rätsel, Animationen und ungewöhnliche Experimente mit Maus und Tastatur. Mit dem Ende des Flash Players verschwand dieser einfache Zugang. Die erhaltenen Spieldateien und ihre Begleitdateien machen einen Teil dieser Spielkultur wieder zugänglich."
+          "headline": "Acht Pixel hinter der Dachkante",
+          "article": "Im Flash-Spiel Canabalt konnte man über eine Dachkante hinauslaufen und immer noch abspringen. Der Spieldesigner Adam Saltsman ließ den Boden rechts von jedem Gebäude acht unsichtbare Pixel weiterreichen. Wer die Taste einen Sekundenbruchteil zu spät drückte, hatte noch eine Chance auf das nächste Dach. Saltsman erklärte später, wie viel Arbeit nötig war, damit sich ein Spiel mit einer einzigen Aktion fair anfühlte."
         },
         "ja": {
-          "headline": "ブラウザゲームの時代",
-          "article": "2000年代には、ウェブページを開くだけでFlashゲームを遊べた。個人の作者はゲームポータルでパズルやアニメーションを公開し、マウスやキーボードを使った独特の遊び方を試した。Flash Playerのサポート終了で当時のようなアクセスは難しくなったが、ゲーム本体と素材を保存することで、その文化の一部を再び体験できる。"
+          "headline": "屋根の端から先の8ピクセル",
+          "article": "Flashゲーム『Canabalt』では、屋根の端を走り過ぎてからでもジャンプが間に合う。作者のアダム・ソルツマンが、建物の右端から8ピクセル先まで見えない足場を延ばしておいたからだ。キーを押すのがほんの少し遅れた人にも、次の屋根に届く望みがある。操作が一つしかないゲームで遊ぶ人に理不尽な思いをさせないための工夫を、ソルツマンは後に詳しく語っている。"
         },
         "zh-CN": {
-          "headline": "浏览器游戏的年代",
-          "article": "在二十一世纪初，点开网页就能玩到 Flash 游戏。独立作者在游戏门户分享谜题、动画与小实验，也尝试用鼠标和键盘创造特别的玩法。Flash Player 停止支持后，许多游戏无法再通过原来的网页游玩。保存游戏文件及其配套素材，让今天的玩家仍有机会体验那段历史。"
+          "headline": "屋顶边缘外的八个像素",
+          "article": "在 Flash 游戏《Canabalt》里，跑出屋顶边缘之后还来得及起跳。设计师亚当·索尔茨曼在每栋楼的右边多留了八个像素，看不见，却能落脚。这样，哪怕玩家按键慢了一刹那，也还有机会跃上下一座屋顶。后来索尔茨曼讲起，为了让一款只有一个动作的游戏玩起来不让人觉得冤，他花了多少心思。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Game Developer · Tuning Canabalt · 2010-09-29",
+        "Newgrounds · Canabalt · 2009-09-02",
+        "WIRED · The rise and fall of Flash, the annoying plugin that shaped the modern web · 2019-09-18",
+        "US SEC · Form 10-Q · 2006-10-11",
+        "Adobe · Work with Multiple File Types in Animate · 2026-03-27",
+        "Newgrounds · The Portal 25th Anniversary · 2025-04-06",
+        "Cult of Mac · Interview: Makers of Canabalt Talk About Bringing Their Hit Flash Game to iPhone and iPod touch · 2009-10-12",
+        "Adobe · Adobe Flash Player EOL General Information",
+        "Newgrounds · Ruffle & Flash Preservation Update · 2024-09-13",
+        "Ruffle project · ActionScript Compatibility",
+        "Ruffle project · Ruffle - Flash Emulator"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Saltsman on forgiving jumps",
+          "Canabalt on Newgrounds",
+          "Gay and Fulp remember Flash",
+          "Adobe buys Macromedia",
+          "From FLA to SWF",
+          "Fulp on automating The Portal",
+          "One button and six greys",
+          "Adobe’s two closing dates",
+          "Newgrounds and Ruffle",
+          "ActionScript compatibility",
+          "The Ruffle emulator"
+        ],
+        "ru": [
+          "Солтсман о запоздалых прыжках",
+          "Canabalt на Newgrounds",
+          "Гей и Фалп вспоминают Flash",
+          "Adobe покупает Macromedia",
+          "От FLA до SWF",
+          "Фалп об автоматизации The Portal",
+          "Одна кнопка и шесть оттенков серого",
+          "Две даты завершения у Adobe",
+          "Newgrounds и Ruffle",
+          "Совместимость с ActionScript",
+          "Эмулятор Ruffle"
+        ],
+        "es": [
+          "Saltsman y los saltos tardíos",
+          "Canabalt en Newgrounds",
+          "Gay y Fulp recuerdan Flash",
+          "Adobe compra Macromedia",
+          "De FLA a SWF",
+          "Fulp y la automatización de The Portal",
+          "Un botón y seis grises",
+          "Las dos fechas de cierre de Adobe",
+          "Newgrounds y Ruffle",
+          "Compatibilidad con ActionScript",
+          "El emulador Ruffle"
+        ],
+        "pt-BR": [
+          "Saltsman e os pulos atrasados",
+          "Canabalt no Newgrounds",
+          "Gay e Fulp relembram o Flash",
+          "Adobe compra a Macromedia",
+          "Do FLA ao SWF",
+          "Fulp e a automação do The Portal",
+          "Um botão e seis tons de cinza",
+          "As duas datas de encerramento da Adobe",
+          "Newgrounds e Ruffle",
+          "Compatibilidade com ActionScript",
+          "O emulador Ruffle"
+        ],
+        "fr": [
+          "Saltsman et les sauts tardifs",
+          "Canabalt sur Newgrounds",
+          "Gay et Fulp se souviennent de Flash",
+          "Adobe rachète Macromedia",
+          "Du FLA au SWF",
+          "Fulp et l’automatisation de The Portal",
+          "Un bouton et six gris",
+          "Les deux dates de fin chez Adobe",
+          "Newgrounds et Ruffle",
+          "Compatibilité avec ActionScript",
+          "L’émulateur Ruffle"
+        ],
+        "de": [
+          "Saltsman über verspätete Sprünge",
+          "Canabalt auf Newgrounds",
+          "Gay und Fulp erinnern sich an Flash",
+          "Adobe kauft Macromedia",
+          "Von FLA zu SWF",
+          "Fulp über die Automatisierung von The Portal",
+          "Eine Taste und sechs Graustufen",
+          "Die zwei Stichtage bei Adobe",
+          "Newgrounds und Ruffle",
+          "Kompatibilität mit ActionScript",
+          "Der Emulator Ruffle"
+        ],
+        "ja": [
+          "ソルツマンと遅れたジャンプ",
+          "NewgroundsのCanabalt",
+          "ゲイとファルプが振り返るFlash",
+          "アドビのマクロメディア買収",
+          "FLAからSWFへ",
+          "ファルプが語る投稿の自動化",
+          "ボタン一つと6色の灰色",
+          "アドビの二つの終了日",
+          "NewgroundsとRuffle",
+          "ActionScriptの互換性",
+          "エミュレーターRuffle"
+        ],
+        "zh-CN": [
+          "索尔茨曼谈起跳容错",
+          "Newgrounds 上的 Canabalt",
+          "盖伊和富尔普回忆 Flash",
+          "Adobe 收购 Macromedia",
+          "从 FLA 到 SWF",
+          "富尔普谈自动发布",
+          "一个按键和六种灰色",
+          "Adobe 的两个终止日期",
+          "Newgrounds 和 Ruffle",
+          "ActionScript 兼容性",
+          "Ruffle 模拟器"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          3,
+          4,
+          5,
+          10
+        ]
+      },
+      "sections": [
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A drawing program that wouldn’t sell",
+              "paragraphs": [
+                "At a computer graphics conference in 1995, Jonathan Gay failed to sell a single copy of SmartSketch. Visitors to his stand did have a suggestion. Could he turn this drawing program, originally made for pen computers, into a way to make animations?",
+                "His company FutureWave brought out FutureSplash Animator in 1996. That December Macromedia bought the company and shortened the product name to Flash. It distributed a free player that plugged into the browser. In December 2005 Adobe bought Macromedia."
+              ]
+            },
+            "ru": {
+              "heading": "Без единой продажи на выставке",
+              "paragraphs": [
+                "На конференции по компьютерной графике в 1995 году Джонатан Гей не продал ни одной копии SmartSketch. Зато посетители стенда подали идею. Что, если превратить этот редактор для рисования на компьютерах с пером в инструмент для создания мультфильмов?",
+                "В 1996 году его компания FutureWave выпустила FutureSplash Animator. В декабре того же года её купила Macromedia, а название программы сократила до Flash. Проигрыватель распространяли бесплатно в виде дополнения к браузеру. В декабре 2005 года саму Macromedia купила Adobe."
+              ]
+            },
+            "es": {
+              "heading": "Ni una venta en la feria",
+              "paragraphs": [
+                "En un congreso de gráficos por ordenador de 1995, Jonathan Gay no vendió ni una copia de SmartSketch. Eso sí, los visitantes de su puesto le dieron una idea. ¿Podía convertir aquel programa de dibujo, pensado para ordenadores con lápiz óptico, en una herramienta de animación?",
+                "En 1996, su empresa FutureWave lanzó FutureSplash Animator. En diciembre de ese año Macromedia compró la empresa y acortó el nombre del producto a Flash. Distribuyó gratis un reproductor que se instalaba como complemento del navegador. En diciembre de 2005, Adobe compró Macromedia."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Nenhuma venda na feira",
+              "paragraphs": [
+                "Em um congresso de computação gráfica em 1995, Jonathan Gay não vendeu uma cópia sequer do SmartSketch. Mas os visitantes do estande deram uma ideia. Será que dava para transformar aquele programa de desenho, criado para computadores com caneta, em uma ferramenta de animação?",
+                "Em 1996, a empresa dele, a FutureWave, lançou o FutureSplash Animator. Em dezembro daquele ano, a Macromedia comprou a empresa e encurtou o nome do produto para Flash. Distribuiu gratuitamente um reprodutor que se instalava como complemento do navegador. Em dezembro de 2005, a Adobe comprou a Macromedia."
+              ]
+            },
+            "fr": {
+              "heading": "Pas une vente au salon",
+              "paragraphs": [
+                "En 1995, à un congrès d’infographie, Jonathan Gay n’a pas vendu un seul exemplaire de SmartSketch. Les visiteurs de son stand lui ont tout de même soufflé une idée. Pouvait-il transformer ce logiciel de dessin, conçu pour des ordinateurs à stylet, en un outil d’animation ?",
+                "En 1996, sa société FutureWave a lancé FutureSplash Animator. En décembre de la même année, Macromedia a racheté la société et raccourci le nom du produit en Flash. Elle a distribué gratuitement un lecteur qui s’installait dans le navigateur. En décembre 2005, Adobe a racheté Macromedia."
+              ]
+            },
+            "de": {
+              "heading": "Kein Verkauf auf der Messe",
+              "paragraphs": [
+                "Auf einer Computergrafiktagung 1995 verkaufte Jonathan Gay kein einziges Exemplar von SmartSketch. Die Besucher an seinem Stand hatten allerdings einen Vorschlag. Könnte er aus dem Zeichenprogramm, das ursprünglich für Stiftcomputer gedacht war, ein Animationswerkzeug machen?",
+                "1996 brachte seine Firma FutureWave den FutureSplash Animator heraus. Im Dezember desselben Jahres kaufte Macromedia die Firma und kürzte den Produktnamen auf Flash. Den Player gab es kostenlos als Browsererweiterung. Im Dezember 2005 kaufte Adobe dann Macromedia."
+              ]
+            },
+            "ja": {
+              "heading": "展示会で一本も売れず",
+              "paragraphs": [
+                "1995年のコンピューターグラフィックスの会議で、ジョナサン・ゲイは『SmartSketch』を一本も売れなかった。けれどもブースを訪れた人たちから提案があった。もともとペン入力のコンピューター用だったこのお絵描きソフトで、アニメーションを作れるようにしてはどうか。",
+                "1996年、ゲイの会社FutureWaveは『FutureSplash Animator』を発売した。その年の12月にマクロメディアが同社を買収し、製品名をFlashに縮めた。プレーヤーはブラウザーに追加するプラグインとして無料で配布した。2005年12月にはアドビがマクロメディアを買収した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "在展会上没卖出一份",
+              "paragraphs": [
+                "1995 年的一次计算机图形学会议上，乔纳森·盖伊没能卖出一份 SmartSketch。倒是来展位参观的人提了个建议。这款原本为手写笔电脑设计的绘图软件，能不能改成动画制作工具？",
+                "1996 年，他的公司 FutureWave 推出了 FutureSplash Animator。同年 12 月，Macromedia 收购了这家公司，把产品名缩短为 Flash，还把播放器做成免费的浏览器插件。2005 年 12 月，Adobe 又收购了 Macromedia。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              3,
+              5,
+              10
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Between two frames",
+              "paragraphs": [
+                "An artist could draw a ball on one side of the screen, place it on the other side a few frames later and let Flash work out the positions in between. With the scripting language ActionScript, the artist could also make the ball react to a mouse click.",
+                "In the Flash editor, a project file with the extension FLA could hold drawings, sound, a timeline and scripts. Publishing produced another file, an SWF. That was the one sent to the player on the visitor’s side of the web page."
+              ]
+            },
+            "ru": {
+              "heading": "От кадра к кадру",
+              "paragraphs": [
+                "Художник мог нарисовать мяч у одного края экрана, через несколько кадров поместить его у другого края, а промежуточные положения поручить программе. С помощью языка ActionScript можно было ещё и научить мяч реагировать на щелчок мыши.",
+                "В редакторе Flash рисунки, звуки, шкалу времени и сценарии можно было хранить в файле проекта с расширением FLA. При публикации получался другой файл с расширением SWF. Именно он попадал в проигрыватель, когда посетитель открывал страницу с игрой."
+              ]
+            },
+            "es": {
+              "heading": "Entre dos fotogramas",
+              "paragraphs": [
+                "Un artista podía dibujar una pelota en un extremo de la pantalla, situarla en el otro unos fotogramas después y dejar que Flash calculase las posiciones intermedias. Con el lenguaje de programación ActionScript también podía hacer que la pelota reaccionara al pulsar el ratón.",
+                "En el editor de Flash, el archivo del proyecto, con extensión FLA, podía contener dibujos, sonidos, una línea de tiempo y código. Al publicar se generaba otro archivo, un SWF. Ese era el que recibía el reproductor cuando alguien abría la página del juego."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Entre dois quadros",
+              "paragraphs": [
+                "Um artista podia desenhar uma bola numa ponta da tela, colocá-la na outra alguns quadros depois e deixar que o Flash calculasse as posições intermediárias. Com a linguagem de programação ActionScript, também podia fazer a bola reagir a um clique do mouse.",
+                "No editor do Flash, o arquivo do projeto com a extensão FLA podia guardar desenhos, sons, uma linha do tempo e código. A publicação gerava outro arquivo, o SWF. Era esse que chegava ao reprodutor quando alguém abria a página do jogo."
+              ]
+            },
+            "fr": {
+              "heading": "Entre deux images",
+              "paragraphs": [
+                "Un artiste pouvait dessiner une balle à un bout de l’écran, la placer à l’autre bout quelques images plus tard et laisser Flash calculer les positions intermédiaires. Le langage de programmation ActionScript lui permettait aussi de faire réagir la balle à un clic de souris.",
+                "Dans l’éditeur Flash, le fichier du projet, d’extension FLA, pouvait contenir dessins, sons, scénario et scripts. La publication produisait un autre fichier, au format SWF. C’est celui que recevait le lecteur quand une personne ouvrait la page du jeu."
+              ]
+            },
+            "de": {
+              "heading": "Zwischen zwei Bildern",
+              "paragraphs": [
+                "Ein Zeichner konnte an einem Bildschirmrand einen Ball zeichnen, ihn ein paar Bilder später an den anderen Rand setzen und Flash die Positionen dazwischen berechnen lassen. Mit der Skriptsprache ActionScript konnte er den Ball auch auf einen Mausklick reagieren lassen.",
+                "Im Flash-Editor ließen sich Zeichnungen, Ton, Zeitleiste und Skripte in einer Projektdatei mit der Endung FLA speichern. Beim Veröffentlichen entstand eine zweite Datei im Format SWF. Diese erhielt der Player, wenn jemand die Seite mit dem Spiel öffnete."
+              ]
+            },
+            "ja": {
+              "heading": "2枚の絵の間",
+              "paragraphs": [
+                "画面の端にボールを描き、何コマか後で反対の端に置く。その間の位置はFlashが計算してくれた。スクリプト言語ActionScriptを使えば、マウスでクリックするとボールが反応するようにもできた。",
+                "Flashの制作ソフトでは、絵や音、タイムライン、スクリプトを拡張子FLAのプロジェクトファイルに保存できた。公開用に書き出すと別のSWFファイルができる。ゲームのページを開いた人のプレーヤーに届くのはこちらだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "两帧之间",
+              "paragraphs": [
+                "画师可以在屏幕一端画个球，隔几帧把球摆到另一端。中间每一帧球该在哪儿，交给 Flash 去算。用上脚本语言 ActionScript，还能让球对鼠标点击作出反应。",
+                "在 Flash 编辑器里，图画、声音、时间轴和脚本都可以保存在扩展名为 FLA 的项目文件中。发布时会生成另一个文件，格式是 SWF。访客打开游戏网页，播放器收到的就是这个文件。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              6
+            ],
+            [
+              6,
+              2
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Tom Fulp’s inbox",
+              "paragraphs": [
+                "In 1999 Tom Fulp started putting other people’s Flash work on a page of Newgrounds called The Portal. Many contributors had nowhere to host their own files. Every day brought more emails with new submissions and revisions.",
+                "Fulp’s friend Ross helped him automate the job. From April 6, 2000, people could put a game or animation online instantly. Visitors could vote and write reviews. On September 2, 2009, Canabalt went up on Newgrounds and made the front page the same day."
+              ]
+            },
+            "ru": {
+              "heading": "Почта Тома Фалпа",
+              "paragraphs": [
+                "В 1999 году Том Фалп стал выкладывать чужие работы на Flash в разделе The Portal своего сайта Newgrounds. Многим авторам негде было разместить собственные файлы. Каждый день на почту Фалпу приходили новые работы и исправления к прежним.",
+                "Автоматизировать публикацию помог его друг Росс. С 6 апреля 2000 года авторы могли мгновенно выложить игру или мультфильм. Посетители голосовали и писали отзывы. Второго сентября 2009 года на Newgrounds появилась Canabalt и в тот же день попала на главную страницу."
+              ]
+            },
+            "es": {
+              "heading": "El buzón de Tom Fulp",
+              "paragraphs": [
+                "En 1999, Tom Fulp empezó a publicar trabajos ajenos hechos en Flash en una página de Newgrounds llamada The Portal. Muchos autores carecían de un sitio donde alojar sus archivos. Cada día le llegaban correos con nuevas obras y correcciones de las anteriores.",
+                "Su amigo Ross le ayudó a automatizar el proceso. Desde el 6 de abril de 2000, los autores podían publicar al instante un juego o una animación. Los visitantes votaban y escribían reseñas. El 2 de septiembre de 2009, Canabalt llegó a Newgrounds y ese mismo día apareció en portada."
+              ]
+            },
+            "pt-BR": {
+              "heading": "A caixa de entrada de Tom Fulp",
+              "paragraphs": [
+                "Em 1999, Tom Fulp começou a publicar trabalhos em Flash de outras pessoas numa página do Newgrounds chamada The Portal. Muitos autores não tinham onde hospedar seus arquivos. Todos os dias chegavam e-mails com novos trabalhos e correções dos anteriores.",
+                "Seu amigo Ross ajudou a automatizar o processo. A partir de 6 de abril de 2000, os autores podiam publicar um jogo ou uma animação na hora. Os visitantes votavam e escreviam resenhas. Em 2 de setembro de 2009, Canabalt chegou ao Newgrounds e foi para a página inicial no mesmo dia."
+              ]
+            },
+            "fr": {
+              "heading": "Le courrier de Tom Fulp",
+              "paragraphs": [
+                "En 1999, Tom Fulp a commencé à publier les créations en Flash d’autres personnes sur une page de Newgrounds appelée The Portal. Beaucoup d’auteurs n’avaient nulle part où héberger leurs fichiers. Chaque jour, il recevait par courriel de nouvelles œuvres et des corrections des précédentes.",
+                "Son ami Ross l’a aidé à automatiser le travail. Dès le 6 avril 2000, les auteurs pouvaient publier instantanément un jeu ou une animation. Les visiteurs votaient et rédigeaient des critiques. Le 2 septembre 2009, Canabalt est arrivé sur Newgrounds et a fait la une le jour même."
+              ]
+            },
+            "de": {
+              "heading": "Tom Fulps Posteingang",
+              "paragraphs": [
+                "1999 begann Tom Fulp, Flash-Arbeiten anderer Leute auf einer Seite von Newgrounds namens The Portal zu zeigen. Vielen fehlte ein eigener Platz im Netz für ihre Dateien. Jeden Tag kamen per E-Mail neue Werke und Überarbeitungen der alten.",
+                "Sein Freund Ross half ihm, die Arbeit zu automatisieren. Ab dem 6. April 2000 konnten die Autoren ein Spiel oder einen Trickfilm sofort veröffentlichen. Besucher konnten abstimmen und Rezensionen schreiben. Am 2. September 2009 erschien Canabalt auf Newgrounds und schaffte es noch am selben Tag auf die Startseite."
+              ]
+            },
+            "ja": {
+              "heading": "トム・ファルプの受信箱",
+              "paragraphs": [
+                "1999年、トム・ファルプは自分のサイトNewgroundsの「The Portal」というページで他の人のFlash作品を紹介し始めた。ファイルを公開する場所を持たない作者が大勢いた。毎日メールで新作や以前の作品の修正版が届いた。",
+                "友人のロスが掲載作業の自動化を手伝った。2000年4月6日から、作者はゲームやアニメを投稿してすぐに公開できるようになった。見に来た人は投票し、感想を書けた。2009年9月2日に投稿された『Canabalt』はその日のうちにトップページに載った。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "汤姆·富尔普的收件箱",
+              "paragraphs": [
+                "1999 年，汤姆·富尔普开始在自己的网站 Newgrounds 上开辟的 The Portal 页面展示别人的 Flash 作品。不少作者没有地方存放自己的文件。他每天都会收到邮件，里面有新作，也有旧作的修订版。",
+                "朋友罗斯帮他把发布流程改成了自动处理。2000 年 4 月 6 日起，作者上传游戏或动画后，作品立刻就能上线。访客可以投票、写评论。2009 年 9 月 2 日，《Canabalt》传到了 Newgrounds，当天就登上了首页。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              2,
+              7
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A week to make a game",
+              "paragraphs": [
+                "The Experimental Gameplay Project gave participants seven days to make a game with as little as possible. Saltsman said he took five. He used six shades of grey and gave his runner one action. X, C and the space bar all made him jump. Danny Baranowsky wrote the music.",
+                "Hold the key down and the runner jumped higher. The boxes in his path looked solid, yet the game only counted a strip two pixels high when checking whether he’d hit one. Even a small hop could get him over."
+              ]
+            },
+            "ru": {
+              "heading": "Неделя на игру",
+              "paragraphs": [
+                "Участникам конкурса Experimental Gameplay Project дали семь дней, чтобы сделать игру с минимумом средств. По словам Солтсмана, ему хватило пяти. Он обошёлся шестью оттенками серого и дал игроку одно действие. Клавиши X, C и пробел отвечали за один и тот же прыжок. Музыку написал Дэнни Барановски.",
+                "Чем дольше держишь клавишу, тем выше прыжок. Ящики на пути выглядели вполне осязаемыми, но при проверке столкновений игра учитывала лишь полоску высотой в две точки. Через неё можно было перемахнуть, даже едва подпрыгнув."
+              ]
+            },
+            "es": {
+              "heading": "Una semana para hacer un juego",
+              "paragraphs": [
+                "El reto del Experimental Gameplay Project en el que participó Saltsman consistía en hacer un juego en siete días con lo mínimo. Saltsman dijo que le bastaron cinco. Usó seis tonos de gris y dio al jugador una sola acción. Las teclas X, C y la barra espaciadora servían para saltar. Danny Baranowsky compuso la música.",
+                "Cuanto más tiempo mantenías la tecla pulsada, más alto saltaba el corredor. Las cajas del camino parecían macizas, aunque para detectar los choques el juego solo tenía en cuenta una franja de dos píxeles de alto. Bastaba un saltito para superarlas."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma semana para fazer um jogo",
+              "paragraphs": [
+                "O desafio do Experimental Gameplay Project de que Saltsman participou era fazer um jogo em sete dias com o mínimo possível. Saltsman disse que precisou de cinco. Usou seis tons de cinza e deu ao jogador uma única ação. As teclas X, C e a barra de espaço faziam o corredor pular. Danny Baranowsky compôs a música.",
+                "Quanto mais tempo se segurava a tecla, mais alto era o pulo. As caixas no caminho pareciam sólidas, mas o jogo só levava em conta uma faixa de dois pixels de altura para detectar colisões. Até um pulinho podia bastar para passar por cima."
+              ]
+            },
+            "fr": {
+              "heading": "Une semaine pour faire un jeu",
+              "paragraphs": [
+                "Pour ce défi, l’Experimental Gameplay Project donnait sept jours aux participants pour faire un jeu avec le strict minimum. Selon Saltsman, cinq lui ont suffi. Il a utilisé six nuances de gris et donné une seule action au joueur. Les touches X, C et la barre d’espace faisaient toutes sauter le coureur. Danny Baranowsky a composé la musique.",
+                "Plus on maintenait la touche enfoncée, plus le saut était haut. Les caisses sur le chemin paraissaient bien solides. Pour détecter une collision, le jeu ne prenait pourtant en compte qu’une bande de deux pixels de haut. Même un petit bond pouvait suffire."
+              ]
+            },
+            "de": {
+              "heading": "Eine Woche für ein Spiel",
+              "paragraphs": [
+                "Für diesen Wettbewerb gab das Experimental Gameplay Project den Teilnehmern sieben Tage Zeit, mit möglichst wenig Mitteln ein Spiel zu entwickeln. Saltsman brauchte nach eigener Aussage fünf. Er verwendete sechs Graustufen und gab dem Spieler eine einzige Aktion. X, C und die Leertaste ließen den Läufer springen. Die Musik schrieb Danny Baranowsky.",
+                "Je länger man die Taste gedrückt hielt, desto höher sprang der Läufer. Die Kisten auf seinem Weg sahen massiv aus. Doch für einen Zusammenstoß zählte nur ein zwei Pixel hoher Streifen. Schon ein kleiner Hüpfer konnte reichen, um darüberzukommen."
+              ]
+            },
+            "ja": {
+              "heading": "制作期間は1週間",
+              "paragraphs": [
+                "ソルツマンが参加したExperimental Gameplay Projectの課題は、最小限の要素で7日以内にゲームを作ること。本人によれば5日で完成した。濃さの違う灰色を6色使い、操作は一つ。X、C、スペースのどのキーでも走る主人公がジャンプする。音楽はダニー・バラノウスキーが担当した。",
+                "キーを長く押すほど高く跳べる。行く手をふさぐ箱は頑丈そうに見えるが、衝突の判定に使うのは高さ2ピクセルの帯だけだ。少し跳ねただけでも飛び越せることがある。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "一周做一款游戏",
+              "paragraphs": [
+                "索尔茨曼参加的那期 Experimental Gameplay Project 要求在七天内用尽可能少的元素做出一款游戏。他说自己用了五天。画面只有六种深浅不同的灰色，操作也只有一种。按 X、C 或空格键都能让奔跑的主角跳起来。音乐由丹尼·巴拉诺夫斯基创作。",
+                "按键按得越久，主角跳得越高。路上的箱子看着结结实实，可游戏判断是否撞上时，只算一条两像素高的窄带。轻轻一跳也有机会越过去。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "object",
+          "citations": [
+            [
+              8
+            ],
+            [
+              2,
+              9,
+              10,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Two ways back to the browser",
+              "paragraphs": [
+                "Adobe ended support for Flash Player on December 31, 2020. On January 12, 2021, the player itself began blocking Flash content.",
+                "Newgrounds uses Ruffle, an open-source emulator, to run old Flash files in the browser. Some games still behave differently. There’s another way to keep a game on the web. The Newgrounds page for Canabalt credits Cameron Taylor for adapting the game to HTML5."
+              ]
+            },
+            "ru": {
+              "heading": "Два пути обратно в браузер",
+              "paragraphs": [
+                "Adobe прекратила поддержку Flash Player 31 декабря 2020 года. А 12 января 2021 года сам проигрыватель начал блокировать запуск материалов Flash.",
+                "На Newgrounds для запуска старых файлов в браузере используют эмулятор Ruffle с открытым исходным кодом. В некоторых играх ещё встречаются отличия от оригинала. Есть и другой способ сохранить игру в сети. На странице Canabalt в титрах указан Кэмерон Тейлор. Он перенёс игру на HTML5."
+              ]
+            },
+            "es": {
+              "heading": "Dos caminos de vuelta al navegador",
+              "paragraphs": [
+                "Adobe puso fin al soporte de Flash Player el 31 de diciembre de 2020. El 12 de enero de 2021, el propio reproductor empezó a bloquear el contenido Flash.",
+                "Newgrounds usa Ruffle, un emulador de código abierto, para ejecutar archivos Flash antiguos en el navegador. Algunos juegos aún se comportan de forma distinta. Hay otra manera de mantener un juego en la web. La página de Canabalt en Newgrounds acredita a Cameron Taylor como autor de la adaptación a HTML5."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Dois caminhos de volta ao navegador",
+              "paragraphs": [
+                "A Adobe encerrou o suporte ao Flash Player em 31 de dezembro de 2020. Em 12 de janeiro de 2021, o próprio reprodutor passou a bloquear o conteúdo em Flash.",
+                "O Newgrounds usa o Ruffle, um emulador de código aberto, para rodar arquivos antigos de Flash no navegador. Ainda há diferenças no comportamento de alguns jogos. Existe outra forma de manter um jogo na web. Na página de Canabalt no Newgrounds, Cameron Taylor recebe o crédito pela adaptação para HTML5."
+              ]
+            },
+            "fr": {
+              "heading": "Deux chemins pour revenir au navigateur",
+              "paragraphs": [
+                "Adobe a mis fin à la prise en charge de Flash Player le 31 décembre 2020. Le 12 janvier 2021, le lecteur lui-même a commencé à bloquer les contenus Flash.",
+                "Newgrounds utilise Ruffle, un émulateur libre, pour lire d’anciens fichiers Flash dans le navigateur. Certains jeux se comportent encore différemment. Il existe un autre moyen de garder un jeu en ligne. La page de Canabalt sur Newgrounds crédite Cameron Taylor pour son adaptation en HTML5."
+              ]
+            },
+            "de": {
+              "heading": "Zwei Wege zurück in den Browser",
+              "paragraphs": [
+                "Adobe beendete am 31. Dezember 2020 den Support für Flash Player. Am 12. Januar 2021 begann der Player selbst, Flash-Inhalte zu blockieren.",
+                "Newgrounds nutzt den quelloffenen Emulator Ruffle, um alte Flash-Dateien im Browser abzuspielen. Manche Spiele verhalten sich noch anders als im Original. Es gibt noch einen weiteren Weg, ein Spiel im Netz zu erhalten. Auf der Newgrounds-Seite von Canabalt steht Cameron Taylor in den Credits für die Umsetzung in HTML5."
+              ]
+            },
+            "ja": {
+              "heading": "ブラウザーに戻る二つの道",
+              "paragraphs": [
+                "アドビは2020年12月31日にFlash Playerのサポートを終了した。2021年1月12日からはプレーヤー自体がFlashコンテンツの実行を止めるようになった。",
+                "Newgroundsは古いFlashファイルをブラウザーで動かすために、オープンソースのエミュレーターRuffleを使っている。ゲームによってはオリジナルと動作が違うところが残る。ゲームをウェブに残す方法はもう一つある。Newgroundsの『Canabalt』のページには、HTML5への移植担当としてキャメロン・テイラーの名前が載っている。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "回到浏览器的两条路",
+              "paragraphs": [
+                "2020 年 12 月 31 日，Adobe 终止了对 Flash Player 的支持。2021 年 1 月 12 日起，播放器本身开始阻止 Flash 内容运行。",
+                "Newgrounds 用开源模拟器 Ruffle 在浏览器里运行以前的 Flash 文件。有些游戏的表现仍与原版有出入。让游戏留在网上还有另一种做法。Newgrounds 的《Canabalt》页面在制作人员名单里写着，卡梅伦·泰勒负责把游戏移植到 HTML5。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "motoezx",
