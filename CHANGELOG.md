@@ -34,6 +34,12 @@ single-hit program of June 2018 with the three lives in the Archive. The
 staged website passed ten browser journeys through tour 07. These checks
 do not cover the production site or a new APK.
 
+Through 304e1c93 the reviewed set reached 60 exhibits, including all
+twelve maker handhelds. The stories distinguish the surviving kits and
+the software a visitor can download today. A guide can also cite a
+source that belongs to a particular stop alone. The compiler checks
+those links against the [route records](archive/editorial/routes).
+
 ## 2026-12-19 — Save controls from the editor
 
 **[1.0.0 RC 10](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.10) (build 353).** A game’s layout can be saved from its

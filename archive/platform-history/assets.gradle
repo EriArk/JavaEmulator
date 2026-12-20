@@ -9,6 +9,7 @@ def prepareHistory = tasks.register('preparePlatformHistory', Exec) {
             rootProject.fileTree('app/src/main/res') { include 'values*/archive.xml' },
             rootProject.fileTree('archive/platform-history') { include '0*.json', 'halls.json', 'localization.json' },
             rootProject.fileTree('archive/guided-tours') { include 'catalog.json', 'photos/*', 'translations/*.json' },
+            rootProject.fileTree('archive/editorial/routes') { include 'tour-*.json' },
             rootProject.file('design-concepts/platform-stickers/README.md'),
             rootProject.file('archive/packages/baseline.json'))
     outputs.dir(assetRoot)

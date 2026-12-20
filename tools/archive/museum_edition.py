@@ -124,15 +124,44 @@ def translate(catalog, directory, languages):
         check_copy(key, stop['copy'], languages, ['title', 'narration'])
 
 
-def cite_stop(stop, cards):
+def route_references(root, route, complete=False):
+    """Keep interviews or manuals unique to this walk out of exhibit source lists."""
+    key = route['id']
+    path = root / 'archive/editorial/routes' / (key + '.json')
+    if not path.exists():
+        require(not complete and not any(s.get('citations') for s in route['stops']),
+                f'Missing research record for {key}')
+        return None
+    ledger = read(path)
+    stops = index(route['stops'])
+    require(ledger['id'] == key and ledger['stops'].keys() == stops.keys(), f'Wrong ledger for {key}')
+    for ident, stop in stops.items():
+        entry = ledger['stops'][ident]
+        require(entry['sources'] == stop.get('citations') and entry['supports'].strip(),
+                f'Attribution mismatch for {ident}')
+    references = ledger.get('references', [])
+    if not references:
+        return None
+    used = {ref for s in stops.values() for ref in s['citations'] if ref.startswith(key + ':')}
+    require(used == {f'{key}:{i+1}' for i in range(len(references))}, f'Unused or missing source in {key}')
+    record = dict(id=key, sources=[r['url'] for r in references],
+                  sourceLabels=[' · '.join(x for x in (r['by'], r['title'], r.get('date')) if x)
+                                for r in references],
+                  sourceTopics={lang: [r['topics'].get(lang) for r in references] for lang in route['title']})
+    sources(record)
+    check_topics(record, route['title'])
+    return record
+
+
+def cite_stop(stop, cards, supplement=None):
     require(stop['exhibits'] and all(key in cards for key in stop['exhibits']), f"Unknown exhibit: {stop['id']}")
     selected, topics = {}, {}
     # A transition may cite a second exhibit without changing the saved route or adding a navigation target.
     for ref in stop.get('citations', []):
         key, number = ref.rsplit(':', 1)
         n = int(number) - 1
-        require(key in cards and 0 <= n < len(cards[key]['sources']), f"Invalid source {ref} on {stop['id']}")
-        source = cards[key]
+        source = supplement if supplement and key == supplement['id'] else cards.get(key)
+        require(source and 0 <= n < len(source['sources']), f"Invalid source {ref} on {stop['id']}")
         url = source['sources'][n]
         selected[url] = source['sourceLabels'][n]
         topics[url] = {lang: row[n] for lang, row in source['sourceTopics'].items()}
@@ -215,10 +244,11 @@ def assemble(root=ROOT, complete=False):
                              country=card['country'], art=art.stem))
     for route in catalog['tours']:
         route.pop('manuscript', None)
+        supplement = route_references(root, route, complete)
         for stop in route['stops']:
             if complete:
                 require(stop.get('citations'), f"Unaudited stop: {stop['id']}")
-            cite_stop(stop, cards)
+            cite_stop(stop, cards, supplement)
             # These are author instructions, not captions or playable downloads.
             stop.pop('playPromptEditorial', None)
             stop.pop('editorialNotes', None)
@@ -283,10 +313,11 @@ def website(edition, root=ROOT, complete=False):
                     f'{lang}: route mismatch at {key}')
             route['title'][lang] = local['titles'][key]
             check_copy(key, route['title'], route['title'].keys(), [None])
+            supplement = route_references(root, route, complete)
             for stop in route['stops']:
                 stop['copy'][lang] = local['stops'][stop['id']]
                 check_copy(stop['id'], stop['copy'], route['title'].keys(), ['title', 'narration'])
-                cite_stop(stop, book['cards'])
+                cite_stop(stop, book['cards'], supplement)
         for key, game, local in web_translations(directory, 'games', games, complete):
             require(local['id'] == key, f'{lang}: game mismatch at {key}')
             game['description'][lang] = local['description']

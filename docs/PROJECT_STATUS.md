@@ -32,7 +32,10 @@ the source edition in all 90 records, including those still awaiting revision.
 A browser followed the NEC route in ten languages from a 320-pixel phone
 view up to a desktop view. The eight app languages and two additional
 website languages (Arabic, Hebrew) share the same paragraph references.
-The [inventory](../archive/editorial/review.tsv) tracks subsequent groups.
+At 304e1c93, 60 exhibits had 288 chapters and 730 source entries, including
+all twelve in the maker group. A pinned website import matched those
+translations, the common inventory and the original route order. The
+[inventory](../archive/editorial/review.tsv) tracks subsequent groups.
 The full collection and web deployment are pending. See the
 [checks](../archive/editorial/PROGRESS.md).
 

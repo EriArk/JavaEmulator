@@ -101,3 +101,7 @@ Read Finnish N900 keyboard coverage alongside the Blocks controls, distinguish t
 ## 2026-12-20 · 10:47 UTC · Two different BlackBerry keyboards and a miniature cabinet
 
 Give the Bold and Z10 separate accounts, from a BrickBreaker paddle to the launch demonstration and a timed game test. Follow Tiny Arcade assembly from the first backers to a later kit, and verify which inputs move the two animals in Jumprope. The twelve maker handhelds now have ten complete editorial editions in source. No new public build.
+
+## 2026-12-20 · 10:49 UTC · Sources for the guide’s own stories
+
+At 304e1c93, 60 of 90 exhibits had 288 sections and 730 reference entries. All 12 maker devices now have compact readings, longer accounts and source topics in ten languages. Checked lengths in the maker group (47–65 words for Russian labels, 296–469 for the chapters). Added a separate route source option, tied to explicit citations only. Six tests passed including missing attribution, unused extra evidence, stage-specific topic labels and isolation of the following stop. A pinned import for 304e1c93 matched all 90 records including unrevised texts. Shared digest 2b8aa6c36bdc3ab9ef60798d58f44ecd1405da23e216df8953249519bc0b4d73. Arabic and Hebrew coverage is currently 60 exhibits and one tour each. Source and staging only.

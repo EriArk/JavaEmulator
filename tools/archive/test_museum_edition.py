@@ -5,8 +5,10 @@ import json
 from pathlib import Path
 import runpy
 import unittest
+from tempfile import TemporaryDirectory
 
-from museum_edition import assemble, assets, check_sections, cite_stop, encode, website, WEB_LANGUAGES
+from museum_edition import (WEB_LANGUAGES, assemble, assets, check_sections, cite_stop,
+                            encode, route_references, website)
 
 
 class MuseumEditionTest(unittest.TestCase):
@@ -66,6 +68,33 @@ class MuseumEditionTest(unittest.TestCase):
         for bad in ['doja:0', 'doja:999', 'missing:1']:
             with self.assertRaises(ValueError):
                 cite_stop(dict(second, citations=[bad]), self.cards)
+
+    def test_route_only_source_is_visible_only_on_its_own_stop(self):
+        route = deepcopy(next(t for t in self.book['catalog']['tours'] if t['id'] == 'tour-07'))
+        first, second = route['stops'][:2]
+        first['citations'].append('tour-07:1')
+        url = 'https://example.org/archive/194'
+        record = dict(id=route['id'], stops={s['id']: dict(sources=list(s['citations']), supports='Claim')
+                                            for s in route['stops']},
+                      references=[dict(url=url, by='Author', title='Interview',
+                                       topics={lang: lang + ' talk' for lang in self.languages})])
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'archive/editorial/routes/tour-07.json'
+            path.parent.mkdir(parents=True)
+            path.write_bytes(encode(record))
+            source = route_references(Path(folder), route, complete=True)
+            for stop in (first, second):
+                cite_stop(stop, self.cards, source)
+            self.assertEqual(first['sources'][-1], url)
+            self.assertEqual(first['sourceTopics']['ru'][-1], 'ru talk')
+            self.assertNotIn(url, second['sources'])
+            first['citations'].pop()
+            with self.assertRaisesRegex(ValueError, 'Attribution mismatch'):
+                route_references(Path(folder), route)
+            record['stops'][first['id']]['sources'].pop()
+            path.write_bytes(encode(record))
+            with self.assertRaisesRegex(ValueError, 'Unused or missing'):
+                route_references(Path(folder), route)
 
     def test_broken_reading(self):
         card = deepcopy(self.cards['doja'])
