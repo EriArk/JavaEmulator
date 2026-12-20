@@ -117,3 +117,7 @@ Two walks, twelve stops and all ten languages. Design for an 84 × 48 screen, so
 ## 2026-12-20 · 11:07 UTC · School bags, a pen and the first Lumia
 
 Two Chinese dictionaries, V.Smile Cyber Pocket, Firefox OS and Windows Phone 7 are reviewed in all ten reading languages. A Taiwanese report and a mainland owner place the NC1020 in 2001, ahead of a spring 2002 advertisement. The BBK game frame is a reconstruction. The Windows Phone demonstration predates the Lumia 800. Verified source records only.
+
+## 2026-12-20 · 11:17 UTC · Two generations on the same shelf
+
+The fx-9860GII shown here now carries its 2009 date, with the first fx-9860G in 2005 and an early game from 2007 treated separately. Records for Leapster, Nokia 8110 4G and Zeebo include accounts of play and purchase in the relevant markets. The published identifiers and image licences are preserved. Ten-language source check, no deployment yet.

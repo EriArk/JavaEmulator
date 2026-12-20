@@ -1,0 +1,216 @@
+{
+  "id": "zeebo",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://images.colombo.com.br/produtos/154688/154688.pdf?descricao=Manual+Zeebo+Z+100+com+6+jogos+Tectoy",
+      "type": "manual",
+      "language": "pt",
+      "date": null,
+      "by": "Tectoy / Lojas Colombo",
+      "title": "Zeebo Manual do Usuário",
+      "locator": "Z-100, pp. 17, 21–22 and 26–27",
+      "supports": "Loja in Z-Wheel, credits, signal icon, positioning the console on its side, friend’s TV, local play out of coverage. Printed page numbers in imposed scan.",
+      "passages": [
+        "card",
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://tecnologia.uol.com.br/ultnot/2009/05/25/ult530u6950.jhtm",
+      "type": "contemporary report",
+      "language": "pt",
+      "date": "2009-05-25",
+      "by": "UOL Jogos",
+      "title": "Zeebo é lançado oficialmente no Brasil",
+      "locator": "Rio de Janeiro launch report",
+      "supports": "Manufacture in Manaus, partnership, Claro, price, three games installed, separate download offers.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.uol.com.br/start/ultimas-noticias/2009/06/09/primeiros-jogos-do-zeebo-nao-convencem-leia-impressoes.amp.htm",
+      "type": "contemporary review",
+      "language": "pt",
+      "date": "2009-06-09",
+      "by": "Claudio Prandoni / UOL Jogos",
+      "title": "Primeiros jogos do Zeebo não convencem; leia impressões",
+      "locator": "Os primeiros jogos and A rede online ZeeboNet 3G",
+      "supports": "FIFA 09 commentary, Z-Credits, Quake timing and unactivated first test unit’s clock and birth years.",
+      "passages": [
+        "card",
+        "1.2",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.uol.com.br/start/ultimas-noticias/2014/05/27/5-anos-de-zeebo-conheca-os-bastidores-do-videogame-brasileiro.htm",
+      "type": "interview",
+      "language": "pt",
+      "date": "2014-05-27",
+      "by": "Théo Azevedo / UOL Jogos",
+      "title": "5 anos de Zeebo: conheça os bastidores do videogame brasileiro",
+      "locator": "Interviews with Reinaldo Normand, André Penha and Stefano Arnhold",
+      "supports": "Tectoy Digital, concept around 2007, BREW store, second controller problem, price reductions and lower target.",
+      "passages": [
+        "facts",
+        "1.1",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://www.qsound.com/library/2009/spotlights/Zeebo_Apr2009.pdf",
+      "type": "primary",
+      "language": "en",
+      "date": "2009-04",
+      "by": "QSound Labs",
+      "title": "New Zeebo Video Game Console Features Games Created with QSound’s Ripp3D Graphics Engine",
+      "locator": "Spotlight Feature, single sheet",
+      "supports": "Qualcomm mobile chip, BREW and the TV console’s 3G service, Zeebo Inc. Month from file name.",
+      "passages": [
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.portallos.com.br/2009/11/16/press-release-zeebo-agora-a-venda-em-todo-o-brasil-com-novos-jogos-e-novo-preco/",
+      "type": "primary",
+      "language": "pt",
+      "date": "2009-11-16",
+      "by": "Tectoy via Mauri / Portallos",
+      "title": "Zeebo, agora à venda em todo o Brasil, com novos jogos e novo preço",
+      "locator": "Reproduced press release under November 2009",
+      "supports": "National retail at R$299, Mexico in November, launch markets distinguished.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://expansion.mx/expansion/2009/12/09/conexion-al-sur?_amp=true",
+      "type": "contemporary report",
+      "language": "es",
+      "date": "2010-01-16",
+      "by": "Expansión",
+      "title": "Zeebo: videojuego limitado, pero barato",
+      "locator": "Franz Elizondo demonstration and Telcel section",
+      "supports": "Telcel service, sale of credits at convenience stores in Mexico for games or browsing time.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://texpine.com/zeebo-fc-super-league.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2025-10-05",
+      "by": "Tiago Tex Pine",
+      "title": "Zeebo F.C. Super League",
+      "locator": "Timeline and My Contributions",
+      "supports": "2010 Christmas game, 15 on the development team, power-ups and custom engine. Portfolio updated in 2025.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://texpine.com/zeeboids.html",
+      "type": "developer",
+      "language": "en",
+      "date": "2025-10-05",
+      "by": "Tiago Tex Pine",
+      "title": "Zeeboids",
+      "locator": "The App and My Contributions",
+      "supports": "Making a personal avatar for use across titles in 2010. Portfolio update date.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20110105174522/http://www.zeebo.com.br:80/superleague/",
+      "type": "primary",
+      "language": "pt",
+      "date": null,
+      "by": "Zeebo Brasil / Internet Archive",
+      "title": "Zeebo F.C. Super League",
+      "locator": "Official game page, Crie seu time, Jogadas aéreas and Galinha Maluca, captured 5 January 2011",
+      "supports": "Captain and skills carried over, simultaneous local play, pirates, aerial moves and chicken.",
+      "passages": [
+        "3.2",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20110825115109/http://blog.zeebo.com.br/?p=1241",
+      "type": "primary",
+      "language": "pt",
+      "date": "2011-04-27",
+      "by": "Zeebo Brasil, Magno Medeiros and caique / Internet Archive",
+      "title": "Dicas e Truques: Zeebo F.C. Super League",
+      "locator": "Official blog, comments of 28 and 29 April, captured 25 August 2011",
+      "supports": "Production tips, player question about headers and another player’s answer about buttons 3 and 2.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20110812164716/http://blog.zeebo.com.br/?p=1271",
+      "type": "primary",
+      "language": "pt",
+      "date": "2011-05-31",
+      "by": "Zeebo Brasil / Internet Archive",
+      "title": "Aos jogadores do Zeebo",
+      "locator": "Company notice, captured 12 August 2011",
+      "supports": "Closure of Brazilian operations announced, online store deadline and retention of downloaded content.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20110706234347/http://zeebo.com.br:80/?page_id=4936",
+      "type": "primary",
+      "language": "pt",
+      "date": "2011",
+      "by": "Zeebo Brasil / Internet Archive",
+      "title": "FAQ",
+      "locator": "ZeeboNet and downloaded games, captured 6 July 2011",
+      "supports": "Date set for network closure, end of new downloads, rankings and avatar transfers, continued local play.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20110715024647/http://zeebo.com.mx/",
+      "type": "primary",
+      "language": "es",
+      "date": "2011",
+      "by": "Zeebo México / Internet Archive",
+      "title": "Zeebo suspenderá su servicio de Internet",
+      "locator": "Official notice, captured 15 July 2011",
+      "supports": "Mexican store deadline of 30 September 2011 and retained games.",
+      "passages": [
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The Brazilian dates distinguish the initial retail offer in Rio from nationwide distribution. The three included games differ from three additional downloads, one unavailable during the UOL trial. Prices are time- and market-specific. The birth date problem and download times are the newsroom’s observations only.",
+    "Company notices establish the advertised end of the two shops, not the moment each transmitter ceased service. No network-wide test of continued access. The quoted controls are a player tip, not evidence that a header is guaranteed. Studio dates on portfolios distinguish the 2010 projects from later page edits."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

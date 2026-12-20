@@ -1731,47 +1731,545 @@
       "image": "design-concepts/platform-stickers/kaios.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
-        "https://www.hmd.com/en_int/nokia-8110-4g"
+        "https://dev.to/fergarram/creating-a-game-for-feature-phones-using-javascript-3bnn",
+        "https://github.com/Fergarram/amateur-archaeology/blob/25b94ea63a61ff4cffe99301e4bf83a4d09ee864/README.md",
+        "https://kaiostech.com/our-story/",
+        "https://developer.kaiostech.com/",
+        "https://developer.kaiostech.com/docs/sfp-2.6/introduction/history/",
+        "https://kaios.dev/2024/02/from-j2me-to-kaios-with-valeriy-skachko/",
+        "https://mobiili.fi/2018/07/05/nokia-8110-4g-testi/",
+        "https://suomimobiili.fi/testissa-nokia-8110-4g/",
+        "https://www.hmd.com/en_int/nokia-8110-4g",
+        "https://www.hmd.com/en_int/nokia-8110-4g/specs",
+        "https://www.hmd.com/fi_fi/support/nokia-8110-4g-user-guide/keys-and-parts"
       ],
       "specs": {
-        "display": "2.4-inch",
+        "display": "2.45″ QVGA",
         "software": "KaiOS",
         "input": "Numeric keypad"
       },
       "copy": {
         "en": {
-          "headline": "The web returns to the keypad",
-          "article": "The Nokia 8110 4G revived a famous curved slider shape in 2018, but the software inside belonged to a new generation. KaiOS brought web-based apps, 4G connectivity and a store to affordable phones with physical number keys. Games and interfaces had to work without a touchscreen. The result was neither a traditional Java handset nor a full smartphone: a reminder that the simple phone kept evolving."
+          "headline": "A phone made of wood",
+          "article": "As a boy Fernando Garcia made toy phones out of thin scraps of wood, tape, rubber bands, nails and coloured markers. Years later he bought a curved “banana phone” and started writing a game for it. He even built a simulator for his computer. To draw the phone around the game screen, Garcia traced a photograph of his own handset."
         },
         "es": {
-          "headline": "La web vuelve al teclado",
-          "article": "El Nokia 8110 4G recuperó en 2018 la famosa forma curvada con tapa deslizante, pero su software era nuevo. KaiOS llevó aplicaciones web, conectividad 4G y una tienda a teléfonos económicos con teclas físicas. Los juegos y las interfaces debían funcionar sin pantalla táctil. No era un teléfono Java tradicional ni un smartphone completo: era la prueba de que el teléfono sencillo seguía evolucionando."
+          "headline": "Un teléfono de madera",
+          "article": "De niño, Fernando Garcia hacía teléfonos de juguete con trocitos de madera fina, cinta adhesiva, gomas, clavos y rotuladores de colores. Años después, se compró uno de esos móviles curvos con forma de plátano y empezó a programar un juego. Hasta se hizo un simulador para el ordenador. Para dibujar la carcasa alrededor de la pantalla de juego, calcó una foto de su propio teléfono."
         },
         "pt-BR": {
-          "headline": "A web volta ao teclado",
-          "article": "O Nokia 8110 4G retomou em 2018 o famoso formato curvado com tampa deslizante, mas trazia software de uma nova geração. O KaiOS levou aplicativos web, conexão 4G e loja a celulares acessíveis com teclas físicas. Jogos e interfaces precisavam funcionar sem tela sensível ao toque. Não era um celular Java antigo nem um smartphone completo: o telefone simples continuava evoluindo."
+          "headline": "Um telefone de madeira",
+          "article": "Quando criança, Fernando Garcia fazia telefones de brinquedo com lascas finas de madeira, fita adesiva, elásticos, pregos e canetinhas coloridas. Anos depois, comprou um daqueles celulares curvos em forma de banana e começou a programar um jogo. Chegou a fazer um simulador para o computador. Para desenhar a carcaça em volta da tela do jogo, traçou o contorno de uma foto do próprio aparelho."
         },
         "ru": {
-          "headline": "Веб возвращается к кнопкам",
-          "article": "В 2018 году Nokia 8110 4G вернула узнаваемый изогнутый корпус со слайдером, но внутри работала новая система. KaiOS принесла веб-приложения, связь 4G и магазин программ на недорогие телефоны с физическими клавишами. Игры и интерфейсы создавались без расчёта на сенсорный экран. Это был уже не привычный Java-телефон, но ещё и не полноценный смартфон: кнопочная эпоха продолжала развиваться."
+          "headline": "Телефон из дощечки",
+          "article": "В детстве Фернандо Гарсия мастерил игрушечные телефоны из тонких дощечек. В ход шли скотч, резинки, гвозди и цветные фломастеры. Много лет спустя Гарсия купил изогнутый «банан» с кнопками и принялся писать для него игру. Для работы за компьютером он даже сделал симулятор. Чтобы нарисовать корпус вокруг игрового экрана, Гарсия обвёл контуры собственного телефона на фотографии."
         },
         "fr": {
-          "headline": "Le Web retrouve le clavier",
-          "article": "En 2018, le Nokia 8110 4G ressuscitait une célèbre forme incurvée à clapet coulissant, mais avec un logiciel bien différent. KaiOS apportait les applications Web, la 4G et une boutique aux téléphones abordables à touches physiques. Les jeux devaient fonctionner sans écran tactile. Ni ancien téléphone Java ni smartphone classique : la preuve que le mobile simple continuait d'évoluer."
+          "headline": "Un téléphone en bois",
+          "article": "Enfant, Fernando Garcia fabriquait des téléphones jouets avec de fines planchettes, du ruban adhésif, des élastiques, des clous et des feutres de couleur. Des années plus tard, il a acheté un de ces téléphones incurvés en forme de banane et commencé à programmer un jeu. Il a même créé un simulateur pour son ordinateur. Pour dessiner le boîtier autour de l’écran du jeu, Garcia a décalqué une photo de son propre téléphone."
         },
         "de": {
-          "headline": "Das Web kehrt zu den Tasten zurück",
-          "article": "2018 belebte das Nokia 8110 4G die berühmte gebogene Schiebeform wieder, diesmal mit moderner Software. KaiOS brachte Web-Apps, 4G und einen Store auf günstige Telefone mit echten Zifferntasten. Spiele und Oberflächen mussten ohne Touchscreen funktionieren. Es war weder ein klassisches Java-Handy noch ein gewöhnliches Smartphone: Das einfache Tastenhandy entwickelte sich weiter."
+          "headline": "Ein Telefon aus Holz",
+          "article": "Als Junge bastelte Fernando Garcia Spielzeugtelefone aus dünnen Holzbrettchen, Klebeband, Gummibändern, Nägeln und bunten Filzstiften. Jahre später kaufte er sich eines dieser gebogenen „Bananenhandys“ und begann, ein Spiel dafür zu schreiben. Er baute sich sogar einen Simulator für den Computer. Für das Gehäuse rund um den Spielbildschirm zeichnete Garcia die Umrisse seines eigenen Telefons von einem Foto ab."
         },
         "ja": {
-          "headline": "ウェブが数字キーへ戻る",
-          "article": "2018年のNokia 8110 4Gは、特徴的な曲線とスライドカバーを復活させながら、中身には新しいソフトウェアを採用した。KaiOSはウェブアプリ、4G通信、アプリストアを物理キー付きの手頃な携帯電話へ届けた。ゲームや画面はタッチ操作なしで使える必要がある。昔ながらのJava端末でも一般的なスマートフォンでもない、キー付き携帯の進化形だった。"
+          "headline": "木切れで作った電話",
+          "article": "フェルナンド・ガルシアは子供の頃、薄い木切れとテープ、輪ゴム、釘、色とりどりのペンでおもちゃの電話を作った。大人になると、弓なりに曲がった「バナナ携帯」を買い、ゲームを作り始めた。パソコン用にシミュレーターまで用意した。ゲーム画面の周りに描いた端末の絵は、自分の携帯を撮った写真をなぞったものだ。"
         },
         "zh-CN": {
-          "headline": "网页重返数字键盘",
-          "article": "2018 年的 Nokia 8110 4G 让经典的弧形滑盖造型重获新生，但内部软件已属于新时代。KaiOS 把网页应用、4G 网络和应用商店带到带有实体数字键的平价手机上。游戏和界面必须在没有触屏的情况下运行。它既不是旧式 Java 手机，也不是完整意义上的智能手机，证明简单的按键手机仍在进化。"
+          "headline": "木片做的手机",
+          "article": "费尔南多·加西亚小时候拿薄木片做玩具手机，胶带、橡皮筋、钉子和彩色笔都派得上用场。多年后，他买了一部弯弯的「香蕉手机」，开始给它写游戏，还在电脑上做了个模拟器。游戏画面四周的手机外壳，就是他对着自己手机的照片描出来的。"
         }
-      }
+      },
+      "sourceLabels": [
+        "DEV Community · Creating a game for feature phones using JavaScript · 2020-04-25",
+        "GitHub · Amateur Archaeology · 2020-04-25",
+        "KaiOS Technologies · The story of KaiOS, so far",
+        "KaiOS Technologies · KaiOS, Enable tomorrow",
+        "KaiOS Technologies · About KaiOS",
+        "KaiOS.dev · From J2ME to KaiOS with Valeriy Skachko · 2024-02-22",
+        "Mobiili.fi · Arvostelussa Nokia 8110 4G: Banaanipuhelimen paluu vie Nokia-peruspuhelimet uudelle tasolle · 2018-07-05",
+        "SuomiMobiili · Testissä Nokia 8110 4G – Banaanipuhelimen paluu nykyaikaisella tekniikalla · 2018-09-25",
+        "HMD · Nokia 8110 4G by HMD - For the originals",
+        "HMD · Technical specifications Nokia 8110 4G",
+        "HMD · Nokia 8110 4G -puhelimen käyttöopas: Näppäimet ja osat"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Garcia’s treasure hunt diary",
+          "The hand-drawn simulator",
+          "From flip phones to JioPhone",
+          "HTML5 on keypad phones",
+          "The meaning of Kai",
+          "Skachko’s dinosaur",
+          "Lehtiniitty tries the slider",
+          "Salminen counts the games",
+          "HMD on calls and Snake",
+          "The 8110 4G display",
+          "Unlocking the keypad"
+        ],
+        "ru": [
+          "Дневник Гарсии о поисках сокровищ",
+          "Симулятор, нарисованный от руки",
+          "От раскладушек до JioPhone",
+          "HTML5 на кнопочных телефонах",
+          "Что значит «кай»",
+          "Динозавр Скачко",
+          "Лехтинииттю пробует слайдер",
+          "Салминен считает игры",
+          "HMD о звонках и «Змейке»",
+          "Экран 8110 4G",
+          "Разблокировка клавиш"
+        ],
+        "es": [
+          "El diario de la búsqueda de Garcia",
+          "El simulador dibujado a mano",
+          "Del móvil de tapa al JioPhone",
+          "HTML5 en móviles con teclado",
+          "El significado de Kai",
+          "El dinosaurio de Skachko",
+          "Lehtiniitty prueba la tapa",
+          "Salminen cuenta los juegos",
+          "HMD sobre llamadas y Snake",
+          "La pantalla del 8110 4G",
+          "Desbloqueo del teclado"
+        ],
+        "pt-BR": [
+          "O diário da caça ao tesouro de Garcia",
+          "O simulador desenhado à mão",
+          "Do celular de flip ao JioPhone",
+          "HTML5 em celulares com teclado",
+          "O significado de Kai",
+          "O dinossauro de Skachko",
+          "Lehtiniitty testa a tampa",
+          "Salminen conta os jogos",
+          "HMD sobre chamadas e Snake",
+          "A tela do 8110 4G",
+          "Desbloqueio do teclado"
+        ],
+        "fr": [
+          "Le journal de la chasse au trésor de Garcia",
+          "Le simulateur dessiné à la main",
+          "Du mobile à clapet au JioPhone",
+          "HTML5 sur les mobiles à clavier",
+          "Le sens de Kai",
+          "Le dinosaure de Skachko",
+          "Lehtiniitty essaie le capot",
+          "Salminen compte les jeux",
+          "HMD sur les appels et Snake",
+          "L’écran du 8110 4G",
+          "Déverrouillage du clavier"
+        ],
+        "de": [
+          "Garcias Schatzsucher-Tagebuch",
+          "Der handgezeichnete Simulator",
+          "Vom Klapphandy zum JioPhone",
+          "HTML5 auf Tastenhandys",
+          "Die Bedeutung von Kai",
+          "Skachkos Dinosaurier",
+          "Lehtiniitty testet den Schieber",
+          "Salminen zählt die Spiele",
+          "HMD über Anrufe und Snake",
+          "Das Display des 8110 4G",
+          "Tastensperre lösen"
+        ],
+        "ja": [
+          "ガルシアの宝探し開発日記",
+          "手描きのシミュレーター",
+          "折りたたみ携帯からJioPhoneへ",
+          "ボタン式携帯とHTML5",
+          "Kaiの意味",
+          "スカチコの恐竜",
+          "レフティニーッテュが試したスライドカバー",
+          "サルミネンが数えたゲーム",
+          "HMDの通話とSnakeの紹介",
+          "8110 4Gの画面",
+          "キーロックの解除"
+        ],
+        "zh-CN": [
+          "加西亚的寻宝游戏开发日记",
+          "手绘的模拟器",
+          "从翻盖机到 JioPhone",
+          "按键机上的 HTML5",
+          "Kai 字的含义",
+          "斯卡奇科的恐龙",
+          "莱赫蒂尼蒂试用滑盖",
+          "萨尔米宁清点游戏",
+          "HMD 介绍通话和贪吃蛇",
+          "8110 4G 的屏幕",
+          "解锁键盘"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The flip phone problem",
+              "paragraphs": [
+                "KaiOS began with a problem for US carriers moving from 3G to 4G. What could they offer people who liked their flip phones and wanted to keep using one? Working with Qualcomm, the team adapted code from Mozilla’s Firefox OS project. When they approached American carriers in early 2017, they didn’t have an app store yet.",
+                "In India, Reliance Jio was looking for a way to bring people with basic 2G phones onto its 4G network. The companies built the JioPhone together. KaiOS took its name from the Chinese word kāi, meaning “to open”. It brought HTML5 apps to phones without touchscreens and a shop called KaiStore where people could find games."
+              ]
+            },
+            "ru": {
+              "heading": "Задача про раскладушку",
+              "paragraphs": [
+                "У истоков KaiOS стояла задача, с которой столкнулись американские операторы при переходе с 3G на 4G. Что предложить людям, которые любят раскладушки и хотят пользоваться ими дальше? Вместе с Qualcomm разработчики приспособили для этого код Firefox OS от Mozilla. Когда в начале 2017 года они пришли к операторам США, магазина приложений у них ещё не было.",
+                "В Индии компания Reliance Jio искала способ перевести владельцев простых телефонов с 2G на свою сеть 4G. Вместе компании создали JioPhone. Система KaiOS получила имя от китайского слова «кай», что значит «открывать». На телефонах без сенсорного экрана появились приложения на HTML5 и магазин KaiStore, где можно было найти игры."
+              ]
+            },
+            "es": {
+              "heading": "El problema de los móviles de tapa",
+              "paragraphs": [
+                "KaiOS nació de un problema que tenían los operadores de Estados Unidos al pasar de 3G a 4G. ¿Qué ofrecer a los clientes que querían seguir usando un móvil de tapa? El equipo adaptó con Qualcomm el código de Firefox OS, de Mozilla. Cuando se dirigió a los operadores estadounidenses a principios de 2017, aún no tenía tienda de aplicaciones.",
+                "En la India, Reliance Jio buscaba cómo llevar a los usuarios de teléfonos básicos 2G a su red 4G. Las dos compañías crearon juntas el JioPhone. KaiOS tomó su nombre de la palabra china kāi, que significa «abrir». A los teléfonos sin pantalla táctil llegaron las aplicaciones HTML5 y una tienda llamada KaiStore donde se podían encontrar juegos."
+              ]
+            },
+            "pt-BR": {
+              "heading": "O dilema do celular de flip",
+              "paragraphs": [
+                "O KaiOS nasceu de uma questão que as operadoras dos Estados Unidos enfrentavam na passagem do 3G para o 4G. O que oferecer a quem queria continuar usando um celular de flip? Com a Qualcomm, a equipe adaptou o código do Firefox OS, da Mozilla. Quando procurou as operadoras americanas no início de 2017, ainda não tinha loja de aplicativos.",
+                "Na Índia, a Reliance Jio buscava um jeito de trazer os usuários de celulares básicos 2G para sua rede 4G. Juntas, as empresas criaram o JioPhone. O nome KaiOS veio da palavra chinesa kāi, que significa “abrir”. Chegaram aos telefones sem tela sensível ao toque os aplicativos em HTML5 e uma loja de nome KaiStore, onde havia jogos."
+              ]
+            },
+            "fr": {
+              "heading": "Le casse-tête du clapet",
+              "paragraphs": [
+                "KaiOS est né d’un problème que rencontraient les opérateurs américains lors du passage de la 3G à la 4G. Que proposer aux clients qui tenaient à garder un mobile à clapet ? Avec Qualcomm, l’équipe a adapté le code de Firefox OS de Mozilla. Quand elle a démarché les opérateurs américains début 2017, elle n’avait pas encore de boutique d’applications.",
+                "En Inde, Reliance Jio cherchait à faire venir sur son réseau 4G les utilisateurs de téléphones 2G tout simples. Les deux sociétés ont créé ensemble le JioPhone. KaiOS tire son nom du chinois kāi, qui signifie « ouvrir ». Des applications HTML5 et une boutique de logiciels et de jeux, le KaiStore, ont fait leur apparition sur des téléphones sans écran tactile."
+              ]
+            },
+            "de": {
+              "heading": "Die Frage nach dem Klapphandy",
+              "paragraphs": [
+                "KaiOS entstand aus einer Frage, vor der amerikanische Netzbetreiber beim Wechsel von 3G auf 4G standen. Was konnte man Kunden anbieten, die weiterhin ein Klapphandy benutzen wollten? Gemeinsam mit Qualcomm passte das Team den Code von Mozillas Firefox OS an. Als es Anfang 2017 an die US-Netzbetreiber herantrat, hatte es noch keinen eigenen App-Store.",
+                "In Indien suchte Reliance Jio einen Weg, die Nutzer einfacher 2G-Handys ins eigene 4G-Netz zu holen. Die beiden Unternehmen entwickelten gemeinsam das JioPhone. KaiOS verdankt seinen Namen dem chinesischen Wort kāi für „öffnen“. Auf Handys ohne Touchscreen kamen HTML5-Apps und ein Laden namens KaiStore, in dem es auch Spiele gab."
+              ]
+            },
+            "ja": {
+              "heading": "折りたたみ携帯を残したい",
+              "paragraphs": [
+                "KaiOSの出発点は、3Gから4Gに移る米国の通信会社が抱えた悩みだった。折りたたみ式の携帯電話を使い続けたい人に、何を提案すればいいのか。開発チームはクアルコムと組んでMozillaのFirefox OSのコードに手を加えた。2017年初めに米国の通信会社に持ち込んだ頃は、まだアプリストアもなかった。",
+                "インドのReliance Jioは、簡素な2G携帯の利用者に自社の4G回線を使ってもらう方法を探していた。両社が共同で作ったのがJioPhoneだ。KaiOSの名は中国語で「開く」を意味する「开（カイ）」から取った。タッチパネルのない携帯にHTML5アプリが登場し、KaiStoreという店でゲームも探せるようになった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "翻盖手机的难题",
+              "paragraphs": [
+                "KaiOS 的起点是美国运营商从 3G 升级到 4G 时遇到的一个难题。那些喜欢翻盖手机、还想继续用下去的人，该给他们提供什么？开发团队和高通一起改造了 Mozilla 的 Firefox OS 代码。2017 年初，他们去找美国运营商洽谈时，连应用商店都还没有。",
+                "在印度，Reliance Jio 正想办法让 2G 功能机用户转到自家的 4G 网络上。双方合作开发了 JioPhone。KaiOS 名字里的 Kai 取自汉语的「开」字。没有触摸屏的手机也有了 HTML5 应用，还有一家能找到游戏的商店 KaiStore。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A shorter name for a treasure hunt",
+              "paragraphs": [
+                "Garcia had already made a computer game about digging for treasure. He redrew its title for a 240 × 320 screen. In the phone game you had to reach a target score before time ran out. A scorpion could cost you a whole second. Moving fire burned treasures and scorpions alike.",
+                "In his development diary Garcia describes another problem after he sent the game to the store. Its title, Amateur Archaeology, was too long. After a few days of testing and an exchange of emails with the store’s engineers, the game appeared as Treasure Hunter."
+              ]
+            },
+            "ru": {
+              "heading": "Сокровища под новым именем",
+              "paragraphs": [
+                "У Гарсии уже была компьютерная игра про раскопки. Для экрана на 240 × 320 точек он перерисовал заставку. В телефонной версии нужно было набрать заданное число очков, пока не истекло время. Встреча со скорпионом отнимала целую секунду. Движущийся огонь сжигал и сокровища, и самих скорпионов.",
+                "В дневнике разработки Гарсия описал ещё одну трудность. Когда дошло до публикации в магазине, название Amateur Archaeology оказалось слишком длинным. После нескольких дней испытаний и переписки с инженерами магазина игра вышла под именем Treasure Hunter."
+              ]
+            },
+            "es": {
+              "heading": "Un nombre más corto para la búsqueda del tesoro",
+              "paragraphs": [
+                "Garcia ya había hecho un juego de ordenador en el que se excavaba en busca de tesoros. Redibujó la portada para una pantalla de 240 × 320 píxeles. En el móvil había que alcanzar cierta puntuación antes de que se agotara el tiempo. Un escorpión te podía costar un segundo entero. El fuego se desplazaba y quemaba tanto los tesoros como los escorpiones.",
+                "Garcia cuenta en su diario de desarrollo otra dificultad que surgió al publicar el juego. El nombre Amateur Archaeology era demasiado largo. Tras unos días de pruebas y un intercambio de correos con los ingenieros de la tienda, el juego salió como Treasure Hunter."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um nome mais curto para a caça ao tesouro",
+              "paragraphs": [
+                "Garcia já tinha feito um jogo de computador em que se cavava em busca de tesouros. Redesenhou a tela de abertura para 240 × 320 pixels. No celular, era preciso atingir uma pontuação antes de o tempo acabar. Um escorpião podia custar um segundo inteiro. O fogo se deslocava, queimando tanto os tesouros quanto os escorpiões.",
+                "No diário de desenvolvimento, Garcia conta que surgiu outra dificuldade ao publicar o jogo na loja. O nome Amateur Archaeology era comprido demais. Depois de alguns dias de testes e uma troca de e-mails com os engenheiros da loja, o jogo saiu como Treasure Hunter."
+              ]
+            },
+            "fr": {
+              "heading": "Un nom plus court pour la chasse au trésor",
+              "paragraphs": [
+                "Garcia avait déjà créé sur ordinateur un jeu de fouilles au trésor. Il en a redessiné l’écran titre pour un affichage de 240 × 320 pixels. Sur le téléphone, il fallait atteindre le score demandé avant la fin du temps imparti. Un scorpion pouvait vous coûter une seconde entière. Des flammes se déplaçaient, brûlant trésors et scorpions sur leur passage.",
+                "Dans son journal de développement, Garcia raconte une autre difficulté au moment de publier le jeu. Son titre, Amateur Archaeology, était trop long. Après quelques jours de tests et un échange de courriels avec les ingénieurs de la boutique, le jeu est sorti sous le nom de Treasure Hunter."
+              ]
+            },
+            "de": {
+              "heading": "Ein kürzerer Name für die Schatzsuche",
+              "paragraphs": [
+                "Garcia hatte schon ein Computerspiel geschrieben, in dem man nach Schätzen grub. Für ein Display mit 240 × 320 Pixeln zeichnete er das Titelbild neu. Auf dem Handy musste man eine bestimmte Punktzahl erreichen, bevor die Zeit ablief. Ein Skorpion konnte eine ganze Sekunde kosten. Wandernde Flammen verbrannten Schätze ebenso wie Skorpione.",
+                "In seinem Entwicklertagebuch beschreibt Garcia eine weitere Schwierigkeit bei der Veröffentlichung. Der Titel Amateur Archaeology war zu lang. Nach einigen Tagen mit Tests und E-Mails an die Techniker des Ladens erschien das Spiel als Treasure Hunter."
+              ]
+            },
+            "ja": {
+              "heading": "宝探しに短い名前を",
+              "paragraphs": [
+                "ガルシアは以前、地面を掘って宝を探すパソコンゲームを作っていた。タイトル画面を240×320画素に合わせて描き直した。携帯版では時間切れになる前に目標点を取る。サソリに触れると丸1秒を失う。動き回る炎は宝もサソリも焼いてしまう。",
+                "開発日記には配信にあたって困ったことがもう一つ記されている。『Amateur Archaeology』という名前が長すぎたのだ。数日間のテストとストアの技術者とのメールのやりとりを経て、ゲームは『Treasure Hunter』の名で店に並んだ。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "给寻宝游戏换个短名字",
+              "paragraphs": [
+                "加西亚以前做过一款挖土寻宝的电脑游戏。他按 240 × 320 像素的屏幕重画了标题画面。手机版要求玩家在倒计时结束前拿到目标分数。碰上蝎子就会损失整整一秒。四处移动的火焰既能烧掉宝物，也能烧掉蝎子。",
+                "加西亚在开发日记里还写到上架时遇到的一个问题。游戏名《Amateur Archaeology》太长了。经过几天测试和与商店工程师的邮件往来，游戏以《Treasure Hunter》的名字上架。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              6
+            ],
+            [
+              6
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A dinosaur from childhood",
+              "paragraphs": [
+                "Valeriy Skachko came to phone games by way of the classroom. In 2012 he needed a fresh topic for his students and tried building mobile apps with Java ME. Small screens and limited hardware kept him interested. In 2018 he discovered KaiOS.",
+                "Of the games he made for KaiStore, one brought him back to a toy he had owned as a boy. He hunted down photographs and videos of a little electronic dinosaur. It took him a month to reconstruct how the pet moved and grew for his game Dino Virtual Pet."
+              ]
+            },
+            "ru": {
+              "heading": "Динозавр из детства",
+              "paragraphs": [
+                "Валерия Скачко к мобильным играм привела преподавательская работа. В 2012 году понадобилась новая тема для занятий со студентами. Он взялся за разработку приложений на Java ME. Задача уместить программу на крохотном экране при скромных возможностях телефона увлекла его самого. В 2018 году он открыл для себя KaiOS.",
+                "Одна из игр для KaiStore вернула Скачко к игрушке, которая была у него в детстве. Он разыскал в интернете фотографии и видеозаписи маленького электронного динозавра. За месяц по ним удалось воссоздать для игры Dino Virtual Pet движения питомца и то, как он рос."
+              ]
+            },
+            "es": {
+              "heading": "Un dinosaurio de la infancia",
+              "paragraphs": [
+                "Valeriy Skachko llegó a los juegos para móviles a través de la docencia. En 2012 necesitaba un tema nuevo para sus alumnos y probó a crear aplicaciones con Java ME. Le atrajo el reto de trabajar con pantallas pequeñas y equipos modestos. En 2018 descubrió KaiOS.",
+                "Uno de los juegos que hizo para KaiStore lo devolvió a un juguete de su infancia. Buscó en internet fotos y vídeos de un pequeño dinosaurio electrónico. Le llevó un mes reconstruir para Dino Virtual Pet cómo se movía y crecía la mascota."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Um dinossauro da infância",
+              "paragraphs": [
+                "Valeriy Skachko chegou aos jogos de celular pela sala de aula. Em 2012, precisava de um tema novo para os alunos e resolveu experimentar o desenvolvimento de aplicativos em Java ME. As telas pequenas e os recursos limitados o desafiaram a continuar. Em 2018, descobriu o KaiOS.",
+                "Um dos jogos que fez para a KaiStore o levou de volta a um brinquedo de infância. Procurou na internet fotos e vídeos de um pequeno dinossauro eletrônico. Levou um mês para reconstituir, em Dino Virtual Pet, os movimentos e o crescimento do bichinho."
+              ]
+            },
+            "fr": {
+              "heading": "Un dinosaure d’enfance",
+              "paragraphs": [
+                "C’est en enseignant que Valeriy Skachko est venu aux jeux pour mobiles. En 2012, à la recherche d’un sujet neuf pour ses étudiants, il a essayé de développer des applications avec Java ME. Les petits écrans et les ressources limitées lui donnaient envie de relever le défi. En 2018, il a découvert KaiOS.",
+                "Un des jeux qu’il a créés pour le KaiStore l’a ramené à un jouet de son enfance. Il a cherché sur Internet des photos et des vidéos d’un petit dinosaure électronique. Il lui a fallu un mois pour reconstituer dans Dino Virtual Pet les mouvements et la croissance de son animal."
+              ]
+            },
+            "de": {
+              "heading": "Ein Dinosaurier aus Kindertagen",
+              "paragraphs": [
+                "Valeriy Skachko kam durch seine Lehrtätigkeit zu Handyspielen. 2012 brauchte er ein neues Thema für seine Studenten und versuchte sich an der Entwicklung von Apps mit Java ME. Die Herausforderung, mit kleinen Bildschirmen und knapper Ausstattung auszukommen, ließ ihn nicht mehr los. 2018 entdeckte er KaiOS.",
+                "Eines seiner Spiele für den KaiStore führte ihn zurück zu einem Spielzeug aus seiner Kindheit. Im Netz suchte er nach Fotos und Videos eines kleinen elektronischen Dinosauriers. Einen Monat brauchte er, um für Dino Virtual Pet nachzubilden, wie sich das Tier bewegte und wie es wuchs."
+              ]
+            },
+            "ja": {
+              "heading": "子供の頃の恐竜",
+              "paragraphs": [
+                "ワレリー・スカチコが携帯ゲームを作るきっかけは授業だった。2012年、学生のために新しい課題を探し、Java MEでのアプリ開発を試した。小さな画面と限られた性能で工夫を重ねるのが面白くなった。KaiOSに出会ったのは2018年だ。",
+                "KaiStore向けに作ったゲームの一つには、子供の頃に持っていたおもちゃが登場する。小さな電子ペットの恐竜だ。インターネットで写真や映像を探し、1か月かけてその動きや成長ぶりを『Dino Virtual Pet』で再現した。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "童年的小恐龙",
+              "paragraphs": [
+                "瓦列里·斯卡奇科走上手机游戏开发这条路，起因是教课。2012 年，他需要给学生找个新课题，便试着用 Java ME 开发手机应用。在小屏幕和有限的硬件条件下写程序，这道难题让他自己也入了迷。2018 年，他接触到了 KaiOS。",
+                "他给 KaiStore 做的一款游戏，源于小时候玩过的一只电子宠物小恐龙。他上网四处搜集这款玩具的照片和视频，花了一个月时间，在《Dino Virtual Pet》里还原了它的动作和成长过程。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              7,
+              8,
+              9,
+              10
+            ],
+            [
+              7,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A glance at the clock",
+              "paragraphs": [
+                "In Barcelona in February 2018, HMD Global brought back the curve of the 1996 Nokia 8110. The new 8110 4G came in black or bright yellow. In Finland its recommended price was €79. Sliding the cover down answered a call. Pushing it back ended the conversation.",
+                "Opening the cover unlocked the keypad. Finnish reviewer Markus Lehtiniitty liked to nudge it just far enough to wake the screen and check the time. He wished the direction pad stood higher above the neighbouring keys. He thought it would be easier to avoid hitting the wrong one."
+              ]
+            },
+            "ru": {
+              "heading": "Одним глазком на часы",
+              "paragraphs": [
+                "В феврале 2018 года в Барселоне компания HMD Global показала новую версию Nokia 8110, сохранив знакомый изгиб модели 1996 года. Новую модель 8110 4G выпускали в чёрном и ярко-жёлтом цветах. В Финляндии её рекомендовали продавать за 79 евро. Сдвигаешь крышку вниз и отвечаешь на звонок. Возвращаешь на место и заканчиваешь разговор.",
+                "Открытая крышка снимала блокировку клавиш. Финский обозреватель Маркус Лехтинииттю любил чуть сдвинуть её, чтобы разбудить экран и посмотреть время. А вот клавишу навигации он предпочёл бы повыше. Так было бы проще не задевать соседние кнопки."
+              ]
+            },
+            "es": {
+              "heading": "Un vistazo a la hora",
+              "paragraphs": [
+                "En febrero de 2018, HMD Global recuperó en Barcelona la curva del Nokia 8110 de 1996. El nuevo 8110 4G se vendía en negro y amarillo vivo. Su precio recomendado en Finlandia era de 79 euros. Para contestar una llamada se deslizaba la tapa hacia abajo. Para colgar se devolvía a su sitio.",
+                "Abrir la tapa desbloqueaba el teclado. Al periodista finlandés Markus Lehtiniitty le gustaba moverla apenas lo justo para encender la pantalla y ver la hora. Habría preferido que el control de dirección sobresaliera más para evitar pulsar por error las teclas de al lado."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma olhada nas horas",
+              "paragraphs": [
+                "Em fevereiro de 2018, em Barcelona, a HMD Global trouxe de volta a curva do Nokia 8110 de 1996. O novo 8110 4G vinha em preto ou amarelo vivo. O preço sugerido na Finlândia era de 79 euros. Deslizar a tampa para baixo atendia a ligação. Empurrá-la de volta encerrava a chamada.",
+                "Abrir a tampa desbloqueava o teclado. O jornalista finlandês Markus Lehtiniitty gostava de movê-la só o suficiente para acender a tela e ver as horas. Queria que o direcional ficasse um pouco mais alto para evitar apertar por engano as teclas ao lado."
+              ]
+            },
+            "fr": {
+              "heading": "Un coup d’œil à l’heure",
+              "paragraphs": [
+                "En février 2018 à Barcelone, HMD Global a repris la courbure du Nokia 8110 de 1996. Le nouveau 8110 4G existait en noir et en jaune vif. Le prix conseillé en Finlande était de 79 euros. Faire coulisser le capot vers le bas permettait de décrocher. On le repoussait pour raccrocher.",
+                "Ouvrir le capot déverrouillait le clavier. Le journaliste finlandais Markus Lehtiniitty aimait le faire glisser juste assez pour allumer l’écran et lire l’heure. Il aurait préféré une touche de navigation plus en relief, pour éviter d’appuyer sur les touches voisines par erreur."
+              ]
+            },
+            "de": {
+              "heading": "Ein Blick auf die Uhr",
+              "paragraphs": [
+                "Im Februar 2018 griff HMD Global in Barcelona die gebogene Form des Nokia 8110 von 1996 wieder auf. Das neue 8110 4G gab es in Schwarz und leuchtendem Gelb. In Finnland lag die Preisempfehlung bei 79 Euro. Zum Annehmen eines Anrufs schob man die Abdeckung nach unten. Zum Auflegen schob man sie zurück.",
+                "Beim Öffnen der Abdeckung löste sich die Tastensperre. Der finnische Tester Markus Lehtiniitty schob sie gern nur so weit auf, dass das Display aufleuchtete und er die Uhrzeit ablesen konnte. Er hätte sich ein etwas höheres Steuerkreuz gewünscht, um seltener versehentlich die Nachbartasten zu treffen."
+              ]
+            },
+            "ja": {
+              "heading": "ちらりと時刻を見る",
+              "paragraphs": [
+                "2018年2月、バルセロナでHMD Globalは1996年のNokia 8110の曲線を受け継ぐ新機種を発表した。8110 4Gの色は黒と鮮やかな黄色。フィンランドでの希望小売価格は79ユーロだった。カバーを下にずらすと電話に出られ、押し戻すと通話が切れた。",
+                "カバーを開けるとキーのロックも外れた。フィンランドの記者マルクス・レフティニーッテュは、画面が点灯するまでカバーを少しだけずらして時刻を見るのが気に入った。方向キーはもう少し出っ張っていれば、隣のボタンを押し間違えにくくなると感じた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "瞄一眼时间",
+              "paragraphs": [
+                "2018 年 2 月，HMD Global 在巴塞罗那发布了一款新手机，沿用了 1996 年诺基亚 8110 的弧线。新版 8110 4G 有黑色和亮黄色两种选择，芬兰建议零售价为 79 欧元。向下滑开盖子就能接电话，推回去就挂断了。",
+                "滑开盖子也会解锁键盘。芬兰记者马库斯·莱赫蒂尼蒂喜欢把盖子稍微推开一点，刚好让屏幕亮起来看时间。他希望方向键能再凸出来一些，免得误按旁边的键。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              7,
+              9
+            ],
+            [
+              8
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Eleven games in the shop",
+              "paragraphs": [
+                "Snake came installed. Lehtiniitty recognised the version of the game he’d seen the year before on the revived Nokia 3310.",
+                "In September 2018 another Finnish reviewer, Eero Salminen, took stock of the store on his 8110 4G. He counted eleven games. That left just two other things on the shelves, a weather app and Twitter."
+              ]
+            },
+            "ru": {
+              "heading": "Одиннадцать игр на прилавке",
+              "paragraphs": [
+                "«Змейка» уже была в телефоне. Лехтинииттю узнал вариант игры, который видел годом раньше на возрождённой Nokia 3310.",
+                "В сентябре 2018 года другой финский обозреватель, Ээро Салминен, пересчитал содержимое магазина на своём 8110 4G. Нашлось одиннадцать игр. А из прочих программ нашлись только прогноз погоды и Twitter."
+              ]
+            },
+            "es": {
+              "heading": "Once juegos en la tienda",
+              "paragraphs": [
+                "Snake venía instalado. Lehtiniitty reconoció la versión del juego que había visto el año anterior en la reedición del Nokia 3310.",
+                "En septiembre de 2018, otro periodista finlandés, Eero Salminen, hizo inventario de la tienda de su 8110 4G. Contó once juegos. Las únicas otras aplicaciones eran una de información meteorológica y Twitter."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Onze jogos na loja",
+              "paragraphs": [
+                "Snake já vinha instalado. Lehtiniitty reconheceu a versão do jogo que tinha visto no ano anterior na reedição do Nokia 3310.",
+                "Em setembro de 2018, outro jornalista finlandês, Eero Salminen, fez um inventário da loja do seu 8110 4G. Contou onze jogos. Fora eles, só encontrou um aplicativo de previsão do tempo e o Twitter."
+              ]
+            },
+            "fr": {
+              "heading": "Onze jeux en boutique",
+              "paragraphs": [
+                "Snake était préinstallé. Lehtiniitty a reconnu la version du jeu qu’il avait vue l’année précédente sur la réédition du Nokia 3310.",
+                "En septembre 2018, un autre journaliste finlandais, Eero Salminen, a fait l’inventaire de la boutique de son 8110 4G. Il a compté onze jeux. Les seules autres applications étaient la météo et Twitter."
+              ]
+            },
+            "de": {
+              "heading": "Elf Spiele im Laden",
+              "paragraphs": [
+                "Snake war vorinstalliert. Lehtiniitty erkannte die Fassung wieder, die er im Jahr zuvor auf der Neuauflage des Nokia 3310 gesehen hatte.",
+                "Im September 2018 machte ein anderer finnischer Tester, Eero Salminen, im App-Store seines 8110 4G Inventur. Er zählte elf Spiele. Außer ihnen gab es nur eine Wetter-App und Twitter."
+              ]
+            },
+            "ja": {
+              "heading": "店に並んだ11本のゲーム",
+              "paragraphs": [
+                "『Snake』は最初から入っていた。レフティニーッテュは前年に復刻版のNokia 3310で見たものと同じだと気づいた。",
+                "2018年9月、別のフィンランド人記者エーロ・サルミネンが手元の8110 4Gでストアの品ぞろえを数えた。ゲームが11本。それ以外に並んでいたのは天気予報アプリとTwitterだけだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "商店里的十一款游戏",
+              "paragraphs": [
+                "手机预装了《贪吃蛇》。莱赫蒂尼蒂认出这正是前一年在复刻版诺基亚 3310 上见过的版本。",
+                "2018 年 9 月，另一位芬兰记者埃罗·萨尔米宁清点了手中这部 8110 4G 上的应用商店。他数出十一款游戏。除此之外，店里只有一款天气应用和 Twitter。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "jsky",

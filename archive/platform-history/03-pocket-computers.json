@@ -7955,16 +7955,26 @@
     },
     {
       "id": "casio-fx9860g",
-      "device": "Casio fx-9860G",
-      "year": "2005",
+      "device": "Casio fx-9860GII",
+      "year": "2009",
       "maker": "Casio",
       "country": "JP",
       "image": "design-concepts/platform-stickers/casio.webp",
       "imageAttribution": "design-concepts/platform-stickers/README.md",
       "sources": [
+        "https://community.casiocalc.org/topic/3145-pong-made-with-the-fx-9860-sdk/",
+        "https://www.casio-intl.com/asia/en/calc/history/",
+        "https://community.casiocalc.org/topic/2392-fx-9860g-sd/page-2",
         "https://support.casio.com/pdf/004/9860G_Addin_install_E.pdf",
-        "https://edu.casio.com/products/graphic/fx9860g2/",
-        "https://www.casiocalc.org/to/fsdisplay.php?cat2disp=FS.FX.9860G.casm"
+        "https://community.casiocalc.org/topic/3141-fx-9860-sdk-available/",
+        "https://edu.casio.ru/download/fx9860g_sdk_starters_guide.pdf",
+        "https://www.casiocalc.org/to/fsdisplay.php?cat2disp=FS.FX.9860G.casm",
+        "https://egadget.blog.fc2.com/blog-entry-771.html",
+        "https://www.casio.com/intl/scientific-calculators/product.FX-9860GII/",
+        "https://support.casio.com/pdf/004/fx-9860GII_Hard_E.pdf",
+        "https://www.techpoweredmath.com/review-casio-fx-9860gii/",
+        "https://egadget.blog.fc2.com/blog-entry-602.html",
+        "https://education.casio.co.uk/calculator/fx-9860giii-graphic-calculator/"
       ],
       "specs": {
         "display": "128 × 64 LCD",
@@ -7972,38 +7982,545 @@
       },
       "copy": {
         "ru": {
-          "headline": "Аркада в меню калькулятора",
-          "article": "В 2005 году Casio представила графический калькулятор fx-9860G с возможностью устанавливать дополнительные программы. Независимые авторы быстро нашли этой функции менее математическое применение. Уже в 2007 году в архивах сообщества лежали Tetris и версия TRON с имитацией оттенков серого. На экране размером всего 128 на 64 пикселя даже простая быстрая аркада требовала изобретательности. В меню, где обычно выбирали инструменты для уравнений и графиков, теперь можно было найти совсем другие задачи."
+          "headline": "Ноль быстрее всех",
+          "article": "Если квадратик всякий раз летел по одной и той же траектории, пора было обновить Pong. 25 января 2007 года программист под псевдонимом kucalc выложил вторую версию игры для калькулятора Casio fx-9860G. Теперь в начале каждой партии мяч появлялся на случайной высоте. Скорость задавали десять цифровых клавиш. Больше всего времени на удар ракеткой давала девятка. Меньше всего оставлял ноль."
         },
         "en": {
-          "headline": "An arcade in the calculator menu",
-          "article": "Casio introduced the fx-9860G in 2005 as a graphing calculator with installable add-ins. Independent programmers soon put that ability to less mathematical uses. By 2007, community archives already offered Tetris and a version of TRON with simulated grayscale graphics. On a screen only 128 by 64 pixels, even a fast arcade game demanded ingenuity. The same menu that held tools for equations and graphs could now lead to a remarkably different kind of problem-solving."
+          "headline": "Zero was the fastest setting",
+          "article": "If the little square kept taking the same path, it was time to update Pong. On 25 January 2007 the programmer kucalc posted a second version of the game for Casio’s fx-9860G. The ball could now start each game at a different height. Ten number keys controlled the speed. Nine gave the player the most time to move the paddle. Zero gave the least."
         },
         "es": {
-          "headline": "Un salón recreativo en el menú de la calculadora",
-          "article": "Casio presentó la fx-9860G en 2005 como una calculadora gráfica en la que se podían instalar complementos. Los programadores independientes pronto encontraron otros usos para esa función. En 2007, los archivos de la comunidad ya ofrecían Tetris y una versión de TRON que simulaba tonos de gris. Hacer correr un juego de recreativa en apenas 128 × 64 píxeles requería ingenio. En el mismo menú que las ecuaciones y las gráficas aparecía otra clase de desafío."
+          "headline": "El cero era el más rápido",
+          "article": "Si el cuadradito seguía siempre la misma trayectoria, tocaba actualizar Pong. El 25 de enero de 2007 el programador kucalc publicó una segunda versión para la calculadora Casio fx-9860G. Ahora la pelota podía salir a distinta altura en cada partida. Diez teclas numéricas regulaban la velocidad. El nueve daba el máximo tiempo para mover la pala. El cero, el mínimo."
         },
         "pt-BR": {
-          "headline": "Um fliperama no menu da calculadora",
-          "article": "A Casio lançou a fx-9860G em 2005 como calculadora gráfica com suporte a complementos. Logo surgiram usos que iam além da matemática. Em 2007, os arquivos da comunidade já ofereciam Tetris e uma versão de TRON que simulava tons de cinza. Fazer um jogo de fliperama rodar com agilidade em apenas 128 × 64 pixels exigia engenhosidade. No mesmo menu das ferramentas de equações e gráficos, passava a haver um tipo bem diferente de desafio."
+          "headline": "O zero era o mais rápido",
+          "article": "Se o quadradinho fazia sempre a mesma trajetória, era hora de atualizar Pong. Em 25 de janeiro de 2007, o programador kucalc publicou uma segunda versão para a calculadora Casio fx-9860G. Agora a bola podia sair de uma altura diferente a cada partida. Dez teclas numéricas controlavam a velocidade. O nove dava mais tempo para mover a raquete. O zero dava menos."
         },
         "fr": {
-          "headline": "Une salle d’arcade dans le menu de la calculatrice",
-          "article": "Casio a présenté la fx-9860G en 2005 comme une calculatrice graphique capable de recevoir des extensions. Les programmeurs indépendants y ont vite trouvé des usages moins scolaires. Dès 2007, les archives de la communauté proposaient Tetris et une version de TRON qui simulait des niveaux de gris. Faire tourner un jeu d’arcade rapide en seulement 128 × 64 pixels demandait de l’inventivité. Le menu des équations et des courbes donnait soudain accès à de tout autres problèmes."
+          "headline": "Zéro allait le plus vite",
+          "article": "Quand le petit carré suivait toujours la même trajectoire, il était temps de mettre Pong à jour. Le 25 janvier 2007, le programmeur kucalc publia une deuxième version pour la calculatrice Casio fx-9860G. Désormais la balle pouvait partir d’une hauteur différente à chaque partie. Dix touches numériques réglaient la vitesse. Le neuf laissait le plus de temps pour déplacer la raquette. Le zéro en laissait le moins."
         },
         "de": {
-          "headline": "Eine Spielhalle im Rechnermenü",
-          "article": "Casio stellte den fx-9860G 2005 als Grafikrechner mit nachinstallierbaren Erweiterungen vor. Unabhängige Programmierer fanden bald Anwendungen jenseits der Mathematik. 2007 gab es in den Archiven der Community bereits Tetris und eine TRON-Version mit simulierten Graustufen. Ein schnelles Arcade-Spiel auf einem Display mit nur 128 × 64 Pixeln verlangte Einfallsreichtum. Dasselbe Menü, das zu Gleichungen und Funktionsgraphen führte, stellte seine Nutzer nun vor ganz andere Aufgaben."
+          "headline": "Null war am schnellsten",
+          "article": "Wenn das kleine Quadrat immer dieselbe Bahn nahm, war es Zeit für ein Pong-Update. Am 25. Januar 2007 veröffentlichte der Programmierer kucalc eine zweite Fassung für den Taschenrechner Casio fx-9860G. Nun konnte der Ball bei jeder Partie auf einer anderen Höhe starten. Zehn Zifferntasten regelten das Tempo. Die Neun ließ am meisten Zeit, den Schläger zu bewegen. Die Null am wenigsten."
         },
         "ja": {
-          "headline": "電卓のメニューに現れたゲームセンター",
-          "article": "2005年に登場したカシオのfx-9860Gは、アドインを追加できるグラフ関数電卓だった。個人の開発者たちはすぐに数学以外の使い道を見つけた。2007年には有志のアーカイブに『テトリス』や、疑似階調で灰色を表現した『TRON』が並んでいた。わずか128×64ピクセルでテンポの速いゲームを動かすには工夫がいる。方程式やグラフの道具を選ぶメニューから、まったく別の難題にも挑めるようになった。"
+          "headline": "0がいちばん速い",
+          "article": "小さな四角が毎回同じ軌道をたどるなら、『Pong』を更新する頃合いだ。2007年1月25日、プログラマーのkucalcがカシオの関数電卓fx-9860G向けに二つ目の版を公開した。今度はゲームごとにボールの出発点の高さが変わる。速度を決めるのは十個の数字キーだ。最も余裕を持ってラケットを動かせるのが9。いちばん忙しいのが0だった。"
         },
         "zh-CN": {
-          "headline": "计算器菜单里的街机厅",
-          "article": "卡西欧在 2005 年推出了可以安装扩展程序的图形计算器 fx-9860G。独立开发者很快就想出了数学以外的用法。到 2007 年，社区档案里已经有了《俄罗斯方块》和模拟灰阶画面的《TRON》。要在仅有 128×64 像素的屏幕上做出节奏明快的街机游戏，颇费巧思。原先用来选择方程和图形工具的菜单，现在也能把人带进截然不同的挑战。"
+          "headline": "零最快",
+          "article": "要是小方块每次都沿着同一条路线飞，就该给《Pong》升级了。2007年1月25日，程序员kucalc发布了卡西欧fx-9860G计算器上这款游戏的第二个版本。现在，每次开局球的起始高度都可能不同。十个数字键控制球速。想多留点时间移动球拍，就按9。按0最考验反应。"
         }
-      }
+      },
+      "sourceLabels": [
+        "Universal Casio Forum · Pong Made With The Fx-9860 Sdk · 2007-01-24",
+        "Casio · History of CASIO’s Electronic Calculator Business",
+        "Universal Casio Forum · Fx 9860g Sd · 2005-12-22",
+        "Casio Computer Co., Ltd. · Installing an Add-in Application",
+        "Universal Casio Forum · Fx-9860 Sdk Available! · 2007-01-22",
+        "Casio Computer Co., Ltd. · fx-9860G SDK Starter’s Guide",
+        "Casiocalc.org · FX-9860G C/Assembly Add-Ins",
+        "e-Gadget · 温故知新 - fx-9860GII · 2021-08-12",
+        "Casio · fx-9860GII",
+        "Casio · fx-9860GII – Hardware User’s Guide",
+        "Tech Powered Math · Casio fx-9860GII Review · 2010-09-18",
+        "e-Gadget · プログラムライブラリ - もぐら叩き (fx-9860GII) · 2017-08-04",
+        "Casio UK · fx-9860GIII"
+      ],
+      "sourceTopics": {
+        "en": [
+          "Pong SE and its first players",
+          "The original fx-9860G",
+          "A question from a new owner",
+          "Installing a G1A file",
+          "The development kit appears",
+          "Writing an add-in in C",
+          "TRON and Tetris in the archive",
+          "Two revisions of the GII",
+          "GII display and storage",
+          "Backlight and battery life",
+          "A teacher tries the GII",
+          "Yasu’s moles and decoys",
+          "The British successor"
+        ],
+        "ru": [
+          "Pong SE и первые игроки",
+          "Первая модель fx-9860G",
+          "Вопрос нового владельца",
+          "Установка файла G1A",
+          "Появление комплекта разработчика",
+          "Создание приложения на Си",
+          "TRON и «Тетрис» в архиве",
+          "Две ревизии GII",
+          "Экран и память GII",
+          "Подсветка и срок службы батареек",
+          "Учитель испытывает GII",
+          "Кроты и ловушки Ясу",
+          "Преемник в Великобритании"
+        ],
+        "es": [
+          "Pong SE y sus primeros jugadores",
+          "La fx-9860G original",
+          "La pregunta de un nuevo dueño",
+          "Instalación de archivos G1A",
+          "La llegada del kit de desarrollo",
+          "Crear una aplicación en C",
+          "TRON y Tetris en el archivo",
+          "Dos revisiones de la GII",
+          "Pantalla y memoria de la GII",
+          "Iluminación y duración de las pilas",
+          "Un profesor prueba la GII",
+          "Los topos y las trampas de Yasu",
+          "La sucesora en el Reino Unido"
+        ],
+        "pt-BR": [
+          "Pong SE e os primeiros jogadores",
+          "A primeira fx-9860G",
+          "A dúvida de um novo dono",
+          "Instalação de arquivos G1A",
+          "A chegada do kit de desenvolvimento",
+          "Criação de um aplicativo em C",
+          "TRON e Tetris no arquivo",
+          "Duas versões da GII",
+          "Tela e memória da GII",
+          "Iluminação e duração das pilhas",
+          "Um professor testa a GII",
+          "As toupeiras e as armadilhas de Yasu",
+          "A sucessora no Reino Unido"
+        ],
+        "fr": [
+          "Pong SE et ses premiers joueurs",
+          "La première fx-9860G",
+          "La question d’un nouveau propriétaire",
+          "Installation d’un fichier G1A",
+          "L’arrivée du kit de développement",
+          "Écrire une application en C",
+          "TRON et Tetris dans les archives",
+          "Deux versions de la GII",
+          "Écran et mémoire de la GII",
+          "Rétroéclairage et durée des piles",
+          "Un professeur essaie la GII",
+          "Les taupes et les pièges de Yasu",
+          "Le modèle suivant au Royaume-Uni"
+        ],
+        "de": [
+          "Pong SE und die ersten Spieler",
+          "Der ursprüngliche fx-9860G",
+          "Die Frage eines neuen Besitzers",
+          "Eine G1A-Datei installieren",
+          "Die Entwicklungswerkzeuge erscheinen",
+          "Ein Add-in in C schreiben",
+          "TRON und Tetris im Archiv",
+          "Zwei Ausführungen des GII",
+          "Anzeige und Speicher des GII",
+          "Beleuchtung und Batterielaufzeit",
+          "Ein Lehrer testet den GII",
+          "Yasus Maulwürfe und Attrappen",
+          "Das Nachfolgemodell in Großbritannien"
+        ],
+        "ja": [
+          "『Pong SE』と初期のプレイヤー",
+          "初代fx-9860G",
+          "購入者の質問",
+          "G1Aファイルの導入",
+          "開発キット公開の知らせ",
+          "C言語でアドインを作る",
+          "保管された『TRON』と『Tetris』",
+          "GIIの前期型と後期型",
+          "GIIの画面とメモリー",
+          "バックライトと電池寿命",
+          "教師が試したGII",
+          "やすの『もぐら叩き』と偽物",
+          "英国向けの後継機"
+        ],
+        "zh-CN": [
+          "《Pong SE》和第一批玩家",
+          "初代fx-9860G",
+          "新用户的提问",
+          "安装G1A文件",
+          "开发工具包发布的消息",
+          "用C语言编写应用",
+          "存档里的《TRON》和《Tetris》",
+          "GII的前后期型号",
+          "GII的屏幕与存储空间",
+          "背光与电池寿命",
+          "教师试用GII",
+          "やす的《打地鼠》和假地鼠",
+          "英国市场的后续型号"
+        ]
+      },
+      "citations": {
+        "card": [
+          1,
+          2
+        ],
+        "facts": [
+          2,
+          4,
+          6,
+          8,
+          9,
+          10
+        ]
+      },
+      "sections": [
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              2,
+              3
+            ],
+            [
+              4
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "A program with nowhere to go",
+              "paragraphs": [
+                "Casio’s fx-9860G came out in 2005. It plotted graphs and displayed formulas much as they appeared in a textbook. On 22 December a new owner calling himself os008 wrote to the Universal Casio Forum. He could put programs into memory. How was he supposed to run them?",
+                "For one kind of program, an add-in, Casio published illustrated instructions. In the FA-124 program on a PC, owners imported a G1A file. With the calculator connected over USB they could drag the file onto their user name. After disconnecting, a new icon appeared in the main menu. Casio suggested trying Geometry or Physium."
+              ]
+            },
+            "ru": {
+              "heading": "Куда делась программа",
+              "paragraphs": [
+                "Калькулятор Casio fx-9860G вышел в 2005 году. Он строил графики и показывал формулы почти как в учебнике. 22 декабря на форуме Universal Casio Forum появился вопрос от нового владельца под именем os008. Загрузить программу в память он сумел. А как теперь её запустить?",
+                "Для установки дополнительных приложений Casio выпустила инструкцию с картинками. На компьютере в программу FA-124 импортировали файл G1A. Калькулятор подключали по USB и перетаскивали файл на имя пользователя. После отключения кабеля в главном меню появлялся новый значок. Для пробы Casio предлагала приложения Geometry и Physium."
+              ]
+            },
+            "es": {
+              "heading": "¿Dónde está el programa?",
+              "paragraphs": [
+                "La Casio fx-9860G salió en 2005. Trazaba gráficas y mostraba las fórmulas casi como en un libro de texto. El 22 de diciembre un nuevo propietario que firmaba como os008 planteó una duda en el Universal Casio Forum. Había conseguido cargar los programas en memoria. ¿Cómo podía ejecutarlos?",
+                "Para un tipo de programa, las aplicaciones complementarias, Casio publicó instrucciones ilustradas. En el ordenador se importaba un archivo G1A al programa FA-124. Con la calculadora conectada por USB, se arrastraba el archivo hasta el nombre de usuario. Tras la desconexión aparecía un icono nuevo en el menú principal. Casio sugería probar con Geometry o Physium."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Onde foi parar o programa?",
+              "paragraphs": [
+                "Lançada em 2005, a Casio fx-9860G traçava gráficos e exibia fórmulas quase como num livro didático. Em 22 de dezembro, um novo dono que usava o nome os008 escreveu no Universal Casio Forum. Ele tinha conseguido carregar programas na memória. Como fazia para rodá-los?",
+                "Para um tipo de programa, os aplicativos adicionais, a Casio publicou instruções ilustradas. No computador, o usuário importava um arquivo G1A no programa FA-124. Com a calculadora conectada por USB, arrastava o arquivo até o nome de usuário. Depois da desconexão, surgia um novo ícone no menu principal. A Casio sugeria testar com Geometry ou Physium."
+              ]
+            },
+            "fr": {
+              "heading": "Où est passé le programme ?",
+              "paragraphs": [
+                "La Casio fx-9860G sortit en 2005. Elle traçait des courbes et affichait les formules presque comme dans un manuel scolaire. Le 22 décembre, un nouveau propriétaire signant os008 écrivit sur le Universal Casio Forum. Il avait réussi à charger des programmes en mémoire. Comment les lancer ?",
+                "Pour une catégorie de programmes, les applications complémentaires, Casio publia une notice illustrée. Sur ordinateur, on importait un fichier G1A dans le logiciel FA-124. Une fois la calculatrice reliée par USB, on faisait glisser le fichier sur son nom d’utilisateur. Après déconnexion, une nouvelle icône apparaissait au menu principal. Casio suggérait d’essayer avec Geometry ou Physium."
+              ]
+            },
+            "de": {
+              "heading": "Wo ist das Programm geblieben?",
+              "paragraphs": [
+                "Der Casio fx-9860G kam 2005 heraus. Er zeichnete Funktionsgraphen und zeigte Formeln fast wie im Schulbuch an. Am 22. Dezember schrieb ein frischgebackener Besitzer namens os008 ins Universal Casio Forum. Programme in den Speicher zu laden war ihm gelungen. Wie ließen sie sich jetzt starten?",
+                "Für eine Art von Programm, die sogenannten Add-ins, veröffentlichte Casio eine bebilderte Anleitung. Am PC importierte man eine G1A-Datei in die Software FA-124. Bei angeschlossenem USB-Kabel zog man die Datei auf den eigenen Benutzernamen. Nach dem Trennen der Verbindung erschien ein neues Symbol im Hauptmenü. Casio schlug zum Ausprobieren Geometry oder Physium vor."
+              ]
+            },
+            "ja": {
+              "heading": "プログラムはどこへ",
+              "paragraphs": [
+                "2005年に登場したカシオのfx-9860Gはグラフを描き、教科書に近い形で数式を表示できた。12月22日、買ったばかりのos008という人がUniversal Casio Forumに書き込んだ。メモリーにプログラムを転送するところまではできた。さてどうやって実行するのか。",
+                "プログラムの一種であるアドインについて、カシオは図入りの説明書を出していた。パソコンのソフトFA-124にG1Aファイルを取り込む。電卓をUSBでつなぎ、ファイルを自分のユーザー名の上にドラッグする。通信を終えると電卓のメインメニューに新しいアイコンが現れる。カシオが例に挙げたのはGeometryやPhysiumだった。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "程序到哪儿去了",
+              "paragraphs": [
+                "卡西欧fx-9860G在2005年问世，能画函数图像，屏幕上的公式看起来跟课本里差不多。12月22日，一位刚拿到机器、网名叫os008的用户在Universal Casio Forum上提了个问题。程序已经传进存储器了，怎么才能运行呢？",
+                "针对其中一类程序，也就是附加应用，卡西欧出了一份图文说明。先把G1A文件导入电脑上的FA-124软件，用USB线连上计算器，再把文件拖到自己的用户名上。断开连接，计算器的主菜单里就会出现一个新图标。卡西欧举的例子是Geometry和Physium。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Thirty dots across",
+              "paragraphs": [
+                "On 22 January 2007 a forum member announced that registered users could get Casio’s development kit free. The kit let people write an add-in in C and try it on a simulated calculator on their PC. They could even draw the menu icon, a black and white picture just 30 pixels wide and 19 high.",
+                "Two days later kucalc shared a first program. In Pong the paddle appeared when the player pressed up or down. Missing the square cost a life. The author asked for comments and admitted that shades of gray were still proving elusive."
+              ]
+            },
+            "ru": {
+              "heading": "Тридцать точек в ширину",
+              "paragraphs": [
+                "22 января 2007 года участник форума сообщил, что зарегистрированные пользователи могут бесплатно скачать комплект разработчика Casio. Он позволял написать приложение на языке Си и тут же на компьютере опробовать его на виртуальном калькуляторе. Можно было даже нарисовать собственный значок для меню, чёрно-белую картинку шириной в 30 и высотой в 19 точек.",
+                "Два дня спустя kucalc поделился своей первой программой. В его версии Pong нажатие стрелки вверх или вниз выводило на экран ракетку. За пропущенный квадратный мяч отнимали жизнь. Автор ждал отзывов и признавался, что оттенки серого ему пока не даются."
+              ]
+            },
+            "es": {
+              "heading": "Treinta puntos de ancho",
+              "paragraphs": [
+                "El 22 de enero de 2007 un participante del foro anunció que los usuarios registrados podían descargar gratis el kit de desarrollo de Casio. Permitía escribir una aplicación en C y probarla en una calculadora virtual en el ordenador. Hasta se podía dibujar el icono del menú, una imagen en blanco y negro de 30 puntos de ancho por 19 de alto.",
+                "Dos días después kucalc compartió su primer programa. En su versión de Pong la pala aparecía al pulsar la flecha arriba o abajo. Si se escapaba la pelota cuadrada, se perdía una vida. El autor pedía opiniones y reconocía que aún se le resistían los tonos de gris."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Trinta pontos de largura",
+              "paragraphs": [
+                "Em 22 de janeiro de 2007, um participante do fórum avisou que os usuários cadastrados podiam baixar de graça o kit de desenvolvimento da Casio. Dava para escrever um aplicativo em C e testá-lo numa calculadora virtual no computador. Era possível até desenhar o ícone do menu, uma imagem em preto e branco com 30 pontos de largura e 19 de altura.",
+                "Dois dias depois, kucalc compartilhou seu primeiro programa. No Pong que ele criou, a raquete aparecia ao pressionar a seta para cima ou para baixo. Deixar passar a bola quadrada custava uma vida. O autor pedia opiniões e admitia que ainda não conseguia produzir tons de cinza."
+              ]
+            },
+            "fr": {
+              "heading": "Trente points de large",
+              "paragraphs": [
+                "Le 22 janvier 2007, un membre du forum annonça que les utilisateurs inscrits pouvaient télécharger gratuitement le kit de développement de Casio. On pouvait écrire une application en C et la tester sur une calculatrice virtuelle à l’écran du PC. On pouvait même dessiner son icône de menu, une image en noir et blanc de 30 points de large sur 19 de haut.",
+                "Deux jours plus tard, kucalc partagea son premier programme. Dans sa version de Pong, la raquette apparaissait quand on appuyait sur la flèche du haut ou du bas. Rater la balle carrée coûtait une vie. L’auteur sollicitait des avis et avouait que les nuances de gris lui résistaient encore."
+              ]
+            },
+            "de": {
+              "heading": "Dreißig Punkte breit",
+              "paragraphs": [
+                "Am 22. Januar 2007 meldete ein Forenmitglied, dass registrierte Nutzer Casios Entwicklungswerkzeuge kostenlos herunterladen konnten. Damit ließ sich ein Add-in in C schreiben und auf einem simulierten Taschenrechner am PC ausprobieren. Sogar das Menüsymbol konnte man selbst zeichnen, ein Schwarzweißbild von 30 Punkten Breite und 19 Punkten Höhe.",
+                "Zwei Tage später stellte kucalc sein erstes Programm vor. In seiner Fassung von Pong erschien der Schläger, sobald man die Pfeiltaste nach oben oder unten drückte. Wer den quadratischen Ball verpasste, verlor ein Leben. Der Autor bat um Rückmeldungen und räumte ein, dass die Darstellung von Graustufen noch nicht klappte."
+              ]
+            },
+            "ja": {
+              "heading": "横幅は30ドット",
+              "paragraphs": [
+                "2007年1月22日、登録ユーザーならカシオの開発キットを無料で入手できると掲示板に書き込みがあった。C言語でアドインを作り、パソコン上で電卓の動作を再現して試せる。メニューアイコンも自分で描けた。横30ドット、縦19ドットの白黒画像だ。",
+                "二日後、kucalcが初めてプログラムを公開した。自作の『Pong』では上下どちらかの矢印キーを押すとラケットが現れる。四角いボールを打ち損ねると残りのライフが一つ減る。作者は感想を募り、まだ灰色の濃淡が出せないと打ち明けた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "宽度只有30个点",
+              "paragraphs": [
+                "2007年1月22日，有人在论坛发消息说，注册用户能免费下载卡西欧的开发工具包了。开发者可以用C语言写应用，在电脑上模拟计算器试运行。连菜单图标也可以自己画，宽30点，高19点，只有黑白两色。",
+                "两天后，kucalc第一次公开了自己的程序。他做的是《Pong》。按上或下方向键，球拍才会出现。漏接一次方块形的球就丢一条命。作者请大家提意见，还坦言自己没能做出灰度效果。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "platform",
+          "citations": [
+            [
+              1
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "The pause that wasn’t",
+              "paragraphs": [
+                "The next day Pong SE 1.01 added a score and a choice of speeds. A reader called iwantanimac found a curious use for the SHIFT key, meant to pause play. Holding it down made the ball crawl while the paddle could still move.",
+                "By 30 July the archive had a gray-shaded game from kucalc. In TRON the player raced four computer opponents. On 8 August a Tetris program followed. Its first menu gave the F3 key a familiar job, calling up help."
+              ]
+            },
+            "ru": {
+              "heading": "Хитрая пауза",
+              "paragraphs": [
+                "Уже на следующий день в Pong SE 1.01 появились счёт и выбор из десяти скоростей. Читатель с псевдонимом iwantanimac нашёл любопытное применение клавише паузы SHIFT. Если удерживать её, мяч еле ползёт, а ракеткой по-прежнему можно двигать.",
+                "30 июля в архиве уже лежала игра kucalc с оттенками серого. В гонке TRON игроку противостояли четыре компьютерных соперника. 8 августа подоспела версия «Тетриса». В начальном меню клавише F3 отвели знакомую роль вызова справки."
+              ]
+            },
+            "es": {
+              "heading": "Una pausa peculiar",
+              "paragraphs": [
+                "Al día siguiente Pong SE 1.01 incorporó el marcador y diez velocidades. Un lector que firmaba como iwantanimac encontró un uso curioso para SHIFT, la tecla de pausa. Al mantenerla pulsada, la pelota avanzaba a paso de tortuga y la pala aún se podía mover.",
+                "El 30 de julio el archivo ya ofrecía un juego de kucalc con tonos de gris. En TRON se competía contra cuatro rivales controlados por la calculadora. El 8 de agosto llegó su versión de Tetris. En el menú inicial, F3 tenía la conocida función de abrir la ayuda."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Uma pausa curiosa",
+              "paragraphs": [
+                "No dia seguinte, Pong SE 1.01 ganhou placar e dez velocidades. Um leitor chamado iwantanimac descobriu um uso curioso para a tecla de pausa SHIFT. Mantendo a tecla pressionada, a bola andava bem devagar e ainda dava para mexer na raquete.",
+                "Em 30 de julho o arquivo já oferecia um jogo de kucalc em tons de cinza. Em TRON, o jogador disputava uma corrida contra quatro adversários controlados pela calculadora. Em 8 de agosto chegou a versão dele de Tetris. No menu inicial, a tecla F3 tinha a conhecida função de abrir a ajuda."
+              ]
+            },
+            "fr": {
+              "heading": "Une drôle de pause",
+              "paragraphs": [
+                "Le lendemain, Pong SE 1.01 ajoutait le score et un choix de dix vitesses. Un lecteur qui signait iwantanimac trouva un usage curieux à la touche de pause SHIFT. En la maintenant enfoncée, on voyait la balle avancer au ralenti et on pouvait toujours déplacer la raquette.",
+                "Le 30 juillet, les archives proposaient déjà un jeu en niveaux de gris signé kucalc. Dans TRON, on affrontait à la course quatre adversaires pilotés par la calculatrice. Le 8 août arriva sa version de Tetris. Au menu de départ, la touche F3 avait un rôle bien connu, celui d’afficher l’aide."
+              ]
+            },
+            "de": {
+              "heading": "Eine eigenartige Pause",
+              "paragraphs": [
+                "Schon am nächsten Tag bot Pong SE 1.01 einen Punktestand und zehn Geschwindigkeiten. Ein Leser namens iwantanimac entdeckte eine merkwürdige Eigenschaft der Pausentaste SHIFT. Hielt man sie gedrückt, kroch der Ball förmlich über den Bildschirm. Den Schläger konnte man weiterbewegen.",
+                "Am 30. Juli stand im Archiv bereits ein Spiel von kucalc mit Graustufen. In TRON fuhr man gegen vier vom Rechner gesteuerte Gegner um die Wette. Am 8. August folgte seine Version von Tetris. Im Startmenü hatte die Taste F3 eine vertraute Aufgabe. Sie rief die Hilfe auf."
+              ]
+            },
+            "ja": {
+              "heading": "奇妙な一時停止",
+              "paragraphs": [
+                "翌日の『Pong SE』1.01版には得点表示と十段階の速度設定が加わった。読者のiwantanimacは一時停止に使うSHIFTキーの変わった性質に気付いた。押し続けるとボールはごくゆっくり進むが、ラケットはそのまま動かせる。",
+                "7月30日にはkucalcの濃淡表示に対応したゲームが保管サイトに並んだ。『TRON』では電卓が動かす四人の相手とレースをする。8月8日には『Tetris』も登場した。最初のメニューでF3を押せば、おなじみのヘルプが開いた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "奇怪的暂停",
+              "paragraphs": [
+                "第二天，《Pong SE》1.01版就有了计分功能，球速也能分十档调节。网名叫iwantanimac的读者发现了暂停键SHIFT的妙用。一直按着它，球会走得特别慢，球拍却还能移动。",
+                "7月30日，下载区已经有了kucalc做的灰度游戏。在《TRON》里，玩家要和计算器控制的四个对手竞速。8月8日，他的《Tetris》也来了。开场菜单里的F3键派上了熟悉的用场，按一下就能看帮助。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              8,
+              9,
+              10
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "When the projector came on",
+              "paragraphs": [
+                "The calculator here is the fx-9860GII, released in Japan in October 2009. Look just below the 128 × 64 dot screen. Later units add a 2 to the words USB POWER GRAPHIC. This early version has 1.5 MB of storage and a backlight switched on with SHIFT followed by OPTN.",
+                "In a 2010 review a teacher writing as Tech Powered Dad described its appeal in a classroom darkened for a projector. Light came at a price. In Casio’s example of five minutes of calculation per hour, four AAA cells lasted about 200 hours without lighting and 80 with the light on throughout."
+              ]
+            },
+            "ru": {
+              "heading": "Когда в классе включают проектор",
+              "paragraphs": [
+                "На фотографии виден fx-9860GII. В Японии он вышел в октябре 2009 года. Под экраном на 128 × 64 точки читается USB POWER GRAPHIC. На поздних экземплярах к надписи прибавили двойку. У этой ранней модели 1,5 МБ памяти для файлов. Подсветку включали нажатием SHIFT, затем OPTN.",
+                "В обзоре 2010 года учитель, писавший под именем Tech Powered Dad, оценил её пользу в классе, где ради проектора гасили свет. В испытании Casio на вычисления отводили пять минут в час. Четырёх батареек AAA хватало примерно на 200 часов без подсветки и на 80 с постоянно включённой."
+              ]
+            },
+            "es": {
+              "heading": "Cuando se enciende el proyector",
+              "paragraphs": [
+                "La calculadora de la foto es la fx-9860GII, lanzada en Japón en octubre de 2009. Bajo la pantalla de 128 × 64 puntos se lee USB POWER GRAPHIC. Las unidades posteriores añaden un 2 a la inscripción. Esta versión temprana tiene 1,5 MB para archivos. La luz de fondo se encendía con SHIFT y después OPTN.",
+                "En una reseña de 2010, un profesor que firmaba como Tech Powered Dad destacó lo útil que era en un aula a oscuras para usar el proyector. En las pruebas de Casio, con cinco minutos de cálculo por hora, cuatro pilas AAA duraban unas 200 horas sin luz y 80 con la luz siempre encendida."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Quando se ligava o projetor",
+              "paragraphs": [
+                "A calculadora da foto é a fx-9860GII, lançada no Japão em outubro de 2009. Abaixo da tela de 128 × 64 pontos está escrito USB POWER GRAPHIC. Nos exemplares mais recentes, a inscrição termina com um 2. Essa versão inicial tem 1,5 MB para arquivos. Para acender a luz de fundo bastava apertar SHIFT e depois OPTN.",
+                "Numa análise de 2010, um professor que assinava como Tech Powered Dad elogiou a iluminação em salas escurecidas para o uso do projetor. No teste da Casio, com cinco minutos de cálculo por hora, quatro pilhas AAA duravam cerca de 200 horas sem luz e 80 com a luz sempre acesa."
+              ]
+            },
+            "fr": {
+              "heading": "Quand le professeur allume le projecteur",
+              "paragraphs": [
+                "La calculatrice en photo est la fx-9860GII, sortie au Japon en octobre 2009. Sous l’écran de 128 × 64 points, on lit USB POWER GRAPHIC. Les exemplaires plus récents ajoutent un 2 à cette inscription. Cette première version offre 1,5 Mo de stockage. Pour allumer le rétroéclairage, on appuyait sur SHIFT puis sur OPTN.",
+                "Dans un essai de 2010, un professeur qui signait Tech Powered Dad en appréciait l’utilité dans une classe plongée dans le noir pour une projection. Dans le test de Casio, à raison de cinq minutes de calcul par heure, quatre piles AAA duraient environ 200 heures sans éclairage et 80 en éclairage continu."
+              ]
+            },
+            "de": {
+              "heading": "Wenn der Projektor läuft",
+              "paragraphs": [
+                "Auf dem Foto ist der fx-9860GII zu sehen, der in Japan im Oktober 2009 erschien. Unter dem Bildschirm mit 128 × 64 Punkten steht USB POWER GRAPHIC. Spätere Geräte tragen hinter diesem Schriftzug eine 2. Die frühe Ausführung bietet 1,5 MB Platz für Dateien. Die Beleuchtung schaltete man mit SHIFT und anschließend OPTN ein.",
+                "Ein Lehrer schrieb 2010 unter dem Namen Tech Powered Dad einen Testbericht. Ihm gefiel die Beleuchtung im Klassenzimmer, wenn der Projektor lief und das Licht aus war. Im Beispiel von Casio mit fünf Minuten Rechenzeit pro Stunde hielten vier AAA-Batterien ohne Beleuchtung etwa 200 Stunden, mit Dauerlicht nur 80."
+              ]
+            },
+            "ja": {
+              "heading": "教室でプロジェクターを使うとき",
+              "paragraphs": [
+                "写真のfx-9860GIIは2009年10月に日本で発売された。128 × 64ドットの画面のすぐ下にUSB POWER GRAPHICとある。後期型では末尾に2が付く。この前期型の保存用メモリーは1.5MB。SHIFT、OPTNと続けて押すとバックライトがついた。",
+                "2010年にTech Powered Dadの名でレビューを書いた教師は、映写のために暗くした教室での便利さを挙げた。カシオの試算では、毎時5分の計算をした場合、単4乾電池4本で消灯時は約200時間、常時点灯だと約80時間使えた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "教室里打开投影仪的时候",
+              "paragraphs": [
+                "照片里的fx-9860GII于2009年10月在日本上市。128 × 64点阵的屏幕下方印着USB POWER GRAPHIC，后期型号的字样后面还多了个2。这台早期型号有1.5 MB的文件存储空间。先按SHIFT，再按OPTN，就能打开背光。",
+                "2010年，一位署名Tech Powered Dad的教师在评测里写到，为了看投影把教室的灯关掉时，背光格外有用。按卡西欧给出的例子，每小时计算五分钟，四节七号电池不开背光约能用200小时，背光常亮约能用80小时。"
+              ]
+            }
+          }
+        },
+        {
+          "kind": "device",
+          "citations": [
+            [
+              8,
+              12
+            ],
+            [
+              12,
+              13
+            ]
+          ],
+          "copy": {
+            "en": {
+              "heading": "Nine holes and a decoy",
+              "paragraphs": [
+                "In 2017 a Japanese programmer called Yasu adapted Whack-a-Mole to the GII. He used Casio Basic, a language built into the calculator. The numbers 1 through 9 matched nine holes on screen. Some moles were decoys. Striking one cost a life.",
+                "The original ran on a slower fx-5800P. Yasu added a setting called Wait so the moles would give players time to react. In Britain Casio later replaced the GII with the GIII, which had twice the storage and a new language to try, Python."
+              ]
+            },
+            "ru": {
+              "heading": "Девять норок и ловушка",
+              "paragraphs": [
+                "В 2017 году японский программист Ясу перенёс на GII игру Whack-a-Mole. Он писал на встроенном в калькулятор языке Casio Basic. Цифры от 1 до 9 соответствовали девяти норкам на экране. Иногда оттуда выскакивали подставные кроты. За удар по такому игрок терял жизнь.",
+                "Первую версию Ясу написал для более медленного fx-5800P. При переносе он добавил настройку задержки Wait, чтобы игрок успевал среагировать. В Великобритании Casio позднее заменила GII моделью GIII. Памяти для файлов стало вдвое больше, а среди языков программирования появился Python."
+              ]
+            },
+            "es": {
+              "heading": "Nueve agujeros y una trampa",
+              "paragraphs": [
+                "En 2017 el programador japonés Yasu adaptó Whack-a-Mole a la GII. Usó Casio Basic, un lenguaje integrado en la calculadora. Las teclas del 1 al 9 correspondían a otros tantos agujeros en la pantalla. Algunos topos eran falsos. Golpear uno costaba una vida.",
+                "El original funcionaba en una fx-5800P más lenta. Yasu añadió un ajuste llamado Wait para dar tiempo a reaccionar. En el Reino Unido Casio sustituyó después la GII por la GIII, con el doble de espacio para archivos y un nuevo lenguaje para explorar, Python."
+              ]
+            },
+            "pt-BR": {
+              "heading": "Nove buracos e uma armadilha",
+              "paragraphs": [
+                "Em 2017, o programador japonês Yasu adaptou Whack-a-Mole para a GII. Ele usou Casio Basic, uma linguagem integrada à calculadora. As teclas de 1 a 9 correspondiam aos nove buracos na tela. Algumas toupeiras eram falsas. Acertar uma delas custava uma vida.",
+                "O original rodava numa fx-5800P mais lenta. Yasu acrescentou uma opção chamada Wait para dar tempo de reagir. No Reino Unido, a Casio depois substituiu a GII pela GIII, com o dobro do espaço para arquivos e uma nova linguagem para explorar, Python."
+              ]
+            },
+            "fr": {
+              "heading": "Neuf trous et un piège",
+              "paragraphs": [
+                "En 2017, le programmeur japonais Yasu adapta Whack-a-Mole à la GII. Il écrivit le jeu en Casio Basic, un langage intégré à la calculatrice. Les touches 1 à 9 correspondaient aux neuf trous à l’écran. Certaines taupes étaient des leurres. Frapper l’une d’elles coûtait une vie.",
+                "L’original tournait sur une fx-5800P plus lente. Yasu ajouta un réglage appelé Wait pour laisser le temps de réagir. Au Royaume-Uni, Casio remplaça ensuite la GII par la GIII, qui offrait deux fois plus de stockage et un nouveau langage à découvrir, Python."
+              ]
+            },
+            "de": {
+              "heading": "Neun Löcher und eine Falle",
+              "paragraphs": [
+                "2017 passte der japanische Programmierer Yasu Whack-a-Mole an den GII an. Er schrieb das Spiel in der eingebauten Sprache Casio Basic. Die Ziffern 1 bis 9 entsprachen neun Löchern auf dem Bildschirm. Manche Maulwürfe waren Attrappen. Wer eine davon traf, verlor ein Leben.",
+                "Das Original lief auf einem langsameren fx-5800P. Yasu fügte eine Einstellung namens Wait ein, um den Spielern Zeit zum Reagieren zu lassen. In Großbritannien löste später der GIII den GII ab. Er bot doppelt so viel Platz für Dateien und mit Python eine weitere Programmiersprache."
+              ]
+            },
+            "ja": {
+              "heading": "九つの穴と偽物",
+              "paragraphs": [
+                "2017年、やすという日本のプログラマーがGIIに『もぐら叩き』を移植した。使ったのは電卓に内蔵のCasio Basic。1から9の数字キーが画面の九つの穴に対応する。時々顔を出す偽のモグラをたたくとライフが一つ減った。",
+                "元のゲームは処理の遅いfx-5800Pで動いていた。移植にあたってやすは反応する時間を確保できるよう、Waitという設定を追加した。英国で後にGIIに取って代わったGIIIは保存容量が倍になり、新たにPythonでもプログラミングを試せた。"
+              ]
+            },
+            "zh-CN": {
+              "heading": "九个洞和假地鼠",
+              "paragraphs": [
+                "2017年，日本程序员やす用计算器内置的Casio Basic语言，把《打地鼠》移植到了GII上。数字键1到9对应屏幕上的九个洞。有时钻出来的是假地鼠，打中反倒丢一条命。",
+                "原版运行在速度较慢的fx-5800P上。移植时，作者加了一个叫Wait的延时选项，给玩家留出反应时间。后来在英国，卡西欧用GIII接替了GII。存储空间翻了一番，还多了一种能上手试试的编程语言Python。"
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "casio-prizm",

@@ -1,0 +1,204 @@
+{
+  "id": "casio-fx9860g",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://community.casiocalc.org/topic/3145-pong-made-with-the-fx-9860-sdk/",
+      "type": "developer",
+      "language": "en",
+      "date": "2007-01-24",
+      "by": "kucalc, iwantanimac / Universal Casio Forum",
+      "title": "Pong Made With The Fx-9860 Sdk",
+      "locator": "Posts 1, 2 and 7 dated 24, 25 and 29 January 2007",
+      "supports": "First public program. Square ball, up and down, lives, version 1.01 added score, ten speeds and random starting height, SHIFT pause report by reader. Versions and button usage apply to this project.",
+      "passages": [
+        "card",
+        "2.2",
+        "3.1",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.casio-intl.com/asia/en/calc/history/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Casio",
+      "title": "History of CASIO’s Electronic Calculator Business",
+      "locator": "Milestones, 2005",
+      "supports": "Launch year of original fx-9860G with graphing and natural mathematical display.",
+      "passages": [
+        "card",
+        "facts",
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://community.casiocalc.org/topic/2392-fx-9860g-sd/page-2",
+      "type": "primary",
+      "language": "en",
+      "date": "2005-12-22",
+      "by": "os008 and other participants / Universal Casio Forum",
+      "title": "Fx 9860g Sd",
+      "locator": "Page 2, posts 46–49",
+      "supports": "Physium announcement and the question of running a program, asked by a new fx-9860G owner in the SD thread. No assumption that the owner had the SD model.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://support.casio.com/pdf/004/9860G_Addin_install_E.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Casio Computer Co., Ltd.",
+      "title": "Installing an Add-in Application",
+      "locator": "SA0701-B, pp. E-2–E-5, FA-124 PROGRAM-LINK",
+      "supports": "Storage memory, G1A, Geometry and Physium, USB link, drag and drop to user name, Complete! and main menu. Card installation is a separate procedure.",
+      "passages": [
+        "facts",
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://community.casiocalc.org/topic/3141-fx-9860-sdk-available/",
+      "type": "primary",
+      "language": "en",
+      "date": "2007-01-22",
+      "by": "Casio Calculator Factory / Universal Casio Forum",
+      "title": "Fx-9860 Sdk Available!",
+      "locator": "Opening post",
+      "supports": "A forum participant circulated the official development kit download for registered users. Post date is evidence of availability.",
+      "passages": [
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://edu.casio.ru/download/fx9860g_sdk_starters_guide.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Casio Computer Co., Ltd.",
+      "title": "fx-9860G SDK Starter’s Guide",
+      "locator": "SA0701-A, pp. 2, 7–12 and 14",
+      "supports": "Original fx-9860G/SD and GRAPH 85/SD, C, project, MainIcon.bmp, build output G1A, Run and emulator keyboard, 30 × 19 monochrome icon.",
+      "passages": [
+        "facts",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.casiocalc.org/to/fsdisplay.php?cat2disp=FS.FX.9860G.casm",
+      "type": "collection",
+      "language": "en",
+      "date": null,
+      "by": "kucalc / Casiocalc.org",
+      "title": "FX-9860G C/Assembly Add-Ins",
+      "locator": "TRON v1.0 + Grayscales and Tetris v0.1, uploaded 30 July and 8 August 2007",
+      "supports": "Four computer racers, grayscale, and F3 help on Tetris. Dates are uploads.",
+      "passages": [
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://egadget.blog.fc2.com/blog-entry-771.html",
+      "type": "secondary",
+      "language": "ja",
+      "date": "2021-08-12",
+      "by": "やす (Krtyski) / e-Gadget",
+      "title": "温故知新 - fx-9860GII",
+      "locator": "Revised 15 August, opening, ハードウェア, モグラ叩きゲーム",
+      "supports": "Japan October 2009, GII and GII SD, backlight and shared software kit, early USB POWER GRAPHIC and later USB POWER GRAPHIC 2, WHACKAMO.",
+      "passages": [
+        "facts",
+        "4.1",
+        "5.1"
+      ]
+    },
+    {
+      "url": "https://www.casio.com/intl/scientific-calculators/product.FX-9860GII/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Casio",
+      "title": "fx-9860GII",
+      "locator": "Hardware features and storage specifications",
+      "supports": "128 × 64 display and 1.5 MB storage.",
+      "passages": [
+        "facts",
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://support.casio.com/pdf/004/fx-9860GII_Hard_E.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": null,
+      "by": "Casio",
+      "title": "fx-9860GII – Hardware User’s Guide",
+      "locator": "Key layout, Using the Backlight, Specifications, pp. E-5–E-7",
+      "supports": "Original GII model, SHIFT then OPTN, 10 or 30 seconds, 1.5 MB, 4 AAA batteries, and controlled example of 200 hours unlit or 80 when continuously lit.",
+      "passages": [
+        "facts",
+        "4.1",
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://www.techpoweredmath.com/review-casio-fx-9860gii/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2010-09-18",
+      "by": "Tech Powered Dad / Tech Powered Math",
+      "title": "Casio fx-9860GII Review",
+      "locator": "Opening, intended audience and lighting comments",
+      "supports": "Teacher’s classroom, projector and reviewer's experience with the backlight. Comparative estimate of prices against TI, not launch pricing.",
+      "passages": [
+        "4.2"
+      ]
+    },
+    {
+      "url": "https://egadget.blog.fc2.com/blog-entry-602.html",
+      "type": "developer",
+      "language": "ja",
+      "date": "2017-08-04",
+      "by": "やす (Krtyski) / e-Gadget",
+      "title": "プログラムライブラリ - もぐら叩き (fx-9860GII)",
+      "locator": "Program description, rules, settings and files, revised August",
+      "supports": "Author’s Casio Basic port from fx-5800P, WHACKAMO, 3 × 3 keys, Wait, fake moles and LIFE. A Basic program, distinct from G1A.",
+      "passages": [
+        "5.1",
+        "5.2"
+      ]
+    },
+    {
+      "url": "https://education.casio.co.uk/calculator/fx-9860giii-graphic-calculator/",
+      "type": "primary",
+      "language": "en",
+      "date": null,
+      "by": "Casio UK",
+      "title": "fx-9860GIII",
+      "locator": "Replacement and features list",
+      "supports": "GIII replaced GII and 9750GII in the UK range, 3 MB and Python.",
+      "passages": [
+        "5.2"
+      ]
+    }
+  ],
+  "limits": [
+    "The card identifies the pictured fx-9860GII by the model name and USB POWER GRAPHIC legend in the credited Thirdechelon photograph. Credits and license remain in the image ledger. 2005 remains the family debut, 2009 the illustrated model. Month applies to Japanese distribution only, as reported by the Japanese program author. Original Japanese catalogue mirror and German press release did not yield the primary pages. First GII sale worldwide, model volumes, original list price and exact discontinuation remain unverified. Web guides SA0701-A and B have printing codes rather than separate publication dates. Archive items on the original fx-9860G are not generalized across hardware revisions. Pong SE is kucalc’s 2007 program, separate from later games named Pong. No claims of testing these historical versions or installing Casio Basic files in place of G1A."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}

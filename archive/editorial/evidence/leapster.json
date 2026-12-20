@@ -1,0 +1,178 @@
+{
+  "id": "leapster",
+  "checked": "2026-12-20",
+  "references": [
+    {
+      "url": "https://www.edutainingkids.com/reviews/toyleapsterleapfrog.html",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2004-04",
+      "by": "Edutaining Kids",
+      "title": "Toy Review: Leapster Multimedia Learning System",
+      "locator": "Original pack-in, Catcher Fields and controls",
+      "supports": "Tad, sequence of visual and spoken clues, Edison, skippable alphabet song suggestion, attached pen, direction pad and cover.",
+      "passages": [
+        "card",
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.wired.com/2003/12/tech-toys-survive-trial-by-tots/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2003-12-18",
+      "by": "Leander Kahney / Wired",
+      "title": "Tech Toys Survive Trial by Tots",
+      "locator": "Family panel and LeapFrog Leapster",
+      "supports": "Seven-year-old Nadine’s preference, $80 bundle, included Learning with Leap cartridge, help and pause.",
+      "passages": [
+        "card",
+        "facts",
+        "2.2",
+        "3.2"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1138951/000119312504040520/d10k.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2004",
+      "by": "LeapFrog Enterprises / SEC",
+      "title": "Form 10-K for the year ended December 31, 2003",
+      "locator": "Business, Leapster Multimedia Learning System and Research and Development",
+      "supports": "Company places launch in November. Colour backlight and stylus, ages 4–8, interactive video, Macromedia Flash player, titles.",
+      "passages": [
+        "card",
+        "facts",
+        "1.2",
+        "2.1",
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://github.com/mamedev/mame/blob/b3e964c2f12e78b6ab250a69f21bca74beec4f3a/src/mame/leapfrog/leapster.cpp",
+      "type": "technical reconstruction",
+      "language": "en",
+      "date": null,
+      "by": "David Haywood and Alice Shelton / MAME",
+      "title": "leapster.cpp",
+      "locator": "Screen and Leapster system entries",
+      "supports": "160 by 160 CSTN touchscreen and September 2003 base software distinguished from later systems.",
+      "passages": [
+        "facts",
+        "2.1"
+      ]
+    },
+    {
+      "url": "https://www.latimes.com/archives/la-xpm-2003-dec-20-fi-toywar20-story.html",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2003-12-20",
+      "by": "Abigail Goldman / Los Angeles Times",
+      "title": "Making a Play for Eager Minds",
+      "locator": "Tim Bender on competition from Mattel",
+      "supports": "LeapPad and PowerTouch book rivalry, earlier launch, original 2005 plans.",
+      "passages": [
+        "1.1"
+      ]
+    },
+    {
+      "url": "https://www.wired.com/2003/10/call-it-a-gameboy-with-smarts/",
+      "type": "contemporary report",
+      "language": "en",
+      "date": "2003-10-30",
+      "by": "Kari L. Dean / Wired News",
+      "title": "Call It a Gameboy With Smarts",
+      "locator": "Opening report",
+      "supports": "Times Square presentation, Toys R Us and its brief exclusive.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1138951/000119312504018516/dex991.htm",
+      "type": "primary",
+      "language": "en",
+      "date": "2004-02-10",
+      "by": "LeapFrog Enterprises / SEC",
+      "title": "LeapFrog Enterprises, Inc. Reports 2003 Net Income up 67% on Sales Increase of 28%",
+      "locator": "Fourth-quarter gross margin and cost of sales",
+      "supports": "Introduction in late October, holiday demand and airfreight costs.",
+      "passages": [
+        "1.2"
+      ]
+    },
+    {
+      "url": "https://www.commonsensemedia.org/game-reviews/leapster",
+      "type": "contemporary review",
+      "language": "en",
+      "date": null,
+      "by": "Jinny Gudmundsen / Common Sense Media",
+      "title": "Leapster",
+      "locator": "What’s It About? and Is It Any Good?",
+      "supports": "Spoken instructions, attached stylus, responsive changes to action and teaching. Date field on site describes the product.",
+      "passages": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    {
+      "url": "https://www.washingtonpost.com/archive/business/2004/06/06/handheld-lets-kids-leap-into-learning/7c2a833c-6db6-4e54-b221-729f81092160/",
+      "type": "contemporary review",
+      "language": "en",
+      "date": "2004-06-06",
+      "by": "Hope Katz Gibbs / The Washington Post",
+      "title": "Handheld Lets Kids Leap Into Learning",
+      "locator": "Dylan, Anna and the cartridge choices",
+      "supports": "Names on screen, ages, Letter Factory and SpongeBob SquarePants Saves the Day. Four AA cells.",
+      "passages": [
+        "3.1"
+      ]
+    },
+    {
+      "url": "https://t7.leapfrog.com/images/l/Leapster.pdf",
+      "type": "manual",
+      "language": "en",
+      "date": "2005",
+      "by": "LeapFrog Enterprises",
+      "title": "Leapster Learning Game System Parent Guide",
+      "locator": "605-10673-A, cover, system diagram, Getting Started, How Tutorials Work and Rabbit River Math",
+      "supports": "Green-and-silver version, pen clips under the screen, later menu and built-in studio, number logs and two carrot groups in third-level tutorial. Copyright date.",
+      "passages": [
+        "4.1"
+      ]
+    },
+    {
+      "url": "https://artsandculture.google.com/asset/electronic-game-leapster-leapfrog-enterprises-inc/xAHRlnuCZZmF2A?hl=en",
+      "type": "collection",
+      "language": "en",
+      "date": "2003",
+      "by": "The Strong National Museum of Play / Google Arts & Culture",
+      "title": "Electronic game: Leapster",
+      "locator": "Rochester, object 106.1732",
+      "supports": "Object date, maker, Chinese origin and gift from the Marianne Szymanski Toy Tips Institute Collection.",
+      "passages": [
+        "facts",
+        "4.2"
+      ]
+    }
+  ],
+  "limits": [
+    "Late October appears both in Wired and in the company’s results. Its annual report gives November. No national release day inferred. The first model and the 2005 parent guide differ. The latter gives four Rabbit River levels and a different start screen. Wired and Common Sense also count the included activities differently. No total inferred.",
+    "The green and silver device in the sticker matches the layout on PDF p. 2 of the 2005 guide. The card year describes the first Leapster. The photograph is not dated to the original launch.",
+    "Tim Bender’s earlier plan is his contemporary explanation. The museum object is independent of the family tests. Its catalogue does not identify what software is inside. Neither the market nor the reviews establish educational benefit."
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "es",
+    "pt-BR",
+    "fr",
+    "de",
+    "ja",
+    "zh-CN",
+    "ar",
+    "he"
+  ]
+}
