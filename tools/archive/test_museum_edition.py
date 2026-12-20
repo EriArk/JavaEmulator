@@ -28,7 +28,7 @@ class MuseumEditionTest(unittest.TestCase):
             self.assertEqual(doc.pop('id'), 'card-' + key)
             self.assertEqual(doc.pop('edition'), self.book['edition'])
             self.assertEqual(doc, {k: card[k] for k in doc})
-            for name in ('sections', 'citations', 'sourceLabels', 'copy', 'sources', 'specs'):
+            for name in ('sections', 'citations', 'sourceLabels', 'sourceTopics', 'copy', 'sources', 'specs'):
                 if name in card:
                     self.assertEqual(doc[name], card[name])
         for route in self.book['catalog']['tours']:

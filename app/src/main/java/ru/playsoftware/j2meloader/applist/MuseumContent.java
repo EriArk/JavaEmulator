@@ -113,6 +113,16 @@ final class MuseumContent {
     static void checkSources(JSONObject doc) throws JSONException, IOException {
         JSONArray urls = doc.getJSONArray("sources");
         links(urls);
+        if (doc.has("sourceTopics")) {
+            JSONObject topics = doc.getJSONObject("sourceTopics");
+            for (Iterator<String> it = topics.keys(); it.hasNext();) {
+                JSONArray titles = topics.getJSONArray(it.next());
+                if (titles.length() != urls.length()) throw new IOException("Topic count mismatch");
+                for (int n = 0; n < titles.length(); n++)
+                    if (!(titles.get(n) instanceof String) || titles.getString(n).trim().isEmpty())
+                        throw new IOException("Missing translated source topic");
+            }
+        }
         if (!doc.has("sourceLabels")) return;
         JSONArray titles = doc.getJSONArray("sourceLabels");
         if (titles.length() != urls.length()) throw new IOException("Source count mismatch");
@@ -141,7 +151,7 @@ final class MuseumContent {
         if (specs.length() == 0) throw new IOException("Missing specifications");
         for (Iterator<String> it = languages.keys(); it.hasNext();) {
             String lang = it.next();
-            if (!intro.has(lang) || !vocabulary.getJSONObject("countries").getJSONObject(lang)
+            if (!intro.has(lang) || !doc.getJSONObject("sourceTopics").has(lang) || !vocabulary.getJSONObject("countries").getJSONObject(lang)
                     .has(doc.getString("country"))) throw new IOException("Unsupported exhibit translation");
             for (Iterator<String> keys = specs.keys(); keys.hasNext();) {
                 String key = keys.next();
@@ -318,7 +328,7 @@ final class MuseumContent {
         card.put("copy", copy);
         if (update.has("sections")) {
             for (String key : new String[]{"device", "year", "country", "maker", "specs",
-                    "citations", "sources", "sourceLabels", "sections", "edition"})
+                    "citations", "sources", "sourceLabels", "sourceTopics", "sections", "edition"})
                 card.put(key, update.get(key));
         } else if (update.has("sources")) {
             // A legacy list has no passage numbers. Never associate older URLs with newer paragraphs.

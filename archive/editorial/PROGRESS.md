@@ -33,3 +33,7 @@ Gradle and the individual downloads now use one offline compiler. Four compiler 
 ## 2026-12-20 · 08:44 UTC · First private APK and a capture regression
 
 At 66ff6d3f the remote combined build and instrumentation compiled. In the packaged APK, all 100 Museum assets matched the compiler byte for byte and the signed game data matched catalogue 24. Five tests passed on the API 30 emulator, including an incomplete paragraph, a dangling reference and the previous valid offline revision. A separate capture test reported success but the first frame still showed the window background. Reversing the stop order moved the problem to the new first capture. Replaced its fixed wait with a compositor callback and pixel test. Added the optional touch and controller journey, hall and game headings to the fingerprint, visible game sources and an APK/web parity checker. Those changes await a second run. No production change.
+
+## 2026-12-20 · 09:05 UTC · Reading the Japan route and its sources
+
+At 3653eccc the private build matched 101 Museum assets, catalogue 24 and the staged eight-language edition. On an API 30 emulator the touch and controller journey from 07-01 to 07-02, the NEC text and its sources, back to 07-02 and on to 07-03 and the game prompt passed in all eight Android languages. The captures ranged from a 320 dp phone to square, 4:3 and 16:9 windows. The new subject lines for sources and Arabic and Hebrew readings for the website came after this test. They are not deployed.

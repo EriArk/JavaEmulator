@@ -15,9 +15,9 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 CARD_FIELDS = ('device', 'year', 'maker', 'country', 'specs', 'copy', 'sources',
-               'sourceLabels', 'citations', 'sections', 'edition')
+               'sourceLabels', 'sourceTopics', 'citations', 'sections', 'edition')
 GAME_FIELDS = ('id', 'platform', 'version', 'title', 'author', 'license', 'source', 'sha256',
-               'description', 'sources', 'sourceLabels', 'imageCredit', 'notice', 'file')
+               'description', 'sources', 'sourceLabels', 'sourceTopics', 'imageCredit', 'notice', 'file')
 
 
 def read(path):
@@ -62,7 +62,16 @@ def sources(item):
         require(len(urls) == len(labels) and all(s.strip() for s in labels), f"Unlabelled source: {item['id']}")
 
 
+def check_topics(item, languages):
+    topics = item['sourceTopics']
+    require(set(topics) == set(languages), f"Missing topics in {item['id']}")
+    for values in topics.values():
+        require(len(values) == len(item['sources']) and all(isinstance(t, str) and t.strip() for t in values),
+                f"Missing translated source summary in {item['id']}")
+
+
 def check_sections(card, languages):
+    check_topics(card, languages)
     key = card['id']
     used = set()
 
@@ -115,14 +124,16 @@ def translate(catalog, directory, languages):
 
 def cite_stop(stop, cards):
     require(stop['exhibits'] and all(key in cards for key in stop['exhibits']), f"Unknown exhibit: {stop['id']}")
-    selected = {}
+    selected, topics = {}, {}
     # A transition may cite a second exhibit without changing the saved route or adding a navigation target.
     for ref in stop.get('citations', []):
         key, number = ref.rsplit(':', 1)
         n = int(number) - 1
         require(key in cards and 0 <= n < len(cards[key]['sources']), f"Invalid source {ref} on {stop['id']}")
         source = cards[key]
-        selected[source['sources'][n]] = source['sourceLabels'][n]
+        url = source['sources'][n]
+        selected[url] = source['sourceLabels'][n]
+        topics[url] = {lang: row[n] for lang, row in source['sourceTopics'].items()}
     if not selected:
         # Legacy manuscripts only. Never spread a note from the last stop over the entire route.
         for key in stop['exhibits']:
@@ -131,6 +142,9 @@ def cite_stop(stop, cards):
                 selected[url] = card.get('sourceLabels', card['sources'])[i]
     stop['sources'] = list(selected)
     stop['sourceLabels'] = list(selected.values())
+    if topics:
+        stop['sourceTopics'] = {lang: [topics[url][lang] for url in selected] for lang in stop['copy']}
+        check_topics(stop, stop['copy'])
     sources(stop)
 
 
@@ -215,6 +229,7 @@ def assemble(root=ROOT, complete=False):
         check_copy(game['id'], game['description'], languages, [None])
         if 'sources' in game:
             sources(game)
+            check_topics(game, languages)
     edition = dict(cards=cards, catalog=catalog, vocabulary=vocabulary, exhibits=exhibits, halls=halls, games=games)
     digest = hashlib.sha256(encode(edition, canonical=True)).hexdigest()
     edition['edition'] = digest

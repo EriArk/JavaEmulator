@@ -37,6 +37,9 @@ final class MuseumReferences {
                                     int section, String media, Consumer<String> open) {
         JSONArray urls = item.optJSONArray("sources");
         JSONArray names = item.optJSONArray("sourceLabels");
+        JSONObject translations = item.optJSONObject("sourceTopics");
+        JSONArray subjects = translations == null ? null
+                : translations.optJSONArray(PlatformHistoryActivity.language(host, translations));
         String id = item.optString("id");
         LinkedHashSet<Integer> selected = new LinkedHashSet<>();
         JSONArray sections = item.optJSONArray("sections");
@@ -54,7 +57,10 @@ final class MuseumReferences {
         for (int i : selected) {
             String url = urls.optString(i);
             String label = names == null ? "" : names.optString(i);
-            entries.add(new String[]{label.isEmpty() || label.equals(url) ? Uri.parse(url).getHost() : label, url});
+            if (label.isEmpty() || label.equals(url)) label = Uri.parse(url).getHost();
+            String subject = subjects == null ? "" : subjects.optString(i);
+            entries.add(new String[]{subject.isEmpty() ? label : subject, url,
+                    subject.isEmpty() ? url : label + "\n" + url});
         }
         if (urls == null && item.has("source")) {
             entries.add(new String[]{item.optString("author") + " · " + item.optString("version"), item.optString("source")});
@@ -76,7 +82,9 @@ final class MuseumReferences {
                         row.addView(text);
                     }
                 }
-                for (int i = 0; i < 2; i++) ((TextView) row.getChildAt(i)).setText(entries.get(n)[i]);
+                String[] entry = entries.get(n);
+                ((TextView) row.getChildAt(0)).setText(entry[0]);
+                ((TextView) row.getChildAt(1)).setText(entry[entry.length - 1]);
                 return row;
             }
         };

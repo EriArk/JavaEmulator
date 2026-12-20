@@ -13,6 +13,7 @@ from museum_edition import ROOT, assemble, assets, read, require
 def compare_apk(book, path):
     with ZipFile(path) as apk:
         expected = dict(assets(book))
+        expected["guided-tours/cover-layout.json"] = (ROOT / "app/src/main/assets/guided-tours/cover-layout.json").read_bytes()
         bundled = [k[7:] for k in apk.namelist() if k.startswith(
             ('assets/platform-history/', 'assets/guided-tours/', 'assets/museum-photos/')) and not k.endswith('/')]
         require(sorted(bundled) == sorted(expected), 'APK Museum file list mismatch')
@@ -40,7 +41,7 @@ def compare_web(book, path):
         key = item['id']
         card = book['cards'][key]
         for field in ['device', 'year', 'maker', 'country', 'specs', 'copy', 'sources',
-                      'citations', 'sourceLabels', 'sections', 'photo']:
+                      'citations', 'sourceLabels', 'sourceTopics', 'sections', 'photo']:
             require(item.get(field) == card.get(field), f'Web mismatch for {key}.{field}')
         expected = [game for game in book['games'] if game['platform'] == number]
         require(item['games'] == expected, 'Game editions mismatch for ' + key)

@@ -487,7 +487,97 @@
             }
           }
         }
-      ]
+      ],
+      "sourceTopics": {
+        "en": [
+          "The judges choose Spout",
+          "Spout’s original instructions",
+          "The contents of the box",
+          "A prototype in use",
+          "Aquaplus describes its plan",
+          "Why four shades",
+          "Free software list",
+          "PC and download editions",
+          "Competition rules"
+        ],
+        "ru": [
+          "Жюри выбирает Spout",
+          "Авторская инструкция к Spout",
+          "Что лежало в коробке",
+          "За игрой на прототипе",
+          "Замысел Aquaplus",
+          "Почему четыре оттенка",
+          "Бесплатные программы",
+          "Версии для ПК и загрузки",
+          "Правила конкурса"
+        ],
+        "es": [
+          "El jurado elige Spout",
+          "Instrucciones originales de Spout",
+          "Qué venía en la caja",
+          "Prueba del prototipo",
+          "El proyecto de Aquaplus",
+          "Por qué cuatro tonos",
+          "Programas gratuitos",
+          "Ediciones de PC y de descarga",
+          "Bases del concurso"
+        ],
+        "pt-BR": [
+          "O júri escolhe Spout",
+          "Manual original de Spout",
+          "O que vinha na caixa",
+          "Teste do protótipo",
+          "A proposta da Aquaplus",
+          "Por que quatro tons",
+          "Programas gratuitos",
+          "Versões para PC e para baixar",
+          "Regras do concurso"
+        ],
+        "fr": [
+          "Le jury choisit Spout",
+          "Notice d’origine de Spout",
+          "Contenu du coffret",
+          "Essai du prototype",
+          "Le projet d’Aquaplus",
+          "Pourquoi quatre tons",
+          "Logiciels gratuits",
+          "Versions PC et à télécharger",
+          "Règlement du concours"
+        ],
+        "de": [
+          "Die Jury wählt Spout",
+          "Originalanleitung zu Spout",
+          "Inhalt der Schachtel",
+          "Der Prototyp im Test",
+          "Der Plan von Aquaplus",
+          "Warum vier Graustufen",
+          "Kostenlose Programme",
+          "PC- und Downloadfassung",
+          "Wettbewerbsregeln"
+        ],
+        "ja": [
+          "審査員が選んだSpout",
+          "Spoutの作者による説明書",
+          "同梱品一覧",
+          "試作機で遊ぶ",
+          "アクアプラスの構想",
+          "4階調を選んだ理由",
+          "無償配布ソフト",
+          "PC版とダウンロード版",
+          "募集要項"
+        ],
+        "zh-CN": [
+          "评委选中 Spout",
+          "Spout 原版说明",
+          "包装清单",
+          "试玩原型机",
+          "Aquaplus 的设计构想",
+          "为何采用四级灰度",
+          "免费软件目录",
+          "电脑版与下载版",
+          "比赛规则"
+        ]
+      }
     },
     {
       "id": "gp32",

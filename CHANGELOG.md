@@ -20,8 +20,11 @@ exhibits and tour 07 have new text in eight languages. The Android reader
 continues below each revised label, with chapter sources, offline addresses
 and a correction form. The exporter now resolves references per stop. A private build
 at 66ff6d3f matched all 100 exported files, including unchanged records.
-Five offline checks passed in the API 30 emulator. Follow-up work adds
-a rendered-frame check and cross-product comparison.
+Five offline checks passed in the API 30 emulator. At 3653eccc the emulator
+journey reached the NEC sources, returned to the stop and advanced to the
+game prompt in eight languages. All 101 Museum assets matched. The source
+now includes local-language subject lines for references and the first
+Arabic and Hebrew web texts. These checks do not cover the production site.
 
 ## 2026-12-19 — Save controls from the editor
 
