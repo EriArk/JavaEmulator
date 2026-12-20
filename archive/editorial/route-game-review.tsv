@@ -1,0 +1,82 @@
+record	reviewed	comparisons	edits	changed
+netpress.sudoku-j2me	en ru es pt-BR fr de ja zh-CN ar he	Checked Nokia 3310 3G, cursor, digit, centre key and second confirmation on editable cells in Pen mode.	10	en ru es pt-BR fr de ja zh-CN ar he
+abyssme.pocket-lights	en ru es pt-BR fr de ja zh-CN ar he	Checked the 4 × 4 board and three lights at a corner vs five inside, including the chosen light.	0	-
+beepydev.donut-clicker	en ru es pt-BR fr de ja zh-CN ar he	Checked BeepyDev 2.5 shop entry with Right, B per press and A automatic counter on return.	1	ru
+agneay.retro-snake	en ru es pt-BR fr de ja zh-CN ar he	Checked opposite edge in Wrap, 2/4/6/8 direction keys and the first timed star after five apples.	0	-
+agneay.lost-keep	en ru es pt-BR fr de ja zh-CN ar he	Checked statue, missing gem, kitchen clue, hungry dog and 2/8 menu with 5 to act in game 047.	0	-
+abyssme.beacon-run	en ru es pt-BR fr de ja zh-CN ar he	Checked Beacon Run in ten languages against the middle start, 5 then 4 for the first opening on the left, steering with 4 and 6 and the subsequent lane changes.	4	es pt-BR fr de
+tinycircuits.annelid	en ru es pt-BR fr de ja zh-CN ar he	Checked ten Tiny Annelid entries for Mason Watmough, the Thumby tutorial context, D-pad movement, growth after each bite and 18 by 10 cells calculated from 72 by 40 pixels and four-pixel squares.	0	-
+abyssme.sky-drop	en ru es pt-BR fr de ja zh-CN ar he	Checked SkyDrop in ten languages. A starts, left and right move the basket, stars are caught, hollow squares avoided, and either successful decision scores a single point.	0	-
+abyssme.step-tower	en ru es pt-BR fr de ja zh-CN ar he	Checked StepTower across ten languages. A drops the moving block, the overhang disappears and only the overlap remains as a base for the next floor. None suggests an eight-floor limit.	0	-
+abyssme.lamp-grid	en ru es pt-BR fr de ja zh-CN ar he	Checked LampGrid in ten languages. The two moves apply to the first board. A affects the selected cell and its immediate orthogonal neighbours, B resets a puzzle in progress.	1	es
+abyssme.moon-vault	en ru es pt-BR fr de ja zh-CN ar he	Checked ten MoonVault entries against the source. A starts then jumps from ground level. Speed depends on score > 5, incremented at x < -6 when an obstacle leaves the screen, regardless of how often the runner jumps. The Chinese heading already counts obstacles.	9	en ru es pt-BR fr de ja ar he
+abyssme.prism-pass	en ru es pt-BR fr de ja zh-CN ar he	Verified ten PrismPass texts for the first gap at starting height, A to start, Up and Down for the following gates, double movement after seven and constant gap height.	0	-
+abyssme.petal-pairs	en ru es pt-BR fr de ja zh-CN ar he	Verified all ten PetalPairs texts for six pairs, the dark marks as a second cue and revealing with A. Source checks any new key press to hide a mismatch, including another press of A.	1	pt-BR
+abyssme.tide-lock	en ru es pt-BR fr de ja zh-CN ar he	Checked TideLock in ten languages and the depth update. The Lua program uses change in crank position to raise or lower the anchor. A starts, and each new gap has a different height.	2	en zh-CN
+abyssme.sun-dial	en ru es pt-BR fr de ja zh-CN ar he	Checked all ten SunDial entries. The crank rotates the hand, A checks it. The first mark accepts 14 degrees either side of the target and the third accepts 6 degrees either side. All distinguish these values from total arc width.	0	-
+makerclass.picoracer	en ru es pt-BR fr de ja zh-CN ar he	Checked the red car, four ghosts by lap five, B to accelerate and A to brake and reverse.	0	-
+makerclass.picowing	en ru es pt-BR fr de ja zh-CN ar he	Checked short bursts on A, heat lockout, lost streak after an escape and B for bombs.	0	-
+microsoft.memory	en ru es pt-BR fr de ja zh-CN ar he	Compared cursor, A and one-symbol growth with static main.ts. The first three random draws can repeat.	1	ja
+microsoft.space-destroyer	en ru es pt-BR fr de ja zh-CN ar he	Checked half-second asteroid spawns, A shooting up, three lives and collision-only penalty.	0	-
+abyssme.dock-push	en ru es pt-BR fr de ja zh-CN ar he	Checked target colour, turning by walking around the crate, B resetting a dock and A advancing after delivery.	0	-
+abyssme.switch-rail	en ru es pt-BR fr de ja zh-CN ar he	Checked three tracks, A to start in the middle, single-press switches and speed after eight barriers.	0	-
+abyssme.bat-bay	en ru es pt-BR fr de ja zh-CN ar he	Checked A serve, the two horizontal paddle halves and the successful-return count.	0	-
+abyssme.gem-trail	en ru es pt-BR fr de ja zh-CN ar he	Checked two gems per row, twelve total, A for restart and the penalty for any revisit.	0	-
+abyssme.ink-tide	en ru es pt-BR fr de ja zh-CN ar he	Checked 64 squares, top-left start, colour selection, A and edge adjacency.	0	-
+abyssme.orbit-stop	en ru es pt-BR fr de ja zh-CN ar he	Checked three green squares, the direction reversal on A hits and twice the speed after five hits.	0	-
+pypewpew.pew-frog	en ru es pt-BR fr de ja zh-CN ar he	Checked one hop per press with release, eight rows and both middle rows safe.	0	-
+pypewpew.pew-snake	en ru es pt-BR fr de ja zh-CN ar he	Checked four steps to the first apple, the wrapped edges and acceleration on each apple.	0	-
+abyssme.coral-shift	en ru es pt-BR fr de ja zh-CN ar he	Checked simultaneous A and directional input, cyclic shifts and four single-colour rows.	1	ar
+abyssme.firefly	en ru es pt-BR fr de ja zh-CN ar he	Checked arrow steering, A dashing upward, blue after the dash and mint green when ready.	2	es fr
+abyssme.cloud-sort	en ru es pt-BR fr de ja zh-CN ar he	Checked the nine clouds, two empty columns, matching top colour, taps and the capacity of three.	0	-
+abyssme.harbour-hop	en ru es pt-BR fr de ja zh-CN ar he	edition-30 · Middle row reverses, tap to advance or tap boat to wait a turn.	0	-
+abyssme.bloom-loop	en ru es pt-BR fr de ja zh-CN ar he	edition-31 · A 5 × 5 row and column have nine unique squares, crossing toggles once and three taps suffice.	2	fr ar
+abyssme.ice-rink	en ru es pt-BR fr de ja zh-CN ar he	edition-32 · Lower-left start, slide upward, three flags, reset by tapping the ring.	1	ja
+abyssme.night-vault	en ru es pt-BR fr de ja zh-CN ar he	edition-33 · Upper right OUT, three keys and guard unsafe on both old and next squares.	0	-
+abyssme.pixel-weave	en ru es pt-BR fr de ja zh-CN ar he	edition-34 · Top left, 25 distinct squares, orthogonal taps and gold tip to undo.	1	en
+tizenteam.tizen-2048	en ru es pt-BR fr de ja zh-CN ar he	edition-35 · 2, 2, 4 merges once per swipe. Two adjacent fours result and another move makes eight.	2	pt-BR fr
+abyssme.comet-line	en ru es pt-BR fr de ja zh-CN ar he	edition-36 · Older comet lies lower and is found first, one tap per target and 25 hits before the bottom row.	0	-
+abyssme.mole-pop	en ru es pt-BR fr de ja zh-CN ar he	edition-37 · Right then OK, cursor movement separate from twelve attempts, misses included.	0	-
+abyssme.three-marks	en ru es pt-BR fr de ja zh-CN ar he	edition-38 · Crosses, diagonal wins, immediate phone win takes precedence over blocking a line.	0	-
+abyssme.star-lift	en ru es pt-BR fr de ja zh-CN ar he	edition-39 · Two gaps in rightmost lanes, wraparound, OK climb and level 20 orbit.	0	-
+abyssme.pulse-ring	en ru es pt-BR fr de ja zh-CN ar he	edition-40 · Green target, reset to twelve on hit, shorter interval, ten hits and three misses.	0	-
+abyssme.flag-drop	en ru es pt-BR fr de ja zh-CN ar he	edition-41 · Arrow columns, OK drops, centre reply to edge, four including diagonals.	1	de
+abyssme.tile-twins	en ru es pt-BR fr de ja zh-CN ar he	edition-42 · Four colours times two fills, eight pairs, arrows and OK.	0	-
+abyssme.brick-bend	en ru es pt-BR fr de ja zh-CN ar he	edition-43 · Three preview dots, Up to switch diagonal, OK to shoot, wall bounces and 35 bricks.	0	-
+abyssme.ruby-rush	en ru es pt-BR fr de ja zh-CN ar he	edition-44 · Six rubies singly, blue pursuer on even turns with horizontal priority.	0	-
+tour-01	en ru es pt-BR fr de ja zh-CN ar he	Checked narrow paddle behavior, Izushi’s timing, Block Maze, single-device Brick Blaster, the 30-stage exception and b360’s curved rebound.	0	-
+tour-02	en ru es pt-BR fr de ja zh-CN ar he	Compared Junior’s JUMP, each Batman, the 10 × 20 grid, Tamagotchi icons and Bowling’s BOWL, GO and XX on the 16 × 16 panel.	0	-
+tour-03	en ru es pt-BR fr de ja zh-CN ar he	Checked 6110 infrared distance, three taps per poll, T610 options, 2001 G-MODE network play vs one KTF handset, SX1 camera and two pucks.	0	-
+tour-04	en ru es pt-BR fr de ja zh-CN ar he	Compared Atari+A and tone dialling, four OPL initials, the $100 fax modem, two-second card transfer, 2,416 points in third and the shared Nokia log.	0	-
+tour-05	en ru es pt-BR fr de ja zh-CN ar he	tour-05 · Nokia prompts, third drum menu item, Storm2 tilt/tap/swipe and 2D vs 3D prices, 5800 then KaiOS.	0	-
+tour-06	en ru es pt-BR fr de ja zh-CN ar he	Checked three launches vs two weeks, PRC and HotSync, Fun Pack promise, App World SMS and purchase transfer, clock pause and Palm Pre card gestures.	0	-
+tour-07	en ru es pt-BR fr de ja zh-CN ar he	Compared the original RU example, 300 yen subscription, ninth picture, data costs, invitation history, USB vs .ipk and direct address.	3	es de
+tour-08	en ru es pt-BR fr de ja zh-CN ar he	tour-08 · KTF charge, Push Stone stages 2 and 6, 35,000 vs 18,000 won, annual GP2X estimate, trial vs purchase rewards.	2	ru es
+tour-09	en ru es pt-BR fr de ja zh-CN ar he	Checked solo Happy Dou Di Zhu, the four SnowFish bids vs Coolbar’s proposal, two dictionary heroes, Dingoo writer and two radios vs two wired pads.	0	-
+tour-10	en ru es pt-BR fr de ja zh-CN ar he	tour-10 · Series 3 AA pair, Mophun approval, hypothetical recall, JBenchmark 89 vs 292, Menu hold and EPOC.	0	-
+tour-11	en ru es pt-BR fr de ja zh-CN ar he	tour-11 · Newton and Palm prices, both approvals, 2 × $2.49 vs 3 × $2.49, Zodiac controls, 12 Ferraris.	1	ja
+tour-12	en ru es pt-BR fr de ja zh-CN ar he	Checked the summer order total, CB035, 1991 currency and pack-in differences, MRP billing, three trials for manufacturers and ten Zeebo credits per peso.	0	-
+tour-13	en ru es pt-BR fr de ja zh-CN ar he	Checked Smith’s phone sequence, 176 × 208 screen, QD card swap, Bluetooth 6310i and Dredge’s double tap vs three iPhone controls.	2	ru de
+tour-14	en ru es pt-BR fr de ja zh-CN ar he	Compared the £10 difference, 16 rows, 32/36/40 contacts, B functions, 15 × 48 × 32 pixels and 1984 vs 1989.	0	-
+tour-15	en ru es pt-BR fr de ja zh-CN ar he	Checked F for Frankie, D and CHECK, one save, Zodiac launcher buttons, the unavailable CES multiplayer feature and N-Gage’s 25 numbers and 1.5 s delay.	0	-
+tour-16	en ru es pt-BR fr de ja zh-CN ar he	tour-16 · Pre feedback, tablet days vs 1,280-pixel mobile assets, 25-pixel reference, first launch offline and shared Gamerscore.	0	-
+tour-17	en ru es pt-BR fr de ja zh-CN ar he	tour-17 · XUMP3D cube colours, 48 and 32 levels, 0.90 vs 1.00, OpenDingux 1.01 and SL-C700 SDL repair.	0	-
+tour-18	en ru es pt-BR fr de ja zh-CN ar he	tour-18 · Supported radio stations, album covers, Shaker vs Shower, simultaneous tracks, Phase Music and reverse crank.	1	zh-CN
+tour-19	en ru es pt-BR fr de ja zh-CN ar he	Checked 22 obstacles, 48 × 32, three light states, half-second food changes, six poses at 12-frame intervals and Pope’s scanned features.	1	he
+tour-20	en ru es pt-BR fr de ja zh-CN ar he	Compared the 4971 ROM counts, JAR vs extracted bytes, Psion saves, 160,500-byte screen graphic, 48-byte image saving and October diary.	0	-
+tour-21	en ru es pt-BR fr de ja zh-CN ar he	tour-21 · Rally vs Rally Pro Contest, JSR 184 size, Ridge Racer editions, hold 7 and tap vs hold 9, 110 courses.	1	ru
+tour-22	en ru es pt-BR fr de ja zh-CN ar he	Checked MIDP 2 by contrast with N-Gage 2, 1 and 3 turns, Esc ending a turn, Newton showerhead, Space Trader Int. and Playdate half/full turns.	2	ru es
+tour-23	en ru es pt-BR fr de ja zh-CN ar he	Compared TIME on the reissue, umpire speech, optional coin cue, T610 MIDI ringtone, K-Rally 4/up/down and 5000 vs 6000 for C6.	10	en ru es pt-BR fr de ja zh-CN ar he
+tour-24	en ru es pt-BR fr de ja zh-CN ar he	Checked T720 and T720i listings, 30 yen for a month, 650 KB vs 2.8 and 178 MB, the two demos and Xump 1.00 directories.	1	fr
+tour-25	en ru es pt-BR fr de ja zh-CN ar he	tour-25 · 284 KB monochrome, 75 roubles before VAT, 20 × 20 vs two per day, KTF fees, GPMM folder and USB.	0	-
+tour-26	en ru es pt-BR fr de ja zh-CN ar he	tour-26 · Palm III distance, Cybiko sender vs recipient, miniTruco modes, SSX local vs Arena, six tracks and export scope.	2	ja zh-CN
+tour-27	en ru es pt-BR fr de ja zh-CN ar he	Compared 3650 star key and four teachers, N900i vs P900i games, the two dictionaries, two removed bonus levels and ten days of TibiaME battles.	2	en zh-CN
+tour-28	en ru es pt-BR fr de ja zh-CN ar he	Checked two five-minute waits, Continue plus a key, Vexed’s 15 moves, 480/800 = 0.6 s and a one-minute Touch Egg round during the first wait.	10	en ru es pt-BR fr de ja zh-CN ar he
+tour-29	en ru es pt-BR fr de ja zh-CN ar he	Compared both diarists, four hearts and four feedings, JR-55 pp. 6–7 highest score and five-minute clock, two Java speeds and Mimitchi at five.	1	fr
+tour-30	en ru es pt-BR fr de ja zh-CN ar he	tour-30 · Switch before i-mode sites closed, Korean 25/100 trial, forum 0.9 vs release 1.0, Ruffle vs HTML5.	1	en
+tour-31	en ru es pt-BR fr de ja zh-CN ar he	Verified PxlOn row 7 columns 12 and 13, nine keys and 20−3, 60 puzzles, 30×17 positions, CAT scores 5/8/10 and A plus two directions.	0	-
+tour-32	en ru es pt-BR fr de ja zh-CN ar he	Compared 160 × 80, 22 years vs ten minutes, June 2004 tools timeline, Lava 20k certification vs 20/8 KB runtime memory and Raymond’s NC2600C.	10	en ru es pt-BR fr de ja zh-CN ar he
+tour-33	en ru es pt-BR fr de ja zh-CN ar he	Checked the two fifteens, ENTER count, twelve levels, sail shapes, pizza scoring at step 11 and the 2 × 2 ball spanning columns 6–7.	0	-
+tour-34	en ru es pt-BR fr de ja zh-CN ar he	Checked 84 × 48, B to float, 15 sticks and the 12/8/4/0 strategy, eight-button layout and BOOTSEL vs X while powering up.	0	-
+tour-35	en ru es pt-BR fr de ja zh-CN ar he	tour-35 · Idle demo, 72 vs 16, A/B in 224 × 216 world, world 99, doubled traffic speed and overheat gauge.	1	en
+tour-36	en ru es pt-BR fr de ja zh-CN ar he	Checked seventh crash, Cybiko recipient-only space warning, N95 keys, reversed footsteps, wrapping hints, shooting and StepTower overlap.	0	-

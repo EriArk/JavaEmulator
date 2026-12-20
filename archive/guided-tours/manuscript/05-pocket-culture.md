@@ -105,7 +105,7 @@ Back to The Elder Scrolls Travels, this time on the N-Gage. Greg Gorden designed
 
 ### 6. symbian — Загляните через десять лет / Come back in ten years
 Сетевую игру TibiaME в компании CipSoft начали разрабатывать на телефонах с Java и чёрно-белым экраном. А 12 мая 2003 года она вышла на телефонах с Symbian. Игроки могли вместе исследовать острова. К десятилетию игры CipSoft объявила о десяти днях боёв с боссами. Чудовищам обещали дать имена сотрудников компании.
-CipSoft began work on the online adventure TibiaME on Java phones with black-and-white screens. It went live on 12 May 2003 on Symbian phones. Players could explore islands together. By the tenth birthday the people behind the game had found a way to join them. CipSoft announced ten days of boss battles with monsters named after its staff.
+CipSoft began work on the online adventure TibiaME on Java phones with black-and-white screens. It went live on 12 May 2003 on Symbian phones. Players could explore islands together. For the game’s tenth birthday, CipSoft announced ten days of boss battles with monsters named after its staff.
 **Evidence:** tour-27:7 tour-27:8
 
 ## 28 — Всего пять минут / Just five minutes
@@ -140,8 +140,8 @@ Imagine stepping away from a puzzle and coming back to a rooftop at a run. Desig
 **Evidence:** adobe-flash:1
 
 ### 6. playdate — Ещё одно яйцо / One more egg
-Осталась минута. Ровно столько отвела на игру Джоэлл Тиндалл, автор Touch Egg для Playdate. Нужно дотронуться до яйца. Крутите ручку, чтобы подвести к нему палец. Вовремя замрите, а то вас заметит Яичный человек. Он видит движение. Помните нашего тамагочи? Пока вы играли, из пяти минут ожидания прошла всего одна.
-We’ve got a minute left. That’s the entire time limit in Joelle Tindall’s Touch Egg for Playdate. Your job is to touch an egg. Turn the crank to reach for it. The Egg Man can spot movement, so you’ll have to know when to hold still. Think of the little creature we left hatching. One minute down, about four to go.
+Посвятим первую минуту ожидания другому яйцу. Ровно столько отвела на игру Джоэлл Тиндалл, автор Touch Egg для Playdate. Нужно дотронуться до яйца. Крутите ручку, чтобы подвести к нему палец. Вовремя замрите, а то вас заметит Яичный человек. Он видит движение. Помните нашего тамагочи? Пока вы играли, из пяти минут ожидания прошла всего одна.
+Try spending the first minute of the wait on another egg. That’s the entire time limit in Joelle Tindall’s Touch Egg for Playdate. Your job is to touch an egg. Turn the crank to reach for it. The Egg Man can spot movement, so you’ll have to know when to hold still. Think of the little creature we left hatching. One minute down, about four to go.
 **Evidence:** tour-28:3 tamagotchi:10
 
 ## 29 — Карманный питомец / A pocket pet
@@ -189,7 +189,7 @@ Japan’s official i-mode sites closed on 30 November 2021. News of DoCoMo’s p
 
 ### 2. brew — Игра обрывается на 25-м уровне / A game that ends at level 25
 Перед вами копия Bubble Bobble всего с 25 уровнями. Запишете в опись как неполную? Загляните в объявление корейского оператора KTF за июль 2005 года. Для пробной версии сто уровней сократили до 25. За саму игру денег не брали, платили за передачу данных при загрузке. Первыми попробовать её могли владельцы телефонов с BREW. Версию для WIPI обещали к концу месяца.
-Would you mark a copy of Bubble Bobble with only 25 levels as incomplete? Look at the Korean operator KTF’s announcement from July 2005. It had cut a hundred levels down to 25 for a trial. Players could try it at no charge for the game, though they paid for the download traffic. Phones with BREW came first. KTF planned to add WIPI phones later that month.
+Would you mark a copy of Bubble Bobble with only 25 levels as incomplete? Look at the Korean operator KTF’s announcement from July 2005. It had cut a hundred levels down to 25 for a trial. Players could try it at no charge for the game, though they paid for the download traffic. Phones with BREW came first. KTF planned to add WIPI phones at the end of July.
 **Evidence:** tour-30:3 tour-30:4 tour-30:5
 
 ### 3. n-gage — А новый рекорд можно отправить? / Can I post a new score?

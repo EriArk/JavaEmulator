@@ -393,11 +393,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--assets', type=Path, help='Empty Gradle asset destination')
+    parser.add_argument('--readings', type=Path, help='Export the exact individual files for a signed Museum update')
     parser.add_argument('--json', type=Path, help='Lossless website import')
     parser.add_argument('--web', action='store_true', help='Include web-only locales in the JSON export')
     parser.add_argument('--complete', action='store_true', help='Require the full editorial review')
     args = parser.parse_args()
     edition = assemble(args.root, args.complete)
+    if args.readings:
+        args.readings.mkdir(exist_ok=True, parents=True)
+        manifest = material_index(edition)
+        stale = {file.stem for file in args.readings.glob('*.json')} - manifest.keys()
+        require(not stale, f'Unexpected files in the export directory: {sorted(stale)}')
+        for title, doc in readings(edition):
+            key = doc['id']
+            (args.readings / (key + '.json')).write_bytes(download_bytes(doc))
+        print(len(manifest), 'reading files,', sum(row['size'] for row in manifest.values()), 'bytes')
     if args.assets:
         for filename, data in assets(edition, args.root):
             path = args.assets / filename

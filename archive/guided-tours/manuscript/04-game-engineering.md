@@ -92,7 +92,7 @@ For the Japanese J-SH53 edition of Ridge Racer, the developers had to choose bet
 **Evidence:** tour-21:4 tour-21:5
 
 ### 4. n-gage — Обзор на девятке / Nine for a better view
-Подведём Лару Крофт к обрыву в Tomb Raider для N-Gage. Со стандартной раскладкой зажмите семёрку, и Лара шагом дойдёт до самого края, не сорвётся. Остановитесь. Короткое нажатие на девятку поставит камеру у неё за спиной. Так удобнее наметить прыжок. Если удерживать девятку, крестовиной можно осмотреться.
+Подведём Лару Крофт к обрыву в Tomb Raider для N-Gage. При стандартной раскладке ведите Лару вперёд, удерживая семёрку. Она дойдёт до самого края и не сорвётся. Остановитесь. Короткое нажатие на девятку поставит камеру у неё за спиной. Так удобнее наметить прыжок. Если удерживать девятку, крестовиной можно осмотреться.
 Stand Lara Croft near a drop in Tomb Raider for N-Gage. With the original controls, holding 7 lets you walk her right up to the edge without falling. Stop. A tap on 9 puts the camera behind her, handy for lining up a jump. Hold 9 and use the direction pad to look around.
 **Play:** a local original N-Gage 3D title, such as Tomb Raider if the exact edition is available.
 **Evidence:** tour-21:6
@@ -133,7 +133,7 @@ Pieter Spronck heard from Palm players who tapped so fast in Space Trader that t
 **Evidence:** palm-os:9 palm-os:10
 
 ### 5. n-gage — Снова двойка / Back to the 2
-В Tony Hawk’s Pro Skater на первой N-Gage двойка отправляет скейт в скольжение. Чтобы удержать равновесие на перилах, нажимайте на крестовине влево или вправо. А для поворота в воздухе потянитесь к единице или тройке. Если пальцы путаются, в настройках можно назначить трюкам удобные вам клавиши.
+В Tony Hawk’s Pro Skater на первой N-Gage двойка включает скольжение на подвесках или на самой доске. Чтобы удержать равновесие на перилах, нажимайте на крестовине влево или вправо. А для поворота в воздухе потянитесь к единице или тройке. Если пальцы путаются, в настройках можно назначить трюкам удобные вам клавиши.
 In Tony Hawk’s Pro Skater on the original N-Gage, 2 puts your skateboard into a grind or a slide. Left and right on the direction pad keep you balanced on the rail. For a turn in the air, reach for 1 or 3. Fingers keep getting tangled? You could assign your own keys to the tricks.
 **Evidence:** n-gage:1
 
@@ -163,8 +163,8 @@ Sometimes the programmer chose silence for you. In 2003 Mika Tammenkoski showed 
 **Evidence:** java-me:8
 
 ### 4. mophun — Кто выбрал мелодию? / Who chose the tune?
-На Sony Ericsson T610 шли игры и для Java, и для Mophun. В Mophun программист мог узнать, что умеет телефон, и воспроизвести звук. А у владельца T610 была своя маленькая студия. В программе Music DJ можно было собрать из коротких музыкальных фрагментов файл MIDI. И услышать своё сочинение, когда кто-нибудь позвонит.
-Sony Ericsson’s T610 ran both Java and Mophun games. Mophun gave programmers a way to play sounds and ask what the phone could do. You had a little music studio of your own on the T610. Open Music DJ and piece together short passages to make a MIDI file. You could hear your work the next time someone called.
+На Sony Ericsson T610 шли игры и для Java, и для Mophun. В Mophun программист мог узнать, что умеет телефон, и воспроизвести звук. А у владельца T610 была своя маленькая студия. В программе Music DJ можно было собрать из коротких музыкальных фрагментов файл MIDI. Поставьте его на звонок, и при следующем вызове услышите своё сочинение.
+Sony Ericsson’s T610 ran both Java and Mophun games. Mophun gave programmers a way to play sounds and ask what the phone could do. You had a little music studio of your own on the T610. Open Music DJ and piece together short passages to make a MIDI file. Set it as your ringtone and you could hear your work on the next call.
 **Evidence:** mophun:3 mophun:7
 
 ### 5. symbian — На старте слышна Amiga / An Amiga at the races

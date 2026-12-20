@@ -63,8 +63,8 @@ Back at BBK, the adventure Fu Mo Ji came in a GAM file. Even the edition with so
 **Evidence:** bbk:1 bbk:4
 
 ### 5. bbk, wqx — Какой именно словарь? / Which dictionary?
-Даже зная, что на крышке написано Wenquxing, трудно угадать, пойдёт ли игра «Шэньчжоу». Авторы указали в требованиях Lava 20 КБ и назвали модель NC3000. Сверимся с таблицей, которой владельцы словарей поделились на форуме в 2005 году. На NC3000 программам под LavaX 1.4 было доступно 20 КБ оперативной памяти. На NC1020 — всего восемь.
-Even the name Wenquxing on the lid leaves a question. Would the game Shenzhou run? Its authors specified a Lava rating of 20 KB and listed the NC3000. A table shared by users in 2005 gives games running under LavaX 1.4 on that model 20 KB of working memory. On the NC1020 the figure drops to eight.
+Даже зная, что на крышке написано Wenquxing, трудно угадать, пойдёт ли игра «Шэньчжоу». Авторы требовали сертификат Lava 20k и назвали модель NC3000. Сверимся с таблицей, которой владельцы словарей поделились на форуме в 2005 году. На NC3000 программам под LavaX 1.4 было доступно 20 КБ оперативной памяти. На NC1020 — всего восемь.
+Even the name Wenquxing on the lid leaves a question. Would the game Shenzhou run? Its authors specified Lava 20k certification and listed the NC3000. A table shared by users in 2005 gives games running under LavaX 1.4 on that model 20 KB of working memory. On the NC1020 the figure drops to eight.
 **Exhibit note:** do not link an unresolved LavaX ID until the actual archive record and representative hardware are verified; the BBK and WQX links are valid contextual exhibits.
 **Evidence:** lavax:8 lavax:1
 
@@ -176,7 +176,7 @@ In Frog, Radomir Dopieralski found room for two crossings on the PewPew’s eigh
 
 ### 6. arduboy — Послушайте мотор / Listen to the engine
 Вернёмся к гонке, которую мы видели у входа. Её ранняя версия Radical Racing: Rivalry вышла на чёрно-белой Arduboy. Как понять, когда пора переключать передачу? Обороты на слух не определишь. Чтобы сэкономить память, NK0d3R обошёлся без звука. Следите за шкалой перегрева. Когда она заполнится, мотор взорвётся.
-Back to the race we saw at the door. Its earlier version, Radical Racing: Rivalry, ran on the monochrome Arduboy. How do you know when to change up? You can’t hear the revs. NK0d3R deliberately saved space by leaving out the sound. Watch the warning gauge. Let it fill and the engine blows.
+Back to the race we saw at the door. Its earlier version, Radical Racing: Rivalry, ran on the monochrome Arduboy. How do you know when to change up? You can’t hear the revs. NK0d3R deliberately saved space by leaving out the sound. Watch the overheating gauge. Let it fill and the engine blows.
 **Evidence:** tour-35:5 tiny-arcade:12 arduboy:8
 
 ## 36 — Правила меняются / The rules keep changing

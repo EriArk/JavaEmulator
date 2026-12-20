@@ -241,3 +241,7 @@ Checked twelve more histories in ten languages. Separate the three difficulty se
 ## 2026-12-20 · 13:37 UTC · Ninety exhibits through the translation check
 
 Applied the final 24 comparison reports. Checked 10 and 50 KB for the N503i, the two cameras’ settings for EZplus, early Z6 timing, 271 orders versus 400 units for Thumby Color and 200 versus 240 lines on PicoPad. The ledger records what each comparison covered. Corrected the Q-JAM summary in this journal.
+
+## 2026-12-20 · 13:40 UTC · A route back to the same stop
+
+Checked the 36 routes and 45 editions against their evidence in [the comparison log](route-game-review.tsv). Corrected the July wording for KTF, obstacle count in MoonVault and relative crank movement in TideLock. Exported 127 reading files (4,370,217 bytes) for the catalogue before pinning their download URLs. The new game copy is still staged for signing. No public APK release.

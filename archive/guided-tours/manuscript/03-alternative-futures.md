@@ -22,7 +22,7 @@ In April 2004 Nokia promised just that, a single press to start playing on the N
 **Evidence:** n-gage:11 n-gage:12 n-gage:4
 
 ### 4. n-gage — Опять шестой / Sixth again
-В апреле 2008 года под именем N-Gage уже работал сервис загрузки игр для телефонов, в том числе N81 и N95. В гонке Asphalt 3 обозреватель Pocket Gamer Стюарт Дредж раз за разом приходил шестым. Потом разобрался, как заработать ускорение за занос. Если держите телефон горизонтально и обходитесь без цифровых клавиш, на входе в поворот дважды нажмите влево или вправо.
+В апреле 2008 года под именем N-Gage уже работал сервис загрузки игр для телефонов, в том числе N81 и N95. В гонке Asphalt 3 обозреватель Pocket Gamer Стюарт Дредж раз за разом приходил шестым. Потом разобрался, как пополнять запас нитро в заносе. Если держите телефон горизонтально и обходитесь без цифровых клавиш, на входе в поворот дважды нажмите влево или вправо.
 In April 2008 N-Gage was a download service for phones including the N81 and N95. In Asphalt 3, Pocket Gamer’s Stuart Dredge kept coming sixth. Then he worked out how to drift for more nitro. With the screen sideways and the number keys out of play, tap left or right twice as you enter a bend.
 **Play:** a matching local N-Gage 2.0 title; compare it with the earlier cartridge-era game. Keep the generations distinct.
 **Evidence:** n-gage:7 tour-13:1

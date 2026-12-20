@@ -1187,7 +1187,7 @@
           "copy": {
             "ru": {
               "title": "Две секунды на ответ",
-              "narration": "На GP2X урок был настоящим. В 2008 году глава GamePark Holdings Ли Бом Хон рассказал, что из пяти тысяч приставок семейства GP2X, которые за год продавали в Корее, большинство шло с программой для заучивания английских слов. Попробуйте угнаться за ней. Две секунды на английское слово, одна на проверку перевода на корейский, и уже пора читать следующее."
+              "narration": "На GP2X урок был настоящим. В 2008 году глава GamePark Holdings Ли Бом Хон рассказал, что из примерно пяти тысяч приставок семейства GP2X, которые ежегодно продавали в Корее, большинство шло с программой для заучивания английских слов. Попробуйте угнаться за ней. Две секунды на английское слово, одна на проверку перевода на корейский, и уже пора читать следующее."
             },
             "en": {
               "title": "Two seconds to remember",
@@ -1934,7 +1934,7 @@
           "copy": {
             "ru": {
               "title": "Опять шестой",
-              "narration": "В апреле 2008 года под именем N-Gage уже работал сервис загрузки игр для телефонов, в том числе N81 и N95. В гонке Asphalt 3 обозреватель Pocket Gamer Стюарт Дредж раз за разом приходил шестым. Потом разобрался, как заработать ускорение за занос. Если держите телефон горизонтально и обходитесь без цифровых клавиш, на входе в поворот дважды нажмите влево или вправо."
+              "narration": "В апреле 2008 года под именем N-Gage уже работал сервис загрузки игр для телефонов, в том числе N81 и N95. В гонке Asphalt 3 обозреватель Pocket Gamer Стюарт Дредж раз за разом приходил шестым. Потом разобрался, как пополнять запас нитро в заносе. Если держите телефон горизонтально и обходитесь без цифровых клавиш, на входе в поворот дважды нажмите влево или вправо."
             },
             "en": {
               "title": "Sixth again",
@@ -3132,7 +3132,7 @@
           "copy": {
             "ru": {
               "title": "Обзор на девятке",
-              "narration": "Подведём Лару Крофт к обрыву в Tomb Raider для N-Gage. Со стандартной раскладкой зажмите семёрку, и Лара шагом дойдёт до самого края, не сорвётся. Остановитесь. Короткое нажатие на девятку поставит камеру у неё за спиной. Так удобнее наметить прыжок. Если удерживать девятку, крестовиной можно осмотреться."
+              "narration": "Подведём Лару Крофт к обрыву в Tomb Raider для N-Gage. При стандартной раскладке ведите Лару вперёд, удерживая семёрку. Она дойдёт до самого края и не сорвётся. Остановитесь. Короткое нажатие на девятку поставит камеру у неё за спиной. Так удобнее наметить прыжок. Если удерживать девятку, крестовиной можно осмотреться."
             },
             "en": {
               "title": "Nine for a better view",
@@ -3301,7 +3301,7 @@
           "copy": {
             "ru": {
               "title": "Снова двойка",
-              "narration": "В Tony Hawk’s Pro Skater на первой N-Gage двойка отправляет скейт в скольжение. Чтобы удержать равновесие на перилах, нажимайте на крестовине влево или вправо. А для поворота в воздухе потянитесь к единице или тройке. Если пальцы путаются, в настройках можно назначить трюкам удобные вам клавиши."
+              "narration": "В Tony Hawk’s Pro Skater на первой N-Gage двойка включает скольжение на подвесках или на самой доске. Чтобы удержать равновесие на перилах, нажимайте на крестовине влево или вправо. А для поворота в воздухе потянитесь к единице или тройке. Если пальцы путаются, в настройках можно назначить трюкам удобные вам клавиши."
             },
             "en": {
               "title": "Back to the 2",
@@ -3424,11 +3424,11 @@
           "copy": {
             "ru": {
               "title": "Кто выбрал мелодию?",
-              "narration": "На Sony Ericsson T610 шли игры и для Java, и для Mophun. В Mophun программист мог узнать, что умеет телефон, и воспроизвести звук. А у владельца T610 была своя маленькая студия. В программе Music DJ можно было собрать из коротких музыкальных фрагментов файл MIDI. И услышать своё сочинение, когда кто-нибудь позвонит."
+              "narration": "На Sony Ericsson T610 шли игры и для Java, и для Mophun. В Mophun программист мог узнать, что умеет телефон, и воспроизвести звук. А у владельца T610 была своя маленькая студия. В программе Music DJ можно было собрать из коротких музыкальных фрагментов файл MIDI. Поставьте его на звонок, и при следующем вызове услышите своё сочинение."
             },
             "en": {
               "title": "Who chose the tune?",
-              "narration": "Sony Ericsson’s T610 ran both Java and Mophun games. Mophun gave programmers a way to play sounds and ask what the phone could do. You had a little music studio of your own on the T610. Open Music DJ and piece together short passages to make a MIDI file. You could hear your work the next time someone called."
+              "narration": "Sony Ericsson’s T610 ran both Java and Mophun games. Mophun gave programmers a way to play sounds and ask what the phone could do. You had a little music studio of your own on the T610. Open Music DJ and piece together short passages to make a MIDI file. Set it as your ringtone and you could hear your work on the next call."
             }
           },
           "playPromptEditorial": [],
@@ -4057,7 +4057,7 @@
             },
             "en": {
               "title": "Come back in ten years",
-              "narration": "CipSoft began work on the online adventure TibiaME on Java phones with black-and-white screens. It went live on 12 May 2003 on Symbian phones. Players could explore islands together. By the tenth birthday the people behind the game had found a way to join them. CipSoft announced ten days of boss battles with monsters named after its staff."
+              "narration": "CipSoft began work on the online adventure TibiaME on Java phones with black-and-white screens. It went live on 12 May 2003 on Symbian phones. Players could explore islands together. For the game’s tenth birthday, CipSoft announced ten days of boss battles with monsters named after its staff."
             }
           },
           "playPromptEditorial": [],
@@ -4198,11 +4198,11 @@
           "copy": {
             "ru": {
               "title": "Ещё одно яйцо",
-              "narration": "Осталась минута. Ровно столько отвела на игру Джоэлл Тиндалл, автор Touch Egg для Playdate. Нужно дотронуться до яйца. Крутите ручку, чтобы подвести к нему палец. Вовремя замрите, а то вас заметит Яичный человек. Он видит движение. Помните нашего тамагочи? Пока вы играли, из пяти минут ожидания прошла всего одна."
+              "narration": "Посвятим первую минуту ожидания другому яйцу. Ровно столько отвела на игру Джоэлл Тиндалл, автор Touch Egg для Playdate. Нужно дотронуться до яйца. Крутите ручку, чтобы подвести к нему палец. Вовремя замрите, а то вас заметит Яичный человек. Он видит движение. Помните нашего тамагочи? Пока вы играли, из пяти минут ожидания прошла всего одна."
             },
             "en": {
               "title": "One more egg",
-              "narration": "We’ve got a minute left. That’s the entire time limit in Joelle Tindall’s Touch Egg for Playdate. Your job is to touch an egg. Turn the crank to reach for it. The Egg Man can spot movement, so you’ll have to know when to hold still. Think of the little creature we left hatching. One minute down, about four to go."
+              "narration": "Try spending the first minute of the wait on another egg. That’s the entire time limit in Joelle Tindall’s Touch Egg for Playdate. Your job is to touch an egg. Turn the crank to reach for it. The Egg Man can spot movement, so you’ll have to know when to hold still. Think of the little creature we left hatching. One minute down, about four to go."
             }
           },
           "playPromptEditorial": [],
@@ -4404,7 +4404,7 @@
             },
             "en": {
               "title": "A game that ends at level 25",
-              "narration": "Would you mark a copy of Bubble Bobble with only 25 levels as incomplete? Look at the Korean operator KTF’s announcement from July 2005. It had cut a hundred levels down to 25 for a trial. Players could try it at no charge for the game, though they paid for the download traffic. Phones with BREW came first. KTF planned to add WIPI phones later that month."
+              "narration": "Would you mark a copy of Bubble Bobble with only 25 levels as incomplete? Look at the Korean operator KTF’s announcement from July 2005. It had cut a hundred levels down to 25 for a trial. Players could try it at no charge for the game, though they paid for the download traffic. Phones with BREW came first. KTF planned to add WIPI phones at the end of July."
             }
           },
           "playPromptEditorial": [],
@@ -4767,11 +4767,11 @@
           "copy": {
             "ru": {
               "title": "Какой именно словарь?",
-              "narration": "Даже зная, что на крышке написано Wenquxing, трудно угадать, пойдёт ли игра «Шэньчжоу». Авторы указали в требованиях Lava 20 КБ и назвали модель NC3000. Сверимся с таблицей, которой владельцы словарей поделились на форуме в 2005 году. На NC3000 программам под LavaX 1.4 было доступно 20 КБ оперативной памяти. На NC1020 — всего восемь."
+              "narration": "Даже зная, что на крышке написано Wenquxing, трудно угадать, пойдёт ли игра «Шэньчжоу». Авторы требовали сертификат Lava 20k и назвали модель NC3000. Сверимся с таблицей, которой владельцы словарей поделились на форуме в 2005 году. На NC3000 программам под LavaX 1.4 было доступно 20 КБ оперативной памяти. На NC1020 — всего восемь."
             },
             "en": {
               "title": "Which dictionary?",
-              "narration": "Even the name Wenquxing on the lid leaves a question. Would the game Shenzhou run? Its authors specified a Lava rating of 20 KB and listed the NC3000. A table shared by users in 2005 gives games running under LavaX 1.4 on that model 20 KB of working memory. On the NC1020 the figure drops to eight."
+              "narration": "Even the name Wenquxing on the lid leaves a question. Would the game Shenzhou run? Its authors specified Lava 20k certification and listed the NC3000. A table shared by users in 2005 gives games running under LavaX 1.4 on that model 20 KB of working memory. On the NC1020 the figure drops to eight."
             }
           },
           "playPromptEditorial": [],
@@ -5236,7 +5236,7 @@
             },
             "en": {
               "title": "Listen to the engine",
-              "narration": "Back to the race we saw at the door. Its earlier version, Radical Racing: Rivalry, ran on the monochrome Arduboy. How do you know when to change up? You can’t hear the revs. NK0d3R deliberately saved space by leaving out the sound. Watch the warning gauge. Let it fill and the engine blows."
+              "narration": "Back to the race we saw at the door. Its earlier version, Radical Racing: Rivalry, ran on the monochrome Arduboy. How do you know when to change up? You can’t hear the revs. NK0d3R deliberately saved space by leaving out the sound. Watch the overheating gauge. Let it fill and the engine blows."
             }
           },
           "playPromptEditorial": [],

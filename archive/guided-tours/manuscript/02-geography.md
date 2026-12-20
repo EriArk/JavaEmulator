@@ -57,7 +57,7 @@ Keep that mop handy. In Team Blaze’s 지피대난투 for the GP32, pupils defe
 **Evidence:** gp32:8
 
 ### 4. gp2x — Две секунды на ответ / Two seconds to remember
-На GP2X урок был настоящим. В 2008 году глава GamePark Holdings Ли Бом Хон рассказал, что из пяти тысяч приставок семейства GP2X, которые за год продавали в Корее, большинство шло с программой для заучивания английских слов. Попробуйте угнаться за ней. Две секунды на английское слово, одна на проверку перевода на корейский, и уже пора читать следующее.
+На GP2X урок был настоящим. В 2008 году глава GamePark Holdings Ли Бом Хон рассказал, что из примерно пяти тысяч приставок семейства GP2X, которые ежегодно продавали в Корее, большинство шло с программой для заучивания английских слов. Попробуйте угнаться за ней. Две секунды на английское слово, одна на проверку перевода на корейский, и уже пора читать следующее.
 On the GP2X the lesson was real. In 2008 GamePark Holdings chief Lee Beom-hong said that most of the roughly 5,000 GP2X units sold each year in Korea came with an English vocabulary program. Try keeping up with its rhythm. Two seconds to read a word in English, one to check its Korean meaning, then on to the next.
 **Play:** Xump for GP2X if the appropriate authorized build is available.
 **Evidence:** gp2x:4 gp2x:8
