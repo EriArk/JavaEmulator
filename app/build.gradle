@@ -104,6 +104,7 @@ android {
         buildConfigField 'boolean', 'BADA_OSP', 'false'
         buildConfigField 'boolean', 'BADA_MARMALADE', 'false'
         buildConfigField 'boolean', 'WP7_PROBE', 'false'
+        buildConfigField 'boolean', 'WP7_PORTABLE', 'false'
         buildConfigField 'boolean', 'SAILFISH_PROBE', 'false'
         buildConfigField 'boolean', 'LINUX_PHONE_PROBE', 'false'
         buildConfigField 'boolean', 'BREW_PROBE', 'false'
@@ -930,6 +931,7 @@ if (findProject(':wp7-probe') != null) {
     dependencies.add('debugImplementation', project(':wp7-probe'))
     android.sourceSets.debug.java.srcDir rootProject.file('engines/winphone/host')
     android.buildTypes.debug.buildConfigField 'boolean', 'WP7_PROBE', 'true'
+    android.buildTypes.debug.buildConfigField 'boolean', 'WP7_PORTABLE', (providers.gradleProperty('wp7Core').orNull == 'portable').toString()
 }
 if (findProject(':gp2x-probe') != null) {
     dependencies.add('debugImplementation', project(':gp2x-probe'))

@@ -16,6 +16,17 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Standalone Windows Phone 7 XNA subset (2026-12-30)
+
+**Local source only.** The [Java player](checks/2026-12-29-wp7-portable.md)
+selects shelf 66 without the private WPR payload. Host tests ran two
+original games. Signal Dock resumed in a new JVM after extracted-backup
+restore and retained later progress on a second restore. The isolated
+APK verifier now checks WP7 and Linux handset class definitions as well
+as native files and credits. The projection is 29 of 31 additional
+shelves. Third-party XAPs, manifest merging, device UI and release
+eligibility are unverified.
+
 ## Standalone GP32 memory access (2026-12-30)
 
 **Local source.** The [Gtris host measurements](checks/2026-12-30-gp32-compatibility.md)

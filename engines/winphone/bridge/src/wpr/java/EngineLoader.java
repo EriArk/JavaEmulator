@@ -2,23 +2,21 @@
 package io.github.eriark.abyssme.wp7;
 
 import android.app.Application;
-
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.pm.ApplicationInfo;
-
-
-
 import dalvik.system.DelegateLastClassLoader;
 import java.io.File;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.util.Enumeration;
+import java.util.concurrent.Callable;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 final class EngineLoader {
+    static final String ENTRY = "io.github.eriark.abyssme.wp7.runtime.Open";
     private static ClassLoader loader;
     private static String activeGame;
 
@@ -28,7 +26,7 @@ final class EngineLoader {
         RuntimeApplication(Context context) { attachBaseContext(context); }
     }
 
-    static synchronized ClassLoader load(Application host, String id) {
+    static synchronized ClassLoader load(Application host, String id, Callable<File> game) {
         if (loader != null) {
             if (!activeGame.equals(id)) throw new IllegalStateException("Close the previous XNA game first");
             return loader;
@@ -40,7 +38,7 @@ final class EngineLoader {
             File cache = new File(cacheRoot, Long.toString(stamp));
             File library = new File(cache, "arm64");
             File apk = new File(cache, "engine.apk");
-            File saved = new File(new Wp7Library().game(host, id).getParentFile(), "saved");
+            File saved = new File(game.call().getParentFile(), "saved");
             Files.createDirectories(saved.toPath());
             if (!apk.isFile()) {
                 File pending = Files.createTempDirectory(cacheRoot.toPath(), "stage-").toFile();
@@ -70,7 +68,6 @@ final class EngineLoader {
                     .invoke(null, new RuntimeApplication(env), info, new String[]{apk.getPath()});
             activeGame = id;
             loader = child;
-            host.registerActivityLifecycleCallbacks(new Wp7Controls());
             return child;
         } catch (Exception e) { throw new IllegalStateException("Cannot start XNA runtime", e); }
     }

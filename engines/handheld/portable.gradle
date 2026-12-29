@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Keep optional replacement checks out of the base, production and legacy builds.
 def enabled = []
-for (name in ['picosystem', 'gameking', 'gp32', 'mre', 'bada', 'gamebuinometa', 'tinyarcade', 'gp2x', 'pocketpc', 'gizmondo', 'zodiac', 'exen', 'zaurus', 'didj']) {
+for (name in ['picosystem', 'gameking', 'gp32', 'mre', 'bada', 'gamebuinometa', 'tinyarcade', 'gp2x', 'pocketpc', 'gizmondo', 'zodiac', 'wp7', 'exen', 'zaurus', 'didj']) {
     if (findProject(":${name}-probe") == null) continue
     def selector = name in ['pocketpc', 'gizmondo'] ? 'winceCore' : name + 'Core'
     def core = providers.gradleProperty(selector).orNull
@@ -24,6 +24,7 @@ if (enabled.any { runners.containsKey(it) }) android.packagingOptions.jniLibs.us
 // These libraries have already been stripped by their NDK build scripts.
 // Preserve the exact bytes inspected before the APK merge.
 enabled.each { name ->
+    if (name == 'wp7') return // Java-only player
     if (runners.containsKey(name)) {
         android.packagingOptions.jniLibs.keepDebugSymbols.add("**/" + runners[name])
         return

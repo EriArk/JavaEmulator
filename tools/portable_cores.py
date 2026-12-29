@@ -15,6 +15,8 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZipFile
 
+import portable_dex
+
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / 'build'
 sys.path[:0] = [str(ROOT / 'engines/boards'), str(ROOT / 'engines')]
@@ -44,7 +46,11 @@ SAMD = {
     'gamebuinometa': 'cc0d683033d00a6ab3aef8c9f1a949d82c784b557c2f6255d5e9fa72a5ac8da9',
     'tinyarcade': '0abfdef06acc24b9c862a3286974d97b05d6bedb4f04b4d5c217851e64cb3d59',
 }
-REPO_ONLY = {*SAMD, 'exen'}
+JAVA_ONLY = {'wp7'}
+WP7_NOTICE = 'assets/licenses/wp7-portable.txt'
+WP7_CREDIT = '0896dc7a8cf1fb690564f25fc332a836d6ba213b84e17caaef250be906585257'
+WP7_ART = '8e6a33f6e27e8fdbfc842fd6088869d10bbaa54c143ff90a3a3c4eb784552e44'
+REPO_ONLY = {*SAMD, *JAVA_ONLY, 'exen'}
 EXEN_ART = '59d314e4ccffe07eecfbade63652199feb99c047f997ed70c636ddc1fd84940c'
 GAMEPARK_ART = {
     'gp2x': '00473e983dc4038f674022823a36613229e7b571a6921c0ba33bbbca67b570b1',
@@ -128,7 +134,7 @@ MAME_ART = '6d8aea3f7f9f7edd7fc228aa4314400a21611d59d1c2b06e145b2b35e6570c81'
 def selections():
     # Native child processes have no JNI symbols. Validate their ELF
     # interpreter, marker, dependencies and notice with the runner gate.
-    return [*JNI, *WINCE, *RUNNERS, *PIE]
+    return [*JNI, *WINCE, *RUNNERS, *PIE, *sorted(JAVA_ONLY)]
 
 
 def stage_name(core):
@@ -136,6 +142,8 @@ def stage_name(core):
 
 
 def library(core):
+    if core in JAVA_ONLY:
+        raise ValueError(f'{core} has no native stage')
     if core in PIE:
         return PIE[core]
     if core in RUNNERS:
@@ -302,6 +310,13 @@ def guest_files(files=None):
 def staged(cores, tool):
     files = {GPL: gpl_text()}
     for core in cores:
+        if core == 'wp7':
+            source = ROOT / 'engines/winphone/bridge/src/portable'
+            assets = read_tree(source / 'assets')
+            if {'assets/' + k: sha256(v).hexdigest() for k, v in assets.items()} != {WP7_NOTICE: WP7_CREDIT}:
+                raise ValueError('WP7 standalone assets or notice mismatch')
+            files[WP7_NOTICE] = assets['licenses/wp7-portable.txt']
+            continue
         root = BUILD / stage_name(core)
         binary = f'{ABI}/{library(core)}'
         folder = root / 'jniLibs'
@@ -437,6 +452,23 @@ def check_wince_resources(archive, cores):
             raise ValueError(f'Unexpected or missing {core} sticker')
 
 
+def check_wp7_resources(archive):
+    art = []
+    for info in archive.infolist():
+        path = info.filename.casefold()
+        leaf = path.rsplit('/', 1)[-1]
+        if leaf.split('.', 1)[0] == 'sticker_wp7':
+            art.append(info)
+        if (path.startswith(('assets/wp7/', 'assets/wpr/', 'assets/licenses/wp7/')) or
+                leaf in ('engine.apk', 'portable-settings.bin', 'assemblies.blob', 'wp7.txt') or
+                leaf.endswith(('.xap', '.dll', '.ccgame')) or
+                leaf.startswith(('libmonodroid', 'libmonosgen', 'libxamarin', 'libwp7', 'libwpr'))):
+            raise ValueError(f'Unexpected WP7 runtime or game {info.filename}')
+    if (len(art) != 1 or not re.fullmatch(r'res/drawable[^/]*/sticker_wp7\.webp', art[0].filename)
+            or sha256(archive.read(art[0])).hexdigest() != WP7_ART):
+        raise ValueError('Missing or changed WP7 device artwork')
+
+
 def check_gamepark_resources(archive, selected):
     artwork = dict(GAMEPARK_ART) if 'gp2x' in selected else {}
     for core in selected:
@@ -526,7 +558,15 @@ def check_apk(path, files, mixed):
         if not mixed:
             check_linux_resources(z, [c for c in RUNNERS if f'lib/{ABI}/{library(c)}' in files])
             check_wince_resources(z, [c for c in WINCE if f'lib/{ABI}/{library(c)}' in files])
-        libraries = {library(core) for core in ([*JNI, *WINCE, *PIE] if mixed else selections())}
+            java_players = [c for c in PHONES if c in handhelds]
+            if WP7_NOTICE in files:
+                check_wp7_resources(z)
+                java_players.append('wp7')
+            elif WP7_NOTICE in entries:
+                raise ValueError('Unexpected WP7 notice')
+            portable_dex.verify(z, java_players)
+        libraries = {library(core) for core in ([*JNI, *WINCE, *PIE] if mixed else selections())
+                     if core not in JAVA_ONLY}
         guest = 'assets/rp2040/guest.rom' in files
         for name in entries:
             if name.endswith('/'):
@@ -547,7 +587,7 @@ def main():
     output = commands.add_parser('export', help='Write a new standalone source ZIP')
     output.add_argument('dest', type=Path)
     output.add_argument('--symbian', type=Path, help='Directory holding locked Dynarmic and Boost ZIPs')
-    check = commands.add_parser('verify', help='Verify an isolated source ZIP or native stage and APK')
+    check = commands.add_parser('verify', help='Verify an isolated source ZIP or selected stages and APK')
     check.add_argument('--sources', type=Path)
     check.add_argument('--staged', action='store_true', help='Verify the builder outputs before assembly')
     check.add_argument('--apk', type=Path, help='Compare an actual APK with the staged files')

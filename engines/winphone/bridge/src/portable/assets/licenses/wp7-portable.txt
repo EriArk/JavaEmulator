@@ -1,0 +1,15 @@
+Windows Phone 7 portable XNA player
+
+Original AbyssME Java player, importer and controls
+SPDX-License-Identifier: GPL-3.0-only
+https://github.com/EriArk/JavaEmulator/tree/main/engines/winphone
+https://www.gnu.org/licenses/gpl-3.0.html
+
+Nokia Lumia 800 shelf illustration
+Adapted from "Nokia Lumia 800 front.jpg" by Petar Milošević
+https://commons.wikimedia.org/wiki/File:Nokia_Lumia_800_front.jpg
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Cropped and converted to WebP for the AbyssME shelf.
+
+Players supply their own games. No Microsoft runtime or game is included.

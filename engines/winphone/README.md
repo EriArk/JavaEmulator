@@ -4,7 +4,24 @@ The private combined build imports managed XNA XAPs from the Windows Phone 7 she
 
 The adapter builds against [MediaExplorer WPR at f3dd506](https://github.com/mediaexplorer74/WPR/tree/f3dd506d2c1242768b0ebe260be8f4a2997206cf). On import it normalizes Windows content paths, provides FNA metadata to Mono.Cecil and publishes the patched tree after all game assemblies are ready. The game process has its own loader for the packaged SDL2 and FFmpeg libraries. Its .NET home sits inside the game's library directory so that isolated storage follows the game through backup. The controller zone editor takes a snapshot of the guest surface. The shared FPS overlay samples FNA buffer presentations.
 
+## Portable debug selection
+
+Use `-Pwp7Probe=true -Pwp7Core=portable` for the independent Java player.
+The [bridge](bridge/build.gradle) selects its own manifest, loader, player
+and [notice](bridge/src/portable/assets/licenses/wp7-portable.txt).
+No staging step or nested APK is required. The existing importer and card
+IDs are shared. Each card keeps its portable settings in
+`portable-settings.bin` alongside `game.xap`. WPR keeps its own storage.
+
+The [interpreter](portable/) supports a small subset of ordinary IL-only
+XNA games. Generated host checks cover a touch puzzle with 2D textures,
+short sound effects and saved progress. No third-party game or Android run
+has been verified for this selection. See the [scope and reproduction
+steps](../../docs/checks/2026-12-29-wp7-portable.md).
+
 ## Private build
+
+With `-Pwp7Probe=true`, the default is still `-Pwp7Core=wpr`.
 
 On the build host, use the .NET 8.0.428 SDK with the Android workload (34.0.43), JDK 17 and Android API 34 with Build Tools 34.0.0. Install the workload with `dotnet workload install android --skip-manifest-update` when preparing the SDK. In the managed build container, run:
 

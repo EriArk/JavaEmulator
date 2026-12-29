@@ -1,12 +1,28 @@
 plugins { id 'com.android.library' }
+def core = providers.gradleProperty('wp7Core').getOrElse('wpr')
+if (!(core in ['wpr', 'portable'])) throw new GradleException('Use wp7Core=wpr or portable')
+def portable = core == 'portable'
+if (portable && (providers.gradleProperty('wp7Probe').orNull != 'true' ||
+        providers.gradleProperty('platformRelease').orNull == 'true' ||
+        providers.gradleProperty('armv7').orNull == 'true'))
+    throw new GradleException('The portable WP7 player requires the ARM64 debug probe')
+
 android {
     namespace 'io.github.eriark.abyssme.wp7.bridge'
     compileSdk 34
     defaultConfig { minSdk 28 }
-    sourceSets.main.assets.srcDir rootProject.file('build/wp7/assets')
+    if (portable) {
+        sourceSets.main.manifest.srcFile 'src/portable/AndroidManifest.xml'
+        sourceSets.main.java.setSrcDirs([file('src/portable/java'), file('../portable')])
+        sourceSets.main.assets.setSrcDirs([file('src/portable/assets')])
+        sourceSets.main.jniLibs.setSrcDirs([])
+    } else {
+        sourceSets.main.java.srcDir 'src/wpr/java'
+        sourceSets.main.assets.srcDir rootProject.file('build/wp7/assets')
+    }
 }
 def stickerDir = layout.buildDirectory.dir('generated/sticker/res')
-def sticker = tasks.register('prepareWp7Sticker', Copy) {
+def sticker = tasks.register('prepareWp7Sticker', Sync) {
     from rootProject.file('design-concepts/platform-stickers/wp7.webp')
     into stickerDir.map { it.dir('drawable-nodpi') }
     rename { 'sticker_' + it }
@@ -15,7 +31,14 @@ android.sourceSets.main.res.srcDir stickerDir
 tasks.named('preBuild').configure {
     dependsOn sticker
     doFirst {
-        if (!rootProject.file('build/wp7/assets/wp7/engine.apk').isFile())
+        if (portable) {
+            def notice = file('src/portable/assets/licenses/wp7-portable.txt')
+            if (fileTree('src/portable/assets').files != ([notice] as Set) ||
+                    notice.bytes.digest('SHA-256') != '0896dc7a8cf1fb690564f25fc332a836d6ba213b84e17caaef250be906585257' ||
+                    rootProject.file('design-concepts/platform-stickers/wp7.webp').bytes.digest('SHA-256') !=
+                            '8e6a33f6e27e8fdbfc842fd6088869d10bbaa54c143ff90a3a3c4eb784552e44')
+                throw new GradleException('Check the WP7 portable notice and Lumia 800 artwork')
+        } else if (!rootProject.file('build/wp7/assets/wp7/engine.apk').isFile())
             throw new GradleException('Stage the aligned WP7 runtime first (engines/winphone/README.md)')
     }
 }

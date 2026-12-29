@@ -42,7 +42,7 @@ public final class Wp7Launch extends Activity {
     private void launch() {
         String id = getIntent().getStringExtra("installed");
         try {
-            startActivity(new Intent().setClassName(this, "io.github.eriark.abyssme.wp7.runtime.Open")
+            startActivity(new Intent().setClassName(this, EngineLoader.ENTRY)
                     .putExtra("packagePath", new Wp7Library().game(this, id).getPath()).putExtra("installed", id));
         } catch (IOException e) { Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show(); }
         finish();

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Standalone Windows Phone 7 XNA subset
+
+- Added an opt-in Java CIL and XNA player for Windows Phone 7 without the private engine APK. [Host tests](docs/checks/2026-12-29-wp7-portable.md) cover generated games, controller mapping, sound, cold resume and restoration over existing progress. The isolated build checks DEX definitions. No release selection change.
+
 ## 2026-12-30 — Standalone GP32 memory access
 
 - Reduced CPU work in GP32 RAM reads and writes without changing the guest clock or save format. [Gtris on Linux](docs/checks/2026-12-30-gp32-compatibility.md) matched the previous frames and audio. The existing black screen after Select is still under investigation.

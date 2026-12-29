@@ -1,0 +1,210 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package io.github.eriark.abyssme.wp7.runtime;
+
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.media.AudioAttributes;
+import android.media.AudioFormat;
+import android.media.AudioTrack;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.util.Log;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.SurfaceHolder;
+import android.view.SurfaceView;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+import java.io.File;
+import java.io.IOException;
+
+/** The existing WP7 host installs its shared controls and FPS overlay over this surface. */
+public final class Player extends Activity implements Xna.Host, SurfaceHolder.Callback {
+    private final HandlerThread thread = new HandlerThread("XNA game");
+    private Handler worker;
+    private Display display;
+    private volatile Xna game;
+    private volatile boolean playing;
+    private boolean resumed, surfaceReady;
+    private long nextTick;
+    private Bitmap bitmap;
+    private AudioTrack sound;
+
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        display = new Display();
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(0xff000000);
+        root.addView(display, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
+        setContentView(root);
+        thread.start();
+        worker = new Handler(thread.getLooper());
+        display.getHolder().addCallback(this);
+        String path = getIntent().getStringExtra("packagePath");
+        String id = getIntent().getStringExtra("installed");
+        worker.post(() -> {
+            try {
+                File file = new File(path);
+                if (id == null || !id.matches("[a-f0-9]{64}") || !file.getName().equals("game.xap") ||
+                        !file.getParentFile().getName().equals(id))
+                    throw new IOException("Choose an installed Windows Phone game");
+                Xna loaded = new Xna(file, this);
+                runOnUiThread(() -> {
+                    if (isDestroyed() || isFinishing()) {
+                        closeGame(loaded);
+                        return;
+                    }
+                    game = loaded;
+                    display.requestLayout();
+                    sync();
+                });
+            } catch (IOException | RuntimeException error) { report(error); }
+        });
+    }
+
+    private final class Display extends SurfaceView {
+        Display() { super(Player.this); }
+
+        @Override protected void onMeasure(int widthSpec, int heightSpec) {
+            Xna current = game;
+            int width = current == null ? 800 : current.screen.width;
+            int height = current == null ? 480 : current.screen.height;
+            Screen.Rect size = Screen.fit(MeasureSpec.getSize(widthSpec), MeasureSpec.getSize(heightSpec), width, height);
+            setMeasuredDimension(size.width, size.height);
+        }
+
+        @Override public boolean onTouchEvent(MotionEvent event) {
+            Xna current = game;
+            if (current == null || !playing) return true;
+            int device = event.getDeviceId(), action = event.getActionMasked();
+            if (action == MotionEvent.ACTION_CANCEL) {
+                current.touches.cancel(device);
+                return true;
+            }
+            for (int i = 0; i < event.getPointerCount(); i++) {
+                int state = Touches.MOVED;
+                if (i == event.getActionIndex()) {
+                    if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN)
+                        state = Touches.PRESSED;
+                    if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP)
+                        state = Touches.RELEASED;
+                }
+                current.touches.event(device, event.getPointerId(i), state,
+                        Screen.coordinate(event.getX(i), getWidth(), current.screen.width),
+                        Screen.coordinate(event.getY(i), getHeight(), current.screen.height));
+            }
+            return true;
+        }
+    }
+
+    private final Runnable loop = new Runnable() {
+        @Override public void run() {
+            Xna current = game;
+            if (!playing || current == null) return;
+            try {
+                current.frame();
+                if (current.exited) {
+                    runOnUiThread(Player.this::finish);
+                    return;
+                }
+                long now = System.nanoTime();
+                nextTick = Math.max(now, nextTick + current.interval * 100L);
+                if (playing) worker.postDelayed(this, (nextTick - now + 999999) / 1000000);
+            } catch (IOException | RuntimeException error) { report(error); }
+        }
+    };
+
+    @Override public boolean present(Screen screen) {
+        if (!playing) return false;
+        if (bitmap == null) bitmap = Bitmap.createBitmap(screen.width, screen.height, Bitmap.Config.ARGB_8888);
+        bitmap.setPixels(screen.pixels, 0, screen.width, 0, 0, screen.width, screen.height);
+        SurfaceHolder holder = display.getHolder();
+        Canvas canvas = holder.lockCanvas();
+        if (canvas == null) return false;
+        try {
+            canvas.drawBitmap(bitmap, null, new Rect(0, 0, canvas.getWidth(), canvas.getHeight()), null);
+        } finally { holder.unlockCanvasAndPost(canvas); }
+        return true;
+    }
+
+    @Override public boolean play(Xap.Sound effect) {
+        if (!playing) return false;
+        releaseSound();
+        try {
+            sound = new AudioTrack.Builder().setAudioAttributes(new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_GAME).build())
+                    .setAudioFormat(new AudioFormat.Builder().setSampleRate(effect.rate)
+                            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                            .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
+                    .setBufferSizeInBytes(effect.samples.length * 2)
+                    .setTransferMode(AudioTrack.MODE_STATIC).build();
+            if (sound.write(effect.samples, 0, effect.samples.length) == effect.samples.length) {
+                sound.play();
+                return true;
+            }
+        } catch (IllegalArgumentException | IllegalStateException error) {
+            Log.w("AbyssXNA", "Cannot play XNA effect", error);
+        }
+        releaseSound();
+        return false;
+    }
+
+    private void releaseSound() {
+        if (sound != null) {
+            sound.release();
+            sound = null;
+        }
+    }
+
+    private void sync() {
+        boolean run = resumed && surfaceReady && hasWindowFocus() && game != null && !isFinishing();
+        if (playing == run) return;
+        playing = run;
+        if (run) {
+            game.resume();
+            worker.post(() -> {
+                worker.removeCallbacks(loop);
+                nextTick = System.nanoTime();
+                loop.run();
+            });
+        } else {
+            worker.removeCallbacks(loop);
+            try { game.pause(); }
+            catch (IOException error) { report(error); }
+            releaseSound();
+        }
+    }
+
+    private void report(Exception error) {
+        Log.e("AbyssXNA", "Cannot run portable XNA game", error);
+        runOnUiThread(() -> {
+            if (isDestroyed() || isFinishing()) return;
+            String message = error instanceof IOException || error instanceof IllegalArgumentException ?
+                    error.getMessage() : null;
+            Toast.makeText(this, message != null ? message : "Unsupported Windows Phone game", Toast.LENGTH_LONG).show();
+            finish();
+        });
+    }
+
+    @Override public void surfaceCreated(SurfaceHolder holder) { surfaceReady = true; sync(); }
+    @Override public void surfaceDestroyed(SurfaceHolder holder) { surfaceReady = false; sync(); }
+    @Override public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {}
+    @Override public void onWindowFocusChanged(boolean focus) { super.onWindowFocusChanged(focus); sync(); }
+    @Override protected void onResume() { super.onResume(); resumed = true; sync(); }
+    @Override protected void onPause() { resumed = false; sync(); super.onPause(); }
+
+    private void closeGame(Xna current) {
+        try { current.close(); }
+        catch (IOException error) { Log.e("AbyssXNA", "Cannot close XNA game", error); }
+    }
+
+    @Override protected void onDestroy() {
+        thread.quitSafely();
+        if (game != null) closeGame(game);
+        releaseSound();
+        super.onDestroy();
+    }
+}

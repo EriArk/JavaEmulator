@@ -13,6 +13,7 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 import portable_cores as cores
+import portable_dex
 import kit
 import runtime
 
@@ -26,6 +27,36 @@ def elf(core):
     header[:6] = b'\x7fELF\x02\x01'
     struct.pack_into('<HH', header, 16, 3, 183)
     return bytes(header) + core.encode()
+
+
+def dex(names, references=()):
+    """Small DEX table fixture for the class reader, no executable code."""
+    count = len(names) + len(references)
+    strings = 112
+    types = strings + count * 4
+    classes = types + count * 4
+    data = bytearray(classes + len(names) * 32)
+    data[:8] = b'dex\n039\x00'
+    struct.pack_into('<IIII', data, 56, count, strings, count, types)
+    struct.pack_into('<II', data, 96, len(names), classes)
+    for i, name in enumerate([*names, *references]):
+        struct.pack_into('<I', data, strings + 4 * i, len(data))
+        struct.pack_into('<I', data, types + 4 * i, i)
+        if i < len(names):
+            struct.pack_into('<I', data, classes + 32 * i, i)
+        desc = b'Lio/github/eriark/abyssme/' + name.encode() + b';'
+        size = len(desc)
+        while size >= 128:
+            data.append(128 | (size & 127))
+            size >>= 7
+        data.append(size)
+        data.extend(desc + b'\0')
+    struct.pack_into('<III', data, 32, len(data), 112, 0x12345678)
+    return bytes(data)
+
+
+def debug_classes(selected):
+    return {'classes.dex': dex(sorted(set().union(*(portable_dex.REQUIRED[name] for name in selected))))}
 
 
 def report(core):
@@ -363,6 +394,57 @@ class PortablePackaging(unittest.TestCase):
         self.assertEqual('false', activity.get(android + 'exported'))
         self.assertTrue(activity.get(android + 'name').endswith('.Gp2xActivity'))
 
+    def test_wp7_is_java_only_and_excludes_old_runtime_and_player_files(self):
+        self.assertEqual(cores.sources(['wp7'], archive={}), {})
+        with self.assertRaises(ValueError):
+            cores.sources(['wp7'], archive={'portable/wp7/engine.apk': b'private'})
+        with self.assertRaisesRegex(ValueError, 'WP7'):
+            with patch.object(cores, 'WP7_CREDIT', 'changed'):
+                cores.staged(['wp7'], None)
+        files = cores.staged(['wp7'], None)
+        self.assertEqual(set(files), {cores.GPL, cores.WP7_NOTICE})
+        sticker = 'res/drawable-nodpi-v4/sticker_wp7.webp'
+        package = {**files, sticker: (cores.ROOT / 'design-concepts/platform-stickers/wp7.webp').read_bytes(),
+                   **debug_classes(['wp7'])}
+        self.merged(package)
+        cores.check_apk(self.app, files, False)
+        for name in (sticker, 'res/drawable/sticker_wp7.png', 'assets/wp7/engine.apk', 'assets/nested/engine.apk',
+                     'assets/wpr/fonts', 'assets/licenses/wp7/credits', 'assets/games/DEMO.XAP', 'assets/Mono.dll',
+                     'lib/arm64-v8a/libmonosgen-2.0.so', 'assets/portable-settings.bin'):
+            self.merged({**package, name: b'unknown'})
+            with self.subTest(item=name), self.assertRaisesRegex(ValueError, 'WP7'):
+                cores.check_apk(self.app, files, False)
+        android = '{http://schemas.android.com/apk/res/android}'
+        base = cores.ROOT / 'engines/winphone/bridge/src/portable'
+        app = ElementTree.parse(base / 'AndroidManifest.xml').find('application')
+        self.assertTrue(app.get(android + 'appComponentFactory').endswith('wp7.EngineFactory'))
+        activities = {a.get(android + 'name'): a for a in app.findall('activity')}
+        player = activities['io.github.eriark.abyssme.wp7.runtime.Player']
+        self.assertEqual(player.get(android + 'process'), ':wp7')
+        self.assertEqual(player.get(android + 'exported'), 'false')
+        self.assertFalse(any(n.endswith('.Open') for n in activities))
+
+    def test_debug_dex_requires_selected_definitions_even_with_references(self):
+        names = sorted(set().union(*portable_dex.REQUIRED.values()))
+        extra = ['unrelated/' + 'LongName' * 20]
+        package = {'classes.dex': dex(names[1:] + extra, [names[0]]), 'classes2.dex': dex(names[:1])}
+        self.merged(package)
+        with ZipFile(self.app) as z:
+            portable_dex.verify(z, portable_dex.REQUIRED)
+            self.assertIn(extra[0], set(portable_dex.definitions(z.read('classes.dex'))))
+            with self.assertRaisesRegex(ValueError, 'unexpected'):
+                portable_dex.verify(z, ['wp7'])
+        for bad in (dex([]), dex(names), dex(names[:1] + ['wp7/EngineLoader$RuntimeApplication']),
+                    dex(names[:1] + ['wp7/runtime/Open']), package['classes2.dex'][:-1], b'not dex'):
+            self.merged({**package, 'classes2.dex': bad})
+            with ZipFile(self.app) as z, self.assertRaisesRegex(ValueError, 'DEX'):
+                portable_dex.verify(z, portable_dex.REQUIRED)
+        for offset in (32, 36, 40, 60, 68, 100, 112, 116, 120):
+            bad = bytearray(package['classes2.dex'])
+            struct.pack_into('<I', bad, offset, 0xffffffff)
+            with self.subTest(offset=offset), self.assertRaisesRegex(ValueError, 'DEX'):
+                list(portable_dex.definitions(bad))
+
     def test_debian_mime_filter_does_not_register_sailfish(self):
         manifest = cores.ROOT / 'engines/gp2x/bridge/src/nokia/AndroidManifest.xml'
         android = '{http://schemas.android.com/apk/res/android}'
@@ -391,7 +473,7 @@ class PortablePackaging(unittest.TestCase):
     def test_independent_phone_artwork_and_no_player_content(self):
         for phones in [('nokia',), ('moto',), tuple(cores.PHONES)]:
             files = cores.staged(['gp2x', *phones], 'test-readelf')
-            package = {**files, **self.gamepark_resources(phones)}
+            package = {**files, **self.gamepark_resources(phones), **debug_classes(phones)}
             self.merged(package)
             cores.check_apk(self.app, files, False)
             for name in (*self.gamepark_resources(cores.PHONES), 'assets/gph.legacy', 'assets/payload.zip',
@@ -428,7 +510,7 @@ class PortablePackaging(unittest.TestCase):
         for profile in ('main', 'portable'):
             credit = (cores.ROOT / 'engines/gameking/bridge/src' / profile / art).read_bytes()
             self.merged({**files, art: credit, **self.handheld_resources(), **self.samd_resources(),
-                         **self.exen_resources(), **self.gamepark_resources(cores.PHONES)})
+                         **self.exen_resources(), **self.gamepark_resources(cores.PHONES), **debug_classes(cores.PHONES)})
             cores.check_apk(self.app, files, True)
             if profile == 'main':
                 with self.assertRaisesRegex(ValueError, 'gameking-art'):
