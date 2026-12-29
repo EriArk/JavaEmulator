@@ -25,13 +25,17 @@ from bada.osp import prepare as hle, sources as dynarmic
 from gameking.portable import prepare as pocket
 from gp2x.portable import prepare as gamepark
 from mre.portable import prepare as mre
+from nokiageos.portable import prepare as geos_inputs
 from kit import GPL, PICOSYSTEM, check_module, check_paths, gpl_text, write_zip
-from runtime import read_tree, validate_sources
+from runtime import validate_sources
 
 linux_sources = import_module('linux-guest-probe.prepare')
 linux_stage = import_module('linux-guest-probe.check')
 RUNNERS = tuple(linux_stage.NOTICE)
-PIE = {'zodiac': 'libzodiac_portable.so'}
+geos_stage = import_module('nokiageos-probe.check')
+ISOLATED = {'nokiageos': geos_stage}
+PIE = {'zodiac': 'libzodiac_portable.so',
+       **{key: Path(module.RUNNER).name for key, module in ISOLATED.items()}}
 ZODIAC_ART = '0b61eaa477bd63847d449131516738ce86009277e4745353963dd69f6da98e8a'
 wince = import_module('wince-portable.build')
 wince_inputs = import_module('wince-portable.wince_sources')
@@ -131,6 +135,19 @@ UNIFONT_TERMS = 'e04c2b7fcb5df795898f64de13396ad69718d9052985171c5be8d41503d8e05
 MAME_ART = '6d8aea3f7f9f7edd7fc228aa4314400a21611d59d1c2b06e145b2b35e6570c81'
 
 
+def read_tree(root):
+    """Copy only regular files. A matching digest cannot authorize a linked source."""
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError(f'Missing or linked input folder {root}')
+    files = {}
+    for path in root.rglob('*'):
+        if path.is_symlink() or not (path.is_dir() or path.is_file()):
+            raise ValueError(f'Linked or special input {path}')
+        if path.is_file():
+            files[path.relative_to(root).as_posix()] = path.read_bytes()
+    return files
+
+
 def selections():
     # Native child processes have no JNI symbols. Validate their ELF
     # interpreter, marker, dependencies and notice with the runner gate.
@@ -167,6 +184,8 @@ def check_source(core, files):
         return
     if core in WINCE:
         expected = wince_inputs.source_hashes(WINCE[core])
+    elif core == 'nokiageos':
+        expected = geos_inputs.manifest()
     elif core in RUNNERS:
         expected = linux_sources.manifest(ROOT / 'engines' / core)[1]
     elif core in REPO_ONLY:
@@ -200,7 +219,7 @@ def sources(cores, archive=None, symbian=None):
             items = {k[len(prefix):]: v for k, v in archive.items() if k.startswith(prefix)}
         elif core in REPO_ONLY:
             items = {}
-        elif core in RUNNERS:
+        elif core in RUNNERS or core in ISOLATED:
             items = read_tree(BUILD / 'portable-upstreams' / core)
         elif core == 'picosystem':
             items = read_tree(BUILD / 'boards/sources/pico')
@@ -322,6 +341,12 @@ def staged(cores, tool):
         folder = root / 'jniLibs'
         if {p.relative_to(folder).as_posix() for p in folder.rglob('*') if p.is_file()} != {binary}:
             raise ValueError(f'Expected only {binary} in {folder}')
+        if core in ISOLATED:
+            verifier = ISOLATED[core]
+            verifier.check(root, readelf(tool))
+            files['lib/' + binary] = (folder / binary).read_bytes()
+            files.update({name: (root / name).read_bytes() for name in verifier.FILES})
+            continue
         if core in RUNNERS:
             linux_stage.check(core, root, readelf(tool))
             files['lib/' + binary] = (folder / binary).read_bytes()
@@ -528,7 +553,7 @@ def check_linux_resources(archive, runners):
 
 
 def check_apk(path, files, mixed):
-    check_paths(path, ('lib/', 'assets/licenses/', 'assets/rp2040/', 'assets/microvision/'))
+    check_paths(path, ('lib/', 'assets/licenses/', 'assets/rp2040/', 'assets/microvision/', 'assets/nokiageos/'))
     with ZipFile(path) as z:
         entries = set(z.namelist())
         for name, data in files.items():
@@ -559,6 +584,11 @@ def check_apk(path, files, mixed):
             check_linux_resources(z, [c for c in RUNNERS if f'lib/{ABI}/{library(c)}' in files])
             check_wince_resources(z, [c for c in WINCE if f'lib/{ABI}/{library(c)}' in files])
             java_players = [c for c in PHONES if c in handhelds]
+            for core, verifier in ISOLATED.items():
+                selected = f'lib/{ABI}/{library(core)}' in files
+                verifier.check_apk(z, selected)
+                if selected:
+                    java_players.append(core)
             if WP7_NOTICE in files:
                 check_wp7_resources(z)
                 java_players.append('wp7')

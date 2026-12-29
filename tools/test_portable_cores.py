@@ -394,6 +394,57 @@ class PortablePackaging(unittest.TestCase):
         self.assertEqual('false', activity.get(android + 'exported'))
         self.assertTrue(activity.get(android + 'name').endswith('.Gp2xActivity'))
 
+    def test_communicator_sources_and_independent_stage(self):
+        core = 'nokiageos'
+        self.assertEqual(len(cores.geos_inputs.manifest()), 166)
+        self.assertEqual(cores.library(core), 'libnokiageos_run.so')
+        with patch.object(cores.geos_inputs, 'manifest', return_value={'source': digest(b'input')}):
+            folder = self.build / 'portable-upstreams' / core
+            runtime.write_files(folder, {'source': b'input'})
+            self.assertEqual(cores.sources([core]), {'portable/nokiageos/source': b'input'})
+            copy = self.tmp / 'external'
+            (folder / 'source').rename(copy)
+            (folder / 'source').symlink_to(copy)
+            with self.assertRaisesRegex(ValueError, 'Linked'):
+                cores.sources([core])
+            for wrong in ({}, {'source': b'bad'}, {'source': b'input', 'boot.fdpack': b'x'}):
+                with self.assertRaises(ValueError):
+                    cores.check_source(core, wrong)
+        gate = cores.geos_stage
+        assets = {gate.NOTICE: b'notice', gate.BOOT: b'boot'}
+        root = self.build / cores.stage_name(core)
+        runtime.write_files(root, {gate.RUNNER: elf(core), **assets})
+        self.reports[cores.library(core)] = (
+            'Class: ELF64\nType: DYN\nMachine: AArch64\n'
+            '[Requesting program interpreter: /system/bin/linker64]\n'
+            'LOAD 0 0 0 0 0 R E 0x4000\n(FLAGS_1) Flags: NOW PIE\n'
+            '(NEEDED) Shared library: [libc.so]\n(NEEDED) Shared library: [libaaudio.so]\n'
+            '10: 0 8 OBJECT GLOBAL DEFAULT 11 abyssme_nokiageos_portable_v1\n')
+        with patch.object(gate, 'FILES', {k: digest(v) for k, v in assets.items()}):
+            files = cores.staged([core], 'test-readelf')
+            lib = 'lib/arm64-v8a/libnokiageos_run.so'
+            self.assertEqual(files, {cores.GPL: cores.gpl_text(), lib: elf(core), **assets})
+            extra = root / 'assets/nokiageos/boot.fdpack'
+            extra.write_bytes(b'private')
+            with self.assertRaisesRegex(ValueError, 'Unexpected stage'):
+                cores.staged([core], 'test-readelf')
+            sticker = 'res/drawable-nodpi-v4/sticker_nokiageos.webp'
+            package = {**files, sticker: gate.STICKER.read_bytes(), **debug_classes([core])}
+            self.merged(package)
+            cores.check_apk(self.app, files, False)
+            for name in (lib, gate.BOOT, gate.NOTICE, sticker, 'res/drawable/sticker_nokiageos.png',
+                         'assets/nokiageos/boot.fdpack', 'assets/nokiageos/system/portable.zip',
+                         'assets/licenses/nokiageos.txt', 'assets/EXTRAS/NET.INI', 'assets/DOS/KERNEL.SYS',
+                         'assets/phone/loader.exe', 'assets/APP.GEO', 'assets/portable.img',
+                         'lib/arm64-v8a/libgeosrunner.so', 'lib/arm64-v8a/libgeomtools.so',
+                         'lib/arm64-v8a/libretro.so', 'classes.dex'):
+                self.merged({**package, name: b'wrong'})
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    cores.check_apk(self.app, files, False)
+            self.merged(package)
+            with self.assertRaisesRegex(ValueError, 'Communicator'):
+                cores.check_apk(self.app, {cores.GPL: cores.gpl_text()}, False)
+
     def test_wp7_is_java_only_and_excludes_old_runtime_and_player_files(self):
         self.assertEqual(cores.sources(['wp7'], archive={}), {})
         with self.assertRaises(ValueError):

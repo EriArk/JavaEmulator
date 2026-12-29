@@ -11,6 +11,8 @@ from struct import unpack_from
 
 PREFIX = b'Lio/github/eriark/abyssme/'
 REQUIRED = {
+    'nokiageos': {'nokiageos/GeosActivity', 'nokiageos/GeosSession', 'nokiageos/GeosLibrary',
+                  'nokiageos/GeosDisk', 'nokiageos/GeosFat16', 'nokiageos/GeosPortable'},
     'nokia': {'gp2x/NokiaPlayer', 'gp2x/NokiaCore', 'gp2x/Gp2xPhones'},
     'moto': {'gp2x/MotoPortable', 'gp2x/MotoProgram', 'moto/MotoCore', 'gp2x/Gp2xPhones'},
     'wp7': {'wp7/EngineFactory', 'wp7/EngineLoader', 'wp7/Wp7Launch', 'wp7/Wp7Controls',

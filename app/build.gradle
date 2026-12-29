@@ -77,6 +77,7 @@ android {
         buildConfigField 'boolean', 'WIZ_PROBE', 'false'
         buildConfigField 'boolean', 'PMB887X_PROBE', 'false'
         buildConfigField 'boolean', 'NOKIAGEOS_PROBE', 'false'
+        buildConfigField 'boolean', 'NOKIAGEOS_PORTABLE', 'false'
         buildConfigField 'boolean', 'BLACKBERRY_PROBE', 'false'
         buildConfigField 'boolean', 'GNEX_PROBE', 'false'
         buildConfigField 'boolean', 'CAANOO_PROBE', 'false'
@@ -785,6 +786,7 @@ if (findProject(':pmb887x-probe') != null) {
 if (findProject(':nokiageos-probe') != null) {
     dependencies.add('debugImplementation', project(':nokiageos-probe'))
     android.buildTypes.debug.buildConfigField 'boolean', 'NOKIAGEOS_PROBE', 'true'
+    android.buildTypes.debug.buildConfigField 'boolean', 'NOKIAGEOS_PORTABLE', (providers.gradleProperty('geosCore').orNull == 'portable').toString()
     android.sourceSets.debug.java.srcDir rootProject.file('engines/nokiageos/host')
     android.packagingOptions.jniLibs.useLegacyPackaging = true
 }

@@ -2,6 +2,7 @@
 package io.github.eriark.abyssme.nokiageos;
 
 import android.content.Context;
+import io.github.eriark.abyssme.nokiageos.bridge.BuildConfig;
 import java.io.*;
 import java.nio.*;
 import java.nio.charset.StandardCharsets;
@@ -15,16 +16,20 @@ final class GeosSession implements Closeable {
     private boolean fresh, closed;
     volatile String error;
     volatile long firstGuestFrame;
+    volatile long delivered;
     GeosSession(Context c, File disk, File saves) throws IOException {
-        File config = new File(saves, "phone.conf");
+        File config = new File(saves, BuildConfig.PORTABLE ? "portable.conf" : "phone.conf");
         // The relative image path also works after a library is restored on another device.
-        String settings = "[cpu]\ncore=normal\ncycles=10000\n[autoexec]\nimgmount 2 phone.img -t hdd -fs "
+        String settings = BuildConfig.PORTABLE ? GeosPortable.configuration(disk)
+            : "[cpu]\ncore=normal\ncycles=10000\n[autoexec]\nimgmount 2 phone.img -t hdd -fs "
                           + "none -size 512,63,16,65\nboot -l c\n";
         Files.write(config.toPath(), settings.getBytes(StandardCharsets.US_ASCII));
         File libs = new File(c.getApplicationInfo().nativeLibraryDir);
-        ProcessBuilder builder = new ProcessBuilder(
-            new File(libs, "libgeosrunner.so").getPath(), config.getPath(), saves.getPath());
-        builder.environment().put("LD_LIBRARY_PATH", libs.getPath());
+        String runner = BuildConfig.PORTABLE ? "libnokiageos_run.so" : "libgeosrunner.so";
+        ProcessBuilder builder = new ProcessBuilder(new File(libs, runner).getPath(),
+            config.getAbsolutePath(), saves.getAbsolutePath());
+        if (!BuildConfig.PORTABLE)
+            builder.environment().put("LD_LIBRARY_PATH", libs.getPath());
         builder.directory(saves);
         builder.redirectError(new File(c.getCacheDir(), "nokiageos.log"));
         child = builder.start();
@@ -39,9 +44,9 @@ final class GeosSession implements Closeable {
             int tag;
             while ((tag = in.read()) != -1) {
                 if (tag == 'F' || tag == 'G') {
+                    in.readFully(bytes);
                     if (tag == 'G' && firstGuestFrame == 0)
                         firstGuestFrame = android.os.SystemClock.uptimeMillis();
-                    in.readFully(bytes);
                     synchronized (lcd) {
                         pixels.position(0);
                         pixels.get(lcd);
@@ -53,6 +58,7 @@ final class GeosSession implements Closeable {
                     }
                 } else
                     throw new IOException("Unexpected Communicator display data");
+                delivered++;
             }
             synchronized (this) {
                 if (!closed)

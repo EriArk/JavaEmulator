@@ -19,6 +19,7 @@ SELECTIONS = {
     'gizmondo': ('GIZMONDO_PROBE', {23}),
     'zodiac': ('ZODIAC_PROBE', {49}),
     'gp2x': ('GP2X_PROBE WIZ_PROBE CAANOO_PROBE', {56, 57, 58}),
+    'nokiageos': ('NOKIAGEOS_PROBE', {62}),
     'nokia': ('LINUX_PHONE_PROBE', {63, 64}),
     'wp7': ('WP7_PROBE', {66}),
     'bada': ('BADA_PROBE', {67}),
@@ -86,7 +87,7 @@ def matrix(config=None):
                             'Portable debug selection')
         # A visible shelf alone cannot prove which host opens the game.
         for name, wanted in [('GP32_PORTABLE', True), ('GP2X_PORTABLE', True), ('ZODIAC_PORTABLE', True),
-                             ('WP7_PORTABLE', True),
+                             ('WP7_PORTABLE', True), ('NOKIAGEOS_PORTABLE', True),
                              ('MAME_HANDHELDS_PROBE', False)]:
             if generated.get(name) is not wanted:
                 raise ValueError(f'Expected {name}={wanted} in portable debug build')

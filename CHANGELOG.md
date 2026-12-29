@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Nokia Communicator standalone runner and 18-module builder kit
+
+Added the standalone Communicator runner to the [ARM64 debug workflow](docs/checks/2026-12-30-geos-integration.md). Its system and game disks stay separate from the earlier private files. Verified host linking, generated boot tests, source and package checks and a clean restore of all 18 modules' inputs. No firmware or games were added.
+
 ## 2026-12-30 — Samsung bada OSP file and keyboard compatibility
 
 Corrected read-only resource case matching and DoomGeneric keyboard input in the standalone bada OSP player. [Local checks](docs/checks/2026-12-30-bada-compatibility.md) covered BadaDoom startup, exit and reopening an earlier save. No Android or release test.

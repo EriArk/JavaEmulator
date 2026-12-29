@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Keep optional replacement checks out of the base, production and legacy builds.
 def enabled = []
-for (name in ['picosystem', 'gameking', 'gp32', 'mre', 'bada', 'gamebuinometa', 'tinyarcade', 'gp2x', 'pocketpc', 'gizmondo', 'zodiac', 'wp7', 'exen', 'zaurus', 'didj']) {
+for (name in ['picosystem', 'gameking', 'gp32', 'mre', 'bada', 'gamebuinometa', 'tinyarcade', 'gp2x', 'pocketpc', 'gizmondo', 'zodiac', 'nokiageos', 'wp7', 'exen', 'zaurus', 'didj']) {
     if (findProject(":${name}-probe") == null) continue
-    def selector = name in ['pocketpc', 'gizmondo'] ? 'winceCore' : name + 'Core'
+    def selector = [pocketpc: 'winceCore', gizmondo: 'winceCore', nokiageos: 'geosCore'][name] ?: name + 'Core'
     def core = providers.gradleProperty(selector).orNull
     def selected = name == 'bada' ? core in ['osp', 'both'] :
             core == 'portable' || (name == 'gameking' && core == 'both')
@@ -18,7 +18,8 @@ for (name in ['nokia', 'moto']) {
 }
 if (!enabled) return
 // Guest launchers execute a PIE from ApplicationInfo.nativeLibraryDir.
-def runners = [zaurus: 'libzaurus_run.so', didj: 'libdidj_run.so', zodiac: 'libzodiac_portable.so']
+def runners = [zaurus: 'libzaurus_run.so', didj: 'libdidj_run.so', zodiac: 'libzodiac_portable.so',
+               nokiageos: 'libnokiageos_run.so']
 if (enabled.any { runners.containsKey(it) }) android.packagingOptions.jniLibs.useLegacyPackaging = true
 
 // These libraries have already been stripped by their NDK build scripts.

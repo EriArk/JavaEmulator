@@ -1,21 +1,46 @@
 plugins { id 'com.android.library' }
+def core = providers.gradleProperty('geosCore').getOrElse('private')
+if (!(core in ['private', 'portable']))
+    throw new GradleException('Use geosCore=private or portable')
+def portable = core == 'portable'
+if (portable && (providers.gradleProperty('nokiageosProbe').orNull != 'true' ||
+        providers.gradleProperty('platformRelease').orNull == 'true' ||
+        providers.gradleProperty('armv7').orNull == 'true'))
+    throw new GradleException('The standalone Communicator requires the ARM64 debug probe')
+def staging = rootProject.file(portable ? 'build/nokiageos-portable' : 'build/nokiageos')
 android {
     namespace 'io.github.eriark.abyssme.nokiageos.bridge'
     compileSdk 34
-    defaultConfig { minSdk 29 }
-    sourceSets.main.jniLibs.srcDir rootProject.file('build/nokiageos/jniLibs')
-    sourceSets.main.assets.srcDir rootProject.file('build/nokiageos/assets')
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        minSdk 29
+        buildConfigField 'boolean', 'PORTABLE', portable.toString()
+    }
+    if (portable) {
+        sourceSets.main.jniLibs.setSrcDirs([new File(staging, 'jniLibs')])
+        sourceSets.main.assets.setSrcDirs([new File(staging, 'assets')])
+    } else {
+        sourceSets.main.jniLibs.srcDir new File(staging, 'jniLibs')
+        sourceSets.main.assets.srcDir new File(staging, 'assets')
+    }
 }
-def sticker = tasks.register('prepareGeosSticker', Copy) {
+def sticker = tasks.register('prepareGeosSticker', Sync) {
     from rootProject.file('design-concepts/platform-stickers/n9000.webp')
     into layout.buildDirectory.dir('generated/sticker/res/drawable-nodpi')
     rename { 'sticker_nokiageos.webp' }
 }
 android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/sticker/res')
-tasks.named('preBuild').configure {
-    dependsOn sticker
-    doLast {
-        if (!rootProject.file('build/nokiageos/assets/nokiageos/boot.fdpack').isFile())
-            throw new GradleException('Stage the native Communicator runtime before building this private variant')
+tasks.named('preBuild').configure { dependsOn sticker }
+if (portable) {
+    def verify = tasks.register('verifyGeosPortable', Exec) {
+        commandLine 'python3', '-B', rootProject.file('tools/nokiageos-probe/check.py'), staging
+    }
+    tasks.named('preBuild').configure { dependsOn verify }
+} else {
+    tasks.named('preBuild').configure {
+        doLast {
+            if (!new File(staging, 'assets/nokiageos/boot.fdpack').isFile())
+                throw new GradleException('Stage the native Communicator runtime before building this private variant')
+        }
     }
 }

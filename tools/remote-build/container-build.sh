@@ -22,6 +22,7 @@ case "$target" in
             -PtinyarcadeProbe=true -PtinyarcadeCore=portable
             -Pgp2xProbe=true -Pgp2xCore=portable -PnokiaCore=portable -PmotoCore=portable
             -PzodiacProbe=true -PzodiacCore=portable
+            -PnokiageosProbe=true -PgeosCore=portable
             -Pwp7Probe=true -Pwp7Core=portable
             -PgizmondoProbe=true -PwinceCore=portable
             -PexenProbe=true -PexenCore=portable

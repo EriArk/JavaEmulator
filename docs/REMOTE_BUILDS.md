@@ -191,6 +191,22 @@ python3 -B engines/wince-portable/wince_sources.py collect giz "$WINCE_CACHE" \
 copy of the two verified SkyEmu inputs. Stage them on the preparation
 host with `python3 -B engines/arm/sky/prepare.py build/zodiac-portable/sources`.
 
+For the [Nokia Communicator](checks/2026-12-30-geos-integration.md), prepare
+the [166 selected files](../engines/nokiageos/README.md#prepare-only-the-selected-sources)
+in `build/portable-upstreams/nokiageos`. From an existing verified input tree,
+copy it to that new location and check the result.
+
+```bash
+test ! -e build/portable-upstreams/nokiageos && \
+    cp -a build/continuation-geos/verified build/portable-upstreams/nokiageos
+python3 -B engines/nokiageos/portable/prepare.py verify build/portable-upstreams/nokiageos
+```
+
+The debug selection uses `-PnokiageosProbe=true -PgeosCore=portable`.
+The offline server script assembles the loader with GNU binutils. The
+source and builder archives contain no system snapshot, disk or game for
+this platform.
+
 The Nokia and Motorola modules reuse the GamePark source kit. The
 [Maemo and MeeGo](checks/2026-12-29-nokia-linux.md) interpreter uses its
 three stb files. [MotoEZX and MotoMAGX](checks/2026-12-29-moto-portable.md)
@@ -203,12 +219,12 @@ The [WP7 player](checks/2026-12-29-wp7-portable.md) is Java-only. Include
 `-Pwp7Probe=true -Pwp7Core=portable`. No source ZIP entry, staged APK or
 native library is needed. The verifier checks the source notice and the
 final debug APK's [DEX class definitions](../tools/portable_dex.py) for
-WP7 and either selected Linux handset player. This check targets the
+WP7, the Communicator and either selected Linux handset player. This check targets the
 unminified debug variant. It does not certify gameplay.
 
-Select all seventeen modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
+Select all eighteen modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
 requires six more pinned files after the [Tiger LCD and R-Zone work](checks/2026-12-29-tiger-portable.md).
-Export 1,468 upstream files and three RP2040 companions. Earlier 736-file
+Export 1,634 upstream files and three RP2040 companions. Earlier 1,468-file
 source archives are incomplete. Rebuild the ten-shelf handheld library including [Leapster](checks/2026-12-29-leapster-portable.md)
 and its notice together.
 Supply the two locked Symbian ZIPs for OSP in `SYMBIAN_BUNDLE`. The GameKing

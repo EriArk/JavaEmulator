@@ -3,6 +3,7 @@ package io.github.eriark.abyssme.nokiageos;
 
 import android.content.Context;
 import android.net.Uri;
+import io.github.eriark.abyssme.nokiageos.bridge.BuildConfig;
 import io.github.eriark.abyssme.storage.StoragePaths;
 import java.io.*;
 import java.nio.charset.*;
@@ -35,9 +36,11 @@ public final class GeosLibrary extends ManagedGameLibrary {
     }
     static String path(String name) throws IOException {
         String path = name.replace('\\', '/').toUpperCase(Locale.ROOT);
+        if (BuildConfig.PORTABLE && (path.length() > 1024 || path.split("/").length > 32))
+            throw new IOException("GEOS package path is too long");
         for (String part : path.split("/", -1))
             if (part.isEmpty() || part.equals(".") || part.equals("..")
-                || part.matches(".*[\\p{Cntrl}:*?\"<>|].*"))
+                || part.matches("(?s).*[\\p{Cntrl}:*?\"<>|].*"))
                 throw new IOException("Invalid GEOS package path");
         return path;
     }
@@ -78,13 +81,16 @@ public final class GeosLibrary extends ManagedGameLibrary {
         return SourceIdentity.sha256(input);
     }
     private static String installPackage(ZipFile zip, File payload) throws IOException {
+        if (BuildConfig.PORTABLE && zip.size() > 16384)
+            throw new IOException("Too many GEOS package entries");
         Map<String, ZipEntry> entries = new LinkedHashMap<>();
         ZipEntry descriptor = null;
         for (ZipEntry e : Collections.list(zip.entries())) {
             if (e.isDirectory())
                 continue;
             String key = path(e.getName());
-            entries.put(key, e);
+            if (entries.put(key, e) != null && BuildConfig.PORTABLE)
+                throw new IOException("Duplicate GEOS package filename");
             if (key.endsWith(".INS")) {
                 if (descriptor != null)
                     throw new IOException("Choose one installation package at a time");

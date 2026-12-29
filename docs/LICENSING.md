@@ -255,6 +255,22 @@ three existing device image credits accompany the library.
 distinguishes local fixtures from redistributable inputs. This path does
 not package QEMU, Linux, SDL, a vendor SDK, a game, a BIOS or a player card.
 
+## Standalone Nokia Communicator
+
+The [local debug candidate](checks/2026-12-30-geos-integration.md) uses the
+[reviewed DOSBox selection](checks/2026-12-29-geos-portable.md#source-and-rights-review)
+and original display, keyboard, storage, boot and application code. The
+[notice](../engines/nokiageos/portable/NOTICE.txt) lists the GPL-2.0-or-later
+DOSBox files, the individual libretro-common terms and LLVM runtime credits.
+The generated notice appends the selected grant texts, acknowledgements
+and GPLv3. Keep the modified files, manifests, source selection and build
+recipe with the matching source. The tracked device sticker adapts
+[textlad's photograph](https://commons.wikimedia.org/wiki/File:Nokia_Communicator_9000_Opened_01.jpg)
+under CC BY 2.0. The optional standalone build excludes the previous
+FreeDOS template, Syslinux MBR, mtools, vendor software, installed phone
+disks and games. Targets and any DOS files come from the user. No release
+or Android binary review is implied by the Linux checks.
+
 ## Standalone Nokia and Motorola applications
 
 The optional debug players share the GamePark code and source allowlist.

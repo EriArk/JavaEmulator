@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Dedicated process: DOSBox coroutines, keyboard callbacks and shutdown all use one thread.
 #include "libretro.h"
+#ifndef GEOS_HOST
 #include <aaudio/AAudio.h>
+#endif
 #include <errno.h>
 #include <fcntl.h>
 #include <stdarg.h>
@@ -17,7 +19,14 @@ static FILE *display;
 static int format, stopped, paused, first = 1, speed = 100;
 static const char *directory;
 static retro_keyboard_event_t keyboard;
+#ifdef GEOS_PORTABLE
+__attribute__((visibility("default"), used))
+const char abyssme_nokiageos_portable_v1[] = "DOSBox-SVN cde336e8, interpreter, FAT16";
+static bool held[RETROK_LAST];
+#endif
+#ifndef GEOS_HOST
 static AAudioStream *audio;
+#endif
 static void log_core(enum retro_log_level level, const char *message, ...) {
     if (level < RETRO_LOG_WARN)
         return;
@@ -88,8 +97,10 @@ static void video(const void *frame, unsigned w, unsigned h, size_t pitch) {
     fflush(display);
 }
 static size_t pcm(const int16_t *p, size_t n) {
+#ifndef GEOS_HOST
     if (audio && !paused && speed == 100)
         AAudioStream_write(audio, p, n, 10000000);
+#endif
     return n;
 }
 static void sample(int16_t left, int16_t right) {
@@ -101,6 +112,7 @@ static int16_t input(unsigned p, unsigned d, unsigned i, unsigned id) {
     return 0;
 }
 static void open_audio(int rate) {
+#ifndef GEOS_HOST
     AAudioStreamBuilder *b = NULL;
     if (AAudio_createStreamBuilder(&b) != AAUDIO_OK)
         return;
@@ -111,6 +123,7 @@ static void open_audio(int rate) {
     if (AAudioStreamBuilder_openStream(b, &audio) == AAUDIO_OK)
         AAudioStream_requestStart(audio);
     AAudioStreamBuilder_delete(b);
+#endif
 }
 static void commands(void) {
     static unsigned char msg[3];
@@ -128,6 +141,16 @@ static void commands(void) {
                 break;
             case 'P':
                 paused = v;
+#ifdef GEOS_PORTABLE
+                if (paused) {
+                    for (unsigned key = 0; key < RETROK_LAST; key++) {
+                        if (held[key] && keyboard)
+                            keyboard(false, key, 0, 0);
+                        held[key] = false;
+                    }
+                    fflush(NULL);
+                }
+#endif
                 break;
             case 'S':
                 if (v >= 10 && v <= 1000)
@@ -135,6 +158,11 @@ static void commands(void) {
                 break;
             case 'D':
             case 'U':
+#ifdef GEOS_PORTABLE
+                if (v >= RETROK_LAST || paused)
+                    break;
+                held[v] = msg[0] == 'D';
+#endif
                 if (keyboard)
                     keyboard(msg[0] == 'D', v, 0, 0);
                 break;
@@ -189,8 +217,13 @@ int main(int argc, char **argv) {
         else if (left < -50000000)
             deadline = nanoseconds();
     }
+#ifndef GEOS_HOST
     if (audio)
         AAudioStream_close(audio);
+#endif
+#ifdef GEOS_PORTABLE
+    fflush(NULL);
+#endif
     retro_unload_game();
     retro_deinit();
     return 0;

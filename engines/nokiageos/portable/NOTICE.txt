@@ -1,0 +1,59 @@
+AbyssME Nokia Communicator standalone runner
+
+The Android adapter, native runner, FAT16 writer, boot program, local
+display and keyboard adapters, text strokes, VGA record generator, local
+command helpers and build recipe are AbyssME work under GPL-3.0-only.
+The combined program uses GNU GPL version 3. The full text follows.
+See engines/nokiageos/portable for the two source manifests, selection
+rules, original replacements and offline build instructions.
+
+DOSBox-SVN libretro
+https://github.com/libretro/dosbox-svn/tree/cde336e86fb71a036a560912f6fa19aa6aa3ac41
+Git tree 4f7aba4aa450734070d594f20ce2ec4ab651d300
+Upstream libretro/svn label r4494
+
+Copyright (C) 2002-2021 The DOSBox Team
+Copyright (C) 2002-2013 The DOSBox Team (include/config.h)
+Copyright (C) 2002-2018 The DOSBox Team (libretro/libretro.cpp)
+Copyright (C) 2015-2018 Andrés Suárez (libretro/libretro.cpp)
+GNU GPL version 2 or later. The authors, acknowledgements and upstream
+GPL text follow. The authors' acknowledgements recount the wider project.
+
+AbyssME changes of 29–30 December 2026
+The standalone build uses the normal CPU interpreter, local file access
+and the PC speaker. The libretro frontend has no host directory overlay,
+options panel, translated options, virtual keyboard or external file service.
+Local callbacks provide display, keyboard, timer and inactive devices.
+The build omits SDL, CD media, additional sound cards, modem and direct
+serial backends, composite CGA, shaders, advanced scalers and alternate
+keyboard packs. It replaces the text glyphs, pointer, keyboard conversion,
+VGA parameter and palette data, grayscale conversion, AAD and double
+shifts, DOS case handling and command string helpers. The Tandy identity
+block and LOADROM command are removed. Disk transfers check bounds,
+report short reads and writes and flush successful writes.
+
+libretro-common
+https://github.com/libretro/libretro-common/tree/fa8a1b572a444fcb552007019f8caf68281108aa
+Git tree a2310a3b2ded15953a93995c25545dd3056114b0
+The five selected API headers carry individual MIT grants, reproduced below.
+The ARM64 coroutine implementation by webgeek1234 is marked public domain.
+AbyssME added initialization and preservation of d8 through d15 on
+29–30 December 2026. The Linux-only check uses the system context API.
+
+Android runtime
+The ARM64 build requests the NDK r28c static C++ runtime and compiler
+support libraries. The license texts for libc++, libc++abi, libunwind
+and compiler-rt follow. LLVM uses Apache-2.0 WITH LLVM-exception.
+https://github.com/llvm/llvm-project/tree/3b5e7c83a6e226d5bd7ed2e9b67449b64812074c
+https://android.googlesource.com/toolchain/llvm-project/+/97a699bf4812a18fb657c2779f5296a4ab2694d2/
+
+Artwork
+The device sticker is a cropped, converted adaptation of textlad's
+Nokia Communicator 9000 Opened photograph via Wikimedia Commons.
+https://www.flickr.com/photos/textlad/10947719114
+https://commons.wikimedia.org/wiki/File:Nokia_Communicator_9000_Opened_01.jpg
+Creative Commons Attribution 2.0 Generic
+https://creativecommons.org/licenses/by/2.0/
+
+Players supply the GEOS target, applications and any optional FreeDOS
+files. They are separate from the software covered by this notice.

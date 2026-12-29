@@ -6,6 +6,7 @@ import android.view.*;
 import android.widget.*;
 import android.app.AlertDialog;
 import io.github.eriark.abyssme.storage.StoragePaths;
+import io.github.eriark.abyssme.nokiageos.bridge.BuildConfig;
 import java.io.*;
 import java.util.Properties;
 import ru.playsoftware.j2meloader.config.*;
@@ -83,6 +84,12 @@ public final class GeosActivity extends HandheldActivity {
     }
     protected boolean frame(int[] pixels) {
         return session != null && session.frame(pixels);
+    }
+    @Override
+    protected long presentedFrames() {
+        if (!BuildConfig.PORTABLE)
+            return super.presentedFrames();
+        return session == null ? 0 : session.delivered;
     }
     protected int width() {
         return GeosSession.WIDTH;

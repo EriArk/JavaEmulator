@@ -16,6 +16,7 @@ done
 bash engines/gp2x/mobile/build.sh android
 bash engines/gp2x/motorola-portable/build.sh android
 ABYSSME_SKYEMU_SOURCES="$inputs/zodiac" bash engines/zodiac/portable/build.sh android
+bash engines/nokiageos/portable/build.sh "$inputs/nokiageos"
 bash engines/samd21/build.sh android
 bash engines/exen/portable/build-android.sh
 for core in zaurus didj; do
