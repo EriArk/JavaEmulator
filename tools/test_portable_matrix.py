@@ -7,8 +7,8 @@ import portable_matrix as audit
 
 def build_config(extra=(), exclude=()):
     flags = audit.catalogue.tester_flags(audit.catalogue.ROOT / audit.catalogue.CATALOGUE)
-    flags.update(GP32_PORTABLE=True, GP2X_PORTABLE=True)
-    enabled = {'GP32_PORTABLE', 'GP2X_PORTABLE', *extra}
+    flags.update(GP32_PORTABLE=True, GP2X_PORTABLE=True, ZODIAC_PORTABLE=True)
+    enabled = {'GP32_PORTABLE', 'GP2X_PORTABLE', 'ZODIAC_PORTABLE', *extra}
     for gates, _ in audit.SELECTIONS.values():
         enabled.update(gates.split())
     enabled.difference_update(exclude)
@@ -38,7 +38,7 @@ class Matrix(unittest.TestCase):
                 audit.matrix(build_config(exclude=[flag]))
 
     def test_rejects_private_routes_on_visible_shelves(self):
-        for flag in ('GP32_PORTABLE', 'GP2X_PORTABLE'):
+        for flag in ('GP32_PORTABLE', 'GP2X_PORTABLE', 'ZODIAC_PORTABLE'):
             with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, flag):
                 audit.matrix(build_config(exclude=[flag]))
 

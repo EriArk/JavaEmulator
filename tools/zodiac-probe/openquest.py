@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""Local-only OpenQuest exercise for ScummVM 0.11.1 on Zodiac. No downloads."""
+import argparse
+import gzip
+import hashlib
+from pathlib import Path
+import struct
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+from zipfile import ZipFile, ZipInfo
+import zlib
+
+sys.dont_write_bytecode = True
+from check import BUNDLE, DETAILED, database, prepare, receive, error
+
+DEMO = '7085417706af4463a10b07238e80d56a64b90d1300a4ecd68bd35554261695c3'
+BASE = 'PALM/Programs/ScummVM'
+CONFIG = (f'[scummvm]\ngui_theme=classic\noutput_rate=11025\nsavepath=/{BASE}/Saved\n'
+          f'\n[openquest]\ngameid=tentacle\ndescription=OpenQuest\nplatform=pc\npath=/{BASE}/OpenQuest/\n')
+SLOT = 'Saved/openquest.s01'
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def application(module):
+    # Only the native program and its small status bitmaps. No 68k launch
+    # code, frontend, SDK, device images, proprietary games or system data.
+    assert hashlib.sha256(module).hexdigest() == DETAILED['scumm'][0]
+    count = struct.unpack_from('>H', module, 76)[0]
+    entries = [struct.unpack_from('>4sHI', module, 78 + i * 10) for i in range(count)]
+    parts = []
+    for i, (kind, num, start) in enumerate(entries):
+        stop = entries[i + 1][2] if i + 1 < count else len(module)
+        if kind == b'Tbmp' or (kind == b'ARMZ' and num == 1):
+            parts.append((kind, num, module[start:stop]))
+    assert sum(t == b'ARMZ' for t, _, _ in parts) == 1
+    return parts
+
+
+def build(lab, engine, demo, exe):
+    assert digest(engine) == BUNDLE, 'Wrong ScummVM Zodiac ZIP'
+    assert digest(demo) == DEMO, 'Wrong OpenQuest ScummC tar.gz'
+    lab.mkdir()
+    with ZipFile(engine) as archive:
+        parts = application(archive.read('Mods/scumm.engine'))
+    parts.append((b'Zarg', 1, b'openquest\0'))
+    app = database(parts, title=b'OpenQuest', creator=b'ScVM')
+    with tarfile.open(demo, 'r:gz') as source, ZipFile(lab / 'game.zip', 'x') as bundle:
+        # Stable timestamps and stored entries keep the library identity fixed.
+        bundle.writestr(ZipInfo('OpenQuest.prc'), app)
+        bundle.writestr(ZipInfo(BASE + '/scummvm.ini'), CONFIG)
+        for name in ('tentacle.000', 'tentacle.001', 'monster.sou'):
+            data = source.extractfile('openquest-scummc-0.1.0/bin/' + name).read()
+            bundle.writestr(ZipInfo(BASE + '/OpenQuest/' + name), data)
+        bundle.writestr(ZipInfo(BASE + '/Saved/README.txt'), 'ScummVM game saves.\n')
+    prepare(lab, exe, 'OpenQuest')
+    command = (lab / 'command.txt').read_text().splitlines()
+    assert Path(command[-1]).read_bytes() == app
+    assert (lab / 'data/portable/card' / BASE / 'scummvm.ini').read_text() == CONFIG
+    bad = lab / 'bad-target.prc'
+    for target in (b'--version\0', b'../file\0', b'unterminated'):
+        parts[-1] = (b'Zarg', 1, target)
+        bad.write_bytes(database(parts, creator=b'ScVM'))
+        result = subprocess.run([exe, bad], cwd=lab, stdin=subprocess.DEVNULL,
+                                capture_output=True, timeout=3)
+        error(result, b'Invalid ScummVM target')
+    print('PASS target validation and native resource identity, local ZIP', digest(lab / 'game.zip'))
+
+
+def pixels(frame, x, y, w, h):
+    rgba = bytearray().join(frame[(480 * j + x) * 4:(480 * j + x + w) * 4] for j in range(y, y + h))
+    rgba[0::4], rgba[2::4] = rgba[2::4], rgba[0::4]
+    return rgba
+
+
+def capture(path, frame):
+    def chunk(tag, data):
+        return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag + data))
+    data = pixels(frame, 0, 0, 480, 320)
+    raw = b''.join(b'\0' + data[i:i+1920] for i in range(0, len(data), 1920))
+    header = struct.pack('>IIBBBBB', 480, 320, 8, 6, 0, 0, 0)
+    path.write_bytes(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', header) +
+                     chunk(b'IDAT', zlib.compress(raw, 1)) + chunk(b'IEND', b''))
+
+
+# CRCs of small, visually reviewed static regions, excluding the pointer and
+# roaming characters. The pixel format is native RGB565 converted to RGBA.
+REGIONS = {
+    'title': (103, 65, 100, 37, 0xc2bcd97b),
+    'skyline': (103, 65, 100, 37, 0xcb1ec940),
+    'office': (160, 220, 39, 20, 0x94186e0f),
+    'menu': (215, 92, 53, 14, 0x3d1547f3),
+    'slots': (205, 69, 65, 13, 0x2bb8397d),
+    'selected': (323, 231, 43, 12, 0xb5067e6b),
+}
+
+
+class Game:
+    def __init__(self, command, root, evidence):
+        self.evidence = evidence
+        self.frames = self.audio = self.audible = 0
+        self.frame = None
+        self.start = time.monotonic()
+        with (evidence / 'stderr.log').open('wb') as log:
+            self.child = subprocess.Popen(command, cwd=root, bufsize=0, stdin=subprocess.PIPE,
+                                          stdout=subprocess.PIPE, stderr=log)
+
+    def packet(self):
+        if time.monotonic() - self.start > 15:
+            raise TimeoutError('OpenQuest budget exceeded')
+        kind, body = receive(self.child)
+        if kind == b'F':
+            assert len(body) == 480 * 320 * 4
+            self.frames += 1
+            self.frame = body
+        elif kind == b'A':
+            assert len(body) == 441 * 4
+            self.audio += 1
+            self.audible += bool(body.count(b'\0') < len(body))
+        elif kind in (b'E', b'X'):
+            raise AssertionError((kind, body[:200]))
+        return kind, body
+
+    def wait(self, kind):
+        while True:
+            found, body = self.packet()
+            if found == kind:
+                return body
+
+    def blocks(self, count):
+        # The engine polls both button transitions and the held mouse state.
+        # A down/up pair in one host read can leave no down state at a tick.
+        for _ in range(count):
+            self.wait(b'A')
+
+    def send(self, key, a=0, b=0):
+        self.child.stdin.write(struct.pack('<IIi', ord(key), a & 0xffffffff, b))
+
+    def expect(self, name):
+        x, y, w, h, checksum = REGIONS[name]
+        while True:
+            if self.frame is not None and zlib.crc32(pixels(self.frame, x, y, w, h)) == checksum:
+                capture(self.evidence / (name + '.png'), self.frame)
+                print('PASS', name, 'frame', self.frames, flush=True)
+                return
+            self.wait(b'F')
+
+    def tap(self, x, y):
+        self.send('T', x, y)
+        self.blocks(10)
+        self.send('T', -1, 0)
+
+    def close(self):
+        p = self.child
+        p.stdin.close()
+        try:
+            p.wait(timeout=2)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait()
+            raise
+        finally:
+            p.stdout.close()
+            if self.frame is not None:
+                capture(self.evidence / 'last.png', self.frame)
+        print('Frames', self.frames, 'PCM blocks', self.audio, 'nonzero', self.audible)
+        if sys.exc_info()[0] is None:
+            assert p.returncode == 0 and self.audio and self.frames
+
+
+def verify_slot(slot):
+    raw = gzip.decompress(slot.read_bytes())
+    assert len(raw) > 50000 and raw[:4] == b'SCVM' and raw[8:12] == struct.pack('<I', 73)
+    assert raw[12:19] == b'Save 1\0'
+    print('PASS slot 1, SCVM v73, bytes on card', slot.stat().st_size, 'expanded', len(raw))
+
+
+def play(lab, exe, action):
+    root = lab / 'data/portable'
+    folder = root / 'card' / BASE
+    config = folder / 'scummvm.ini'
+    slot = folder / SLOT
+    marker = lab / 'command.txt'
+    command = marker.read_text().splitlines()
+    assert command[:4] == [str(exe), '--headless', '--ram', str(root / 'ram')] and len(command) == 5
+    assert Path(command[4]).resolve().parent == lab / 'cache'
+    with ZipFile(lab / 'game.zip') as bundle:
+        assert Path(command[4]).read_bytes() == bundle.read('OpenQuest.prc')
+    if action in ('interrupt', 'load'):
+        verify_slot(slot)
+        before = slot.read_bytes()
+    elif action == 'save':
+        assert not slot.exists(), 'Use a fresh probe directory for the first save'
+    extra = {'title': '', 'save': 'boot_param=1\n', 'interrupt': 'boot_param=1\n',
+             'load': 'save_slot=1\n'}[action]
+    # Only the isolated test card is configured. The install ZIP starts at
+    # the title screen. Parameter 1 is OpenQuest's own OfficeRoom entry.
+    config.write_text(CONFIG + extra)
+    evidence = Path(tempfile.mkdtemp(prefix=action + '-', dir=lab))
+    print('Evidence', evidence, flush=True)
+    game = Game(command, root, evidence)
+    try:
+        assert game.wait(b'R') == struct.pack('<II', 480, 320)
+        if action == 'title':
+            game.expect('title')
+            game.blocks(24)
+            game.tap(315, 144)
+            game.expect('skyline')
+        else:
+            game.expect('office')
+        if action in ('save', 'interrupt'):
+            game.blocks(20)
+            game.send('K', 0x8000, 1)  # Fn opens the guest menu
+            game.blocks(6)
+            game.send('K', 0x8000, 0)
+            game.expect('menu')
+            game.tap(240, 139)
+            game.expect('slots')
+            game.tap(151, 95)
+            game.expect('selected')
+            # Watch for the temporary slot even while the pen is down.
+            game.send('T', 343, 236)
+            release = game.audio + 10
+            while not list((root / 'ram').glob('.scummvm-*.tmp')):
+                if game.packet()[0] == b'A' and game.audio == release:
+                    game.send('T', -1, 0)
+            game.send('P', 1)
+            assert not game.wait(b'P')
+            game.send('S')
+            assert b'ScummVM is saving' in game.wait(b's')
+            if action == 'save':
+                assert not slot.exists()
+                game.send('P', 0)
+                while not slot.exists():
+                    game.packet()
+                verify_slot(slot)
+            else:
+                assert slot.read_bytes() == before
+        if action != 'interrupt':
+            game.send('P', 1)
+            assert not game.wait(b'P')
+            game.send('S')
+            assert not game.wait(b's')
+    finally:
+        game.close()
+    if action in ('interrupt', 'load'):
+        assert slot.read_bytes() == before
+    assert not list((root / 'ram').glob('.scummvm-*.tmp'))
+    print('PASS OpenQuest', action)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage', type=Path)
+    parser.add_argument('lab', type=Path, help='New ignored directory, reused for each subsequent case')
+    parser.add_argument('action', choices=['prepare', 'title', 'save', 'interrupt', 'load'])
+    parser.add_argument('--scummvm', type=Path)
+    parser.add_argument('--demo', type=Path)
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error('Run checks with Python assertions enabled')
+    exe = args.stage.resolve() / 'host/libzodiac_portable.so'
+    lab = args.lab.resolve()
+    if args.action == 'prepare':
+        if not args.scummvm or not args.demo:
+            parser.error('prepare requires --scummvm and --demo')
+        build(lab, args.scummvm, args.demo, exe)
+    else:
+        play(lab, exe, args.action)
+
+
+if __name__ == '__main__':
+    main()

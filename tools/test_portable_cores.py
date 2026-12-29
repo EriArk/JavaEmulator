@@ -235,6 +235,48 @@ class PortablePackaging(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'Tiger|R-Zone|sticker_vsmile|sticker_leapster|handheld state'):
                 cores.check_apk(self.app, files, False)
 
+    def test_zodiac_isolated_program_and_files(self):
+        lib = cores.library('zodiac')
+        valid = '\n'.join([
+            'Class: ELF64', 'Machine: AArch64', 'Type: DYN',
+            '[Requesting program interpreter: /system/bin/linker64]',
+            '  LOAD 0x00 0x00 0x00 0x00 0x00 R E 0x4000',
+            '  (NEEDED) Shared library: [libc.so]',
+            '  (NEEDED) Shared library: [libz.so]',
+            '  1: 0 4 OBJECT GLOBAL DEFAULT 11 abyssme_zodiac_portable_v1',
+        ])
+        self.reports[lib] = valid
+        files = cores.staged(['zodiac'], 'test-readelf')
+        for bad in [valid.replace('0x4000', '0x1000'), valid.replace('libz.so', 'libunicorn.so'),
+                    valid.replace('linker64', 'linker'), valid.replace('zodiac', 'another'),
+                    valid.replace('(NEEDED) Shared library: [libz.so]', ''), valid + '\n(RUNPATH) [.]']:
+            self.reports[lib] = bad
+            with self.subTest(report=bad), self.assertRaises(ValueError):
+                cores.staged(['zodiac'], 'test-readelf')
+        sticker = 'res/drawable-nodpi-v4/sticker_zodiac.webp'
+        package = {**files, sticker: (cores.ROOT / 'design-concepts/platform-stickers/zodiac.webp').read_bytes()}
+        self.merged(package)
+        cores.check_apk(self.app, files, False)
+        for name in (sticker, 'res/drawable/sticker_zodiac.png', 'assets/zodiac/rom',
+                     'assets/SCUMMVM.ZIP', 'assets/data/Game.PRC', 'assets/companion.PDB',
+                     'assets/zodiac.rom', 'assets/licenses/zodiac/private', 'lib/arm64-v8a/libzodiac_runner.so'):
+            self.merged({**package, name: b'unreviewed'})
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'Zodiac|private component'):
+                cores.check_apk(self.app, files, False)
+
+    def test_zodiac_has_its_own_prc_filters(self):
+        manifest = ElementTree.parse(cores.ROOT / 'engines/zodiac/bridge/src/portable/AndroidManifest.xml')
+        android = '{http://schemas.android.com/apk/res/android}'
+        activity = manifest.find('application/activity')
+        self.assertEqual(activity.get(android + 'name'), 'ru.playsoftware.j2meloader.MainActivity')
+        filters = activity.findall('intent-filter')
+        self.assertEqual(len(filters), 2)
+        for group in filters:
+            paths = {data.get(android + 'pathSuffix') for data in group.findall('data')}
+            self.assertEqual(paths - {None}, {'.prc', '.PRC'})
+        self.assertEqual({any(d.get(android + 'mimeType') for d in group.findall('data'))
+                          for group in filters}, {False, True})
+
     def test_linux_stages_require_private_data_to_stay_outside_package(self):
         resources = {}
         for core in cores.RUNNERS:

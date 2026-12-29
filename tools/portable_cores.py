@@ -29,6 +29,8 @@ from runtime import read_tree, validate_sources
 linux_sources = import_module('linux-guest-probe.prepare')
 linux_stage = import_module('linux-guest-probe.check')
 RUNNERS = tuple(linux_stage.NOTICE)
+PIE = {'zodiac': 'libzodiac_portable.so'}
+ZODIAC_ART = '0b61eaa477bd63847d449131516738ce86009277e4745353963dd69f6da98e8a'
 wince = import_module('wince-portable.build')
 wince_inputs = import_module('wince-portable.wince_sources')
 WINCE = {shelf: profile for profile, shelf in wince.SHELF.items()}
@@ -68,6 +70,7 @@ NOTICES = {
     'picosystem': {
         'picosystem-pico-emulator.txt': '84a438709d54092b97528e5ec7062a7d8a2cfca84e5a165a6821df8301c0a7a3',
         'picosystem.txt': 'e7f734804e080e771dceb715266e7a15658ae37511f31c24cd3acc60634e75ea'},
+    'zodiac': {'zodiac-portable.txt': '9edfb6212aabfc5bb8a75c32ceb53e4ff388c210cae640d0f729a820be17dc72'},
     'gameking': {'gameking-portable.txt': 'a4bfca42f1775b45975824c955f782c1c0fd05c083bd88d1f04c5263011c6ba3'},
     'gp32': {'gp32-portable.txt': '50ef078d23360c04ce73b758537a8dcc85db7ad54ab3745482de9d9a11203cde'},
     'mre': {'mre-portable.txt': 'dd59bf99b10684fbc258c88afce03eeaa7acc694768f9490be9d3171cbceec34'},
@@ -82,10 +85,10 @@ for pin in (wince.HERE / 'notices.sha256').read_text().splitlines():
 if WINCE.keys() - NOTICES.keys():
     raise ValueError('Missing WinCE notice entry')
 
-LEGACY_LIBS = {'libpockethle_jni.so', 'libgizmondo_jni.so', 'libdidj_unicorn.so', 'libabyssexen.so', 'libabysspicosystem.so', 'libabyssgp32.so', 'libabyssmre.so', 'libunicorn.so',
+LEGACY_LIBS = {'libzodiac_runner.so', 'libpockethle_jni.so', 'libgizmondo_jni.so', 'libdidj_unicorn.so', 'libabyssexen.so', 'libabysspicosystem.so', 'libabyssgp32.so', 'libabyssmre.so', 'libunicorn.so',
                'libabyssgameking.so', 'libgkmame.so', 'libabysstama.so', 'libbadapython.so',
                'libabyssbadarar.so', 'libabyssgamebuinometa.so', 'libabysstinyarcade.so'}
-LEGACY_ASSETS = ('assets/licenses/pocketpc/', 'assets/licenses/gizmondo/',
+LEGACY_ASSETS = ('assets/licenses/zodiac/', 'assets/licenses/pocketpc/', 'assets/licenses/gizmondo/',
                  'assets/licenses/pocketpc-art.txt', 'assets/licenses/gizmondo-art.txt',
                  'assets/licenses/zaurus/', 'assets/licenses/didj/', 'assets/licenses/exen/', 'assets/bada/', 'assets/licenses/bada/', 'assets/licenses/mre/',
                  'assets/licenses/gameking/', 'assets/licenses/gp32-', 'assets/microvision/',
@@ -108,7 +111,7 @@ MAME_ART = '6d8aea3f7f9f7edd7fc228aa4314400a21611d59d1c2b06e145b2b35e6570c81'
 def selections():
     # Native child processes have no JNI symbols. Validate their ELF
     # interpreter, marker, dependencies and notice with the runner gate.
-    return [*JNI, *WINCE, *RUNNERS]
+    return [*JNI, *WINCE, *RUNNERS, *PIE]
 
 
 def stage_name(core):
@@ -116,6 +119,8 @@ def stage_name(core):
 
 
 def library(core):
+    if core in PIE:
+        return PIE[core]
     if core in RUNNERS:
         return 'lib' + core + '_run.so'
     return 'libabyss' + stage_name(core).replace('-', '_') + '.so'
@@ -148,6 +153,7 @@ def check_source(core, files):
         expected = {
             'gameking': pocket.HASHES,
             'gp32': sky.FILES,
+            'zodiac': sky.FILES,
             'gp2x': gamepark.FILES,
             'mre': {**mre.FILES, 'mre-unifont.txt': UNIFONT_TERMS,
                     **{'sky/' + k: v for k, v in sky.FILES.items()}},
@@ -236,8 +242,12 @@ def check_elf(core, path, tool):
     data = path.read_bytes()
     if len(data) < 64 or data[:6] != b'\x7fELF\x02\x01' or struct.unpack_from('<HH', data, 16) != (3, 183):
         raise ValueError(f'{path}: expected an AArch64 shared object')
-    report = subprocess.check_output([readelf(tool), '-W', '-l', '-d', '--dyn-syms', path],
+    report = subprocess.check_output([readelf(tool), '-W', '-h', '-l', '-d', '--dyn-syms', path],
                                      env={**os.environ, 'LC_ALL': 'C'}, text=True)
+    if core in PIE:
+        linux_stage.check_elf(core, report)
+        print(f'{core}: verified PIE identity, linker, alignment and dependencies')
+        return data
     if core in WINCE:
         profile = WINCE[core]
         wince.check_report(profile, report)
@@ -375,6 +385,22 @@ def check_samd_resources(archive, boards):
             raise ValueError(f'Unexpected SAMD21 save, game or private source: {name}')
 
 
+def check_zodiac_resources(archive):
+    artwork = []
+    for item in archive.infolist():
+        path = item.filename.casefold()
+        leaf = path.rsplit('/', 1)[-1]
+        if leaf.split('.', 1)[0] == 'sticker_zodiac':
+            artwork.append(item)
+        if (path.startswith(('assets/zodiac/', 'assets/palm/', 'assets/ecliptic/')) or
+                leaf.endswith(('.prc', '.pdb', '.armz', '.armc')) or
+                leaf in ('zodiac.rom', 'zodiac.zip', 'scummvm.zip', 'ecliptic', 'zodiac.bin')):
+            raise ValueError(f'Unexpected Zodiac player input {item.filename}')
+    if (len(artwork) != 1 or not re.fullmatch(r'res/drawable[^/]*/sticker_zodiac\.webp', artwork[0].filename)
+            or sha256(archive.read(artwork[0])).hexdigest() != ZODIAC_ART):
+        raise ValueError('Missing or changed Zodiac device artwork')
+
+
 def check_wince_resources(archive, cores):
     if not cores:
         return
@@ -459,6 +485,8 @@ def check_apk(path, files, mixed):
                         raise ValueError(f'Unexpected handheld state file {entry}')
                 check_tiger_resources(z)
                 check_educational_resources(z)
+        if not mixed and f'lib/{ABI}/{library("zodiac")}' in files:
+            check_zodiac_resources(z)
         if not mixed and f'lib/{ABI}/{library("gp2x")}' in files:
             check_gamepark_resources(z)
         if not mixed and f'lib/{ABI}/{library("exen")}' in files:
@@ -469,7 +497,7 @@ def check_apk(path, files, mixed):
         if not mixed:
             check_linux_resources(z, [c for c in RUNNERS if f'lib/{ABI}/{library(c)}' in files])
             check_wince_resources(z, [c for c in WINCE if f'lib/{ABI}/{library(c)}' in files])
-        libraries = {library(core) for core in ([*JNI, *WINCE] if mixed else selections())}
+        libraries = {library(core) for core in ([*JNI, *WINCE, *PIE] if mixed else selections())}
         guest = 'assets/rp2040/guest.rom' in files
         for name in entries:
             if name.endswith('/'):

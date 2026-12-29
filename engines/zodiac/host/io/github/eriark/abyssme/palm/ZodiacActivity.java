@@ -9,8 +9,8 @@ import android.os.Bundle;
 import android.view.MotionEvent;
 import android.widget.Toast;
 import io.github.eriark.abyssme.storage.StoragePaths;
+import io.github.eriark.abyssme.zodiac.bridge.BuildConfig;
 import java.io.*;
-import java.nio.file.*;
 import java.util.*;
 import java.util.zip.*;
 import ru.playsoftware.j2meloader.catalog.ZodiacMedia;
@@ -21,7 +21,7 @@ import ru.playsoftware.j2meloader.storage.StorageActivity;
 
 public final class ZodiacActivity extends HandheldActivity {
     private String id, title;
-    private NativePalm machine;
+    private NativeHandheldProcess machine;
     private File game;
     private volatile boolean closed;
     private boolean initialized, exiting, awaitingFirmware;
@@ -38,7 +38,7 @@ public final class ZodiacActivity extends HandheldActivity {
             game = new ZodiacLibrary().game(this, id);
             title = getIntent().getStringExtra("title");
             prepareSession(new File(Config.getConfigsDir(), "zodiac-" + id));
-            if (state != null && state.getBoolean("awaitingFirmware")) {
+            if (!BuildConfig.PORTABLE && state != null && state.getBoolean("awaitingFirmware")) {
                 awaitingFirmware = true;
                 pendingEntry = state.getString("pendingEntry");
                 return;
@@ -67,7 +67,8 @@ public final class ZodiacActivity extends HandheldActivity {
     }
 
     private void open(String entry) {
-        if (ZodiacLibrary.firmware(this).isFile() || getPreferences(0).getBoolean("skipFirmware", false)) {
+        if (BuildConfig.PORTABLE || ZodiacLibrary.firmware(this).isFile()
+            || getPreferences(0).getBoolean("skipFirmware", false)) {
             launch(entry);
             return;
         }
@@ -103,34 +104,12 @@ public final class ZodiacActivity extends HandheldActivity {
         new Thread(() -> {
             try {
                 File data = new File(StoragePaths.library(this), "zodiac/data/" + id);
-                Files.createDirectories(data.toPath());
-                List<String> cmd = new ArrayList<>();
-                cmd.add(new File(getApplicationInfo().nativeLibraryDir, "libzodiac_runner.so").getPath());
-                cmd.add("--headless");
-                File rom = ZodiacLibrary.firmware(this);
-                if (rom.isFile())
-                    Collections.addAll(cmd, "--rom", rom.getPath());
-                File ram = new File(data, "ram");
-                Files.createDirectories(ram.toPath());
-                Collections.addAll(cmd, "--ram", ram.getPath());
-                File source = game;
-                if (entry != null) {
-                    try (ZipFile zip = ZodiacLibrary.zip(game)) {
-                        File cache = new File(getCacheDir(), "zodiac/" + id);
-                        Files.createDirectories(cache.toPath());
-                        source = cacheEntry(zip, zip.getEntry(entry), cache);
-                        ZodiacCard.install(zip, new File(data, "card").toPath());
-                        for (ZipEntry e : Collections.list(zip.entries())) {
-                            if (!e.isDirectory() && e.getName().toLowerCase(Locale.ROOT).endsWith(".pdb")) {
-                                Collections.addAll(cmd, "--install", cacheEntry(zip, e, cache).getPath());
-                            }
-                        }
-                    }
-                }
-                cmd.add(source.getPath());
+                ZodiacLaunch launch = new ZodiacLaunch(new File(getApplicationInfo().nativeLibraryDir),
+                    new File(getCacheDir(), "zodiac/" + id), data, ZodiacLibrary.firmware(this),
+                    game, entry, BuildConfig.PORTABLE);
                 runOnUiThread(() -> {
                     if (!closed && !isFinishing())
-                        start(cmd, data);
+                        start(launch.command, launch.directory);
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
@@ -140,16 +119,8 @@ public final class ZodiacActivity extends HandheldActivity {
             }
         }, "Load Zodiac game").start();
     }
-    private static File cacheEntry(ZipFile zip, ZipEntry e, File cache) throws IOException {
-        String key =
-            UUID.nameUUIDFromBytes(e.getName().getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
-        Path dest = new File(cache, key).toPath();
-        if (!Files.exists(dest))
-            ZodiacCard.copy(zip, e, dest);
-        return dest.toFile();
-    }
     private void start(List<String> cmd, File data) {
-        machine = new NativePalm(new NativePalm.Listener() {
+        machine = new NativeHandheldProcess(new NativeHandheldProcess.Listener() {
             public void ready(int w, int h) {
                 width = w;
                 height = h;
@@ -168,16 +139,20 @@ public final class ZodiacActivity extends HandheldActivity {
                 finish();
             }
             public void saved(String error) {
-                if (error != null)
+                if (error != null && BuildConfig.PORTABLE) {
+                    exiting = false;
+                    Toast.makeText(ZodiacActivity.this, error, Toast.LENGTH_LONG).show();
+                } else if (error != null)
                     fail(error);
                 else if (exiting)
                     finish();
             }
-        });
+        }, BuildConfig.PORTABLE);
         machine.start(cmd, getCacheDir(), null, Collections.emptyList(), data);
     }
     @Override
     protected void more(GameMenuDialog menu) {
+        if (BuildConfig.PORTABLE) return;
         menu.action("Import Zodiac firmware", android.R.drawable.ic_menu_upload, () -> {
             menu.dismiss();
             pickFirmware();

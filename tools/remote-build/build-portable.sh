@@ -13,6 +13,7 @@ export BUILD_JOBS=1
 for core in picosystem gameking gp32 mre gp2x; do
     bash "engines/$core/portable/build.sh" android
 done
+ABYSSME_SKYEMU_SOURCES="$inputs/zodiac" bash engines/zodiac/portable/build.sh android
 bash engines/samd21/build.sh android
 bash engines/exen/portable/build-android.sh
 for core in zaurus didj; do

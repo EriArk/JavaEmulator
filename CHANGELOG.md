@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Tapwave Zodiac without Palm firmware
+
+Added an experimental [Tapwave Zodiac runner](docs/checks/2026-12-29-zodiac-portable.md) for selected native PRCs and ZIPs. Verified an OpenQuest save and cold load on Linux. Unrelated Palm PRCs retain their old route. No game, SDK or ROM is packaged.
+
 ## 2026-12-30 — Standalone Leapster and Leapster 2 routing
 
 The local [Leapster alternative](docs/checks/2026-12-29-leapster-portable.md) works with both console choices and keeps their storage separate. Direct imports and ZIPs reach the existing shelf without MAME. Checked generated programs, JNI, input, sound and save recovery on Linux. No release or real game acceptance.

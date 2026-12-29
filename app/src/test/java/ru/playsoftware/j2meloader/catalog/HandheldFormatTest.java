@@ -18,6 +18,12 @@ public class HandheldFormatTest {
         assertEquals(BuildConfig.BADA_PROBE, HandheldFormat.candidate("wave.OAP"));
     }
 
+    @Test public void zodiacCanInspectPalmProgramsWithoutClaimingAllPalmFiles() {
+        assertEquals(BuildConfig.PALM_PROBE || BuildConfig.ZODIAC_PROBE, HandheldFormat.candidate("demo.PRC"));
+        assertEquals(BuildConfig.PALM_PROBE ? 16 : 0, HandheldFormat.platform("demo.PRC"));
+        assertEquals(BuildConfig.PALM_PROBE, HandheldFormat.candidate("data.pdb"));
+    }
+
     @Test public void vSmileChipFilesReachInspectionWithoutForcingTheShelf() {
         assertEquals(BuildConfig.GAMEKING_PROBE, HandheldFormat.candidate("cart.U3"));
         assertEquals(0, HandheldFormat.platform("cart.U3"));

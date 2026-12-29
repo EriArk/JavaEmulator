@@ -27,12 +27,16 @@ def check_elf(platform, report):
     if not align or any(int(a, 0) < 16384 or int(a, 0) & (int(a, 0) - 1) for a in align):
         raise ValueError('Expected at least 16 KiB LOAD alignment')
     allowed = {'libandroid.so', 'libdl.so', 'liblog.so', 'libm.so', 'libc.so'}
+    required = {'libc.so'}
     if platform == 'didj':
-        allowed.add('libEGL.so')
+        required.add('libEGL.so')
+    if platform == 'zodiac':
+        required.add('libz.so')
+        allowed.remove('libandroid.so')
+    allowed.update(required)
     needed = set(re.findall(r'\(NEEDED\).*?\[([^\]]+)\]', report))
-    if (len(needed) != report.count('(NEEDED)') or 'libc.so' not in needed or needed - allowed
-            or '(RPATH)' in report or '(RUNPATH)' in report
-            or (platform == 'didj' and 'libEGL.so' not in needed)):
+    if (len(needed) != report.count('(NEEDED)') or required - needed or needed - allowed
+            or '(RPATH)' in report or '(RUNPATH)' in report):
         raise ValueError(f'Unexpected {platform} dependencies {sorted(needed)}')
 
 

@@ -830,7 +830,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             case 29: return R.string.platform_files_epoch;
             case 30: return R.string.platform_files_thumby;
             case 41: return R.string.platform_files_tiger;
-            case 49: return R.string.platform_files_zodiac;
+            case 49: return BuildConfig.ZODIAC_PORTABLE ? R.string.platform_no_system : R.string.platform_files_zodiac;
             case 48: return R.string.platform_files_newton;
             case 80: return R.string.platform_files_explorer;
             case 79: return R.string.platform_files_didj;

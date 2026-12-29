@@ -1,8 +1,21 @@
 plugins { id 'com.android.library' }
+def core = providers.gradleProperty('zodiacCore').getOrElse('ecliptic')
+if (!(core in ['ecliptic', 'portable'])) throw new GradleException('Use zodiacCore=ecliptic or portable')
+def portable = core == 'portable'
+def stage = rootProject.file('build/zodiac-portable')
 android {
     namespace 'io.github.eriark.abyssme.zodiac.bridge'
     compileSdk 34
-    defaultConfig { minSdk 29 }
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        minSdk 29
+        buildConfigField 'boolean', 'PORTABLE', portable.toString()
+    }
+    if (portable) {
+        sourceSets.debug.manifest.srcFile 'src/portable/AndroidManifest.xml'
+        sourceSets.main.assets.setSrcDirs([new File(stage, 'assets')])
+        sourceSets.main.jniLibs.setSrcDirs([new File(stage, 'jniLibs')])
+    }
 }
 
 def sticker = tasks.register('prepareZodiacSticker', Sync) {
@@ -11,4 +24,18 @@ def sticker = tasks.register('prepareZodiacSticker', Sync) {
     into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
 }
 android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
-tasks.named('preBuild').configure { dependsOn sticker }
+tasks.named('preBuild').configure {
+    dependsOn sticker
+    if (portable) {
+        doFirst {
+            def runner = new File(stage, 'jniLibs/arm64-v8a/libzodiac_portable.so')
+            def notice = new File(stage, 'assets/licenses/zodiac-portable.txt')
+            if (fileTree(new File(stage, 'jniLibs')).files != ([runner] as Set) || !runner.length() ||
+                    fileTree(new File(stage, 'assets')).files != ([notice] as Set) ||
+                    notice.bytes.digest('SHA-256') != '9edfb6212aabfc5bb8a75c32ceb53e4ff388c210cae640d0f729a820be17dc72' ||
+                    rootProject.file('design-concepts/platform-stickers/zodiac.webp').bytes.digest('SHA-256') !=
+                            '0b61eaa477bd63847d449131516738ce86009277e4745353963dd69f6da98e8a')
+                throw new GradleException('Check the portable Zodiac runner, notices and sticker (engines/zodiac/README.md)')
+        }
+    }
+}

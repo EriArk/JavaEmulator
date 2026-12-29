@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Tapwave Zodiac without Palm firmware (2026-12-30)
+
+[Local debug runner](checks/2026-12-29-zodiac-portable.md) for shelf 49. The ARM64 source projection now has 24 extra shelves of 31. A Linux ScummVM module ran OpenQuest from its title to the office, including an in-game save and cold load. The standalone path copies an existing SD card once and preserves private RAM. The Java routing and host diagnostic checks passed. Kyra, general Palm OS, Android and physical-device acceptance remain open.
+
 ## Standalone Leapster and Leapster 2 routing (2026-12-30)
 
 The [two-generation board](checks/2026-12-29-leapster-portable.md) adds shelf 53 to standalone GameKing, reaching 23 of 31 local ARM64 additions. Generated guests exercised the interpreter, pen, keys, PCM, storage and a second-process restore. File recognition now covers 136 CC0 catalogue identifiers. Four Java configurations and synthetic package checks passed. Real firmware, games, Android and Retroid remain untested on this path.

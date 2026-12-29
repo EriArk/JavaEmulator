@@ -73,6 +73,10 @@ final class ZodiacCard {
         Path dest = card.resolve(path).normalize();
         if (!dest.startsWith(card) || dest.equals(card) || Arrays.asList(path.split("/")).contains(".."))
             return;
+        for (Path current = dest; current != null && current.startsWith(card); current = current.getParent()) {
+            if (Files.isSymbolicLink(current))
+                throw new IOException("Linked Zodiac card path");
+        }
         if (!Files.exists(dest))
             copy(zip, e, dest);
     }

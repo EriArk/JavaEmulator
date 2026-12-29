@@ -17,6 +17,7 @@ SELECTIONS = {
     'mre': ('MRE_PROBE', {17}),
     'pocketpc': ('POCKETPC_PROBE', {22}),
     'gizmondo': ('GIZMONDO_PROBE', {23}),
+    'zodiac': ('ZODIAC_PROBE', {49}),
     'gp2x': ('GP2X_PROBE WIZ_PROBE CAANOO_PROBE', {56, 57, 58}),
     'bada': ('BADA_PROBE', {67}),
     'picosystem': ('PICOSYSTEM_PROBE', {69}),
@@ -81,7 +82,7 @@ def matrix(config=None):
         catalogue.check_ids(set(owner), built - (public - owner.keys()),
                             'Portable debug selection')
         # A visible shelf alone cannot prove which host opens the game.
-        for name, wanted in [('GP32_PORTABLE', True), ('GP2X_PORTABLE', True),
+        for name, wanted in [('GP32_PORTABLE', True), ('GP2X_PORTABLE', True), ('ZODIAC_PORTABLE', True),
                              ('MAME_HANDHELDS_PROBE', False)]:
             if generated.get(name) is not wanted:
                 raise ValueError(f'Expected {name}={wanted} in portable debug build')

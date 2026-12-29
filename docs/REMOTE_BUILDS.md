@@ -187,9 +187,13 @@ python3 -B engines/wince-portable/wince_sources.py collect giz "$WINCE_CACHE" \
     build/gizmondo-portable/sources --fetch
 ```
 
-Select all thirteen modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
+[Tapwave Zodiac](checks/2026-12-29-zodiac-portable.md) uses a separate
+copy of the two verified SkyEmu inputs. Stage them on the preparation
+host with `python3 -B engines/arm/sky/prepare.py build/zodiac-portable/sources`.
+
+Select all fourteen modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
 requires six more pinned files after the [Tiger LCD and R-Zone work](checks/2026-12-29-tiger-portable.md).
-Export 1,466 upstream files and three RP2040 companions. Earlier 736-file
+Export 1,468 upstream files and three RP2040 companions. Earlier 736-file
 source archives are incomplete. Rebuild the ten-shelf handheld library including [Leapster](checks/2026-12-29-leapster-portable.md)
 and its notice together.
 Supply the two locked Symbian ZIPs for OSP in `SYMBIAN_BUNDLE`. The GameKing
@@ -216,7 +220,7 @@ any APK preparation or transfer.
 
 The [restorer](../tools/remote-build/portable_kit.py) validates the kit
 and creates a new stage. The [builder](../tools/remote-build/build-portable.sh)
-runs the thirteen ARM64 builds serially with NDK r28c using the supplied inputs.
+runs the fourteen ARM64 builds serially with NDK r28c using the supplied inputs.
 Only this target extends the base Android image with the [pinned Rust
 toolchain](../tools/remote-build/portable-rust.sha256) for frozen builds.
 Gradle assembles F-Droid debug and compiles its instrumentation sources.

@@ -108,6 +108,7 @@ android {
         buildConfigField 'boolean', 'LINUX_PHONE_PROBE', 'false'
         buildConfigField 'boolean', 'BREW_PROBE', 'false'
         buildConfigField 'boolean', 'ZODIAC_PROBE', 'false'
+        buildConfigField 'boolean', 'ZODIAC_PORTABLE', 'false'
         buildConfigField 'boolean', 'NEWTON_PROBE', 'false'
         buildConfigField 'boolean', 'PSION_SIBO', (providers.gradleProperty('psionProbe').orNull == 'true').toString()
         buildConfigField 'boolean', 'PSION_PROBE', 'false'
@@ -709,12 +710,21 @@ if (providers.gradleProperty('pewpewProbe').orNull == 'true') {
     android.sourceSets.debug.assets.srcDir rootProject.file('engines/pewpew/assets')
 }
 if (findProject(':zodiac-probe') != null) {
-    if (findProject(':palm-probe') == null) throw new GradleException('Zodiac uses the Palm native Android host. Enable palmProbe as well.')
+    if (providers.gradleProperty('zodiacCore').orNull == 'portable') {
+        if (armv7) throw new GradleException('Standalone Zodiac requires ARM64')
+        android.defaultConfig.ndk.abiFilters 'arm64-v8a'
+        android.variantFilter { v -> v.ignore = v.buildType.name != 'debug' || !(v.flavors*.name == ['fdroid']) }
+        android.buildTypes.debug.buildConfigField 'boolean', 'ZODIAC_PORTABLE', 'true'
+        if (findProject(':palm-probe') == null && findProject(':dingoo-probe') == null)
+            android.buildTypes.debug.applicationIdSuffix = '.zodiaccheck.debug'
+    } else {
+        if (findProject(':palm-probe') == null) throw new GradleException('The Ecliptic player requires palmProbe.')
+        android.sourceSets.debug.jniLibs.srcDir rootProject.file('build/zodiac/jni')
+        android.sourceSets.debug.res.srcDir rootProject.file('build/zodiac/res')
+    }
     dependencies.add('debugImplementation', project(':zodiac-probe'))
     android.buildTypes.debug.buildConfigField 'boolean', 'ZODIAC_PROBE', 'true'
     android.sourceSets.debug.java.srcDir rootProject.file('engines/zodiac/host')
-    android.sourceSets.debug.jniLibs.srcDir rootProject.file('build/zodiac/jni')
-    android.sourceSets.debug.res.srcDir rootProject.file('build/zodiac/res')
 }
 if (findProject(':newton-probe') != null && !gradle.ext.has('releaseHandhelds')) {
     dependencies.add('debugImplementation', project(':newton-probe'))

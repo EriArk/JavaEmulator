@@ -1,0 +1,18 @@
+AbyssME standalone Tapwave Zodiac runner
+SPDX-License-Identifier: GPL-3.0-only
+
+The loader, ARM bus, host services and Android adapter are part of AbyssME.
+Keep the GPLv3 text and corresponding sources with a distribution.
+The runner uses the platform's zlib for gzip input.
+
+SkyEmu src/arm7.h, MIT license below
+https://github.com/skylersaleh/SkyEmu/tree/c40cef7797143a37ae57dc771cd32899e02191f9
+AbyssME wrapper in engines/arm/sky.
+
+Interoperability references only
+https://github.com/vs-sr-dev/ecliptic/tree/5edb1a165ff5dc4e7fc1774f13c5fd8478691d28
+https://github.com/scummvm/scummvm/tree/5d6afdd765c24f58741843c757b9a8752c32f135/backends/platform/PalmOS/Src
+No Ecliptic tables, ScummVM program, firmware or SDK files are linked or staged.
+
+Zodiac 2 sticker based on a public domain photograph by Evan-Amos
+https://commons.wikimedia.org/wiki/File:Tapwave-Zodiac2-FL.jpg
