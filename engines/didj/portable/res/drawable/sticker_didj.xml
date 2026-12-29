@@ -1,0 +1,15 @@
+<!-- Original AbyssME artwork. SPDX-License-Identifier: GPL-3.0-only -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp" android:height="82dp" android:viewportWidth="160" android:viewportHeight="82">
+    <path android:fillColor="#FFF9EB" android:pathData="M25,4Q80,-2 135,4C164,6 167,76 141,80Q130,83 111,77H49Q30,83 19,80C-7,76 -4,6 25,4Z"/>
+    <path android:fillColor="#162635" android:pathData="M25,7Q80,1 135,7C160,9 163,73 140,77Q129,80 111,74H49Q31,80 20,77C-3,73 0,9 25,7Z"/>
+    <path android:fillColor="#719634" android:pathData="M25,11Q80,5 135,11C156,13 158,70 139,73Q128,76 111,70H49Q32,76 21,73C2,70 4,13 25,11Z"/>
+    <path android:fillColor="#B4D849" android:pathData="M25,11Q80,5 135,11C153,13 158,63 138,67L111,64H49L22,67C2,63 7,13 25,11Z"/>
+    <path android:fillColor="#24434D" android:pathData="M39,20Q39,11 49,11H111Q121,11 121,20V60Q121,69 111,69H49Q39,69 39,60Z"/>
+    <path android:fillColor="#80DEE3" android:pathData="M48,16H112Q116,16 116,20V60Q116,64 112,64H48Q44,64 44,60V20Q44,16 48,16Z"/>
+    <path android:fillColor="#347C91" android:pathData="M44,52Q55,29 74,48Q99,22 116,46V60Q116,64 112,64H48Q44,64 44,60Z"/>
+    <path android:fillColor="#20516A" android:pathData="M44,57Q61,41 83,56Q99,46 116,54V60Q116,64 112,64H48Q44,64 44,60Z"/>
+    <path android:fillColor="#FFF1B7" android:pathData="M57,30a6,6 0,1 0,12 0a6,6 0,1 0,-12 0"/>
+    <path android:fillColor="#192C42" android:pathData="M19,27H28V35H36V44H28V52H19V44H11V35H19ZM123,46a7,7 0,1 0,14 0a7,7 0,1 0,-14 0M135,33a7,7 0,1 0,14 0a7,7 0,1 0,-14 0M20,20h10v4H20ZM130,56h10v4h-10Z"/>
+    <path android:fillColor="#FFAC3A" android:pathData="M125,45a5,5 0,1 0,10 0a5,5 0,1 0,-10 0M137,32a5,5 0,1 0,10 0a5,5 0,1 0,-10 0"/>
+</vector>

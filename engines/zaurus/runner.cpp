@@ -13,8 +13,7 @@
 #include <vector>
 #include "MainLoop.h"
 #include "MachineSession.h"
-#include "storage/ZaurusCf.h"
-#include <fcntl.h>
+#include "disk.h"
 #include "audio_queue.h"
 #include "cputil.h"
 #include "soc_PXA.h"
@@ -59,7 +58,11 @@ static void run(const char* nandFile, const char* driveFile) {
     std::string identity;
     if (!frondNative::microdriveIdFor(folder,identity))
         throw std::runtime_error("Could not identify the Zaurus disk");
+#ifdef ABYSSME_ZAURUS_PORTABLE
+    if (!cpuSetFastEngine(false)) throw std::runtime_error("Zaurus interpreter unavailable");
+#else
     cpuSetFastEngine(true);
+#endif
     SocPXA soc(deviceTypeSpitz, 64 * 1024 * 1024, prom.data(), prom.size(),
                nand.data(), nand.size(), -1, 2, resume);
     if (resume) {
@@ -133,17 +136,7 @@ static void run(const char* nandFile, const char* driveFile) {
 }
 
 int main(int argc, char** argv) {
-    if (argc == 4 && std::string(argv[1]) == "--prepare") {
-        try {
-            frondStorage::Fd archive(open(argv[2],O_RDONLY | O_CLOEXEC));
-            frondStorage::Fd output(open(argv[3],O_WRONLY | O_TRUNC | O_CLOEXEC));
-            if (archive.fd < 0 || output.fd < 0) throw std::runtime_error("Cannot open Zaurus disk files");
-            frondZaurusCf::Request request;
-            request.hdd1Fd = archive.fd;
-            frondZaurusCf::buildToFd(request,output.fd);
-            return 0;
-        } catch (const std::exception& e) { fprintf(stderr,"%s\n",e.what()); return 1; }
-    }
+    if (argc == 4 && std::string(argv[1]) == "--prepare") return prepareDisk(argv[2], argv[3]);
     if (argc != 3) return 2;
     channel = fdopen(dup(STDOUT_FILENO), "wb");
     if (!channel || dup2(STDERR_FILENO, STDOUT_FILENO) < 0) return 1;

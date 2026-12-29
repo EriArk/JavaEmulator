@@ -1,0 +1,14 @@
+AbyssME Sharp Zaurus SL-C3000 interpreter
+AbyssME process adapter, disk preparation and offline changes (GPL-3.0-only).
+Frond v0.21.0 (GPL-3.0-or-later), built on CloudpilotEmu and Dmitry
+Grinberg's uARM (https://github.com/uARM-Palm/uARM). The selected tree
+includes ymfm (BSD-3-Clause), zip and Rich Geldreich's miniz (Unlicense).
+Frond card identification uses code from Zunawe/md5-c, derived from the
+RSA Data Security, Inc. MD5 Message-Digest Algorithm. The upstream author
+permits reuse in the README at the md5-c revision listed below.
+Changes to Frond on 2026-12-29 restrict the PXA process to the SL-C3000,
+omit Palm injection and substitute inactive Palm and network interfaces.
+The user provides all system files and games. The Frond app, its SDL
+frontend, Dynarmic, network libraries and Palm UAE engine are absent.
+The AbyssME source tree includes the source list, patch and build instructions
+in engines/zaurus/portable and tools/linux-guest-probe.

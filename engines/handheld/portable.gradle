@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Keep optional replacement checks out of the base, production and legacy builds.
 def enabled = []
-for (name in ['picosystem', 'gameking', 'gp32', 'mre', 'bada', 'gamebuinometa', 'tinyarcade']) {
+for (name in ['picosystem', 'gameking', 'gp32', 'mre', 'bada', 'gamebuinometa', 'tinyarcade', 'exen', 'zaurus', 'didj']) {
     if (findProject(":${name}-probe") == null) continue
     def core = providers.gradleProperty("${name}Core").orNull
     def selected = name == 'bada' ? core in ['osp', 'both'] :
@@ -9,10 +9,16 @@ for (name in ['picosystem', 'gameking', 'gp32', 'mre', 'bada', 'gamebuinometa', 
     if (selected) enabled.add(name)
 }
 if (!enabled) return
+// Both guest launchers execute a PIE from ApplicationInfo.nativeLibraryDir.
+if (enabled.any { it in ['zaurus', 'didj'] }) android.packagingOptions.jniLibs.useLegacyPackaging = true
 
 // These libraries have already been stripped by their NDK build scripts.
 // Preserve the exact bytes inspected before the APK merge.
 enabled.each { name ->
+    if (name in ['zaurus', 'didj']) {
+        android.packagingOptions.jniLibs.keepDebugSymbols.add("**/lib${name}_run.so".toString())
+        return
+    }
     def suffix = name == 'bada' ? 'osp' : 'portable'
     android.packagingOptions.jniLibs.keepDebugSymbols.add("**/libabyss${name}_${suffix}.so".toString())
 }

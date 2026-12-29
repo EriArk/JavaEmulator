@@ -3,6 +3,7 @@
 """Check isolated ARM64 candidates and their reviewed third-party source inputs."""
 import argparse
 from hashlib import sha256
+from importlib import import_module
 import json
 import os
 from pathlib import Path
@@ -24,6 +25,9 @@ from mre.portable import prepare as mre
 from kit import GPL, PICOSYSTEM, check_module, check_paths, gpl_text, write_zip
 from runtime import read_tree, validate_sources
 
+linux_sources = import_module('linux-guest-probe.prepare')
+linux_stage = import_module('linux-guest-probe.check')
+RUNNERS = tuple(linux_stage.NOTICE)
 COMMON = 'start stop frame button speed pause exited'
 # The SAMD21 interpreters build entirely from repository sources.
 SAMD = {
@@ -54,10 +58,10 @@ NOTICES = {
     'mre': {'mre-portable.txt': 'dd59bf99b10684fbc258c88afce03eeaa7acc694768f9490be9d3171cbceec34'},
     'bada': {'bada-osp.txt': '18430180e1c1f7fd7976ab3f0cb897bf931aa9fbaa4a52c41336b6cbefda6487'},
 }
-LEGACY_LIBS = {'libabyssexen.so', 'libabysspicosystem.so', 'libabyssgp32.so', 'libabyssmre.so', 'libunicorn.so',
+LEGACY_LIBS = {'libdidj_unicorn.so', 'libabyssexen.so', 'libabysspicosystem.so', 'libabyssgp32.so', 'libabyssmre.so', 'libunicorn.so',
                'libabyssgameking.so', 'libgkmame.so', 'libabysstama.so', 'libbadapython.so',
                'libabyssbadarar.so', 'libabyssgamebuinometa.so', 'libabysstinyarcade.so'}
-LEGACY_ASSETS = ('assets/licenses/exen/', 'assets/bada/', 'assets/licenses/bada/', 'assets/licenses/mre/',
+LEGACY_ASSETS = ('assets/licenses/zaurus/', 'assets/licenses/didj/', 'assets/licenses/exen/', 'assets/bada/', 'assets/licenses/bada/', 'assets/licenses/mre/',
                  'assets/licenses/gameking/', 'assets/licenses/gp32-', 'assets/microvision/',
                  'assets/licenses/tinyarcade.txt', 'assets/licenses/gamebuinometa.txt',
                  'assets/licenses/mre-art.txt', 'assets/licenses/mre-unifont.txt',
@@ -71,11 +75,19 @@ UNIFONT_TERMS = 'e04c2b7fcb5df795898f64de13396ad69718d9052985171c5be8d41503d8e05
 MAME_ART = '6d8aea3f7f9f7edd7fc228aa4314400a21611d59d1c2b06e145b2b35e6570c81'
 
 
+def selections():
+    # Native child processes have no JNI symbols. Validate their ELF
+    # interpreter, marker, dependencies and notice with the runner gate.
+    return [*JNI, *RUNNERS]
+
+
 def stage_name(core):
     return core + ('-osp' if core == 'bada' else '-portable')
 
 
 def library(core):
+    if core in RUNNERS:
+        return 'lib' + core + '_run.so'
     return 'libabyss' + stage_name(core).replace('-', '_') + '.so'
 
 
@@ -93,7 +105,9 @@ def check_source(core, files):
     if core == 'picosystem':
         validate_sources('pico', files)
         return
-    if core in REPO_ONLY:
+    if core in RUNNERS:
+        expected = linux_sources.manifest(ROOT / 'engines' / core)[1]
+    elif core in REPO_ONLY:
         expected = {}
     elif core == 'bada':
         expected = {**{'hle/' + k: v for k, v in hle.FILES.items()},
@@ -122,6 +136,8 @@ def sources(cores, archive=None, symbian=None):
             items = {k[len(prefix):]: v for k, v in archive.items() if k.startswith(prefix)}
         elif core in REPO_ONLY:
             items = {}
+        elif core in RUNNERS:
+            items = read_tree(BUILD / 'portable-upstreams' / core)
         elif core == 'picosystem':
             items = read_tree(BUILD / 'boards/sources/pico')
         else:
@@ -226,6 +242,12 @@ def staged(cores, tool):
         folder = root / 'jniLibs'
         if {p.relative_to(folder).as_posix() for p in folder.rglob('*') if p.is_file()} != {binary}:
             raise ValueError(f'Expected only {binary} in {folder}')
+        if core in RUNNERS:
+            linux_stage.check(core, root, readelf(tool))
+            files['lib/' + binary] = (folder / binary).read_bytes()
+            notice = f'assets/licenses/{core}-portable.txt'
+            files[notice] = (root / notice).read_bytes()
+            continue
         files['lib/' + binary] = check_elf(core, folder / binary, tool)
         assets = read_tree(root / 'assets')
         expected = {'licenses/' + name: value for name, value in NOTICES[core].items()}
@@ -303,6 +325,23 @@ def check_exen_resources(archive):
         raise ValueError('Missing or changed ExEn device artwork')
 
 
+def check_linux_resources(archive, runners):
+    for core in runners:
+        base = 'sticker_' + core
+        matches = [i for i in archive.infolist()
+                   if i.filename.rsplit('/', 1)[-1].split('.', 1)[0].casefold() == base]
+        if (len(matches) != 1 or not re.fullmatch(r'res/drawable[^/]*/' + base + r'\.xml', matches[0].filename)
+                or not matches[0].file_size):
+            raise ValueError(f'Missing or unexpected standalone {core} vector')
+    if runners:
+        for path in archive.namelist():
+            name = path.rsplit('/', 1)[-1].casefold()
+            if ((name.startswith('libzaurus_') and name != library('zaurus')) or
+                    name in ('frond.apk', 'nand.bin', 'nand.img', 'disk.img', 'rootfs.img', 'zimage') or
+                    path.casefold().startswith(('assets/didj/', 'assets/zaurus/'))):
+                raise ValueError(f'Unexpected Linux guest input {path}')
+
+
 def check_apk(path, files, mixed):
     check_paths(path, ('lib/', 'assets/licenses/', 'assets/rp2040/', 'assets/microvision/'))
     with ZipFile(path) as z:
@@ -322,7 +361,9 @@ def check_apk(path, files, mixed):
         boards = [c for c in SAMD if f'lib/{ABI}/{library(c)}' in files]
         if boards and not mixed:
             check_samd_resources(z, boards)
-        libraries = {library(core) for core in JNI}
+        if not mixed:
+            check_linux_resources(z, [c for c in RUNNERS if f'lib/{ABI}/{library(c)}' in files])
+        libraries = {library(core) for core in (JNI if mixed else selections())}
         guest = 'assets/rp2040/guest.rom' in files
         for name in entries:
             if name.endswith('/'):
@@ -350,9 +391,9 @@ def main():
     check.add_argument('--readelf', type=Path)
     check.add_argument('--mixed', action='store_true', help='Allow private legacy components in a tester APK')
     for cmd in (check, output):
-        cmd.add_argument('--core', choices=JNI, action='append', help='Repeat for a subset. Default is all listed cores')
+        cmd.add_argument('--core', choices=selections(), action='append', help='Repeat for a subset. Default is all listed cores')
     args = parser.parse_args()
-    cores = list(dict.fromkeys(args.core or JNI))
+    cores = list(dict.fromkeys(args.core or selections()))
     try:
         if args.command == 'export':
             export(cores, args.dest, args.symbian)

@@ -1,0 +1,13 @@
+AbyssME LeapFrog Didj interpreter
+AbyssME process adapter and CPU integration (GPL-3.0-only).
+didjemu (MIT), SkyEmu ARM interpreter (MIT), gl4es (MIT and component terms),
+Ogg, Vorbis and Theora (Xiph.Org BSD notices below).
+Modifications to didjemu include Android audio, display and file handling,
+a SkyEmu CPU and thread adapter, guest bounds checks and removal of the
+desktop CPU tracing hooks. The 2026-12-29 source selection contains no
+Unicorn or QEMU implementation. The user provides Didj software.
+The AbyssME source tree includes the source list, patches and recipes in
+engines/didj, engines/arm/sky and tools/linux-guest-probe.
+gl4es includes stb_dxt 1.04, public domain by Fabian Giesen and stb.
+The SGI Free Software License B 2.0 text below is the SPDX template for
+the reference in Khronos GLES headers. The original notices are retained.

@@ -19,11 +19,11 @@ def read(path):
     with ZipFile(path) as archive:
         entries = {name: archive.read(name) for name in archive.namelist() if not name.endswith('/')}
     guest = {name: entries.pop(name) for name in list(entries) if name.startswith('rp2040/')}
-    return cores.sources(cores.JNI, archive=entries), cores.guest_files(guest)
+    return cores.sources(cores.selections(), archive=entries), cores.guest_files(guest)
 
 
 def export(sources, output):
-    files = cores.verify_zip(cores.JNI, sources)
+    files = cores.verify_zip(cores.selections(), sources)
     guest = cores.guest_files()
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as folder:

@@ -1,0 +1,30 @@
+--- a/core/src/uarm/uarm/soc_PXA.cpp
++++ b/core/src/uarm/uarm/soc_PXA.cpp
+@@ -56,5 +56,5 @@
+ #include "reschedule.h"
+ #include "rom_info5.h"
+-#include "syscall_dispatch.h"
++#include <stdexcept>
+ #include "deviceSonyTG50.h"
+ #include "md5.h"
+@@ -129,13 +129,6 @@
+     patchDispatchSetCpu(patchDispatch, cpu);
+
+-    syscallDispatch = initSyscallDispatch(this);
+-    // TX boots through IPL/NAND. E2 ROM patches are not validated for this layout.
+-    // Retail E2 keeps SysSleep and auto-off. Firmware with Power disabled uses
+-    // the inherited no-sleep patch, as does the patched FrankenE2 ROM.
+-    // The Zire 72's 5.2.8 ROM runs unpatched, like the TX.
+-    if (!spitz && deviceType != deviceTypeTG50 && deviceType != deviceTypeTX && deviceType != deviceTypeZire72)
+-        patchContext = registerPatches(patchDispatch, syscallDispatch, cpu, systemState,
+-            deviceType == DeviceType5::deviceTypeE2 && !disableSleep ? PATCH_FEATURE_ALL & ~PATCH_FEATURE_NO_SLEEP
+-                                                     : PATCH_FEATURE_ALL);
++    // This runner never injects Palm calls into the ARM guest.
++    if (!spitz) throw std::runtime_error("Expected an SL-C3000");
+
+     ram = ramInit(mem, this, RAM_BASE, ramBackingSize, &bufferMemory, true);
+@@ -770,3 +763,3 @@
+         case SCHEDULER_TASK_PCM:
+-            if (!syscallDispatchInProgress(syscallDispatch)) devicePcmPeriodic(dev);
++            devicePcmPeriodic(dev);
+             return (pcmSuspended && pcmEnabled && !fastAudioRouted) ? 0 : 1;

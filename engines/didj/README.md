@@ -20,3 +20,13 @@ On the Android build server, set `ANDROID_NDK_HOME` to NDK 28.2.13676358 and `DI
 | ogg, vorbis, theora | [Xiph.Org](https://github.com/xiph) |
 
 The pins and notice copy steps are in [build-native.sh](build-native.sh). Firmware, game assets and compiled binaries are maintainer inputs. [License scope](../../docs/LICENSING.md)
+
+## Source candidate
+
+The private profile above remains the default (`didjCore=unicorn`). The separate
+`-PdidjProbe=true -PdidjCore=portable` profile accepts only the interpreter
+stage in `build/didj-portable`. It uses the [pinned sources](portable/sources.sha256),
+the shared [SkyEmu adapter](../arm/sky/arm.c), an original vector sticker and
+the same player-supplied system and game directories. The source recipe
+excludes Unicorn and QEMU. See the [host checks and manual server steps](../../docs/checks/2026-12-29-linux-portable.md)
+for the synthetic guest and the remaining hardware checks.

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-29 — Standalone Sharp Zaurus and LeapFrog Didj
+
+**Local, unreleased.** The Zaurus test build can prepare its interpreter from source. The Didj option replaces Unicorn with the shared ARM interpreter. The isolated server recipe checks both runners, notices and input files. [Linux checks and limits](docs/checks/2026-12-29-linux-portable.md).
+
 ## 2026-12-29 — Independent ExEn player and persistent progress
 
 **Local, unreleased.** The optional ExEn player supports playfields, dialogs, timers, sound and per-game saves. Crazy Cobra reached level 002 from a cold start on Linux. The isolated debug build recipe selects this player without bundling the simulator or game files. [Checks and limits](docs/checks/2026-12-29-exen-runtime.md).

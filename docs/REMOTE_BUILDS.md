@@ -150,9 +150,19 @@ host stage for the five [original module selections](checks/2026-12-26-portable-
 The [two SAMD21 additions](checks/2026-12-29-samd21-portable.md) build from
 the checkout and use no external kit entries. The [independent ExEn player](checks/2026-12-29-exen-runtime.md)
 also builds from this checkout. It replaces the engine on an existing shelf
-and uses separate saves. Select all eight modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
+and uses separate saves. The [Zaurus and Didj runners](checks/2026-12-29-linux-portable.md) use 322 and 280
+pinned upstream files respectively. Prepare them in fresh directories with
+the following commands. For local input trees, append the matching
+`--inputs /path/to/components` to each command.
+
+```bash
+python3 -B tools/linux-guest-probe/prepare.py fetch zaurus build/portable-upstreams/zaurus
+python3 -B tools/linux-guest-probe/prepare.py fetch didj build/portable-upstreams/didj
+```
+
+Select all ten modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
 requires six more pinned files after the [Tiger LCD and R-Zone work](checks/2026-12-29-tiger-portable.md).
-Export 129 upstream files and three RP2040 companions. Earlier 123-file
+Export 731 upstream files and three RP2040 companions. Earlier 129-file
 source archives are incomplete. Rebuild the eight-shelf handheld library
 and its notice together.
 Supply the two locked Symbian ZIPs for OSP in `SYMBIAN_BUNDLE`. The GameKing
@@ -179,7 +189,7 @@ any APK preparation or transfer.
 
 The [restorer](../tools/remote-build/portable_kit.py) validates the kit
 and creates a new stage. The [builder](../tools/remote-build/build-portable.sh)
-runs the eight ARM64 builds serially with NDK r28c using the supplied inputs.
+runs the ten ARM64 builds serially with NDK r28c using the supplied inputs.
 Gradle assembles F-Droid debug and compiles its instrumentation sources.
 A second check compares the packaged libraries, notices and guest assets.
 The builder reports the input pin, without claiming device results.

@@ -24,9 +24,13 @@ The private build reuses the project's Ruffle distribution and notices. The Expl
 
 ## LeapFrog Didj development module
 
+The [standalone opt-in build](checks/2026-12-29-linux-portable.md) uses a [file-level manifest](../engines/didj/portable/sources.sha256) for the didjemu, SkyEmu, gl4es and Xiph inputs. Its [notice](../engines/didj/portable/NOTICE.txt) is expanded with the selected component terms and credits. No Unicorn, console firmware, root filesystem or game belongs in the portable stage. The ARM64 link and complete package remain unverified.
+
 The private ARM64 process uses didjemu (MIT), gl4es (MIT), the Xiph Ogg, Vorbis and Theora decoders, and the same Unicorn revision used by the private MRE build. The native build copies each component's notices to the APK. Unicorn includes GPLv2 and separately licensed code. The private build uses player-supplied firmware and cartridge contents. A public distribution review is outstanding. [Build sources and pins](../engines/didj/build-native.sh)
 
 ## Sharp Zaurus development module
+
+The [standalone opt-in build](checks/2026-12-29-linux-portable.md) selects 322 [source and notice files](../engines/zaurus/portable/sources.sha256) for the SL-C3000 interpreter. The [notice](../engines/zaurus/portable/NOTICE.txt) identifies Frond, its retained components and the offline changes. The original APK, its prebuilt libraries, NAND and disks are excluded. The ARM64 link and complete package remain unverified.
 
 The private SL-C3000 build uses Frond v0.21.0. Its license and component notices are copied into the APK under `assets/licenses/zaurus/`. The build uses the official binary and matching headers. The public build configuration excludes this module. Players provide the NAND, HDD1 archive and game packages. [Build inputs](../engines/zaurus/README.md) · [Upstream licensing](https://github.com/roge-rm/frond/tree/v0.21.0/licences)
 

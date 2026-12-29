@@ -154,6 +154,56 @@ class PortablePackaging(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'Tiger|R-Zone'):
                 cores.check_apk(self.app, files, False)
 
+    def test_linux_stages_require_private_data_to_stay_outside_package(self):
+        resources = {}
+        for core in cores.RUNNERS:
+            lib = cores.library(core)
+            self.reports[lib] = '\n'.join([
+                'Class: ELF64', 'Machine: AArch64', 'Type: DYN',
+                '[Requesting program interpreter: /system/bin/linker64]',
+                '  LOAD 0x00 0x00 0x00 0x00 0x00 R E 0x4000',
+                '  (NEEDED) Shared library: [libc.so]',
+                '  (NEEDED) Shared library: [libEGL.so]' if core == 'didj' else '',
+                f'  1: 0 4 OBJECT GLOBAL DEFAULT 11 abyssme_{core}_portable_v1',
+            ])
+            runtime.write_files(self.build / cores.stage_name(core), {
+                f'jniLibs/{cores.ABI}/{lib}': elf(core),
+                f'assets/licenses/{core}-portable.txt': core.encode(),
+            })
+            resources[f'res/drawable/sticker_{core}.xml'] = b'compiled vector'
+        with patch.object(cores.linux_stage, 'NOTICE', {c: digest(c.encode()) for c in cores.RUNNERS}):
+            files = cores.staged(cores.RUNNERS, 'test-readelf')
+            for core in cores.RUNNERS:
+                original = self.reports[cores.library(core)]
+                for bad in (original.replace('_portable_v1', '_private_v1'),
+                            original.replace('0x4000', '0x6000'),
+                            original + '\n (NEEDED) Shared library: [libunicorn.so]'):
+                    self.reports[cores.library(core)] = bad
+                    with self.assertRaises(ValueError):
+                        cores.staged([core], 'test-readelf')
+                self.reports[cores.library(core)] = original
+        package = {**files, **resources}
+        self.merged(package)
+        cores.check_apk(self.app, files, False)
+        for name in ('lib/arm64-v8a/libdidj_unicorn.so', 'lib/arm64-v8a/libzaurus_main.so',
+                     'assets/licenses/zaurus/other.txt', 'assets/licenses/didj/LICENSE',
+                     'res/drawable-nodpi/sticker_didj.webp', 'res/drawable/sticker_zaurus.png',
+                     'assets/nand.bin', 'assets/Frond.apk', 'assets/zaurus/system.img'):
+            self.merged({**package, name: b'unreviewed'})
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                cores.check_apk(self.app, files, False)
+
+    def test_linux_sources_require_exact_unpatched_manifest(self):
+        for core in cores.RUNNERS:
+            pins = cores.linux_sources.manifest(cores.ROOT / 'engines' / core)[1]
+            self.assertGreater(len(pins), 50)
+            sample = {'src/LICENSE': b'test'}
+            with patch.object(cores.linux_sources, 'manifest', return_value=({}, {'src/LICENSE': digest(b'test')})):
+                cores.check_source(core, sample)
+                for bad in ({}, {'src/LICENSE': b'changed'}, {**sample, 'app.apk': b'private'}):
+                    with self.assertRaises(ValueError):
+                        cores.check_source(core, bad)
+
     def exen_resources(self):
         return {'res/drawable-nodpi-v4/sticker_exen.webp':
                     (cores.ROOT / 'design-concepts/platform-stickers/exen.webp').read_bytes()}

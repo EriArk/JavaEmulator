@@ -65,7 +65,11 @@ void host_poll_input(Emu &emu) {
         if (available == 0) break;
         int32_t cmd[3];
         if (available < 0 || !(event.revents & POLLIN) || fread(cmd,sizeof(cmd),1,stdin) != 1 || cmd[0]=='Q') {
-            emu.exited = true; uc_emu_stop(emu.uc); return;
+            emu.exited = true;
+#ifndef ABYSSME_DIDJ_PORTABLE
+            uc_emu_stop(emu.uc);
+#endif
+            return;
         }
         if (cmd[0]=='K' && cmd[1]>=0 && cmd[1]<12) {
             const uint32_t bit = 1u << cmd[1];

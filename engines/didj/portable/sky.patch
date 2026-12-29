@@ -1,0 +1,545 @@
+--- a/src/emu.h
++++ b/src/emu.h
+@@ -1,4 +1,4 @@
+ // didjemu - LeapFrog Didj high-level emulator
+-// Core: guest memory, Unicorn CPU, HLE thunks, guest calls.
++// Core: guest memory, SkyEmu CPU, HLE thunks, guest calls.
+ #pragma once
+ #include <cstdint>
+@@ -8,10 +8,9 @@
+ #include <functional>
+ #include <unordered_map>
+-#include <unicorn/unicorn.h>
+-#include <atomic>
++#include "arm.h"
+
+ typedef uint32_t gaddr;
+
+-// Guest memory layout (all regions are host-backed via uc_mem_map_ptr,
++// Guest memory layout (all regions are host-backed,
+ // so a guest pointer translates to a host pointer with g2h()).
+ enum : gaddr {
+@@ -38,5 +37,11 @@
+
+ struct Emu {
+-    uc_engine *uc = nullptr;
++    Emu() = default;
++    Emu(const Emu &) = delete;
++    Emu &operator=(const Emu &) = delete;
++    ~Emu();
++    bool startCpu();
++    bool runCpu();
++    void restoreCpu(const ArmState &state);
+     std::vector<Region> regions;
+     std::vector<Thunk> thunks;
+@@ -56,10 +61,4 @@
+     std::function<void(Emu &)> asyncPump;  // run after top-level HLE calls (event delivery)
+     bool inAsyncPump = false;
+-    std::atomic<bool> watchdogHit{false}; // DIDJ_WATCHDOG: set (+ uc_emu_stop) by a host thread
+-    // --watch SYMBOL: log calls to guest functions (resolved as libraries get loaded)
+-    struct Watch { std::string name; gaddr addr = 0; uint32_t hits = 0; };
+-    std::vector<Watch> watches;
+-    void watchResolve(const std::function<gaddr(const std::string &)> &resolve);
+-
+     bool init();
+     uint8_t *g2h(gaddr a, uint32_t len = 1);
+--- a/src/emu.cpp
++++ b/src/emu.cpp
+@@ -16,43 +16,6 @@
+ }
+
+-static void hook_intr(uc_engine *uc, uint32_t intno, void *user) {
+-    Emu &e = *(Emu *)user;
+-    uint32_t pc = e.reg(15), cpsr;
+-    uc_reg_read(uc, UC_ARM_REG_CPSR, &cpsr);
+-    if (intno != 2) {
+-        LOG("!! unexpected interrupt %u at pc=%08x\n", intno, pc);
+-        e.exited = true; e.exitCode = 128 + 4;
+-        uc_emu_stop(uc);
+-        return;
+-    }
+-    gaddr insn = pc - ((cpsr & 0x20) ? 2 : 4);
+-    if (insn >= THUNK_BASE && insn < THUNK_BASE + THUNK_SIZE) {
+-        e.pendingThunk = (int)((insn - THUNK_BASE) / 8);
+-        uc_emu_stop(uc);
+-        return;
+-    }
+-    // handled outside the hook (Emu::runUntilReturn / thread slices): a syscall may
+-    // block and switch threads, which means running guest code again
+-    e.pendingThunk = -2;
+-    uc_emu_stop(uc);
+-}
+-
+-static bool hook_unmapped(uc_engine *uc, uc_mem_type type, uint64_t addr, int size, int64_t value, void *user) {
+-    Emu &e = *(Emu *)user;
+-    LOG("!! invalid memory %s at %08llx (size %d)\n",
+-        type == UC_MEM_WRITE_UNMAPPED ? "write" : type == UC_MEM_FETCH_UNMAPPED ? "fetch" : "read",
+-        (unsigned long long)addr, size);
+-    e.dumpState("memory fault");
+-    return false;
+-}
+-
+-static void hook_block(uc_engine *uc, uint64_t addr, uint32_t size, void *user) {
+-    Emu &e = *(Emu *)user;
+-    e.blockRing[e.blockPos++ & 63] = (gaddr)addr;
+-}
+-
+ bool Emu::init() {
+-    if (uc_open(UC_ARCH_ARM, UC_MODE_ARM, &uc) != UC_ERR_OK) { LOG("uc_open failed\n"); return false; }
+-    uc_ctl_set_cpu_model(uc, UC_CPU_ARM_926);
++    if (!startCpu()) return false;
+     struct { gaddr b; uint32_t s; } defs[] = {
+         {HEAP_BASE, HEAP_SIZE}, {LIB_BASE, LIB_SIZE}, {MMAP_BASE, MMAP_SIZE},
+@@ -60,7 +23,6 @@
+     };
+     for (auto &d : defs) {
+-        uint8_t *h = (uint8_t *)aligned_alloc(4096, d.s);
+-        memset(h, 0, d.s);
+-        if (uc_mem_map_ptr(uc, d.b, d.s, UC_PROT_ALL, h) != UC_ERR_OK) { LOG("map %08x failed\n", d.b); return false; }
++        auto *h = static_cast<uint8_t *>(calloc(1, d.s));
++        if (!h) return false;
+         regions.push_back({d.b, d.s, h});
+     }
+@@ -74,8 +36,4 @@
+     w32(0xFFFF0FE4, 0xE12FFF1E);               //          bx lr
+     w32(0xFFFF0FFC, 3);                        // kuser_helper_version
+-    uc_hook h;
+-    uc_hook_add(uc, &h, UC_HOOK_INTR, (void *)hook_intr, this, 1, 0);
+-    uc_hook_add(uc, &h, UC_HOOK_MEM_UNMAPPED, (void *)hook_unmapped, this, 1, 0);
+-    if (traceBlocks) uc_hook_add(uc, &h, UC_HOOK_BLOCK, (void *)hook_block, this, 1, 0);
+     return true;
+ }
+@@ -89,9 +47,15 @@
+ void Emu::memcpy_from(void *dst, gaddr src, uint32_t n) {
+     if (uint8_t *h = g2h(src, n)) { memcpy(dst, h, n); return; }
+-    if (uc_mem_read(uc, src, dst, n) != UC_ERR_OK) { LOG("!! host read fault %08x\n", src); memset(dst, 0, n); }
++    memset(dst, 0, n);
++    exited = true;
++    exitCode = 139;
+ }
+ void Emu::memcpy_to(gaddr dst, const void *src, uint32_t n) {
+-    if (uint8_t *h = g2h(dst, n)) { memcpy(h, src, n); return; }
+-    if (uc_mem_write(uc, dst, src, n) != UC_ERR_OK) LOG("!! host write fault %08x\n", dst);
++    if (uint8_t *h = g2h(dst, n)) {
++        if (src && n) { memmove(h, src, n); return; }
++        if (!n) return;
++    }
++    exited = true;
++    exitCode = 139;
+ }
+ std::string Emu::rstr(gaddr a, uint32_t max) {
+@@ -103,9 +67,4 @@
+ void Emu::wstr(gaddr a, const std::string &s) { memcpy_to(a, s.c_str(), (uint32_t)s.size() + 1); }
+
+-static const int regIds[16] = {UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3, UC_ARM_REG_R4,
+-    UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_R7, UC_ARM_REG_R8, UC_ARM_REG_R9, UC_ARM_REG_R10,
+-    UC_ARM_REG_R11, UC_ARM_REG_R12, UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_PC};
+-uint32_t Emu::reg(int r) { uint32_t v = 0; uc_reg_read(uc, regIds[r], &v); return v; }
+-void Emu::setReg(int r, uint32_t v) { uc_reg_write(uc, regIds[r], &v); }
+ uint32_t Emu::arg(int i) { return i < 4 ? reg(i) : r32(reg(13) + (i - 4) * 4); }
+ uint64_t Emu::arg64(int i) { return (uint64_t)arg(i) | ((uint64_t)arg(i + 1) << 32); }
+@@ -130,4 +89,5 @@
+
+ gaddr Emu::mmapAlloc(uint32_t size) {
++    if (!size || size > MMAP_SIZE) return 0;
+     size = (size + 0xFFF) & ~0xFFFu;
+     if (mmapTop + size > MMAP_BASE + MMAP_SIZE) { LOG("!! mmap area exhausted (request %u bytes, %u in use)\n", size, mmapTop - MMAP_BASE); return 0; }
+@@ -141,5 +101,5 @@
+     LOG("=== %s ===\n", why);
+     for (int i = 0; i < 16; i++) LOG("r%-2d=%08x%s", i, reg(i), (i % 4 == 3) ? "\n" : "  ");
+-    uint32_t cpsr; uc_reg_read(uc, UC_ARM_REG_CPSR, &cpsr);
++    uint32_t cpsr = arm_registers()[16];
+     LOG("cpsr=%08x\n", cpsr);
+     std::string s;
+@@ -152,8 +112,10 @@
+         for (uint32_t off = 0; off < 0x1000 && found < 24; off += 4) {
+             uint32_t w;
+-            if (uc_mem_read(uc, reg(13) + off, &w, 4) != UC_ERR_OK) break;
++            if (!g2h(reg(13) + off, 4)) break;
++            w = r32(reg(13) + off);
+             if (w < LIB_BASE || w >= LIB_BASE + LIB_SIZE || (w & 3)) continue;
+             uint32_t prev;
+-            if (uc_mem_read(uc, w - 4, &prev, 4) != UC_ERR_OK) continue;
++            if (!g2h(w - 4, 4)) continue;
++            prev = r32(w - 4);
+             bool isCall = (prev & 0x0F000000) == 0x0B000000 || (prev & 0x0F70F000) == 0x0510F000 || prev == 0xE1A0F003 || (prev & 0x0FFFFFF0) == 0x012FFF30;
+             s.clear();
+@@ -186,14 +148,5 @@
+ void Emu::runUntilReturn() {
+     for (;;) {
+-        uint32_t cpsr; uc_reg_read(uc, UC_ARM_REG_CPSR, &cpsr);
+-        uint32_t pc = reg(15) | ((cpsr & 0x20) ? 1 : 0);
+-        pendingThunk = -1;
+-        uc_err err = uc_emu_start(uc, pc, 0xFFFFFFF0ull, 0, 0);
+-        if (err != UC_ERR_OK) {
+-            LOG("!! uc_emu_start: %s\n", uc_strerror(err));
+-            dumpState("cpu error");
+-            exited = true; exitCode = 139;
+-        }
+-        if (exited) return;
++        if (!runCpu()) return;
+         if (pendingThunk == 0) return;
+         if (pendingThunk == -2) {
+@@ -215,5 +168,4 @@
+             continue;
+         }
+-        if (watchdogHit.exchange(false)) { dumpState("watchdog: no frame presented for 3 s"); continue; }
+         dumpState("unexpected stop");
+         exited = true; exitCode = 1;
+@@ -223,7 +175,8 @@
+
+ uint32_t Emu::call(gaddr fn, std::initializer_list<uint32_t> args) {
+-    uc_context *ctx;
+-    uc_context_alloc(uc, &ctx);
+-    uc_context_save(uc, ctx);
++    if (exited) return 0;
++    if (!fn || callDepth >= 128) { exited = true; exitCode = 139; return 0; }
++    ArmState ctx;
++    arm_save(&ctx);
+     std::vector<uint32_t> a(args);
+     uint32_t sp = reg(13);
+@@ -241,29 +194,5 @@
+     callDepth--;
+     uint32_t r0 = reg(0);
+-    uc_context_restore(uc, ctx);
+-    uc_context_free(ctx);
++    restoreCpu(ctx);
+     return r0;
+ }
+-
+-static void hook_watch(uc_engine *uc, uint64_t addr, uint32_t size, void *user) {
+-    Emu &e = *(Emu *)user;
+-    for (auto &w : e.watches) {
+-        if (w.addr != (gaddr)addr || ++w.hits > 40) continue;
+-        std::string caller;
+-        if (e.symbolize) e.symbolize(e.reg(14), caller);
+-        LOG("[watch] %s #%u (%08x, %08x, %08x, %08x) from %s\n", w.name.c_str(), w.hits,
+-            e.reg(0), e.reg(1), e.reg(2), e.reg(3), caller.c_str());
+-    }
+-}
+-
+-void Emu::watchResolve(const std::function<gaddr(const std::string &)> &resolve) {
+-    for (auto &w : watches) {
+-        if (w.addr) continue;
+-        gaddr a = resolve(w.name) & ~1u;
+-        if (!a) continue;
+-        w.addr = a;
+-        uc_hook h;
+-        uc_hook_add(uc, &h, UC_HOOK_CODE, (void *)hook_watch, this, a, a);
+-        LOG("[watch] %s at %08x\n", w.name.c_str(), a);
+-    }
+-}
+--- a/src/threads.cpp
++++ b/src/threads.cpp
+@@ -1,3 +1,3 @@
+-// Guest threads: NPTL clone() threads on the single Unicorn engine.
++// Guest threads: NPTL clone() threads on the single SkyEmu engine.
+ //
+ // Each secondary thread is a saved CPU context + thread pointer. They run in slices taken
+@@ -22,5 +22,5 @@
+ struct GThread {
+     uint32_t tid = 0;
+-    uc_context *ctx = nullptr;
++    ArmState ctx{};
+     gaddr tp = 0;
+     St st = St::Run;
+@@ -65,29 +65,17 @@
+     t.st = St::Run;
+     t.woken = false;
+-    uc_context_restore(e.uc, t.ctx);
++    e.restoreCpu(t.ctx);
+     e.tp = t.tp;
+     e.w32(0xFFFF0FF0, t.tp);
+     for (;;) {
+-        uint32_t cpsr;
+-        uc_reg_read(e.uc, UC_ARM_REG_CPSR, &cpsr);
+-        uint32_t pc = e.reg(15) | ((cpsr & 0x20) ? 1 : 0);
+-        e.pendingThunk = -1;
+-        uc_err err = uc_emu_start(e.uc, pc, 0xFFFFFFF0ull, 0, 0);
+-        if (err != UC_ERR_OK) {
+-            LOG("!! uc_emu_start (thread %u): %s\n", t.tid, uc_strerror(err));
+-            e.dumpState("cpu error in thread");
+-            e.exited = true; e.exitCode = 139;
+-            break;
+-        }
+-        if (e.exited) break;
++        if (!e.runCpu()) break;
+         if (e.pendingThunk == 0) { LOG("[thread] %u returned to host\n", t.tid); t.st = St::Dead; break; }
+         if (e.pendingThunk == -2) linux_syscall(e);
+         else if (e.pendingThunk > 0) e.runThunk(e.pendingThunk);
+-        else if (e.watchdogHit.exchange(false)) { LOG("[thread] %u:\n", t.tid); e.dumpState("watchdog: no frame presented for 3 s"); }
+         else { e.dumpState("unexpected stop in thread"); e.exited = true; e.exitCode = 1; break; }
+         if (e.exited || t.st == St::Dead || g_yield) break;
+         if ((int32_t)(hostMillis() - deadline) >= 0) break; // preempted
+     }
+-    uc_context_save(e.uc, t.ctx);
++    arm_save(&t.ctx);
+     t.tp = e.tp;
+     g_cur = nullptr;
+@@ -104,6 +92,5 @@
+             if (!runnable(e, t, now)) continue;
+             if (t.st == St::Futex && !t.woken && e.r32(t.waitAddr) == t.waitVal) { // timed out
+-                uint32_t etimedout = (uint32_t)-110;
+-                uc_context_reg_write(t.ctx, UC_ARM_REG_R0, &etimedout);
++                t.ctx.reg[0] = (uint32_t)-110;
+             }
+             uint32_t slice = std::min<uint32_t>(4, std::max<int32_t>(1, (int32_t)(end - now)));
+@@ -122,5 +109,4 @@
+ // main thread waiting: deliver Brio events / poll the window (the pump rate-limits itself)
+ static void pumpMain(Emu &e) {
+-    if (e.watchdogHit.exchange(false)) e.dumpState("watchdog: main thread waiting in a syscall");
+     if (g_cur || !e.asyncPump || e.inAsyncPump) return;
+     e.inAsyncPump = true;
+@@ -133,7 +119,6 @@
+     if (g_cur || g_inYield || g_threads.empty()) return false;
+     g_inYield = true;
+-    uc_context *mainCtx;
+-    uc_context_alloc(e.uc, &mainCtx);
+-    uc_context_save(e.uc, mainCtx);
++    ArmState mainCtx;
++    arm_save(&mainCtx);
+     gaddr mainTp = e.tp;
+     int savedPending = e.pendingThunk;
+@@ -143,11 +128,10 @@
+     e.inAsyncPump = savedPump;
+     e.pendingThunk = savedPending;
+-    uc_context_restore(e.uc, mainCtx);
+-    uc_context_free(mainCtx);
++    e.restoreCpu(mainCtx);
+     e.tp = mainTp;
+     e.w32(0xFFFF0FF0, mainTp);
+     // reap finished threads
+     for (auto it = g_threads.begin(); it != g_threads.end();) {
+-        if ((*it)->st == St::Dead) { uc_context_free((*it)->ctx); it = g_threads.erase(it); }
++        if ((*it)->st == St::Dead) it = g_threads.erase(it);
+         else ++it;
+     }
+@@ -164,9 +148,7 @@
+     auto t = std::make_unique<GThread>();
+     t->tid = g_nextTid++;
+-    uc_context_alloc(e.uc, &t->ctx);
+-    uc_context_save(e.uc, t->ctx); // the child resumes after the svc, like the parent
+-    uint32_t zero = 0;
+-    uc_context_reg_write(t->ctx, UC_ARM_REG_R0, &zero);
+-    if (sp) uc_context_reg_write(t->ctx, UC_ARM_REG_SP, &sp);
++    arm_save(&t->ctx);
++    t->ctx.reg[0] = 0;
++    if (sp) t->ctx.reg[13] = sp;
+     t->tp = (flags & 0x00080000) ? tls : e.tp;           // CLONE_SETTLS
+     if (flags & 0x00100000) e.w32(ptid, t->tid);         // CLONE_PARENT_SETTID
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -33,5 +33,4 @@
+         else if (a == "--trace-files") g_vfs.traceFiles = true;
+         else if (a == "--trace-blocks") emu.traceBlocks = true;
+-        else if (a == "--watch" && i + 1 < argc) emu.watches.push_back({argv[++i]});
+         else if (a == "--scale" && i + 1 < argc) g_host.scale = atoi(argv[++i]);
+         else if (a == "--shot" && i + 2 < argc) { int f = atoi(argv[++i]); g_host.shots.push_back({f, argv[++i]}); }
+@@ -157,5 +156,5 @@
+     Module *app = ld.load(appSo);
+     if (!app) return 1;
+-    if (!ld.relocateAll()) LOG("[ld] some relocations failed\n");
++    if (!ld.relocateAll() || emu.exited) return 1;
+     // WayForward's port of its Nintendo DS engine (Nicktoons, SpongeBob) replaces the DS
+     // vblank wait with NCT_HackVBLWait = render + TaskSleep(1): the game runs as fast as the
+@@ -218,17 +217,5 @@
+         gameMain = emu.addThunk("__didjemu_appmain");
+     }
+-    // DIDJ_WATCHDOG=1: when no frame has been presented for 3 s, stop the CPU once and dump
+-    // registers + a stack-scan backtrace (diagnoses freezes: busy loops, waits that never end)
+-    if (getenv("DIDJ_WATCHDOG")) {
+-        std::thread([&emu] {
+-            bool fired = false;
+-            while (!emu.exited) {
+-                std::this_thread::sleep_for(std::chrono::milliseconds(500));
+-                bool stale = hostMillis() - g_host.lastPresentMs > 3000;
+-                if (stale && !fired) { fired = true; emu.watchdogHit = true; uc_emu_stop(emu.uc); }
+-                if (!stale) fired = false;
+-            }
+-        }).detach();
+-    }
++    if (!uclibcMain || emu.exited) return 1;
+     LOG("[didj] __uClibc_main=%08x main=%08x\n", uclibcMain, gameMain);
+     emu.setReg(13, sp);
+--- a/src/loader.cpp
++++ b/src/loader.cpp
+@@ -33,4 +33,6 @@
+
+ std::string Loader::resolvePath(const std::string &soname) {
++    if (soname.empty() || soname.find('\0') != std::string::npos || soname.find_first_of("/\\") != std::string::npos ||
++        soname == ".." || soname == ".") return "";
+     std::string want = soname;
+     auto al = aliases.find(soname);
+@@ -39,5 +41,5 @@
+         for (auto &dir : searchPaths) {
+             fs::path p = fs::path(dir) / want;
+-            if (!fs::is_regular_file(p)) continue;
++            if (fs::is_symlink(p) || !fs::is_regular_file(p) || fs::file_size(p) > LIB_SIZE) continue;
+             // symlinks were extracted from JFFS2 as small text files holding the target
+             if (fs::file_size(p) < 256) {
+@@ -102,25 +104,45 @@
+     if (f.size() < sizeof(Ehdr) || memcmp(f.data(), "\x7f" "ELF", 4) != 0) return false;
+     Ehdr eh; memcpy(&eh, f.data(), sizeof eh);
+-    if (eh.machine != 40) return false; // EM_ARM
++    if (eh.ident[6] != 1 || eh.version != 1 || eh.ehsize != sizeof(Ehdr) ||
++        eh.ident[4] != 1 || eh.ident[5] != 1 || eh.type != 3 || eh.machine != 40 ||
++        !eh.phnum || eh.phentsize != sizeof(Phdr) || eh.phoff > f.size() ||
++        eh.phnum > (f.size() - eh.phoff) / sizeof(Phdr)) return false;
+     std::vector<Phdr> ph(eh.phnum);
+     for (int i = 0; i < eh.phnum; i++) memcpy(&ph[i], &f[eh.phoff + i * eh.phentsize], sizeof(Phdr));
+     uint32_t lo = 0xFFFFFFFF, hi = 0;
+-    for (auto &p : ph) if (p.type == PT_LOAD) { lo = std::min(lo, p.vaddr & ~0xFFFu); hi = std::max(hi, p.vaddr + p.memsz); }
++    for (auto &p : ph) {
++        if (p.type != PT_LOAD && p.type != PT_DYNAMIC && p.type != PT_TLS) continue;
++        if (p.filesz > p.memsz || p.offset > f.size() || p.filesz > f.size() - p.offset ||
++            p.vaddr > LIB_SIZE || p.memsz > LIB_SIZE - p.vaddr) return false;
++        if (p.type == PT_LOAD) {
++            lo = std::min(lo, p.vaddr & ~0xFFFu);
++            hi = std::max(hi, p.vaddr + p.memsz);
++        }
++    }
+     if (lo != 0) { LOG("!! %s: non-PIC object (lowest vaddr %08x)\n", m.name.c_str(), lo); return false; }
+     m.base = (libTop + 0xFFFF) & ~0xFFFFu;
+     m.size = (hi + 0xFFF) & ~0xFFFu;
+     if (m.base + m.size > LIB_BASE + LIB_SIZE) { LOG("!! library area full\n"); return false; }
+-    libTop = m.base + m.size;
+-    gaddr dyn = 0;
++    if (!hi) return false;
++    // A malformed dependency must not consume library or TLS space.
++    auto nextTls = tlsTop;
++    auto nextId = nextModid;
++    memset(emu.g2h(m.base, m.size), 0, m.size);
++    gaddr dyn = 0, dynEnd = 0;
+     for (auto &p : ph) {
+-        if (p.type == PT_LOAD) emu.memcpy_to(m.base + p.vaddr, &f[p.offset], p.filesz);
+-        else if (p.type == PT_DYNAMIC) dyn = m.base + p.vaddr;
+-        else if (p.type == PT_TLS) {
++        if (p.type == PT_LOAD && p.filesz) emu.memcpy_to(m.base + p.vaddr, f.data() + p.offset, p.filesz);
++        else if (p.type == PT_DYNAMIC) {
++            if (dyn || p.vaddr + p.filesz > hi || p.filesz < 8) return false;
++            dyn = m.base + p.vaddr;
++            dynEnd = dyn + p.filesz;
++        } else if (p.type == PT_TLS) {
++            if (p.vaddr + p.memsz > hi || p.align > 65536 || (p.align & (p.align - 1)) ||
++                m.tlsModid || nextId > 62 || uint64_t(nextTls) + p.align + p.memsz > LIB_SIZE) return false;
+             m.tlsImage = m.base + p.vaddr; m.tlsFilesz = p.filesz; m.tlsMemsz = p.memsz;
+             m.tlsAlign = p.align ? p.align : 1;
+-            m.tlsModid = nextModid++;
+-            tlsTop = (tlsTop + m.tlsAlign - 1) & ~(m.tlsAlign - 1);
+-            m.tlsOffset = tlsTop;
+-            tlsTop += m.tlsMemsz;
++            m.tlsModid = nextId++;
++            nextTls = (nextTls + m.tlsAlign - 1) & ~(m.tlsAlign - 1);
++            m.tlsOffset = nextTls;
++            nextTls += m.tlsMemsz;
+         }
+     }
+@@ -128,4 +150,5 @@
+     std::vector<uint32_t> neededOff;
+     for (gaddr d = dyn;; d += 8) {
++        if (d > dynEnd - 8) return false;
+         uint32_t tag = emu.r32(d), val = emu.r32(d + 4);
+         if (tag == DT_NULL) break;
+@@ -147,9 +170,29 @@
+         }
+     }
+-    for (auto o : neededOff) m.needed.push_back(emu.rstr(m.strtab + o));
++    auto within = [&](gaddr a, uint64_t size) {
++        return a >= m.base && uint64_t(a) + size <= uint64_t(m.base) + m.size;
++    };
++    if ((m.hash && !within(m.hash, 8)) || (m.strtab && !within(m.strtab, 1)) ||
++        (m.relsz && ((m.relsz & 7) || !within(m.rel, m.relsz))) ||
++        (m.pltrelsz && ((m.pltrelsz & 7) || !within(m.jmprel, m.pltrelsz))) ||
++        (m.init && !within(m.init, 1)) ||
++        (m.initArraySz && ((m.initArraySz & 3) || !within(m.initArray, m.initArraySz)))) return false;
++    auto validName = [&](uint32_t off) {
++        if (!m.strtab || off >= m.base + m.size - m.strtab) return false;
++        uint32_t len = std::min(4096u, m.base + m.size - m.strtab - off);
++        return memchr(emu.g2h(m.strtab + off, len), 0, len) != nullptr;
++    };
++    for (auto o : neededOff) {
++        if (!validName(o)) return false;
++        auto name = emu.rstr(m.strtab + o);
++        if (name.empty() || name.find_first_of("/\\") != std::string::npos) return false;
++        m.needed.push_back(name);
++    }
+     m.nsyms = m.hash ? emu.r32(m.hash + 4) : 0;
+-    auto &ex = g_exports[&m];
++    if (m.nsyms && (!m.strtab || !within(m.symtab, uint64_t(m.nsyms) * sizeof(Sym)))) return false;
++    std::unordered_map<std::string, Export> ex;
+     for (uint32_t i = 1; i < m.nsyms; i++) {
+         Sym s; emu.memcpy_from(&s, m.symtab + i * 16, 16);
++        if (!validName(s.name)) return false;
+         if (s.shndx == 0) continue;
+         uint8_t bind = s.info >> 4;
+@@ -158,4 +201,8 @@
+         if (!ex.count(n)) ex[n] = {s.value, s.size, (uint8_t)(s.info & 15), bind};
+     }
++    libTop = m.base + m.size;
++    tlsTop = nextTls;
++    nextModid = nextId;
++    g_exports[&m] = std::move(ex);
+     return true;
+ }
+@@ -197,4 +244,5 @@
+         uint32_t r_off = emu.r32(rel + off), info = emu.r32(rel + off + 4);
+         uint32_t type = info & 0xFF, si = info >> 8;
++        if (r_off > m.size - 4 || (si && si >= m.nsyms)) return false;
+         gaddr P = m.base + r_off;
+         uint32_t A = emu.r32(P);
+@@ -209,5 +257,5 @@
+             else d = lookup(sname, &m);
+             if (!d.mod && type != R_ARM_NONE) {
+-                if (sbind != STB_WEAK) { LOG("[ld] %s: unresolved %s\n", m.name.c_str(), demangle(sname).c_str()); }
++                if (sbind != STB_WEAK) { ok = false; LOG("[ld] %s: unresolved %s\n", m.name.c_str(), demangle(sname).c_str()); }
+                 // leave unresolved weak symbols as 0
+             }
+@@ -245,8 +293,7 @@
+     for (auto &m : modules) {
+         if (m->relocated) continue;
++        if (m->deps.size() != m->needed.size() || !relocate(*m)) return false;
+         m->relocated = true;
+-        ok &= relocate(*m);
+-    }
+-    if (!emu.watches.empty()) emu.watchResolve([this](const std::string &n) { return symAddr(n); });
++    }
+     return ok;
+ }
+@@ -283,4 +330,5 @@
+ void Loader::initTls(gaddr tp) {
+     gaddr dtv = emu.mmapAlloc(8 * 64);
++    if (!dtv) { emu.exited = true; emu.exitCode = 1; return; }
+     emu.w32(dtv, 62);                // dtv[-1].counter = number of slots
+     dtv += 8;
+@@ -308,4 +356,5 @@
+     uint32_t total = PRE + (uint32_t)tlsTop + 64;
+     gaddr blk = emu.mmapAlloc(total);
++    if (!blk) { emu.exited = true; emu.exitCode = 1; return 0; }
+     gaddr tp = blk + PRE;
+     initTls(tp);
+--- a/src/hle_ldso.cpp
++++ b/src/hle_ldso.cpp
+@@ -55,5 +55,8 @@
+         Module *m = L->load(name);
+         if (!m) { e.ret(0); return; }
+-        if (L->modules.size() > before) { L->relocateAll(); L->runInits(); }
++        if (L->modules.size() > before) {
++            if (!L->relocateAll() || e.exited) { e.exited = true; e.exitCode = 1; return; }
++            L->runInits();
++        }
+         e.ret(m->base);
+     };
+--- a/src/linux.cpp
++++ b/src/linux.cpp
+@@ -196,4 +196,5 @@
+
+ static int32_t sysWriteFd(Emu &e, uint32_t fd, gaddr buf, uint32_t len) {
++    if (len && !e.g2h(buf, len)) return -EINVAL_;
+     std::vector<char> tmp(len);
+     e.memcpy_from(tmp.data(), buf, len);
+@@ -220,4 +221,5 @@
+         if (a0 == 0) { r = 0; break; }
+         if (!f || f->isDir) { r = -EBADF_; break; }
++        if (a2 && !e.g2h(a1, a2)) return e.setReg(0, -EINVAL_);
+         std::vector<char> tmp(a2);
+         int n = read(f->hostfd, tmp.data(), a2);

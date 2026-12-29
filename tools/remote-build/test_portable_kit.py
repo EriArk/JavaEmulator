@@ -25,7 +25,7 @@ class PortableKitTest(unittest.TestCase):
         value = sha256(b'pico').hexdigest()
         context.enter_context(patch.multiple(kit, COMPANIONS={'rp2040-boot': kit.runtime.digest(guest)},
                                              PICOSYSTEM=value))
-        context.enter_context(patch.multiple(cores, BUILD=self.inputs, PICOSYSTEM=value, JNI={'gp32': ()}))
+        context.enter_context(patch.multiple(cores, BUILD=self.inputs, PICOSYSTEM=value, JNI={'gp32': ()}, RUNNERS=()))
         context.enter_context(patch.object(cores.sky, 'FILES', {'LICENSE': sha256(b'license').hexdigest()}))
         kit.runtime.write_files(self.inputs / 'rp2040-boot/assets', {**guest, 'rp2040/guest.rom': b'pico'})
         kit.write_zip(self.source, {'portable/gp32/LICENSE': b'license'})

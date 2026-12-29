@@ -1,20 +1,35 @@
 plugins { id 'com.android.library' }
+def core = providers.gradleProperty('didjCore').getOrElse('unicorn')
+if (!(core in ['unicorn', 'portable'])) throw new GradleException('Use didjCore=unicorn or portable')
+def portable = core == 'portable'
+if (portable && (providers.gradleProperty('platformRelease').orNull == 'true' ||
+        providers.gradleProperty('armv7').orNull == 'true'))
+    throw new GradleException('The standalone Linux guest requires the ARM64 debug probe')
+def staging = rootProject.file(portable ? 'build/didj-portable' : 'build/didj')
 android {
     namespace 'io.github.eriark.abyssme.didj.bridge'
     compileSdk 34
     defaultConfig { minSdk 29 }
-    sourceSets.main.jniLibs.srcDir rootProject.file('build/didj/jniLibs')
-    sourceSets.main.assets.srcDir rootProject.file('build/didj/assets')
+    sourceSets.main.jniLibs.setSrcDirs([new File(staging, 'jniLibs')])
+    sourceSets.main.assets.setSrcDirs([new File(staging, 'assets')])
 }
-if (!rootProject.file('build/didj/jniLibs/arm64-v8a/libdidj_run.so').isFile())
-    throw new GradleException('Build the pinned Didj frontend first (engines/didj/README.md)')
+if (!new File(staging, 'jniLibs/arm64-v8a/libdidj_run.so').isFile())
+    throw new GradleException("Build the $core Didj frontend first (engines/didj/README.md)")
 
-def stickers = tasks.register('prepareDidjStickers', Sync) {
-    from(rootProject.file('design-concepts/platform-stickers')) {
-        include 'didj.webp'
-        rename { name -> "sticker_" + name }
+if (portable) {
+    android.sourceSets.main.res.setSrcDirs([file('../portable/res')])
+    def verify = tasks.register('verifyDidjPortable', Exec) {
+        commandLine 'python3', '-B', rootProject.file('tools/linux-guest-probe/check.py'), 'didj', staging
     }
-    into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+    tasks.named('preBuild').configure { dependsOn verify }
+} else {
+    def stickers = tasks.register('prepareDidjStickers', Sync) {
+        from(rootProject.file('design-concepts/platform-stickers')) {
+            include 'didj.webp'
+            rename { name -> "sticker_" + name }
+        }
+        into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+    }
+    android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
+    tasks.named('preBuild').configure { dependsOn stickers }
 }
-android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
-tasks.named('preBuild').configure { dependsOn stickers }

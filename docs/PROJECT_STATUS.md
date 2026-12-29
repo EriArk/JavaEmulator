@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Standalone Sharp Zaurus and LeapFrog Didj (2026-12-29)
+
+**Local debug selections.** [Two source-built runners](checks/2026-12-29-linux-portable.md) take the working inventory to **16 of 31** extra shelves, pending clean Android builds and device checks. The source-only set of 602 upstream files passed verification. Host tests covered Zaurus disk and NAND preparation, and Didj ARM and Thumb execution, relocations, threads and storage. Neither runner was tested on a real game or device in this pass. The public selection and private defaults are unchanged.
+
 ## Independent ExEn player and persistent progress (2026-12-29)
 
 **Local ARM64 debug option and Linux tests.** The [standalone VM](checks/2026-12-29-exen-runtime.md) played Crazy Cobra through level 001 and loaded level 002 from the game’s stored EEPROM in a new process. A separate mid-melody checkpoint reproduced 142 frames, audio and VM state. The program uses external player files. The new saves are isolated from Handyplay. The narrowest tested LCD clips part of the title artwork. ExEn is already a public shelf and its default engine remains unchanged. No Android execution, device or release acceptance.
