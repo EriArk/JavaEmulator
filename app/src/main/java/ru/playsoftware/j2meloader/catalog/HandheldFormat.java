@@ -101,7 +101,7 @@ public final class HandheldFormat {
         if (BuildConfig.MRE_PROBE && s.endsWith(".vxp")) return 17;
         if (BuildConfig.PALM_PROBE && (s.endsWith(".prc") || s.endsWith(".pdb"))) return 16;
         if (BuildConfig.MAME_HANDHELDS_PROBE && s.endsWith(".leapster")) return LeapsterMedia.SHELF;
-        if (BuildConfig.MAME_HANDHELDS_PROBE && s.endsWith(".vsmile")) return VSmileMedia.SHELF;
+        if (BuildConfig.GAMEKING_PROBE && s.endsWith(".vsmile")) return VSmileMedia.SHELF;
         if (BuildConfig.GAMEKING_PROBE && s.endsWith(".tgc")) return GameComMedia.SHELF;
         if (BuildConfig.GAMEKING_PROBE && s.endsWith(".egpc")) return 29;
         if (BuildConfig.GAMEKING_PROBE && (s.endsWith(".gm") || s.endsWith(".u1"))) return 28;
@@ -133,7 +133,7 @@ public final class HandheldFormat {
     static boolean enabled() { return BuildConfig.ZUNE_PROBE || BuildConfig.NSPIRE_PROBE || BuildConfig.CASIO_PROBE || BuildConfig.TINYARCADE_PROBE || BuildConfig.GAMEBUINOMETA_PROBE || BuildConfig.BB10_PROBE || BuildConfig.EXPLORER_PROBE || BuildConfig.DIDJ_PROBE || BuildConfig.ZAURUS_PROBE || BuildConfig.WQX_PROBE || BuildConfig.BBK_PROBE || BuildConfig.LAVAX_PROBE || BuildConfig.SPMP8000_PROBE || BuildConfig.EXEN_PROBE || BuildConfig.COOLBAR_PROBE || BuildConfig.MYTHROAD_PROBE || BuildConfig.SNOWFISH_PROBE || BuildConfig.PICOSYSTEM_PROBE || BuildConfig.HIPTOP_PROBE || BuildConfig.BADA_PROBE || BuildConfig.NOKIAGEOS_PROBE || BuildConfig.PMB887X_PROBE || BuildConfig.BLACKBERRY_PROBE || BuildConfig.GNEX_PROBE || BuildConfig.GP2X_PROBE || BuildConfig.BREW_PROBE || BuildConfig.NEWTON_PROBE || BuildConfig.PSION_PROBE || BuildConfig.GAMEWATCH_PROBE || BuildConfig.MAKECODE_PROBE || BuildConfig.TIZEN_PROBE || BuildConfig.ESPBOY_PROBE || BuildConfig.THUMBY_PROBE || BuildConfig.POKITTO_PROBE || BuildConfig.GAMEBUINO_PROBE || BuildConfig.ARDUBOY_PROBE || BuildConfig.IPHONE_PROBE || BuildConfig.WIPI_PROBE || BuildConfig.DINGOO_PROBE || BuildConfig.PIECE_PROBE || BuildConfig.GP32_PROBE || BuildConfig.SUPERVISION_PROBE || BuildConfig.MEGADUCK_PROBE || BuildConfig.CYBIKO_PROBE || BuildConfig.FLASH_PROBE || BuildConfig.GAMATE_PROBE || BuildConfig.GAMEKING_PROBE || BuildConfig.MAME_HANDHELDS_PROBE || BuildConfig.PALM_PROBE || BuildConfig.MRE_PROBE || BuildConfig.WEBOS_PROBE || BuildConfig.B2G_PROBE || BuildConfig.PORTFOLIO_PROBE || BuildConfig.POCKETPC_PROBE; }
     static boolean candidate(String name) {
         String s=name.toLowerCase(Locale.ROOT);
-        if (BuildConfig.MAME_HANDHELDS_PROBE && VSmileMedia.image(s)) return true;
+        if (BuildConfig.GAMEKING_PROBE && VSmileMedia.image(s)) return true;
         return enabled() && (BuildConfig.EXPLORER_PROBE && s.endsWith(".lfp") || BuildConfig.DIDJ_PROBE && (s.endsWith(".lfp") || DidjPackage.imageName(s)) || BuildConfig.BADA_PROBE && s.endsWith(".oap") || BuildConfig.HIPTOP_PROBE && s.endsWith(".jar") || BuildConfig.LINUX_PHONE_PROBE && s.endsWith(".deb") || (BuildConfig.BADA_PROBE || BuildConfig.BREW_PROBE || BuildConfig.BLACKBERRY_PROBE) && s.endsWith(".rar") || platform(s)!=0 || BuildConfig.PSION_PROBE && s.endsWith(".sis") || BuildConfig.MAKECODE_PROBE && s.endsWith(".png") || s.endsWith(".zip") || binaryFile(s) || s.endsWith(".exe"));
     }
     private static String picoFile(Context c, Uri uri) throws IOException {
@@ -156,8 +156,9 @@ public final class HandheldFormat {
             crc.update(bytes,0,n);
         }
         long sum = crc.getValue();
-        if (VSmileMedia.recognized(context, total, sum)) return VSmileMedia.SHELF;
-        return LeapsterMedia.recognized(context, total, sum) ? LeapsterMedia.SHELF : 0;
+        if (BuildConfig.GAMEKING_PROBE && VSmileMedia.recognized(context, total, sum)) return VSmileMedia.SHELF;
+        return BuildConfig.MAME_HANDHELDS_PROBE && LeapsterMedia.recognized(context, total, sum)
+                ? LeapsterMedia.SHELF : 0;
     }
 
     private static Set<Integer> gphPlatforms(String name, ZipFile zip) {
@@ -246,7 +247,8 @@ public final class HandheldFormat {
                 }
             }
         }
-        if (BuildConfig.MAME_HANDHELDS_PROBE && (VSmileMedia.image(s) || LeapsterMedia.image(s))) {
+        if ((BuildConfig.GAMEKING_PROBE && VSmileMedia.image(s)) ||
+                (BuildConfig.MAME_HANDHELDS_PROBE && LeapsterMedia.image(s))) {
             if (s.endsWith(".leapster")) return Collections.singleton(LeapsterMedia.SHELF);
             if (s.endsWith(".vsmile")) return Collections.singleton(VSmileMedia.SHELF);
             try (android.content.res.AssetFileDescriptor fd = c.getContentResolver().openAssetFileDescriptor(uri,"r")) {
@@ -348,7 +350,7 @@ public final class HandheldFormat {
                     if (BuildConfig.BREW_PROBE && zip.stream().anyMatch(e -> !e.isDirectory() && e.getName().toLowerCase(Locale.ROOT).endsWith(".mif"))
                             && zip.stream().anyMatch(e -> !e.isDirectory() && e.getName().toLowerCase(Locale.ROOT).endsWith(".mod"))) return Collections.singleton(54);
                     if (BuildConfig.MAME_HANDHELDS_PROBE && LeapsterMedia.archive(c,zip)) return Collections.singleton(LeapsterMedia.SHELF);
-                    if (BuildConfig.MAME_HANDHELDS_PROBE && VSmileMedia.archive(c,zip)) return Collections.singleton(VSmileMedia.SHELF);
+                    if (BuildConfig.GAMEKING_PROBE && VSmileMedia.archive(c,zip)) return Collections.singleton(VSmileMedia.SHELF);
                     if (BuildConfig.ZODIAC_PROBE && !ZodiacMedia.games(zip).isEmpty()) return Collections.singleton(49);
                     if (BuildConfig.PLAYDATE_PROBE && PlaydatePackage.read(zip)!=null) return Collections.singleton(44);
                     if (BuildConfig.GAMEWATCH_PROBE && BuildConfig.MAME_HANDHELDS_PROBE

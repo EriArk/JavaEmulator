@@ -45,6 +45,9 @@ done
 for unit in epoch hartung timetop microvision brick sharp; do
     "$cxx" "${cxxflags[@]}" -c "$port/$unit.cpp" -o "$work/$unit.o"
 done
+for unit in audio cpu io video vsmile; do
+    "$cxx" "${cxxflags[@]}" -c "$port/vsmile/$unit.cpp" -o "$work/vsmile-$unit.o"
+done
 name=libabyssgameking_portable.so
 link=(-shared -Wl,--gc-sections,-z,defs,-soname,"$name")
 if [[ $1 == host ]]; then
@@ -60,6 +63,10 @@ if [[ $1 == host ]]; then
     done
     python3 -B "$root/tools/gameking-probe/test.py" --lib "$work/$name"
     python3 -B "$root/tools/gameking-probe/test_gamecom.py" --lib "$work/$name"
+    "$cxx" "${cxxflags[@]}" -I"$port" "$root/tools/gameking-probe/test-vsmile.cpp" \
+        -L"$work" -labyssgameking_portable -Wl,-rpath,"$work" -o "$work/test-vsmile"
+    "$work/test-vsmile" create "$work/vsmile"
+    "$work/test-vsmile" restore "$work/vsmile"
     mv "$work/$name" "$dest/$name"
     mv "$work/gameking-portable.txt" "$dest/"
 else

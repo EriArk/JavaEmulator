@@ -213,7 +213,7 @@ public final class ExternalLibrary {
             games.addAll(packageProvider(55).read(context));
         }
         if (BuildConfig.MAME_HANDHELDS_PROBE) games.addAll(packageProvider(53).read(context));
-        if (BuildConfig.MAME_HANDHELDS_PROBE) games.addAll(packageProvider(52).read(context));
+        if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(52).read(context));
         if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(43).read(context));
         if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(42).read(context));
         if (BuildConfig.GAMEKING_PROBE) games.addAll(packageProvider(41).read(context));

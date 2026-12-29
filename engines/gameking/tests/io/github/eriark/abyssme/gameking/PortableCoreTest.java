@@ -4,6 +4,8 @@ package io.github.eriark.abyssme.gameking;
 import androidx.test.platform.app.InstrumentationRegistry;
 import io.github.eriark.abyssme.gameking.bridge.BuildConfig;
 import java.io.File;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.zip.ZipEntry;
@@ -36,18 +38,22 @@ public final class PortableCoreTest {
         assertFalse(GameKingGameActivity.hasOnlyLegacyState(work));
         for (String name : supported)
             assertEquals(BuildConfig.HAS_PORTABLE, GameKingGameActivity.usePortable(name, work));
-        for (String name : new String[]{"gamewatch", "leapster", "vsmile"})
+        assertEquals(!BuildConfig.HAS_MAME, GameKingGameActivity.usePortable("vsmile", work));
+        for (String name : new String[]{"gamewatch", "leapster"})
             assertFalse(GameKingGameActivity.usePortable(name, work));
         File legacy = new File(work, "slot.gamekingstate");
         Files.write(legacy.toPath(), new byte[]{1});
         assertTrue(GameKingGameActivity.hasOnlyLegacyState(work));
+        assertEquals(!BuildConfig.HAS_MAME, GameKingGameActivity.usePortable("vsmile", work));
         for (String name : supported)
             assertEquals(!BuildConfig.HAS_MAME, GameKingGameActivity.usePortable(name, work));
         Files.write(new File(work, "slot.pocketstate").toPath(), new byte[]{2});
+        assertEquals(BuildConfig.HAS_PORTABLE, GameKingGameActivity.usePortable("vsmile", work));
         assertFalse(GameKingGameActivity.hasOnlyLegacyState(work));
         for (String name : supported)
             assertEquals(BuildConfig.HAS_PORTABLE, GameKingGameActivity.usePortable(name, work));
         Files.delete(legacy.toPath());
+        assertEquals(BuildConfig.HAS_PORTABLE, GameKingGameActivity.usePortable("vsmile", work));
         for (String name : supported)
             assertEquals(BuildConfig.HAS_PORTABLE, GameKingGameActivity.usePortable(name, work));
     }
@@ -64,6 +70,71 @@ public final class PortableCoreTest {
             Thread.sleep(10);
         } while (System.nanoTime() - start < 3000000000L);
         throw new AssertionError("No new handheld frame");
+    }
+
+    @Test public void vSmilePresentsCompletedFramesAndProtectsLastSaveOnFault() throws Exception {
+        assumeTrue(BuildConfig.HAS_PORTABLE);
+        String dir = work.getAbsolutePath();
+        File boot = new File(work, "system file.bin");
+        File cart = new File(work, "test.u3");
+        File command = new File(work, "vsmile.portable");
+        File portable = new File(work, "slot.pocketstate");
+        File legacy = new File(work, "slot.gamekingstate");
+        Files.write(legacy.toPath(), new byte[]{17});
+        String fields = "vsmile\n" + boot.getAbsolutePath() + "\n";
+        Files.write(command.toPath(), (fields + "\n").getBytes(StandardCharsets.UTF_8));
+        assertFalse(PocketCore.start(command.getPath(), dir));
+        // Original unSP program. Point the first bitmap line at a green pixel and loop.
+        ByteBuffer system = ByteBuffer.allocate(2 << 20).order(ByteOrder.LITTLE_ENDIAN);
+        system.putShort(2 * 0xfff7, (short) 0x4000);
+        system.position(2 * 0x4000);
+        for (int word : new int[]{
+                0x9308, 0x6000, 0xd319, 0x0200,
+                0x9308, 0x0200, 0xd319, 0x2814,
+                0x9308, 0x0300, 0xd319, 0x2815,
+                0x9308, 0x0089, 0xd319, 0x2813, 0xee41}) system.putShort((short) word);
+        system.putShort(2 * 0x6000, (short) 0x03e0);
+        Files.write(boot.toPath(), system.array());
+        int[] pixels = new int[320 * 240];
+        assertTrue(PocketCore.start(command.getPath(), dir));
+        try {
+            assertNull(PocketCore.error());
+            assertFalse(PocketCore.frame(pixels));
+            PocketCore.pause(false);
+            assertEquals(0xff00ff00, frame(pixels.length, null)[0]);
+            assertFalse(PocketCore.frame(new int[1]));
+            assertEquals(0xff00ff00, frame(pixels.length, null)[0]);
+            PocketCore.pause(true);
+            assertTrue(PocketCore.checkpoint(dir, true));
+            PocketCore.frame(pixels);
+            assertFalse(PocketCore.frame(pixels));
+            assertTrue(PocketCore.checkpoint(dir, false));
+        } finally {
+            PocketCore.stop();
+        }
+        byte[] saved = Files.readAllBytes(portable.toPath());
+        ByteBuffer invalid = ByteBuffer.allocate(0x20000).order(ByteOrder.LITTLE_ENDIAN);
+        invalid.putShort(2 * 0xfff7, (short) 0x4000);
+        invalid.putShort(2 * 0x4000, (short) 0x5040);
+        Files.write(cart.toPath(), invalid.array());
+        Files.write(command.toPath(), (fields + cart.getAbsolutePath() + "\n").getBytes(StandardCharsets.UTF_8));
+        assertTrue(PocketCore.start(command.getPath(), dir));
+        try {
+            assertFalse(PocketCore.checkpoint(dir, false));
+            PocketCore.pause(false);
+            long start = System.nanoTime();
+            while (PocketCore.error() == null && System.nanoTime() - start < 3000000000L)
+                Thread.sleep(5);
+            assertEquals("V.Smile stopped at word 0x004000 (unsupported opcode 0x5040).", PocketCore.error());
+            assertFalse(PocketCore.frame(pixels));
+            assertFalse(PocketCore.checkpoint(dir, true));
+        } finally {
+            PocketCore.stop();
+        }
+        assertNull(PocketCore.error());
+        assertFalse(PocketCore.frame(pixels));
+        assertArrayEquals(saved, Files.readAllBytes(portable.toPath()));
+        assertArrayEquals(new byte[]{17}, Files.readAllBytes(legacy.toPath()));
     }
 
     @Test public void gameComNeedsBothSystemFilesAndKeepsSlotPairsSeparate() throws Exception {

@@ -14,6 +14,14 @@ The [generated fixtures](fixtures.py) exercise four cartridge models and four Ti
 
 Run `python3 -B tools/gameking-probe/test_gamecom.py --lib build/gameking-portable/libabyssgameking_portable.so` to repeat the [Game.com diagnostic](test_gamecom.py). It generates two system images and test cartridges in a temporary directory. It checks both slots, six cartridge sizes, the button and pen matrix, 200 × 160 output, stereo samples, battery memory and checkpoint identity. No player firmware is required for this diagnostic.
 
+The [V.Smile test](test-vsmile.cpp) runs the [generated unSP programs](../vsmile-probe/program.h)
+through the machine API, then restores the saved session in another process.
+The [focused instructions](../../docs/checks/2026-12-29-vsmile-portable.md)
+also cover the standalone board and two separate JVMs using the JNI frontend.
+To compare saved games across the eight previous shelves, run
+`python3 -B tools/gameking-probe/test_previous.py /path/to/previous.so /path/to/candidate.so`
+with two Linux host libraries. It creates its own cartridges, displays and saves.
+
 Run `python3 -B tools/gameking-probe/test.py --sharp-only` against an updated host library to repeat the four Tiger cases. The [CPU tests](test-sharp.cpp) check the matrix, R-Zone serial order, wake and melody. The renderer checks exercise the 256 Sharp output indices. [Results and test limits](../../docs/checks/2026-12-29-tiger-portable.md).
 
 The optional `--external /path/to/private-fixtures` run requires the four separately obtained files named in the [evidence record](../../docs/checks/2026-12-26-standalone-handhelds.md). Check the hashes in `test.py`. The GameKing cartridge exercise uses a generated RAM trampoline and timer callback. The missing system mixer returns immediately. Neither the launcher nor the card tests substitute this startup code for a user BIOS.

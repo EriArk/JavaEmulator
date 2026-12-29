@@ -16,6 +16,16 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Portable V.Smile Pocket selection (2026-12-29)
+
+The GameKing debug selector now includes V.Smile Pocket, bringing the
+local source candidates to **17 of the 31** shelves outside the 59-shelf
+public baseline at this step. Cartridge detection, the system installer,
+the controller route, audio, frame presentation and state restore have
+[host evidence](checks/2026-12-29-vsmile-portable.md) with generated programs.
+Real firmware, games, Android packaging and Retroid remain unverified.
+The package checks exclude game and system files. No release change.
+
 ## Thumby Color and ESPboy input and restart checks (2026-12-29)
 
 The local board runtime now retains short presses, clears inputs on pause,

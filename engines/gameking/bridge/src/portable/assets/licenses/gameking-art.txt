@@ -23,3 +23,12 @@ https://commons.wikimedia.org/wiki/File:Tiger-RZone-Headset.jpg
 
 Tiger Game.com photograph by Evan-Amos, public domain.
 https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg
+
+V.Smile Cyber Pocket photograph by Miguel Durán, Museo8bits, adapted as a launcher sticker.
+https://commons.wikimedia.org/wiki/File:V.Smile_Cyber_Pocket_WP_20221020_09_59_00_Pro.jpg
+Photograph and adaptation under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+V.Smile cartridge CRC32 identifiers from the MAME software lists, CC0-1.0.
+https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/hash/vsmile_cart.xml
+https://github.com/libretro/mame/blob/5f5a07748ce5c239c4118463ce8e6473743d4859/hash/vsmilem_cart.xml

@@ -2,6 +2,7 @@
 #include "pocket.h"
 #include "board.h"
 #include "gamecom.h"
+#include "vsmile/vsmile.h"
 #include "core65.h"
 #include <charconv>
 #include <cstdio>
@@ -10,7 +11,7 @@
 
 namespace {
 enum Model : uint32_t { GM218 = 1, GM220, Hartung, Epoch, Microvision, Brick,
-                        Tiger, Toshinden, Forever, Indy, GameCom };
+                        Tiger, Toshinden, Forever, Indy, GameCom, VSmile = 12 };
 pocket::Board board;
 uint8_t bios[0x80000], image[0x100000];
 
@@ -144,6 +145,11 @@ bool pocket_open_with_saves(const char *command, const char *saves, unsigned *wi
         board = pocket::gamecom(boot, game, second, saves, id);
         if (!board.frame) return false;
         session = {0x544b4350, 1, GameCom, id.firmware, id.firstSize, id.carts, 0};
+    } else if (!std::strcmp(driver, "vsmile")) {
+        pocket::VSmileMedia id{};
+        board = pocket::vsmile(boot, game, id);
+        if (!board.frame) return false;
+        session = {0x544b4350, 1, VSmile, id.firmware, id.cartBytes, id.cartCRC, 0};
     } else if (!cartridge(driver, boot, game)) return false;
     *width = board.width;
     *height = board.height;
@@ -151,6 +157,7 @@ bool pocket_open_with_saves(const char *command, const char *saves, unsigned *wi
 }
 
 void pocket_close() {
+    pocket::vsmile_close();
     pocket::gamecom_close();
     core65_close();
     pocket::lcd_screen_close();
@@ -170,12 +177,22 @@ void pocket_frame(unsigned buttons, uint32_t *pixels, int16_t *stereo) {
     if (board.frame) board.frame(buttons, pixels, stereo);
 }
 
+bool pocket_fault(unsigned *address, unsigned *opcode) {
+    if (!board.frame || session.model != VSmile) return false;
+    const auto status = pocket::vsmile_status();
+    if (!status.halted) return false;
+    if (address) *address = status.pc;
+    if (opcode) *opcode = status.opcode;
+    return true;
+}
+
 size_t retro_serialize_size() {
     return board.frame ? sizeof(Header) + board.bytes : 0;
 }
 
 bool retro_serialize(void *out, size_t bytes) {
-    if (!board.frame || !out || bytes != retro_serialize_size()) return false;
+    if (!board.frame || !out || bytes != retro_serialize_size() || pocket_fault(nullptr, nullptr))
+        return false;
     auto data = static_cast<uint8_t *>(out) + sizeof(Header);
     board.save(data);
     Header header = session;

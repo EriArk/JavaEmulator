@@ -11,10 +11,10 @@ class CatalogueTest(unittest.TestCase):
         _, base = cat.registry(flags)
         flags["GAMEKING_PROBE"] = True
         _, standalone = cat.registry(flags)
-        self.assertEqual(standalone - base, {15, 28, 29, 37, 38, 41, 42, 43})
+        self.assertEqual(standalone - base, {15, 28, 29, 37, 38, 41, 42, 43, 52})
         flags["MAME_HANDHELDS_PROBE"] = True
         _, combined = cat.registry(flags)
-        self.assertEqual(combined - standalone, {52, 53})
+        self.assertEqual(combined - standalone, {53})
 
     def test_new_tester_shelf_requires_curation_and_stays_out_of_public(self):
         files = {

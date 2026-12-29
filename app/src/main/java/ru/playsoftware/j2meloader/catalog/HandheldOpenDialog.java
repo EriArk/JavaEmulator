@@ -57,7 +57,7 @@ public final class HandheldOpenDialog extends DialogFragment {
                         String file = HandheldFormat.name(context, uri).toLowerCase(java.util.Locale.ROOT);
                         if (LeapsterMedia.image(file) || file.endsWith(".zip")) { open(uri,selected); return; }
                     }
-                    if (selected == VSmileMedia.SHELF && ru.playsoftware.j2meloader.BuildConfig.MAME_HANDHELDS_PROBE) {
+                    if (selected == VSmileMedia.SHELF && ru.playsoftware.j2meloader.BuildConfig.GAMEKING_PROBE) {
                         String file = HandheldFormat.name(context, uri).toLowerCase(java.util.Locale.ROOT);
                         if (VSmileMedia.image(file) || file.endsWith(".zip")) { open(uri,selected); return; }
                     }

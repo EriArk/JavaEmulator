@@ -16,6 +16,8 @@ unsigned pocket_slot(void);
 void pocket_close(void);
 void pocket_paddle(unsigned position);
 void pocket_frame(unsigned buttons, uint32_t *pixels, int16_t *stereo);
+// Query on the emulation thread after a frame. Both outputs are optional.
+bool pocket_fault(unsigned *word_address, unsigned *opcode);
 size_t retro_serialize_size(void);
 bool retro_serialize(void *out, size_t bytes);
 bool retro_unserialize(const void *in, size_t bytes);

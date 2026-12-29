@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
+        <activity android:name="io.github.eriark.abyssme.gameking.VSmileActivity" android:process=":vsmile"
+            android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
         <activity android:name="io.github.eriark.abyssme.gameking.GameComActivity" android:process=":gamecom"
             android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
         <activity android:name="io.github.eriark.abyssme.gameking.RZoneActivity" android:process=":rzone"
@@ -51,6 +53,10 @@
                 <data android:pathSuffix=".GM" android:pathPattern=".*.GM" />
                 <data android:pathSuffix=".u1" android:pathPattern=".*.u1" />
                 <data android:pathSuffix=".U1" android:pathPattern=".*.U1" />
+                <data android:pathSuffix=".u3" android:pathPattern=".*.u3" />
+                <data android:pathSuffix=".U3" android:pathPattern=".*.U3" />
+                <data android:pathSuffix=".vsmile" android:pathPattern=".*.vsmile" />
+                <data android:pathSuffix=".VSMILE" android:pathPattern=".*.VSMILE" />
                 <data android:pathSuffix=".mv" android:pathPattern=".*.mv" />
                 <data android:pathSuffix=".MV" android:pathPattern=".*.MV" />
             </intent-filter>
@@ -76,6 +82,10 @@
                 <data android:pathSuffix=".GM" android:pathPattern=".*.GM" />
                 <data android:pathSuffix=".u1" android:pathPattern=".*.u1" />
                 <data android:pathSuffix=".U1" android:pathPattern=".*.U1" />
+                <data android:pathSuffix=".u3" android:pathPattern=".*.u3" />
+                <data android:pathSuffix=".U3" android:pathPattern=".*.U3" />
+                <data android:pathSuffix=".vsmile" android:pathPattern=".*.vsmile" />
+                <data android:pathSuffix=".VSMILE" android:pathPattern=".*.VSMILE" />
                 <data android:pathSuffix=".mv" android:pathPattern=".*.mv" />
                 <data android:pathSuffix=".MV" android:pathPattern=".*.MV" />
             </intent-filter>

@@ -43,6 +43,9 @@ public class GameKingGameActivity extends HandheldActivity {
     }
 
     static boolean usePortable(String engine, File directory) {
+        // Keep new V.Smile sessions on MAME in combined testers until more software runs.
+        if ("vsmile".equals(engine)) return BuildConfig.HAS_PORTABLE &&
+                (!BuildConfig.HAS_MAME || new File(directory, PORTABLE_SLOT).isFile());
         if (!BuildConfig.HAS_PORTABLE || !("gameking".equals(engine)
                 || "hartung".equals(engine) || "epoch".equals(engine)
                 || "brick".equals(engine) || "microvision".equals(engine)

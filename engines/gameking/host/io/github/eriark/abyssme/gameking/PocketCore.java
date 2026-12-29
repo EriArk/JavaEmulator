@@ -10,6 +10,7 @@ final class PocketCore {
     static native void pause(boolean paused);
     static native boolean frame(int[] pixels);
     static native boolean exited();
+    static native String error();
     static native void pen(int cell);
     static native int displaySlot();
     static native void paddle(int position);

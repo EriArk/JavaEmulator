@@ -41,7 +41,7 @@ JNI = {
     'gamebuinometa': ('MetaCore', COMMON),
     'tinyarcade': ('TinyCore', COMMON),
     'picosystem': ('PicoCore', COMMON),
-    'gameking': ('PocketCore', COMMON + ' checkpoint paddle pen displaySlot'),
+    'gameking': ('PocketCore', COMMON + ' checkpoint paddle pen displaySlot error'),
     'gp32': ('Gp32Core', COMMON + ' checkpoint'),
     'mre': ('MreCore', COMMON + ' checkpoint key pen'),
     'bada': ('OspCore', 'inspect start stop frame touch key'),
@@ -53,7 +53,7 @@ NOTICES = {
     'picosystem': {
         'picosystem-pico-emulator.txt': '84a438709d54092b97528e5ec7062a7d8a2cfca84e5a165a6821df8301c0a7a3',
         'picosystem.txt': 'e7f734804e080e771dceb715266e7a15658ae37511f31c24cd3acc60634e75ea'},
-    'gameking': {'gameking-portable.txt': 'b5fda60be64b472e7673dd85c64368f25058a2c24067ee3f1c4352c02503fb87'},
+    'gameking': {'gameking-portable.txt': 'bba6dfacf942efd915478f6a0917001a1ce23da6c50366a62a760d3e11d2ceb3'},
     'gp32': {'gp32-portable.txt': '50ef078d23360c04ce73b758537a8dcc85db7ad54ab3745482de9d9a11203cde'},
     'mre': {'mre-portable.txt': 'dd59bf99b10684fbc258c88afce03eeaa7acc694768f9490be9d3171cbceec34'},
     'bada': {'bada-osp.txt': '18430180e1c1f7fd7976ab3f0cb897bf931aa9fbaa4a52c41336b6cbefda6487'},
@@ -69,7 +69,9 @@ LEGACY_ASSETS = ('assets/licenses/zaurus/', 'assets/licenses/didj/', 'assets/lic
 ABI = 'arm64-v8a'
 RZONE_STICKER = 'eab017d8feeb92a822dd845ee12a18bb3a45f9b06c121bf61459b9a39c9a9ebf'
 GAMECOM_STICKER = 'd88df63e655e69523ccbc298daf58cb864bd782bdada82ac8a1074e346a9ad65'
-GAMEKING_ART = '0367586a1a2843e4b0c0fef210083af5a685d1890b05484c78ac7a8ac50576dd'
+GAMEKING_ART = 'ef32a59628072ba486ccbbd88f77e026e645a3542c4169bd2dc7922e89853536'
+VSMILE_ART = 'fcb307ca384eb4479f2819932b6de52dfc0de0296ee118258bb943b40c3681b3'
+VSMILE_LIST = '9da6a6500d2dcc27f799628d67b71c43b4c8b90531fff5ca5e3c9b8e48a33afe'
 MICROVISION_LIST = '003d2704746690d89d75ac3351c827e51b7894958fd465b7b6809c71211ff2c5'
 UNIFONT_TERMS = 'e04c2b7fcb5df795898f64de13396ad69718d9052985171c5be8d41503d8e054'
 MAME_ART = '6d8aea3f7f9f7edd7fc228aa4314400a21611d59d1c2b06e145b2b35e6570c81'
@@ -260,6 +262,11 @@ def staged(cores, tool):
             if sha256(data).hexdigest() != MICROVISION_LIST:
                 raise ValueError('Unexpected Microvision software list')
             files[name] = data
+            name = 'assets/vsmile-cart-crcs.txt'
+            data = (ROOT / 'engines/gameking/bridge/src/main' / name).read_bytes()
+            if sha256(data).hexdigest() != VSMILE_LIST:
+                raise ValueError('Unexpected V.Smile cartridge identifiers')
+            files[name] = data
         if core == 'picosystem':
             files.update({'assets/' + k: v for k, v in guest_files().items()})
     return files
@@ -296,6 +303,21 @@ def check_tiger_resources(archive):
     if (len(gamecom) != 1 or not re.fullmatch(r'res/drawable[^/]*/sticker_gamecom\.webp', gamecom[0].filename)
             or sha256(archive.read(gamecom[0])).hexdigest() != GAMECOM_STICKER):
         raise ValueError('Missing or changed Tiger Game.com sticker')
+
+
+def check_vsmile_resources(archive):
+    stickers = []
+    for item in archive.infolist():
+        leaf = item.filename.rsplit('/', 1)[-1].casefold()
+        if leaf.split('.', 1)[0] == 'sticker_vsmile':
+            stickers.append(item)
+        if (leaf.endswith(('.vsmile', '.u3')) or leaf.startswith('vsmile_v') or
+                leaf in ('vsmile.zip', 'vsmile.bin', 'vsmile.nv', 'vsmile.sram') or
+                item.filename.casefold().startswith('assets/vsmile/')):
+            raise ValueError(f'Unexpected V.Smile player data {item.filename}')
+    if (len(stickers) != 1 or not re.fullmatch(r'res/drawable[^/]*/sticker_vsmile\.webp', stickers[0].filename)
+            or sha256(archive.read(stickers[0])).hexdigest() != VSMILE_ART):
+        raise ValueError('Missing or changed V.Smile sticker')
 
 
 def check_samd_resources(archive, boards):
@@ -356,6 +378,7 @@ def check_apk(path, files, mixed):
                 raise ValueError(f'{path}: missing or changed {art}')
             if not mixed:
                 check_tiger_resources(z)
+                check_vsmile_resources(z)
         if not mixed and f'lib/{ABI}/{library("exen")}' in files:
             check_exen_resources(z)
         boards = [c for c in SAMD if f'lib/{ABI}/{library(c)}' in files]

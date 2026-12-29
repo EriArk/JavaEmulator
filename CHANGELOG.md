@@ -11,6 +11,13 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-29 — Portable V.Smile Pocket selection
+
+- Added an optional standalone V.Smile Pocket board with separate cartridge
+  routing and firmware installation. Host tests with generated software covered
+  controls, video, sound and restore. [Provenance and limits](docs/checks/2026-12-29-vsmile-portable.md)
+  record the remaining firmware and device work. Local sources only.
+
 ## 2026-12-29 — Thumby Color and ESPboy input and restart checks
 
 - Kept short inputs and pending writes across board worker startup and pause.

@@ -107,8 +107,10 @@ class PortablePackaging(unittest.TestCase):
                 self.assertEqual({any(d.get(android + 'mimeType') for d in f.findall('data'))
                                   for f in filters}, {False, True})
 
-    def tiger_resources(self):
-        return {'res/drawable/sticker_tigerlcd.xml': b'\x03\x00\x08\x00compiled-xml-test',
+    def handheld_resources(self):
+        return {'res/drawable-nodpi-v4/sticker_vsmile.webp':
+                    (cores.ROOT / 'design-concepts/platform-stickers/vsmile.webp').read_bytes(),
+                'res/drawable/sticker_tigerlcd.xml': b'\x03\x00\x08\x00compiled-xml-test',
                 'res/drawable-nodpi-v4/sticker_gamecom.webp':
                     (cores.ROOT / 'design-concepts/platform-stickers/gamecom.webp').read_bytes(),
                 'res/drawable-nodpi-v4/sticker_rzone.webp':
@@ -140,18 +142,32 @@ class PortablePackaging(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'SAMD21|device artwork'):
                 cores.check_apk(self.app, files, False)
 
+    def test_vsmile_excludes_firmware_and_cartridges(self):
+        files = cores.staged(['gameking'], 'test-readelf')
+        art = 'assets/licenses/gameking-art.txt'
+        credit = (cores.ROOT / 'engines/gameking/bridge/src/portable' / art).read_bytes()
+        package = {**files, art: credit, **self.handheld_resources()}
+        self.merged(package)
+        cores.check_apk(self.app, files, False)
+        for item in ('assets/vsmile-cart-crcs.txt', 'assets/vsmile_v103.bin', 'assets/user.vsmile',
+                     'assets/bios/VSMILE.ZIP', 'assets/game.U3', 'assets/vsmile/save',
+                     'res/drawable/sticker_vsmile.png'):
+            self.merged({**package, item: b'unreviewed'})
+            with self.subTest(item=item), self.assertRaisesRegex(ValueError, 'V.Smile|vsmile'):
+                cores.check_apk(self.app, files, False)
+
     def test_tiger_assets_exclude_cabinet_photo_and_player_files(self):
         files = cores.staged(['gameking'], 'test-readelf')
         art = 'assets/licenses/gameking-art.txt'
         credit = (cores.ROOT / 'engines/gameking/bridge/src/portable' / art).read_bytes()
-        resources = self.tiger_resources()
+        resources = self.handheld_resources()
         for name in (*resources, 'res/drawable-nodpi-v4/sticker_tigerlcd.webp', 'assets/rztoshden.zip',
                      'assets/TBATMANA.svg', 'assets/N81.program', 'assets/12_02.melody',
                      'res/drawable/sticker_gamecom.webp', 'assets/GameCom.zip', 'assets/bios/INTERNAL.BIN',
                      'assets/external.bin', 'assets/TEST.tgc', 'assets/gamecom.sram',
                      'assets/slot.pocketstate', 'assets/slot.gamekingstate'):
             self.merged({**files, art: credit, **resources, name: b'unreviewed'})
-            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'Tiger|R-Zone'):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'Tiger|R-Zone|V.Smile'):
                 cores.check_apk(self.app, files, False)
 
     def test_linux_stages_require_private_data_to_stay_outside_package(self):
@@ -229,7 +245,7 @@ class PortablePackaging(unittest.TestCase):
         art = 'assets/licenses/gameking-art.txt'
         for profile in ('main', 'portable'):
             credit = (cores.ROOT / 'engines/gameking/bridge/src' / profile / art).read_bytes()
-            self.merged({**files, art: credit, **self.tiger_resources(), **self.samd_resources(), **self.exen_resources()})
+            self.merged({**files, art: credit, **self.handheld_resources(), **self.samd_resources(), **self.exen_resources()})
             cores.check_apk(self.app, files, True)
             if profile == 'main':
                 with self.assertRaisesRegex(ValueError, 'gameking-art'):
@@ -264,7 +280,7 @@ class PortablePackaging(unittest.TestCase):
         art = 'assets/licenses/gameking-art.txt'
         credit = (cores.ROOT / 'engines/gameking/bridge/src/portable' / art).read_bytes()
         for item in (name, 'assets/microvision/cart.mv'):
-            self.merged({**files, art: credit, **self.tiger_resources(), item: b'unreviewed'})
+            self.merged({**files, art: credit, **self.handheld_resources(), item: b'unreviewed'})
             with self.subTest(item=item), self.assertRaisesRegex(ValueError, 'microvision'):
                 cores.check_apk(self.app, files, False)
 

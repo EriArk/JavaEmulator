@@ -13,16 +13,15 @@ public class HandheldFormatTest {
         check("cart.egpc", 29, BuildConfig.GAMEKING_PROBE);
         check("cart.MV", 37, BuildConfig.GAMEKING_PROBE);
         check("cart.tgc", 43, BuildConfig.GAMEKING_PROBE);
-        check("cart.vsmile", 52, BuildConfig.MAME_HANDHELDS_PROBE);
+        check("cart.vsmile", 52, BuildConfig.GAMEKING_PROBE);
         check("cart.leapster", 53, BuildConfig.MAME_HANDHELDS_PROBE);
         assertEquals(BuildConfig.BADA_PROBE, HandheldFormat.candidate("wave.OAP"));
     }
 
     @Test public void vSmileChipFilesReachInspectionWithoutForcingTheShelf() {
-        assertEquals(BuildConfig.MAME_HANDHELDS_PROBE, HandheldFormat.candidate("cart.U3"));
+        assertEquals(BuildConfig.GAMEKING_PROBE, HandheldFormat.candidate("cart.U3"));
         assertEquals(0, HandheldFormat.platform("cart.U3"));
-        assertEquals(BuildConfig.MAME_HANDHELDS_PROBE || BuildConfig.GAMEKING_PROBE,
-                HandheldFormat.candidate("cart.u1"));
+        assertEquals(BuildConfig.GAMEKING_PROBE, HandheldFormat.candidate("cart.u1"));
         assertEquals(BuildConfig.GAMEKING_PROBE ? 28 : 0, HandheldFormat.platform("cart.u1"));
     }
 

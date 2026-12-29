@@ -25,13 +25,13 @@ bash engines/gameking/portable/build.sh android
 bash gradlew -PgamekingProbe=true -PgamekingCore=portable :app:assembleFdroidDebug
 ```
 
-Use the [maintainer workflow](../../docs/REMOTE_BUILDS.md) for APKs. The commands above describe the module preparation and Gradle selector. The [input list](portable/inputs.sha256) and [generator](portable/prepare.py) pin all 24 inputs. For an offline build set `ABYSSME_POCKET_SOURCES` to the extracted `portable/gameking` directory or a verified copy of `build/gameking-portable/sources`. It must include the LunaSVG ZIP. The standalone stage includes one ARM64 library, its notices, the CC0 Microvision list and eight [credited stickers](bridge/src/portable/assets/licenses/gameking-art.txt). The old MAME staging root is unused.
+Use the [maintainer workflow](../../docs/REMOTE_BUILDS.md) for APKs. The commands above describe the module preparation and Gradle selector. The [input list](portable/inputs.sha256) and [generator](portable/prepare.py) pin all 24 inputs. For an offline build set `ABYSSME_POCKET_SOURCES` to the extracted `portable/gameking` directory or a verified copy of `build/gameking-portable/sources`. It must include the LunaSVG ZIP. The standalone selection includes one ARM64 library, its notices, the CC0 Microvision list, the V.Smile cartridge CRC list and nine [credited stickers](bridge/src/portable/assets/licenses/gameking-art.txt). The old MAME staging root is unused.
 
 | `gamekingCore` | Debug selection |
 | --- | --- |
 | `mame` (default) | Existing private MAME group, Ball support and TamaLIB. |
-| `portable` | GameKing (both models), Hartung Game Master, Epoch, Microvision, Brick Game, Tiger LCD, Tiger R-Zone and Tiger Game.com. |
-| `both` | Prepare both sets of libraries. On these eight shelves, a title with only a previous MAME slot stays on MAME. Other sessions on these shelves use the standalone core. All other machines retain their existing cores. |
+| `portable` | GameKing (both models), Hartung Game Master, Epoch, Microvision, Brick Game, Tiger LCD, Tiger R-Zone, Tiger Game.com and experimental V.Smile Pocket. |
+| `both` | Prepare both sets of libraries. V.Smile uses the standalone core only when the title has a portable slot. On the preceding eight shelves a title with only a previous MAME slot stays on MAME. Other sessions on those eight shelves use the standalone core. All other machines retain their existing cores. |
 
 The old per-title `slot.gamekingstate` requires MAME. A portable-only session preserves that file and uses `slot.pocketstate` in the same data directory. Loading checks the format, model, firmware, cartridge and state checksum. Both files can coexist. Back up the library before testing an upgrade.
 
@@ -78,6 +78,12 @@ With `gamekingCore=portable`, the [SM8521 adapter](portable/gamecom.cpp) uses th
 Open a cartridge, then select **Cartridge** on the firmware desktop. For two games, open **Game menu → More → Cartridge slot 2**, choose another installed cartridge and select it on the original firmware screen. Choose **Empty slot** to return to the single-cartridge game and its checkpoint. Each cartridge pairing keeps separate state. The common controls page supports hardware button mapping and controller touch zones. [Retroid check](../../docs/checks/2026-11-28-gamecom.md).
 
 ## V.Smile Pocket
+
+The [standalone unSP and SPG2xx implementation](portable/vsmile/) is experimental.
+The [Linux host checks](../../docs/checks/2026-12-29-vsmile-portable.md) use original
+generated programs. Compatibility with player firmware and games is unknown.
+An unsupported instruction stops the session and reports its word address and opcode.
+The earlier Retroid result below covers the private MAME core.
 
 Use the V.Smile Pocket shelf to add a cartridge BIN, U1, U3, VSMILE or ZIP. Its system file action accepts the V.Smile 1.00, 1.02 and 1.03 firmware and recognizes the byte-swapped 1.03 dump. If several revisions are installed, the runtime selects the newest supported revision. The common game menu provides controller mapping, touch layout, display settings and a checkpoint for each game. [Retroid check](../../docs/checks/2026-11-29-vsmile.md)
 

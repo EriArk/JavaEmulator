@@ -561,7 +561,7 @@ if (findProject(':gameking-probe') != null) {
     if (mameHandhelds) {
         android.sourceSets.debug.java.srcDir rootProject.file('engines/tamagotchi/host')
     } else {
-        ['Ball', 'CartridgeFirmware', 'Leapster', 'VSmile'].each { name ->
+        ['Ball', 'Leapster'].each { name ->
             android.sourceSets.debug.java.exclude "io/github/eriark/abyssme/gameking/${name}*.java"
         }
     }
