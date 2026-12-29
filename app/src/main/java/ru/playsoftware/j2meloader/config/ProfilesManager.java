@@ -21,7 +21,6 @@ import android.util.Log;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -29,7 +28,6 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 
 import javax.microedition.lcdui.keyboard.VirtualKeyboard;
 import javax.microedition.util.ContextHolder;
@@ -70,22 +68,21 @@ public class ProfilesManager {
 		}
 		File dstConfig = new File(toPath, Config.MIDLET_CONFIG_FILE);
 		File dstKeyLayout = new File(toPath, Config.MIDLET_KEY_LAYOUT_FILE);
-		try {
-			if (config) {
-				File source = from.getConfig();
-				if (source.exists())
-					FileUtils.copyFileUsingChannel(source, dstConfig);
-				else {
-					ProfileModel params = loadConfig(from.getDir());
-					if (params != null) {
-						params.dir = dstConfig.getParentFile();
-						saveConfig(params);
-					}
-				}
+		if (config) {
+			File source = from.getConfig();
+			if (source.exists()) {
+				// Reject a damaged preset before opening either destination for writing.
+				readProfile(source);
+				if (!source.equals(dstConfig)) FileUtils.copyFileUsingChannel(source, dstConfig);
+			} else {
+				ProfileModel params = readConfig(from.getDir(), null);
+				if (params == null) throw new FileNotFoundException(source.getPath());
+				params.dir = dstConfig.getParentFile();
+				if (!saveConfig(params)) throw new IOException("Could not apply profile");
 			}
-			if (keyboard) FileUtils.copyFileUsingChannel(from.getKeyLayout(), dstKeyLayout);
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
+		}
+		if (keyboard && !from.getKeyLayout().equals(dstKeyLayout)) {
+			FileUtils.copyFileUsingChannel(from.getKeyLayout(), dstKeyLayout);
 		}
 	}
 
@@ -107,39 +104,73 @@ public class ProfilesManager {
 
 	@Nullable
 	public static ProfileModel loadConfig(File dir) {
-		File file = new File(dir, Config.MIDLET_CONFIG_FILE);
-		ProfileModel params = null;
-		if (file.exists() || new File(file.getPath() + ".bak").exists()) {
-			try (java.io.InputStreamReader reader = new java.io.InputStreamReader(
-					new android.util.AtomicFile(file).openRead(), java.nio.charset.StandardCharsets.UTF_8)) {
-				params = gson.fromJson(reader, ProfileModel.class);
-				params.dir = dir;
-			} catch (Exception e) {
-				Log.e(TAG, "loadConfig: ", e);
-			}
+		try {
+			return readConfig(dir, null);
+		} catch (IOException e) {
+			Log.e(TAG, "loadConfig: ", e);
+			return null;
 		}
-		if (params == null) {
-			File oldFile = new File(dir, "config.xml");
-			if (oldFile.exists()) {
-				try (FileInputStream in = new FileInputStream(oldFile)) {
-					HashMap<String, Object> map = XmlUtils.readMapXml(in);
-					JsonElement json = gson.toJsonTree(map);
-					params = gson.fromJson(json, ProfileModel.class);
-					params.dir = dir;
-					// Fix keyboard shape for old configs
-					if (params.vkType == 1 || params.vkType == 2) {
-						params.vkButtonShape = VirtualKeyboard.ROUND_RECT_SHAPE;
-					}
-					if (saveConfig(params) && oldFile.delete()) {
-						Log.d(TAG, "loadConfig: old config file deleted");
-					}
-				} catch (Exception e) {
-					Log.e(TAG, "loadConfig: ", e);
+	}
+
+	// Only a confirmed absence permits an older format or a default profile.
+	private static File configFile(File dir) {
+		File file = new File(dir, Config.MIDLET_CONFIG_FILE);
+		if (!java.nio.file.Files.notExists(file.toPath())
+				|| !java.nio.file.Files.notExists(new File(file.getPath() + ".bak").toPath())) {
+			return file;
+		}
+		File legacy = new File(dir, "config.xml");
+		return java.nio.file.Files.notExists(legacy.toPath()) ? null : legacy;
+	}
+
+	private static ProfileModel readProfile(File file) throws IOException {
+		ProfileModel params;
+		try {
+			if ("config.xml".equals(file.getName())) {
+				try (FileInputStream in = new FileInputStream(file)) {
+					params = gson.fromJson(gson.toJsonTree(XmlUtils.readMapXml(in)), ProfileModel.class);
+				}
+			} else {
+				try (java.io.InputStreamReader reader = new java.io.InputStreamReader(
+						new android.util.AtomicFile(file).openRead(), java.nio.charset.StandardCharsets.UTF_8)) {
+					params = gson.fromJson(reader, ProfileModel.class);
 				}
 			}
+		} catch (Exception e) {
+			throw new IOException("Could not read existing game settings", e);
 		}
-		if (params == null) {
-			return null;
+		if (params == null) throw new IOException("Empty game settings");
+		return params;
+	}
+
+	private static ProfileModel readConfig(File dir, File defaults) throws IOException {
+		File file = configFile(dir);
+		boolean useDefaults = file == null && defaults != null;
+		if (useDefaults) file = configFile(defaults);
+		ProfileModel params = file == null ? null : readProfile(file);
+		if (useDefaults) {
+			// Validate before copying. A game can already have its own keypad without a config.
+			File layout = new File(defaults, Config.MIDLET_KEY_LAYOUT_FILE);
+			File target = new File(dir, Config.MIDLET_KEY_LAYOUT_FILE);
+			if (layout.isFile() && java.nio.file.Files.notExists(target.toPath())) {
+				java.nio.file.Files.copy(layout.toPath(), target.toPath());
+			}
+			if (file != null) {
+				File destination = new File(dir, file.getName());
+				java.nio.file.Files.copy(file.toPath(), destination.toPath());
+				file = destination;
+			}
+		}
+		if (params == null) return null;
+		params.dir = dir;
+		if ("config.xml".equals(file.getName())) {
+			// Fix keyboard shape for old configs.
+			if (params.vkType == 1 || params.vkType == 2) {
+				params.vkButtonShape = VirtualKeyboard.ROUND_RECT_SHAPE;
+			}
+			if (saveConfig(params) && file.delete()) {
+				Log.d(TAG, "loadConfig: old config file deleted");
+			}
 		}
 		int loadedVersion = params.version;
 		switch (params.version) {
@@ -176,12 +207,21 @@ public class ProfilesManager {
 		return params;
 	}
 
-	public static ProfileModel openGameConfig(File dir) throws IOException {
+	/** A new game stays in memory until its host has applied platform settings. */
+	public static ProfileModel loadGameConfig(File dir) throws IOException {
+		return loadGameConfig(dir, null);
+	}
+
+	static ProfileModel loadGameConfig(File dir, File defaults) throws IOException {
 		java.nio.file.Files.createDirectories(dir.toPath());
-		ProfileModel profile = loadConfig(dir);
-		if (profile == null) {
-			profile = new ProfileModel(dir);
-			if (!saveConfig(profile)) throw new IOException("Could not initialize game settings");
+		ProfileModel profile = readConfig(dir, defaults);
+		return profile == null ? new ProfileModel(dir) : profile;
+	}
+
+	public static ProfileModel openGameConfig(File dir) throws IOException {
+		ProfileModel profile = loadGameConfig(dir);
+		if (profile.isNew && !saveConfig(profile)) {
+			throw new IOException("Could not initialize game settings");
 		}
 		return profile;
 	}

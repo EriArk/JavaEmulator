@@ -252,9 +252,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
         @Override public boolean supportsGameSettings() { return true; }
         @Override public ProfileModel loadGameSettings() throws IOException {
             File config=new File(Config.getConfigsDir(),engine + "-" + dir.getName());
-            Files.createDirectories(config.toPath());
-            ProfileModel profile=ProfilesManager.loadConfig(config);
-            if (profile == null) profile = new ProfileModel(config);
+            ProfileModel profile=ProfilesManager.loadGameConfig(config);
             ru.playsoftware.j2meloader.config.SharedProfiles.bindControls(profile, ru.playsoftware.j2meloader.input.PlatformControls.forEngine(controls));
             configureProfile(profile);
             return profile;

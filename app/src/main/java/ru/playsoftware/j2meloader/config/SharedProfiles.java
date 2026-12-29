@@ -195,7 +195,10 @@ public final class SharedProfiles {
         private JsonObject effective(Catalog c, ProfileModel game) {
             String id = profileId(game);
             JsonObject settings = base(c,id);
-            Entry entry = id == null ? touchDefault(c) : null;
+            // A missing assignment falls back like an unassigned game. Keep its ID
+            // so restoring the original catalog also restores the link.
+            Entry entry = touchDefault(c);
+            if (entry != null && id != null && find(c,id) != null) entry = null;
             if (this == CONTROLS) game.usesTouchDefault = entry != null;
             if (entry != null) overlay(settings,projected(c,entry,game,settings));
             return settings;
@@ -204,7 +207,9 @@ public final class SharedProfiles {
         private JsonObject projected(Catalog c, Entry entry, ProfileModel game, JsonObject settings) {
             if (TouchTemplate.knownSource(entry.controlSet) == null) return new JsonObject();
             ProfileModel target = new ProfileModel();
-            target.platformControls = game.platformControls;
+            // Backups and bulk operations have no live host to bind the target.
+            target.platformControls = game.platformControls != null ? game.platformControls
+                    : PlatformControls.forEngine(game.touchControlSet);
             applyValues(target,settings);
             ProfileModel source = editor(c,entry.id);
             source.platformControls = PlatformControls.forEngine(entry.controlSet);
@@ -215,7 +220,7 @@ public final class SharedProfiles {
         // For example, an incompatible keypad may supply opacity, but not its keys.
         Set<String> linkedFields(Catalog c, ProfileModel game, Entry selected) {
             if (selected == null) return Collections.emptySet();
-            if (profileId(game) != null || selected != touchDefault(c)) return selected.values.keySet();
+            if (selected != touchDefault(c) || selected.id.equals(profileId(game))) return selected.values.keySet();
             Set<String> fields = new HashSet<>(selected.values.keySet());
             fields.retainAll(projected(c,selected,game,base(c,null)).keySet());
             return fields;
@@ -283,20 +288,23 @@ public final class SharedProfiles {
         public String source(ProfileModel p,String key,Catalog c){
             if(overrides(p)!=null && overrides(p).has(key))return "Game override";
             Entry e=find(c,profileId(p));
-            if (profileId(p)==null) e=touchDefault(c);
+            if (e==null) e=touchDefault(c);
             return linkedFields(c,p,e).contains(key) ? e.name : "Global default";
         }
         /** Portable definition travels inside each config, including whole-phone backups. */
         public void prepareSave(ProfileModel p){
             capture(p);
             try { Catalog c=read(root(p));Entry e=find(c,profileId(p));
-                if (profileId(p)==null) e=touchDefault(c);
+                if (e==null) e=touchDefault(c);
                 setPortable(p,effective(c,p));setPortableName(p,e==null?"Imported defaults":e.name);
             }catch(IOException ignored){/* Retain the last known portable definition. */}
         }
         /** Never overwrite destination profiles/defaults during restore. Collisions receive a new identity. */
         public void importPortable(ProfileModel p,File root) throws IOException {
-            importPortable(p,root,null);
+            // A portable global default was already adapted to this game's controls.
+            String controls = this == CONTROLS && profileId(p) == null
+                    ? TouchTemplate.knownSource(p.touchControlSet) : null;
+            importPortable(p,root,controls);
         }
         private void importPortable(ProfileModel p,File root,String sourceControls) throws IOException {
             if(!settings(p) || portable(p)==null)return;
@@ -306,7 +314,13 @@ public final class SharedProfiles {
             if(profileId(p)==null && effective(c,p).equals(portable))return;
             // Reuse an identical imported definition so a multi-game restore remains linked.
             String sourceId=profileId(p)==null?"global-default":profileId(p);
-            for(Entry e:c.profiles)if(sourceId.equals(e.importedFrom) && base(c,e.id).equals(portable)){setProfileId(p,e.id);return;}
+            for (Entry e : c.profiles) {
+                if (this == CONTROLS && sourceControls != null && !sourceControls.equals(e.controlSet)) continue;
+                if (sourceId.equals(e.importedFrom) && base(c,e.id).equals(portable)) {
+                    setProfileId(p,e.id);
+                    return;
+                }
+            }
             String name=portableName(p)==null?"Imported profile":portableName(p);
             if(name.length()>48)name=name.substring(0,48);
             String unique=name;int n=2;boolean collision;
@@ -339,9 +353,11 @@ public final class SharedProfiles {
     }
     /** Handheld hosts learn their control set after the common game config is loaded. */
     public static void bindControls(ProfileModel p, PlatformControls controls) {
-        if (p.platformControls == controls) return;
+        String id = controls == null ? null : TouchTemplate.engine(controls);
+        if (p.platformControls == controls && Objects.equals(p.touchControlSet,id)) return;
         p.platformControls = controls;
-        if (p.usesTouchDefault && p.sharedProfileId == null) {
+        p.touchControlSet = id;
+        if (p.usesTouchDefault) {
             CONTROLS.capture(p);
             CONTROLS.resolve(p,true);
         }

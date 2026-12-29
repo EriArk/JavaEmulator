@@ -144,17 +144,20 @@ public final class TouchTemplate {
     JsonObject defaultsFor(ProfileModel target) {
         if (compatible(target)) return values(draft(target));
         PlatformControls controls = target.platformControls;
+        // Only the native Playdate layout has the rotary control.
         if (!supports(target) || source.touchLayout == GAMEPAD && !keypad(target)
-                && (!controls.hasKey(-5) || !controls.hasKey(-1) || !controls.hasKey(-3))) {
+                && (controls == PlatformControls.forEngine("playdate")
+                || !controls.hasKey(-5) || !controls.hasKey(-1) || !controls.hasKey(-3))) {
             JsonObject style = values(source);
             style.keySet().retainAll(Arrays.asList("touchSize","touchTheme","touchOpacity",
                     "minimalTouchStyle","touchPortraitReach","touchLandscapeReach"));
             return style;
         }
-        ProfileModel result = draft(target);
-        if (!nativeKeys(source) && source.touchLayout == PHONE) result.forcePhoneKeypad = controls != null;
+        ProfileModel result = draft(target, true);
         if (source.touchLayout == GAMEPAD) {
             result.touchGamepadMappings.clear();
+            // A second stick has no digital defaults once the source bindings are removed.
+            result.touchRightStick = false;
             if (!keypad(target)) {
                 SparseIntArray map = PlatformControls.resolveMappings(controls,null);
                 bind(result,map,"action_bottom",KEYCODE_BUTTON_A);
@@ -163,15 +166,11 @@ public final class TouchTemplate {
                 bind(result,map,"action_left",KEYCODE_BUTTON_X,KEYCODE_BUTTON_L1);
                 bind(result,map,"action_top",KEYCODE_BUTTON_Y,KEYCODE_BUTTON_R1);
                 bind(result,map,"fire",KEYCODE_BUTTON_A);
-                bind(result,map,"soft_left",KEYCODE_BUTTON_SELECT);
-                bind(result,map,"soft_right",KEYCODE_BUTTON_START);
+                bindSystem(result,map,"soft_left",KEYCODE_BUTTON_SELECT,'7');
+                bindSystem(result,map,"soft_right",KEYCODE_BUTTON_START,'9');
                 for (char digit : "0123456789*#".toCharArray())
                     result.touchGamepadMappings.put("literal:" + (int)digit, ControllerInput.UNBOUND);
             }
-            // Captions and hidden states describe the old action, not the new role.
-            if (result.buttonGeometry != null) result.buttonGeometry.forEach((key,g) -> {
-                if (activeGeometry(result,key)) { g.caption = null; g.hidden = false; }
-            });
         }
         // Keep only extras with a verified equivalent action. Never match on guest numbers alone.
         if (result.extraTouchButtons != null) result.extraTouchButtons.removeIf(button -> {
@@ -189,6 +188,14 @@ public final class TouchTemplate {
         return values(result);
     }
 
+    private static void bindSystem(ProfileModel p, SparseIntArray map, String slot, int key, int role) {
+        // GP32 uses the shared Select and Start buttons. Match their identities before
+        // falling back to the controller map, whose phone defaults are the soft keys.
+        int code = PlatformControls.forEngine("gp32").equivalentCode(role,p.platformControls);
+        if (code == ControllerInput.UNBOUND) bind(p,map,slot,key);
+        else p.touchGamepadMappings.put(slot,code);
+    }
+
     private static void bind(ProfileModel p, SparseIntArray map, String slot, int... keys) {
         for (int key : keys) {
             int code = map.get(key,ControllerInput.UNBOUND);
@@ -202,16 +209,26 @@ public final class TouchTemplate {
 
     /** Copy only the active geometry variant. Never translate guest key numbers between engines. */
     public ProfileModel draft(ProfileModel target) {
+        return draft(target, false);
+    }
+
+    private ProfileModel draft(ProfileModel target, boolean automatic) {
         ProfileModel result = ProfilesManager.copy(target);
         boolean same = compatible(target);
         if (!supports(target)) throw new IllegalArgumentException("Incompatible keypad");
         CONTROLS.applyValues(result, values(source));
         if (!same) {
-            result.forcePhoneKeypad = false;
+            result.forcePhoneKeypad = automatic && !nativeKeys(source) && source.touchLayout == PHONE
+                    && target.platformControls != null;
             result.touchChords = null;
             result.touchGamepadMappings = new HashMap<>();
             result.platformTouchMappings = null;
             if (result.touchLayout == GAMEPAD) {
+                // Clear the old action's label and visibility before merging target-only positions.
+                if (automatic && result.buttonGeometry != null) for (ButtonGeometry g : result.buttonGeometry.values()) {
+                    g.caption = null;
+                    g.hidden = false;
+                }
                 for (String slot : TouchMappings.IDS) {
                     if (slot.startsWith("action_") || slot.startsWith("soft_") || slot.equals("fire"))
                         result.touchGamepadMappings.put(slot, ControllerInput.UNBOUND);
@@ -266,28 +283,37 @@ public final class TouchTemplate {
         if (target.touchChords != null) {
             if (draft.touchChords == null) draft.touchChords = new HashMap<>();
             target.touchChords.forEach((key,value) -> {
-                if (!TouchChord.active(draft,key) && !key.startsWith("extra:") ||
+                if (key.startsWith("extra:")) {
+                    // Only a retained button keeps its chord. An imported button may reuse the ID.
+                    if (TouchChord.active(draft,key) && !TouchChord.active(source,key))
+                        draft.touchChords.put(key,value);
+                } else if (!TouchChord.active(draft,key) ||
                         nativeKeys(draft) && draft.platformControls != null && key.startsWith(draft.platformControls.slotPrefix())
                                 && target.platformControls != null && target.platformControls != source.platformControls)
                     draft.touchChords.put(key,value);
             });
         }
+        // Split uses a different aspect threshold for groups and individual buttons.
+        // A group-only template cannot identify which individual orientation to replace.
+        boolean positioned = source.buttonGeometry != null && !source.buttonGeometry.isEmpty()
+                || source.touchPlacements != null && !source.touchPlacements.isEmpty();
         if (target.buttonGeometry != null) {
             if (draft.buttonGeometry == null) draft.buttonGeometry = new HashMap<>();
             Set<String> present = new HashSet<>();
             for (String key : draft.buttonGeometry.keySet())
                 if (activeGeometry(draft,key)) present.add(key.substring(0,5));
             target.buttonGeometry.forEach((k,v) -> {
-                if (!activeGeometry(draft,k) || present.size()==1 && !present.contains(k.substring(0,5)))
+                if (!activeGeometry(draft,k) || positioned && !present.contains(k.substring(0,5)))
                     draft.buttonGeometry.put(k,v);
             });
         }
         if (target.touchPlacements != null) {
             if (draft.touchPlacements == null) draft.touchPlacements = new HashMap<>();
-            boolean portrait = draft.touchPlacements.keySet().stream().anyMatch(k -> k.startsWith("portrait:"));
-            boolean landscape = draft.touchPlacements.keySet().stream().anyMatch(k -> k.startsWith("landscape:"));
+            Set<String> present = new HashSet<>();
+            for (String key : draft.touchPlacements.keySet())
+                if (activeGroup(draft,key)) present.add(placementVariant(key));
             target.touchPlacements.forEach((k,v) -> {
-                if (!activeGroup(draft,k) || portrait != landscape && k.startsWith("portrait:") != portrait)
+                if (!activeGroup(draft,k) || positioned && !present.contains(placementVariant(k)))
                     draft.touchPlacements.put(k,v);
             });
         }
@@ -297,6 +323,10 @@ public final class TouchTemplate {
                 if (!nativeKeys(draft) || !k.startsWith(draft.platformControls.slotPrefix())) draft.platformTouchMappings.put(k,v);
             });
         }
+    }
+
+    private static String placementVariant(String key) {
+        return key.substring(0,key.indexOf(':')) + (key.endsWith(":overlay") ? ":overlay" : "");
     }
 
     public static void apply(ProfileModel draft, ProfileModel target) {

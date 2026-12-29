@@ -11,6 +11,14 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-29 — Touch layout inheritance and recovery
+
+- Kept the shared touch default portable across target platforms without
+  losing explicit game overrides or the other orientation. Fixed GP32
+  Select and guarded settings, layouts and legacy bindings against failed
+  reads. [Host tests](docs/checks/2026-12-29-touch-inheritance.md) cover
+  interrupted reads and game exceptions. Unreleased source.
+
 ## 2026-12-29 — Game.com audio after a checkpoint
 
 - Preserved the Game.com mixer's playback position across new checkpoints,

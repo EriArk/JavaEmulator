@@ -20,6 +20,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.preference.PreferenceManager;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.CancellationException;
@@ -29,7 +30,6 @@ import javax.microedition.shell.MicroActivity;
 import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.databinding.ActivityCompatibilityTestBinding;
 import ru.playsoftware.j2meloader.diagnostics.LaunchDiagnostics;
-import ru.playsoftware.j2meloader.util.FileUtils;
 
 public class CompatibilityTestActivity extends AppCompatActivity {
 	private ActivityCompatibilityTestBinding binding;
@@ -73,7 +73,6 @@ public class CompatibilityTestActivity extends AppCompatActivity {
 		}
 		new File(workDir + Config.MIDLET_DATA_DIR + appDir.getName()).mkdirs();
 		configDir = new File(workDir + Config.MIDLET_CONFIGS_DIR + appDir.getName());
-		configDir.mkdirs();
 		return true;
 	}
 
@@ -124,21 +123,11 @@ public class CompatibilityTestActivity extends AppCompatActivity {
 		});
 	}
 
-	private ProfileModel loadOrCreateProfile() {
-		ProfileModel params = ProfilesManager.loadConfig(configDir);
-		if (params != null) {
-			return params;
-		}
+	private ProfileModel loadOrCreateProfile() throws IOException {
 		String defProfile = PreferenceManager.getDefaultSharedPreferences(getApplicationContext())
 				.getString(PREF_DEFAULT_PROFILE, null);
-		if (defProfile != null) {
-			FileUtils.copyFiles(new File(Config.getProfilesDir(), defProfile), configDir, null);
-			params = ProfilesManager.loadConfig(configDir);
-			if (params != null) {
-				return params;
-			}
-		}
-		return new ProfileModel(configDir);
+		return ProfilesManager.loadGameConfig(configDir,
+				defProfile == null ? null : new File(Config.getProfilesDir(), defProfile));
 	}
 
 	private void updateProgress(int progress, String message) {

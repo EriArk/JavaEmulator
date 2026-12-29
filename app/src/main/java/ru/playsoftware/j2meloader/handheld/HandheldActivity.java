@@ -85,14 +85,12 @@ public abstract class HandheldActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(5894);
     }
     protected void prepareSession(File config) throws IOException {
-        if (!config.isDirectory() && !config.mkdirs()) throw new IOException("Cannot create game configuration");
+        profile = ProfilesManager.loadGameConfig(config);
         if (activeSession != null && activeSession != this) {
             HandheldActivity previous = activeSession;
             previous.closeSession();
             previous.finish();
         }
-        profile = ProfilesManager.loadConfig(config);
-        if (profile == null) profile = new ProfileModel(config);
         usePlatformControls(config.getName().split("-", 2)[0]);
         configureProfile(profile);
         // Older builds left unused drafts on disk. Only an explicit trial can consume one.

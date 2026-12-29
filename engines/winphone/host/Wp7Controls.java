@@ -14,6 +14,7 @@ import android.widget.ImageButton;
 import android.widget.Toast;
 import androidx.appcompat.view.WindowCallbackWrapper;
 import java.io.File;
+import java.io.IOException;
 import javax.microedition.lcdui.overlay.FpsCounter;
 import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.config.*;
@@ -29,7 +30,14 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
         if (!a.getClass().getName().endsWith("wp7.runtime.Player")) return;
         a.getWindow().getDecorView().post(() -> {
             String id = a.getIntent().getStringExtra("installed");
-            if (!a.isFinishing() && id != null && id.matches("[a-f0-9]{64}")) current = new Session(a, id);
+            if (a.isFinishing() || a.isDestroyed() || id == null || !id.matches("[a-f0-9]{64}")) return;
+            try {
+                current = new Session(a, id);
+            } catch (IOException error) {
+                android.util.Log.e("AbyssXNA", "Cannot load game settings", error);
+                Toast.makeText(a, R.string.library_settings_load_failed, Toast.LENGTH_LONG).show();
+                a.finish();
+            }
         });
     }
     @Override public void onActivityPaused(Activity a) {
@@ -69,12 +77,10 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
         final SurfaceView surface;
         final GuestTouchEvents contacts = new GuestTouchEvents();
 
-        Session(Activity activity, String id) {
+        Session(Activity activity, String id) throws IOException {
             a = activity;
             File config = new File(Config.getConfigsDir(), "wp7-" + id);
-            if (!config.isDirectory() && !config.mkdirs()) android.util.Log.w("AbyssXNA", "Cannot create game settings");
-            ProfileModel saved = ProfilesManager.loadConfig(config);
-            profile = saved != null ? saved : new ProfileModel(config);
+            profile = ProfilesManager.loadGameConfig(config);
             ru.playsoftware.j2meloader.config.SharedProfiles.bindControls(profile, PlatformControls.forEngine("wp7"));
             profile.ensureKeyMappingProfiles();
             FrameLayout root = a.findViewById(android.R.id.content);

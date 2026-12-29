@@ -18,14 +18,19 @@ package ru.playsoftware.j2meloader.util;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.util.Log;
+import android.util.SparseIntArray;
 
 import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonToken;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.StringReader;
+import java.nio.file.Files;
+import java.util.HashSet;
 
 import androidx.preference.PreferenceManager;
 import ru.playsoftware.j2meloader.config.Config;
@@ -36,82 +41,137 @@ import static ru.playsoftware.j2meloader.util.Constants.PREF_DEFAULT_PROFILE;
 
 public class MigrationUtils {
 
-	private static final int VERSION_1 = 1;
-	private static final int VERSION_2 = 2;
-	private static final int VERSION_3 = 3;
 	private static final int VERSION = 4;
+	private static final String LEGACY_MAPPINGS = "pref_key_mapping";
 
-	private static void moveConfigs(Context context) {
-		File srcConfDir = new File(context.getApplicationInfo().dataDir, "/shared_prefs");
-		for (File srcConf : srcConfDir.listFiles()) {
-			String fileName = srcConf.getName().replace(".xml", "");
-			if (fileName.equals("ru.playsoftware.j2meloader_preferences")) {
-				continue;
-			}
-			File dstConf = new File(Config.getConfigsDir(), fileName + Config.MIDLET_CONFIG_FILE);
-			dstConf.getParentFile().mkdirs();
-			try {
-				FileUtils.copyFileUsingChannel(srcConf, dstConf);
-				srcConf.delete();
-			} catch (IOException e) {
-				e.printStackTrace();
+	// Version zero stored game settings in Android XML and keypads beside game data.
+	// Keep the originals and never replace a game file during a retry.
+	private static void copyLegacyFile(File source, File target) throws IOException {
+		if (!source.isFile() || !Files.notExists(target.toPath())) return;
+		Files.createDirectories(target.getParentFile().toPath());
+		Files.copy(source.toPath(), target.toPath());
+	}
+
+	private static File[] legacyFiles(File dir) throws IOException {
+		if (Files.notExists(dir.toPath())) return new File[0];
+		File[] files = dir.listFiles();
+		if (files == null) throw new IOException("Cannot read legacy settings directory");
+		return files;
+	}
+
+	private static void moveConfigs(Context context) throws IOException {
+		File prefs = new File(context.getApplicationInfo().dataDir, "shared_prefs");
+		for (File source : legacyFiles(prefs)) {
+			String name = source.getName();
+			if (!name.endsWith(".xml") || name.endsWith("_preferences.xml")) continue;
+			String game = name.substring(0, name.length() - 4);
+			if (game.isEmpty() || game.equals(".") || game.equals("..")) continue;
+			// Unrelated app preferences must stay private.
+			if (!new File(Config.getAppDir(), game).isDirectory()
+					&& !new File(Config.getDataDir(), game).isDirectory()) continue;
+			File dir = new File(Config.getConfigsDir(), game);
+			if (Files.notExists(new File(dir, Config.MIDLET_CONFIG_FILE).toPath())
+					&& Files.notExists(new File(dir, Config.MIDLET_CONFIG_FILE + ".bak").toPath())) {
+				copyLegacyFile(source, new File(dir, "config.xml"));
 			}
 		}
-		File srcDataDir = new File(Config.getDataDir());
-		if (!srcDataDir.exists()) {
+		for (File dir : legacyFiles(new File(Config.getDataDir()))) {
+			copyLegacyFile(new File(dir, Config.MIDLET_KEY_LAYOUT_FILE),
+					new File(new File(Config.getConfigsDir(), dir.getName()), Config.MIDLET_KEY_LAYOUT_FILE));
+		}
+	}
+
+	private static boolean moveDefaultToProfiles() throws IOException {
+		File dir = new File(Config.getEmulatorDir(), "default");
+		File newDir = new File(Config.getProfilesDir(), "default");
+		if (!Files.notExists(newDir.toPath()) || legacyFiles(dir).length == 0) return false;
+		// Leave a damaged legacy default at its original path for repair.
+		ProfilesManager.loadGameConfig(dir);
+		Files.createDirectories(newDir.getParentFile().toPath());
+		Files.move(dir.toPath(), newDir.toPath());
+		return true;
+	}
+
+	// Older preferences also used an array of key/value pairs, sometimes encoded as a string.
+	// Reject the whole preference if even one binding is invalid.
+	private static SparseIntArray readMappings(String json) throws IOException {
+		try (JsonReader input = new JsonReader(new StringReader(json))) {
+			if (input.peek() != JsonToken.STRING) return readMappings(input);
+			String nested = input.nextString();
+			if (input.peek() != JsonToken.END_DOCUMENT) throw new IOException("Trailing mapping data");
+			try (JsonReader reader = new JsonReader(new StringReader(nested))) {
+				return readMappings(reader);
+			}
+		}
+	}
+
+	private static SparseIntArray readMappings(JsonReader reader) throws IOException {
+		SparseIntArray result = new SparseIntArray();
+		boolean pairs = reader.peek() == JsonToken.BEGIN_ARRAY;
+		if (pairs) reader.beginArray();
+		else reader.beginObject();
+		while (reader.hasNext()) {
+			Integer key = null, value = null;
+			if (pairs) {
+				reader.beginObject();
+				while (reader.hasNext()) {
+					String field = reader.nextName();
+					if ("key".equals(field) && key == null) key = reader.nextInt();
+					else if ("value".equals(field) && value == null) value = reader.nextInt();
+					else throw new IOException("Invalid mapping field");
+				}
+				reader.endObject();
+			} else {
+				key = Integer.parseInt(reader.nextName());
+				value = reader.nextInt();
+			}
+			if (key == null || value == null || result.indexOfKey(key) >= 0) {
+				throw new IOException("Incomplete or duplicate mapping");
+			}
+			result.put(key, value);
+		}
+		if (pairs) reader.endArray();
+		else reader.endObject();
+		if (result.size() == 0 || reader.peek() != JsonToken.END_DOCUMENT) {
+			throw new IOException("Invalid key mappings");
+		}
+		return result;
+	}
+
+	private static int findMappings(ProfileModel profile, SparseIntArray bindings) {
+		for (int i = 0; i < profile.keyMappingProfiles.size(); i++) {
+			SparseIntArray saved = profile.keyMappingProfiles.get(i).mappings;
+			if (saved == null || saved.size() != bindings.size()) continue;
+			int k = 0;
+			while (k < bindings.size() && saved.keyAt(k) == bindings.keyAt(k)
+					&& saved.valueAt(k) == bindings.valueAt(k)) k++;
+			if (k == bindings.size()) return i;
+		}
+		return -1;
+	}
+
+	private static void moveKeyMappings(SparseIntArray bindings) throws IOException {
+		File dir = new File(Config.getProfilesDir(), "default");
+		ProfileModel profile = ProfilesManager.loadGameConfig(dir);
+		if (profile.version > ProfileModel.VERSION) throw new IOException("Newer profile format");
+		profile.ensureKeyMappingProfiles();
+		int index = findMappings(profile, bindings);
+		boolean select = profile.keyMappings == null && profile.getActiveKeyMappings() == null;
+		if (index < 0) {
+			// Preserve any existing custom preset, including a preset selected by the user.
+			HashSet<String> names = new HashSet<>();
+			for (ProfileModel.KeyMappingProfile preset : profile.keyMappingProfiles) names.add(preset.name);
+			String name = "Custom";
+			for (int n = 2; names.contains(name); n++) name = "Custom " + n;
+			index = profile.keyMappingProfiles.size();
+			profile.keyMappingProfiles.add(new ProfileModel.KeyMappingProfile(name, bindings));
+		} else if (!profile.isNew && !select) {
 			return;
 		}
-		for (File srcData : srcDataDir.listFiles()) {
-			File srcKeylayout = new File(srcData, Config.MIDLET_KEY_LAYOUT_FILE);
-			if (!srcKeylayout.exists()) {
-				continue;
-			}
-			File dstKeylayout = new File(Config.getConfigsDir(),
-					srcData.getName() + Config.MIDLET_KEY_LAYOUT_FILE);
-			dstKeylayout.getParentFile().mkdirs();
-			try {
-				FileUtils.copyFileUsingChannel(srcKeylayout, dstKeylayout);
-				srcKeylayout.delete();
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-		}
-	}
-
-	private static boolean moveKeyMappings(Context context) {
-		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-		String json = prefs.getString("pref_key_mapping", null);
-		prefs.edit().remove("pref_key_mapping").apply();
-		if (json != null && json.length() > 20) {
-			File newDir = new File(Config.getProfilesDir(), "default");
-			ProfileModel params = ProfilesManager.loadConfig(newDir);
-			if (params == null) {
-				params = new ProfileModel(newDir);
-			}
-			SparseIntArrayAdapter arrayAdapter = new SparseIntArrayAdapter();
-			JsonReader jsonReader = new JsonReader(new StringReader(json));
-			try {
-				params.keyMappings = arrayAdapter.read(jsonReader);
-				ProfilesManager.saveConfig(params);
-			} catch (IOException e) {
-				e.printStackTrace();
-			}
-			return true;
-		}
-		return false;
-	}
-
-	private static boolean moveDefaultToProfiles() {
-		File dir = new File(Config.getEmulatorDir(), "default");
-		final String[] files = dir.list();
-		if (files == null || files.length == 0) {
-			return false;
-		}
-		File newDir = new File(Config.getProfilesDir(), "default");
-		//noinspection ResultOfMethodCallIgnored
-		dir.renameTo(newDir);
-		final String[] list = newDir.list();
-		return list != null && list.length > 0;
+		if (select) profile.setActiveKeyMappingProfile(index);
+		if (!ProfilesManager.saveConfig(profile)) throw new IOException("Could not save key mappings");
+		ProfileModel saved = ProfilesManager.loadGameConfig(dir);
+		if (saved.isNew || findMappings(saved, bindings) < 0) throw new IOException("Key mappings missing after save");
 	}
 
 	private static void moveDatabase(Context context) {
@@ -146,35 +206,26 @@ public class MigrationUtils {
 
 	public static void check(Context context) {
 		File file = new File(Config.getEmulatorDir(), "DATA_VERSION");
-		int version = 0;
 		try {
-			version = readVersion(file);
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		switch (version) {
-			case 0:
-				moveConfigs(context);
-			case VERSION_1:
-			case VERSION_2:
-			case VERSION_3:
-				File profiles = new File(Config.getProfilesDir());
-				if (moveDefaultToProfiles()) {
-					PreferenceManager.getDefaultSharedPreferences(context)
-							.edit().putString(PREF_DEFAULT_PROFILE, "default")
-							.apply();
-				}
-				if (moveKeyMappings(context)) {
-					PreferenceManager.getDefaultSharedPreferences(context)
-							.edit().putString(PREF_DEFAULT_PROFILE, "default")
-							.apply();
-				}
-				moveDatabase(context);
-		}
-		try {
+			int version = Files.notExists(file.toPath()) ? 0 : readVersion(file);
+			if (version < 0 || version >= VERSION) return;
+			if (version == 0) moveConfigs(context);
+			SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+			String json = prefs.getString(LEGACY_MAPPINGS, null);
+			SparseIntArray bindings = json == null ? null : readMappings(json);
+			boolean movedDefault = moveDefaultToProfiles();
+			if (bindings != null) moveKeyMappings(bindings);
+			if (movedDefault || bindings != null) {
+				SharedPreferences.Editor edit = prefs.edit();
+				if (!prefs.contains(PREF_DEFAULT_PROFILE)) edit.putString(PREF_DEFAULT_PROFILE, "default");
+				if (bindings != null) edit.remove(LEGACY_MAPPINGS);
+				if (!edit.commit()) throw new IOException("Could not commit profile migration");
+			}
+			moveDatabase(context);
 			writeVersion(file);
-		} catch (IOException e) {
-			e.printStackTrace();
+		} catch (IOException | RuntimeException e) {
+			// Keep the old version so a repaired profile can be retried on the next check.
+			Log.w("MigrationUtils", "Could not migrate legacy settings", e);
 		}
 	}
 }

@@ -242,6 +242,9 @@ public class ProfileModel {
     @SerializedName("PlaydateCrankStick")
     public int playdateCrankStick; // 0 right, 1 left, 2 buttons only
     public transient ru.playsoftware.j2meloader.input.PlatformControls platformControls;
+    /** Last bound target for resolving a portable game config without a running host. */
+    @SerializedName("touchControlSet")
+    public String touchControlSet;
     transient boolean usesTouchDefault;
     @SerializedName("forcePhoneKeypad")
     public boolean forcePhoneKeypad;

@@ -149,11 +149,9 @@ public class ConfigActivity extends BaseActivity implements View.OnClickListener
 			dataDir.mkdirs();
 			configDir = new File(workDir + Config.MIDLET_CONFIGS_DIR + appDir.getName());
 		}
-		configDir.mkdirs();
-
 		defProfile = PreferenceManager.getDefaultSharedPreferences(getApplicationContext())
 				.getString(PREF_DEFAULT_PROFILE, null);
-		loadConfig();
+		if (!loadConfig()) return;
 		if (!params.isNew && !needShow) {
 			startMIDlet();
 			return;
@@ -325,14 +323,18 @@ public class ConfigActivity extends BaseActivity implements View.OnClickListener
 		}
 	}
 
-	void loadConfig() {
-		params = ProfilesManager.loadConfig(configDir);
-		if (params == null && defProfile != null) {
-			FileUtils.copyFiles(new File(Config.getProfilesDir(), defProfile), configDir, null);
-			params = ProfilesManager.loadConfig(configDir);
-		}
-		if (params == null) {
-			params = new ProfileModel(configDir);
+	private boolean loadConfig() {
+		try {
+			params = ProfilesManager.loadGameConfig(configDir,
+					defProfile == null ? null : new File(Config.getProfilesDir(), defProfile));
+			return true;
+		} catch (IOException e) {
+			// Do not autosave the previous model on pause after a failed reload.
+			needShow = false;
+			setResult(RESULT_CANCELED);
+			Toast.makeText(this, R.string.library_settings_load_failed, Toast.LENGTH_LONG).show();
+			finish();
+			return false;
 		}
 	}
 
@@ -560,9 +562,7 @@ public class ConfigActivity extends BaseActivity implements View.OnClickListener
 
 	@SuppressLint("SetTextI18n")
 	public void loadParams(boolean reloadFromFile) {
-		if (reloadFromFile) {
-			loadConfig();
-		}
+		if (reloadFromFile && !loadConfig()) return;
 		int screenWidth = params.screenWidth;
 		if (screenWidth != 0) {
 			binding.screenWidth.setText(Integer.toString(screenWidth));

@@ -93,9 +93,7 @@ public final class MophunGameActivity extends Activity {
             title = getIntent().getStringExtra("title");
             if (title == null) title = metadata.optString("title", "Mophun game");
             File configDir = new File(Config.getConfigsDir(), directory.getName());
-            if (!configDir.isDirectory() && !configDir.mkdirs()) throw new java.io.IOException("Cannot create controls directory");
-            profile = ProfilesManager.loadConfig(configDir);
-            if (profile == null) profile = new ProfileModel(configDir);
+            profile = ProfilesManager.loadGameConfig(configDir);
             ru.playsoftware.j2meloader.config.SettingsTrial.claim(profile);
             if (profile.touchLayout == null || (profile.touchLayout != TouchDeck.GAMEPAD && profile.touchLayout != TouchDeck.SPLIT && !profile.usesSharedKeypad())) profile.touchLayout = TouchDeck.PHONE;
             applyOrientation();
