@@ -5,6 +5,7 @@ import android.content.Context;
 import android.net.Uri;
 import android.content.ContentProviderClient;
 import android.os.RemoteException;
+import io.github.eriark.abyssme.exen.bridge.BuildConfig;
 import io.github.eriark.abyssme.storage.StoragePaths;
 import java.io.*;
 import java.nio.file.*;
@@ -17,6 +18,10 @@ import ru.playsoftware.j2meloader.handheld.CartridgeLibrary;
 
 public final class ExenLibrary extends CartridgeLibrary {
     private static final String SIMULATOR = "4a07fa5ee8961497c8e323e077867fdfd0ff7ce7001797bfe8dcb2ce9f3d2189";
+    private static final int SIMULATOR_SIZE = 405504;
+    private static final String SIMULATOR_FILE = "gensimu.exe";
+    // The final required read in native/android.patch is the font atlas.
+    private static final int HANDYPLAY_FONT_END = 0x54dd0 + 1280;
     public ExenLibrary() { super("exen", ExenActivity.class); }
     @Override protected String platformName(Properties p) { return "In-Fusio ExEn"; }
     @Override protected int platformId(Properties p) { return 73; }
@@ -56,8 +61,17 @@ public final class ExenLibrary extends CartridgeLibrary {
             Files.deleteIfExists(new File(directory, packageArtMarker()).toPath());
     }
 
+    private static File system(Context c) { return new File(StoragePaths.library(c), "exen/system"); }
+    @Override protected String missingSystemFile(Context c, String id, String format) {
+        File simulator = new File(system(c), SIMULATOR_FILE);
+        if (!simulator.isFile()) return SIMULATOR_FILE;
+        long size = simulator.length();
+        boolean fits = BuildConfig.PORTABLE ? size == SIMULATOR_SIZE : size >= HANDYPLAY_FONT_END;
+        return fits ? null : SIMULATOR_FILE;
+    }
+
     @Override public void installSystemFile(Context c, Uri uri, String model) throws IOException {
-        Path dir = new File(StoragePaths.library(c), "exen/system").toPath();
+        Path dir = system(c).toPath();
         Files.createDirectories(dir);
         String name = displayName(c,uri).toLowerCase(Locale.ROOT);
         try (InputStream input = c.getContentResolver().openInputStream(uri)) {
@@ -67,7 +81,7 @@ public final class ExenLibrary extends CartridgeLibrary {
                 boolean found = false;
                 for (ZipEntry e; (e=zip.getNextEntry())!=null;) {
                     String base = new File(e.getName().replace('\\','/')).getName().toLowerCase(Locale.ROOT);
-                    if (!e.isDirectory() && (base.equals("gensimu.exe") || base.equals("eeprom.dat"))) {
+                    if (!e.isDirectory() && (base.equals(SIMULATOR_FILE) || base.equals("eeprom.dat"))) {
                         install(dir,zip,base);
                         found=true;
                     }
@@ -78,7 +92,7 @@ public final class ExenLibrary extends CartridgeLibrary {
     }
     private static void install(Path dir, InputStream in, String name) throws IOException {
         boolean eeprom = name.equals("eeprom.dat");
-        int length = eeprom ? 2048 : 405504;
+        int length = eeprom ? 2048 : SIMULATOR_SIZE;
         Path tmp = Files.createTempFile(dir,".install-", ".tmp");
         try {
             int total=0;
@@ -92,7 +106,7 @@ public final class ExenLibrary extends CartridgeLibrary {
             }
             if (total!=length || !eeprom && !SourceIdentity.sha256(tmp.toFile()).equals(SIMULATOR))
                 throw new IOException("Choose the original ExEn V2 gensimu.exe or 2048-byte eeprom.dat");
-            Files.move(tmp,dir.resolve(eeprom ? "eeprom.dat" : "gensimu.exe"),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
+            Files.move(tmp,dir.resolve(eeprom ? "eeprom.dat" : SIMULATOR_FILE),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
         } finally { Files.deleteIfExists(tmp); }
     }
 }

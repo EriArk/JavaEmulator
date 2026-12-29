@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — System requirements by launch route and four more setup checks
+
+Added [launch checks](docs/checks/2026-12-30-resource-preflight.md) for GNEX, Hiptop, ExEn and Wenquxing NC1020. Added a [machine-readable resource audit](docs/checks/2026-12-30-resource-audit.md) with separate shared and Siemens launch routes. Host tests used generated inputs.
+
 ## 2026-12-30 — Siemens PMB887x isolated debug build and source inventory
 
 Added a [separate Siemens debug workflow](docs/checks/2026-12-30-pmb-integration.md) that requires user-supplied phone files. It preserves the previous flash and records sources, package versions and the Linux-to-Android handoff. The source matrix covers all 31 additional shelves across two targets. Input and simulated packaging tests passed. QEMU has not been cross-linked or released.

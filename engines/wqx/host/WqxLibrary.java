@@ -12,6 +12,7 @@ import java.util.zip.*;
 
 public final class WqxLibrary extends CartridgeLibrary {
     static final int ROM_SIZE = 24 * 1024 * 1024;
+    private static final String ROM = "obj_lu.bin";
     public WqxLibrary() { super("wqx", WqxGameActivity.class); }
     @Override protected int firstCardId() { return -469000000; }
     @Override protected int platformId(Properties info) { return 77; }
@@ -25,6 +26,10 @@ public final class WqxLibrary extends CartridgeLibrary {
         info.setProperty("format", "FLS");
     }
     static File system(Context c) { return new File(StoragePaths.library(c), "wqx/system"); }
+    @Override protected String missingSystemFile(Context c, String id, String format) {
+        File rom = new File(system(c), ROM);
+        return rom.isFile() && rom.length() == ROM_SIZE ? null : ROM + " (24 MiB)";
+    }
 
     @Override public void installSystemFile(Context c, Uri uri, String model) throws IOException {
         Path dir = system(c).toPath();
@@ -36,7 +41,7 @@ public final class WqxLibrary extends CartridgeLibrary {
             if (displayName(c, uri).toLowerCase(Locale.ROOT).endsWith(".zip")) {
                 try (ZipInputStream zip = new ZipInputStream(new BufferedInputStream(source))) {
                     for (ZipEntry entry; (entry = zip.getNextEntry()) != null;) {
-                        if (entry.isDirectory() || !new File(entry.getName().replace('\\','/')).getName().equalsIgnoreCase("obj_lu.bin")) continue;
+                        if (entry.isDirectory() || !new File(entry.getName().replace('\\','/')).getName().equalsIgnoreCase(ROM)) continue;
                         if (found) throw new IOException("Choose a ZIP containing one NC1020 ROM");
                         copyRom(zip, tmp);
                         found = true;
@@ -44,7 +49,7 @@ public final class WqxLibrary extends CartridgeLibrary {
                 }
                 if (!found) throw new IOException("The ZIP must contain obj_lu.bin");
             } else copyRom(source, tmp);
-            Files.move(tmp, dir.resolve("obj_lu.bin"), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            Files.move(tmp, dir.resolve(ROM), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
         } finally { Files.deleteIfExists(tmp); }
     }
     private static void copyRom(InputStream in, Path target) throws IOException {

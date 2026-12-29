@@ -77,6 +77,11 @@ public final class HiptopLibrary extends ManagedGameLibrary {
         try (InputStream in = new FileInputStream(file)) { return digest(in); }
     }
     static File system(Context c) { return new File(StoragePaths.library(c),"hiptop/system/runtime.zip"); }
+    @Override protected String missingSystemFile(Context c, String id, String format) {
+        // Handset and simulator cards share the pack. Leave ZIP verification to import and startup.
+        File pack = system(c);
+        return pack.isFile() && pack.length() > 0 ? null : "Hiptop system pack (.zip)";
+    }
     static Properties details(File dir) throws IOException { return load(dir); }
     static final String WORKER = "99c8af39df55ff5b1e61d67d10f8dd0df7d37ac676d0fc59ba4929c952cc07a3";
     static void verify(ZipFile zip) throws IOException {

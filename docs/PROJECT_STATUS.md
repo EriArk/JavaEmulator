@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## System requirements by launch route and four more setup checks (2026-12-30)
+
+**Local work for #185.** The [resource inventory](checks/2026-12-30-resource-audit.md) covers 126 routes across 90 shelves, with six plans kept separate. [GNEX, Hiptop, ExEn and NC1020](checks/2026-12-30-resource-preflight.md) now use shared setup before Play when required files are absent. Swerve and EEPROM stay optional. Ten audit tests and 16 generated imports passed. No rendered Android prompt, physical device, genuine firmware or release check.
+
 ## Siemens PMB887x isolated debug build and source inventory (2026-12-30)
 
 **Local source only.** The [Siemens integration](checks/2026-12-30-pmb-integration.md) accounts for shelf 61 separately. There are 31 source candidates across two debug targets, 30 additions on `portable` and one on `pmb`. ExEn replaces an existing player. The public 59 ARM64 shelves remain unchanged. A [6,954-file kit](checks/2026-12-30-pmb-input-kit.md) survived a complete restore. Host checks exercised package and build-record rejection, 26 board mappings and a simulated launcher. The [QEMU configuration](checks/2026-12-30-pmb-config.md) is a build plan. ARM64 linking, Debian corresponding source and terms, Android, firmware and hardware checks remain open.

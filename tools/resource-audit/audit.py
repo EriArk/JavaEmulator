@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""Compare the resource catalogue with the current launcher, providers and engine choices.
+
+Keep names, distribution lists, dependencies and their references in docs/catalogue.
+In routes.tsv give every ID one base decision. Group IDs with the same decision.
+A tester row adds a gated format on the same shelf. A Core property selects a
+debug alternative. Use = to retain the base player or entry decision.
+
+Player describes additional inputs, independent of the supplier of the engine.
+Entry locates the action. Setup means a shelf picker with a shared missing-file
+check. A shelf picker alone does not imply such a check. Image means ordinary
+card import. Use - for no separate action.
+
+Separate evidence with |. Class#literal resolves beside the Java provider,
+catalog/ is relative to the app Java package, other paths use the repository
+root. Dated reports need only a path. Anchors locate code for human review.
+"""
+import argparse
+from collections import Counter
+import csv
+from hashlib import sha256
+import io
+import json
+from pathlib import Path
+import re
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import platform_catalogue as cat
+import portable_matrix
+
+ROOT = cat.ROOT
+DATA = cat.CATALOGUE
+APP = cat.JAVA / 'applist'
+CAT = cat.JAVA / 'catalog'
+ROUTES = HERE.relative_to(ROOT) / 'routes.tsv'
+# These paths have a different importer from ExternalLibrary.packageProvider.
+OTHER = {1, 2, 3, 4, 33, 34, 50, 51}
+ENTRIES = {
+    'none': {'-', 'artwork'}, 'required': {'phone', 'shelf', 'setup', 'player', 'image'},
+    'conditional': {'shelf'}, 'override': {'shelf'}, 'optional': {'shelf'},
+    'companion': {'android'}, 'image': {'image'},
+}
+
+
+class Sources:
+    """Resolve host classes in the two source layouts. Never scan staging or player storage."""
+    def __init__(self):
+        self.text = {}
+        self.hosts = {}
+        for pattern in ('*/host/*Library.java', '*/host/io/github/eriark/abyssme/*/*Library.java'):
+            for path in (ROOT / 'engines').glob(pattern):
+                rel = path.relative_to(ROOT)
+                package = cat.match(r'\bpackage\s+([\w.]+);', self.read(rel), str(rel))
+                name = package + '.' + path.stem
+                if name in self.hosts:
+                    raise ValueError(f'Duplicate library class {name}')
+                self.hosts[name] = rel
+
+    def read(self, path):
+        path = Path(path)
+        if path not in self.text:
+            self.text[path] = (ROOT / path).read_text(encoding='utf-8')
+        return self.text[path]
+
+    def locate(self, path, token):
+        text = self.read(path)
+        if not token or token not in text:
+            raise ValueError(f'Review source locator {path}#{token}')
+        line = text.count('\n', 0, text.index(token)) + 1
+        return f'{path}:{line}'
+
+    def evidence(self, refs, provider):
+        result = []
+        for ref in refs.split('|'):
+            file, _, token = ref.partition('#')
+            path = Path(file)
+            if path.parts[:1] == ('catalog',):
+                path = cat.JAVA / path
+            elif re.fullmatch(r'\w+', file) and provider:
+                path = provider.with_name(file + '.java')
+            if path.is_absolute() or '..' in path.parts or 'build' in path.parts:
+                raise ValueError(f'Expected a repository source locator, got {ref}')
+            if not token and file.startswith('docs/checks/') and file.endswith('.md'):
+                if not (ROOT / path).is_file():
+                    raise ValueError(f'Missing report {path}')
+                result.append(file)
+            else:
+                result.append(self.locate(path, token))
+        return result
+
+    def fingerprints(self):
+        return {str(path): sha256(value.encode()).hexdigest() for path, value in sorted(self.text.items())}
+
+
+def providers(src, ids):
+    java = src.read(CAT / 'ExternalLibrary.java')
+    result = {}
+    # A single provider can own two cases or several nested classes.
+    for cases, name in re.findall(r'((?:case [\w.]+:\s*)+)provider = "([\w.$]+)"', java):
+        outer, _, inner = name.partition('$')
+        if outer not in src.hosts:
+            raise ValueError(f'Missing Java provider {outer}')
+        path = src.hosts[outer]
+        src.locate(path, 'class ' + (inner or path.stem))
+        for value in re.findall(r'case ([\w.]+):', cases):
+            if not value.isdecimal():
+                owner, field = value.split('.')
+                value = cat.match(rf'\b{field}\s*=\s*(\d+)', src.read(CAT / (owner + '.java')), value)
+            i = int(value)
+            if i in result:
+                raise ValueError(f'Duplicate provider for {i}')
+            result[i] = path
+    cat.check_ids(ids - OTHER, set(result), 'Package providers')
+    return result
+
+
+def rules(tsv, ids):
+    rows = csv.DictReader(io.StringIO(tsv), delimiter='\t')
+    if rows.fieldnames != ['ids', 'route', 'player', 'entry', 'evidence', 'scope']:
+        raise ValueError('Unexpected resource route columns')
+    result = {}
+    for row in rows:
+        route = row['route']
+        if None in row or not all(row.values()) or not re.fullmatch(r'base|tester|\w+Core=(?:portable|osp)', route):
+            raise ValueError(f'Invalid route at line {rows.line_num}')
+        for value in row['ids'].split(','):
+            key = int(value), route
+            if key[0] not in ids or key in result:
+                raise ValueError(f'Unknown or duplicate resource route {key}')
+            result[key] = row
+    cat.check_ids(ids, {i for i, key in result if key == 'base'}, 'Reviewed base routes')
+    return result
+
+
+def system_hints(src):
+    path = APP / 'AppsListFragment.java'
+    java = src.read(path)
+    for token in ('id != 47 && systemFilesHint(id) != R.string.platform_no_system',
+                  'if (id == 44) openPlaydateCompanion()', 'if (id == 3 || id == 4) openSymbianSystemFiles()',
+                  'if (id == 76) pickBbkFirmware()', 'pickHandheldFiles(id, true, null)'):
+        src.locate(path, token)
+    block = cat.match(r'int systemFilesHint\(int id\)\s*\{(.*?)default:', java, 'system picker hints')
+    hints = {int(i): expr for i, expr in re.findall(r'case (\d+):\s*return ([^;]+);', block)}
+    if len(hints) != block.count('case '):
+        raise ValueError('Review systemFilesHint switch')
+    for i, expr in hints.items():
+        if not re.fullmatch(r'(?:BuildConfig\.\w+ \? R\.string\.platform_\w+ : )?R\.string\.platform_files_\w+', expr):
+            raise ValueError(f'Review hint expression for {i}')
+    for key in ('provider.installSystemFile(', 'game.missingSystemFile(', 'job.ready.missingSystemFile('):
+        src.locate(APP / 'SetupDialog.java', key)
+    src.locate(cat.JAVA / 'handheld/ManagedGameLibrary.java', 'SetupDialog.offer(')
+    src.locate(APP / 'ArchiveActivity.java', 'AppsListFragment.hasSystemInstaller(shelf)')
+    return hints
+
+
+def lifecycle(src, records):
+    """Locate the shared launch and restore paths. Literal paths only, no runtime inference."""
+    backup = CAT / 'HandheldBackup.java'
+    shared = [
+        src.locate(CAT / 'LibraryArchive.java', 'engine + "/system"'),
+        src.locate(backup, 'p[1].equals("system")'),
+        src.locate(backup, 'merge(system,'),
+        src.locate(CAT / 'LibraryImporter.java', 'card.restore(destination,cancelled)'),
+    ]
+    firmware = {}
+    for shelf in records:
+        for ref in shelf['routes'][0]['evidence']:
+            path = Path(ref.partition(':')[0])
+            if path.suffix != '.java':
+                continue
+            for line in src.read(path).splitlines():
+                if 'StoragePaths.library(' not in line:
+                    continue
+                match = re.search(r'"(\w+/firmware)(?:/|")', line)
+                if match:
+                    firmware[shelf['id']] = dict(root=match[1], source=src.locate(path, match[1]))
+    return dict(backup=shared, firmwareDirectories=firmware,
+                setup=[s['id'] for s in records if s['routes'][0]['entry'] == 'setup'])
+
+
+def archive(src):
+    src.locate('archive/packages/assets.gradle', 'docs/catalogue/system-resources.tsv')
+    src.locate(APP / 'ArchiveCatalogue.java', 'archive/system-resources.tsv')
+    src.locate(APP / 'ArchiveCatalogue.java', 'getJSONArray("systemResources")')
+    descriptors = json.loads(src.read('archive/packages/baseline.json'))['systemResources']
+    system = APP / 'ArchiveSystemFile.java'
+    expected = set(re.findall(r'case "([^"]+)":', src.read(system)))
+    cat.check_ids(expected, {d['id'] for d in descriptors}, 'Archive override handlers')
+    for key in ('id', 'asset', 'override'):
+        if len({d[key] for d in descriptors}) != len(descriptors):
+            raise ValueError(f'Duplicate Archive {key}')
+    for d in descriptors:
+        if not (type(d['size']) is int and d['size'] > 0 and d['license'] and d['source']
+                and re.fullmatch('[0-9a-f]{64}', d['sha256'])):
+            raise ValueError(f"Review Archive metadata {d['id']}")
+        for field in ('asset', 'override'):
+            path = Path(d[field])
+            if path.is_absolute() or '..' in path.parts:
+                raise ValueError(f'Invalid {field} path {path}')
+        # Bind the metadata to both the consuming player and the asset recipe.
+        boot = d['id'].endswith('.rp2040-boot')
+        if boot and (d['size'] != 16384 or not d['asset'].startswith('rp2040/')):
+            raise ValueError(f"Review guest image {d['id']}")
+        if d['platform'] == 30 and d['id'].startswith('thumby.'):
+            src.locate('engines/thumby/bridge/build.gradle', d['asset'])
+            src.locate(CAT / 'Rp2040SystemImage.java',
+                       ('BOOT' if boot else 'FLASH') + ' = "' + Path(d['override']).name + '"')
+            if Path(d['override']).parent != Path('thumby/system'):
+                raise ValueError('Unexpected Thumby override directory')
+        elif d['platform'] == 69 and d['id'].startswith('picosystem.'):
+            src.locate('engines/boards/kit.py', "PICOSYSTEM = '" + d['sha256'] + "'")
+            src.locate('engines/picosystem/host/PicoLibrary.java', d['override'])
+            src.locate('tools/portable_cores.py', d['asset'])
+        else:
+            raise ValueError(f"Unmapped Archive descriptor {d['id']}")
+        if boot:
+            src.locate('engines/rp2040-boot/stage.py', '"' + Path(d['asset']).name + '"')
+    return descriptors
+
+
+def source_selection(src):
+    data = ROOT / DATA
+    flags = cat.tester_flags(data)
+    labels, ids = cat.registry(flags)
+    published = json.loads(src.read(DATA / 'published.json'))
+    # Reuse the repository's release predicate and per-core isolation checks.
+    matrix = portable_matrix.matrix()
+    public = cat.inventory(published, 'arm64')
+    v7 = cat.inventory(published, 'armv7')
+    cat.check_ids(v7, cat.registry(dict.fromkeys(flags, False))[1], 'ARMv7 base preset')
+    src.locate('app/build.gradle', "if (armv7) ndk { abiFilters 'armeabi-v7a' }")
+    src.locate('settings.gradle', "providers.gradleProperty('symbianRelease').orNull != 'true'")
+    for path in (APP / 'LibraryQuery.java', APP / 'LibraryNavigation.java', DATA / 'tester.properties',
+                 DATA / 'shelves.tsv', 'tools/portable_matrix.py', 'tools/portable_cores.py',
+                 'tools/platform_catalogue.py', ROUTES.with_name('audit.py')):
+        src.read(path)
+    roadmap = (ROOT / 'docs/PLATFORM_ISSUES.md').read_text(encoding='utf-8')
+    planned = int(cat.match(r'\bof (\d+) planned shelves\b', roadmap, 'roadmap count'))
+    path = DATA / 'system-resources.tsv'
+    cat.check_resources(ROOT / path, labels, ids, planned, roadmap)
+    items = list(csv.DictReader(io.StringIO(src.read(path)), delimiter='\t'))
+    shelves = {int(r['key']): r for r in items if r['key'].isdecimal()}
+    plans = [r for r in items if not r['key'].isdecimal()]
+    cat.check_ids(set(range(1, len(labels))), ids, 'All launcher IDs in tester')
+    return shelves, plans, public, v7, matrix
+
+
+def alternative(src, i, route, provider, matrix_core):
+    """Confirm the selector on its own bridge, also for probes outside the shared builder."""
+    prop, choice = route.split('=')
+    name = prop[:-4]
+    module = provider.parts[1]
+    bridge = Path('engines', module, 'bridge/build.gradle')
+    probe = 'wp7' if module == 'winphone' else module
+    flags = [probe + 'Probe=true']
+    if name in ('nokia', 'moto'):
+        src.locate(bridge, "['nokia', 'moto'].findAll")
+        src.locate('app/build.gradle', f"gradleProperty('{prop}').orNull == 'portable'")
+        flags.append('gp2xCore=portable')
+        selector = 'gp2xCore'
+    elif name == 'wince' or name in ('gamebuinometa', 'tinyarcade'):
+        shared = 'wince-portable' if name == 'wince' else 'samd21'
+        shared_path = f'engines/{shared}/bridge.gradle'
+        src.locate(bridge, shared_path)
+        bridge = Path(shared_path)
+        src.locate(bridge, module)
+        selector = prop if name == 'wince' else '${board}Core'
+    else:
+        selector = prop
+    src.locate(bridge, "'" + choice + "'")
+    where = src.locate(bridge, selector)
+    src.locate('settings.gradle', f"'{probe}Probe'")
+    if matrix_core:
+        expected = {module} if name == 'wince' else {name}
+        if name in ('pmb', 'geos'):
+            expected.add(module)
+        if matrix_core not in expected:
+            raise ValueError(f'Shelf {i} uses {matrix_core}, review {route}')
+        src.locate('engines/handheld/portable.gradle', f"'{matrix_core}'")
+    else:
+        # Review stand-alone selections when the common builder catches up.
+        src.locate(bridge, "gradleProperty('platformRelease')")
+        src.locate(bridge, "gradleProperty('armv7')")
+        src.locate('app/build.gradle', f"findProject(':{probe}-probe')")
+        flags_off = dict.fromkeys(cat.tester_flags(ROOT / DATA), False)
+        gate = probe.upper() + '_PROBE'
+        projected = cat.registry({**flags_off, gate: True})[1] - cat.registry(flags_off)[1]
+        cat.check_ids({i}, projected, route)
+    return dict(selection='matrix' if matrix_core else 'separate', gate=where, flags=flags + [route])
+
+
+def check_route(i, row, policy, hints, provider, src):
+    player, entry, route = row['player'], row['entry'], row['route']
+    if entry not in ENTRIES.get(player, set()):
+        raise ValueError(f'Invalid player or entry for {i} {route}')
+    if route == 'tester':
+        return
+    if route == 'base':
+        if policy == 'manual' and player not in ('required', 'image'):
+            raise ValueError(f'Manual input omitted for {i}')
+        if policy in ('none', 'bundled') and player not in ('none', 'override'):
+            raise ValueError(f'Unexpected user dependency for {i}')
+        if (policy == 'companion') != (player == 'companion'):
+            raise ValueError(f'Companion mismatch for {i}')
+    hint = hints.get(i, '')
+    if ' ? ' in hint:
+        gate, branches = hint.split(' ? ')
+        yes, no = branches.split(' : ')
+        hint = yes if gate == 'BuildConfig.' + route.split('Core=')[0].upper() + '_PORTABLE' else no
+    if hint == 'R.string.platform_no_system':
+        hint = ''
+    if bool(hint) != (entry not in ('-', 'image')):
+        raise ValueError(f'System hint mismatch for {i} {route}')
+    if provider:
+        code = src.read(provider)
+        if ('String missingSystemFile(' in code) != (entry == 'setup'):
+            raise ValueError(f'Review missingSystemFile for {i}')
+        if 'void installSystemFile(' in code and not hint and route == 'base':
+            raise ValueError(f'Installer without a hint for {i}')
+    return hint
+
+
+def audit(src):
+    shelves, plans, public, v7, matrix = source_selection(src)
+    ids = set(shelves)
+    hosts = providers(src, ids)
+    hints = system_hints(src)
+    if hints.keys() - ids:
+        raise ValueError(f'Unknown system file hints {sorted(hints.keys() - ids)}')
+    entries = rules(src.read(ROUTES), ids)
+    descriptors = archive(src)
+    cores = {i: name for name, (_, group) in portable_matrix.SELECTIONS.items() for i in group}
+    replacements = [i for i, key in entries if '=' in key]
+    if len(set(replacements)) != len(replacements):
+        raise ValueError('Duplicate independent engine route')
+    # Count independent bridge options even before they enter the common matrix.
+    standalone = {i for i, path in hosts.items() if i not in public and
+                  "'portable'" in src.read(Path('engines', path.parts[1], 'bridge/build.gradle'))}
+    cat.check_ids(standalone | set(cores), set(replacements), 'Independent route review')
+    records = []
+    for i, item in sorted(shelves.items()):
+        policy = item['provisioning']
+        provider = hosts.get(i)
+        base = entries[i, 'base']
+        refs = src.evidence(base['evidence'], provider)
+        if provider:
+            refs.insert(0, src.locate(provider, 'class ' + provider.stem))
+        base_hint = check_route(i, base, policy, hints, provider, src)
+        editions = ['tester'] + (['arm64'] if i in public else []) + (['armv7'] if i in v7 else [])
+        routes = [dict(selection='base', editions=editions, player=base['player'], entry=base['entry'],
+                       hint=base_hint, evidence=refs, scope=base['scope'])]
+        for (shelf, key), row in entries.items():
+            if shelf != i or key == 'base':
+                continue
+            detail = dict(row)
+            for field in ('entry', 'player'):
+                if detail[field] == '=':
+                    detail[field] = base[field]
+            hint = check_route(i, detail, policy, hints, provider, src)
+            if key == 'tester':
+                target = dict(selection='extra', editions=['tester'])
+            else:
+                target = alternative(src, i, key, provider, cores.get(i))
+                target['editions'] = ['debug']
+                if i in cores:
+                    target['buildTarget'] = 'pmb' if i in matrix.get('separate_candidates', []) else 'portable'
+            routes.append(dict(target, player=detail['player'], entry=detail['entry'], hint=hint,
+                               evidence=src.evidence(row['evidence'], provider), scope=row['scope']))
+        records.append(dict(id=i, platform=item['platform'], catalogue=policy,
+                            dependency=item['dependency'], reference=item['evidence'], routes=routes,
+                            archive=[d for d in descriptors if d['platform'] == i]))
+    cat.check_ids({r['id'] for r in records if r['routes'][0]['player'] == 'override'},
+                  {d['platform'] for d in descriptors}, 'Archive override shelves')
+    paths = lifecycle(src, records)
+    pins = src.fingerprints()
+    stamp = sha256(json.dumps(pins, sort_keys=True).encode()).hexdigest()
+    return dict(tag=matrix['tag'], shelves=records, planned=plans, lifecycle=paths, fingerprint=stamp, sources=pins)
+
+
+def display(report, selected):
+    print('Source only. Catalogue baseline', report['tag'], '·', len(report['planned']), 'planned separately')
+    for edition in ('arm64', 'armv7', 'tester'):
+        counts = Counter(s['routes'][0]['player'] for s in report['shelves']
+                         if edition in s['routes'][0]['editions'])
+        print(edition, sum(counts.values()), *(f'{k}={v}' for k, v in sorted(counts.items())))
+    for kind in ('extra', 'matrix', 'separate'):
+        group = [s['id'] for s in report['shelves'] if any(r['selection'] == kind for r in s['routes'])]
+        print(kind, len(group), 'IDs', *group)
+    print('Shared missingSystemFile IDs', *report['lifecycle']['setup'])
+    print('Review firmware/ vs system/ backup for IDs', *report['lifecycle']['firmwareDirectories'])
+    print('Source fingerprint', report['fingerprint'])
+    for shelf in report['shelves']:
+        if selected is None or (selected and shelf['id'] not in selected):
+            continue
+        print(f"\n{shelf['id']} {shelf['platform']} [{shelf['catalogue']}] {shelf['dependency']}")
+        print(' ', shelf['reference'])
+        for r in shelf['routes']:
+            target = ' '.join(r.get('flags', r['editions']))
+            group = r.get('buildTarget', r['selection'])
+            print(f"  {group} {target} [{r['player']} / {r['entry']}] {r['scope']}")
+            print('   ', *r['evidence'])
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--json', action='store_true', help='Include per-route evidence, metadata and source hashes')
+    group.add_argument('--show', type=int, nargs='*', help='Show selected shelf IDs, or all if no IDs given')
+    args = parser.parse_args()
+    try:
+        result = audit(Sources())
+        if args.json:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        else:
+            unknown = set(args.show or []) - {s['id'] for s in result['shelves']}
+            if unknown:
+                raise ValueError(f'Unknown shelf IDs {sorted(unknown)}')
+            display(result, args.show)
+    except (ValueError, KeyError, OSError) as exc:
+        sys.exit(f'Resource audit failed: {exc}')

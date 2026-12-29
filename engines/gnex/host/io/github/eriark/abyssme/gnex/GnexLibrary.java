@@ -24,6 +24,11 @@ public final class GnexLibrary extends ManagedGameLibrary {
     @Override protected String variant(Properties info) { return info.getProperty("variant", "GNEX"); }
     @Override protected String filename(Properties info) { return "game.sgs"; }
     static File system(Context c) { return new File(StoragePaths.library(c), "gnex/system"); }
+    @Override protected String missingSystemFile(Context c, String id, String format) {
+        // Both SGS variants need the ROM. Only some 3D titles use Swerve.
+        File rom = new File(system(c), ROM);
+        return rom.isFile() && rom.length() > 0 ? null : "Kingston K-PEX 100 v2.12 ROM";
+    }
     File installed(Context c, String id) throws IOException {
         if (id == null || !id.matches("[0-9a-f]{64}")) throw new IOException("Choose an installed SGS game");
         return new File(new File(root(c), id), "game.sgs");

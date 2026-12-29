@@ -16,7 +16,9 @@ The [separate Siemens integration](2026-12-30-pmb-integration.md)
 subsequently extended the source check to 19 modules, 32 selected images
 and 172 sampled inputs. All were present. The 31 additions span two
 independent build targets. Earlier observations below refer to their
-respective commits.
+respective commits. A final archive check at `50b58d53` confirmed
+32/32 images, 172/172 sampled inputs and zero payload name matches
+among 923 tracked paths.
 
 ## Original findings
 
