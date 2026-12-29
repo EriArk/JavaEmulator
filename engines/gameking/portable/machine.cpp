@@ -195,10 +195,6 @@ void pocket_close() {
     board = {};
 }
 
-bool pocket_is_early_handheld() {
-    return board.frame && (session.model == GM218 || session.model == GM220 ||
-                           session.model == Hartung || session.model == Epoch);
-}
 bool pocket_is_leapster() { return board.frame && session.model == Leapster; }
 bool pocket_flush() { return pocket_is_leapster() ? pocket::leapster_flush() : pocket::gamecom_flush(); }
 bool pocket_uses_pen() { return board.frame && (session.model == GameCom || session.model == Leapster); }

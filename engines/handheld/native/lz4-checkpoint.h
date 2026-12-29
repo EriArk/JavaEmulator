@@ -45,7 +45,7 @@ JNIEXPORT jboolean JNICALL JNI_METHOD(checkpoint)(JNIEnv *env,jclass cls,jstring
                     uint32_t payload;
                     memcpy(&payload,buffer + STATE_PREFIX_SIZE + STATE_PAYLOAD_OFFSET,sizeof(payload));
                     if (memcmp(buffer + STATE_PREFIX_SIZE,STATE_MAGIC,sizeof(STATE_MAGIC)-1) == 0 && payload == (size_t)length - STATE_HEADER_SIZE)
-                        ok = retro_unserialize(buffer,capacity);
+                        ok = frontend_unserialize(retro_unserialize, buffer, capacity);
                 }
             }
             fclose(f);

@@ -35,7 +35,7 @@ static pthread_mutex_t frame_lock = PTHREAD_MUTEX_INITIALIZER;
 #define FRONTEND_PIXEL_CAPACITY (W * H)
 #endif
 static uint32_t pixels[FRONTEND_PIXEL_CAPACITY];
-static bool fresh, running;
+static bool fresh, restoring, running;
 static atomic_bool stopping, paused, exited;
 static atomic_int buttons, pressed_since_poll, speed;
 static int polled_buttons;
@@ -97,6 +97,25 @@ static void video(const void *data, unsigned w, unsigned h, size_t pitch) {
     }
     fresh = true;
     pthread_mutex_unlock(&frame_lock);
+}
+
+// The caller holds core_lock. Hide the old delivery from polls while the
+// core loads, but let synchronous video callbacks publish a replacement.
+// Pass the loader from the checkpoint header so adapter overrides still run.
+static inline bool frontend_unserialize(bool (*load)(const void *, size_t), const void *data, size_t size) {
+    pthread_mutex_lock(&frame_lock);
+    bool pending = fresh;
+    fresh = false;
+    restoring = true;
+    pthread_mutex_unlock(&frame_lock);
+
+    bool ok = load(data, size);
+
+    pthread_mutex_lock(&frame_lock);
+    if (!ok && pending) fresh = true;
+    restoring = false;
+    pthread_mutex_unlock(&frame_lock);
+    return ok;
 }
 
 static bool start_audio(void) {
@@ -346,7 +365,7 @@ JNIEXPORT void JNICALL JNI_METHOD(button)(JNIEnv *env,jclass cls,jint id,jboolea
 JNIEXPORT jboolean JNICALL JNI_METHOD(exited)(JNIEnv *env,jclass cls) { return atomic_load(&exited); }
 JNIEXPORT jboolean JNICALL JNI_METHOD(frame)(JNIEnv *env,jclass cls,jintArray target) {
     pthread_mutex_lock(&frame_lock);
-    if ((*env)->GetArrayLength(env,target) != W * H) {
+    if (restoring || (*env)->GetArrayLength(env,target) != W * H) {
         pthread_mutex_unlock(&frame_lock);
         return JNI_FALSE;
     }

@@ -22,7 +22,7 @@ JNIEXPORT jboolean JNICALL JNI_METHOD(checkpoint)(JNIEnv *env, jclass cls, jstri
             FILE *file = fopen(slot, "rb");
             if (file) {
                 ok = fread(state, 1, size, file) == size && fgetc(file) == EOF && !ferror(file)
-                        && retro_unserialize(state, size);
+                        && frontend_unserialize(retro_unserialize, state, size);
                 fclose(file);
             }
         }

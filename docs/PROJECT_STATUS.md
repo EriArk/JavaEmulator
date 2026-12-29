@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Fresh frames after handheld checkpoint loads (2026-12-30)
+
+Local main applies the frame fix to the shared fixed-size and LZ4 readers. A successful load retires the old pending frame, retains a synchronous redraw and leaves the previous frame available on rejection without redraw. [Eight host C cases and eight JNI checks](checks/2026-12-30-checkpoint-frames.md) passed. Actual Android display, audio and on-device FPS remain open.
+
 ## Communicator setup follows the active game disk (2026-12-30)
 
 Local Nokia 9000 and 9110 paths now request a target ZIP through Play only for a new disk needing system files. Each backend keeps its own writable disk and validates a replacement base. [JVM setup and recovery tests](checks/2026-12-30-geos-setup.md) passed on both paths with generated targets. The [source audit](checks/2026-12-30-resource-audit.md) checks the private firmware transfer handlers too. No Android UI, real SDK or hardware acceptance.

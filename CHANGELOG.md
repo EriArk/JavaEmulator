@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Fresh frames after handheld checkpoint loads
+
+The shared handheld player drops stale frames after loading a save and preserves a redraw from the restored core. [Linux checks](docs/checks/2026-12-30-checkpoint-frames.md) cover both slot formats and early handheld regressions. No checkpoint format change.
+
 ## 2026-12-30 — Communicator setup follows the active game disk
 
 Local Communicator setup returns to the selected game after a corrected target import. Existing disks can reopen without their base. Invalid saves stop for recovery. [Host evidence](docs/checks/2026-12-30-geos-setup.md) includes independent disks, backup and cold open.
