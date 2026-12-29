@@ -48,6 +48,9 @@ done
 for unit in audio cpu io video vsmile; do
     "$cxx" "${cxxflags[@]}" -c "$port/vsmile/$unit.cpp" -o "$work/vsmile-$unit.o"
 done
+for unit in audio cpu flash io leapster storage; do
+    "$cxx" "${cxxflags[@]}" -c "$port/leapster/$unit.cpp" -o "$work/leapster-$unit.o"
+done
 name=libabyssgameking_portable.so
 link=(-shared -Wl,--gc-sections,-z,defs,-soname,"$name")
 if [[ $1 == host ]]; then
@@ -67,6 +70,10 @@ if [[ $1 == host ]]; then
         -L"$work" -labyssgameking_portable -Wl,-rpath,"$work" -o "$work/test-vsmile"
     "$work/test-vsmile" create "$work/vsmile"
     "$work/test-vsmile" restore "$work/vsmile"
+    "$cxx" "${cxxflags[@]}" -I"$port" "$root/tools/leapster-probe/dispatch.cpp" \
+        -L"$work" -labyssgameking_portable -Wl,-rpath,"$work" -lz -o "$work/test-leapster"
+    "$work/test-leapster" create "$work/leapster"
+    "$work/test-leapster" restore "$work/leapster"
     mv "$work/$name" "$dest/$name"
     mv "$work/gameking-portable.txt" "$dest/"
 else

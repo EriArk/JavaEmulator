@@ -30,8 +30,8 @@ Use the [maintainer workflow](../../docs/REMOTE_BUILDS.md) for APKs. The command
 | `gamekingCore` | Debug selection |
 | --- | --- |
 | `mame` (default) | Existing private MAME group, Ball support and TamaLIB. |
-| `portable` | GameKing (both models), Hartung Game Master, Epoch, Microvision, Brick Game, Tiger LCD, Tiger R-Zone, Tiger Game.com and experimental V.Smile Pocket. |
-| `both` | Prepare both sets of libraries. V.Smile uses the standalone core only when the title has a portable slot. On the preceding eight shelves a title with only a previous MAME slot stays on MAME. Other sessions on those eight shelves use the standalone core. All other machines retain their existing cores. |
+| `portable` | GameKing (both models), Hartung Game Master, Epoch, Microvision, Brick Game, Tiger LCD, Tiger R-Zone, Tiger Game.com, experimental V.Smile Pocket and Leapster (both generations). |
+| `both` | Prepare both sets of libraries. V.Smile and Leapster use the standalone core only when the title has a portable slot for the selected model. On the preceding eight shelves a title with only a previous MAME slot stays on MAME. Other sessions on those eight shelves use the standalone core. All other machines retain their existing cores. |
 
 The old per-title `slot.gamekingstate` requires MAME. A portable-only session preserves that file and uses `slot.pocketstate` in the same data directory. Loading checks the format, model, firmware, cartridge and state checksum. Both files can coexist. Back up the library before testing an upgrade.
 
@@ -88,6 +88,11 @@ The earlier Retroid result below covers the private MAME core.
 Use the V.Smile Pocket shelf to add a cartridge BIN, U1, U3, VSMILE or ZIP. Its system file action accepts the V.Smile 1.00, 1.02 and 1.03 firmware and recognizes the byte-swapped 1.03 dump. If several revisions are installed, the runtime selects the newest supported revision. The common game menu provides controller mapping, touch layout, display settings and a checkpoint for each game. [Retroid check](../../docs/checks/2026-11-29-vsmile.md)
 
 ## LeapFrog Leapster
+
+The [standalone board](portable/leapster/) and [Linux checks](../../docs/checks/2026-12-29-leapster-portable.md)
+use generated diagnostics. This option reuses the same model selector,
+game library and firmware storage. It has no bundled console firmware.
+Real software, calibration and performance still need verification.
 
 The optional combined ARM64 build runs original Leapster cartridges from raw BIN files or individual game ZIPs. Install the original console BIOS once through the Leapster shelf. At first boot tap the five targets to calibrate the stylus. Exiting the game saves console settings for the next cartridge. Each game retains its own cartridge EEPROM and checkpoint. The common controls page provides A, B, the D-pad, Pause, Hint, Home, physical remapping and controller touch zones.
 

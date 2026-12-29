@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-12-29**. This is not a claim that all
+local/private build records through **2026-12-30**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -10,6 +10,10 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+
+## 2026-12-30 — Standalone Leapster and Leapster 2 routing
+
+The local [Leapster alternative](docs/checks/2026-12-29-leapster-portable.md) works with both console choices and keeps their storage separate. Direct imports and ZIPs reach the existing shelf without MAME. Checked generated programs, JNI, input, sound and save recovery on Linux. No release or real game acceptance.
 
 ## 2026-12-29 — Pocket PC and Gizmondo opt-in CPU replacements
 

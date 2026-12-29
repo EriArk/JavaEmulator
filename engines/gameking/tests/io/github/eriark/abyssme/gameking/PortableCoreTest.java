@@ -39,8 +39,8 @@ public final class PortableCoreTest {
         for (String name : supported)
             assertEquals(BuildConfig.HAS_PORTABLE, GameKingGameActivity.usePortable(name, work));
         assertEquals(!BuildConfig.HAS_MAME, GameKingGameActivity.usePortable("vsmile", work));
-        for (String name : new String[]{"gamewatch", "leapster"})
-            assertFalse(GameKingGameActivity.usePortable(name, work));
+        assertEquals(!BuildConfig.HAS_MAME, GameKingGameActivity.usePortable("leapster", work));
+        assertFalse(GameKingGameActivity.usePortable("gamewatch", work));
         File legacy = new File(work, "slot.gamekingstate");
         Files.write(legacy.toPath(), new byte[]{1});
         assertTrue(GameKingGameActivity.hasOnlyLegacyState(work));

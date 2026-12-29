@@ -25,7 +25,8 @@ class Matrix(unittest.TestCase):
         self.assertEqual(totals['additional'], totals['tester'] - totals['public'])
         self.assertEqual(totals['candidates'] + totals['remaining'], len(ids))
         self.assertEqual([s['id'] for s in totals['shelves'] if s['module'] == 'gp2x'], [56, 57, 58])
-        self.assertEqual([s['module'] for s in totals['shelves'] if s['id'] == 52], ['gameking'])
+        for shelf in (52, 53):
+            self.assertEqual([s['module'] for s in totals['shelves'] if s['id'] == shelf], ['gameking'])
 
     def test_rejects_disabled_shared_route(self):
         with self.assertRaisesRegex(ValueError, r'missing \[57\]'):
@@ -40,6 +41,10 @@ class Matrix(unittest.TestCase):
         for flag in ('GP32_PORTABLE', 'GP2X_PORTABLE'):
             with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, flag):
                 audit.matrix(build_config(exclude=[flag]))
+
+    def test_rejects_mame_even_when_shelves_are_unchanged(self):
+        with self.assertRaisesRegex(ValueError, 'MAME_HANDHELDS_PROBE'):
+            audit.matrix(build_config(extra=['MAME_HANDHELDS_PROBE']))
 
     def test_rejects_private_leak(self):
         with self.assertRaisesRegex(ValueError, r'extra \[87\]'):

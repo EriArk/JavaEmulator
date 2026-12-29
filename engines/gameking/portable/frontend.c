@@ -19,48 +19,56 @@ enum { RATE = 48000 };
 #define FRONTEND_STATE_FILE "slot.pocketstate"
 #include "../../handheld/native/checkpoint.h"
 
-// The Game.com matrix is scanned over several frames. Keep a tap visible
-// through a scan and keep a release between two taps, even on a fast phone.
+// Keep a tap visible through a scan and a release between two taps.
+// The Leapster ADC and Game.com matrix use different coordinates and timing.
 static pthread_mutex_t pen_lock = PTHREAD_MUTEX_INITIALIZER;
 static int pen_events[64], pen_head, pen_count, pen_hold, pen_cell;
+static bool leapster_panel;
 static atomic_int display_slot;
-static atomic_int_fast64_t fault = -1;
+static char fault_message[144]; // protected by frame_lock
 
 static bool load_image(const char *path) {
-    atomic_store(&fault, -1);
     atomic_store(&pending_paddle, -1);
     atomic_store(&display_slot, 0);
+    const bool loaded = pocket_open_with_saves(path, save_dir, &screen_width, &screen_height);
     pthread_mutex_lock(&pen_lock);
+    leapster_panel = loaded && pocket_is_leapster();
     pen_head = pen_count = pen_hold = 0;
     pen_cell = -1;
     pthread_mutex_unlock(&pen_lock);
-    return pocket_open_with_saves(path, save_dir, &screen_width, &screen_height);
+    return loaded;
 }
-static bool flush_image(void) { return pocket_flush(); }
+static bool flush_image(void) {
+    const bool ok = pocket_flush();
+    if (!ok && atomic_load(&stopping) && pocket_is_leapster())
+        __android_log_print(ANDROID_LOG_ERROR, CORE_TAG, "Could not preserve Leapster settings or saves");
+    return ok;
+}
 static void release_image(void) {
     pocket_close();
     atomic_store(&display_slot, 0);
-    atomic_store(&fault, -1);
     pthread_mutex_lock(&frame_lock);
+    fault_message[0] = 0;
     fresh = false;
     pthread_mutex_unlock(&frame_lock);
 }
 
 JNIEXPORT jstring JNICALL JNI_METHOD(error)(JNIEnv *env, jclass cls) {
-    const int64_t value = atomic_load(&fault);
-    if (value < 0) return NULL;
-    char message[96];
-    snprintf(message, sizeof(message), "V.Smile stopped at word 0x%06x (unsupported opcode 0x%04x).",
-             (unsigned)(value >> 16), (unsigned)(value & 0xffff));
-    return (*env)->NewStringUTF(env, message);
+    char message[sizeof(fault_message)];
+    pthread_mutex_lock(&frame_lock);
+    memcpy(message, fault_message, sizeof(message));
+    pthread_mutex_unlock(&frame_lock);
+    return message[0] ? (*env)->NewStringUTF(env, message) : NULL;
 }
 
 JNIEXPORT jint JNICALL JNI_METHOD(displaySlot)(JNIEnv *env, jclass cls) {
     return atomic_load(&display_slot);
 }
 JNIEXPORT void JNICALL JNI_METHOD(pen)(JNIEnv *env, jclass cls, jint cell) {
-    if (cell < 0 || cell > 0x9c || (cell & 15) > 12) cell = -1;
     pthread_mutex_lock(&pen_lock);
+    if (leapster_panel) {
+        if (cell < 0 || cell > 0x9f9f || (cell & 255) >= 160) cell = -1;
+    } else if (cell < 0 || cell > 0x9c || (cell & 15) > 12) cell = -1;
     int last = (pen_head + pen_count + 63) % 64;
     if (pen_count == 64 || (pen_count && ((pen_events[last] < 0) == (cell < 0))))
         pen_events[last] = cell;
@@ -77,10 +85,13 @@ static void poll_pen(void) {
         int next = pen_events[pen_head];
         pen_head = (pen_head + 1) % 64;
         --pen_count;
-        pen_hold = next < 0 ? 2 : pen_cell < 0 ? 5 : 1;
+        pen_hold = next < 0 ? (leapster_panel ? 8 : 2) : pen_cell < 0 ? (leapster_panel ? 6 : 5) : 1;
         pen_cell = next;
-        pocket_pen(pen_cell);
+        if (!leapster_panel) pocket_pen(pen_cell);
     }
+    // A checkpoint can contain a previous touch. Sample the current panel
+    // every frame so a restored press cannot stick after the player lets go.
+    if (leapster_panel) pocket_pen(pen_cell);
     pthread_mutex_unlock(&pen_lock);
 }
 
@@ -97,8 +108,16 @@ static void run_machine_frame(void) {
     if (pocket_uses_pen()) poll_pen();
     pocket_frame(polled_buttons, frame, stereo);
     unsigned address, opcode;
-    if (pocket_fault(&address, &opcode)) {
-        atomic_store(&fault, ((int64_t)address << 16) | opcode);
+    const char *reason = pocket_fault_detail(&address, &opcode);
+    if (reason) {
+        pthread_mutex_lock(&frame_lock);
+        if (pocket_is_leapster())
+            snprintf(fault_message, sizeof(fault_message),
+                     "Leapster stopped at byte 0x%08x (%s, instruction 0x%08x).", address, reason, opcode);
+        else
+            snprintf(fault_message, sizeof(fault_message),
+                     "V.Smile stopped at word 0x%06x (%s 0x%04x).", address, reason, opcode);
+        pthread_mutex_unlock(&frame_lock);
         atomic_store(&paused, true);
         return;
     }

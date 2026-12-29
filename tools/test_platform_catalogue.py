@@ -11,10 +11,12 @@ class CatalogueTest(unittest.TestCase):
         _, base = cat.registry(flags)
         flags["GAMEKING_PROBE"] = True
         _, standalone = cat.registry(flags)
-        self.assertEqual(standalone - base, {15, 28, 29, 37, 38, 41, 42, 43, 52})
+        self.assertEqual(standalone - base, {15, 28, 29, 37, 38, 41, 42, 43, 52, 53})
         flags["MAME_HANDHELDS_PROBE"] = True
         _, combined = cat.registry(flags)
-        self.assertEqual(combined - standalone, {53})
+        self.assertEqual(combined, standalone)
+        flags["GAMEKING_PROBE"] = False
+        self.assertEqual(cat.registry(flags)[1], base)
 
     def test_new_tester_shelf_requires_curation_and_stays_out_of_public(self):
         files = {

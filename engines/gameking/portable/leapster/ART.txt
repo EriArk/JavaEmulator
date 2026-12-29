@@ -1,0 +1,7 @@
+Leapster photograph © Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons).
+https://commons.wikimedia.org/wiki/File:LeapFrog_Leapster-0593.jpg
+Adapted for the launcher sticker. Photograph and adaptation under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Leapster cartridge CRC32 identifiers from the MAME software list, CC0-1.0.
+https://github.com/mamedev/mame/blob/b3e964c2f12e78b6ab250a69f21bca74beec4f3a/hash/leapster.xml

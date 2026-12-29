@@ -28,13 +28,14 @@ android {
 
 if (!mame) {
     def catalogue = tasks.register('prepareMicrovisionCatalogue', Sync) {
-        from('src/main/assets') { include 'microvision/catalog.xml', 'vsmile-cart-crcs.txt' }
+        from('src/main/assets') { include 'microvision/catalog.xml', 'vsmile-cart-crcs.txt', 'leapster-cart-crcs.txt' }
         into layout.buildDirectory.dir('generated/catalogue')
     }
     android.sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/catalogue')
     tasks.named('preBuild').configure { dependsOn catalogue }
 }
 def portableArt = [
+        'leapster.webp': '0affe9be610de0601e0328ed3fb503d184fede635120ffcdc96da6fa2feea61e',
         'vsmile.webp': 'fcb307ca384eb4479f2819932b6de52dfc0de0296ee118258bb943b40c3681b3',
         'gamecom.webp': 'd88df63e655e69523ccbc298daf58cb864bd782bdada82ac8a1074e346a9ad65',
         'gameking.webp': '8490d9fe5b922bff368e975d49f905ca86f123e5b77238aa9a6612b229c3af80',
@@ -46,7 +47,7 @@ def portableArt = [
 ]
 def artwork = portableArt.keySet().toList()
 if (mame) {
-    artwork += ['tamagotchi.webp', 'leapster.webp']
+    artwork += ['tamagotchi.webp']
 }
 def stickers = tasks.register('prepareGameKingStickers', Sync) {
     from(rootProject.file('design-concepts/platform-stickers')) {
@@ -67,7 +68,7 @@ tasks.named('preBuild').configure {
             def notice = new File(staging, 'assets/licenses/gameking-portable.txt')
             if (fileTree(new File(staging, 'jniLibs')).files != ([binary] as Set) || !binary.length() ||
                     fileTree(new File(staging, 'assets')).files != ([notice] as Set) ||
-                    notice.bytes.digest('SHA-256') != 'bba6dfacf942efd915478f6a0917001a1ce23da6c50366a62a760d3e11d2ceb3')
+                    notice.bytes.digest('SHA-256') != 'a4bfca42f1775b45975824c955f782c1c0fd05c083bd88d1f04c5263011c6ba3')
                 throw new GradleException('Stage the standalone ARM64 library and notices (engines/gameking/README.md)')
             if (file('src/main/assets/microvision/catalog.xml').bytes.digest('SHA-256') !=
                     '003d2704746690d89d75ac3351c827e51b7894958fd465b7b6809c71211ff2c5')
@@ -75,13 +76,16 @@ tasks.named('preBuild').configure {
             if (file('src/main/assets/vsmile-cart-crcs.txt').bytes.digest('SHA-256') !=
                     '9da6a6500d2dcc27f799628d67b71c43b4c8b90531fff5ca5e3c9b8e48a33afe')
                 throw new GradleException('Unexpected V.Smile cartridge catalogue')
+            if (file('src/main/assets/leapster-cart-crcs.txt').bytes.digest('SHA-256') !=
+                    'f0820d1e94704eadf264e03bf81a74e4b77a5bd64314a132ffc9fb17af05bc63')
+                throw new GradleException('Unexpected Leapster cartridge catalogue')
             if (file('src/main/res/drawable/sticker_tigerlcd.xml').bytes.digest('SHA-256') !=
                     '8e3ecb3acc498d1b7c7c2ab953896227b68a5666dc5e004d54f2d6fbfdc59743')
                 throw new GradleException('Unexpected Tiger LCD vector')
             if (portableArt.any { name, hash ->
                 rootProject.file("design-concepts/platform-stickers/$name").bytes.digest('SHA-256') != hash
             } || (!mame && file('src/portable/assets/licenses/gameking-art.txt').bytes.digest('SHA-256') !=
-                    'ef32a59628072ba486ccbbd88f77e026e645a3542c4169bd2dc7922e89853536'))
+                    '17aa399cc773d9462be54527a52596267deee3a2222530647dff323644489366'))
                 throw new GradleException('Unexpected standalone handheld artwork or notices')
         }
     }

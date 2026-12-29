@@ -124,6 +124,7 @@ def notices(tree, output):
     sections += [(HERE / f).read_text() for f in ('MICROVISION.txt', 'BRICK.txt', 'SHARP.txt', 'SEGMENTS.txt')]
     sections.extend([(HERE / 'GAMECOM.txt').read_text(), (tree / 'cub/LICENSE').read_text()])
     sections.append((HERE / 'vsmile/NOTICE.txt').read_text(encoding='utf-8'))
+    sections.append((HERE / 'leapster/NOTICE.txt').read_text(encoding='utf-8'))
     with ZipFile(tree / LUNA) as archive:
         for name in ('LICENSE', 'plutovg/LICENSE', 'plutovg/source/FTL.TXT'):
             sections.append(name + '\n' + archive.read(name).decode().replace('\r\n', '\n'))

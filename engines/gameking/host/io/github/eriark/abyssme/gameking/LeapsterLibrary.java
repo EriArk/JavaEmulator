@@ -4,6 +4,7 @@ package io.github.eriark.abyssme.gameking;
 import android.content.Context;
 import io.github.eriark.abyssme.storage.StoragePaths;
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 import ru.playsoftware.j2meloader.catalog.*;
@@ -40,6 +41,26 @@ public final class LeapsterLibrary extends CartridgeFirmwareLibrary {
     }
 
     static File systemRoot(Context c) { return new File(StoragePaths.library(c), "leapster/system"); }
+
+    static Console selectedConsole(Context context, Path selection) throws IOException {
+        if (Files.isRegularFile(selection)) {
+            byte[] second = Console.SECOND.driver.getBytes(StandardCharsets.US_ASCII);
+            return Files.size(selection) == second.length && Arrays.equals(Files.readAllBytes(selection), second)
+                    ? Console.SECOND : Console.ORIGINAL;
+        }
+        return Console.ORIGINAL.installedRevision(context) < 0 && Console.SECOND.installedRevision(context) >= 0
+                ? Console.SECOND : Console.ORIGINAL;
+    }
+
+    @Override protected String missingSystemFile(Context context, String id, String format) {
+        Path selection = new File(StoragePaths.library(context), "leapster/data/" + id + "/console-model").toPath();
+        try {
+            if (selectedConsole(context, selection).installedRevision(context) >= 0) return null;
+        } catch (IOException unreadable) {
+            return unreadable.toString();
+        }
+        return context.getString(ru.playsoftware.j2meloader.R.string.platform_files_leapster);
+    }
 
     @Override protected boolean isImage(String name) { return LeapsterMedia.image(name); }
 

@@ -1,0 +1,64 @@
+AbyssME standalone Leapster and Leapster 2
+
+New C++17 sources and generated diagnostics are GPL-3.0-only. See LICENSE
+in the repository root. The host and board use the C++ standard library,
+POSIX file I/O and zlib. Include this notice with the source and binaries
+that include this board. No SDK, system images, game software, player
+data, speech tables or device artwork are supplied.
+
+Hardware and instruction references
+
+Individual files at the MAME revision below carry BSD-3-Clause headers.
+The new interpreter and board adapt instruction semantics, the memory
+map, button pins, ADC protocol, LCD packing, audio formats and timing
+from those descriptions. The code does not build or link the MAME
+device framework, libretro frontend, shared private core or Ribbit.
+The reference files are not build inputs.
+
+https://github.com/mamedev/mame/tree/b3e964c2f12e78b6ab250a69f21bca74beec4f3a
+https://github.com/mamedev/mame/blob/b3e964c2f12e78b6ab250a69f21bca74beec4f3a/docs/legal/BSD-3-Clause
+
+Copyright David Haywood, ARCompact processor and Leapster cartridge bus
+Copyright David Haywood and Alice Shelton, Leapster driver
+Copyright Alice Shelton and Peter Wilhelmsen, Leapster sound device
+Copyright Alice Shelton, Leapster sound interface
+
+The existing AbyssME leapster-driver.patch supplies observations on
+second-generation GPIO, ADC, NAND, calibration and branch behavior.
+The virtual panel calibration was measured by AbyssME and recorded
+in LeapsterActivity.freshFlash. Cartridge sizes, model and firmware
+recognition follow LeapsterLibrary, CartridgeFirmwareLibrary and
+LeapsterMedia. System images and cartridges are player inputs.
+
+Control references
+https://t7.leapfrog.com/images/l/Leapster.pdf
+https://t7.leapfrog.com/images/p/ParentGuide-Leapster2.pdf
+
+BSD-3-Clause
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

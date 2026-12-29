@@ -190,7 +190,7 @@ python3 -B engines/wince-portable/wince_sources.py collect giz "$WINCE_CACHE" \
 Select all thirteen modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
 requires six more pinned files after the [Tiger LCD and R-Zone work](checks/2026-12-29-tiger-portable.md).
 Export 1,466 upstream files and three RP2040 companions. Earlier 736-file
-source archives are incomplete. Rebuild the nine-shelf handheld library
+source archives are incomplete. Rebuild the ten-shelf handheld library including [Leapster](checks/2026-12-29-leapster-portable.md)
 and its notice together.
 Supply the two locked Symbian ZIPs for OSP in `SYMBIAN_BUNDLE`. The GameKing
 stage also needs the LunaSVG ZIP at preparation time. Retain the verified

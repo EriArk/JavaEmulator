@@ -19,13 +19,7 @@ public final class LeapsterActivity extends GameKingGameActivity {
     @Override protected File sessionData(String id) throws IOException {
         File original = super.sessionData(id);
         selection = original.toPath().resolve("console-model");
-        if (Files.isRegularFile(selection)) {
-            String model = new String(Files.readAllBytes(selection), StandardCharsets.US_ASCII);
-            console = model.equals(Console.SECOND.driver) ? Console.SECOND : Console.ORIGINAL;
-        } else {
-            console = Console.ORIGINAL.installedRevision(this) < 0 && Console.SECOND.installedRevision(this) >= 0
-                    ? Console.SECOND : Console.ORIGINAL;
-        }
+        console = LeapsterLibrary.selectedConsole(this, selection);
         data = console == Console.ORIGINAL ? original : new File(original, console.driver);
         return data;
     }
@@ -65,6 +59,7 @@ public final class LeapsterActivity extends GameKingGameActivity {
     @Override protected int width() { return 160; }
     @Override protected int height() { return 160; }
     @Override protected int displayWidth() { return width(); }
+    @Override protected String error() { return portableCore() ? PocketCore.error() : super.error(); }
     @Override protected boolean frame(int[] pixels) {
         if (!super.frame(pixels)) return false;
         latestFrame = pixels;
@@ -88,11 +83,24 @@ public final class LeapsterActivity extends GameKingGameActivity {
     @Override protected void stylus(float x, float y, boolean down) {
         int column = Math.max(0, Math.min(159, (int) x));
         int row = Math.max(0, Math.min(159, (int) y));
-        GameKingCore.pen(down ? (row << 8) | column : -1);
+        int cell = down ? (row << 8) | column : -1;
+        if (portableCore()) PocketCore.pen(cell);
+        else GameKingCore.pen(cell);
     }
     @Override protected File prepareCommand(String id) throws IOException {
         int index = console.installedRevision(this);
         if (index < 0) throw new IOException("Install the " + console.label + " BIOS through the Leapster shelf.");
+        if (portableCore()) {
+            File bios = new File(console.biosDirectory(this), console.revisions[index][1]);
+            File cart = new LeapsterLibrary().cart(this, id);
+            File shared = new File(LeapsterLibrary.systemRoot(this), "portable");
+            Files.createDirectories(shared.toPath());
+            String command = console.driver + "\n" + checkedPath(bios) + "\n"
+                    + (cart == null ? "" : checkedPath(cart)) + "\n" + checkedPath(shared) + "\n";
+            File file = new File(getFilesDir(), console.driver + ".portable");
+            Files.write(file.toPath(), command.getBytes(StandardCharsets.UTF_8));
+            return file;
+        }
         String revision = console.revisions[index][0];
         String machine = index == 0 ? console.driver : console.driver + "_" + index;
         sessionEeprom = data.toPath().resolve(machine).resolve("nvram");
@@ -134,7 +142,7 @@ public final class LeapsterActivity extends GameKingGameActivity {
 
     @Override protected void stopCore() {
         super.stopCore();
-        if (sessionEeprom == null || !Files.isRegularFile(sessionEeprom)) return;
+        if (portableCore() || sessionEeprom == null || !Files.isRegularFile(sessionEeprom)) return;
         FileOutputStream output = null;
         try {
             byte[] bytes = Files.readAllBytes(sessionEeprom);

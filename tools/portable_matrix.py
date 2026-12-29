@@ -13,7 +13,7 @@ import portable_cores
 # extra tester shelf into a candidate. Replacement routes can overlap public IDs.
 SELECTIONS = {
     'gp32': ('GP32_PROBE', {9}),
-    'gameking': ('GAMEKING_PROBE', {15, 28, 29, 37, 38, 41, 42, 43, 52}),
+    'gameking': ('GAMEKING_PROBE', {15, 28, 29, 37, 38, 41, 42, 43, 52, 53}),
     'mre': ('MRE_PROBE', {17}),
     'pocketpc': ('POCKETPC_PROBE', {22}),
     'gizmondo': ('GIZMONDO_PROBE', {23}),

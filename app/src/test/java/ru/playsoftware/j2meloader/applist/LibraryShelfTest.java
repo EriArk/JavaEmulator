@@ -27,8 +27,7 @@ public class LibraryShelfTest {
         for (int id : new int[]{15, 28, 29, 37, 38, 41, 42, 43, 52, 53, 67}) {
             AppItem item = indexed("pending_" + id + "_abc");
             stored.add(item);
-            boolean enabled = id == 67 ? BuildConfig.BADA_PROBE
-                    : id <= 43 || id == 52 ? BuildConfig.GAMEKING_PROBE : BuildConfig.MAME_HANDHELDS_PROBE;
+            boolean enabled = id == 67 ? BuildConfig.BADA_PROBE : BuildConfig.GAMEKING_PROBE;
             if (enabled) expected.add(item);
         }
         List<AppItem> original = new ArrayList<>(stored);

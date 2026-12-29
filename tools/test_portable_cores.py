@@ -157,7 +157,9 @@ class PortablePackaging(unittest.TestCase):
                                   for f in filters}, {False, True})
 
     def handheld_resources(self):
-        return {'res/drawable-nodpi-v4/sticker_vsmile.webp':
+        return {'res/drawable-nodpi-v4/sticker_leapster.webp':
+                    (cores.ROOT / 'design-concepts/platform-stickers/leapster.webp').read_bytes(),
+                'res/drawable-nodpi-v4/sticker_vsmile.webp':
                     (cores.ROOT / 'design-concepts/platform-stickers/vsmile.webp').read_bytes(),
                 'res/drawable/sticker_tigerlcd.xml': b'\x03\x00\x08\x00compiled-xml-test',
                 'res/drawable-nodpi-v4/sticker_gamecom.webp':
@@ -191,6 +193,20 @@ class PortablePackaging(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'SAMD21|device artwork'):
                 cores.check_apk(self.app, files, False)
 
+    def test_leapster_catalogue_and_player_inputs(self):
+        files = cores.staged(['gameking'], 'test-readelf')
+        self.assertEqual(len(files['assets/leapster-cart-crcs.txt'].splitlines()), 136)
+        art = 'assets/licenses/gameking-art.txt'
+        credit = (cores.ROOT / 'engines/gameking/bridge/src/portable' / art).read_bytes()
+        package = {**files, art: credit, **self.handheld_resources()}
+        for item in ('assets/leapster-cart-crcs.txt', 'assets/user.leapster', 'assets/BIOS/155-10072-A.BIN',
+                     'assets/leapster2/rom', 'assets/152-12659_m9.bin', 'assets/Leapster2_1008.bin',
+                     'assets/leapster.system', 'assets/leapster-v1-123.cart',
+                     'assets/leapster.zip', 'assets/slot.pocketstate', 'res/drawable/sticker_leapster.png'):
+            self.merged({**package, item: b'unreviewed'})
+            with self.subTest(item=item), self.assertRaisesRegex(ValueError, 'Leapster|leapster|handheld state'):
+                cores.check_apk(self.app, files, False)
+
     def test_vsmile_excludes_firmware_and_cartridges(self):
         files = cores.staged(['gameking'], 'test-readelf')
         art = 'assets/licenses/gameking-art.txt'
@@ -216,7 +232,7 @@ class PortablePackaging(unittest.TestCase):
                      'assets/external.bin', 'assets/TEST.tgc', 'assets/gamecom.sram',
                      'assets/slot.pocketstate', 'assets/slot.gamekingstate'):
             self.merged({**files, art: credit, **resources, name: b'unreviewed'})
-            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'Tiger|R-Zone|V.Smile'):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'Tiger|R-Zone|sticker_vsmile|sticker_leapster|handheld state'):
                 cores.check_apk(self.app, files, False)
 
     def test_linux_stages_require_private_data_to_stay_outside_package(self):

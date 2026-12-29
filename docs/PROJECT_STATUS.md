@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-29.** Verification dates are recorded per section.
+**Last updated: 2026-12-30.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -15,6 +15,10 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
+
+## Standalone Leapster and Leapster 2 routing (2026-12-30)
+
+The [two-generation board](checks/2026-12-29-leapster-portable.md) adds shelf 53 to standalone GameKing, reaching 23 of 31 local ARM64 additions. Generated guests exercised the interpreter, pen, keys, PCM, storage and a second-process restore. File recognition now covers 136 CC0 catalogue identifiers. Four Java configurations and synthetic package checks passed. Real firmware, games, Android and Retroid remain untested on this path.
 
 ## Pocket PC and Gizmondo opt-in CPU replacements (2026-12-29)
 

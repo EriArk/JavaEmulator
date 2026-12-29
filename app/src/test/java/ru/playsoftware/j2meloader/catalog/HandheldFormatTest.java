@@ -14,7 +14,7 @@ public class HandheldFormatTest {
         check("cart.MV", 37, BuildConfig.GAMEKING_PROBE);
         check("cart.tgc", 43, BuildConfig.GAMEKING_PROBE);
         check("cart.vsmile", 52, BuildConfig.GAMEKING_PROBE);
-        check("cart.leapster", 53, BuildConfig.MAME_HANDHELDS_PROBE);
+        check("cart.leapster", 53, BuildConfig.GAMEKING_PROBE);
         assertEquals(BuildConfig.BADA_PROBE, HandheldFormat.candidate("wave.OAP"));
     }
 

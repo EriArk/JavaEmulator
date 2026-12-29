@@ -2,6 +2,7 @@
 #include "pocket.h"
 #include "board.h"
 #include "gamecom.h"
+#include "leapster/leapster.h"
 #include "vsmile/vsmile.h"
 #include "core65.h"
 #include <charconv>
@@ -11,7 +12,7 @@
 
 namespace {
 enum Model : uint32_t { GM218 = 1, GM220, Hartung, Epoch, Microvision, Brick,
-                        Tiger, Toshinden, Forever, Indy, GameCom, VSmile = 12 };
+                        Tiger, Toshinden, Forever, Indy, GameCom, VSmile = 12, Leapster = 13 };
 pocket::Board board;
 uint8_t bios[0x80000], image[0x100000];
 
@@ -33,6 +34,20 @@ bool line(FILE *file, char *out, size_t limit) {
         out[i] = char(ch);
     }
     return false;
+}
+
+// Leapster commands include a writable console directory. The launcher
+// passes canonical paths. Reject empty, relative and traversal components.
+bool absolutePath(const char *path) {
+    if (!path || *path != '/') return false;
+    do {
+        ++path;
+        size_t size = std::strcspn(path, "/");
+        if (!size || (size == 1 && path[0] == '.') ||
+            (size == 2 && path[0] == '.' && path[1] == '.')) return false;
+        path += size;
+    } while (*path);
+    return true;
 }
 
 size_t readImage(const char *path, uint8_t *out, size_t limit) {
@@ -136,7 +151,8 @@ bool pocket_open_with_saves(const char *command, const char *saves, unsigned *wi
     bool ok = line(file, driver, sizeof(driver)) && line(file, boot, sizeof(boot)) &&
               line(file, game, sizeof(game));
     const bool dual = ok && !std::strcmp(driver, "gamecom");
-    if (dual) ok = line(file, second, sizeof(second));
+    const bool leap = ok && (!std::strcmp(driver, "leapster") || !std::strcmp(driver, "leapster2"));
+    if (dual || leap) ok = line(file, second, sizeof(second));
     ok = ok && std::fgetc(file) == EOF && !std::ferror(file);
     std::fclose(file);
     if (!ok) return false;
@@ -150,6 +166,16 @@ bool pocket_open_with_saves(const char *command, const char *saves, unsigned *wi
         board = pocket::vsmile(boot, game, id);
         if (!board.frame) return false;
         session = {0x544b4350, 1, VSmile, id.firmware, id.cartBytes, id.cartCRC, 0};
+    } else if (leap) {
+        if (!absolutePath(boot) || (*game && !absolutePath(game)) || !absolutePath(second) ||
+            (saves && !absolutePath(saves))) return false;
+        pocket::LeapsterMedia id{};
+        const auto model = !std::strcmp(driver, "leapster2") ? pocket::LeapsterModel::Second
+                                                             : pocket::LeapsterModel::Original;
+        // pocket_open without a save directory must not update console settings.
+        board = pocket::leapster(boot, game, model, saves, saves ? second : nullptr, id);
+        if (!board.frame) return false;
+        session = {0x544b4350, 1, Leapster, id.firmware, id.cartBytes, id.cartCRC, 0};
     } else if (!cartridge(driver, boot, game)) return false;
     *width = board.width;
     *height = board.height;
@@ -157,6 +183,7 @@ bool pocket_open_with_saves(const char *command, const char *saves, unsigned *wi
 }
 
 void pocket_close() {
+    pocket::leapster_close();
     pocket::vsmile_close();
     pocket::gamecom_close();
     core65_close();
@@ -164,9 +191,13 @@ void pocket_close() {
     board = {};
 }
 
-bool pocket_flush() { return pocket::gamecom_flush(); }
-bool pocket_uses_pen() { return board.frame && session.model == GameCom; }
-void pocket_pen(int cell) { pocket::gamecom_pen(cell); }
+bool pocket_is_leapster() { return board.frame && session.model == Leapster; }
+bool pocket_flush() { return pocket_is_leapster() ? pocket::leapster_flush() : pocket::gamecom_flush(); }
+bool pocket_uses_pen() { return board.frame && (session.model == GameCom || session.model == Leapster); }
+void pocket_pen(int cell) {
+    if (pocket_is_leapster()) pocket::leapster_pen(cell);
+    else pocket::gamecom_pen(cell);
+}
 unsigned pocket_slot() { return pocket::gamecom_slot(); }
 
 void pocket_paddle(unsigned position) {
@@ -177,13 +208,29 @@ void pocket_frame(unsigned buttons, uint32_t *pixels, int16_t *stereo) {
     if (board.frame) board.frame(buttons, pixels, stereo);
 }
 
-bool pocket_fault(unsigned *address, unsigned *opcode) {
-    if (!board.frame || session.model != VSmile) return false;
+const char *pocket_fault_detail(unsigned *address, unsigned *opcode) {
+    if (pocket_is_leapster()) {
+        const auto status = pocket::leapster_status();
+        if (status.fault == pocket::LeapsterFault::None) return nullptr;
+        if (address) *address = status.pc;
+        if (opcode) *opcode = status.opcode;
+        switch (status.fault) {
+            case pocket::LeapsterFault::Instruction: return "unsupported opcode";
+            case pocket::LeapsterFault::Fetch: return "instruction fetch failed";
+            case pocket::LeapsterFault::Transfer: return "invalid transfer";
+            default: return "transfer limit reached";
+        }
+    }
+    if (!board.frame || session.model != VSmile) return nullptr;
     const auto status = pocket::vsmile_status();
-    if (!status.halted) return false;
+    if (!status.halted) return nullptr;
     if (address) *address = status.pc;
     if (opcode) *opcode = status.opcode;
-    return true;
+    return "unsupported opcode";
+}
+
+bool pocket_fault(unsigned *address, unsigned *opcode) {
+    return pocket_fault_detail(address, opcode) != nullptr;
 }
 
 size_t retro_serialize_size() {
