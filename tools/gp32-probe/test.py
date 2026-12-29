@@ -19,6 +19,8 @@ LIB = ROOT / 'build/gp32-portable/libabyssgp32_portable.so'
 GP_RAM = 0x0c000000
 PAGE = 528
 WIDTH, HEIGHT = 320, 240
+GPIO_KEYS = (6, 5, 7, 4, 10, 0, 8, 11)
+BUTTON_MASK = sum(1 << key for key in GPIO_KEYS) | 8 | 4  # GPIO, Start and Select
 
 
 class Arm:
@@ -173,13 +175,37 @@ class TestMachine(unittest.TestCase):
             game = self.gxb.with_suffix(ext)
             game.write_bytes(Arm().finish())
             self.assertTrue(self.start(game))
-            for index, key in enumerate([6, 5, 7, 4, 10, 0, 8, 11]):
+            for index, key in enumerate(GPIO_KEYS):
                 lib.gp_frame(1 << key, pixels, stereo)
                 self.assertEqual(255 ^ (1 << index), sample(12))
             for key, mask in [(0, 192), (8, 128), (4, 64), (12, 0)]:
                 lib.gp_frame(key, pixels, stereo)
                 self.assertEqual(mask | 12, sample(13))
             lib.gp_close()
+
+    def test_default_palette(self):
+        arm = Arm()
+        arm.load(0, 8)
+        arm.load(1, 0)
+        arm.load(2, 0)
+        arm.words.append(0xef000008)  # GpGraphicModeSet(8, NULL)
+        arm.load(11, 0x14a00400)
+        arm.words.extend([
+            0xe59b0380,  # ldr r0, [r11, #0xe0 * 4]
+            0xe58b03f8,  # str r0, [r11, #0xfe * 4]
+        ])
+        arm.store(0xe0 * 4, 0, 11)  # A guest can still make a colour black.
+        arm.load(0, GP_RAM + 0x3000)
+        arm.load(2, 1)
+        arm.words.append(0xef000008)  # GpLcdSurfaceGet must preserve those edits.
+        arm.store(0, 0xff031cfe, 9)
+        arm.store(4, 0x00002ae0, 9)
+        self.gxb.write_bytes(arm.finish())
+        self.assertTrue(self.start(self.gxb))
+        for _ in range(2):
+            lib.gp_frame(0, pixels, stereo)
+            self.assertEqual([0xf80000, 0x00f800, 0x0000f8, 0xf8f8f8, 0, 0x3050a8, 0],
+                             [pixels[(HEIGHT - 1 - y) * WIDTH] for y in range(7)])
 
     def test_ram_transfer_widths(self):
         arm = Arm()
@@ -362,7 +388,7 @@ class TestMachine(unittest.TestCase):
             self.assertFalse(self.start(self.gxb))
 
 
-def play(path, save, captures, frames=None):
+def play(path, save, captures, frames=None, buttons=None):
     if not lib.gp_open(bytes(path), bytes(save)):
         raise AssertionError('cannot open GP32 fixture')
     if frames:
@@ -380,7 +406,9 @@ def play(path, save, captures, frames=None):
     for i in range(first, stop):
         if i == 720 and not first and not frames:
             slot.write_bytes(checkpoint())
-        key = 8 if 465 < i < 490 else 16 if 715 < i < 731 else 64 if 790 <= i < 870 else 0
+        key = buttons
+        if key is None:
+            key = 8 if 465 < i < 490 else 16 if 715 < i < 731 else 64 if 790 <= i < 870 else 0
         if frames:
             start = process_time_ns()
         lib.gp_frame(key, pixels, stereo)
@@ -407,6 +435,8 @@ def play(path, save, captures, frames=None):
             with target.open('xb') as out:
                 out.write(state)
         print(f'frames {first}..{stop - 1} CPU {cpu_ns / (stop - first) / 1e6:.4f} ms/frame')
+        if buttons is not None:
+            print(f'buttons {buttons:#x} last XRGB {crc32(pixels):08x} lit pixels {sum(bool(v) for v in pixels)}')
     print(f'{video:08x} {sound:08x} {changes} {sha256(state).hexdigest()}')
     lib.gp_close()
 
@@ -432,11 +462,15 @@ if __name__ == '__main__':
     ap.add_argument('--play', type=Path, nargs=2)
     ap.add_argument('--frames', type=int, nargs=2, metavar=('FIRST', 'STOP'),
                     help='With --play, time [FIRST, STOP) and keep boundary states in the probe directory')
+    ap.add_argument('--buttons', type=lambda value: int(value, 0), metavar='MASK',
+                    help='Hold a core input mask for the entire --frames window (0 releases all keys)')
     args = ap.parse_args()
     if args.frames and (not args.play or not 0 <= args.frames[0] < args.frames[1] <= 1160):
         ap.error('--frames requires --play and 0 <= FIRST < STOP <= 1160')
+    if args.buttons is not None and (not args.frames or args.buttons & ~BUTTON_MASK):
+        ap.error('--buttons requires --frames and a valid GP32 button mask')
     if args.play:
-        play(*args.play, args.captures, args.frames)
+        play(*args.play, args.captures, args.frames, args.buttons)
     else:
         unittest.main(argv=[sys.argv[0]], verbosity=2, exit=False).result.wasSuccessful() or sys.exit(1)
         for file in args.external or []:

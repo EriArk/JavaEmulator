@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GP32 8-bit system palette and Gtris Select
+
+Made the Gtris tracker visible on a fresh GP32 launch by initializing the default palette. The [Linux comparison](docs/checks/2026-12-30-gp32-exit.md) retained earlier saved palettes and game frame checksums. Some coloured glyphs remain after returning.
+
 ## 2026-12-30 — Restore required artwork and patch grants in Git source archives
 
 Corrected 15 device artwork exclusions in source archives. The [export test](docs/checks/2026-12-30-distribution-review.md) now checks the actual Git tar and three accompanying patch licenses. No APK or publication.

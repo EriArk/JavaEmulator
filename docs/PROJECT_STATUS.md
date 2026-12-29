@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GP32 8-bit system palette and Gtris Select (2026-12-30)
+
+**Local Linux checks.** The [Gtris trace](checks/2026-12-30-gp32-exit.md) shows Select opens a tracker. A fresh launch now exposes an RGB332 palette after the default 8-bit display call. Eight tests passed, including the previous 440-frame video and PCM comparison and replay from an old state. Saved palettes are preserved. Occasional coloured glyphs after returning and hardware colour accuracy remain open.
+
 ## Restore required artwork and patch grants in Git source archives (2026-12-30)
 
 **Local archive only.** The [source export review](checks/2026-12-30-distribution-review.md) identified 15 missing images. The corrected 18-module preview includes all 31 selected images, 159 sampled inputs and the byte-verified MIT grants for pico-emulator, didjemu and PocketHLE. Unrelated presentation art remains excluded. This is a sample of named paths, not a distribution approval.

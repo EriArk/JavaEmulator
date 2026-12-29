@@ -199,11 +199,22 @@ static bool guest_range(uint32_t address, unsigned size) {
     return size <= GP_RAM_SIZE && address - GP_RAM <= GP_RAM_SIZE - size;
 }
 
+static void default_palette(void) {
+    // RGB332 indices, using the GP32 colour levels from Gp32Library at 5 bits.
+    static const uint8_t level[] = {0, 6, 10, 12, 15, 21, 25, 31};
+    static const uint8_t blue[] = {0, 10, 21, 31};
+    for (unsigned i = 0; i < 256; ++i) {
+        gp.palette[i] = (level[i >> 5] << 11) | (level[(i >> 2) & 7] << 6) | (blue[i & 3] << 1);
+    }
+}
+
 // The direct-boot interface uses service numbers and memory layouts observed
 // with homebrew. All application pointers are addresses in ARM memory.
 static void display(uint32_t *r) {
     if (r[0] == 8 || r[0] == 16) {
         gp.depth = r[0];
+        // GpGraphicModeSet(8, NULL) makes the system palette readable by the guest.
+        if (gp.depth == 8 && !r[1] && !r[2]) default_palette();
         gp.lcd[0] = gp.depth == 8 ? 0x377 : 0x379;
         gp.lcd[4] = gp.depth == 8 ? 2 : 1;
         gp.lcd[7] = gp.depth * GP_HEIGHT / 16;
