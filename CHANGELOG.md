@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Samsung bada OSP file and keyboard compatibility
+
+Corrected read-only resource case matching and DoomGeneric keyboard input in the standalone bada OSP player. [Local checks](docs/checks/2026-12-30-bada-compatibility.md) covered BadaDoom startup, exit and reopening an earlier save. No Android or release test.
+
 ## 2026-12-30 — Preserve Linux phone game saves across player changes
 
 Added [one-time file transfer and protected restore](docs/checks/2026-12-30-phone-saves.md) for the four standalone Linux phone players. Conflicting cards stop launch and missing QEMU checkpoints explain the limitation. The original disk stays intact. Host checks used generated progress and four local packages.

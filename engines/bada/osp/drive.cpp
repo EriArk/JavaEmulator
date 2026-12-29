@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "devices.h"
+#include <cerrno>
+#include <dirent.h>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -10,11 +12,50 @@ constexpr int directory_flags = O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC;
 constexpr u32 first_handle = Phone::gate + 0x21000, stride = 256;
 constexpr u32 handle_count = 32;
 
+bool same_resource_name(std::string_view a, std::string_view b) {
+    auto lower = [](char c) { return c >= 'A' && c <= 'Z' ? c + ('a' - 'A') : c; };
+    if (a.size() != b.size()) return false;
+    for (size_t i = 0; i < a.size(); ++i)
+        if (lower(a[i]) != lower(b[i])) return false;
+    return true;
+}
+
 struct Location {
     int dir = -1;
     bool writable = false;
     std::string name;
     ~Location() { if (dir >= 0) ::close(dir); }
+
+    int open_component(int flags) const {
+        int fd = openat(dir, name.c_str(), flags, 0600);
+        if (fd >= 0 || writable || errno != ENOENT) return fd;
+
+        // OspArchive preserves resource spelling. Retry a missing component
+        // only for a unique ASCII case match, with the same no-follow flags.
+        // A dup would share the directory position with subsequent opens.
+        int scan = openat(dir, ".", directory_flags);
+        if (scan < 0) return -1;
+        DIR* entries = fdopendir(scan);
+        if (!entries) {
+            ::close(scan);
+            return -1;
+        }
+        char match[256] = {};
+        constexpr unsigned max_entries = 16384 + 2; // Archive entry limit plus . and ..
+        unsigned seen = 0;
+        errno = 0;
+        while (auto entry = readdir(entries)) {
+            bool matches = same_resource_name(name, entry->d_name);
+            if (++seen > max_entries || (matches && match[0])) {
+                match[0] = 0;
+                break;
+            }
+            if (matches) memcpy(match, entry->d_name, name.size() + 1);
+        }
+        bool found = match[0] && !errno;
+        closedir(entries);
+        return found ? openat(dir, match, flags) : -1;
+    }
 
     bool resolve(int res, int home, std::string_view path) {
         if (path.empty() || path.size() >= 1024 || path.find('\\') != path.npos ||
@@ -35,7 +76,7 @@ struct Location {
             name = path.substr(0, slash);
             if (name.empty() || name == "." || name == ".." || name.size() > 255) return false;
             if (slash == path.npos) return true;
-            int next = openat(dir, name.c_str(), directory_flags);
+            int next = open_component(directory_flags);
             ::close(dir);
             dir = next;
             path.remove_prefix(slash + 1);
@@ -71,7 +112,7 @@ u32 Drive::open(std::string_view path, std::string_view mode) {
     else if (mode[0] == 'w' || mode[0] == 'a')
         flags |= O_CREAT | (rw ? O_RDWR : O_WRONLY) | (mode[0] == 'a' ? O_APPEND : 0);
     else return 0;
-    int fd = openat(file.dir, file.name.c_str(), flags, 0600);
+    int fd = file.open_component(flags);
     if (fd < 0) return 0;
     struct stat info{};
     if (!fstat(fd, &info) && S_ISREG(info.st_mode) && info.st_nlink == 1 &&

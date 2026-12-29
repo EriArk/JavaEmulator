@@ -84,6 +84,60 @@ class OspTests(unittest.TestCase):
         frames, _ = play(fixtures / 'hard.exe', self.res, home, 1, [])
         self.assertEqual([0xff00ff00], [c for c, _ in frames])
 
+    def test_keyboard_keycodes(self):
+        home = self.root / 'home'
+        home.mkdir()
+        keys = b'YnaAZ09@[ \r\x1b\x7f'
+        events = [(1 + 2 * i, 1, key, -1) for i, key in enumerate(keys)]
+        frames, log = play(fixtures / 'keyboard.exe', self.res, home, 1 + 2 * len(keys), events)
+        self.assertIn('keyboard 1', log)
+        self.assertEqual(len(frames), 1 + 2 * len(keys))
+        expected = b''.join(bytes((1, key, 0, key)) for key in b'ynaaz09@[ \r')
+        self.assertEqual((home / 'keys.bin').read_bytes(), expected)
+
+    def test_resource_case(self):
+        home = self.root / 'home'
+        home.mkdir()
+        (home / 'SLOTNAME.bin').write_bytes(struct.pack('<I', 1))
+        directory = self.res / 'Slots'
+        directory.mkdir()
+        resource = directory / 'ENTRY.BIN'
+        resource.write_bytes(b'SLOTNAME')
+
+        def check(expected):
+            frames, _ = play(fixtures / 'hard.exe', self.res, home, 1, [])
+            self.assertEqual([expected], [c for c, _ in frames])
+            self.assertEqual(resource.read_bytes(), b'SLOTNAME')
+            self.assertFalse((directory / 'entry.bin').exists())
+
+        green, red = 0xff00ff00, 0xffff0000
+        check(green)
+        # Keep the original case-sensitive lookup for writable home paths.
+        (home / 'SLOTNAME.bin').rename(home / 'slotname.bin')
+        check(red)
+        (home / 'slotname.bin').rename(home / 'SLOTNAME.bin')
+        (directory / 'Entry.Bin').write_bytes(b'SLOTNAME')
+        check(red)
+        (self.res / 'ENTRY.BIN').write_bytes(b'BAD NAME')
+        (self.res / 'entry.bin').write_bytes(b'SLOTNAME')
+        check(green)
+
+    def test_resource_links(self):
+        home = self.root / 'home'
+        home.mkdir()
+        outside = self.root / 'outside.bin'
+        outside.write_bytes(b'SLOTNAME')
+        (home / 'SLOTNAME.bin').write_bytes(struct.pack('<I', 1))
+        (self.res / 'ENTRY.BIN').symlink_to(outside)
+        directory = self.root / 'outside-dir'
+        directory.mkdir()
+        (directory / 'entry.bin').write_bytes(b'SLOTNAME')
+        (self.res / 'SLOTS').symlink_to(directory)
+        frames, _ = play(fixtures / 'softfp.exe', self.res, home, 1, [])
+        self.assertEqual([0xffff0000], [c for c, _ in frames])
+        self.assertEqual(outside.read_bytes(), b'SLOTNAME')
+        self.assertEqual((directory / 'entry.bin').read_bytes(), b'SLOTNAME')
+
     def test_invalid_program(self):
         raw = (fixtures / 'hard.exe').read_bytes()
         exe = self.root / 'bad.exe'
@@ -124,12 +178,13 @@ class OspTests(unittest.TestCase):
         self.assertEqual(outside.read_bytes(), b'old')
 
 
-def external(root, captures, reference):
+def external(root, captures, reference, quick=False):
     exe = root / 'Bin/BadaDoomApp.exe'
     res = root / 'Res'
     require(sha256(exe.read_bytes()).hexdigest() ==
             '0cda964f6fdb9aaf2e3a28f7f1a95cc48fe6c45eccde6e7dda92ba17e19ccf75', 'Wrong BadaDoom executable')
-    require(sha256((res / 'doom1.wad').read_bytes()).hexdigest() ==
+    wad = (res / 'doom1.wad').read_bytes()
+    require(sha256(wad).hexdigest() ==
             '1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771', 'Wrong WAD')
     require(invoke('inspect', exe).strip() == 'hard imports 168 relocations 2860', 'Unexpected ARM image')
     enter, down, escape = (740, 42), (200, 420), (55, 42)
@@ -138,11 +193,32 @@ def external(root, captures, reference):
                 (205,4,*down), (220,4,*down), (235,4,*down),
                 (250,4,*enter), (265,4,*enter), (280,4,97,-1), (295,4,*enter)]
     restore = [(5,4,*escape), (20,4,*down), (35,4,*down), (50,4,*enter), (65,4,*enter)]
+    quit_game = [(4,2,*escape), *((at,2,*down) for at in range(10, 35, 6)),
+                 (40,2,*enter), (46,1,ord('Y'),-1)]
     with tempfile.TemporaryDirectory() as directory:
         home = Path(directory)
         selected = [0, 9, 29, 39, 99, 139, 149, 189, 259, 289, 309, 329]
-        video, log = play(exe, res, home, 330, sequence, captures and captures / 'save', selected)
-        require('keyboard 1' in log and len(video) == 330, 'Stopped before saving')
+        video, log = play(exe, res, home, 1 if quick else 330, sequence,
+                          captures and captures / 'save', selected)
+        require(video and 'keyboard 1' in log, 'Missing original BadaDoom title or keyboard')
+        if reference:
+            require(video[0][1] == 0xd4fa6cb6, 'Changed title')
+        with tempfile.TemporaryDirectory() as alternate:
+            # Keep both input packs and the original save directory separate.
+            folder = Path(alternate)
+            (folder / 'Res').mkdir()
+            (folder / 'Res/DOOM1.WAD').write_bytes(wad)
+            (folder / 'home').mkdir()
+            alternate_video, quit_log = play(exe, folder / 'Res', folder / 'home', 58, quit_game,
+                                             captures and captures / 'uppercase', [0, 39, 45])
+            require(alternate_video[:1] == video[:1], 'Uppercase resource did not reach the same title')
+            require(len(alternate_video) == 46 and 'exit 46' in quit_log, 'Uppercase Y did not confirm quit')
+            if reference:
+                require(alternate_video[45][1] == 0x911bdc41, 'Changed quit prompt')
+            print(f'Matching doom1.wad and DOOM1.WAD titles {video[0][1]:08x}, uppercase Y exit 46')
+        if quick:
+            return
+        require(len(video) == 330, 'Stopped before saving')
         require(len(set(video[109:160])) > 15, 'Expected motion and firing')
         slot = home / '.savegame/doomsav0.dsg'
         data = slot.read_bytes()
@@ -151,7 +227,7 @@ def external(root, captures, reference):
         require(len(loaded) == 165 and loaded[0] == video[0] and loaded[-1] != video[0], 'Cold load failed')
         require(data == slot.read_bytes(), 'Slot changed during load')
         if reference:  # Pinned Linux/Mesa test environment only. GPU rounding may differ.
-            for i, expected in [(0,0xd4fa6cb6), (9,0x2927d3a0), (29,0x05ef94bb),
+            for i, expected in [(9,0x2927d3a0), (29,0x05ef94bb),
                                 (39,0x02621ca6), (99,0xe6b47771), (139,0x42d1dec1),
                                 (149,0x3ee2c64a), (309,0x7e85dcef)]:
                 require(video[i][1] == expected, f'Changed frame {i}')
@@ -164,12 +240,18 @@ def external(root, captures, reference):
 if __name__ == '__main__':
     args = argparse.ArgumentParser()
     args.add_argument('fixtures', type=Path)
+    args.add_argument('--probe', type=Path, default=PROBE)
     args.add_argument('--badadoom', type=Path)
+    args.add_argument('--quick', action='store_true',
+                      help='Limit BadaDoom to resource spelling and keyboard confirmation')
     args.add_argument('--captures', type=Path)
     args.add_argument('--reference', action='store_true')
     options = args.parse_args()
+    if options.quick and not options.badadoom:
+        args.error('--quick requires --badadoom')
+    PROBE = options.probe.resolve()
     fixtures = options.fixtures
     if not unittest.main(argv=[__file__], exit=False, verbosity=2).result.wasSuccessful():
         raise SystemExit(1)
     if options.badadoom:
-        external(options.badadoom, options.captures, options.reference)
+        external(options.badadoom, options.captures, options.reference, options.quick)

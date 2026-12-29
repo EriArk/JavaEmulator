@@ -6,8 +6,13 @@ out=${1:?Supply a fixture output directory}
 mkdir -p "$out"
 tmp=$(mktemp -d "$out/make-XXXXXXXX")
 trap 'rm -r -- "$tmp"' EXIT
-for abi in softfp hard; do
+build_fixture() {
+    local name=$1 abi=$2
+    shift 2
     "${ARM_CLANG:-clang}" --target=armv7-none-eabi -std=c11 -O1 -mthumb -mfpu=vfpv3 \
-        -mfloat-abi="$abi" -ffreestanding -fPIC -c "$here/fixture.c" -o "$tmp/$abi.o"
-    "${ARM_LLD:-ld.lld}" -m armelf -shared --hash-style=sysv -o "$out/$abi.exe" "$tmp/$abi.o"
-done
+        -mfloat-abi="$abi" -ffreestanding -fPIC "$@" -c "$here/fixture.c" -o "$tmp/$name.o"
+    "${ARM_LLD:-ld.lld}" -m armelf -shared --hash-style=sysv -o "$out/$name.exe" "$tmp/$name.o"
+}
+build_fixture softfp softfp
+build_fixture hard hard
+build_fixture keyboard hard -DPROBE_KEYBOARD

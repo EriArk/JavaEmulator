@@ -104,6 +104,9 @@ bool Phone::has_keyboard() const {
 
 void Phone::key(unsigned value, bool down) {
     if (exited || !has_keyboard() || (value != 13 && (value < 32 || value > 126))) return;
+    // DoomGeneric expects the unshifted letter key on both edges. The game
+    // handles text casing itself and compares menu shortcuts to lowercase keys.
+    if (value >= 'A' && value <= 'Z') value += 'a' - 'A';
     invoke(image.resolve("PushKeyEvent"), down, value);
 }
 

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Samsung bada OSP file and keyboard compatibility (2026-12-30)
+
+**Local Linux checks.** [BadaDoom 1.0.0](checks/2026-12-30-bada-compatibility.md) now finds a uniquely matching uppercase resource on read-only paths. Uppercase Y confirms exit. Both direct and JNI runs confirmed the title frame and exit. Seven regression tests passed, and the short comparison matched 142 frame checksums and the previous save. No Marmalade changes. The longer run timed out during cooling. No Android sound or device check.
+
 ## Preserve Linux phone game saves across player changes (2026-12-30)
 
 **Local source and host checks.** [Transfer coverage](checks/2026-12-30-phone-saves.md) includes Maemo, MeeGo, MotoEZX and MotoMAGX. Standalone players import supported in-game files once and retain the old virtual card. Restore keeps conflicting histories separate. Four authorized packages reopened through JNI after an extracted backup restore with generated card data. Passed 69 reader, 11 backup and 39 exit checks. QEMU checkpoints require the original engine. Real cards, Android backup and an installed upgrade are unverified.

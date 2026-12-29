@@ -23,6 +23,17 @@ static uint control, value;
 static volatile uint initialized;
 __attribute__((constructor)) static void prepare(void) { initialized = 1; control = 42; }
 
+#ifdef PROBE_KEYBOARD
+// Export the optional keyboard interface and record exactly what the host queues.
+int DG_GetKey(int* down, unsigned char* key) { return 0; }
+int PopKeyEvent(int* down, unsigned char* key) { return 0; }
+void PushKeyEvent(uint down, uint key) {
+    File file = fopen("keys.bin", "ab");
+    unsigned char event[] = {down, key};
+    if (!file || fwrite(event, 1, 2, file) != 2 || fclose(file)) control = 0;
+}
+#endif
+
 void touch(void* self, void* source, int* point, void* event) __asm__("_ZN5Probe14OnTouchPressedERKN3Osp2Ui7ControlERKNS0_8Graphics5PointERKNS1_14TouchEventInfoE");
 void touch(void* self, void* source, int* point, void* event) {
     if (self != &control || source != self || !point[0] || point[1] != 321 || point[2] != 219 || !event) return;
@@ -44,6 +55,7 @@ int OspMain(int argc, char** argv) {
     char path[13];
     const char* slot = "/Home/test.bin";
     File entry = fopen("/Res/entry.bin", "rb");
+    if (!entry) entry = fopen("/Res/slots/entry.bin", "rb");
     if (entry) {
         // An eight-byte archive name ending exactly at the guest RAM boundary.
         char* name = (char*)(0x6100000u - 8);
@@ -59,7 +71,8 @@ int OspMain(int argc, char** argv) {
         if (fread(&value, sizeof(value), 1, file) != 1) return 1;
         fclose(file);
     }
-    if (fopen("/Res/forbidden", "wb") || fopen("/Home/../outside", "wb")) return 2;
+    if (fopen("/Res/forbidden", "wb") || fopen("/Home/../outside", "wb") ||
+        fopen("/Res/slots/entry.bin", "r+b") || fopen("/Res/slots/entry.bin", "wb")) return 2;
     if (initialized != 1 || control != 42 || width(&control) != 800 || height(&control) != 480) return 3;
     volatile float one = 1.5707963f;
     if (sinf(one) < 0.99f || sinf(one) > 1.01f) return 4;
