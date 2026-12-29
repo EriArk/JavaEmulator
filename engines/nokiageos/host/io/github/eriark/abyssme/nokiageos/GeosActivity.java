@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.*;
 import android.widget.*;
 import android.app.AlertDialog;
-import io.github.eriark.abyssme.storage.StoragePaths;
 import io.github.eriark.abyssme.nokiageos.bridge.BuildConfig;
 import java.io.*;
 import java.util.Properties;
@@ -35,7 +34,7 @@ public final class GeosActivity extends HandheldActivity {
             File card = lib.card(this, id);
             Properties meta = lib.metadata(card);
             prepareSession(new File(Config.getConfigsDir(), "nokiageos-" + id));
-            File saves = new File(StoragePaths.library(this), "nokiageos/data/" + id);
+            File saves = GeosLibrary.saves(this, id);
             new Thread(() -> {
                 try {
                     File disk = GeosDisk.open(this, card, saves, meta.getProperty("guestTitle"));

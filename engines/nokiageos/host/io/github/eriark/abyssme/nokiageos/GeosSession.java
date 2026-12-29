@@ -7,6 +7,8 @@ import java.io.*;
 import java.nio.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 final class GeosSession implements Closeable {
     static final int WIDTH = 640, HEIGHT = 200;
@@ -17,13 +19,24 @@ final class GeosSession implements Closeable {
     volatile String error;
     volatile long firstGuestFrame;
     volatile long delivered;
-    GeosSession(Context c, File disk, File saves) throws IOException {
+    static File writeConfiguration(File disk, File saves) throws IOException {
         File config = new File(saves, BuildConfig.PORTABLE ? "portable.conf" : "phone.conf");
         // The relative image path also works after a library is restored on another device.
         String settings = BuildConfig.PORTABLE ? GeosPortable.configuration(disk)
             : "[cpu]\ncore=normal\ncycles=10000\n[autoexec]\nimgmount 2 phone.img -t hdd -fs "
                           + "none -size 512,63,16,65\nboot -l c\n";
-        Files.write(config.toPath(), settings.getBytes(StandardCharsets.US_ASCII));
+        // A restored configuration must never redirect a write into a writable game disk.
+        Path temporary = Files.createTempFile(saves.toPath(), ".config-", ".tmp");
+        try {
+            Files.write(temporary, settings.getBytes(StandardCharsets.US_ASCII));
+            Files.move(temporary, config.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } finally {
+            Files.deleteIfExists(temporary);
+        }
+        return config;
+    }
+    GeosSession(Context c, File disk, File saves) throws IOException {
+        File config = writeConfiguration(disk, saves);
         File libs = new File(c.getApplicationInfo().nativeLibraryDir);
         String runner = BuildConfig.PORTABLE ? "libnokiageos_run.so" : "libgeosrunner.so";
         ProcessBuilder builder = new ProcessBuilder(new File(libs, runner).getPath(),

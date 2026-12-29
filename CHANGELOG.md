@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Communicator setup follows the active game disk
+
+Local Communicator setup returns to the selected game after a corrected target import. Existing disks can reopen without their base. Invalid saves stop for recovery. [Host evidence](docs/checks/2026-12-30-geos-setup.md) includes independent disks, backup and cold open.
+
 ## 2026-12-30 — Four handheld models retain their saved sessions
 
 Local cartridge adapters fix GameKing timer rewrites, Hartung mirroring, Epoch page selection and pending frames after load. [Eight host cases](docs/checks/2026-12-30-early-handhelds.md) checked input, saves, resume and cold starts without changing the release gates.

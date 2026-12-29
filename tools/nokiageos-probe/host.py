@@ -46,12 +46,17 @@ import java.io.*;
 import android.net.Uri;
 public class Context {
     public String nativeLibraryDir = new File("bin").getAbsolutePath();
+    public String getString(int id) { throw new UnsupportedOperationException(); }
     public Context getApplicationInfo() { return this; }
     public Context getContentResolver() { return this; }
     public Context getAssets() { return this; }
     public File getCacheDir() { return new File("."); }
     public InputStream open(String s) throws IOException { return new FileInputStream(new File("assets", s)); }
     public InputStream openInputStream(Uri u) throws IOException { return new FileInputStream(u.file); }
+}''',
+    'ru.playsoftware.j2meloader.R': '''
+public class R {
+    public static class string { public static int platform_files_nokiageos; }
 }''',
     'android.os.SystemClock': '''
 public class SystemClock {
@@ -67,6 +72,7 @@ import android.content.Context;
 import java.io.*;
 public abstract class ManagedGameLibrary {
     protected ManagedGameLibrary(String s, Class<?> cl) {}
+    protected String missingSystemFile(Context c, String id, String format) { return null; }
     protected File root(Context c) { throw new UnsupportedOperationException(); }
     protected static java.util.Properties load(File d) { throw new UnsupportedOperationException(); }
     public abstract void installSystemFile(Context c, android.net.Uri u, String s) throws IOException;

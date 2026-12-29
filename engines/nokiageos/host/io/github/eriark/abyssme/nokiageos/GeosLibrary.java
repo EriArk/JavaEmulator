@@ -10,6 +10,7 @@ import java.nio.charset.*;
 import java.nio.file.*;
 import java.util.*;
 import java.util.zip.*;
+import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.catalog.GeosPackage;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 import ru.playsoftware.j2meloader.handheld.ManagedGameLibrary;
@@ -160,16 +161,41 @@ public final class GeosLibrary extends ManagedGameLibrary {
         return title;
     }
     @Override
+    protected String missingSystemFile(Context c, String id, String format) {
+        try {
+            return GeosDisk.needsSystem(c, saves(c, id)) ? c.getString(R.string.platform_files_nokiageos) : null;
+        } catch (IOException invalidPath) {
+            // A target ZIP cannot repair the card or its storage path. Report it at open.
+            return null;
+        }
+    }
+    @Override
     public void installSystemFile(Context c, Uri uri, String model) throws IOException {
         GeosDisk.install(c, uri);
     }
-    static File system(Context c) {
-        return new File(StoragePaths.library(c), "nokiageos/system");
+    private static File folder(File parent, String name) throws IOException {
+        File dir = new File(parent, name);
+        if (!Files.notExists(dir.toPath(), LinkOption.NOFOLLOW_LINKS)
+                && !Files.isDirectory(dir.toPath(), LinkOption.NOFOLLOW_LINKS))
+            throw new IOException("Invalid Communicator folder: " + name);
+        return dir;
     }
-    File card(Context c, String id) throws IOException {
+    private static File shelf(Context c) throws IOException {
+        return folder(StoragePaths.library(c), "nokiageos");
+    }
+    static File system(Context c) throws IOException {
+        return folder(shelf(c), "system");
+    }
+    private static String cardId(String id) throws IOException {
         if (id == null || !id.matches("[a-f0-9]{64}"))
             throw new IOException("Choose an installed game");
-        return new File(root(c), id);
+        return id;
+    }
+    static File saves(Context c, String id) throws IOException {
+        return folder(folder(shelf(c), "data"), cardId(id));
+    }
+    File card(Context c, String id) throws IOException {
+        return folder(folder(shelf(c), "packages"), cardId(id));
     }
     Properties metadata(File dir) throws IOException {
         return load(dir);

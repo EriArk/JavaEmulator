@@ -42,9 +42,13 @@ the simulator. Selected native Zodiac programs can skip the Palm ROM.
    on 15, 28, 29, 43, 52 and 53 was extended to 59, 68, 73 and 77. A
    [JVM probe](2026-12-30-resource-preflight.md) checked both ExEn variants
    and all four launchers. Swerve and EEPROM remain optional.
-3. IDs 47, 48 and the legacy route for 49 use `firmware/`. Verify local
-   backup and restore separately from the other shelves' `system/` files.
-   This inventory only identifies the directories and the call sites.
+   The [Communicator check](2026-12-30-geos-setup.md) adds 62 for both
+   backends when the game still needs a base disk.
+3. IDs 47, 48 and the legacy route for 49 use firmware directories.
+   The [private backup probe](2026-12-30-firmware-backup.md) separately
+   exercises export, preview and restore with generated files. The audit
+   compares those directories with the backup policy and locates version
+   3 handlers in source.
 
 ## Reproduce
 

@@ -43,14 +43,22 @@ class ResourceChecks(unittest.TestCase):
         self.assertEqual([i for i, name in targets.items() if name == 'pmb'], [61])
         self.assertEqual(targets[62], 'portable')
         self.assertEqual(targets[73], 'portable')
-        for i in (59, 68, 73, 77):
+        for i in (59, 62, 68, 73, 77):
             for route in self.shelves[i]['routes']:
                 self.assertEqual((route['player'], route['entry']), ('required', 'setup'))
 
     def test_shared_setup_and_backup_review(self):
         lifecycle = self.report['lifecycle']
-        self.assertEqual(lifecycle['setup'], [15, 28, 29, 43, 52, 53, 59, 68, 73, 77])
+        self.assertEqual(lifecycle['setup'], [15, 28, 29, 43, 52, 53, 59, 62, 68, 73, 77])
         self.assertEqual(set(lifecycle['firmwareDirectories']), {47, 48, 49})
+        self.assertEqual(len(lifecycle['firmwareBackup']), 5)
+
+    def test_missing_firmware_restore_policy(self):
+        src = audit.Sources()
+        path = audit.CAT / 'HandheldBackup.java'
+        src.text[path] = src.read(path).replace('"psion", "newton", "zodiac"', '"psion", "newton"')
+        with self.assertRaisesRegex(ValueError, 'Firmware backup policy'):
+            audit.lifecycle(src, self.report['shelves'])
 
     def test_release_gate_removed(self):
         matrix = audit.portable_matrix

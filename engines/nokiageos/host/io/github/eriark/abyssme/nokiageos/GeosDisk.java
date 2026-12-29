@@ -13,9 +13,43 @@ import static java.nio.file.StandardCopyOption.*;
 final class GeosDisk {
     private static final long OFFSET = 63 * 512;
     private static final long CAPACITY = 32L << 20;
+    private static final String BASE = BuildConfig.PORTABLE ? "portable.zip" : "base.img";
+    private static final String IMAGE = BuildConfig.PORTABLE ? "portable.img" : "phone.img";
     private GeosDisk() {}
+
+    private static File systemFile(Context c) throws IOException {
+        File base = new File(GeosLibrary.system(c), BASE);
+        if (!Files.notExists(base.toPath(), LinkOption.NOFOLLOW_LINKS)
+                && !Files.isRegularFile(base.toPath(), LinkOption.NOFOLLOW_LINKS))
+            throw new IOException("Invalid Communicator system path: " + BASE);
+        return base;
+    }
+
+    private static boolean hasBaseSize(File base) {
+        // The private boot template expands to exactly 32 MiB. The standalone snapshot is a ZIP.
+        return BuildConfig.PORTABLE ? base.length() > 0 : base.length() == CAPACITY;
+    }
+
+    private static boolean hasDisk(File target) {
+        // A ZIP can only supply a new disk. Never reset a save, even if it is damaged.
+        return !Files.notExists(target.toPath(), LinkOption.NOFOLLOW_LINKS);
+    }
+
+    static boolean needsSystem(Context c, File saves) throws IOException {
+        if (hasDisk(new File(saves, IMAGE)))
+            return false;
+        File base = systemFile(c);
+        return !hasBaseSize(base) || (BuildConfig.PORTABLE && !GeosPortable.hasSystem(base));
+    }
+
+    static String[] components(String fsd) {
+        return new String[] {"NET.INI", "LOADER.EXE", "SYSTEM/GEOS.GEO", "SYSTEM/FOAM.GEO",
+            "SYSTEM/FS/" + fsd, "SYSTEM/KBD/RDKBD.GEO", "SYSTEM/VIDEO/VGA.GEO"};
+    }
+
     static void install(Context context, Uri source) throws IOException {
-        File system = GeosLibrary.system(context);
+        File prior = systemFile(context);
+        File system = prior.getParentFile();
         Files.createDirectories(system.toPath());
         Path stage = Files.createTempDirectory(system.toPath(), ".install-");
         try {
@@ -70,7 +104,6 @@ final class GeosDisk {
                 }
             }
             // The 9110 target can reuse the DOS drivers from a previously installed 9000i.
-            File prior = new File(system, BuildConfig.PORTABLE ? "portable.zip" : "base.img");
             String fsd = BuildConfig.PORTABLE ? GeosPortable.fileSystem(root, prior) : "MS4.GEO";
             for (String driver :
                 new String[] {"SYSTEM/FS/" + fsd, "SYSTEM/KBD/RDKBD.GEO", "SYSTEM/VIDEO/VGA.GEO"}) {
@@ -83,9 +116,8 @@ final class GeosDisk {
                         copy(context, prior, "::/PHONE/" + driver, to.getPath());
                 }
             }
-            for (String file : new String[] {"LOADER.EXE", "SYSTEM/GEOS.GEO", "SYSTEM/FOAM.GEO",
-                     "SYSTEM/FS/" + fsd, "SYSTEM/KBD/RDKBD.GEO", "SYSTEM/VIDEO/VGA.GEO"})
-                if (!new File(phone, file).isFile() || (BuildConfig.PORTABLE && new File(phone, file).length() == 0))
+            for (String file : components(fsd))
+                if (!new File(phone, file).isFile() || new File(phone, file).length() == 0)
                     throw new IOException("Missing Nokia SDK component: " + file);
             File ini = new File(phone, "NET.INI");
             if (BuildConfig.PORTABLE && ini.length() > 1048576)
@@ -109,29 +141,39 @@ final class GeosDisk {
                 GeosPortable.install(context, root, prior);
                 return;
             }
-            File disk = stage.resolve("base.img").toFile();
+            File disk = stage.resolve(BASE).toFile();
             try (InputStream in = new GZIPInputStream(context.getAssets().open("nokiageos/boot.fdpack"))) {
                 Files.copy(in, disk.toPath());
             }
             copy(context, disk, "-s", phone.getPath(), "::/");
-            Files.move(disk.toPath(), new File(system, "base.img").toPath(), ATOMIC_MOVE, REPLACE_EXISTING);
+            if (disk.length() != CAPACITY)
+                throw new IOException("Invalid Communicator base disk size");
+            Files.move(disk.toPath(), prior.toPath(), ATOMIC_MOVE, REPLACE_EXISTING);
         } finally {
             delete(stage.toFile());
         }
     }
     static synchronized File open(Context c, File card, File saves, String title) throws IOException {
+        File target = new File(saves, IMAGE);
+        if (Files.isSymbolicLink(saves.toPath()))
+            throw new IOException("Invalid Communicator save directory");
+        if (hasDisk(target)) {
+            if (!Files.isRegularFile(target.toPath(), LinkOption.NOFOLLOW_LINKS)
+                    || (!BuildConfig.PORTABLE && target.length() != CAPACITY))
+                throw new IOException("Invalid Communicator disk. Restore this game's backup.");
+            if (BuildConfig.PORTABLE)
+                GeosFat16.externalDos(target);
+            return target;
+        }
+        File base = systemFile(c);
+        if (!hasBaseSize(base))
+            throw new IOException("Install the Nokia SDK target from the platform menu first");
         Files.createDirectories(saves.toPath());
         if (BuildConfig.PORTABLE)
-            return GeosPortable.open(c, card, saves, title);
-        File target = new File(saves, "phone.img");
-        if (target.isFile())
-            return target;
-        File base = new File(GeosLibrary.system(c), "base.img");
-        if (!base.isFile())
-            throw new IOException("Install the Nokia SDK target from the platform menu first");
+            return GeosPortable.create(c, card, target, base, title);
         Path staging = Files.createTempDirectory(saves.toPath(), ".phone-");
         try {
-            File disk = staging.resolve("phone.img").toFile();
+            File disk = staging.resolve(IMAGE).toFile();
             Files.copy(base.toPath(), disk.toPath());
             File[] dirs = new File(card, "payload").listFiles();
             if (dirs == null || dirs.length == 0)
@@ -142,7 +184,7 @@ final class GeosDisk {
             copy(c, disk, "::/PHONE/NET.INI", ini.getPath());
             if (launcher(ini, title))
                 copy(c, disk, "-o", ini.getPath(), "::/PHONE/NET.INI");
-            Files.move(disk.toPath(), target.toPath(), ATOMIC_MOVE);
+            Files.move(disk.toPath(), target.toPath());
             return target;
         } finally {
             delete(staging.toFile());

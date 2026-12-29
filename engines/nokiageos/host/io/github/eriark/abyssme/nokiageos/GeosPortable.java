@@ -22,6 +22,38 @@ final class GeosPortable {
         return false;
     }
 
+    // Look up the entries written by archive(). Never unpack a target on the Play path.
+    static boolean hasSystem(File snapshot) {
+        try (ZipFile zip = new ZipFile(snapshot)) {
+            checkSystem(zip);
+            return true;
+        } catch (IOException | IllegalArgumentException invalid) {
+            return false;
+        }
+    }
+
+    private static void checkSystem(ZipFile zip) throws IOException {
+        if (zip.size() > 16384)
+            throw new IOException("Too many Communicator system entries");
+        boolean external = false;
+        for (String name : DOS_FILES)
+            external |= zip.getEntry(name) != null;
+        if (external)
+            for (String name : DOS_FILES)
+                require(zip, name, name.equals("KERNEL.SYS") ? 256 * 1024 : CAPACITY);
+        ZipEntry os2 = zip.getEntry("PHONE/SYSTEM/FS/OS2.GEO");
+        String fsd = !external && os2 != null && os2.getSize() > 0 ? "OS2.GEO" : "MS4.GEO";
+        for (String name : GeosDisk.components(fsd))
+            require(zip, "PHONE/" + name, name.equals("NET.INI") ? 1048576 : CAPACITY);
+        require(zip, "PHONE/GEOS.INI", CAPACITY);
+    }
+
+    private static void require(ZipFile zip, String name, long limit) throws IOException {
+        ZipEntry file = zip.getEntry(name);
+        if (file == null || file.isDirectory() || file.getSize() <= 0 || file.getSize() > limit)
+            throw new IOException("Missing or invalid Communicator component: " + name);
+    }
+
     static String fileSystem(File root, File prior) throws IOException {
         if (new File(root, "KERNEL.SYS").isFile())
             return "MS4.GEO";
@@ -82,6 +114,9 @@ final class GeosPortable {
             zip.setLevel(0);
             archive(root, "", zip);
         }
+        try (ZipFile zip = new ZipFile(updated.toFile())) {
+            checkSystem(zip);
+        }
         Files.move(updated, snapshot.toPath(), ATOMIC_MOVE, REPLACE_EXISTING);
     }
 
@@ -107,8 +142,7 @@ final class GeosPortable {
     private static void restore(File snapshot, File root) throws IOException {
         long remaining = CAPACITY;
         try (ZipFile zip = new ZipFile(snapshot)) {
-            if (zip.size() > 16384)
-                throw new IOException("Too many Communicator system entries");
+            checkSystem(zip);
             for (Enumeration<? extends ZipEntry> all = zip.entries(); all.hasMoreElements();) {
                 ZipEntry entry = all.nextElement();
                 String name = GeosLibrary.path(entry.getName());
@@ -145,18 +179,8 @@ final class GeosPortable {
         }
     }
 
-    static File open(Context c, File card, File saves, String title) throws IOException {
-        File target = new File(saves, "portable.img");
-        if (Files.exists(target.toPath(), LinkOption.NOFOLLOW_LINKS)) {
-            if (Files.isSymbolicLink(target.toPath()) || !target.isFile())
-                throw new IOException("Invalid Communicator disk path");
-            GeosFat16.externalDos(target);
-            return target;
-        }
-        File snapshot = new File(GeosLibrary.system(c), "portable.zip");
-        if (!snapshot.isFile())
-            throw new IOException("Install the Nokia SDK target for the standalone core first");
-        File stage = Files.createTempDirectory(saves.toPath(), ".portable-").toFile();
+    static File create(Context c, File card, File target, File snapshot, String title) throws IOException {
+        File stage = Files.createTempDirectory(target.getParentFile().toPath(), ".portable-").toFile();
         try {
             File root = new File(stage, "disk");
             restore(snapshot, root);
@@ -165,9 +189,9 @@ final class GeosPortable {
             File ini = new File(phone, "NET.INI");
             if (ini.length() > 1048576 || !GeosDisk.launcher(ini, title))
                 throw new IOException("Invalid Communicator launcher");
-            File image = new File(stage, "portable.img");
+            File image = new File(stage, target.getName());
             GeosFat16.create(root, image, prepareDos(c, root));
-            Files.move(image.toPath(), target.toPath(), ATOMIC_MOVE);
+            Files.move(image.toPath(), target.toPath());
             return target;
         } finally {
             GeosDisk.delete(stage);

@@ -177,7 +177,20 @@ def lifecycle(src, records):
                 match = re.search(r'"(\w+/firmware)(?:/|")', line)
                 if match:
                     firmware[shelf['id']] = dict(root=match[1], source=src.locate(path, match[1]))
-    return dict(backup=shared, firmwareDirectories=firmware,
+    policy = cat.match(r'FIRMWARE_ENGINES = Collections\.unmodifiableList\(Arrays\.asList\(([^)]+)\)\)',
+                       src.read(backup), 'Backup firmware policy')
+    installed = {f['root'].split('/')[0] for f in firmware.values()}
+    if set(re.findall(r'"(\w+)"', policy)) != installed:
+        raise ValueError('Firmware backup policy differs from the installed image directories')
+    archive = CAT / 'LibraryArchive.java'
+    handlers = [
+        src.locate(archive, 'packFirmware(root, handhelds'),
+        src.locate(archive, 'manifest.addProperty("version", 3)'),
+        src.locate(archive, 'HandheldBackup.validateFirmware('),
+        src.locate(backup, 'restoreFirmware(destination, cancelled)'),
+        src.locate(backup, 'stage.restoreSelection('),
+    ]
+    return dict(backup=shared, firmwareDirectories=firmware, firmwareBackup=handlers,
                 setup=[s['id'] for s in records if s['routes'][0]['entry'] == 'setup'])
 
 
@@ -390,7 +403,7 @@ def display(report, selected):
         group = [s['id'] for s in report['shelves'] if any(r['selection'] == kind for r in s['routes'])]
         print(kind, len(group), 'IDs', *group)
     print('Shared missingSystemFile IDs', *report['lifecycle']['setup'])
-    print('Review firmware/ vs system/ backup for IDs', *report['lifecycle']['firmwareDirectories'])
+    print('Separate firmware backup handlers for IDs', *report['lifecycle']['firmwareDirectories'])
     print('Source fingerprint', report['fingerprint'])
     for shelf in report['shelves']:
         if selected is None or (selected and shelf['id'] not in selected):

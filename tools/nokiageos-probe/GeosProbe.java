@@ -11,7 +11,7 @@ import java.util.zip.*;
 public final class GeosProbe {
     private static final Context context = new Context();
     private static final GeosLibrary library = new GeosLibrary();
-    private static final File system = GeosLibrary.system(context);
+    private static final File system = new File("library/nokiageos/system");
     private static final File snapshot = new File(system, "portable.zip");
     private static final File card = new File("installed");
     private static final File saves = new File("data/first");
@@ -102,6 +102,19 @@ public final class GeosProbe {
 
     interface Attempt { void run() throws IOException; }
 
+    private static void legacyImage(File image) throws IOException {
+        try (RandomAccessFile file = new RandomAccessFile(image, "rw")) {
+            file.setLength(32L << 20);
+            file.writeUTF("legacy");
+        }
+    }
+
+    private static void checkLegacyImage(File image) throws IOException {
+        try (RandomAccessFile file = new RandomAccessFile(image, "r")) {
+            assert file.length() == (32L << 20) && file.readUTF().equals("legacy");
+        }
+    }
+
     private static void rejects(Attempt attempt) throws IOException {
         try {
             attempt.run();
@@ -150,7 +163,7 @@ public final class GeosProbe {
         if (args[0].equals("reopen")) {
             assert game(new File("reimport"), "installer.zip").equals(Files.readString(Paths.get("id")));
             assert GeosDisk.open(context, card, saves, TITLE).getName().equals("portable.img");
-            assert Files.readString(new File(saves, "phone.img").toPath()).equals("legacy");
+            checkLegacyImage(new File(saves, "phone.img"));
             System.out.println("Cold reopen after reimport with no installed base passed");
             return;
         }
@@ -161,8 +174,8 @@ public final class GeosProbe {
         }
         Files.createDirectories(system.toPath());
         Files.createDirectories(saves.toPath());
-        Files.writeString(new File(system, "base.img").toPath(), "legacy");
-        Files.writeString(new File(saves, "phone.img").toPath(), "legacy");
+        legacyImage(new File(system, "base.img"));
+        legacyImage(new File(saves, "phone.img"));
         Files.writeString(Paths.get("id"), game(card, "installer.zip"));
         game(new File("standalone"), "one.geo");
         game(new File("single"), "one.zip");
@@ -198,8 +211,8 @@ public final class GeosProbe {
         Files.writeString(bad, "truncated");
         rejects(() -> GeosDisk.open(context, card, damaged, TITLE));
         assert Files.readString(bad).equals("truncated");
-        assert Files.readString(new File(system, "base.img").toPath()).equals("legacy");
-        assert Files.readString(new File(saves, "phone.img").toPath()).equals("legacy");
+        checkLegacyImage(new File(system, "base.img"));
+        checkLegacyImage(new File(saves, "phone.img"));
         Files.move(snapshot.toPath(), Paths.get("saved-system.zip"));
         System.out.println("Synthetic system, driver reuse, packages, FAT creation and runner protocol passed");
     }

@@ -55,7 +55,7 @@ ids	route	player	entry	evidence	scope
 59	base	required	setup	GnexLibrary#ROM_HASH.equals|GnexActivity#GnexLibrary.ROM	Kingston ROM and optional Swerve module have separate import hashes. Confirm individual 3D titles.
 60	base	none	-	BlackBerryActivity#BlackBerryLibrary.runtime(|engines/blackberry/bridge/build.gradle#Pillow==	Build stages the Python interpreter and Pillow. Import COD siblings together.
 61	base	image	image	PmbLibrary#SiemensFlash.model(|PmbImages#.cfi-otp0	The fullflash is the card. Include matching sidecars as needed. Private boot and DSP tables need provenance review.
-62	base	required	shelf	GeosDisk#base.img|GeosLibrary#GeosDisk.install(	SDK target plus DOS drivers. Replacing the base leaves existing writable phone disks separate.
+62	base	required	setup	GeosDisk#base.img|GeosLibrary#GeosDisk.install(|GeosDisk#needsSystem(	SDK target plus DOS drivers. Replacing the base leaves existing writable phone disks separate.
 63,64	base	none	-	GuestBoot#gp2x/phones.img	Guest kernel and library overlays staged by the builder. Check ABI and shared object sources.
 65	base	none	-	SailfishLibrary#GP2X_PROBE	Web route only without the guest.
 65	tester	none	-	GuestBoot#gp2x/sailfish-qt.img	Native terminal and Qt require staged Linux images. Qt needs its own overlay.
