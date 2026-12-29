@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Preserve Linux phone game saves across player changes (2026-12-30)
+
+**Local source and host checks.** [Transfer coverage](checks/2026-12-30-phone-saves.md) includes Maemo, MeeGo, MotoEZX and MotoMAGX. Standalone players import supported in-game files once and retain the old virtual card. Restore keeps conflicting histories separate. Four authorized packages reopened through JNI after an extracted backup restore with generated card data. Passed 69 reader, 11 backup and 39 exit checks. QEMU checkpoints require the original engine. Real cards, Android backup and an installed upgrade are unverified.
+
 ## PicoSystem colour output for two homebrew games (2026-12-30)
 
 **Unreleased local source.** The [PicoSystem checks](checks/2026-12-30-picosystem-compatibility.md) cover the RGB444 FIFO and frame handoff fixes. Linux runs of InkTide and OrbitStop produced 18 and 40 frames, with moves, scoring and restarts. Two InkTide captures matched the reference pixels. Sound and flash checks used diagnostics. Four earlier games, APK and device testing remain separate.

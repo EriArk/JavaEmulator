@@ -37,7 +37,11 @@ Select `-PnokiaCore=portable` and/or `-PmotoCore=portable`. The shared host
 retains the shelf IDs, control profiles, library cards and data directories.
 Each switch selects its own Java adapter, native library, notices and
 device artwork. The standalone route never starts a private Linux guest.
-A previously used virtual disk blocks startup to protect its contents.
+The [phone importer](../../docs/checks/2026-12-30-phone-saves.md) can
+transfer supported in-game files from the original virtual disk. Keep
+`sd.qcow2`, `phone.legacy` and the standalone files together in backups.
+Changes to the original disk or conflicting saves stop startup. QEMU
+checkpoints still need the original engine.
 
 After preparing the GamePark sources, build the chosen players offline.
 

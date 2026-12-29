@@ -188,6 +188,13 @@ final class Gp2xLegacyExt4 {
         return offsets;
     }
 
+    // Nokia's mounted home and setup marker share the root. The phone
+    // importer checks every regular file before converting a single path.
+    Map<String, byte[]> phoneFiles() throws IOException {
+        directory(2, 2, "", "", 0);
+        return files;
+    }
+
     Map<String, byte[]> saves(String entry) throws IOException {
         String base = "upper/" + entry.substring(0, entry.lastIndexOf('/') + 1);
         directory(2, 2, "", base, 0);

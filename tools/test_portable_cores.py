@@ -476,7 +476,7 @@ class PortablePackaging(unittest.TestCase):
             package = {**files, **self.gamepark_resources(phones), **debug_classes(phones)}
             self.merged(package)
             cores.check_apk(self.app, files, False)
-            for name in (*self.gamepark_resources(cores.PHONES), 'assets/gph.legacy', 'assets/payload.zip',
+            for name in (*self.gamepark_resources(cores.PHONES), 'assets/gph.legacy', 'assets/phone.legacy', 'assets/payload.zip',
                          'assets/slot.motostate', 'assets/game.mot', 'assets/moto.files',
                          'assets/motoezx.img', 'assets/phone-kernel', 'assets/maemo/loader', 'assets/demo.MPKG',
                          'assets/guest.deb', 'assets/handset.pep', 'assets/game.MGX', 'assets/gp2x/phones.img'):

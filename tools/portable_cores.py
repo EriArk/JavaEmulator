@@ -479,7 +479,7 @@ def check_gamepark_resources(archive, selected):
         if (path.startswith(('assets/gp2x/', 'assets/maemo/', 'assets/meego/',
                              'assets/motoezx/', 'assets/motomagx/')) or
                 leaf.startswith(('libgp2x_', 'libqemu')) or
-                leaf in {'gph.legacy', 'payload.zip', 'moto.files', 'motoezx-kernel', 'phone-kernel',
+                leaf in {'gph.legacy', 'phone.legacy', 'payload.zip', 'moto.files', 'motoezx-kernel', 'phone-kernel',
                          'motoezx.img', 'motomagx.img', 'sailfish.img'} or
                 leaf.endswith(('.deb', '.mpkg', '.pep', '.mgx', '.motostate', '.mot')) or
                 leaf in {'card.pkg', 'gph.files', 'board.dtb', 'kernel', 'phones.img', 'boot.img'} or

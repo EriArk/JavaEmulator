@@ -94,4 +94,5 @@ JAVA
 mkdir -p "$classes"
 javac --release 11 -classpath "$MOTO_JARS/*" -d "$classes" "$stubs"/*.java \
     "$catalog"/Moto{Ezx,Magx}Package.java "$host"/Moto{Ezx,Magx}Library.java \
+    "$host"/Gp2x{LegacyCard,LegacyExt4,PhoneSaves,PhoneProgram}.java \
     "$host"/{Gp2xPlayer,Gp2xPhones,LinuxPhoneKeys}.java "$root"/engines/gp2x/motorola-portable/java/*.java "$here"/*.java

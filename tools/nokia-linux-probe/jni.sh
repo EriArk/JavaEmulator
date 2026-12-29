@@ -26,7 +26,7 @@ cold_job c++ -shared -Wl,--gc-sections,-z,defs,--version-script="$mobile/exports
 pkg=io/github/eriark/abyssme/gp2x
 cold_job javac --release 11 -cp "$classpath" -d "$out/java" \
     app/src/main/java/ru/playsoftware/j2meloader/catalog/LinuxPhoneDeb.java \
-    "engines/gp2x/host/$pkg"/Gp2x{Player,Phones}.java "$mobile/java/$pkg/NokiaPlayer.java" "$probe/PlayerProbe.java"
+    "engines/gp2x/host/$pkg"/Gp2x{Player,Phones,LegacyCard,LegacyExt4,PhoneProgram,PhoneSaves}.java "$mobile/java/$pkg/NokiaPlayer.java" "$probe/PlayerProbe.java"
 work=$(mktemp -d "$out/tmp/probe-XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 cold_job python3 -B "$probe/fixture.py" "$work"

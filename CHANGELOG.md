@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Preserve Linux phone game saves across player changes
+
+Added [one-time file transfer and protected restore](docs/checks/2026-12-30-phone-saves.md) for the four standalone Linux phone players. Conflicting cards stop launch and missing QEMU checkpoints explain the limitation. The original disk stays intact. Host checks used generated progress and four local packages.
+
 ## 2026-12-30 — PicoSystem colour output for two homebrew games
 
 Fixed a stalled RGB444 transfer and kept incomplete PicoSystem frames off screen. [Two local MIT game checks](docs/checks/2026-12-30-picosystem-compatibility.md) verified moves, scoring and restarts on Linux. No device or release check.

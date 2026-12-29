@@ -5,7 +5,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.LinkOption;
 import java.util.Properties;
 import java.util.function.Consumer;
 
@@ -13,6 +12,7 @@ import ru.playsoftware.j2meloader.catalog.LinuxPhoneDeb;
 
 /** Optional player for existing LinuxPhoneLibrary cards. */
 final class NokiaPlayer extends Gp2xPlayer {
+    private final boolean imported;
     private volatile boolean closed;
 
     NokiaPlayer(File card, Properties meta, File saves) throws IOException {
@@ -22,13 +22,12 @@ final class NokiaPlayer extends Gp2xPlayer {
             case "meego": model = LinuxPhoneDeb.HARMATTAN; break;
             default: throw new IOException("Choose the Maemo or MeeGo shelf");
         }
-        if (!Files.notExists(new File(saves, "sd.qcow2").toPath(), LinkOption.NOFOLLOW_LINKS))
-            throw new IOException("This game has a virtual disk. Open it in the original Linux build to keep your progress.");
-        File dir = new File(saves, "nokia-arm-v1");
-        Files.createDirectories(dir.toPath());
         byte[] args = meta.getProperty("entry", "").getBytes(StandardCharsets.UTF_8);
         if (args.length == 0 || args.length > 4096)
             throw new IOException("Invalid Nokia application launcher");
+        imported = Gp2xPhoneSaves.prepareNokia(saves, card, meta);
+        File dir = new File(saves, "nokia-arm-v1");
+        Files.createDirectories(dir.toPath());
         byte[] launch = new byte[args.length + 1];
         launch[0] = (byte) model;
         System.arraycopy(args, 0, launch, 1, args.length);
@@ -69,6 +68,7 @@ final class NokiaPlayer extends Gp2xPlayer {
                 success = NokiaCore.checkpoint(save);
             }
             result.accept(success ? null : save ? "Could not save the game state" :
+                    imported ? "No standalone state found. Open QEMU checkpoints in the original phone build." :
                     "No compatible state was found for this game");
         }, "Nokia checkpoint").start();
     }

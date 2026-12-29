@@ -95,7 +95,7 @@ final class PlayerProbe {
             start(card, meta, saves).close();
             throw new AssertionError("Expected the original disk guard");
         } catch (IOException e) {
-            require(e.getMessage().contains("virtual disk"), "Wrong refusal " + e);
+            require(e.getMessage().contains("virtual SD"), "Wrong refusal " + e);
         }
         require(Files.readString(legacy).equals("test sentinel"), "Legacy path changed");
         System.out.println("Passed package import, JNI, pause, resume, restore and disk guard for " + id);

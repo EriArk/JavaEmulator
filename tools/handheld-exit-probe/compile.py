@@ -163,6 +163,10 @@ for name in ["Gp2xProgram", "MotoProgram"]:
     }
 """)
 stub(ENGINE + ".gp2x.Gp2xLegacySaves", "static boolean prepare(Object... args){return false;}")
+stub(ENGINE + ".gp2x.Gp2xPhoneSaves", """
+    static boolean prepareNokia(Object... args) {return false;}
+    static boolean prepareMotorola(Object... args) {return false;}
+""")
 for name in ["gp2x.Gp2xCore", "gp2x.NokiaCore", "moto.MotoCore"]:
     stub(ENGINE + "." + name, "", "extends " + ENGINE + ".gp2x.TestCore")
 source, delimiter, _ = NOKIA.read_text().partition("final class NokiaCore {")

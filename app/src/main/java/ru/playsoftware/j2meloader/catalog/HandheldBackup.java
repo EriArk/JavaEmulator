@@ -51,6 +51,8 @@ final class HandheldBackup {
         catch (FileAlreadyExistsException ignored) { }
     }
     static void merge(File source, File target, AtomicBoolean cancelled) throws IOException {
+        if (Files.isSymbolicLink(source.toPath()) || Files.isSymbolicLink(target.toPath()))
+            throw new IOException("Linked backup or restore path: " + source.getName());
         if (!source.exists()) return;
         if (cancelled.get() || Thread.currentThread().isInterrupted()) throw new CancellationException();
         if (!target.getCanonicalFile().equals(target.getAbsoluteFile().toPath().normalize().toFile()))
@@ -100,63 +102,104 @@ final class HandheldBackup {
             }
         }
         File saves = new File(root, data()), local = new File(destination, data());
-        if (engine.equals("gp2x") || engine.equals("wiz") || engine.equals("caanoo")) {
-            restoreGamePark(saves, local, cancelled);
-        } else {
-            merge(saves, local, cancelled);
+        switch (engine) {
+            case "gp2x": case "wiz": case "caanoo":
+                LinuxSaves.GAMEPARK.restore(saves, local, cancelled);
+                break;
+            case "maemo": case "meego":
+                LinuxSaves.NOKIA.restore(saves, local, cancelled);
+                break;
+            case "motoezx": case "motomagx":
+                LinuxSaves.MOTOROLA.restore(saves, local, cancelled);
+                break;
+            default:
+                merge(saves, local, cancelled);
         }
         restoreCard(new File(root, card()), new File(destination, card()), cancelled);
     }
 
-    private static final List<String> GAMEPARK_SAVES = Arrays.asList(
-            "sd.qcow2", "sd.new", "gph.files", "slot.gphstate", "gph.legacy");
+    // The original disk, transfer record and portable files form one save history.
+    // Never fill a hole with a different history, even inside the Nokia subdirectory.
+    private enum LinuxSaves {
+        GAMEPARK("gph.legacy", "gph.files", "slot.gphstate"),
+        NOKIA("phone.legacy", "nokia-arm-v1/gph.files", "nokia-arm-v1/slot.gphstate"),
+        MOTOROLA("phone.legacy", "moto.files", "slot.motostate");
 
-    // The import receipt binds an SD image to a particular history of standalone saves.
-    // Filling missing files from another history can make a working installation refuse to open.
-    private static void restoreGamePark(File source, File target, AtomicBoolean cancelled) throws IOException {
-        if (!source.exists()) return;
-        if (!source.isDirectory() || !target.getCanonicalFile().equals(target))
-            throw new IOException("Invalid GamePark save directory");
-        if (cancelled.get() || Thread.currentThread().isInterrupted()) throw new CancellationException();
-        File sd = new File(source, "sd.qcow2"), receipt = new File(source, "gph.legacy");
-        File progress = new File(source, "gph.files"), slot = new File(source, "slot.gphstate");
-        for (String name : GAMEPARK_SAVES) {
-            File file = new File(source, name);
-            if (Files.isSymbolicLink(file.toPath()) || file.exists() && !file.isFile())
-                throw new IOException("Invalid GamePark save in backup");
+        final String receipt, progress, slot;
+        final List<String> members;
+
+        LinuxSaves(String receipt, String progress, String slot) {
+            this.receipt = receipt;
+            this.progress = progress;
+            this.slot = slot;
+            this.members = Arrays.asList("sd.qcow2", "sd.new", progress, slot, receipt);
         }
-        if (new File(source, "sd.new").exists()
-                || receipt.exists() != (sd.exists() && (progress.exists() || slot.exists()))
-                || receipt.exists() && (!progress.exists() || receipt.length() != 32
-                || !SourceIdentity.hex(Files.readAllBytes(receipt.toPath())).equals(SourceIdentity.sha256(sd))))
-            throw new IOException("Incomplete or mismatched GamePark card and saves in backup");
-        if (!target.exists()) {
-            restoreCard(source, target, cancelled);
-            return;
-        }
-        File[] files = source.listFiles();
-        if (files == null || !target.isDirectory()) throw new IOException("Cannot read GamePark saves");
-        boolean add = false;
-        for (File file : files) {
-            if (GAMEPARK_SAVES.contains(file.getName()) && !new File(target, file.getName()).exists())
-                add = true;
-        }
-        if (add) {
-            for (String name : GAMEPARK_SAVES) {
-                if (cancelled.get() || Thread.currentThread().isInterrupted()) throw new CancellationException();
-                File current = new File(target, name), incoming = new File(source, name);
-                if (Files.isSymbolicLink(current.toPath())) throw new IOException("Linked GamePark save");
-                if (!current.exists()) continue;
-                if (!incoming.isFile() || !current.isFile() || current.length() != incoming.length()
-                        || !SourceIdentity.sha256(current).equals(SourceIdentity.sha256(incoming))) {
-                    add = false;
-                    break;
-                }
+
+        private void checkPaths(File folder) throws IOException {
+            if (Files.isSymbolicLink(folder.toPath()) || !folder.isDirectory())
+                throw new IOException("Invalid save directory for " + folder.getName());
+            if (this == NOKIA) {
+                File nested = new File(folder, "nokia-arm-v1");
+                if (Files.isSymbolicLink(nested.toPath()) || nested.exists() && !nested.isDirectory())
+                    throw new IOException("Invalid Nokia save directory");
+            }
+            for (String name : members) {
+                File file = new File(folder, name);
+                if (Files.isSymbolicLink(file.toPath()) || file.exists() && !file.isFile())
+                    throw new IOException("Invalid save file " + name);
             }
         }
-        for (File file : files) {
-            if (add || !GAMEPARK_SAVES.contains(file.getName()))
-                merge(file, new File(target, file.getName()), cancelled);
+
+        private void restore(File source, File target, AtomicBoolean cancelled) throws IOException {
+            if (Files.notExists(source.toPath(), LinkOption.NOFOLLOW_LINKS)) return;
+            if (Files.isSymbolicLink(target.toPath()) || !target.getCanonicalFile().equals(target))
+                throw new IOException("Invalid save destination");
+            if (cancelled.get() || Thread.currentThread().isInterrupted()) throw new CancellationException();
+            checkPaths(source);
+            File sd = new File(source, "sd.qcow2"), record = new File(source, receipt);
+            boolean files = new File(source, progress).isFile(), state = new File(source, slot).isFile();
+            if (new File(source, "sd.new").exists()
+                    || record.exists() != (sd.exists() && (files || state))
+                    || record.exists() && (!files || record.length() != 32
+                    || !SourceIdentity.hex(Files.readAllBytes(record.toPath())).equals(SourceIdentity.sha256(sd))))
+                throw new IOException("Incomplete or mismatched virtual SD card and saves in backup");
+            if (!target.exists()) {
+                restoreCard(source, target, cancelled);
+                return;
+            }
+            checkPaths(target);
+            boolean add = false;
+            for (String name : members) {
+                if (new File(source, name).isFile() && !new File(target, name).exists()) add = true;
+            }
+            if (add) {
+                for (String name : members) {
+                    if (cancelled.get() || Thread.currentThread().isInterrupted()) throw new CancellationException();
+                    File current = new File(target, name), incoming = new File(source, name);
+                    if (!current.exists()) continue;
+                    if (!incoming.isFile() || current.length() != incoming.length()
+                            || !SourceIdentity.sha256(current).equals(SourceIdentity.sha256(incoming))) {
+                        add = false;
+                        break;
+                    }
+                }
+            }
+            File[] children = source.listFiles();
+            if (children == null) throw new IOException("Cannot read handheld saves");
+            // An unrelated file alongside a transferred card prevents a safe launch.
+            if (this == GAMEPARK || !(new File(target, "sd.qcow2").exists()
+                    || new File(target, receipt).exists() || add && sd.exists())) {
+                for (File file : children) {
+                    String name = file.getName();
+                    if (members.contains(name) || this == NOKIA && name.equals("nokia-arm-v1")) continue;
+                    merge(file, new File(target, name), cancelled);
+                }
+            }
+            if (add) {
+                // Publish the receipt last. An interrupted transfer stays detectable on restart.
+                for (String name : members)
+                    merge(new File(source, name), new File(target, name), cancelled);
+            }
         }
     }
 

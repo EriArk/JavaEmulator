@@ -5,22 +5,21 @@ import io.github.eriark.abyssme.moto.MotoCore;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.LinkOption;
 import java.util.Properties;
 import java.util.function.Consumer;
 
 /** Adapter for the existing phone activity and LinuxPhoneKeys input packets. */
 final class MotoPortable extends Gp2xPlayer {
     private final boolean stylus;
+    private final boolean imported;
     private volatile boolean closed;
 
     MotoPortable(File cache, File payload, Properties meta, File saves) throws IOException {
         stylus = "motoezx".equals(meta.getProperty("machine"));
         Files.createDirectories(saves.toPath());
-        if (!Files.notExists(saves.toPath().resolve("sd.qcow2"), LinkOption.NOFOLLOW_LINKS))
-            throw new IOException("This game uses a virtual SD card. Use its original Motorola build to keep your progress.");
         File image = MotoProgram.create(payload,meta,cache);
         try {
+            imported = Gp2xPhoneSaves.prepareMotorola(saves, payload, meta, image);
             if (!MotoCore.start(image.getPath(),saves.getPath())) {
                 String message = MotoCore.error();
                 throw new IOException(message == null ? "Cannot start Motorola program" : message);
@@ -61,6 +60,7 @@ final class MotoPortable extends Gp2xPlayer {
                 success = MotoCore.checkpoint(save);
             }
             result.accept(success ? null : save ? "Could not save the game state" :
+                    imported ? "No standalone state found. Open QEMU checkpoints in the original phone build." :
                     "No compatible state was found for this game");
         },"Motorola checkpoint").start();
     }
