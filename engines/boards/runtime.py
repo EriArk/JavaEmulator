@@ -26,7 +26,7 @@ COMMON = ROOT / 'app/src/main/assets/boards/common'
 SESSION = ROOT / 'engines/webgames/assets/webgames/session.js'
 PAYLOADS = {
     'esp': 'db2b057f2c945073c932b586afa17931d1646cf5fa581095708731f2221f3e44',
-    'pico': 'fdcb1bc16fe7a6068100375472e300ad34247b9bacf55962f6440cbea17e8cbe',
+    'pico': '26ac3b86385c0a150bd58eb855c3862965226d1b7950f1433382c978d3b99d3f',
 }
 REQUIRED = {'core.js', 'core.wasm', 'LICENSE.txt', 'emscripten.txt', 'NOTICE.txt'}
 

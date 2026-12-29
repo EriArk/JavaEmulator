@@ -11,6 +11,13 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-29 — Thumby Color and ESPboy input and restart checks
+
+- Kept short inputs and pending writes across board worker startup and pause.
+  Fixed RP2350 floating-point context switching. The Linux Color fixture
+  now saves and restores its score. [Checks](docs/checks/2026-12-29-board-execution.md)
+  cover ESPboy and Thumby Color at host level only. No published APK changed.
+
 ## 2026-12-29 — Standalone Sharp Zaurus and LeapFrog Didj
 
 **Local, unreleased.** The Zaurus test build can prepare its interpreter from source. The Didj option replaces Unicorn with the shared ARM interpreter. The isolated server recipe checks both runners, notices and input files. [Linux checks and limits](docs/checks/2026-12-29-linux-portable.md).

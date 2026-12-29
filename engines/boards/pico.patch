@@ -11,6 +11,91 @@
      core1_bootrom.launch_count = 0;
 
      /* Initialize dispatch table if needed */
+@@ -1746,6 +1746,24 @@
+ /* ========================================================================
+  * Dual-Core CPU Execution (Zero-Copy Context Switch)
+  * ======================================================================== */
++
++/* A dual-core step may bind for just one instruction. The guest register
++ * file must survive unbind independently of the caller's saved state. */
++static void save_coprocessor(cpu_coprocessor_t *ctx) {
++    memcpy(ctx->vfp_s, cpu.vfp_s, sizeof(ctx->vfp_s));
++    ctx->vfp_fpscr = cpu.vfp_fpscr;
++    ctx->mve_vpr = cpu.mve_vpr;
++    ctx->dcp_x = cpu.dcp_x; ctx->dcp_y = cpu.dcp_y; ctx->dcp_ef = cpu.dcp_ef;
++    ctx->dcp_from_int = cpu.dcp_from_int; ctx->dcp_rmode = cpu.dcp_rmode;
++}
++
++static void load_coprocessor(const cpu_coprocessor_t *ctx) {
++    memcpy(cpu.vfp_s, ctx->vfp_s, sizeof(cpu.vfp_s));
++    cpu.vfp_fpscr = ctx->vfp_fpscr;
++    cpu.mve_vpr = ctx->mve_vpr;
++    cpu.dcp_x = ctx->dcp_x; cpu.dcp_y = ctx->dcp_y; cpu.dcp_ef = ctx->dcp_ef;
++    cpu.dcp_from_int = ctx->dcp_from_int; cpu.dcp_rmode = ctx->dcp_rmode;
++}
+
+ /*
+  * Bind a specific core's register state into the single-core engine.
+@@ -1774,11 +1792,8 @@
+     ctx->it_pos = cpu.it_pos;
+     ctx->it_len = cpu.it_len;
+     ctx->active_core = get_active_core();
+-    memcpy(ctx->vfp_s, cpu.vfp_s, sizeof(ctx->vfp_s));
+-    ctx->vfp_fpscr = cpu.vfp_fpscr;
+-    ctx->mve_vpr = cpu.mve_vpr;
+-    ctx->dcp_x = cpu.dcp_x; ctx->dcp_y = cpu.dcp_y; ctx->dcp_ef = cpu.dcp_ef;
+-    ctx->dcp_from_int = cpu.dcp_from_int; ctx->dcp_rmode = cpu.dcp_rmode;
++    save_coprocessor(&ctx->coprocessor);
++    load_coprocessor(&cores[core_id].coprocessor);
+
+     memcpy(cpu.r, cores[core_id].r, sizeof(cpu.r));
+     cpu.xpsr          = cores[core_id].xpsr;
+@@ -1840,11 +1855,8 @@
+     cpu.it_mask = ctx->it_mask;
+     cpu.it_pos = ctx->it_pos;
+     cpu.it_len = ctx->it_len;
+-    memcpy(cpu.vfp_s, ctx->vfp_s, sizeof(cpu.vfp_s));
+-    cpu.vfp_fpscr = ctx->vfp_fpscr;
+-    cpu.mve_vpr = ctx->mve_vpr;
+-    cpu.dcp_x = ctx->dcp_x; cpu.dcp_y = ctx->dcp_y; cpu.dcp_ef = ctx->dcp_ef;
+-    cpu.dcp_from_int = ctx->dcp_from_int; cpu.dcp_rmode = ctx->dcp_rmode;
++    save_coprocessor(&cores[core_id].coprocessor);
++    load_coprocessor(&ctx->coprocessor);
+
+     if (membus_rp2350_mode && rp2350_sram_ptr) {
+         mem_set_ram_ptr(rp2350_sram_ptr, 0x20000000, 520 * 1024);
+@@ -1878,6 +1890,7 @@
+     uint32_t saved_vpr = cpu.mve_vpr;
+     uint64_t saved_dx = cpu.dcp_x, saved_dy = cpu.dcp_y, saved_def = cpu.dcp_ef;
+     uint8_t saved_dfi = cpu.dcp_from_int, saved_drm = cpu.dcp_rmode;
++    load_coprocessor(&cores[core_id].coprocessor);
+     uint32_t saved_it = (uint32_t)cpu.it_base | ((uint32_t)cpu.it_mask << 4) |
+                         ((uint32_t)cpu.it_pos << 8) | ((uint32_t)cpu.it_len << 12);
+
+@@ -1932,6 +1945,7 @@
+     cpu.primask = saved_primask;
+     cpu.faultmask = saved_faultmask;
+     cpu.control = saved_control;
++    save_coprocessor(&cores[core_id].coprocessor);
+     memcpy(cpu.vfp_s, saved_vfp_s, sizeof(cpu.vfp_s));
+     cpu.vfp_fpscr = saved_fpscr;
+     cpu.mve_vpr = saved_vpr;
+@@ -2102,6 +2116,7 @@
+     set_active_core(core_id);
+
+     memset(c->r, 0, sizeof(c->r));
++    memset(&c->coprocessor, 0, sizeof(c->coprocessor));
+     c->xpsr = 0x01000000;
+     c->step_count = 0;
+     c->is_halted = (core_id == CORE1) ? 1 : 0;
+@@ -2303,6 +2318,7 @@
+
+     if (core1_bootrom.launch_count == 6) {
+         memset(cores[CORE1].r, 0, sizeof(cores[CORE1].r));
++        memset(&cores[CORE1].coprocessor, 0, sizeof(cores[CORE1].coprocessor));
+         cores[CORE1].vtor = core1_bootrom.launch_words[3];
+         cores[CORE1].r[13] = core1_bootrom.launch_words[4];
+         cores[CORE1].r[15] = core1_bootrom.launch_words[5] & ~1u;
 --- a/src/spi.c
 +++ b/src/spi.c
 @@ -209,7 +209,14 @@
@@ -39,6 +124,44 @@
  #define RAM_BASE        0x20000000
  #define RAM_SIZE        (264 * 1024)         /* 264 KB on-chip SRAM */
  #define RAM_TOP         (RAM_BASE + RAM_SIZE)
+@@ -180,6 +180,15 @@
+  * ======================================================================== */
+
+ typedef struct {
++    uint32_t vfp_s[32];
++    uint32_t vfp_fpscr;
++    uint32_t mve_vpr;
++    uint64_t dcp_x, dcp_y, dcp_ef;
++    uint8_t dcp_from_int;
++    uint8_t dcp_rmode;
++} cpu_coprocessor_t;
++
++typedef struct {
+     /* Per-core private RAM (flash is shared via cpu.flash) */
+     uint8_t ram[CORE_RAM_SIZE];     /* Per-core private RAM */
+     uint32_t r[16];                 /* R0-R15 */
+@@ -213,6 +222,7 @@
+     uint32_t exception_sp;          /* Saved SP for exception handling */
+     int in_handler_mode;            /* True if currently in ISR */
+
++    cpu_coprocessor_t coprocessor;
+ } cpu_state_dual_t;
+
+ extern cpu_state_dual_t cores[NUM_CORES];
+@@ -365,12 +375,7 @@
+     uint8_t it_pos;
+     uint8_t it_len;
+     int active_core;
+-    uint32_t vfp_s[32];
+-    uint32_t vfp_fpscr;
+-    uint32_t mve_vpr;
+-    uint64_t dcp_x, dcp_y, dcp_ef;
+-    uint8_t dcp_from_int;
+-    uint8_t dcp_rmode;
++    cpu_coprocessor_t coprocessor;
+ } cpu_bind_context_t;
+
+ /* Initialization */
 --- a/src/membus.c
 +++ b/src/membus.c
 @@ -1046,7 +1046,20 @@

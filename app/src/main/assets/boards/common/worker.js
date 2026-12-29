@@ -3,6 +3,25 @@ let core, flash, original, previous, generation = 0, lastFrame = 0, lastSave = 0
 let audible = false;
 let lastHost = 0, targetGuest = 0;
 let active = true, speed = 100, keys = 0;
+let pending = 0, driven = 0, closed = false;
+const releaseAt = new Float64Array(9);
+
+// A press and its release can both arrive between two CPU slices. Give each
+// pin its own sampling window in guest time, even when host timers are late.
+function driveKeys(guest) {
+    if (!pending && keys === driven) return;
+    let mask = keys;
+    for (let i = 0; i < releaseAt.length; i++) {
+        const bit = 1 << i;
+        if (pending & bit) releaseAt[i] = guest + 64;
+        if (guest < releaseAt[i]) mask |= bit;
+    }
+    pending = 0;
+    if (driven !== mask) {
+        driven = mask;
+        core._board_keys(mask);
+    }
+}
 function saveChanges() {
     const view = core.HEAPU8.subarray(flash, flash + original.length);
     const words = new Int32Array(view.buffer, view.byteOffset, view.length / 4);
@@ -19,14 +38,19 @@ function saveChanges() {
 }
 function run() {
     try {
+        if (closed) return;
         if (!active) { setTimeout(run, 50); return; }
         const start = performance.now(), slice = Math.min(30, Math.max(1, 12 * speed / 100));
         const guest = core._board_time_ms();
         const elapsed = lastHost ? Math.min(50, start - lastHost) : 16;
         lastHost = start;
         targetGuest = Math.max(guest, Math.min(guest + 80, targetGuest + elapsed * speed / 100));
-        while (core._board_time_ms() < targetGuest && performance.now() - start < slice) {
+        let time = guest;
+        for (let steps = 0; time < targetGuest && steps < 128; steps++) {
+            driveKeys(time);
             if (!core._board_step(8192)) throw Error('Guest CPU stopped');
+            if (performance.now() - start >= slice) break;
+            time = core._board_time_ms();
         }
         const now = performance.now(), current = core._board_generation();
         if (current !== generation && now-lastFrame >= 32) {
@@ -48,17 +72,30 @@ function run() {
     } catch (e) { postMessage({error:String(e)}); }
 }
 onmessage = async ({data}) => {
+    if (closed) return;
     const wasActive = active;
+    pending |= (data.keys & ~keys) | (data.pending || 0);
     ({active, keys, speed} = data);
+    if (!active) {
+        pending = driven = keys = 0;
+        releaseAt.fill(0);
+    }
     if (!data.game) {
-        if (core && previous) {
-            core._board_keys(keys);
-            if (wasActive && !active) { saveChanges(); lastHost = 0; }
+        if (core && previous && wasActive && !active) {
+            core._board_keys(0);
+            saveChanges();
+            lastHost = 0;
+            targetGuest = core._board_time_ms();
+        }
+        if (data.close) {
+            closed = true;
+            postMessage({closed:true});
         }
         return;
     }
     try {
         core = await BoardModule({wasmBinary:data.wasm, print(){}, printErr(){}});
+        if (closed) return;
         function copy(bytes) {
             if (!bytes.byteLength) return 0;
             const ptr = core._malloc(bytes.byteLength);
@@ -78,7 +115,7 @@ onmessage = async ({data}) => {
                 core.HEAPU8.set(bytes, flash + sector * 4096);
         }
         previous = new Int32Array(core.HEAPU8.slice(flash, flash + original.length).buffer);
-        core._board_keys(keys);
+        core._board_keys(0);
         run();
     } catch (e) { postMessage({error:String(e)}); }
 };

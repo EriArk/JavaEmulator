@@ -16,6 +16,17 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Thumby Color and ESPboy input and restart checks (2026-12-29)
+
+The local board runtime now retains short presses, clears inputs on pause,
+flushes pending writes and preserves the RP2350 floating-point register bank
+per core. On Linux the Color Formula 1 fixture twice recorded 60 points and
+a new worker read back the save. The complete local runtime kit passed both
+verifiers. The prepared host launch selected the expected board for each card.
+[Board evidence and limits](checks/2026-12-29-board-execution.md) cover the
+host fixture, prior failure and missing RC 11 payload. No new APK, WebView
+device test or release.
+
 ## Standalone Sharp Zaurus and LeapFrog Didj (2026-12-29)
 
 **Local debug selections.** [Two source-built runners](checks/2026-12-29-linux-portable.md) take the working inventory to **16 of 31** extra shelves, pending clean Android builds and device checks. The source-only set of 602 upstream files passed verification. Host tests covered Zaurus disk and NAND preparation, and Didj ARM and Thumb execution, relocations, threads and storage. Neither runner was tested on a real game or device in this pass. The public selection and private defaults are unchanged.

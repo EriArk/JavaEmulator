@@ -6,16 +6,47 @@
     display.textAlign = 'center';
     display.fillText('Starting board…', 64, 66);
     let audio, audioTime = 0;
-    let worker, url, keys = 0, active = true, speed = 100;
-    const send = () => worker?.postMessage({keys, active, speed});
-    window.boardKey = (mask, down) => { keys = down ? keys | mask : keys & ~mask; send(); };
-    document.addEventListener('mojo-deactivate', () => { active = false; audio?.suspend(); audioTime = 0; keys = 0; send(); });
-    document.addEventListener('mojo-activate', () => { active = true; audio?.resume(); send(); });
+    let worker, url, keys = 0, pending = 0, speed = 100;
+    let enabled = true, active = !document.hidden, started = false, closing = false;
+    function send() {
+        if (!started || closing) return;
+        worker.postMessage({keys, pending, active, speed});
+        pending = 0;
+    }
+    window.boardKey = (mask, down) => {
+        if (!active || closing) return;
+        if (down) pending |= mask & ~keys;
+        keys = down ? keys | mask : keys & ~mask;
+        send();
+    };
+    function updateActive() {
+        active = enabled && !document.hidden && !closing;
+        if (active) audio?.resume();
+        else { keys = pending = 0; audioTime = 0; audio?.suspend(); }
+        send();
+    }
+    document.addEventListener('mojo-deactivate', () => { enabled = false; updateActive(); });
+    document.addEventListener('mojo-activate', () => { enabled = true; updateActive(); });
+    document.addEventListener('visibilitychange', updateActive);
     const setSpeed = window.abyssWebSpeed;
     window.abyssWebSpeed = percent => { setSpeed?.(percent); speed = percent; send(); };
-    function fail(reason) {
+    function dispose() {
+        closing = true;
         worker?.terminate();
+        audio?.close();
         if (url) URL.revokeObjectURL(url);
+    }
+    // Flush on visibility loss while the host can still service prompts.
+    // For a live page, drain ordered sector messages before terminating.
+    addEventListener('pagehide', event => {
+        if (event.persisted || closing) return;
+        closing = true;
+        active = false;
+        if (started) worker.postMessage({keys:0, active:false, speed, close:true});
+        else dispose();
+    });
+    function fail(reason) {
+        dispose();
         prompt('abyss-webos-error', String(reason));
     }
     async function asset(name, text) {
@@ -28,6 +59,7 @@
             asset('core.js', true), asset('worker.js', true), asset('core.wasm'),
             asset('game.bin'), asset('system.bin')
         ]);
+        if (closing) return;
         const isEsp = rom.byteLength !== 0;
         url = URL.createObjectURL(new Blob([core, '\n', runner], {type:'application/javascript'}));
         worker = new Worker(url);
@@ -35,6 +67,7 @@
         let ready = false;
         worker.onmessage = ({data}) => {
             if (data.error) return fail(data.error);
+            if (data.closed) return dispose();
             if (data.frame) {
                 display.putImageData(new ImageData(new Uint8ClampedArray(data.frame), 128, 128), 0, 0);
                 if (!ready) { ready = true; prompt(isEsp ? 'esp-frame' : 'color-frame', ''); }
@@ -67,6 +100,7 @@
             if (batch.some(([, bytes]) => bytes.length !== 4096)) throw Error('Incomplete board flash save');
             saved.push(...batch);
         }
+        if (closing) return;
         // Migrate flash written by the initial local tester before removing its old copy.
         for (const key of Object.keys(localStorage)) {
             if (!/^sector\.\d+$/.test(key)) continue;
@@ -77,7 +111,8 @@
             }
             localStorage.removeItem(key);
         }
-        worker.postMessage({wasm, game, rom, saved, active, keys, speed}, [wasm, game, rom]);
-        addEventListener('pagehide', () => { worker.terminate(); audio?.close(); URL.revokeObjectURL(url); }, {once:true});
+        worker.postMessage({wasm, game, rom, saved, active, keys, pending, speed}, [wasm, game, rom]);
+        pending = 0;
+        started = true;
     } catch (e) { fail(e); }
 })();
