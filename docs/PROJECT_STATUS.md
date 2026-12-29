@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GP2X F100 in-level checkpoint (2026-12-29)
+
+Local Linux only. [Xump](checks/2026-12-29-gamepark-portable.md) reached score 1 from 0. All 126 gameplay ticks after loading matched video presentation and stereo audio. Reusing a prior checkpoint is now supported by the replay tool. The Android host and physical controls remain unchecked.
+
 ## GP2X, Wiz and Caanoo source selections (2026-12-29)
 
 The local ARM64 [source matrix](../tools/portable_matrix.py) reports

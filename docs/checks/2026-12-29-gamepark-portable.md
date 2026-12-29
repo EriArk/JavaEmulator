@@ -93,7 +93,7 @@ harness. Each row refers to a separate handheld binary.
 
 | Archive | SHA-256 | Observed |
 | --- | --- | --- |
-| Xump F100 | `cb6b3c8e48bcd4250c374171bc090a18436505c3784693bfb9c4fd836aeaed93` | Intro, menus, level 01 and pause menu |
+| Xump F100 | `cb6b3c8e48bcd4250c374171bc090a18436505c3784693bfb9c4fd836aeaed93` | Intro, menus, pause and level 01, score increased from 0 to 1 |
 | Xump Wiz | `2c4c713121084fc8ffc5bd09084abcf6d774a2ba2e84659d0c7f11552428063d` | Level 01, score increased from 0 to 6 |
 | Xump Caanoo | `cce9117fc2a988213638416852cb17275dc98fcdcac08925c0b9226a469783c4` | Level 01, score increased from 0 to 7 |
 | CAR Wiz | `736d4dd4a864728c05383085e4eb73a5c6ec4b10e5c6853125374cf3e4696ccb` | Rotated menu and audio |
@@ -117,6 +117,10 @@ python3 -B "$probe" "$lib" "$work/gp2x.gph" "$work/f100" --slot 878 --end 1100 \
     --press 190 8 12 --press 326 13 24 --press 391 13 32 --press 497 13 26 \
     --press 643 13 43 --press 732 13 30 --press 836 6 84 --press 999 6 62 \
     --capture 736 --capture 835 --capture 980
+python3 -B "$probe" "$lib" "$work/gp2x.gph" "$work/f100-play" --slot 794 --end 920 \
+    --press 190 8 12 --press 326 13 24 --press 391 13 32 --press 497 13 26 \
+    --press 643 13 43 --press 735 6 53 --press 816 6 33 \
+    --capture 728 --capture 805 --capture 873
 ```
 
 The [replay check](../../tools/gp2x-probe/replay.py) compares the restored
@@ -126,8 +130,17 @@ and 120 on Caanoo, with 67 distinct images in each continuation. A first
 F100 run matched 195 ticks from tick 420. The workstation resumed this
 earlier slot for the level and pause check above. Its second continuation
 matched 222 ticks from tick 878, including four distinct pause images.
-Saving and reopening the game at the pause screen does not demonstrate
-completion of the level. Host tick counts do not measure real-time speed.
+In another pass the same slot at tick 420 was resumed with the last
+command's remaining input. Removing the pause press and moving in level
+01 raised the score from 0 at tick 728 to 1 at tick 873. The 126 ticks
+from the new slot at 794 matched in a fresh process, with 13 distinct
+images and 80 nonzero audio blocks. The digest was
+`988d729d6c2ac88f885e2466a6cdb8ecfb435e4f18b9b151ceafdb0852e6cb74`.
+Use `--seed path/to/earlier/run --start 420` with the earlier tick-420
+slot to avoid replaying the intro. The checked-in branch option was
+also exercised on the tick-794 slot, saving again at 796 and comparing
+five more ticks. The probe copies the files into a fresh directory.
+This does not establish level completion or real-time performance.
 
 ## Integration
 

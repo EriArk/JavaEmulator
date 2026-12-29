@@ -5,6 +5,7 @@ import argparse
 import ctypes as c
 from hashlib import sha256
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 import sys
@@ -28,11 +29,13 @@ def run(args):
     check(lib.gph_open(bytes(args.pack), bytes(storage)), 'open')
     trace = sha256()
     images, audible = set(), 0
-    start = args.slot if args.resume else 0
-    if args.resume:
-        check(lib.gph_checkpoint(False), 'load')
-        check(lib.gph_screen(screen), 'screen')
+    start = args.slot if args.resume else args.start
     try:
+        if args.resume or args.seed:
+            check(lib.gph_checkpoint(False), 'load')
+            check(lib.gph_screen(screen), 'screen')
+            if not args.resume and (args.seed / 'saved.xrgb').read_bytes() != bytes(screen):
+                raise ValueError('Seed framebuffer differs')
         for i in range(start, args.end):
             if i == args.slot:
                 if not args.resume:
@@ -82,13 +85,23 @@ if __name__ == '__main__':
     parser.add_argument('--press', type=int, nargs=3, action='append', default=[],
                         metavar=('STEP', 'BUTTON_BIT', 'DURATION'))
     parser.add_argument('--capture', type=int, action='append', default=[])
+    parser.add_argument('--seed', type=Path, help='Earlier isolated run to branch from')
+    parser.add_argument('--start', type=int, default=0, help='Step at which the seed was saved')
     parser.add_argument('--resume', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
-    if not 0 < args.slot < args.end or any(not 0 <= p[1] <= 18 for p in args.press):
-        parser.error('Use 0 < slot < end and button bits 0 through 18')
+    if bool(args.seed) != bool(args.start):
+        parser.error('Supply --seed and --start together')
+    if not 0 <= args.start < args.slot < args.end or any(not 0 <= p[1] <= 18 for p in args.press):
+        parser.error('Use 0 <= start < slot < end and button bits 0 through 18')
     if not args.resume:
         args.work.mkdir()
-        (args.work / 'saves').mkdir()
+        storage = args.work / 'saves'
+        storage.mkdir()
+        if args.seed:
+            for name in ('slot.gphstate', 'gph.files'):
+                source = args.seed / 'saves' / name
+                if source.exists() or name == 'slot.gphstate':
+                    shutil.copyfile(source, storage / name)
     run(args)
     if not args.resume:
         subprocess.run([sys.executable, '-B', *sys.argv, '--resume'], check=True)

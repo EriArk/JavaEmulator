@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-29 — GP2X F100 in-level checkpoint
+
+The standalone F100 host resumed a real [Xump level](docs/checks/2026-12-29-gamepark-portable.md) with matching video and audio. The replay tool can branch from an earlier run without changing it. No APK was built.
+
 ## 2026-12-29 — GP2X, Wiz and Caanoo source selections
 
 - Added optional standalone GP2X, GP2X Wiz and Caanoo debug paths.
