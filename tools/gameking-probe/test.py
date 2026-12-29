@@ -208,7 +208,146 @@ def check_timers(core, temp):
             core.step(0, core.frame, core.pcm)
             assert memoryview(core.pcm.raw).cast('h')[-1] == expected * 128, (model, name)
             core.close()
-    print('GameKing LCD timing and repeated port C wake passed on both models')
+    # Timer 1 at 32768 / 256 Hz. Each interrupt increments the DAC once.
+    # Write the mode repeatedly, with and without toggling auto-reload.
+    for mode in (0x18, 0x08):
+        rom = bytearray(524288)
+        code = bytes.fromhex(f'78 d8 a9 08 85 3e 58 a9 18 85 26 a9 {mode:02x} 85 26 80 f6')
+        rom[0x4000:0x4000+len(code)] = code
+        rom[0x4100:0x4103] = bytes.fromhex('e6 14 40')
+        rom[0x7ff2:0x7ff4] = bytes.fromhex('00 41')
+        rom[0x7ffd] = 0x40
+        boot.write_bytes(rom)
+        for model in ('gameking', 'gamekin3'):
+            write_command(cmd, model, boot, None)
+            assert core.open(cmd)
+            core.step(0, core.frame, core.pcm)
+            pcm = memoryview(core.pcm.raw).cast('h')
+            assert list(pcm) == [128 * (i // 375) for i in range(800) for _ in range(2)], (model, mode)
+            state = core.save()
+            expected = core.play('timer', 0, 3)
+            assert core.load(state) and core.play('timer', 0, 3) == expected
+            core.close()
+    print('GameKing LCD timing, timer 1 phase and repeated port C wake passed on both models')
+
+
+def lcd_column(core, width, x, y):
+    pixels = memoryview(core.frame.raw).cast('I')
+    return sum((pixels[(y + bit) * width + x] == 0x1b2022) << bit for bit in range(8))
+
+
+def check_controls(core, temp):
+    cmd, boot, cart = temp / 'keys.portable', temp / 'keys.bin', temp / 'keys.cart'
+    # Read both ST2204 ports onto the DAC. Start and Select swap on GM-220.
+    rom = bytearray(524288)
+    rom[0x4000:0x400a] = bytes.fromhex('78 d8 a5 00 25 01 85 14 80 f8')
+    rom[0x7ffd] = 0x40
+    cases = [
+        ('gameking', (rom, None), [2, 3, 8, 0, 4, 5, 6, 7]),
+        ('gamekin3', (rom, None), [3, 2, 8, 0, 4, 5, 6, 7]),
+        ('gmaster', fixtures.hartung(), [7, 6, 5, 4, 8, 0, 2, 3]),
+        ('gamepock', fixtures.epoch(first_row=True), [4, 6, 2, 0, 1]),
+        ('gamepock', fixtures.epoch(), [5, 7, 3, 8, 9]),
+    ]
+    for model, (system, game), keys in cases:
+        boot.write_bytes(system)
+        if game:
+            cart.write_bytes(game)
+        write_command(cmd, model, boot, cart if game else None)
+        assert core.open(cmd)
+        for held in [0, *(1 << key for key in keys), 0x180, 0x180, 0x80, 0, 0x11, 0]:
+            core.step(held, core.frame, core.pcm)
+            if model == 'gmaster':
+                actual = lcd_column(core, 61, 0, 0)
+            elif model == 'gamepock':
+                actual = lcd_column(core, 75, 49, 0)
+            else:
+                actual = (memoryview(core.pcm.raw).cast('h')[-1] // 128) & 255
+            expected = 255 ^ sum(1 << bit for bit, key in enumerate(keys) if held & (1 << key))
+            assert actual == expected, (model, keys, held, actual, expected)
+        core.close()
+    print('All four button maps, held input and release passed')
+
+
+def check_effects(core, temp, name, cart):
+    boot, cmd = temp / 'count.bin', temp / 'effects.portable'
+    boot.write_bytes(fixtures.jump_bank(count_effects=True))
+    write_command(cmd, 'gameking', boot, cart)
+    assert core.open(cmd)
+    core.play(name, 0, 161)
+    state = core.save()
+    # v1 header and CPU precede the ST2204 register and RAM address space.
+    counter = 28 + 16 + 0xffb
+    images, effects = set(), []
+    for held in (0, 128, 256, 384):  # idle, right, A, right + A
+        assert core.load(state)
+        digest = sha256()
+        for _ in range(108):
+            core.step(held, core.frame, core.pcm)
+            digest.update(core.frame.raw)
+        images.add(digest.digest())
+        effects.append((core.save()[counter] - state[counter]) & 255)
+    core.close()
+    assert len(images) == 4 and effects[2] > effects[0] and effects[3] > effects[1], (name, effects)
+    print(f'{name} independent movement and fire passed, $4b command counts {effects}')
+
+
+def check_hartung_windows(core, temp):
+    cmd, boot, cart = temp / 'windows.portable', temp / 'windows.bin', temp / 'windows.gm'
+    boot.write_bytes(fixtures.hartung_windows())
+    write_command(cmd, 'gmaster', boot, cart)
+    states = []
+    for blocks in (1, 2, 4):
+        image = bytearray(blocks * 8192)
+        for i in range(blocks):
+            image[i * 8192 + 16] = 11 + i
+        cart.write_bytes(image)
+        assert core.open(cmd)
+        core.step(0, core.frame, core.pcm)
+        for y in (0, 32):
+            actual = [lcd_column(core, 61, x, y) for x in range(4)]
+            assert actual == [11 + (x % blocks) for x in range(4)], (blocks, actual)
+        state = core.save()
+        assert int.from_bytes(state[16:20], 'little') == len(image)
+        assert int.from_bytes(state[20:24], 'little') == crc32(image)
+        assert all(not core.load(old) for old in states) and core.save() == state
+        states.append(state)
+        core.close()
+    # Identical mapped bytes still belong to different cartridge files.
+    cart.write_bytes(cart.read_bytes()[:8192] * 4)
+    assert core.open(cmd) and not core.load(states[0])
+    core.close()
+    print('Hartung 8, 16 and 32 KiB cartridge reads and checkpoint identity passed')
+
+
+def check_epoch_pages(core, temp):
+    cmd, boot = temp / 'pages.portable', temp / 'pages.bin'
+    write_command(cmd, 'gamepock', boot, None)
+    for first in range(4):
+        starts = [(first + i) % 4 for i in range(3)]
+        boot.write_bytes(fixtures.epoch_pages(starts))
+        assert core.open(cmd)
+        core.step(0, core.frame, core.pcm)
+        for chip, (x, y, step) in enumerate(((49, 0, -1), (0, 32, 1), (50, 0, 1))):
+            for row in range(4):
+                page = (row + starts[chip]) % 4
+                assert lcd_column(core, 75, x, y + row * 8) == 1 << page, (chip, starts, row)
+                marker = 0x7e if page == 3 else 0
+                assert lcd_column(core, 75, x + step, y + row * 8) == marker
+                if chip == 2:
+                    assert lcd_column(core, 75, x, 32 + row * 8) == (0x81 if page == 3 else 0)
+        state = core.save()
+        assert len(state) == 3024
+        bad = bytearray(state)
+        bad[-5] |= 0x40  # No fourth controller.
+        bad[24:28] = crc32(bad[28:]).to_bytes(4, 'little')
+        assert not core.load(bytes(bad)) and core.save() == state
+        expected = core.play('pages', 0, 3)
+        core.close()
+        assert core.open(cmd) and core.load(state) and core.save() == state
+        assert core.play('pages', 0, 3) == expected
+        core.close()
+    print('Epoch independent start pages, write cursors, page wrap and restore passed')
 
 
 def check_epoch_pins(core, temp):
@@ -321,7 +460,9 @@ def check_sharp(core, temp, args):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--lib', type=Path, default=ROOT / 'build/gameking-portable/libabyssgameking_portable.so')
-    cli.add_argument('--sharp-only', action='store_true', help='Only exercise the four Tiger machines')
+    subset = cli.add_mutually_exclusive_group()
+    subset.add_argument('--sharp-only', action='store_true', help='Only exercise the four Tiger machines')
+    subset.add_argument('--early-only', action='store_true', help='Only run GameKing, Hartung and Epoch')
     cli.add_argument('--external', type=Path, help='Directory containing the matching four external demo files')
     cli.add_argument('--captures', type=Path, help='Write selected raw XRGB frames outside the source tree')
     cli.add_argument('--replay', nargs=4, help=argparse.SUPPRESS)
@@ -338,14 +479,19 @@ def main():
         return
     with tempfile.TemporaryDirectory(prefix='pocket test ') as directory:
         temp = Path(directory).resolve()
-        check_sharp(core, temp, args)
+        if not args.early_only:
+            check_sharp(core, temp, args)
         if args.sharp_only:
             return
         fixtures.write(temp)
         bad_inputs(core, temp)
-        check_lcd(core, temp)
+        if not args.early_only:
+            check_lcd(core, temp)
         check_timers(core, temp)
+        check_hartung_windows(core, temp)
         check_epoch_pins(core, temp)
+        check_epoch_pages(core, temp)
+        check_controls(core, temp)
         for model in CARTRIDGES:
             run(core, temp, args, model, model, temp / f'{model}.bios', temp / f'{model}.cart', 32, 64)
         if args.external:
@@ -361,6 +507,7 @@ def main():
                                  ('antiair', 'c51d413088e2ea8a50dcd008b88ae54c69367a46e1c0efe95dfb89aee8605f06')]:
                 run(core, temp, args, name, 'gameking', temp / 'jump.bin',
                     external / f'{name}.gk', 208, 451, digest)
+                check_effects(core, temp, name, external / f'{name}.gk')
 
 
 if __name__ == '__main__':

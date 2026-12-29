@@ -260,7 +260,12 @@ void st_write(uint16_t address, uint8_t value) {
         case 0x21: if (value & 128) s.io[address] = 0; return;
         case 0x23: if (value & 128) s.prescaler = 0; value &= 0x60; break;
         case 0x25: case 0x27: s.reload[(address-0x25)/2] = value; break;
-        case 0x26: s.oscillatorTimer = 0; break;
+        case 0x26:
+            // Only a change of clock source or divider restarts timer 1.
+            // Rewriting the mode or toggling auto-reload keeps its phase.
+            value &= 0x1f;
+            if ((s.io[address] ^ value) & 0x0f) s.oscillatorTimer = 0;
+            break;
         case 0x2c: dma(((s.io[0x2d] & 15) << 8) | value); return;
         case 0x2d: value &= 31; break;
         case 0x3c: case 0x3d: value &= s.io[address]; break;

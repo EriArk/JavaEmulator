@@ -29,13 +29,31 @@ struct Console {
     EpochCpu cpu;
     Screen lcd[3];
     uint8_t internal[128], ram[2048], rows[2], control;
+    // Two bits per controller in the zeroed byte before phase in v1 saves.
+    uint8_t startPages;
     unsigned phase;
+
+    void write(unsigned chip, bool data, uint8_t value) {
+        if (!data && (value & 63) == 0x3e) {
+            // The display start page is independent of the RAM write cursor.
+            unsigned shift = chip * 2;
+            startPages = (startPages & ~(3u << shift)) | ((value >> 6) << shift);
+        } else {
+            lcd[chip].write(data, value);
+        }
+    }
+    uint32_t pixel(unsigned chip, unsigned x, unsigned y) const {
+        unsigned start = (startPages >> (chip * 2)) & 3;
+        return lcd[chip].pixel(x, (y + start * 8) % 32);
+    }
 } console;
+static_assert(offsetof(Console, startPages) == 2991 && offsetof(Console, phase) == 2992);
 const uint8_t *rom, *cartridge;
 
 bool valid(const Console &s) {
-    for (const auto &lcd : s.lcd) if (lcd.page > 3 || lcd.column >= 50) return false;
-    return s.phase < 48000 && s.cpu.m_icount <= 0 && s.cpu.m_icount >= -256 &&
+    for (const auto &lcd : s.lcd)
+        if (lcd.page > 3 || lcd.column >= 50 || lcd.down > 1 || lcd.on > 1) return false;
+    return s.startPages < 64 && s.phase < 48000 && s.cpu.m_icount <= 0 && s.cpu.m_icount >= -256 &&
            s.cpu.m_ovc0 >= 0 && s.cpu.m_ovc0 <= 128 * 255;
 }
 
@@ -53,9 +71,9 @@ void run(unsigned buttons, uint32_t *pixels, int16_t *audio) {
     }
     for (unsigned y = 0; y < 64; ++y) {
         for (unsigned x = 0; x < 50; ++x)
-            *pixels++ = y < 32 ? console.lcd[0].pixel(49 - x, y) : console.lcd[1].pixel(x, y - 32);
+            *pixels++ = y < 32 ? console.pixel(0, 49 - x, y) : console.pixel(1, x, y - 32);
         for (unsigned x = 0; x < 25; ++x)
-            *pixels++ = console.lcd[2].pixel(x + (y >= 32 ? 25 : 0), y % 32);
+            *pixels++ = console.pixel(2, x + (y >= 32 ? 25 : 0), y % 32);
     }
 }
 }
@@ -79,7 +97,7 @@ void EpochCpu::control(uint8_t value) {
         // Input pins expose their pull-ups, even when the output latch is low.
         uint8_t pins = (m_pb_out & ~m_mb) | (m_pb_pullups & m_mb);
         for (unsigned i = 0; i < 3; ++i)
-            if (value & (8u << i)) console.lcd[i].write(value & 4, pins);
+            if (value & (8u << i)) console.write(i, value & 4, pins);
     }
     console.control = value;
 }

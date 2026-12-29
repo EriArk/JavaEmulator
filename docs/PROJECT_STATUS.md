@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Four handheld models retain their saved sessions (2026-12-30)
+
+Two GameKing models retain timer phase, short Hartung cartridges map across the slot and Epoch can scroll three LCD chips independently. Successful restores drop a pending pre-restore frame. [Eight deterministic Linux trials](checks/2026-12-30-early-handhelds.md) read previous saves, including two GM-218 games and the Epoch puzzle and demo. GM-220 and Hartung used diagnostics. Real GameKing mixing, Android, Retroid and visible FPS remain open.
+
 ## Board flash recovery and complete Thumby terms (2026-12-30)
 
 Local source for ESPboy and Thumby Color now checks legacy saves before starting and waits for a successful image open before migration. Original Thumby’s scheduler notice travels with the app and the 1,672-entry source kit. Regenerate earlier board kits. [Eleven migration scenarios, staged Wasm checks and two sets of five packaging tests](checks/2026-12-30-board-followup.md) passed on Linux. The RC 11 native payload issue still needs a rebuilt and tested APK.

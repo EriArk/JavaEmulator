@@ -10,6 +10,7 @@ extern "C" {
 bool pocket_open(const char *command, unsigned *width, unsigned *height);
 bool pocket_open_with_saves(const char *command, const char *saves, unsigned *width, unsigned *height);
 bool pocket_flush(void);
+bool pocket_is_early_handheld(void);
 bool pocket_is_leapster(void);
 bool pocket_uses_pen(void);
 void pocket_pen(int cell);

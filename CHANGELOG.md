@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Four handheld models retain their saved sessions
+
+Local cartridge adapters fix GameKing timer rewrites, Hartung mirroring, Epoch page selection and pending frames after load. [Eight host cases](docs/checks/2026-12-30-early-handhelds.md) checked input, saves, resume and cold starts without changing the release gates.
+
 ## 2026-12-30 — Board flash recovery and complete Thumby terms
 
 Local source protects ESPboy and Color flash during incompatible launches and retries. The Thumby source kit and app retain the scheduler terms. [Host checks](docs/checks/2026-12-30-board-followup.md) include rejection of stale terms in a platform merge. No Android rollout.

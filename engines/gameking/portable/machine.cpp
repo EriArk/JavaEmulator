@@ -133,8 +133,12 @@ bool cartridge(const char *driver, const char *boot, const char *game) {
     session = {0x544b4350, 1, model, uint32_t(crc32(0, bios, biosSize)), size,
                uint32_t(crc32(0, image, size)), 0};
     if (timeTop) board = pocket::gameking(bios, image, model == GM220);
-    else if (model == Hartung) board = pocket::hartung(bios, image);
-    else board = pocket::epoch(bios, image);
+    else if (model == Hartung) {
+        // The linear slot repeats a short cartridge across the 32 KiB window.
+        // Keep the original file length and CRC in the checkpoint header.
+        for (unsigned i = size; i < limit; ++i) image[i] = image[i - size];
+        board = pocket::hartung(bios, image);
+    } else board = pocket::epoch(bios, image);
     return board.frame != nullptr;
 }
 }
@@ -191,6 +195,10 @@ void pocket_close() {
     board = {};
 }
 
+bool pocket_is_early_handheld() {
+    return board.frame && (session.model == GM218 || session.model == GM220 ||
+                           session.model == Hartung || session.model == Epoch);
+}
 bool pocket_is_leapster() { return board.frame && session.model == Leapster; }
 bool pocket_flush() { return pocket_is_leapster() ? pocket::leapster_flush() : pocket::gamecom_flush(); }
 bool pocket_uses_pen() { return board.frame && (session.model == GameCom || session.model == Leapster); }

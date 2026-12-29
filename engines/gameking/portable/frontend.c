@@ -16,8 +16,21 @@ static atomic_int pending_paddle = -1;
 enum { RATE = 48000 };
 #include "../../handheld/native/frontend.h"
 
+static bool restore_checkpoint(const void *data, size_t size) {
+    if (!pocket_is_early_handheld()) return retro_unserialize(data, size);
+    // checkpoint.h holds core_lock. A frame submitted before a successful
+    // rewind must not reach the screen or its FPS counter after resume.
+    pthread_mutex_lock(&frame_lock);
+    bool restored = retro_unserialize(data, size);
+    if (restored) fresh = false;
+    pthread_mutex_unlock(&frame_lock);
+    return restored;
+}
+
 #define FRONTEND_STATE_FILE "slot.pocketstate"
+#define retro_unserialize restore_checkpoint
 #include "../../handheld/native/checkpoint.h"
+#undef retro_unserialize
 
 // Keep a tap visible through a scan and a release between two taps.
 // The Leapster ADC and Game.com matrix use different coordinates and timing.

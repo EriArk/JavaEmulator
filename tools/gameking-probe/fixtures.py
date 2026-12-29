@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 
-def jump_bank():
+def jump_bank(count_effects=False):
     # Use the public calling convention of Inufuto's example cartridges.
     # The program window starts at $4000, the data window at $8000. A
     # short trampoline in RAM continues execution while switching banks.
@@ -17,8 +17,9 @@ def jump_bank():
     ram(0xf00, '48 64 30 20 10 0f a9 02 85 30 68 40')
     ram(0xf10, '6c 92 00')
     ram(0xf20, 'a9 01 85 33 58 4c 00 40')
-    # No firmware mixer in this test. Sound commands return immediately.
-    ram(0xf80, '60')
+    # No firmware mixer. The optional probe counts calls with A = $4b in
+    # test RAM at $0ffb. Preserve A and the flags and return without sound.
+    ram(0xf80, '08 c9 4b d0 03 ee fb 0f 28 60' if count_effects else '60')
     init.extend(bytes.fromhex('4c 20 0f'))
     rom[0x4000:0x4000+len(init)] = init
     rom[0x7ff2:0x7ff4] = bytes.fromhex('00 0f')
@@ -41,17 +42,51 @@ def hartung():
     return boot, cart.ljust(0x8000, b'\0')
 
 
-def epoch():
-    # Jump to a 78C06 program, start the speaker timer, then sample row 2
+def hartung_windows():
+    # Select both displays and copy one byte from each 8 KiB cartridge
+    # window to consecutive columns. Run from the MCU so even a bad read
+    # reports its value instead of executing padding as code.
+    code = bytearray.fromhex('69 00 4d d4 69 06 4d c2 24 00 40 34 01 40 69 af 3a 69 b8 3a 69 00 3a')
+    for high in (0x80, 0xa0, 0xc0, 0xe0):
+        code.extend([0x24, 0x10, high, 0x2a, 0x3b])
+    code.extend([0x54, len(code), 0])
+    return code.ljust(4096, b'\0')
+
+
+def epoch(first_row=False):
+    # Jump to a 78C06 program, start the speaker timer, then sample a row
     # on port C and latch that byte on all three LCDs via ports A and B.
     boot = bytes.fromhex('54 00 40').ljust(4096, b'\0')
     cart = bytearray.fromhex('69 00 4d c4 69 00 4d c9 69 20 4d c6 19')
     cart.extend(bytes.fromhex('69 39 4d c1 69 7a 4d c0 69 78 4d c0'))
     loop = len(cart)
-    cart.extend(bytes.fromhex('69 00 4d c1 69 7a 4d c0 69 78 4d c0'))
-    cart.extend(bytes.fromhex('4c c2 4d c1 69 7e 4d c0 69 7c 4d c0'))
+    pins = 0xb8 if first_row else 0x78
+    cart.extend([0x69, 0, 0x4d, 0xc1, 0x69, pins + 2, 0x4d, 0xc0, 0x69, pins, 0x4d, 0xc0])
+    cart.extend([0x4c, 0xc2, 0x4d, 0xc1, 0x69, pins + 6, 0x4d, 0xc0, 0x69, pins + 4, 0x4d, 0xc0])
     cart.extend([0x54, loop, 0x40])
     return boot, cart
+
+
+def epoch_pages(starts):
+    # Write distinct rows on all three controllers, then select independent
+    # start pages between data writes. The next write must still use page 3.
+    code = bytearray.fromhex('69 00 4d c4')
+
+    def strobe(value, chips=7, data=False):
+        pins = (chips << 3) | (4 if data else 0)
+        code.extend([0x69, value, 0x4d, 0xc1, 0x69, pins + 2, 0x4d, 0xc0, 0x69, pins, 0x4d, 0xc0])
+
+    strobe(0x39)
+    for page in range(4):
+        strobe(page << 6)
+        strobe(1 << page, data=True)
+    for index, start in enumerate(starts):
+        strobe(0x3e | (start << 6), 1 << index)
+    strobe(0x7e, data=True)
+    strobe(0xc0 | 25, 4)
+    strobe(0x81, 4, data=True)
+    code.extend([0x54, len(code), 0])
+    return code.ljust(4096, b'\0')
 
 
 def timetop(color):
