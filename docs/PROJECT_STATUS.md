@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Board flash recovery and complete Thumby terms (2026-12-30)
+
+Local source for ESPboy and Thumby Color now checks legacy saves before starting and waits for a successful image open before migration. Original Thumby’s scheduler notice travels with the app and the 1,672-entry source kit. Regenerate earlier board kits. [Eleven migration scenarios, staged Wasm checks and two sets of five packaging tests](checks/2026-12-30-board-followup.md) passed on Linux. The RC 11 native payload issue still needs a rebuilt and tested APK.
+
 ## Private firmware recovery for three handhelds (2026-12-30)
 
 Local main includes authorized Psion EPOC32, Newton and legacy Zodiac firmware in version 3 library backups when a matching game exists. The ZIP is unencrypted. Existing selections and saves take priority. Versions 1 and 2 remain readable. [24 generated backup and restore checks](checks/2026-12-30-firmware-backup.md) passed on Linux. Android storage, provider writes, restored boots and Retroid remain open. No image is supplied with the app.

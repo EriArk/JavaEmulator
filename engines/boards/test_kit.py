@@ -87,6 +87,65 @@ class BoardKit(unittest.TestCase):
                 kit.write_zip(self.apk, {**self.app, name: b'stale'})
                 kit.check_apk(self.apk)
 
+    def test_host_and_archive_cannot_share_a_stale_editor_cache_or_missing_notice(self):
+        # A comparison against the whole checkout alone accepts matching mistakes.
+        baseline = runtime.read_tree(original.HOST)
+        for case, (name, value) in enumerate((
+                ('thumby/bootrom.bin', b'old'),
+                ('thumby/emulator-firmware.uf2', b'old'),
+                ('thumby/rp2040/gdb/server.js', b'cached'),
+                ('thumby/lib/__pycache__/thumby.pyc', b'cached'),
+                ('licenses/thumby-runtime.txt', None),
+                ('licenses/thumby-re15.txt', b''))):
+            host = self.root / f'host-{case}'
+            files, app = baseline.copy(), self.app.copy()
+            if value is None:
+                del files[name], app['assets/' + name]
+            else:
+                files[name] = app['assets/' + name] = value
+            runtime.write_files(host, files)
+            path = host.with_suffix('.zip')
+            kit.write_zip(path, app)
+            with patch.object(original, 'HOST', host):
+                for check, args in ((kit.check_inputs, ()), (kit.check_apk, (path,))):
+                    with self.subTest(name=name, check=check.__name__):
+                        with self.assertRaises(ValueError) as error:
+                            check(*args)
+                        self.assertIn(name, str(error.exception))
+
+    def test_user_images_do_not_belong_in_either_host(self):
+        for directory in ('engines/espboy/assets', 'engines/thumby/color/assets'):
+            runtime.write_files(self.root / directory, runtime.read_tree(runtime.ROOT / directory))
+        with patch.object(runtime, 'ROOT', self.root):
+            kit.check_inputs()
+            for name in ('engines/espboy/assets/espboy/esp8266.rom',
+                         'engines/thumby/color/assets/color/game.uf2'):
+                path = self.root / name
+                path.write_bytes(b'image')
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'unexpected host asset'):
+                    kit.check_inputs()
+                path.unlink()
+
+    def test_timeout_notice_in_app_and_editor_distribution(self):
+        name = 'thumby-zero-timeout.txt'
+        notice = self.app.get('assets/boards/common/' + name)
+        self.assertIsNotNone(notice)
+        self.assertIn(b'Copyright (c) 2010, The Mozilla Foundation', notice)
+        self.assertIn(b'SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.', notice)
+        without = self.app.copy()
+        del without['assets/boards/common/' + name]
+        kit.write_zip(self.apk, without)
+        with self.assertRaisesRegex(ValueError, 'assets/boards'):
+            kit.check_apk(self.apk)
+        key = 'board-support/' + name
+        sources = kit.check_sources(self.sources)
+        self.assertEqual(sources.pop(key), notice)
+        for variant, extra in [('missing', {}), ('changed', {key: b'old'})]:
+            path = self.root / (variant + '.zip')
+            kit.write_zip(path, {**sources, **extra})
+            with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, 'zero-timeout'):
+                kit.check_sources(path)
+
     def test_distinct_distribution_roots(self):
         for path, check, names in (
             (self.inputs, kit.check_inputs, ['build/espboy/assets/board.rom',
@@ -101,6 +160,24 @@ class BoardKit(unittest.TestCase):
                     path.unlink()
                     kit.write_zip(path, {**entries, name: b'junk'})
                     check(path)
+
+    def test_board_files_in_the_wrong_archive(self):
+        for archive, check, extras in (
+                (self.inputs, kit.check_inputs, ['thumby-editor/bootrom.bin',
+                                               'board-support/firmware/cache.uf2',
+                                               'boards/pico/test.uf2']),
+                (self.sources, kit.check_sources, ['build/thumby/assets/thumby/emulator-firmware.uf2',
+                                                  'build/espboy/system/esp8266.rom',
+                                                  'BUILD/THUMBY-COLOR/cache/game.uf2'])):
+            files = check(archive)
+            mixed = self.root / ('mixed-' + archive.name)
+            kit.write_zip(mixed, {**files, 'supplements/other/README': b'unrelated'})
+            self.assertEqual(check(mixed), files)
+            for name in [*extras, 'build/boards/support/firmware/cache.uf2']:
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    mixed.unlink()
+                    kit.write_zip(mixed, {**files, name: b'wrong archive'})
+                    check(mixed)
 
     def test_aliases_and_links(self):
         for key in ('boards/esp/../cpu.c', 'boards\\esp\\extra', '/boards/source.c',

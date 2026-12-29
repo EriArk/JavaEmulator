@@ -111,11 +111,13 @@ onmessage = async ({data}) => {
         flash = core._board_flash();
         original = core.HEAPU8.slice(flash, flash + (data.rom.byteLength ? 4 : 16) * 1048576);
         for (const [sector, bytes] of data.saved) {
-            if (Number.isInteger(sector) && sector >= 0 && sector < original.length / 4096 && bytes.length === 4096)
-                core.HEAPU8.set(bytes, flash + sector * 4096);
+            if (!Number.isInteger(sector) || sector < 0 || sector >= original.length / 4096 || bytes.length !== 4096)
+                throw Error('Invalid board flash sector');
+            core.HEAPU8.set(bytes, flash + sector * 4096);
         }
         previous = new Int32Array(core.HEAPU8.slice(flash, flash + original.length).buffer);
         core._board_keys(0);
+        if (data.migrate) postMessage({opened:true});
         run();
     } catch (e) { postMessage({error:String(e)}); }
 };

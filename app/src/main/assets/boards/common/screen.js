@@ -61,6 +61,40 @@
         ]);
         if (closing) return;
         const isEsp = rom.byteLength !== 0;
+        if (isEsp && rom.byteLength !== 65536) throw Error('Expected a 64 KiB ESP8266 silicon ROM');
+        const limit = isEsp ? 1024 : 4096;
+        const valid = sector => Number.isInteger(sector) && sector >= 0 && sector < limit;
+        const indexes = JSON.parse(await asset('sectors.json', true));
+        if (!Array.isArray(indexes) || indexes.length > limit || !indexes.every(valid))
+            throw Error('Invalid board flash index');
+        const indexed = new Set(indexes);
+        if (indexed.size !== indexes.length) throw Error('Duplicate board flash sector');
+        const saved = [];
+        for (let i = 0; i < indexes.length; i += 16) {
+            const batch = await Promise.all(indexes.slice(i, i + 16).map(async sector =>
+                [sector, new Uint8Array(await asset('sector/' + sector))]));
+            if (batch.some(([, bytes]) => bytes.length !== 4096)) throw Error('Incomplete board flash save');
+            saved.push(...batch);
+        }
+        if (closing) return;
+        // The first tester kept sectors in localStorage. Validate all missing
+        // sectors before sending any writes. Empty data would delete a sector.
+        const legacy = new Map();
+        for (const key of Object.keys(localStorage)) {
+            if (!/^sector\.\d+$/.test(key)) continue;
+            const sector = Number(key.slice(7));
+            if (!valid(sector) || key !== 'sector.' + sector) throw Error('Invalid legacy board flash index');
+            if (indexed.has(sector)) {
+                legacy.set(sector, null);
+                continue;
+            }
+            const text = localStorage.getItem(key);
+            let bytes;
+            try { bytes = atob(text); } catch { throw Error('Invalid legacy board flash data'); }
+            if (bytes.length !== 4096) throw Error('Incomplete legacy board flash save');
+            saved.push([sector, Uint8Array.from(bytes, c => c.charCodeAt(0))]);
+            legacy.set(sector, text);
+        }
         url = URL.createObjectURL(new Blob([core, '\n', runner], {type:'application/javascript'}));
         worker = new Worker(url);
         worker.onerror = e => fail(e.message);
@@ -68,6 +102,21 @@
         worker.onmessage = ({data}) => {
             if (data.error) return fail(data.error);
             if (data.closed) return dispose();
+            if (data.opened && !closing) {
+                // The image opened while paused. Retain the entire old copy
+                // on a write failure. On retry, atomic sector files win.
+                try {
+                    for (const [sector, text] of legacy) {
+                        if (text !== null && prompt('board-sector', sector + ':' + text) !== 'ok')
+                            throw Error('Cannot migrate board flash');
+                    }
+                    for (const sector of legacy.keys()) localStorage.removeItem('sector.' + sector);
+                    legacy.clear();
+                    started = true;
+                    send();
+                } catch (e) { fail(e); }
+                return;
+            }
             if (data.frame) {
                 display.putImageData(new ImageData(new Uint8ClampedArray(data.frame), 128, 128), 0, 0);
                 if (!ready) { ready = true; prompt(isEsp ? 'esp-frame' : 'color-frame', ''); }
@@ -92,27 +141,10 @@
                 }
             }
         };
-        const saved = [];
-        const indexes = JSON.parse(await asset('sectors.json', true));
-        for (let i = 0; i < indexes.length; i += 16) {
-            const batch = await Promise.all(indexes.slice(i, i + 16).map(async sector =>
-                [sector, new Uint8Array(await asset('sector/' + sector))]));
-            if (batch.some(([, bytes]) => bytes.length !== 4096)) throw Error('Incomplete board flash save');
-            saved.push(...batch);
-        }
-        if (closing) return;
-        // Migrate flash written by the initial local tester before removing its old copy.
-        for (const key of Object.keys(localStorage)) {
-            if (!/^sector\.\d+$/.test(key)) continue;
-            const sector = Number(key.slice(7)), data = localStorage.getItem(key);
-            if (!indexes.includes(sector)) {
-                if (prompt('board-sector', sector + ':' + data) !== 'ok') throw Error('Cannot migrate board flash');
-                saved.push([sector, Uint8Array.from(atob(data), c => c.charCodeAt(0))]);
-            }
-            localStorage.removeItem(key);
-        }
-        worker.postMessage({wasm, game, rom, saved, active, keys, pending, speed}, [wasm, game, rom]);
-        pending = 0;
-        started = true;
+        const migrate = legacy.size > 0;
+        worker.postMessage({wasm, game, rom, saved, migrate, active:active && !migrate, keys, pending, speed},
+            [wasm, game, rom]);
+        started = !migrate;
+        if (started) pending = 0;
     } catch (e) { fail(e); }
 })();

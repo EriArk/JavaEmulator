@@ -23,6 +23,7 @@ PINS = {
 }
 MODULES = {'esp': 'espboy', 'pico': 'thumby-color'}
 COMMON = ROOT / 'app/src/main/assets/boards/common'
+TIMEOUT_NOTICE = 'thumby-zero-timeout.txt'
 SESSION = ROOT / 'engines/webgames/assets/webgames/session.js'
 PAYLOADS = {
     'esp': 'db2b057f2c945073c932b586afa17931d1646cf5fa581095708731f2221f3e44',
@@ -184,9 +185,9 @@ def export(args):
 
 def common_scripts():
     common = read_tree(COMMON)
-    if (common.keys() != {'board.html', 'screen.js', 'worker.js'} or not all(common.values())
+    if (common.keys() != {'board.html', 'screen.js', 'worker.js', TIMEOUT_NOTICE} or not all(common.values())
             or not SESSION.is_file() or not SESSION.stat().st_size):
-        raise ValueError('Missing or unexpected common board scripts')
+        raise ValueError('Missing or unexpected common board scripts or notices')
     return common
 
 

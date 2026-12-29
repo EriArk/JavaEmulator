@@ -32,6 +32,7 @@ for number, engine in [(69, 'picosystem'), (78, 'zaurus'), (79, 'didj')]:
 # Spot checks across directory boundaries. These do not describe a build graph.
 INPUTS = {
     '': 'LICENSE app/src/main/assets/licenses/GPL-3.0.txt settings.gradle app/build.gradle',
+    'app/src/main/assets/boards/common/': 'board.html screen.js worker.js',
     'tools/': 'portable_cores.py portable_matrix.py portable_dex.py platform_catalogue.py test_portable_cores.py',
     'tools/remote-build/': 'build-portable.sh container-build.sh portable_kit.py restore_platform.py '
                            'Dockerfile Dockerfile.portable portable-rust.sha256 run.sh',
@@ -66,6 +67,7 @@ NEW = {
         'nokiageos/portable/boot16.S',
 }
 GRANTS = {
+    'app/src/main/assets/boards/common/thumby-zero-timeout.txt': '14d9842e9467ce5948c4180091d0df2cc09e859fde9a7d3da7d4e993e18fcc40',
     'engines/patch-licenses/pico-emulator.txt': '84a438709d54092b97528e5ec7062a7d8a2cfca84e5a165a6821df8301c0a7a3',
     'engines/patch-licenses/didjemu.txt': '43e86cda77fdfbae61e09ea0076a55205aee1e5d2589d5b3ed0d4277b065857d',
     'engines/patch-licenses/PocketHLE.txt': '1a851dbea95a8881bd9ca9792827d54f0c66aeb59fe0e1959e15e9c4872ce988',
@@ -138,7 +140,7 @@ def main():
         sent = {m.name for m in tar if m.isfile() and m.size}
         for name, pin in GRANTS.items():
             if name in sent and sha256(tar.extractfile(name).read()).hexdigest() != pin:
-                raise ValueError(f'Wrong patch grant {name}')
+                raise ValueError(f'Wrong license notice {name}')
     print(len(files & sent), '/', len(files), 'sampled build, notice and catalogue files exported')
     print(sum(IMAGES.get(i) in sent for i in ids), '/', len(ids), 'selected shelf images exported')
     print(len(tracked), 'tracked paths screened by name')

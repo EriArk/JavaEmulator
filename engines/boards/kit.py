@@ -25,6 +25,8 @@ COMPANIONS = {
 }
 PICOSYSTEM = '424025ac8f22c269e77ce60465360df5fa4ae728a2bc49711232c68fd380d750'
 GPL = 'assets/licenses/GPL-3.0.txt'
+INPUT_ROOTS = tuple(f'build/{name}/' for name in COMPANIONS)
+SOURCE_ROOTS = ('boards/', 'board-support/', 'thumby-editor/')
 PACKAGED = {
     'espboy': ('espboy/', 'licenses/espboy-', 'boards/esp/'),
     'thumby-color': ('color/', 'licenses/color-', 'licenses/thumby-color-', 'boards/pico/'),
@@ -33,7 +35,7 @@ PACKAGED = {
 }
 
 
-def check_paths(path, roots):
+def check_paths(path, roots, *, excluded=()):
     # The extractor and the verifier must see the same files. Reject aliases
     # before matching prefixes, including paths which cross into a board root.
     seen = set()
@@ -46,6 +48,10 @@ def check_paths(path, roots):
                     any(part in ('', '.', '..') for part in name.removesuffix('/').split('/'))):
                 raise ValueError(f'Unsafe archive path {name}')
             key = name.casefold()
+            # Both ZIPs can also contain other platforms. Reject only board
+            # trees that belong in the other ZIP or the local build cache.
+            if key.startswith(excluded):
+                raise ValueError(f'Unexpected board directory in {path}: {name}')
             stem = key.removesuffix('/')
             # An entry named "boards" also affects "boards/esp/". Check
             # parent paths without folding unrelated Android resource names.
@@ -89,7 +95,37 @@ def gpl_text():
     return data
 
 
+def host_assets():
+    # Android merges these source directories with the generated assets.
+    # Comparing the archive with an unchecked checkout could accept a cached
+    # editor build or a missing notice on both sides of the comparison.
+    hosts = {
+        'thumby': (original.HOST, {
+            'thumby/index.html', 'thumby/runtime.js', 'licenses/thumby-art.txt',
+            'licenses/thumby-runtime.txt', 'licenses/thumby-re15.txt'}),
+        'espboy': (runtime.ROOT / 'engines/espboy/assets', {
+            'espboy/index.html', 'espboy/display.js', 'espboy/player.js', 'licenses/espboy-art.txt'}),
+        'thumby-color': (runtime.ROOT / 'engines/thumby/color/assets', {
+            'color/index.html', 'color/guest-fs.js', 'color/screen.js', 'color/worker.js',
+            'licenses/thumby-color-art.txt'}),
+    }
+    result = {}
+    for module, (root, expected) in hosts.items():
+        files = {}
+        for path in root.rglob('*'):
+            name = path.relative_to(root).as_posix()
+            if path.is_symlink() or (not path.is_dir() and name not in expected):
+                raise ValueError(f'{module}: unexpected host asset {name}')
+            if path.is_file() and path.stat().st_size:
+                files[name] = path.read_bytes()
+        if missing := expected - files.keys():
+            raise ValueError(f'{module}: missing or empty host asset {min(missing)}')
+        result[module] = files
+    return result
+
+
 def check_apk(path):
+    hosts = host_assets()
     check_paths(path, tuple('assets/' + root for group in PACKAGED.values() for root in group)
                 + ('assets/boards/', 'assets/webgames/', 'assets/licenses/'))
     with ZipFile(path) as archive:
@@ -102,9 +138,8 @@ def check_apk(path):
     for name, data in original.read(path, 'assets/', lambda k: k.startswith(prefixes)).items():
         owner = next(m for m, p in PACKAGED.items() if name.startswith(p))
         groups[owner][name] = data
-    for module, host in [('thumby', original.HOST), ('espboy', runtime.ROOT / 'engines/espboy/assets'),
-                         ('thumby-color', runtime.ROOT / 'engines/thumby/color/assets')]:
-        for name, data in runtime.read_tree(host).items():
+    for module, host in hosts.items():
+        for name, data in host.items():
             if groups[module].pop(name, None) != data:
                 raise ValueError(f'{path}: missing or stale {name}')
     for module, files in groups.items():
@@ -114,8 +149,9 @@ def check_apk(path):
 def check_inputs(path=None):
     """Read the full generated asset roots, including files ignored by an Android Sync task."""
     runtime.common_scripts()
+    host_assets()
     if path:
-        check_paths(path, tuple(f'build/{name}/' for name in COMPANIONS))
+        check_paths(path, INPUT_ROOTS, excluded=SOURCE_ROOTS + ('build/boards/',))
     inputs = {}
     for module in COMPANIONS:
         prefix = f'build/{module}/assets/'
@@ -134,7 +170,7 @@ def check_inputs(path=None):
 def check_sources(path=None):
     sources = {}
     if path:
-        check_paths(path, ('boards/', 'board-support/', 'thumby-editor/'))
+        check_paths(path, SOURCE_ROOTS, excluded=INPUT_ROOTS + ('build/boards/',))
     for board in runtime.MODULES:
         prefix = f'boards/{board}/'
         files = runtime.read_zip(path, prefix) if path else runtime.read_tree(runtime.SOURCES / board)
@@ -151,8 +187,14 @@ def check_sources(path=None):
     prefix = 'thumby-editor/'
     files = original.read(editor, prefix if path else '')
     sources.update({prefix + name: data for name, data in files.items()})
+    # Keep the pinned TinyCircuits tree pristine. Ship the scheduler's
+    # additional terms alongside it, including in the standalone source ZIP.
+    notice = 'board-support/' + runtime.TIMEOUT_NOTICE
+    sources[notice] = runtime.common_scripts()[runtime.TIMEOUT_NOTICE]
     if path:
         with ZipFile(path) as archive:
+            if notice not in archive.namelist() or archive.read(notice) != sources[notice]:
+                raise ValueError(f'Missing or changed {notice}')
             for name in archive.namelist():
                 if (not name.endswith('/') and name.startswith(('boards/', 'board-support/'))
                         and name not in sources):

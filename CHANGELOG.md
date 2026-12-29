@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Board flash recovery and complete Thumby terms
+
+Local source protects ESPboy and Color flash during incompatible launches and retries. The Thumby source kit and app retain the scheduler terms. [Host checks](docs/checks/2026-12-30-board-followup.md) include rejection of stale terms in a platform merge. No Android rollout.
+
 ## 2026-12-30 — Private firmware recovery for three handhelds
 
 Library transfer warns about unencrypted games, saves and firmware. A new [private backup path](docs/checks/2026-12-30-firmware-backup.md) checks three firmware directories and selected models, stops conflicting restores and leaves existing choices intact. Local source only.

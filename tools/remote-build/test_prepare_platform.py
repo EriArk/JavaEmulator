@@ -95,9 +95,10 @@ class PlatformPrepareTest(unittest.TestCase):
     def test_merge_and_refuse_overwrite(self):
         boards = {f'build/{name}/assets/core': b'new' for name in
                   ('espboy', 'thumby', 'thumby-color', 'rp2040-boot')}
-        sources = {'boards/esp/core.c': b'new', 'board-support/color/file.c': b'new'}
+        notice = kit.runtime.TIMEOUT_NOTICE
+        sources = {'boards/esp/core.c': b'new', 'board-support/color/file.c': b'new',
+                   'board-support/' + notice: kit.runtime.common_scripts()[notice]}
         write_zip(self.root / 'board-inputs.zip', {**boards, OVERLAY: b'unselected'})
-        write_zip(self.root / 'board-sources.zip', {**sources, 'extra': b'unselected'})
         stages = {'/'.join(key.split('/')[1:3]) for key in boards}
         remaining = platform.REQUIRED - stages - {'picopad/assets', 'gnex/assets', 'exen/jniLibs'}
         base = {f'build/{stage}/fixture': b'keep' for stage in remaining}
@@ -120,6 +121,12 @@ class PlatformPrepareTest(unittest.TestCase):
             stack.enter_context(patch.object(prepare, 'EXEN_SHA256', sha256(b'fixed').hexdigest()))
             pins = {PICO: sha256(b'pico').hexdigest()}
             stack.enter_context(patch.object(platform, 'PICOPAD', pins))
+            archive = self.root / 'board-sources.zip'
+            write_zip(archive, {**sources, 'board-support/' + notice: b'stale'})
+            with self.assertRaisesRegex(ValueError, 'Missing or changed board-support/'):
+                self.prepare_pair(layers)
+            self.assertFalse(self.out.exists())
+            write_zip(archive, {**sources, 'extra': b'unselected'})
             self.prepare_pair(layers)
             with self.assertRaisesRegex(ValueError, 'new destination'):
                 prepare.prepare([self.root], self.root, self.out)
