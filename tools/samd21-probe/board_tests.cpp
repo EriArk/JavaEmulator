@@ -6,6 +6,7 @@
 #include <cassert>
 #include <fstream>
 #include <filesystem>
+#include <iterator>
 #include "../../engines/samd21/machine.cpp"
 
 using namespace samd;
@@ -55,6 +56,75 @@ static u8 command(Card &card, u8 cmd, u32 arg) {
     return card.transfer(255);
 }
 
+static void softwareReset(const fs::path &path) {
+    // Generated Thumb program. Request a system reset once, then report
+    // the reset cause in r1 and sleep. An ignored request leaves r2 zero.
+    u8 image[128]{};
+    set(image, sram + 0x8000, 4);
+    set(image + 4, origin + 97, 4);
+    const u16 code[] = {
+        0x4804, 0x7801, 0x2940, 0xd003, // LDR PM_RCAUSE, LDRB, CMP SYST, BEQ done
+        0x4803, 0x4904, 0x6001, 0xe7fe, // LDR AIRCR, LDR key and SYSRESETREQ, STR, spin
+        0x2242, 0xbf30,                 // done: MOVS r2, #66, WFI
+    };
+    for (unsigned i = 0; i < std::size(code); ++i) set(image + 96 + 2*i, code[i], 2);
+    set(image + 116, 0x40000438, 4);
+    set(image + 120, 0xe000ed0c, 4);
+    set(image + 124, 0x05fa0004, 4);
+    auto game = path / "game.bin";
+    auto card = path / "sd.img";
+    assert(replaceFile(game.string(), image, sizeof(image)));
+    std::ofstream(card, std::ios::binary).put('X');
+    fs::resize_file(card, 1024);
+    assert(meta_open(game.c_str(), path.c_str()));
+    auto &m = *machine;
+    assert(command(m.card, 24, 1) == 0);
+    m.card.transfer(0xfe);
+    for (int i = 0; i < 514; ++i) m.card.transfer(0x37);
+    assert(m.card.transfer(255) == 5);
+    assert(command(m.card, 24, 0) == 0);
+    m.card.transfer(0xfe);
+    m.card.transfer(0);
+    m.write(0x3ff00, 0x12345678);
+    m.write(nvm, 0xa504);
+    m.write(0x3ff40, 0); // uncommitted page buffer
+    m.write(sram + 4, 0x11223344);
+    m.write(scs + 0xd08, sram);
+    m.write(scs + 0x100, 1);
+    m.write(scs + 0xd0c, 0x01230004); // bad key
+    m.write(scs + 0xd0c, 0x05fa0000); // no reset bit
+    m.write(scs + 0xd0c, 0x05fa0004, 2);
+    m.control = 1;
+    m.write(scs + 0xd0c, 0x05fa0004); // unprivileged thread
+    assert(!m.resetRequested);
+    m.control = 0;
+    m.mask = 1;
+    int16_t audio[804];
+    assert(!meta_frame(0, audio));
+    assert(m.r[15] == origin + 96 && m.r[13] == sram + 0x8000);
+    assert(!meta_frame(0, audio));
+    assert(m.r[2] == 66 && m.r[1] == 0x40 && m.sleeping && !m.stopped);
+    assert(!m.mask && !m.enabled && m.vectorTable == origin);
+    assert(m.read(sram + 4) == 0x11223344);
+    m.write(nvm, 0xa504);
+    assert(m.read(0x3ff40) == 0xffffffff && m.read(0x3ff00) == 0x12345678);
+    auto checkSector = [](Card &sd) {
+        assert(command(sd, 17, 1) == 0 && sd.transfer(255) == 0xfe);
+        for (int i = 0; i < 512; ++i) assert(sd.transfer(255) == 0x37);
+        sd.deselect();
+    };
+    checkSector(m.card);
+    assert(meta_flush());
+    meta_close();
+    assert(std::ifstream(card, std::ios::binary).get() == 'X');
+    assert(meta_open(game.c_str(), path.c_str()));
+    assert(machine->read(0x3ff00) == 0x12345678 && machine->read(sram + 4) == 0);
+    assert(machine->read(0x40000438, 1) != 0x40);
+    checkSector(machine->card);
+    meta_close();
+    assert(fs::remove(card) && fs::remove(game) && fs::remove(path / "flash.bin"));
+}
+
 static void existingCard(fs::path path) {
     auto backing = path / "sd.img";
     // A non-default size with no source directory. Never reformat or resize.
@@ -98,6 +168,7 @@ int main(int argc, char **argv) {
     auto m = std::make_unique<Machine>();
     cpu(*m);
     existingCard(argv[1]);
+    softwareReset(argv[1]);
     assert(fs::remove(argv[1]));
-    puts("PASS flags, shifts, nested exceptions, boundaries, existing SD, partial and multi-block writes");
+    puts("PASS CPU, exceptions, boundaries, SD I/O, software reset, flash and card relaunch");
 }

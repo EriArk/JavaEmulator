@@ -38,6 +38,14 @@ project's own illustration.
   only after a guest modification. A short flash or partial-sector card fails
   to open. There is no automatic migration, repair or deletion. Make a backup
   before comparing different engines on a player's installation.
+- A keyed `SYSRESETREQ` restarts the application from its flash vectors.
+  The CPU and peripheral registers reset. SRAM, programmed flash and complete
+  card writes survive. A new launch starts with fresh SRAM and opens the
+  per-game files again. Neither path emulates a bootloader.
+- In the [tested Gruniożerca META build](../../docs/checks/2026-12-29-samd21-score.md)
+  the game reads its record before SD setup. A retry keeps the record in
+  memory. After relaunch a lower positive score can replace an older record.
+  Use disposable card copies for compatibility checks.
 - Timing is approximate. Peripheral coverage targets the Arduino libraries
   exercised by the probes. USB, arbitrary boards, boot menus, full hardware
   fault handling and cycle accuracy are outside the verified scope. A guest
@@ -47,6 +55,8 @@ project's own illustration.
 
 Run one process at a time from the project root. These commands need C++17
 and Python 3. The diagnostic program is generated in a temporary directory.
+To isolate host libraries and temporary replays, set `SAMD21_HOST_DIR` to
+the same private build directory for both the host build and Python probe.
 
 ```sh
 bash engines/samd21/build.sh host
@@ -57,15 +67,21 @@ build/samd21-tests build/samd21-test-card
 ```
 
 Pass `gamebuinometa` or `tinyarcade` after `host` and use `--board` for a
-single-board run. The board test creates and removes its own new directory.
+single-board run. Compile the board test again with `-DABYSS_TINY_ARCADE`
+for the Tiny Arcade reset vector. The test creates and removes its own new directory.
 The optional [game replays](../../tools/samd21-probe/verify.py) require local
 copies of the specified [fixtures](../../docs/checks/2026-12-29-samd21-portable.md).
 Each input must be a game.bin beside its imported sd/ tree. Saves are kept
-under the temporary test directory.
+under the temporary test directory. The replays compare score labels and
+save contents after a record, an in-game retry and a new launch. With
+`--reopen-card`, the probe uses a temporary copy of a previous 96 MiB test
+image, runs just the new launch and compares the entire card afterwards.
 
 ```sh
 python3 -B tools/samd21-probe/verify.py \
   --gruniozerca /path/to/meta/game.bin --jumprope /path/to/tiny/game.bin
+python3 -B tools/samd21-probe/verify.py --board gamebuinometa \
+  --gruniozerca /path/to/meta/game.bin --reopen-card /path/to/probe/sd.img
 ```
 
 The [JNI probe](../../tools/samd21-probe/JniProbe.java) additionally requires

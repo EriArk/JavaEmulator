@@ -63,11 +63,12 @@ static constexpr u32 sram = 0x20000000, port = 0x41004400, dmac = 0x41004800,
                      nvm = 0x41004000, spi = 0x42000800, tc5 = 0x42003400,
                      adc = 0x42004000, dac = 0x42004800, scs = 0xe000e000;
 
-struct Machine final : Thumb<Machine> {
-    u8 flash[256*1024]{}, ram[32*1024]{}, regs[3][0x5000]{};
-    Card card;
-    std::string flashFile;
-    bool flashChanged{};
+struct Machine;
+// Reset the CPU and its on-chip peripherals together. Keep the memory
+// arrays and open storage outside this small, assignable part of the board.
+struct Controller : Thumb<Machine> {
+    bool resetRequested{};
+    u8 resetCause{};
     u32 page = ~0u;
     u8 buffer[64]{};
     u32 dir[2]{}, out[2]{}, enabled{}, pending{}, vectorTable = origin;
@@ -75,9 +76,6 @@ struct Machine final : Thumb<Machine> {
     u32 tick{}, reload{}, systick{}, flags{};
     u32 period{}, divider{}, timerMask{}, timerFlags{}, random = 42;
     int sound{}, bias = -1;
-    u64 clocks{}, nextSample = 1000;
-    int16_t *pcm{};
-    unsigned samples{};
     struct Channel {
         u32 desc{}, config{};
         u8 control{}, mask{}, flags{};
@@ -85,6 +83,17 @@ struct Machine final : Thumb<Machine> {
     } channels[12];
     unsigned selected{};
     u32 work{};
+};
+
+struct Machine final : Controller {
+    u8 flash[256*1024]{}, ram[32*1024]{}, regs[3][0x5000]{};
+    Card card;
+    std::string flashFile;
+    bool flashChanged{};
+    size_t programLength{};
+    u64 clocks{}, nextSample = 1000;
+    int16_t *pcm{};
+    unsigned samples{};
 #ifndef ABYSS_TINY_ARCADE
     Display display;
 #endif
@@ -94,6 +103,8 @@ struct Machine final : Thumb<Machine> {
 
     ~Machine() { card.close(); }
     bool boot(const std::string &game, const std::string &saves);
+    bool loadVectors();
+    void softwareReset();
     bool flush();
     void frame(int16_t *mono);
     void interrupt(unsigned id) { flags |= 1u << id; }
@@ -288,6 +299,7 @@ u32 Machine::systemRead(u32 off, unsigned size) {
     case 0xd00: return 0x410cc601;
     case 0xd04: return exception | ((flags & 0x8000) << 11);
     case 0xd08: return vectorTable;
+    case 0xd0c: return 0xfa050000; // AIRCR.VECTKEYSTAT
     }
     if (off >= 0x400 && off < 0x420 && size <= 0x420-off) return get(priorities+16+(off-0x400), size);
     if (off >= 0xd1c && off < 0xd24 && size <= 0xd24-off) return get(priorities+8+(off-0xd1c), size);
@@ -309,6 +321,10 @@ void Machine::systemWrite(u32 off, u32 x, unsigned size) {
         if (x & (1 << 28)) interrupt(14);
         break;
     case 0xd08: vectorTable = x & ~127u; break;
+    case 0xd0c: // AIRCR.SYSRESETREQ requires a keyed, privileged word write.
+        if (size == 4 && (x >> 16) == 0x05fa && (x & 4) && (exception || !(control & 1)))
+            resetRequested = true;
+        break;
     }
     if (off >= 0x400 && off < 0x420 && size <= 0x420-off) set(priorities+16+(off-0x400), x, size);
     if (off >= 0xd1c && off < 0xd24 && size <= 0xd24-off) set(priorities+8+(off-0xd1c), x, size);
@@ -348,6 +364,7 @@ u32 Machine::ioRead(u32 a, unsigned size) {
     }
     if (a-dmac >= 32 && a-dmac < 80 && !(a-dmac >= 52 && a-dmac < 60)) return dmaRead(a-dmac);
     switch (a) {
+    case 0x40000438: return resetCause; // PM.RCAUSE
     case 0x4000080c: return 0xfe; // oscillator locks and DFLL ready
     case 0x40000c01: return 0; // GCLK synchronized
     case 0x41002018: return 0x10010005; // D21G18A
@@ -484,9 +501,37 @@ void Machine::frame(int16_t *mono) {
         if (work && budget) { --budget; transfer(__builtin_ctz(work)); }
         if (flags || (enabled & pending)) service();
         if (!sleeping) step();
+        if (resetRequested) {
+            // Stop this slice at the instruction boundary. Even a guest
+            // that resets on entry can request at most one reset per slice.
+            softwareReset();
+            break;
+        }
         advance(sleeping ? 32 : 3);
     }
     std::fill(mono + samples, mono + 804, 0);
+}
+
+bool Machine::loadVectors() {
+    r[13] = get(flash+origin, 4);
+    u32 reset = get(flash+origin+4, 4);
+    if (r[13] <= sram || r[13]-sram > sizeof(ram) || (r[13] & 3) ||
+        !(reset & 1) || reset-origin >= programLength) return false;
+    r[15] = reset & ~1u;
+    return true;
+}
+
+void Machine::softwareReset() {
+    static_cast<Controller &>(*this) = Controller{};
+    memset(regs, 0, sizeof(regs));
+    resetCause = 1 << 6; // SYST
+    // SRAM survives until the guest startup code initializes its sections.
+    // Drop the partial SPI transaction but retain dirty sectors and flash.
+    card.deselect();
+#ifdef ABYSS_TINY_ARCADE
+    tiny_reset();
+#endif
+    stopped = !loadVectors();
 }
 
 bool Machine::boot(const std::string &game, const std::string &saves) {
@@ -495,8 +540,8 @@ bool Machine::boot(const std::string &game, const std::string &saves) {
     memset(flash, 255, sizeof(flash));
     FILE *fp = fopen(game.c_str(), "rb");
     if (!fp) return false;
-    size_t length = fread(flash+origin, 1, sizeof(flash)-origin, fp);
-    bool ok = length >= 96 && fgetc(fp) == EOF && !ferror(fp);
+    programLength = fread(flash+origin, 1, sizeof(flash)-origin, fp);
+    bool ok = programLength >= 96 && fgetc(fp) == EOF && !ferror(fp);
     fclose(fp);
     if (!ok) return false;
     flashFile = saves + "/flash.bin";
@@ -506,10 +551,7 @@ bool Machine::boot(const std::string &game, const std::string &saves) {
         fclose(fp);
         if (!ok) return false;
     } else if (errno != ENOENT) return false;
-    r[13] = get(flash+origin, 4);
-    u32 reset = get(flash+origin+4, 4);
-    if (r[13] <= sram || r[13]-sram > sizeof(ram) || (r[13] & 3) || !(reset & 1) || reset-origin >= length) return false;
-    r[15] = reset & ~1u;
+    if (!loadVectors()) return false;
     if (!card.open(game.substr(0, slash) + "/sd", saves + "/sd.img")) return false;
     memset(pix, 0, sizeof(pix));
     meta_pixels = 0;

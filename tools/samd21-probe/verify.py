@@ -3,15 +3,18 @@
 """Run a generated Thumb cartridge, optionally followed by local homebrew replays."""
 import argparse
 import ctypes as ct
+import filecmp
 import hashlib
 import os
 from pathlib import Path
+import shutil
 import struct
 from tempfile import TemporaryDirectory
 import time
 import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
+BUILD = Path(os.environ.get('SAMD21_HOST_DIR') or ROOT / 'build')
 BOARDS = {'gamebuinometa': (0x4000, 160, 128), 'tinyarcade': (0x10000, 96, 64)}
 
 
@@ -82,7 +85,7 @@ def diagnostic(board):
 class Core:
     def __init__(self, board):
         _, self.width, self.height = BOARDS[board]
-        lib = ROOT / 'build' / (board + '-portable') / ('libabyss' + board + '_portable.so')
+        lib = BUILD / (board + '-portable') / ('libabyss' + board + '_portable.so')
         self.core = ct.CDLL(str(lib))
         self.core.meta_open.argtypes = [ct.c_char_p, ct.c_char_p]
         self.core.meta_open.restype = self.core.meta_flush.restype = ct.c_bool
@@ -175,7 +178,26 @@ def guest_save(card, tiny):
         return f.read(size)
 
 
-def replay(board, folder, game):
+def check_scores(pixels, tiny, phase):
+    # Only hash the rows with the score labels. The rest of the scene animates.
+    if tiny:
+        area = b''.join(pixels[y*192:y*192+128] for y in range(10))
+        # The record changes colour while the current score equals it.
+        expected = {'start': (0x57c1f759, 8), 'record': (0x5c7dbeb6, 9),
+                    'retry': (0xbdeae338, 9), 'reopen': (0xbdeae338, 9)}
+    else:
+        area = pixels[38*320:64*320]
+        # YOUR SCORE / TOP SCORE on Game Over. This build initializes the
+        # record before the SDK mounts the SD card on a new launch.
+        expected = {'record': (0xa6c68f3f, '1/1'), 'retry': (0x5b90f88e, '0/1'),
+                    'reopen': (0x41e1964f, '0/0')}
+    checksum, scores = expected[phase]
+    actual = zlib.crc32(area)
+    assert actual == checksum, (phase, hex(actual), hex(checksum))
+    print(phase, 'display', scores, hex(actual), flush=True)
+
+
+def replay(board, folder, game, reopen_card=None):
     """Only use the specified author's binary and companion files, in a disposable save directory."""
     tiny = board == 'tinyarcade'
     sha = ('deadadd36cf4900db82ad6ab362942ff1898157a218a344eff15f36aae2ca424' if tiny else
@@ -187,18 +209,30 @@ def replay(board, folder, game):
         assert (game.parent / 'sd/gruniozerca-meta/SFX/menu.wav').is_file()
     vm = Core(board)
     saves = folder / 'replay'
-    saves.mkdir()
-    for cold in (False, True):
+    saves.mkdir(parents=True)
+    card = saves / 'sd.img'
+    written = None
+    if reopen_card:
+        # The argument is an earlier probe image. Never open it for guest writes.
+        assert reopen_card.is_file() and reopen_card.stat().st_size == 96 * 1024 * 1024
+        shutil.copyfile(reopen_card, card)
+        written = guest_save(card, tiny)
+    for cold in ((True,) if reopen_card else (False, True)):
         assert vm.start(game, saves)
         frames = 0
+        pixels = None
         levels = set()
         if tiny:
-            count = 11 if cold else 868
+            count = 11 if cold else 948
             presses = [(77 + 85 * i, 12, 17) for i in range(9)]
+            presses.append((932, 6, 17))  # restart after the Game Over input delay
+            checks = {7: 'reopen'} if cold else {7: 'start', 867: 'record', 947: 'retry'}
         else:
-            count = 124 if cold else 220
+            count = 124 if cold else 272
             presses = [(42, 9, 16), (70, 8, 16)]
-            presses += [(93, 7, 64)] if cold else [(90, 16, 2), (191, 6, 64)]
+            presses += [(93, 7, 64)] if cold else [(90, 16, 2), (191, 6, 64),
+                                                  (222, 7, 16), (242, 7, 64)]
+            checks = {123: 'reopen'} if cold else {219: 'record', 271: 'retry'}
         for t in range(count):
             # One emulated session at a time, with idle time between batches.
             if t % 5 == 0:
@@ -209,25 +243,30 @@ def replay(board, folder, game):
             if frame:
                 frames += 1
                 pixels = frame
-            if tiny and t == 7:
-                # High Score label and digits, sampled before the first jump.
-                label = b''.join(pixels[y*192:y*192+128] for y in range(10))
-                assert zlib.crc32(label) == (0xbdeae338 if cold else 0x57c1f759)
+            if t in checks:
+                phase = checks[t]
+                assert pixels
+                check_scores(pixels, tiny, phase)
+                if phase == 'record':
+                    assert vm.core.meta_flush()
+                    written = guest_save(card, tiny)
         vm.stop()
         assert frames > count // 2
-        score = guest_save(saves / 'sd.img', tiny)
+        score = guest_save(card, tiny)
+        assert score == written
         if tiny:
             assert score == struct.pack('<I', 9)
             assert levels == {0}
         else:
-            assert score[:4] == b'grun' and score[74:78] == struct.pack('<I', 1)
+            # 64 slots, no blob data, integer slot zero defined at offset 10.
+            assert score[:11] == struct.pack('<4sHIB', b'grun', 64, 0, 0x80)
+            assert score[74:78] == struct.pack('<I', 1)
             assert len(levels) > 100 and min(levels) < 0 < max(levels)
-        if cold:
-            assert score == written
-        else:
-            written = score
         print(board, 'reopen' if cold else 'play', 'fresh', frames, 'audio range',
               min(levels), max(levels), 'save', hashlib.sha256(score).hexdigest(), flush=True)
+    if reopen_card:
+        assert filecmp.cmp(reopen_card, card, shallow=False)
+        print(board, 'PASS complete card unchanged')
 
 
 if __name__ == '__main__':
@@ -237,11 +276,17 @@ if __name__ == '__main__':
     parser.add_argument('--board', choices=BOARDS)
     parser.add_argument('--gruniozerca', type=Path, help='Path to imported META game.bin')
     parser.add_argument('--jumprope', type=Path, help='Path to imported Tiny Arcade game.bin')
+    parser.add_argument('--reopen-card', type=Path,
+                        help='Run only the cold replay on a copy of a previous 96 MiB probe card')
     args = parser.parse_args()
-    with TemporaryDirectory(dir=ROOT / 'build') as tmp:
+    fixtures = {'gamebuinometa': args.gruniozerca, 'tinyarcade': args.jumprope}
+    if args.reopen_card and not fixtures.get(args.board):
+        parser.error('--reopen-card requires --board and the matching game')
+    with TemporaryDirectory(dir=BUILD) as tmp:
         for board in ([args.board] if args.board else BOARDS):
             folder = Path(tmp) / board
-            test(board, folder)
-            fixture = args.jumprope if board == 'tinyarcade' else args.gruniozerca
+            if not args.reopen_card:
+                test(board, folder)
+            fixture = fixtures[board]
             if fixture:
-                replay(board, folder, fixture.resolve())
+                replay(board, folder, fixture.resolve(), args.reopen_card)

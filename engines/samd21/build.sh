@@ -3,8 +3,9 @@
 set -euo pipefail
 port=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$port/../.." && pwd)
+build="$root/build"
 case "${1:-}" in
-    host) cxx=${CXX:-c++} ;;
+    host) cxx=${CXX:-c++}; build=${SAMD21_HOST_DIR:-$build} ;;
     android)
         bin="${ANDROID_NDK_HOME:?Set ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/bin"
         cxx="$bin/aarch64-linux-android29-clang++"
@@ -16,14 +17,14 @@ case "${2:-}" in
     gamebuinometa|tinyarcade) cores=("$2") ;;
     *) exit 2 ;;
 esac
-mkdir -p "$root/build"
-work=$(mktemp -d "$root/build/samd21-XXXXXXXX")
+mkdir -p "$build"
+work=$(mktemp -d "$build/samd21-XXXXXXXX")
 trap 'rm -r -- "$work"' EXIT
 flags=(-O2 -fPIC -Wall -Wextra -Werror -ffunction-sections -fdata-sections)
 if [[ "$1" == android ]]; then flags+=(-fvisibility=hidden); fi
 "$cxx" -std=c++17 "${flags[@]}" -c "$port/card.cpp" -o "$work/card.o"
 for core in "${cores[@]}"; do
-    stage="$root/build/$core-portable"
+    stage="$build/$core-portable"
     mkdir -p "$stage"
     name="libabyss${core}_portable.so"
     board=()

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## SAMD21 software reset and score recovery (2026-12-29)
+
+**Local standalone cores.** Gamebuino META and Tiny Arcade now process a guest software reset at an instruction boundary and retain completed flash and card writes. Jumprope kept a high score of nine across a retry and relaunch. In the tested Gruniożerca META binary, reading the score before SD startup leaves the previous file intact until a lower score can replace it. [Reproduction on isolated copies and remaining device checks](checks/2026-12-29-samd21-score.md).
+
 ## Tiger Game.com without the shared MAME library (2026-12-29)
 
 **Local debug source only.** Tiger Game.com adds an eighth shelf to the standalone handheld core. The seven replacement modules now cover **14 of the 31 candidate shelves** outside the recorded 59-platform ARM64 selection. Linux tests imported a generated collection, started both slots and preserved separate saves for paired and single cartridges. No commercial firmware or game, Android build, physical device or release was tested in this pass. [Inputs, coverage and remaining checks](checks/2026-12-29-gamecom-portable.md).
