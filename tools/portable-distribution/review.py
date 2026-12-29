@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""Compare selected portable inputs in a local commit with its Git archive."""
+import argparse
+import ast
+from hashlib import sha256
+from io import BytesIO
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tarfile
+
+ROOT = Path(__file__).resolve().parents[2]
+ART = 'design-concepts/platform-stickers'
+# Input filenames before the bridges rename them. Key by shelf so shared
+# modules, replacement engines and additions can be checked independently.
+WEBP = {
+    9: 'gp32', 15: 'gameking', 17: 'mre', 22: 'pocketpc', 23: 'gizmondo',
+    28: 'hartung', 29: 'epoch', 37: 'microvision', 38: 'brick-e23',
+    42: 'rzone', 43: 'gamecom', 49: 'zodiac', 52: 'vsmile', 53: 'leapster',
+    56: 'gp2x', 57: 'wiz', 58: 'caanoo', 61: 'pmb', 62: 'n9000', 63: 'maemo',
+    64: 'meego', 66: 'wp7', 67: 'bada', 73: 'exen', 82: 'gamebuinometa',
+    83: 'tinyarcade', 87: 'motoezx', 88: 'motomagx',
+}
+IMAGES = {i: f'{ART}/{name}.webp' for i, name in WEBP.items()}
+IMAGES[41] = 'engines/gameking/bridge/src/main/res/drawable/sticker_tigerlcd.xml'
+for number, engine in [(69, 'picosystem'), (78, 'zaurus'), (79, 'didj')]:
+    IMAGES[number] = f'engines/{engine}/portable/res/drawable/sticker_{engine}.xml'
+
+# Spot checks across directory boundaries. These do not describe a build graph.
+INPUTS = {
+    '': 'LICENSE app/src/main/assets/licenses/GPL-3.0.txt settings.gradle app/build.gradle',
+    'tools/': 'portable_cores.py portable_matrix.py portable_dex.py platform_catalogue.py test_portable_cores.py',
+    'tools/remote-build/': 'build-portable.sh container-build.sh portable_kit.py restore_platform.py '
+                           'Dockerfile Dockerfile.portable portable-rust.sha256 run.sh',
+    'tools/linux-guest-probe/': 'build.sh prepare.py check.py',
+    'docs/catalogue/': 'published.json tester.properties shelves.tsv',
+    'engines/': 'handheld/portable.gradle handheld/native/frontend.h handheld/native/checkpoint.h symbian/source-lock.json '
+                'tinyarcade/native/tiny-board.h didj/native/host.cpp zaurus/runner.cpp '
+                'arm/sky/prepare.py boards/runtime.py boards/pico.sources boards/kit.py boards/support.py '
+                'thumby/prepare.py picopad/runtime-files.sha256 picosystem/native/frontend.c gamebuinometa/native/frontend.c '
+                'gp2x/mobile/stb.sha256 gp2x/mobile/exports.map gp2x/portable/prepare.py gp2x/motorola-portable/prepare.py '
+                'mre/portable/prepare.py winphone/bridge/src/portable/AndroidManifest.xml winphone/portable/Interpreter.java '
+                'picosystem/portable/pico.patch didj/native/android.patch didj/portable/sky.patch '
+                'didj/portable/sources.sha256 zaurus/portable/spitz.patch zaurus/portable/sources.sha256 '
+                'pocketpc/session-clock.patch pocketpc/fmod.rs gizmondo/host.patch mre/native/pack-font.py '
+                'bada/osp/sources.py bada/osp/prepare.py bada/osp/CMakeLists.txt exen/portable/notice.txt '
+                'exen/portable/build-android.sh gp2x/motorola-portable/portable.patch '
+                'winphone/bridge/src/portable/assets/licenses/wp7-portable.txt',
+    'engines/gameking/portable/': 'prepare.py inputs.sha256 MICROVISION.txt BRICK.txt SEGMENTS.txt '
+                                  'SHARP.txt GAMECOM.txt leapster/NOTICE.txt vsmile/NOTICE.txt',
+    'engines/gameking/bridge/src/': 'portable/assets/licenses/gameking-art.txt main/assets/microvision/catalog.xml '
+                                    'main/assets/vsmile-cart-crcs.txt main/assets/leapster-cart-crcs.txt',
+    'engines/samd21/': 'bridge.gradle build.sh gamebuinometa.txt tinyarcade.txt',
+    'engines/wince-portable/': 'bridge.gradle build.py prepare.py workspace.py wince_sources.py notices.py '
+                               'notices.sha256 inputs.sha256 sources.sha256 pc.lock giz.lock pc.registry giz.registry',
+    'engines/rp2040-boot/': 'stage.py build.sh README.md guest.S math.S',
+}
+NEW = {
+    61: 'pmb887x/portable/sources.py pmb887x/portable/assets.sha256 pmb887x/portable/Dockerfile '
+        'pmb887x/portable/rom.c gp2x/launch.c',
+    62: 'nokiageos/portable/prepare.py nokiageos/portable/origin.py nokiageos/portable/selection.py '
+        'nokiageos/portable/plan.py nokiageos/portable/sources.sha256 nokiageos/portable/upstream.sha256 '
+        'nokiageos/portable/boot16.S',
+}
+GRANTS = {
+    'engines/patch-licenses/pico-emulator.txt': '84a438709d54092b97528e5ec7062a7d8a2cfca84e5a165a6821df8301c0a7a3',
+    'engines/patch-licenses/didjemu.txt': '43e86cda77fdfbae61e09ea0076a55205aee1e5d2589d5b3ed0d4277b065857d',
+    'engines/patch-licenses/PocketHLE.txt': '1a851dbea95a8881bd9ca9792827d54f0c66aeb59fe0e1959e15e9c4872ce988',
+}
+BRIDGES = ('gp32 gameking mre pocketpc gizmondo zodiac gp2x winphone bada picosystem exen zaurus '
+           'didj gamebuinometa tinyarcade pmb887x nokiageos').split()
+PAYLOAD = re.compile(
+    r'\.(?:apk|aab|aar|dex|jar|exe|dll|so(?:\.\d+)*|o|a|wasm|zip|7z|rar|gz|tgz|xz|tar|whl|crate|deb|'
+    r'bin|[bdp]?rom|uf2|img|fdpack|qcow2|sav|sram|tgc|gxb|gpe|gph|prc|pdb|armz|xap|vxp|exn|geo|'
+    r'vsmile|leapster|cab|mgx|mpkg|pep|jks|keystore|\w*state)$|'
+    r'/(?:kernel|zImage|brom\.c|brom_data\.h|dsp_rom\.c|reference\.properties|keystore\.properties)$', re.I)
+
+
+def git(*args):
+    return subprocess.check_output(['git', '--no-optional-locks', *args], cwd=ROOT,
+                                   env={**os.environ, 'GIT_ALLOW_PROTOCOL': ''})
+
+
+def inputs(ids):
+    paths = {base + name for base, names in INPUTS.items() for name in names.split()}
+    paths.update(f'engines/{name}/bridge/build.gradle' for name in BRIDGES)
+    paths.add(f'{ART}/README.md')
+    paths.add('engines/patch-licenses/README.md')
+    paths.update(GRANTS)
+    for folder in ('gp32/portable', 'gameking/portable', 'mre/portable', 'zodiac/portable', 'gp2x/portable',
+                   'gp2x/mobile', 'gp2x/motorola-portable', 'bada/osp', 'picosystem/portable'):
+        paths.update(f'engines/{folder}/{file}' for file in ('build.sh', 'NOTICE.txt'))
+    for directory in ('zaurus', 'didj'):
+        paths.add(f'engines/{directory}/portable/NOTICE.txt')
+    for name in ('gp32/GP32-device-art', 'mre/mre-art', 'mre/mre-unifont', 'pocketpc/pocketpc-art',
+                 'gizmondo/gizmondo-art', 'gp2x/GP2X-device-art', 'gp2x/Wiz-device-art',
+                 'gp2x/Caanoo-device-art', 'gp2x/MotoEZX'):
+        folder, file = name.split('/')
+        paths.add(f'engines/{folder}/bridge/src/main/assets/licenses/{file}.txt')
+    for number, engine in [(61, 'pmb887x'), (62, 'nokiageos')]:
+        if number in ids:
+            paths.update('engines/' + p for p in NEW[number].split())
+            paths.update(f'engines/{engine}/portable/{file}' for file in ('NOTICE.txt', 'build.sh'))
+            paths.add(f'tools/{engine}-probe/check.py')
+    if 61 in ids:
+        paths.add('tools/pmb887x-probe/configure.py')
+    return paths
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('revision', nargs='?', default='HEAD')
+    args = cli.parse_args()
+    rev = git('rev-parse', '--verify', '--end-of-options', args.revision + '^{}').decode().strip()
+    if git('cat-file', '-t', rev).strip() not in (b'commit', b'tree'):
+        cli.error('Pass a Git commit or tree')
+    source = git('cat-file', 'blob', rev + ':tools/portable_matrix.py')
+    matrix, = [ast.literal_eval(n.value) for n in ast.parse(source).body if isinstance(n, ast.Assign)
+               and any(isinstance(t, ast.Name) and t.id == 'SELECTIONS' for t in n.targets)]
+    ids = set().union(*(numbers for _, numbers in matrix.values()))
+    public = set(json.loads(git('cat-file', 'blob', rev + ':docs/catalogue/published.json'))['arm64'])
+    print(rev, len(matrix), 'modules,', len(ids - public), 'additional shelves, replacements', sorted(ids & public))
+    files = inputs(ids)
+    roots = [f'engines/{n}' for n in BRIDGES + ['samd21', 'arm', 'handheld', 'wince-portable', 'rp2040-boot', 'boards']]
+    roots += ['tools/remote-build', 'tools/portable-distribution', ART]
+    roots += [f'tools/{p}-probe' for p in 'linux-guest bada exen gameking gp2x gp32 leapster moto-linux mre nokia-linux '
+              'nokiageos picosystem pmb887x samd21 wince wp7 zodiac'.split()]
+    tracked = set(git('ls-tree', '-rz', '--name-only', rev, '--', *roots, *sorted(files)).decode().split('\0')[:-1])
+    requested = files | set(IMAGES.values())
+    # Only small, named repository files enter this in-memory archive.
+    data = git('archive', '--format=tar', rev, '--', *sorted(requested & tracked))
+    with tarfile.open(fileobj=BytesIO(data), mode='r:') as tar:
+        sent = {m.name for m in tar if m.isfile() and m.size}
+        for name, pin in GRANTS.items():
+            if name in sent and sha256(tar.extractfile(name).read()).hexdigest() != pin:
+                raise ValueError(f'Wrong patch grant {name}')
+    print(len(files & sent), '/', len(files), 'sampled build, notice and catalogue files exported')
+    print(sum(IMAGES.get(i) in sent for i in ids), '/', len(ids), 'selected shelf images exported')
+    print(len(tracked), 'tracked paths screened by name')
+    failures = set(files - sent)
+    for path in sorted(failures):
+        print('missing input', path)
+    for path in sorted(p for p in tracked if PAYLOAD.search(p)):
+        print('inspect tracked payload', path)
+        failures.add(path)
+    for number in sorted(ids | IMAGES.keys()):
+        path = IMAGES.get(number)
+        if number in ids and path in sent:
+            continue
+        status = 'exported' if path in sent else 'absent from archive'
+        if path not in tracked:
+            status = 'missing in commit' if path else 'unmapped'
+        print(number, 'selected' if number in ids else 'outside matrix', status, path or '')
+        if number in ids or number not in NEW:
+            failures.add(number)
+    print('Static sample only. No dependency, licensing or APK acceptance.')
+    return int(bool(failures))
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

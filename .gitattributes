@@ -114,6 +114,23 @@ test-games/sudoku-j2me/*.zip -text
 /design-concepts/platform-stickers/bb10.webp -export-ignore
 /design-concepts/platform-stickers/explorer.webp -export-ignore
 /design-concepts/platform-stickers/zune.webp -export-ignore
+# Device artwork required by the ARM64 portable debug source selection.
+/design-concepts/platform-stickers/caanoo.webp -export-ignore
+/design-concepts/platform-stickers/gamebuinometa.webp -export-ignore
+/design-concepts/platform-stickers/gamecom.webp -export-ignore
+/design-concepts/platform-stickers/gizmondo.webp -export-ignore
+/design-concepts/platform-stickers/gp2x.webp -export-ignore
+/design-concepts/platform-stickers/leapster.webp -export-ignore
+/design-concepts/platform-stickers/motoezx.webp -export-ignore
+/design-concepts/platform-stickers/motomagx.webp -export-ignore
+/design-concepts/platform-stickers/pocketpc.webp -export-ignore
+/design-concepts/platform-stickers/rzone.webp -export-ignore
+/design-concepts/platform-stickers/tinyarcade.webp -export-ignore
+/design-concepts/platform-stickers/vsmile.webp -export-ignore
+/design-concepts/platform-stickers/wiz.webp -export-ignore
+/design-concepts/platform-stickers/wp7.webp -export-ignore
+/design-concepts/platform-stickers/zodiac.webp -export-ignore
+/engines/patch-licenses/*.txt -text
 
 # Signatures and reproducible game archives depend on byte-exact inputs.
 /archive/packages/baseline.json text eol=lf

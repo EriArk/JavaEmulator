@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Restore required artwork and patch grants in Git source archives
+
+Corrected 15 device artwork exclusions in source archives. The [export test](docs/checks/2026-12-30-distribution-review.md) now checks the actual Git tar and three accompanying patch licenses. No APK or publication.
+
 ## 2026-12-30 — Nokia Communicator standalone runner and 18-module builder kit
 
 Added the standalone Communicator runner to the [ARM64 debug workflow](docs/checks/2026-12-30-geos-integration.md). Its system and game disks stay separate from the earlier private files. Verified host linking, generated boot tests, source and package checks and a clean restore of all 18 modules' inputs. No firmware or games were added.
