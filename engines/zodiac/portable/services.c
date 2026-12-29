@@ -168,6 +168,13 @@ uint32_t dispatch(unsigned id, const uint32_t *a) {
         case BOOT + 361: return 0; // MemPtrUnlock, allocations stay pinned
         case BOOT + 364: id = 129; break;
         case BOOT + 382: id = 141; break;
+        case BOOT + 503: // SysBatteryInfoV20, polled every 15 seconds by ScummVM.
+            // Virtual external power. Only the observed read is supported.
+            if (x || a[3] || a[4]) fail("Unsupported Zodiac battery request");
+            if (y) write16(y, 350);
+            if (z) write16(z, 330);
+            if (a[5]) *(uint8_t *)span(a[5], 1) = 1;
+            return 400;
         case BOOT + 518: id = 553; break;
         case BOOT + 582: id = 466; break;
         case BOOT + 585: id = 163; break;

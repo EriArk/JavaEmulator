@@ -41,12 +41,16 @@ def database(resources, kind=b'appl', title=b'Probe', creator=b'AYZD'):
     return bytes(result) + bytes(2) + b''.join(data for _, _, data in resources)
 
 
-def generate(work):
-    subprocess.run(['arm-none-eabi-as', '-march=armv4t', HERE / 'diagnostic.s', '-o', 'probe.o'],
+def assemble(work, source, name, *options):
+    subprocess.run(['arm-none-eabi-as', '-march=armv4t', *options, HERE / source, '-o', name + '.o'],
                    check=True, cwd=work)
     subprocess.run(['arm-none-eabi-objcopy', '-O', 'binary', '--only-section=.text',
-                    'probe.o', 'probe.arm'], cwd=work, check=True)
-    code = (work / 'probe.arm').read_bytes()
+                    name + '.o', name + '.arm'], cwd=work, check=True)
+    return (work / (name + '.arm')).read_bytes()
+
+
+def generate(work):
+    code = assemble(work, 'diagnostic.s', 'probe')
     test = (b'TEST', 7, b'\x00\xf8')
     (work / 'plain.prc').write_bytes(database([(b'ARMC', 1, code), test]))
     compressed = database([(b'ARMZ', 1, gzip.compress(code, mtime=0)), test])
@@ -75,10 +79,11 @@ def prepare(work, executable, *options):
                     work, executable.parent, *options], check=True, env=env)
 
 
-def receive(child):
+def receive(child, timeout=3):
+    deadline = time.monotonic() + timeout
+
     def exact(size):
         data = bytearray()
-        deadline = time.monotonic() + 3
         while len(data) < size:
             if not select.select([child.stdout], [], [], max(0, deadline - time.monotonic()))[0]:
                 raise TimeoutError('Timed out waiting for the Zodiac pipe')
@@ -204,6 +209,20 @@ def error(result, reason):
     assert int.from_bytes(packet[1:5], 'little') == len(packet) - 5 <= 255
 
 
+def power(work, executable):
+    for name, options in [('read-power', ()), ('set-power', ('--defsym', 'SET_POWER=1'))]:
+        code = assemble(work, 'power.s', name, *options)
+        app = work / (name + '.prc')
+        app.write_bytes(database([(b'ARMC', 1, code)]))
+        result = subprocess.run([executable, app], cwd=work, stdin=subprocess.DEVNULL,
+                                capture_output=True, timeout=3)
+        if options:
+            error(result, b'Unsupported Zodiac battery request')
+        else:
+            assert result.returncode == 0 and result.stdout == b'X' + bytes(4), result.stderr
+    print('PASS battery read, output widths and rejected write')
+
+
 def bad_saves(work, command):
     ram = work / 'data/portable/ram'
     pref = ram / '41595a44-0007-1.pref'
@@ -221,7 +240,7 @@ def bad_saves(work, command):
     print('PASS corrupt preference and rejected firmware argument, good preference intact')
 
 
-def scummvm(work, executable, path):
+def scummvm(work, executable, path, timeout=4):
     assert hashlib.sha256(path.read_bytes()).hexdigest() == BUNDLE, 'Wrong ScummVM archive'
     with ZipFile(path) as archive:
         modules = {Path(n).stem for n in archive.namelist() if n.endswith('.engine')}
@@ -229,7 +248,7 @@ def scummvm(work, executable, path):
         for name, reason in [('Mods/kyra.engine', b'version 1'), ('ScummVM-Frontend.prc', b'Missing')]:
             path = work / Path(name).name
             path.write_bytes(archive.read(name))
-            result = subprocess.run([executable, path], cwd=work, timeout=3, stdin=subprocess.DEVNULL,
+            result = subprocess.run([executable, path], cwd=work, timeout=timeout, stdin=subprocess.DEVNULL,
                                     capture_output=True)
             assert result.returncode == 1 and result.stdout[:1] == b'E' and reason in result.stdout
         print('PASS rejected segmented Kyra and 68k frontend')
@@ -249,7 +268,7 @@ def scummvm(work, executable, path):
                     (card / 'scummvm.ini').write_bytes(b'[probe]\ngameid=' + module.encode() +
                         b'\ndescription=Zodiac config probe\npath=/PALM/Programs/ScummVM/none\n')
                 result = subprocess.run([executable, '--trace', '--scummvm-arg', arg, 'module.engine'],
-                                        cwd=directory, timeout=4, stdin=subprocess.DEVNULL, capture_output=True)
+                                        cwd=directory, timeout=timeout, stdin=subprocess.DEVNULL, capture_output=True)
                 assert result.returncode == 0 and result.stdout == b'X' + bytes(4), result.stderr[-512:]
                 assert b'TNA init 0' in result.stderr and b'PilotMain returned 0' in result.stderr
                 output = (card / 'scumm.log').read_bytes()
@@ -274,6 +293,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', type=Path)
     parser.add_argument('--scummvm', type=Path, help='Optional upstream 0.11.1 Zodiac ZIP')
+    parser.add_argument('--module-seconds', type=int, default=4,
+                        help='Wall time per ScummVM command, including host suspension')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Run checks with Python assertions enabled')
@@ -289,8 +310,9 @@ def main():
     check_game(work, command[:-1] + [work / 'plain.prc'], True)
     negatives(work, executable)
     bad_saves(work, command)
+    power(work, executable)
     if args.scummvm:
-        scummvm(work, executable, args.scummvm)
+        scummvm(work, executable, args.scummvm, args.module_seconds)
 
 
 if __name__ == '__main__':

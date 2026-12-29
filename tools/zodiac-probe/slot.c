@@ -74,7 +74,7 @@ int main(void) {
     file = read32(64);
     write32(136, 160);
     write16(140, 32);
-    assert(!call(214, file, 120, 132));
+    assert(!call(214, file, 120, 132, 0));
     assert(read32(120) == UINT32_MAX && read32(132) == 0x20 && !strcmp(string_at(160), "Demo.s01"));
     assert(!call(217, file, 0, 0, 0));
     assert(!unlink("card/linked"));

@@ -94,7 +94,11 @@ def capture(path, frame):
 REGIONS = {
     'title': (103, 65, 100, 37, 0xc2bcd97b),
     'skyline': (103, 65, 100, 37, 0xcb1ec940),
+    'windows': (235, 93, 82, 40, 0xd431bbf8),
     'office': (160, 220, 39, 20, 0x94186e0f),
+    'open': (206, 206, 66, 11, 0x9281acc3),
+    'cabinet': (206, 206, 66, 11, 0x1d0da180),
+    'drawer': (212, 145, 15, 5, 0x37f1e123),
     'menu': (215, 92, 53, 14, 0x3d1547f3),
     'slots': (205, 69, 65, 13, 0x2bb8397d),
     'selected': (323, 231, 43, 12, 0xb5067e6b),
@@ -102,19 +106,20 @@ REGIONS = {
 
 
 class Game:
-    def __init__(self, command, root, evidence):
+    def __init__(self, command, root, evidence, wall_seconds=15):
         self.evidence = evidence
         self.frames = self.audio = self.audible = 0
         self.frame = None
-        self.start = time.monotonic()
+        self.deadline = time.monotonic() + wall_seconds
         with (evidence / 'stderr.log').open('wb') as log:
             self.child = subprocess.Popen(command, cwd=root, bufsize=0, stdin=subprocess.PIPE,
                                           stdout=subprocess.PIPE, stderr=log)
 
     def packet(self):
-        if time.monotonic() - self.start > 15:
-            raise TimeoutError('OpenQuest budget exceeded')
-        kind, body = receive(self.child)
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError('Zodiac play budget exceeded')
+        kind, body = receive(self.child, remaining)
         if kind == b'F':
             assert len(body) == 480 * 320 * 4
             self.frames += 1
@@ -156,6 +161,11 @@ class Game:
         self.blocks(10)
         self.send('T', -1, 0)
 
+    def press(self, mask):
+        self.send('K', mask, 1)
+        self.blocks(6)
+        self.send('K', mask, 0)
+
     def close(self):
         p = self.child
         p.stdin.close()
@@ -181,7 +191,7 @@ def verify_slot(slot):
     print('PASS slot 1, SCVM v73, bytes on card', slot.stat().st_size, 'expanded', len(raw))
 
 
-def play(lab, exe, action):
+def play(lab, exe, action, wall_seconds):
     root = lab / 'data/portable'
     folder = root / 'card' / BASE
     config = folder / 'scummvm.ini'
@@ -192,33 +202,57 @@ def play(lab, exe, action):
     assert Path(command[4]).resolve().parent == lab / 'cache'
     with ZipFile(lab / 'game.zip') as bundle:
         assert Path(command[4]).read_bytes() == bundle.read('OpenQuest.prc')
-    if action in ('interrupt', 'load'):
+    before = None
+    if action in ('interrupt', 'load', 'cabinet'):
         verify_slot(slot)
         before = slot.read_bytes()
     elif action == 'save':
         assert not slot.exists(), 'Use a fresh probe directory for the first save'
-    extra = {'title': '', 'save': 'boot_param=1\n', 'interrupt': 'boot_param=1\n',
-             'load': 'save_slot=1\n'}[action]
+    extra = {'title': '', 'intro': '', 'save': 'boot_param=1\n', 'interrupt': 'boot_param=1\n',
+             'load': 'save_slot=1\n', 'cabinet': 'save_slot=1\n'}[action]
     # Only the isolated test card is configured. The install ZIP starts at
     # the title screen. Parameter 1 is OpenQuest's own OfficeRoom entry.
     config.write_text(CONFIG + extra)
     evidence = Path(tempfile.mkdtemp(prefix=action + '-', dir=lab))
     print('Evidence', evidence, flush=True)
-    game = Game(command, root, evidence)
+    game = Game(command, root, evidence, wall_seconds)
     try:
         assert game.wait(b'R') == struct.pack('<II', 480, 320)
-        if action == 'title':
+        if action in ('title', 'intro'):
             game.expect('title')
             game.blocks(24)
             game.tap(315, 144)
             game.expect('skyline')
+            if action == 'intro':
+                # Home is Escape in the Palm backend. Skip each cutscene
+                # separately, waiting for the office animation in between.
+                game.blocks(15)
+                game.press(0x800000)
+                game.expect('windows')
+                game.wait(b'F')
+                game.blocks(20)
+                game.press(0x800000)
+                game.expect('office')
         else:
             game.expect('office')
-        if action in ('save', 'interrupt'):
+        if action == 'cabinet':
+            # Continue from the guest save. Check the command, the actual
+            # drawer below the pointer and the sound of opening it.
+            game.blocks(24)
+            game.tap(268, 225)
+            game.expect('open')
+            nonzero_before = game.audible
+            game.tap(220, 138)
+            game.expect('cabinet')
+            game.expect('drawer')
+            for _ in range(60):
+                if game.audible > nonzero_before:
+                    break
+                game.wait(b'A')
+            assert game.audible > nonzero_before, 'No nonzero PCM from the cabinet'
+        elif action in ('save', 'interrupt'):
             game.blocks(20)
-            game.send('K', 0x8000, 1)  # Fn opens the guest menu
-            game.blocks(6)
-            game.send('K', 0x8000, 0)
+            game.press(0x8000)  # Fn opens the guest menu
             game.expect('menu')
             game.tap(240, 139)
             game.expect('slots')
@@ -249,7 +283,7 @@ def play(lab, exe, action):
             assert not game.wait(b's')
     finally:
         game.close()
-    if action in ('interrupt', 'load'):
+    if before is not None:
         assert slot.read_bytes() == before
     assert not list((root / 'ram').glob('.scummvm-*.tmp'))
     print('PASS OpenQuest', action)
@@ -259,9 +293,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', type=Path)
     parser.add_argument('lab', type=Path, help='New ignored directory, reused for each subsequent case')
-    parser.add_argument('action', choices=['prepare', 'title', 'save', 'interrupt', 'load'])
+    parser.add_argument('action', choices=['prepare', 'title', 'intro', 'save', 'interrupt', 'load', 'cabinet'])
     parser.add_argument('--scummvm', type=Path)
     parser.add_argument('--demo', type=Path)
+    parser.add_argument('--wall-seconds', type=int, default=15,
+                        help='Wall time per play phase, including time suspended by the host')
     args = parser.parse_args()
     if not __debug__:
         parser.error('Run checks with Python assertions enabled')
@@ -272,7 +308,7 @@ def main():
             parser.error('prepare requires --scummvm and --demo')
         build(lab, args.scummvm, args.demo, exe)
     else:
-        play(lab, exe, args.action)
+        play(lab, exe, args.action, args.wall_seconds)
 
 
 if __name__ == '__main__':

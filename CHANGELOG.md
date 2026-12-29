@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Zodiac battery polling and OpenQuest saves
+
+Local Zodiac changes keep ScummVM running across periodic power queries. [Host checks](docs/checks/2026-12-30-zodiac-compat.md) exercised OpenQuest input, PCM, a real save and recovery after interrupted writes.
+
 ## 2026-12-30 — Sharp Zaurus disk reuse and safe exit
 
 Sharp Zaurus reopens a game disk without repeating HDD1 setup and refuses to regenerate a broken session. Save and exit writes once and permits retry on failure. [Local startup, recovery and exit checks](docs/checks/2026-12-30-zaurus-start.md) use generated packages.
