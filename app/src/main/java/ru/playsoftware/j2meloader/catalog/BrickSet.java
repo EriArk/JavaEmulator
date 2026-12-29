@@ -14,7 +14,7 @@ public final class BrickSet {
 
     private BrickSet() {}
 
-    private static final LcdMachineSet REGIONS = new LcdMachineSet("Brick Game", NAMES, MAX_BYTES);
+    public static final LcdMachineSet REGIONS = new LcdMachineSet("Brick Game", NAMES, MAX_BYTES);
     public static boolean recognizes(ZipFile zip) { return REGIONS.recognizes(zip); }
     public static String normalize(File source) throws IOException { return REGIONS.normalize(source); }
 }

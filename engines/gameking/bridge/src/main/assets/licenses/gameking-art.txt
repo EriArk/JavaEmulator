@@ -25,8 +25,7 @@ TamaLIB CPU and hardware by Jean-Christophe Rona. GPL-2.0-or-later.
 https://github.com/jcrona/tamalib/tree/ce304d55f9a73c60232ce3f552e7983db3fa399c
 
 Tiger LCD, Batman: The Animated Series (model 72-505)
-Cabinet photograph from Arcade Database / progetto-SNAPS. Private build asset.
-https://adb.arcadeitalia.net/media/mame.current/cabinets/tbatmana.png
+Original AbyssME vector illustration, GPL-3.0-only.
 The SM511 machine driver credits hap and Henrik Algestam (BSD-3-Clause).
 The program, melody, LCD segment mask and optional background are installed separately.
 

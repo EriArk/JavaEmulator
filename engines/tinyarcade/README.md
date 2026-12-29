@@ -4,6 +4,13 @@ The private ARM64 host runs TinyScreen+ SD menu game binaries on a SAMD21 CPU wi
 
 The directional pad and buttons 1 (left) and 2 (right) use the shared handheld input, graphics and mapping profiles. The Android renderer counts frames with guest OLED writes. A library backup carries the game, its resources, settings and its writable SD image.
 
+## Standalone debug option
+
+The [SAMD21 adapter](../samd21/README.md) uses the same importer and save directory.
+Select `-PtinyarcadeProbe=true -PtinyarcadeCore=portable` for its isolated stage.
+The [Linux checks](../../docs/checks/2026-12-29-samd21-portable.md) cover this option.
+The following instructions describe the original private backend.
+
 ## Maintainer build
 
 Use the gm0 checkout, SDL2 headers and Android NDK described in the [Gamebuino META build notes](../gamebuinometa/README.md). The two boards share CPU and SD code. Tiny Arcade has its own display, input, peripheral routing, loader origin and Android process.

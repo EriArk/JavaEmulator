@@ -4,7 +4,7 @@ package io.github.eriark.abyssme.mre;
 import android.os.Bundle;
 import io.github.eriark.abyssme.storage.StoragePaths;
 import java.io.*;
-import java.nio.file.Files;
+import io.github.eriark.abyssme.mre.bridge.BuildConfig;
 import ru.playsoftware.j2meloader.config.Config;
 import ru.playsoftware.j2meloader.handheld.HandheldActivity;
 import ru.playsoftware.j2meloader.input.ControllerInput;
@@ -20,13 +20,16 @@ public final class MreGameActivity extends HandheldActivity {
         try {
             String id = getIntent().getStringExtra("installed");
             File game = new MreLibrary().installed(this,id);
-            saves = new File(StoragePaths.library(this),"mre/data/" + id);
-            for (String drive : new String[] {"c", "d", "e"})
-                Files.createDirectories(new File(saves, "fs/" + drive).toPath());
+            File original = new File(StoragePaths.library(this),"mre/data/" + id);
+            saves = MreStorage.prepare(original, BuildConfig.PORTABLE);
             prepareSession(new File(Config.getConfigsDir(),"mre-" + id));
-            MreCore.assets(getApplicationContext().getAssets());
+            if (!BuildConfig.PORTABLE) MreCore.assets(getApplicationContext().getAssets());
             if (!MreCore.start(game.getPath(),saves.getPath())) throw new IOException("Could not start the MediaTek MRE game.");
             sessionStarted(getIntent().getStringExtra("title"));
+            if (BuildConfig.PORTABLE && new File(original, "slot.mrestate").isFile()
+                    && !new File(saves, "slot.mrestate").isFile())
+                android.widget.Toast.makeText(this, "Your previous state is preserved. Load it with the original MRE core.",
+                        android.widget.Toast.LENGTH_LONG).show();
         } catch (IOException | LinkageError e) { fail(e.toString()); }
     }
     @Override protected void more(ru.playsoftware.j2meloader.input.GameMenuDialog menu) {
@@ -43,8 +46,11 @@ public final class MreGameActivity extends HandheldActivity {
             runOnUiThread(() -> {
                 saving = false;
                 if (isDestroyed() || isFinishing()) return;
+                String error = BuildConfig.PORTABLE
+                        ? "Could not " + (save ? "save" : "load") + " state. Retry after the game closes its files."
+                        : "Could not " + (save ? "save" : "load") + " state";
                 android.widget.Toast.makeText(this, ok ? (save ? "State saved" : "State loaded")
-                        : "Could not " + (save ? "save" : "load") + " state", android.widget.Toast.LENGTH_SHORT).show();
+                        : error, android.widget.Toast.LENGTH_SHORT).show();
                 if (ok && menu.isShowing()) menu.dismiss();
             });
         }, "Mre save state").start();

@@ -5,6 +5,17 @@ import platform_catalogue as cat
 
 
 class CatalogueTest(unittest.TestCase):
+    def test_standalone_handhelds_do_not_require_legacy_mame(self):
+        flags = {line.split("=")[0]: False for line in
+                 (cat.ROOT / cat.CATALOGUE / "tester.properties").read_text().splitlines() if "=" in line}
+        _, base = cat.registry(flags)
+        flags["GAMEKING_PROBE"] = True
+        _, standalone = cat.registry(flags)
+        self.assertEqual(standalone - base, {15, 28, 29, 37, 38, 41, 42, 43})
+        flags["MAME_HANDHELDS_PROBE"] = True
+        _, combined = cat.registry(flags)
+        self.assertEqual(combined - standalone, {52, 53})
+
     def test_new_tester_shelf_requires_curation_and_stays_out_of_public(self):
         files = {
             "LibraryQuery.java": 'String[] PLATFORMS = {"All platforms","First","Second","Example"};',

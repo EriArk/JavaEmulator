@@ -1,2 +1,4 @@
-Thumby Color launcher sticker generated for AbyssME using the TinyCircuits purple Thumby Color product photograph as a reference.
+The public Thumby Color launcher uses the original AbyssME vector drawing in
+engines/thumby/color/release-res. The separate private tester sticker used
+the TinyCircuits purple Thumby Color product photograph as a reference.
 https://tinycircuits.com/products/thumby-color

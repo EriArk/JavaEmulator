@@ -1,20 +1,84 @@
 plugins { id 'com.android.library' }
+def core = providers.gradleProperty('gamekingCore').getOrElse('mame')
+if (!(core in ['mame', 'portable', 'both'])) throw new GradleException('Use gamekingCore=mame, portable or both')
+def mame = core != 'portable'
+def portable = core != 'mame'
+def staging = rootProject.file('build/gameking-portable')
 android {
     namespace 'io.github.eriark.abyssme.gameking.bridge'
     compileSdk 34
-    defaultConfig { minSdk 29 }
-    sourceSets.main.assets.srcDir rootProject.file('build/gameking/assets')
-    sourceSets.main.jniLibs.srcDir rootProject.file('build/gameking/jniLibs')
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        minSdk 29
+        buildConfigField 'boolean', 'HAS_MAME', mame.toString()
+        buildConfigField 'boolean', 'HAS_PORTABLE', portable.toString()
+    }
+    if (mame) {
+        sourceSets.main.assets.srcDir rootProject.file('build/gameking/assets')
+        sourceSets.main.jniLibs.srcDir rootProject.file('build/gameking/jniLibs')
+    } else {
+        sourceSets.main.manifest.srcFile 'src/portable/AndroidManifest.xml'
+        sourceSets.main.assets.setSrcDirs([file('src/portable/assets')])
+    }
+    if (portable) {
+        sourceSets.main.assets.srcDir new File(staging, 'assets')
+        sourceSets.main.jniLibs.srcDir new File(staging, 'jniLibs')
+    }
 }
-if (['libabyssgameking.so', 'libabysstama.so'].any { !rootProject.file("build/gameking/jniLibs/arm64-v8a/$it").isFile() })
-    throw new GradleException('Build the pinned GameKing frontend first (engines/gameking/README.md)')
 
+if (!mame) {
+    def catalogue = tasks.register('prepareMicrovisionCatalogue', Sync) {
+        from('src/main/assets') { include 'microvision/catalog.xml' }
+        into layout.buildDirectory.dir('generated/catalogue')
+    }
+    android.sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/catalogue')
+    tasks.named('preBuild').configure { dependsOn catalogue }
+}
+def portableArt = [
+        'gamecom.webp': 'd88df63e655e69523ccbc298daf58cb864bd782bdada82ac8a1074e346a9ad65',
+        'gameking.webp': '8490d9fe5b922bff368e975d49f905ca86f123e5b77238aa9a6612b229c3af80',
+        'hartung.webp': 'facbbf35222cc3974488f1943a608afd947a32d98b615b466f3f7d95cc2a05f1',
+        'epoch.webp': '602ffbcbc4c78700620e07625ba517c84a987f918530a9d85a92993e780c39f3',
+        'microvision.webp': '13335cde19f822c95469c265b3f02d272feefad5037992f037d5e7a00b19dffe',
+        'rzone.webp': 'eab017d8feeb92a822dd845ee12a18bb3a45f9b06c121bf61459b9a39c9a9ebf',
+        'brick-e23.webp': '7f1a71411c9b64fbc70c97b55afbebba75a374f7b21b8dc8126dfbb55ce83fff'
+]
+def artwork = portableArt.keySet().toList()
+if (mame) {
+    artwork += ['tamagotchi.webp', 'vsmile.webp', 'leapster.webp']
+}
 def stickers = tasks.register('prepareGameKingStickers', Sync) {
     from(rootProject.file('design-concepts/platform-stickers')) {
-        include 'gameking.webp', 'hartung.webp', 'epoch.webp', 'microvision.webp', 'brick-e23.webp', 'tamagotchi.webp', 'tigerlcd.webp', 'rzone.webp', 'gamecom.webp', 'vsmile.webp', 'leapster.webp'
+        include artwork
         rename { name -> "sticker_" + name.replace('-', '_') }
     }
     into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
 }
 android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
-tasks.named('preBuild').configure { dependsOn stickers }
+tasks.named('preBuild').configure {
+    dependsOn stickers
+    doFirst {
+        if (mame && ['libabyssgameking.so', 'libgkmame.so', 'libabysstama.so'].any {
+            !rootProject.file("build/gameking/jniLibs/arm64-v8a/$it").length()
+        }) throw new GradleException('Build the pinned GameKing frontend first (engines/gameking/README.md)')
+        if (portable) {
+            def binary = new File(staging, 'jniLibs/arm64-v8a/libabyssgameking_portable.so')
+            def notice = new File(staging, 'assets/licenses/gameking-portable.txt')
+            if (fileTree(new File(staging, 'jniLibs')).files != ([binary] as Set) || !binary.length() ||
+                    fileTree(new File(staging, 'assets')).files != ([notice] as Set) ||
+                    notice.bytes.digest('SHA-256') != 'b5fda60be64b472e7673dd85c64368f25058a2c24067ee3f1c4352c02503fb87')
+                throw new GradleException('Stage the standalone ARM64 library and notices (engines/gameking/README.md)')
+            if (file('src/main/assets/microvision/catalog.xml').bytes.digest('SHA-256') !=
+                    '003d2704746690d89d75ac3351c827e51b7894958fd465b7b6809c71211ff2c5')
+                throw new GradleException('Unexpected Microvision software list')
+            if (file('src/main/res/drawable/sticker_tigerlcd.xml').bytes.digest('SHA-256') !=
+                    '8e3ecb3acc498d1b7c7c2ab953896227b68a5666dc5e004d54f2d6fbfdc59743')
+                throw new GradleException('Unexpected Tiger LCD vector')
+            if (portableArt.any { name, hash ->
+                rootProject.file("design-concepts/platform-stickers/$name").bytes.digest('SHA-256') != hash
+            } || (!mame && file('src/portable/assets/licenses/gameking-art.txt').bytes.digest('SHA-256') !=
+                    '0367586a1a2843e4b0c0fef210083af5a685d1890b05484c78ac7a8ac50576dd'))
+                throw new GradleException('Unexpected standalone handheld artwork or notices')
+        }
+    }
+}

@@ -1,0 +1,8 @@
+Tiger Game.com, portable adapter
+
+AbyssME uses the SM8521 CPU and audio units from Cub Spiele.Com by AJ Ryan.
+https://github.com/ONLYUSEmeFEET/cubspielecom-libretro/tree/ea2af5b1506df4ffd1fdbb64c74fe70e7fb7b7db
+The selected files are listed in engines/gameking/portable/inputs.sha256.
+AbyssME provides the host, media reader, LCD conversion, input routing,
+audio rate conversion and save handling. The user supplies both firmware
+images and any cartridges. No simulator data or game is included.

@@ -101,7 +101,12 @@ public abstract class PackagedWebActivity extends HandheldActivity {
                 @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                     return localResponse(r);
                 }
-                @Override public void onPageFinished(WebView v, String url) { setSpeed(speed); }
+                @Override public void onPageFinished(WebView v, String url) {
+                    if (display == null || display.web != v) return;
+                    setSpeed(speed);
+                    // Focus can be lost before the page installs its pause listener.
+                    if (paused) notifyActive(false);
+                }
             });
             web.setWebChromeClient(new WebChromeClient() {
                 @Override public boolean onConsoleMessage(ConsoleMessage message) {
@@ -127,7 +132,10 @@ public abstract class PackagedWebActivity extends HandheldActivity {
             display.show();
             web.loadUrl(origin + launch);
             sessionStarted(getIntent().getStringExtra("title"));
-        } catch (IOException | JSONException | RuntimeException e) { stopCore(); fail(e.toString()); }
+        } catch (IOException e) {
+            stopCore();
+            fail(e.getMessage() == null ? e.toString() : e.getMessage());
+        } catch (JSONException | RuntimeException e) { stopCore(); fail(e.toString()); }
     }
     private WebResourceResponse localResponse(WebResourceRequest request) {
         try {
@@ -214,12 +222,15 @@ public abstract class PackagedWebActivity extends HandheldActivity {
         speed = percent;
         if (display != null) display.web.evaluateJavascript("window.abyssWebSpeed?.(" + percent + ")", null);
     }
+    private void notifyActive(boolean active) {
+        evaluate("window.abyssWebActive?.(" + active + ")");
+    }
     @Override protected void pauseCore(boolean value) {
         if (display == null || paused == value) return;
         paused = value;
         WebView web = display.web;
         if (!value) { web.resumeTimers(); web.onResume(); }
-        web.evaluateJavascript("window.abyssWebActive?.(" + !value + ")", null);
+        notifyActive(!value);
         if (value) { web.onPause(); web.pauseTimers(); }
     }
     @Override protected void stopCore() {

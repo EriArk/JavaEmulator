@@ -2,6 +2,25 @@
 
 This optional debug engine runs MediaTek MAUI Runtime Environment games in the handheld activity. A library card installs a loose VXP or a ZIP with one VXP and identifies it by the unpacked game's SHA-256. Firmware is unnecessary. The engine provides a 240×320 framebuffer, 30 Hz timing, stereo PCM, phone keys, pen input and per-game virtual drives. The More menu saves and loads a checkpoint. The shared library backup includes the game, settings and writable data.
 
+## Standalone ARM interpreter option
+
+Choose `-PmreProbe=true -PmreCore=portable` for an isolated **debug** run. The default `handyplay` configuration is still available for private comparisons. The portable module uses the shared SkyEmu interpreter, minimp3 and the existing Unifont packer. It stages a single native library and one notice under `build/mre-portable/`. No SDK, Handyplay, Unicorn, QEMU, sound bank, firmware or game is needed to build it.
+
+From the repository root, with Python 3, a C11 compiler and zlib development headers, run the host checks.
+
+```sh
+bash engines/mre/portable/build.sh host
+bash tools/mre-probe/services.sh
+python3 -B tools/mre-probe/test.py
+python3 -B tools/mre-probe/fixture.py build/mre-portable/synthetic.vxp
+```
+
+Use `--external` on the Python test to supply one or more of the four exact releases in the [check report](../../docs/checks/2026-12-26-mre-portable.md). Add `--captures DIR` for raw RGB565 frames. The input scripts check the three decoder and font files and the two ARM files. For an offline build, set `ABYSSME_MRE_SOURCES` to a copy of `build/mre-portable/sources` containing just those five files.
+
+On the Linux Android builder set `ANDROID_NDK_HOME` and run `bash engines/mre/portable/build.sh android` before assembling the debug variant. For [instrumentation](tests/io/github/eriark/abyssme/mre/MrePortableTest.java), put the synthetic VXP in the app's external files directory and use `-e mreSynthetic synthetic.vxp`. Check for skipped cases. Use the existing combined application ID for a Retroid update.
+
+This profile handles a subset of ARM VXP files. It provides one short MP3 or PCM WAV voice, simple RGB565 graphics and limited string and file services. Save with the in-game controls before exiting. Checkpoints require closed guest files. The portable engine copies the previous C, D and E drives once into `portable/fs` at first use. Changes then stay separate. Its `portable/slot.mrestate` cannot restore a Handyplay checkpoint. Reopen the old core for the original state.
+
 ## Build the private test engine
 
 Use the existing Linux Android builder, NDK 28.2.13676358, CMake, Ninja, GNU patch, Python 3 and Zig 0.15.2. Check out the following revisions. Place the three dependency repositories inside the Handyplay checkout at the paths shown.

@@ -8,7 +8,7 @@ import java.nio.file.Files;
 import ru.playsoftware.j2meloader.catalog.RZoneCartridge;
 import ru.playsoftware.j2meloader.config.ProfileModel;
 
-public final class RZoneActivity extends GameKingGameActivity {
+public final class RZoneActivity extends LcdGameActivity {
     private RZoneCartridge cartridge;
     @Override protected String engine() { return "rzone"; }
 
@@ -16,6 +16,7 @@ public final class RZoneActivity extends GameKingGameActivity {
         File rom = new RZoneLibrary().installed(this, id);
         String machine = rom.getName().replaceFirst("\\.zip$", "");
         cartridge = RZoneCartridge.named(machine);
+        if (portableCore()) return pack(cartridge.machine, cartridge.regions, rom);
         File command = new File(getFilesDir(), machine + ".cmd");
         String args = machine + " -skip_gameinfo -nothrottle -rompath " + quoted(rom.getParentFile());
         Files.write(command.toPath(), args.getBytes(StandardCharsets.UTF_8));
@@ -24,7 +25,4 @@ public final class RZoneActivity extends GameKingGameActivity {
 
     @Override protected void configureProfile(ProfileModel profile) { RZoneLibrary.mappings(profile); }
     @Override protected int width() { return cartridge.width; }
-    @Override protected int height() { return 360; }
-    @Override protected int displayWidth() { return width(); }
-    @Override protected boolean artworkReady() { return true; }
 }

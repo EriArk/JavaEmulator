@@ -1,0 +1,91 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#include "vm.h"
+enum { W = MRE_WIDTH, H = MRE_HEIGHT, RATE = 44100 };
+#define FRONTEND_DIRECT_CORE
+#define FRONTEND_FRAME_PERIOD_NS 33333333LL
+#define FRONTEND_OPEN_CARTRIDGE start_game
+#define FRONTEND_CLOSE_CARTRIDGE close_game
+#define JNI_METHOD(name) Java_io_github_eriark_abyssme_mre_MreCore_##name
+#define CORE_TAG "AbyssMRE"
+static bool start_game(const char *path, const char *saves);
+static void close_game(void);
+#include "../../handheld/native/frontend.h"
+
+// Callbacks can redraw the whole screen. Keep ARM execution off the UI
+// thread and coalesce consecutive pointer moves without dropping taps.
+enum { QUEUE = 64 };
+typedef struct { int event, x, y; bool pen; } Input;
+static Input inputs[QUEUE];
+static unsigned head, count;
+static pthread_mutex_t queue_lock = PTHREAD_MUTEX_INITIALIZER;
+
+static void clear_input(void) {
+    pthread_mutex_lock(&queue_lock);
+    head = count = 0;
+    pthread_mutex_unlock(&queue_lock);
+}
+
+static bool restore(const void *data, size_t bytes) {
+    if (!retro_unserialize(data, bytes)) return false;
+    clear_input();
+    // Replace any queued pre-load frame without ticking the restored machine.
+    video(vm.frame, W, H, W * sizeof(*vm.frame));
+    return true;
+}
+
+#define FRONTEND_STATE_FILE "slot.mrestate"
+#define retro_unserialize restore
+#include "../../handheld/native/checkpoint.h"
+#undef retro_unserialize
+
+static void close_game(void) {
+    mre_close();
+    if (*mre_error()) core_log(3, "%s", mre_error());
+}
+
+static bool start_game(const char *path, const char *saves) {
+    clear_input();
+    bool ok = mre_open(path, saves);
+    if (!ok) core_log(3, "%s", mre_error());
+    return ok;
+}
+
+static void enqueue(Input event) {
+    pthread_mutex_lock(&queue_lock);
+    unsigned last = (head + count + QUEUE - 1) % QUEUE;
+    if (event.pen && event.event == 3 && count && inputs[last].pen && inputs[last].event == 3)
+        inputs[last] = event;
+    else if (count < QUEUE) inputs[(head + count++) % QUEUE] = event;
+    pthread_mutex_unlock(&queue_lock);
+}
+
+JNIEXPORT void JNICALL JNI_METHOD(key)(JNIEnv *env, jclass cls, jint code, jboolean down) {
+    enqueue((Input){down ? 2 : 1, code, 0, false});
+}
+
+JNIEXPORT void JNICALL JNI_METHOD(pen)(JNIEnv *env, jclass cls, jint event, jint x, jint y) {
+    if (event > 0 && event <= 3 && x >= 0 && y >= 0 && x < W && y < H)
+        enqueue((Input){event, x, y, true});
+}
+
+static void run_machine_frame(void) {
+    static uint16_t rgb[W * H];
+    static int16_t samples[2 * MRE_SAMPLES];
+    pthread_mutex_lock(&queue_lock);
+    Input input = {0};
+    if (count) {
+        input = inputs[head];
+        head = (head + 1) % QUEUE;
+        --count;
+    }
+    pthread_mutex_unlock(&queue_lock);
+    if (input.pen) mre_pen(input.event, input.x, input.y);
+    else if (input.event) mre_key(input.event, input.x);
+    if (!mre_frame(rgb, samples)) {
+        if (*mre_error()) core_log(3, "%s", mre_error());
+        atomic_store(&exited, true);
+        return;
+    }
+    video(rgb, W, H, W * sizeof(*rgb));
+    pcm(samples, MRE_SAMPLES);
+}

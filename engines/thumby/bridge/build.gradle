@@ -27,7 +27,10 @@ tasks.named('preBuild').configure { dependsOn stickers }
 // Copy only runtime inputs used by this build, even when the staging directory is reused.
 def runtime = tasks.register('prepareThumbyAssets', Sync) {
     from(rootProject.file('build/thumby/assets')) {
-        include 'licenses/thumby-*.txt', 'thumby/rp2040/**', 'thumby/lib/**', 'thumby/lib.json',
+        include 'licenses/thumby-editor.txt', 'licenses/thumby-rp2040js.txt',
+                'licenses/thumby-littlefs.txt', 'licenses/thumby-wasm.txt',
+                'licenses/thumby-mbedtls-apache.txt', 'licenses/thumby-firmware.txt',
+                'thumby/rp2040/**', 'thumby/lib/**', 'thumby/lib.json',
                 'thumby/littlefs.js', 'thumby/littlefs.wasm', 'thumby/firmware/micropython.uf2'
     }
     if (publicPlatforms) {
@@ -46,7 +49,9 @@ tasks.named('preBuild').configure {
             !rootProject.file("build/thumby/assets/$it").isFile()
         })
             throw new GradleException('Build the guest firmware with engines/thumby/firmware/build.sh first')
-        if (!rootProject.file('build/thumby/assets/licenses/thumby-littlefs.txt').isFile())
+        if (['thumby-littlefs.txt', 'thumby-wasm.txt', 'thumby-mbedtls-apache.txt'].any {
+            !rootProject.file("build/thumby/assets/licenses/$it").isFile()
+        })
             throw new GradleException('Prepare the Thumby runtime with prepare.py and build-littlefs.sh first')
     }
 }

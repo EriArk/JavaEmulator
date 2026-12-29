@@ -1,0 +1,86 @@
+AbyssME Microvision portable board, 26 December 2026
+
+The new AbyssME code is GPL-3.0-only. The application includes the GNU
+General Public License version 3. The individual MAME files credited
+below are BSD-3-Clause. The complete BSD terms follow the file list.
+
+AbyssME adapted the board wiring, button restrictions, two paddle time
+ranges, output bit orders and LCD latch behaviour. The new instruction
+interpreters decode TMS1100 cartridge PLA operations directly and model
+the reduced 8021 instruction set, timer and ports. Fixed-point display
+persistence, speaker integration, controller translation and board-local
+snapshots replace framework services. This component includes no MAME
+framework, libretro core, artwork, cartridge program or system firmware.
+
+MAME references and adaptations at libretro/mame revision
+5f5a07748ce5c239c4118463ce8e6473743d4859
+Original file URLs and SHA-256 digests
+
+Copyright Wilbert Pol, hap
+Thanks to Dan Boris, Kevin Horton, Sean Riddle.
+https://raw.githubusercontent.com/libretro/mame/5f5a07748ce5c239c4118463ce8e6473743d4859/src/mame/miltonbradley/microvision.cpp
+576b304a2921f1cfd2a56bc8ec6c4032816204d8d4be4e81f5f6191525f36563
+
+Copyright Wilbert Pol, hap
+https://raw.githubusercontent.com/libretro/mame/5f5a07748ce5c239c4118463ce8e6473743d4859/src/devices/video/hlcd0488.cpp
+7aa6b36ceb8abb5dde2568e894c0afda4be2db8bc6952b9a5583eb6fedcd63b8
+
+Copyright hap
+https://raw.githubusercontent.com/libretro/mame/5f5a07748ce5c239c4118463ce8e6473743d4859/src/devices/cpu/tms1000/tms1100.cpp
+01928150a051b4a8dc56d8fdfe5e515283550464e2ae297d4212480b42d8b988
+
+Copyright hap
+https://raw.githubusercontent.com/libretro/mame/5f5a07748ce5c239c4118463ce8e6473743d4859/src/devices/cpu/tms1000/tms1000.cpp
+387598f13f672fae255c9064790bfb565f32caf4f6342106d31b617be6f15377
+
+Copyright Wilbert Pol, hap
+https://raw.githubusercontent.com/libretro/mame/5f5a07748ce5c239c4118463ce8e6473743d4859/src/devices/cpu/tms1000/tms1k_base.cpp
+7e2435a34efae38c4473819502ab56fa0a49cd0fdaf4ad7e905edf74606e3034
+
+Copyright Dan Boris, Mirko Buffoni, Aaron Giles, Couriersud
+Intel MCS-48/UPI-41 Portable Emulator
+Copyright Mirko Buffoni
+Based on the original work Copyright Dan Boris, an 8048 emulator
+https://raw.githubusercontent.com/libretro/mame/5f5a07748ce5c239c4118463ce8e6473743d4859/src/devices/cpu/mcs48/mcs48.cpp
+d46df30ec8ca48bd6402f5476a85fc51eab37330d8c9fadff8da1a685aef5720
+
+Copyright Dan Boris, Mirko Buffoni, Aaron Giles, Couriersud
+https://raw.githubusercontent.com/libretro/mame/5f5a07748ce5c239c4118463ce8e6473743d4859/src/devices/cpu/mcs48/mcs48.h
+7d24e7036c0bf23848d96e421be27a8c982cb81983f9b811ec52847e3dd2df48
+
+Copyright Wilbert Pol, hap
+https://raw.githubusercontent.com/libretro/mame/5f5a07748ce5c239c4118463ce8e6473743d4859/src/devices/cpu/tms1000/tms1k_base.h
+1d05c4ef3859bbe3e3c5c8d1198f738e242723252482c1da0628b6c3520086a2
+
+BSD-3-Clause license text
+https://raw.githubusercontent.com/libretro/mame/5f5a07748ce5c239c4118463ce8e6473743d4859/docs/legal/BSD-3-Clause
+a27554938d3dd6569931e5e18b93214a57f47bc1bb8b75fc32fdd18abe042a07
+
+Copyright Wilbert Pol, hap, Dan Boris, Mirko Buffoni, Aaron Giles, Couriersud
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

@@ -2,7 +2,7 @@
 package io.github.eriark.abyssme.picosystem;
 
 final class PicoCore {
-    static { System.loadLibrary("abysspicosystem"); }
+    static { System.loadLibrary(io.github.eriark.abyssme.picosystem.bridge.BuildConfig.CORE_LIBRARY); }
     static synchronized native boolean start(String file, String saves, byte[] boot);
     static synchronized native void stop();
     static native void speed(int percent);

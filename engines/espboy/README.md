@@ -4,16 +4,18 @@ The optional Android host runs the LGE virtual machine, its 128 × 128 indexed d
 
 The game ID is the SHA-256 of the decoded bytecode. Raw, packed and ZIP copies share settings and guest EEPROM progress. The stored cartridge retains an LGE header for recognition when copied out of the library. The 24 × 16 header icon supplies library artwork. The standard Android game menu provides display settings, remapping, touch layouts and controller profiles. The physical ACT and ESC buttons correspond to LGE A and B. LFT and RGT provide Select and Start. Guest EEPROM writes use the shared per-game atomic storage bridge and travel with the library backup.
 
-The same shelf can also launch an ESP8266 Arduino BIN with the optional native board runtime and a locally installed 64 KiB silicon ROM. [Native firmware setup](../boards/README.md)
+The same shelf can also launch an ESP8266 Arduino BIN with the native board runtime and a locally installed 64 KiB silicon ROM. [Native firmware setup](../boards/README.md)
 
-## Private build
+## Building the runtime
 
-Stage the SDK's VM, bitmap font and sound implementation at the pinned revision before enabling the debug host. The staging script copies the SDK license into the APK. The device game catalog is a separate test input.
+Stage the SDK's VM, bitmap font and sound implementation at the pinned revision before enabling the debug host. The staging script accepts the pinned checkout or the [offline subset](../boards/README.md#offline-rebuild) and includes the SDK license in the APK. The device game catalog is a separate test input.
 
 ```sh
 git clone https://github.com/corax89/game_engine_for_esp8266_with_compiler /path/to/lge-sdk
 git -C /path/to/lge-sdk checkout c225ad0aaf428081e50f105e5d56dbf401cf1fa2
 python3 engines/espboy/prepare.py /path/to/lge-sdk build/espboy/assets
+# Activate Emscripten 4.0.21 for the native firmware path.
+bash engines/boards/prepare.sh esp
 ./gradlew -PespboyProbe=true :app:assembleFdroidDebug
 ```
 

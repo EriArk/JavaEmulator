@@ -1,0 +1,84 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name="io.github.eriark.abyssme.gameking.GameComActivity" android:process=":gamecom"
+            android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <activity android:name="io.github.eriark.abyssme.gameking.RZoneActivity" android:process=":rzone"
+            android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <activity android:name="io.github.eriark.abyssme.gameking.TigerActivity" android:process=":tigerlcd"
+            android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+        <activity android:name="io.github.eriark.abyssme.gameking.GameKingGameActivity"
+            android:exported="false" android:process=":gameking"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
+        <activity android:name="io.github.eriark.abyssme.gameking.HartungGameActivity"
+            android:exported="false" android:process=":hartung"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
+        <activity android:name="io.github.eriark.abyssme.gameking.EpochGameActivity"
+            android:exported="false" android:process=":epoch"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
+        <activity android:name="io.github.eriark.abyssme.gameking.MicrovisionGameActivity"
+            android:exported="false" android:process=":microvision"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
+        <activity android:name="io.github.eriark.abyssme.gameking.BrickGameActivity"
+            android:exported="false" android:process=":brick"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
+        <activity android:name="ru.playsoftware.j2meloader.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:pathSuffix=".bin" android:pathPattern=".*.bin" />
+                <data android:pathSuffix=".BIN" android:pathPattern=".*.BIN" />
+                <data android:pathSuffix=".gk" android:pathPattern=".*.gk" />
+                <data android:pathSuffix=".GK" android:pathPattern=".*.GK" />
+                <data android:pathSuffix=".rom" android:pathPattern=".*.rom" />
+                <data android:pathSuffix=".ROM" android:pathPattern=".*.ROM" />
+                <data android:pathSuffix=".gm" android:pathPattern=".*.gm" />
+                <data android:pathSuffix=".egpc" android:pathPattern=".*.egpc" />
+                <data android:pathSuffix=".EGPC" android:pathPattern=".*.EGPC" />
+                <data android:pathSuffix=".tgc" android:pathPattern=".*.tgc" />
+                <data android:pathSuffix=".TGC" android:pathPattern=".*.TGC" />
+                <data android:pathSuffix=".GM" android:pathPattern=".*.GM" />
+                <data android:pathSuffix=".u1" android:pathPattern=".*.u1" />
+                <data android:pathSuffix=".U1" android:pathPattern=".*.U1" />
+                <data android:pathSuffix=".mv" android:pathPattern=".*.mv" />
+                <data android:pathSuffix=".MV" android:pathPattern=".*.MV" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathSuffix=".bin" android:pathPattern=".*.bin" />
+                <data android:pathSuffix=".BIN" android:pathPattern=".*.BIN" />
+                <data android:pathSuffix=".gk" android:pathPattern=".*.gk" />
+                <data android:pathSuffix=".GK" android:pathPattern=".*.GK" />
+                <data android:pathSuffix=".rom" android:pathPattern=".*.rom" />
+                <data android:pathSuffix=".ROM" android:pathPattern=".*.ROM" />
+                <data android:pathSuffix=".gm" android:pathPattern=".*.gm" />
+                <data android:pathSuffix=".egpc" android:pathPattern=".*.egpc" />
+                <data android:pathSuffix=".EGPC" android:pathPattern=".*.EGPC" />
+                <data android:pathSuffix=".tgc" android:pathPattern=".*.tgc" />
+                <data android:pathSuffix=".TGC" android:pathPattern=".*.TGC" />
+                <data android:pathSuffix=".GM" android:pathPattern=".*.GM" />
+                <data android:pathSuffix=".u1" android:pathPattern=".*.u1" />
+                <data android:pathSuffix=".U1" android:pathPattern=".*.U1" />
+                <data android:pathSuffix=".mv" android:pathPattern=".*.mv" />
+                <data android:pathSuffix=".MV" android:pathPattern=".*.MV" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

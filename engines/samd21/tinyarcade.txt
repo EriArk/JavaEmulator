@@ -1,0 +1,5 @@
+Tiny Arcade portable adapter
+AbyssME project, GNU General Public License version 3 only.
+See the application GPL text for redistribution terms.
+The emulator includes no bootloader, game, SD contents or system image.
+The Tiny Arcade device illustration was created for AbyssME.

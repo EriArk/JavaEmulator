@@ -1,0 +1,33 @@
+AbyssME handheld cores, December 2026
+
+The AbyssME adapters are GPL-3.0-only. The GPL-2.0-or-later components
+below are used under GPL version 3. The app includes the GPL version 3.
+Keep the upstream notices and licenses with these modifications.
+
+TimeTop GameKing and GameKing 3
+The CPU is vrEmu6502 (MIT), copyright 2022 Troy Schrapel.
+https://github.com/visrealm/vrEmu6502/tree/aae98cb14386d832cb7357c99626520b6590bc24
+AbyssME changes reset and interrupt vector reads, interrupt timing,
+decimal mode on entry, interrupt return and register initialisation.
+The ST2204 board and display use the register map and display behaviour
+of the following individually licensed MAME sources.
+
+Hartung Game Master and Epoch Game Pocket Computer
+Machine and CPU files from GMaestro, GPL-2.0-or-later and BSD-3-Clause.
+https://github.com/RetrogamingNaBalkone/GMaestro/tree/c49773ac86ef0cbf6a79a5cc70d825fd89c23a09
+The Hartung board uses the original machine and uPD78C11 implementation.
+For Epoch, AbyssME adapts the standalone CPU to uPD78C06 with separate
+tables, instruction handlers, ports, timer, halt and interrupt paths.
+The launcher, libretro API, installers and release tools mentioned in the
+upstream notice are outside this build.
+
+MAME file references and adaptations
+https://github.com/libretro/mame/tree/5f5a07748ce5c239c4118463ce8e6473743d4859
+src/mame/handheld/gameking.cpp by Peter Trauner and AJR, GPL-2.0-or-later
+src/devices/cpu/m6502/st2204.cpp and st2xxx.cpp by AJR, BSD-3-Clause
+src/mame/epoch/gamepock.cpp by Wilbert Pol and hap, BSD-3-Clause
+src/devices/video/hd44102.cpp by Curt Coder, BSD-3-Clause
+src/devices/cpu/upd7810/upd7810.cpp, upd7810_table.cpp and
+upd7810_opcodes.cpp by Juergen Buchmueller, BSD-3-Clause
+
+No system ROM, game or libretro/MAME aggregate is provided in this component.

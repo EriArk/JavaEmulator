@@ -93,6 +93,99 @@ test XML, guard logs, build log and `BUILD-INFO.json`; unsigned Release also
 retains the R8 crash-deobfuscation mapping. Downloads are verified locally under
 `build/remote-artifacts`, on the project drive rather than a temporary C: folder.
 
+## Public ARM64 platform target
+
+Use `-Target platform` to exercise the existing 59-platform selection, including
+ESPboy and both Thumby runtimes. The default `combined` target omits these boards.
+This opt-in target adds `-PplatformRelease=true` to `-PsymbianRelease=true` and
+`-PsymbianSourceDir=/sources/symbian`. It supports `unsigned` and `debug`.
+
+The builder must already have reviewed regular files named `platform-inputs.zip`
+and `platform-sources.zip` in `~/abyssme-build/sources/platform/<full-git-sha>/`.
+Use both **whole ZIP** SHA-256 values from the review for that revision.
+The launcher neither uploads nor downloads these archives.
+
+```powershell
+.\tools\remote-build\Invoke-RemoteBuild.ps1 -Revision $revision -Mode unsigned -Target platform `
+    -PlatformInputsSha256 $inputsSha256 -PlatformSourcesSha256 $sourcesSha256
+```
+
+### Preparing the platform pair
+
+Use [the preparation record](checks/2026-12-26-platform-restoration.md)
+to identify the 14 public layers and [the board recipe](../engines/boards/README.md#complete-runtime-kit)
+to reproduce the current board kit. Use the original basenames in
+[the archive lock](../tools/remote-build/platform-archives.sha256).
+The first argument can be repeated for separate archive directories.
+Keep the reviewed input and source ZIP hashes with the selected revision.
+
+```bash
+python3 -B tools/remote-build/prepare_platform.py \
+    --archives "$HISTORY" --boards "$BOARD_KIT" "$PAIR"
+(cd "$PAIR" && sha256sum -c SHA256SUMS)
+```
+
+The [preparation helper](../tools/remote-build/prepare_platform.py) uses the
+public RC 11 APK only as a source for the pinned ExEn library. It replaces all
+board roots, keeps independent source supplements and writes into a new
+directory. The [restore helper](../tools/remote-build/restore_platform.py)
+checks both pins and the board inputs and sources before restoring the
+allowed public stage paths. Pass the resulting pair to the platform target.
+Neither the board kit alone nor the two original RC 11 supplement ZIPs are
+sufficient for a clean checkout.
+
+Each run uses a temporary checkout and a new Symbian source tree. The
+separate RC 11 Symbian archive cache is checked against its published
+hash and the dependency lock in the requested revision. The normal host
+limits and account lock apply. The temporary checkout is removed on exit.
+Both modes run [the package comparison](../tools/remote-build/verify_platform.py)
+before export and record both pins in `BUILD-INFO.json`. Unsigned builds
+also run `:app:verifyProductionApks`. Repeat the [release checks](RELEASING.md)
+on the signed artifact.
+
+## Isolated portable debug build
+
+The separate `portable` target requires `debug` mode. Use a prepared Linux
+host stage for the five [original module selections](checks/2026-12-26-portable-packaging.md).
+The [two SAMD21 additions](checks/2026-12-29-samd21-portable.md) build from
+the checkout and use no external kit entries. Select all seven modules by
+default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
+requires six more pinned files after the [Tiger LCD and R-Zone work](checks/2026-12-29-tiger-portable.md).
+Export 129 upstream files and three RP2040 companions. Earlier 123-file
+source archives are incomplete. Rebuild the eight-shelf handheld library
+and its notice together.
+Supply the two locked Symbian ZIPs for OSP in `SYMBIAN_BUNDLE`. The GameKing
+stage also needs the LunaSVG ZIP at preparation time. Retain the verified
+RP2040 guest images and their source archive under `build/rp2040-boot/assets`.
+
+```bash
+python3 -B tools/portable_cores.py export "$OUT/portable-sources.zip" --symbian "$SYMBIAN_BUNDLE"
+python3 -B tools/portable_cores.py verify --sources "$OUT/portable-sources.zip"
+python3 -B tools/remote-build/portable_kit.py export \
+    "$OUT/portable-sources.zip" "$OUT/portable-kit.zip"
+```
+
+Review the complete kit hash and provision that single file at
+`~/abyssme-build/sources/portable/<full-git-sha>/portable-kit.zip` on the server.
+As with the platform pair, the launcher leaves provisioning to the maintainer.
+It does not transfer a working tree. Use the usual Linux packaging wrapper for
+any APK preparation or transfer.
+
+```powershell
+.\tools\remote-build\Invoke-RemoteBuild.ps1 -Revision $revision -Mode debug -Target portable `
+    -PortableKitSha256 $kitSha256
+```
+
+The [restorer](../tools/remote-build/portable_kit.py) validates the kit
+and creates a new stage. The [builder](../tools/remote-build/build-portable.sh)
+runs the seven ARM64 builds serially with NDK r28c using the supplied inputs.
+Gradle assembles F-Droid debug and compiles its instrumentation sources.
+A second check compares the packaged libraries, notices and guest assets.
+The builder reports the input pin, without claiming device results.
+The isolated package is for testing away from the Retroid installation.
+Use the existing combined application ID and signing key for an in-place
+Retroid update. Neither new server path has completed a real remote build.
+
 ## Signing Boundary
 
 `-PunsignedRelease=true` is an explicit export mode, not a fallback when keys are

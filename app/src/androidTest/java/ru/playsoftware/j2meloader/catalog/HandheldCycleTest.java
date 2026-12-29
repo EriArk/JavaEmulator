@@ -673,16 +673,12 @@ public class HandheldCycleTest {
         Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.BADA_PROBE);
         File fixture = new File(files, "bada-native");
         Assume.assumeTrue(new File(fixture, "native.zip").isFile());
+        Assume.assumeTrue(new File(fixture, "slam.oap").isFile());
+        Context target = isolated(work);
         Uri nativeGame = Uri.fromFile(new File(fixture, "native.zip"));
         assertEquals(Collections.singleton(67), HandheldFormat.detect(c, nativeGame, "game.zip"));
         assertEquals(Collections.singleton(67), HandheldFormat.detect(c, nativeGame, "game.OAP"));
-        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(67);
-        int before = provider.read(c).size();
-        try {
-            provider.install(c, nativeGame);
-            fail("The Marmalade runner must not install an OSP-only game");
-        } catch (IOException expected) { assertTrue(expected.toString(), expected.getMessage().contains("OSP")); }
-        assertEquals(before, provider.read(c).size());
+        verifyBadaImport(target, nativeGame, ru.playsoftware.j2meloader.BuildConfig.BADA_OSP, "Native OSP");
         File unrelated = new File(work, "unrelated.oap");
         try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(unrelated));
              ZipFile real = new ZipFile(new File(fixture, "native.zip"))) {
@@ -691,7 +687,8 @@ public class HandheldCycleTest {
             zip.putNextEntry(new ZipEntry("wave/Bin/Simulator.exe"));
             zip.write(new byte[]{'M', 'Z'});
             zip.putNextEntry(new ZipEntry("another/Bin/Device.exe"));
-            try (DataInputStream elf = new DataInputStream(real.getInputStream(real.getEntry("Bin/BadaDoomApp.exe")))) {
+            String executable = BadaPackage.inspect(real).nativeExecutable;
+            try (DataInputStream elf = new DataInputStream(real.getInputStream(real.getEntry(executable)))) {
                 byte[] header = new byte[52];
                 elf.readFully(header);
                 zip.write(header);
@@ -701,11 +698,37 @@ public class HandheldCycleTest {
         Uri marmalade = Uri.fromFile(new File(fixture, "slam.oap"));
         assertTrue(HandheldFormat.candidate("SLAM.OAP"));
         assertEquals(Collections.singleton(67), HandheldFormat.detect(c, marmalade, "slam.oap"));
-        provider.install(c, marmalade);
-        int installed = provider.read(c).size();
-        provider.install(c, marmalade);
-        assertEquals(installed, provider.read(c).size());
-        verifyInstalledArchive(67, "bada", "game.zip");
+        verifyBadaImport(target, marmalade, ru.playsoftware.j2meloader.BuildConfig.BADA_MARMALADE, "Marmalade");
+    }
+
+    private void verifyBadaImport(Context target, Uri game, boolean enabled, String variant) throws IOException {
+        ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(67);
+        int before = provider.read(target).size();
+        if (!enabled) {
+            try {
+                provider.install(target, game);
+                fail("Installed a game without the " + variant + " player");
+            } catch (IOException expected) {
+                assertTrue(expected.toString(), expected.getMessage().contains(variant.equals("Native OSP") ? "OSP" : variant));
+            }
+            assertEquals(before, provider.read(target).size());
+            return;
+        }
+        ExternalLibrary.Item card = provider.install(target, game);
+        assertEquals(67, card.platformId());
+        assertEquals(variant, card.getVersion());
+        assertTrue(card.getPath().matches("bada/[a-f0-9]{64}"));
+        File home = new File(work, "bada/data/" + card.getArtworkDirectory().getName());
+        Files.createDirectories(home.toPath());
+        Path save = new File(home, "slot.bin").toPath();
+        byte[] marker = {12, 34, 56};
+        Files.write(save, marker, StandardOpenOption.CREATE_NEW);
+        ExternalLibrary.Item again = provider.install(target, game);
+        assertEquals(card.getPath(), again.getPath());
+        assertEquals(card.getId(), again.getId());
+        assertEquals(variant, again.getVersion());
+        assertEquals(before + 1, provider.read(target).size());
+        assertArrayEquals(marker, Files.readAllBytes(save));
     }
 
     @Test public void badaGameBackups() throws Exception {

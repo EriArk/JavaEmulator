@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 import io.github.eriark.abyssme.storage.StoragePaths;
+import ru.playsoftware.j2meloader.BuildConfig;
 import ru.playsoftware.j2meloader.handheld.*;
 import ru.playsoftware.j2meloader.config.ProfileModel;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
@@ -30,7 +31,7 @@ public final class Gp32Library extends ManagedGameLibrary {
     }
     @Override protected String inspect(Context context, File file, String name, Properties info) throws IOException {
         if (name.toLowerCase(Locale.ROOT).endsWith(".zip")) {
-            name = Gp32Archive.unpack(file);
+            name = Gp32Archive.unpack(file, BuildConfig.GP32_PORTABLE);
             int dot = name.lastIndexOf('.');
             if (dot > 0) info.setProperty("title", name.substring(0, dot));
         }
@@ -45,7 +46,13 @@ public final class Gp32Library extends ManagedGameLibrary {
                 if ((vector & 0x0e000000) != 0x0a000000 && (vector & 0x0f7ff000) != 0x051ff000)
                     throw new IOException("Missing GP32 BIOS reset vector");
                 break;
+            case "gxb":
             case "fxe":
+                if (BuildConfig.GP32_PORTABLE) {
+                    checkRaw(b, file.length());
+                    break;
+                }
+                if ("gxb".equals(ext)) throw new IOException("GXB files require the portable GP32 core");
                 if (head.length >= 32 && (b.getInt(0) & 0x0f000000) == 0x0a000000) {
                     long base = Integer.toUnsignedLong(b.getInt(4));
                     long bss = Integer.toUnsignedLong(b.getInt(12));
@@ -64,21 +71,68 @@ public final class Gp32Library extends ManagedGameLibrary {
                 }
                 break;
             case "fpk":
+                if (BuildConfig.GP32_PORTABLE) throw new IOException("FPK packages require the original GP32 core");
                 if (head.length < 0x90 || b.getInt(0) != 0x474b5047) throw new IOException("Missing GP32 GPKG header");
                 break;
             case "smc":
                 long length = file.length();
+                if (BuildConfig.GP32_PORTABLE) {
+                    checkCard(head, length);
+                    break;
+                }
                 boolean nand = length >= 528 * 32 && length % (528 * 32) == 0;
                 boolean header = length > 1024 && (head[0] == (byte)0xec || head[0] == (byte)0x98)
                         && (length - 1024) % 264 == 0;
                 boolean fat = length >= 512 && length % 512 == 0 && head[510] == 0x55 && head[511] == (byte)0xaa;
                 if (!nand && !header && !fat) throw new IOException("Unrecognized SmartMedia card geometry");
                 break;
-            default: throw new IOException("Choose a GP32 .fxe, .fpk, .smc or BIOS .bin file");
+            default: throw new IOException(BuildConfig.GP32_PORTABLE ? "Choose a GP32 .gxb, .smc or BIOS .bin file"
+                    : "Choose a GP32 .fxe, .fpk, .smc or BIOS .bin file");
+        }
+        String id = SourceIdentity.sha256(file);
+        if (BuildConfig.GP32_PORTABLE) {
+            File dir = new File(root(context), id);
+            if (new File(dir, "card.properties").isFile()) {
+                // A raw program can be reimported under either extension. Keep the
+                // installed filename so the shared importer updates the same card.
+                String previous = variant(load(dir));
+                if (ext.matches("gxb|fxe") && previous.matches("gxb|fxe")) ext = previous;
+                else if (!ext.equals(previous)) throw new IOException("Already installed as another GP32 format");
+            }
         }
         info.setProperty("format", ext);
-        return SourceIdentity.sha256(file);
+        return id;
     }
+
+    @Override protected boolean refreshContentOnImport(Properties info) {
+        // Repair a missing or damaged package before copying a reimported BIOS.
+        // Writable cards and checkpoints are stored separately under data/.
+        return BuildConfig.GP32_PORTABLE;
+    }
+
+    static void checkRaw(ByteBuffer header, long length) throws IOException {
+        if (length >= 32 && header.limit() >= 32 && header.getInt(0) >>> 24 == 0xea) {
+            long base = Integer.toUnsignedLong(header.getInt(4));
+            long end = Integer.toUnsignedLong(header.getInt(8));
+            long bss = Integer.toUnsignedLong(header.getInt(12));
+            long limit = Integer.toUnsignedLong(header.getInt(16));
+            if (base >= 0x0c000000 && (base & 3) == 0 && base + length <= 0x0c800000
+                    && base <= end && end <= base + length && base <= bss && bss <= limit
+                    && limit <= 0x0c800000) return;
+        }
+        throw new IOException("Choose a standalone raw GP32 GXB program");
+    }
+
+    static void checkCard(byte[] head, long length) throws IOException {
+        int[] models = {0xe3, 0xe6, 0x73, 0x75, 0x76, 0x79};
+        for (int i = 0; i < models.length; i++) {
+            long size = (528L * 8192) << i;
+            if (length == size || (length == size + 1024 && head.length >= 2
+                    && (head[0] == (byte)0xec || head[0] == (byte)0x98) && (head[1] & 255) == models[i])) return;
+        }
+        throw new IOException("Choose a 4–128 MiB raw SmartMedia image with 512-byte pages and 16 spare bytes per page");
+    }
+
     @Override protected void extractInstalledArt(File game, File dir) throws IOException {
         if (!game.getName().endsWith(".fxe") || game.length()<1124) return;
         try (RandomAccessFile f=new RandomAccessFile(game,"r")) {
@@ -106,7 +160,7 @@ public final class Gp32Library extends ManagedGameLibrary {
     @Override protected String variant(Properties p) { return p.getProperty("format", ""); }
     @Override protected String filename(Properties p) {
         String ext = variant(p);
-        return ext.matches("fxe|fpk|smc|bin") ? "game." + ext : "unknown";
+        return ext.matches("gxb|fxe|fpk|smc|bin") ? "game." + ext : "unknown";
     }
     @Override protected int firstCardId() { return -1700000000; }
     @Override protected int platformId(Properties p) { return 9; }

@@ -8,12 +8,14 @@ Game writes under the installed game directory and the engine's save directory a
 
 The same shelf can also launch native RP2350 Cortex-M33 UF2 images through a separate board runtime. [Native firmware setup](../../boards/README.md)
 
-## Building the private host
+## Building the runtime
 
-Prepare the [original Thumby resources](../README.md) and activate Emscripten 3.1.68. The script checks out the pinned MicroPython fork and engine submodules. Pass dedicated source and staging directories as optional arguments. Generated runtime files, Android builds and arcade games stay outside Git.
+Prepare the [original Thumby resources](../README.md) and activate Emscripten 3.1.68. The script uses the pinned MicroPython fork and engine submodules or the [offline source subset](../../boards/README.md#offline-rebuild). Patches apply in a temporary directory. The build date in the guest version string comes from the upstream commit. Pass dedicated source and staging directories as optional arguments. Generated runtime files, Android builds and arcade games stay outside Git.
 
 ```sh
 bash engines/thumby/color/build.sh
+# Switch to Emscripten 4.0.21 for the native firmware path.
+bash engines/boards/prepare.sh pico
 ./gradlew -PthumbyColorProbe=true :app:assembleFdroidDebug
 ```
 

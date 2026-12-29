@@ -1,0 +1,25 @@
+GameKing I photograph by Sickertus, adapted for the platform launcher.
+https://commons.wikimedia.org/wiki/File:Gameking_I.jpg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+
+Game Master photograph by Achitchcock, adapted for the platform launcher.
+https://commons.wikimedia.org/wiki/File:Game-master-console-image.png
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+Epoch Game Pocket Computer photograph by Evan-Amos, adapted for the platform launcher.
+https://commons.wikimedia.org/wiki/File:Epoch-Game-Pocket-Computer-FL.jpg
+Public domain.
+
+Microvision photograph by Evan-Amos, adapted for the platform launcher.
+https://commons.wikimedia.org/wiki/File:Milton-Bradley-Microvision-Handheld-FL.jpg
+Public domain. The Microvision cartridge catalog is from the pinned MAME source (CC0-1.0).
+
+E-23 Plus Mark II device drawing and hardware mask values by azya52 / BrickEmuPy, CC0-1.0. The sticker uses a dimmed LCD and reduced size.
+https://github.com/azya52/BrickEmuPy/tree/07fca03ac50ce39e13190de4f058ed65d5b6af22
+
+Tiger LCD handheld illustration by AbyssME, GPL-3.0-only.
+Tiger R-Zone HeadGear photograph by Evan-Amos, public domain.
+https://commons.wikimedia.org/wiki/File:Tiger-RZone-Headset.jpg
+
+Tiger Game.com photograph by Evan-Amos, public domain.
+https://commons.wikimedia.org/wiki/File:Tiger-Game-Com-FL.jpg

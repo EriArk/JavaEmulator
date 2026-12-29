@@ -2,10 +2,27 @@
 set -euo pipefail
 mode=${1:?Expected unsigned or debug}
 target=${2:-combined}
+pins=()
 case "$target" in
-  combined) engine=(-PsymbianRelease=true -PsymbianSourceDir=/sources/symbian); build_dir=symbian-release ;;
+  combined|platform)
+    engine=(-PsymbianRelease=true -PsymbianSourceDir=/sources/symbian)
+    build_dir=symbian-release
+    if [[ "$target" == platform ]]; then
+      engine+=(-PplatformRelease=true)
+      pins=("${3:?Expected inputs SHA-256}" "${4:?Expected sources SHA-256}")
+    fi ;;
   armv7) engine=(-Parmv7=true); build_dir=armv7 ;;
-  *) echo 'Expected combined or armv7 target' >&2; exit 2 ;;
+  portable)
+    [[ "$mode" == debug && $# == 3 && ${3:-} =~ ^[0-9a-f]{64}$ ]] || exit 2
+    pins=("$3")
+    engine=(-PpicosystemProbe=true -PpicosystemCore=portable
+            -PgamekingProbe=true -PgamekingCore=portable
+            -Pgp32Probe=true -Pgp32Core=portable -PmreProbe=true -PmreCore=portable
+            -PgamebuinometaProbe=true -PgamebuinometaCore=portable
+            -PtinyarcadeProbe=true -PtinyarcadeCore=portable
+            -PbadaProbe=true -PbadaCore=osp)
+    build_dir=. ;;
+  *) echo 'Expected combined, platform, portable or armv7 target' >&2; exit 2 ;;
 esac
 case "$mode" in
   unsigned) variant=Release; extra=(-PunsignedRelease=true); guard=(:app:verifyProductionApks) ;;
@@ -19,7 +36,17 @@ export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Duser.home=$HOME -Djava.io.tmp
 export ANDROID_USER_HOME="$HOME/.android"
 revision=$(git rev-parse HEAD)
 test -z "$(git status --porcelain --untracked-files=normal)" || { echo 'Source checkout is dirty' >&2; exit 2; }
-if [[ "$target" == combined ]]; then
+if [[ "$target" == platform ]]; then
+  python3 -B tools/remote-build/restore_platform.py /sources "${pins[@]}"
+fi
+if [[ "$target" == portable ]]; then
+  export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+  python3 -B tools/remote-build/portable_kit.py restore /sources/portable-kit.zip "${pins[0]}"
+  python3 -B tools/test_portable_cores.py
+  bash tools/remote-build/build-portable.sh
+  # Compile the instrumentation code even though this builder has no device.
+  extra+=(:app:compileFdroidDebugAndroidTestJavaWithJavac)
+elif [[ "$target" != armv7 ]]; then
   python3 tools/test_restore_symbian_sources.py
   bash tools/remote-build/verify-build-guards.sh
 else
@@ -30,15 +57,24 @@ bash ./gradlew --no-daemon --console=plain --max-workers=1 \
   "${engine[@]}" -PnativeBuildJobs=1 \
   "${extra[@]}" ":app:assembleFdroid${variant}" "${guard[@]}" \
   :app:testFdroidDebugUnitTest --rerun :dexlib:testDebugUnitTest --rerun
-python3 - "$mode" "$revision" "$target" "$build_dir" <<'PY'
-import hashlib, json, pathlib, shutil, sys, xml.etree.ElementTree as ET
-mode, revision, target_name, build_dir = sys.argv[1:]
+python3 - "$mode" "$revision" "$target" "$build_dir" "${pins[@]}" <<'PY'
+import hashlib, json, pathlib, shutil, subprocess, sys, xml.etree.ElementTree as ET
+mode, revision, target_name, build_dir, *pins = sys.argv[1:]
 base = pathlib.Path("app/build") / build_dir
 variant = 'release' if mode == 'unsigned' else 'debug'
 folder = base / 'outputs/apk/fdroid' / variant
 meta = json.loads((folder / 'output-metadata.json').read_text())
 assert len(meta['elements']) == 1
 source = folder / meta['elements'][0]['outputFile']
+provenance = {}
+if target_name == 'platform':
+    subprocess.run([sys.executable, '-B', 'tools/remote-build/verify_platform.py',
+                    '--inputs', '/sources/platform-inputs.zip', '--inputs-sha256', pins[0],
+                    '--apk', source], check=True)
+    provenance = dict(platformInputsSha256=pins[0], platformSourcesSha256=pins[1])
+elif target_name == 'portable':
+    subprocess.run([sys.executable, '-B', 'tools/portable_cores.py', 'verify', '--apk', source], check=True)
+    provenance = dict(portableKitSha256=pins[0])
 target = pathlib.Path('/out') / source.name
 shutil.copy2(source, target)
 mapping = base / 'outputs/mapping/fdroidRelease/mapping.txt'
@@ -62,6 +98,6 @@ pathlib.Path('/out/BUILD-INFO.json').write_text(json.dumps(dict(
     revision=revision, mode=mode, target=target_name, apk=target.name, sha256=digest,
     applicationId=meta['applicationId'], version=meta['elements'][0]['versionName'],
     versionCode=meta['elements'][0]['versionCode'], size=target.stat().st_size,
-    tests=counts, device_tested=False, production_signed=False), indent=2) + '\n')
+    tests=counts, device_tested=False, production_signed=False, **provenance), indent=2) + '\n')
 print(json.dumps(counts))
 PY

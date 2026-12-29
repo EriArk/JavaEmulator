@@ -11,6 +11,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("bundle", type=pathlib.Path, help="Directory containing sources.json and component ZIPs")
     parser.add_argument("destination", type=pathlib.Path)
+    parser.add_argument("--lock", type=pathlib.Path, help="Require the bundle to match this checkout's dependency lock")
     parser.add_argument("--prepare-posix", action="store_true",
                         help="Restore executable bits and text line endings in an existing verified source tree")
     args = parser.parse_args()
@@ -18,6 +19,8 @@ def main():
     if not args.prepare_posix and root.exists() and any(root.iterdir()):
         raise RuntimeError("Choose an empty destination; existing checkouts are never overwritten")
     lock = json.loads((args.bundle / "sources.json").read_text(encoding="utf-8"))
+    if args.lock and lock != json.loads(args.lock.read_text(encoding="utf-8")):
+        raise RuntimeError("Symbian source lock mismatch")
     for item in lock["components"]:
         path = args.bundle / item["archive"]
         if path.parent.resolve() != args.bundle.resolve() or hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:

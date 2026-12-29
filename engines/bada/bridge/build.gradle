@@ -1,10 +1,26 @@
 plugins { id 'com.android.library' }
+def core = providers.gradleProperty('badaCore').getOrElse('marmalade')
+if (!(core in ['osp', 'both', 'marmalade'])) throw new GradleException('Use badaCore=osp, both or marmalade')
+def osp = core != 'marmalade'
+def marmalade = core != 'osp'
+def standalone = rootProject.file('build/bada-osp')
 android {
     namespace 'io.github.eriark.abyssme.bada.bridge'
     compileSdk 34
-    defaultConfig { minSdk 28 }
-    sourceSets.main.assets.srcDir rootProject.file('build/bada/assets')
-    sourceSets.main.jniLibs.srcDir rootProject.file('build/bada/jni')
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        minSdk 28
+        buildConfigField 'boolean', 'HAS_OSP', osp.toString()
+        buildConfigField 'boolean', 'HAS_MARMALADE', marmalade.toString()
+    }
+    if (marmalade) {
+        sourceSets.main.assets.srcDir rootProject.file('build/bada/assets')
+        sourceSets.main.jniLibs.srcDir rootProject.file('build/bada/jni')
+    }
+    if (osp) {
+        sourceSets.main.assets.srcDir new File(standalone, 'assets')
+        sourceSets.main.jniLibs.srcDir new File(standalone, 'jniLibs')
+    }
 }
 def stickerDir = layout.buildDirectory.dir('generated/sticker/res')
 def sticker = tasks.register('prepareBadaSticker', Copy) {
@@ -16,7 +32,17 @@ android.sourceSets.main.res.srcDir stickerDir
 tasks.named('preBuild').configure {
     dependsOn sticker
     doFirst {
-        if (!rootProject.file('build/bada/assets/bada/runtime.zip').isFile())
+        if (marmalade && !rootProject.file('build/bada/assets/bada/runtime.zip').isFile())
             throw new GradleException('Stage the bada ARM64 runtime first (engines/bada/README.md)')
+        if (osp) {
+            def lib = new File(standalone, 'jniLibs/arm64-v8a/libabyssbada_osp.so')
+            def notice = new File(standalone, 'assets/licenses/bada-osp.txt')
+            if (!lib.length() || fileTree(new File(standalone, 'jniLibs')).files != ([lib] as Set) ||
+                    fileTree(new File(standalone, 'assets')).files != ([notice] as Set) ||
+                    notice.bytes.digest('SHA-256') != '18430180e1c1f7fd7976ab3f0cb897bf931aa9fbaa4a52c41336b6cbefda6487' ||
+                    rootProject.file('design-concepts/platform-stickers/bada.webp').bytes.digest('SHA-256') !=
+                            'e959917b2bad320d9677dfe310a9d295fa8f86093c2e0b49b9db85627d6bdf37')
+                throw new GradleException('Stage only the verified OSP module and notices (engines/bada/README.md)')
+        }
     }
 }

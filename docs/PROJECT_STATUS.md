@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-20.** Verification dates are recorded per section.
+**Last updated: 2026-12-29.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -15,6 +15,60 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
+
+## Tiger Game.com without the shared MAME library (2026-12-29)
+
+**Local debug source only.** Tiger Game.com adds an eighth shelf to the standalone handheld core. The seven replacement modules now cover **14 of the 31 candidate shelves** outside the recorded 59-platform ARM64 selection. Linux tests imported a generated collection, started both slots and preserved separate saves for paired and single cartridges. No commercial firmware or game, Android build, physical device or release was tested in this pass. [Inputs, coverage and remaining checks](checks/2026-12-29-gamecom-portable.md).
+
+## Gamebuino META and Tiny Arcade without gm0 (2026-12-29)
+
+**Local debug source only.** Before the Game.com addition, these two standalone adapters brought the seven replacement modules to 13 candidate shelves outside the recorded 59 public ARM64 platforms. Jumprope raised its high score from eight to nine and showed nine after restart. Gruniożerca META played music and stored a point, though the next round still displayed a top score of zero. Linux and JNI checks passed. Android packaging and Retroid acceptance are open. [Inputs, checks and limits](checks/2026-12-29-samd21-portable.md).
+
+## Tiger LCD and R-Zone without the MAME bundle (2026-12-29)
+
+**Local debug source only.** The standalone handheld option now covers seven existing shelves. Four Sharp configurations passed synthetic Linux and JNI runs with save, restart and input checks. The two Tiger shelves bring the five replacement modules to eleven candidates outside the recorded 59 public ARM64 platforms. No new APK or physical gameplay check. [Source review, tests and limits](checks/2026-12-29-tiger-portable.md).
+
+## Touch profiles and Retroid preflight (2026-12-29)
+
+**Local, unreleased.** File imports return to the originating screen. The field list distinguishes inherited appearance from incompatible keypad controls. Five host checks and all eight language resource files passed. An isolated test APK was packaged. Linux USB access is working. The Retroid still needs on-device approval for USB debugging. No APK was installed. [Checks and remaining device work](checks/2026-12-29-touch-retroid.md).
+
+## Cross-platform touch default (2026-12-28)
+
+**Local, unreleased.** A saved or imported layout can become the default for games without an assigned profile. Game overrides remain in effect. Removing the selection restores the prior defaults. Four host tests passed using Android stand-ins. Android build, rendered screens and gameplay remain unverified. [Behavior, evidence and device checks](checks/2026-12-28-touch-default.md).
+
+## Platform work paused (2026-12-27)
+
+**Local checkout only.** The [handoff and verification record](checks/2026-12-27-platform-handoff.md) covers the independent ExEn host prototype, the repeated portable and ARM64 input checks and two desktop browser regressions. Crazy Cobra started and replayed an in-memory checkpoint. The next dialog requires native 101. Thumby Color stopped updating during a longer browser run and ESPboy missed the start sequence in another. Android and the published packages are unchanged.
+
+## Preparing public platform inputs (2026-12-26)
+
+**Local, no new Android package.** The [public ARM64 rehearsal](checks/2026-12-26-platform-restoration.md) restored all 2,484 staged inputs for the existing selection from archived release layers and the replacement board kit. The comparison with RC 11 matched the loaded content of all 41 staged libraries and all 2,314 other staged assets outside the boards. The old APK lacks 13 board files and has five different ones. The restored ExEn library keeps the RC 11 audio fix. SDL2 still uses 4 KiB alignment in this set.
+
+The separate [debug preparation](checks/2026-12-26-portable-packaging.md) covers five opt-in modules for nine existing tester shelves. The release selection remains 59 ARM64 platforms and two ARMv7 platforms. A real server build, signed-output review and Retroid update are outstanding. Neither new server target publishes anything.
+
+## Samsung bada OSP option (2026-12-26)
+
+**Local debug source only.** The [native OSP player](checks/2026-12-26-bada-osp.md) reached the first BadaDoom level on Linux, moved, fired, saved through the game's menu and restored the position in a fresh process. The Java importer and JNI route matched. No sound, full playthrough, Android graphics, physical controls or Retroid upgrade was verified. The existing private Marmalade player is still the default. Its binary dependencies remain a separate distribution issue.
+
+## MediaTek MRE core replacement (2026-12-26)
+
+**Local debug source only.** An [independent VXP loader and runtime](checks/2026-12-26-mre-portable.md) uses SkyEmu and a small set of phone services. Linux tests restored Flappy Bird, Calculator with its MP3 and GradTest in fresh processes. LittleDues retained its pet across two restarts. The standalone option keeps old checkpoints and copies existing drive contents once. Crossfire, Android audio, physical input and an in-place update are outstanding. The older tester remains on Handyplay by default.
+
+## GamePark GP32 core replacement (2026-12-26)
+
+**Local debug source only.** The [standalone core](checks/2026-12-26-gp32-portable.md) booted yAnl from firmware and GXB on Linux. Both paths reached falling pieces in Gtris and restored a matching run in a fresh process. Synthetic SmartMedia writes preserved prior saves. Retail cards, the in-place upgrade and Android hardware checks remain open.
+
+## Standalone handheld cores (2026-12-26)
+
+**Local debug source only.** The [standalone handheld core](checks/2026-12-26-standalone-handhelds.md) separates GameKing, Game Master, Epoch, Microvision and Brick Game from the private MAME bundle. Epoch ran its puzzle and a homebrew demo on Linux. Two GameKing cartridges ran with a test launcher. The LCD cores ran synthetic programs only. The original saves remain accessible through the old core in dual mode. Actual firmware, game coverage, signed packaging and Android checks remain open.
+
+## Board runtimes and packaging (2026-12-26)
+
+**Local implementation, no new APK.** [Inspection and test evidence](checks/2026-12-26-board-runtimes.md) confirms that RC 11 ARM64 lacks the native modules for ESPboy BIN and Thumby Color UF2 games. The existing LGE and Color Python paths use separate engines. The corrected build requires both board modules, checks the final archives and distinguishes missing components from the ESP8266 system ROM prompt. Host workers restored each Formula 1 high score. The original Thumby TypeScript rebuild restored an RC 11 Donut Clicker save. Games that read either removed editor logo directly see a blank image.
+
+The [offline rehearsal](checks/2026-12-26-board-runtimes.md#offline-distribution-rehearsal) reproduced all 120 board inputs in a separate checkout, including both guest ROMs and the original UF2. LGE and Color Python also restored synthetic data. The checked ZIPs are partial development materials.
+
+The optional [PicoSystem replacement](../engines/picosystem/README.md) ran four firmware editions on a Linux host and reopened an Invader save. The public platform selection and default private core remain unchanged. Android build, signed archive checks and Retroid acceptance are outstanding.
 
 ## Museum editorial revision (2026-12-20)
 
@@ -306,6 +360,8 @@ The local combined tester reached the authored frame rates during World 1-1 in S
 
 ## ESPboy and Thumby Color native Formula 1 (2026-12-10)
 
+**Public build exception.** [RC 11 inspection](checks/2026-12-26-board-runtimes.md) found neither native board runtime in the public ARM64 APK.
+
 The local combined ARM64 tester can import the original ESPboy BIN and Thumby Color UF2 on their existing shelves. ESPboy requires a player-supplied silicon ROM. Native board compatibility is experimental. [Retroid checks, audio and flash persistence](checks/2026-12-10-native-boards.md)
 
 ## ExEn South Park (2026-12-10)
@@ -583,6 +639,8 @@ The Mythroad build reached **71 of 84** shelves from the pre-expansion plan. Rev
 The SnowFish build reached **70 of 84** shelves from the pre-expansion plan. SnowFish imports native APP and ZIP games without a BIOS. A service-call fix lets 跳跃涂鸦2 reach its playable level with sound, on-screen controls, controller remapping and per-game state restore on Retroid. The game includes its original activation prompt. [Device checks and captures](checks/2026-11-30-snowfish.md#installed-android-library)
 
 ## Pimoroni PicoSystem (2026-11-30, private combined ARM64 build)
+
+The device results below use DERP. The [December 26 replacement](checks/2026-12-26-board-runtimes.md#picosystem-replacement) has desktop checks only.
 
 PicoSystem imports UF2 and single-game ZIPs. The December 10 local tester includes a guest boot ROM and also accepts a separately installed override. Invader restored its high score and produced Android audio, Match 3 reached the board and PiKart reached its first race. PiKart remains slow. [In-app tests and captures](checks/2026-11-30-picosystem.md#private-android-shelf)
 

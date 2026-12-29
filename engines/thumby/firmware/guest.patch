@@ -74,7 +74,16 @@ diff --git a/ports/rp2/CMakeLists.txt b/ports/rp2/CMakeLists.txt
 index 6755d57..457064a 100644
 --- a/ports/rp2/CMakeLists.txt
 +++ b/ports/rp2/CMakeLists.txt
-@@ -367,10 +367,12 @@ endif()
+@@ -344,6 +344,8 @@ target_compile_definitions(${MICROPY_TARGET} PRIVATE
+     PICO_FLOAT_PROPAGATE_NANS=1
+     PICO_STACK_SIZE=0x2000
+     PICO_CORE1_STACK_SIZE=0
++    # Preserve the SDK metadata of the signed catalogue guest.
++    PICO_PROGRAM_BUILD_DATE="Dec 10 2026"
+     PICO_PROGRAM_NAME="MicroPython"
+     PICO_NO_PROGRAM_VERSION_STRING=1 # do it ourselves in main.c
+     MICROPY_BUILD_TYPE="${CMAKE_C_COMPILER_ID} ${CMAKE_C_COMPILER_VERSION} ${CMAKE_BUILD_TYPE}"
+@@ -367,10 +369,12 @@ endif()
  #  defs to move them into RAM.
  if (PICO_ON_DEVICE AND NOT PICO_NO_FLASH AND NOT PICO_COPY_TO_RAM)
      pico_set_linker_script(${MICROPY_TARGET} ${CMAKE_CURRENT_LIST_DIR}/memmap_mp.ld)
@@ -87,3 +96,28 @@ index 6755d57..457064a 100644
  add_custom_command(TARGET ${MICROPY_TARGET}
      POST_BUILD
      COMMAND arm-none-eabi-size --format=berkeley ${PROJECT_BINARY_DIR}/${MICROPY_TARGET}.elf
+diff --git a/ports/rp2/boards/manifest.py b/ports/rp2/boards/manifest.py
+--- a/ports/rp2/boards/manifest.py
++++ b/ports/rp2/boards/manifest.py
+@@ -1,5 +1,6 @@
+-freeze("$(PORT_DIR)/modules")
+-freeze("$(MPY_DIR)/drivers/onewire")
++# Preserve frozen module order across filesystems.
++freeze("$(PORT_DIR)/modules", ("_boot.py", "rp2.py", "_boot_fat.py"))
++freeze("$(MPY_DIR)/drivers/onewire", ("ds18x20.py", "onewire.py"))
+ freeze("$(MPY_DIR)/drivers/dht", "dht.py")
+ include("$(MPY_DIR)/extmod/uasyncio/manifest.py")
+ include("$(MPY_DIR)/drivers/neopixel/manifest.py")
+diff --git a/py/makeversionhdr.py b/py/makeversionhdr.py
+--- a/py/makeversionhdr.py
++++ b/py/makeversionhdr.py
+@@ -76,6 +76,5 @@ def make_version_header(filename):
+-    # Get version info using git, with fallback to docs/conf.py
+-    info = get_version_info_from_git()
+-    if info is None:
+-        info = get_version_info_from_docs_conf()
++    # This reviewed subset is the patched 09f2b86 snapshot. It may have
++    # been unpacked from a source distribution without any Git history.
++    info = ("09f2b86-dirty", "09f2b86-dirty")
+
+     git_tag, git_hash = info

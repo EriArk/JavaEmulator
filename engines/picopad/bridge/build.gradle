@@ -4,4 +4,10 @@ android {
     compileSdk 34
     defaultConfig { minSdk 29 }
     sourceSets.main.assets.srcDir '../assets'
+    // The public builder restores the twelve generated files outside the
+    // source tree. Local checkouts can still use prepare.py in ../assets.
+    def runtime = rootProject.file('build/picopad/assets')
+    if (providers.gradleProperty('platformRelease').orNull == 'true' && runtime.isDirectory()) {
+        sourceSets.main.assets.srcDir runtime
+    }
 }

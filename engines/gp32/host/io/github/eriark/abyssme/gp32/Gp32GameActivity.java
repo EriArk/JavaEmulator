@@ -2,6 +2,7 @@
 package io.github.eriark.abyssme.gp32;
 
 import android.os.Bundle;
+import ru.playsoftware.j2meloader.BuildConfig;
 import io.github.eriark.abyssme.storage.StoragePaths;
 import java.io.*;
 import java.nio.file.Files;
@@ -11,6 +12,7 @@ import ru.playsoftware.j2meloader.input.ControllerInput;
 import ru.playsoftware.j2meloader.storage.StorageActivity;
 
 public final class Gp32GameActivity extends HandheldActivity {
+    private static final String SLOT = BuildConfig.GP32_PORTABLE ? "slot.gp32portable" : "slot.gp32st";
     private File saves;
     private boolean saving;
 
@@ -23,13 +25,24 @@ public final class Gp32GameActivity extends HandheldActivity {
             saves = new File(StoragePaths.library(this),"gp32/data/" + id);
             Files.createDirectories(saves.toPath());
             prepareSession(new File(Config.getConfigsDir(),"gp32-" + id));
-            if (!Gp32Core.start(game.getPath(),saves.getPath())) throw new IOException("Could not start GP32 content. Encrypted cards require a compatible GP32 BIOS (.bin).");
+            if (!Gp32Core.start(game.getPath(),saves.getPath())) {
+                if (BuildConfig.GP32_PORTABLE) {
+                    if (game.getName().endsWith(".smc"))
+                        throw new IOException("Check the imported GP32 BIOS (.bin) and the raw SmartMedia image. Saved cards must have matching geometry.");
+                    throw new IOException("This GP32 core accepts a BIOS or standalone raw GXB homebrew. Packaged games require the previous core.");
+                }
+                throw new IOException("Could not start GP32 content. Encrypted cards require a compatible GP32 BIOS (.bin).");
+            }
             sessionStarted(getIntent().getStringExtra("title"));
+            if (BuildConfig.GP32_PORTABLE && !new File(saves, SLOT).isFile()
+                    && new File(saves, "slot.gp32st").isFile())
+                android.widget.Toast.makeText(this, "Your previous save state is preserved. Load it with the original GP32 core.",
+                        android.widget.Toast.LENGTH_LONG).show();
         } catch (IOException | LinkageError e) { fail(e.toString()); }
     }
     @Override protected void more(ru.playsoftware.j2meloader.input.GameMenuDialog menu) {
         menu.action("Save state", android.R.drawable.ic_menu_save, () -> checkpoint(menu,true));
-        if (new File(saves,"slot.gp32st").isFile())
+        if (new File(saves, SLOT).isFile())
             menu.action("Load state", android.R.drawable.ic_menu_revert, () -> checkpoint(menu,false));
     }
 
@@ -41,8 +54,11 @@ public final class Gp32GameActivity extends HandheldActivity {
             runOnUiThread(() -> {
                 saving = false;
                 if (isDestroyed() || isFinishing()) return;
+                String error = BuildConfig.GP32_PORTABLE && !save
+                        ? "Could not load this state. Check the firmware and saved card version."
+                        : "Could not " + (save ? "save" : "load") + " state";
                 android.widget.Toast.makeText(this, ok ? (save ? "State saved" : "State loaded")
-                        : "Could not " + (save ? "save" : "load") + " state", android.widget.Toast.LENGTH_SHORT).show();
+                        : error, android.widget.Toast.LENGTH_SHORT).show();
                 if (ok && menu.isShowing()) menu.dismiss();
             });
         }, "Gp32 save state").start();

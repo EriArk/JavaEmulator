@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-only
+# Called only inside the fresh portable debug container after restoring portable-kit.zip.
+set -euo pipefail
+inputs="$PWD/build/portable"
+export ABYSSME_BOARD_SOURCES="$inputs/picosystem"
+export ABYSSME_POCKET_SOURCES="$inputs/gameking"
+export ABYSSME_SKYEMU_SOURCES="$inputs/gp32"
+export ABYSSME_MRE_SOURCES="$inputs/mre"
+export OSP_HLE_SOURCES="$inputs/bada/hle"
+export BUILD_JOBS=1
+for core in picosystem gameking gp32 mre; do
+    bash "engines/$core/portable/build.sh" android
+done
+bash engines/samd21/build.sh android
+bash engines/bada/osp/build.sh android "$inputs/bada/symbian"
+python3 -B tools/portable_cores.py verify --staged

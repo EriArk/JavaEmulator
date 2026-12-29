@@ -3,6 +3,7 @@ package io.github.eriark.abyssme.bada;
 
 import android.content.Context;
 import android.util.Xml;
+import io.github.eriark.abyssme.bada.bridge.BuildConfig;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 import java.io.*;
@@ -17,7 +18,10 @@ public final class BadaLibrary extends ManagedGameLibrary {
     public BadaLibrary() { super("bada", BadaActivity.class); }
     @Override protected String platformName(Properties p) { return "Samsung bada"; }
     @Override protected int platformId(Properties p) { return 67; }
-    @Override protected String variant(Properties p) { return "Marmalade"; }
+    @Override protected String variant(Properties p) { return OspArchive.nativeGame(p) ? "Native OSP" : "Marmalade"; }
+    @Override protected String activityName(Properties p) {
+        return OspArchive.nativeGame(p) ? OspActivity.class.getName() : BadaActivity.class.getName();
+    }
     @Override protected String filename(Properties p) { return "game.zip"; }
     @Override protected int firstCardId() { return -867000000; }
     File directory(Context c, String id) throws IOException {
@@ -25,6 +29,23 @@ public final class BadaLibrary extends ManagedGameLibrary {
         return new File(root(c), id);
     }
     static Properties details(File directory) throws IOException { return load(directory); }
+
+    // Both engines can have a plain Name or a set of translated labels.
+    static void readName(XmlPullParser xml, Properties info) throws IOException, XmlPullParserException {
+        int depth = xml.getDepth();
+        String name = null;
+        boolean english = false;
+        for (int e = xml.next(); e != XmlPullParser.END_DOCUMENT; e = xml.next()) {
+            if (e == XmlPullParser.END_TAG && xml.getDepth() == depth) break;
+            if (e == XmlPullParser.START_TAG) english = "English".equalsIgnoreCase(xml.getName());
+            if (e == XmlPullParser.END_TAG) english = false;
+            if (e == XmlPullParser.TEXT && (name == null || english)) {
+                String text = xml.getText().trim();
+                if (!text.isEmpty()) name = text;
+            }
+        }
+        if (name != null) info.setProperty("title", name);
+    }
 
     @Override protected String inspect(Context context, File file, String name, Properties info) throws IOException {
         try (DataInputStream stream = new DataInputStream(new FileInputStream(file))) {
@@ -38,16 +59,21 @@ public final class BadaLibrary extends ManagedGameLibrary {
             BadaPackage wave = BadaPackage.inspect(zip);
             if (wave == null) throw new IOException("Choose a Samsung bada game package.");
             String prefix = wave.marmaladeRoot;
-            if (prefix == null)
-                throw new IOException("This game uses native Samsung bada APIs (OSP). The installed engine supports Marmalade games.");
+            if (prefix == null) {
+                if (!BuildConfig.HAS_OSP)
+                    throw new IOException("This game uses native Samsung bada APIs (OSP). The installed engine supports Marmalade games.");
+                return OspArchive.inspect(context, zip, wave, info, file.getParentFile());
+            }
+            if (!BuildConfig.HAS_MARMALADE)
+                throw new IOException("This package requires the Samsung bada Marmalade player.");
             String icon = "Application.png";
             try (InputStream in = zip.getInputStream(zip.getEntry(prefix + "Info/application.xml"))) {
                 XmlPullParser xml = Xml.newPullParser();
                 xml.setInput(in, null);
                 for (int e = xml.next(); e != XmlPullParser.END_DOCUMENT; e = xml.next()) {
                     if (e != XmlPullParser.START_TAG) continue;
-                    if (xml.getName().equals("Name") && xml.getDepth() == 2) info.setProperty("title", xml.nextText().trim());
-                    if (xml.getName().equals("Type1")) icon = xml.nextText().trim();
+                    if (xml.getName().equals("Name") && xml.getDepth() == 2) readName(xml, info);
+                    else if (xml.getName().equals("Type1")) icon = xml.nextText().trim();
                 }
             } catch (XmlPullParserException e) { throw new IOException("Invalid bada application manifest", e); }
             ZipEntry artwork = zip.getEntry(prefix + "Res/" + icon);

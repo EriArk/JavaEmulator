@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Locale;
 import ru.playsoftware.j2meloader.catalog.AdditionalGames;
 import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
+import ru.playsoftware.j2meloader.catalog.HandheldFormat;
 
 /** Shared collection rules. Platform inspection runs on the adapter's filter worker. */
 public final class LibraryQuery {
@@ -16,7 +17,7 @@ public final class LibraryQuery {
         if (item instanceof ExternalLibrary.Item) {
             return ((ExternalLibrary.Item) item).platformId();
         }
-        int indexed=ru.playsoftware.j2meloader.catalog.HandheldFormat.indexedPlatform(item.getPath());
+        int indexed=HandheldFormat.indexedPlatform(item.getPath());
         if(indexed!=0)return indexed;
         File dir = new File(item.getPathExt());
         if (ru.playsoftware.j2meloader.BuildConfig.EZPLUS_PROBE && ru.playsoftware.j2meloader.catalog.EzplusPackages.installed(dir, item))
@@ -27,6 +28,20 @@ public final class LibraryQuery {
         if (ru.playsoftware.j2meloader.catalog.JskyPackages.installed(dir)) return ru.playsoftware.j2meloader.catalog.JskyPackages.SHELF;
         return AdditionalGames.isManaged(dir) ? 2 : 1;
     }
+
+    // A folder scan can outlive its engine. Keep the stored rows for builds that support them.
+    static List<AppItem> availableDatabaseItems(List<AppItem> items) {
+        List<AppItem> visible = new ArrayList<>(items.size());
+        for (AppItem item : items) {
+            if ("indexed".equals(item.getPreparationState())) {
+                int shelf = HandheldFormat.indexedPlatform(item.getPath());
+                if (shelf != 0 && !LibraryNavigation.available(shelf)) continue;
+            }
+            visible.add(item);
+        }
+        return visible;
+    }
+
     static boolean countsAsGame(int platform, AppItem item) {
         if (!(item instanceof ExternalLibrary.Item)) return true;
         String format = item.getVersion();

@@ -43,6 +43,19 @@ source sets; stale compiler outputs must not survive into a release.
    the pinned additional native sources. Resolve missing-source entries; do not
    confuse a POM's declared license with a completed source inventory.
 
+## ARM64 platform runtime checks
+
+For ARM64, prepare the [complete board runtime kit](../engines/boards/README.md#complete-runtime-kit). Include both partial ZIPs in the respective platform distribution roots. Check the actual signed candidate and the two complete platform archives against the same checkout. The command checks ESPboy, original Thumby, Color, host files, guest hashes, notices and selected source trees. Signing, other platform contents and device checks are separate.
+
+```sh
+python3 -B engines/boards/kit.py verify --apk "$APK" --inputs "$INPUTS_ZIP" --sources "$SOURCES_ZIP"
+python3 -B tools/remote-build/verify_platform.py --inputs "$INPUTS_ZIP" --inputs-sha256 "$INPUTS_SHA256" --apk "$APK"
+```
+
+Use the [complete preparation and restore procedure](REMOTE_BUILDS.md#preparing-the-platform-pair). Supply the reviewed input hash independently of the archive. The second check compares the staged ELF load images, assets and taxonomy. Review all warnings. The historical SDL2 input has 4 KiB alignment. Pass `--strict-16k` to require 16 KiB for every staged library and check Android package alignment separately. See the [rehearsal record](checks/2026-12-26-platform-restoration.md) for remaining limitations. The separate portable debug kit is outside these release inputs.
+
+Rebuild from the extracted sources in an empty workspace. Check native BIN and UF2 launch, ESPboy's separate ROM prompt, LGE and Python routing, the restored Donut Clicker save, controller and touch input, audio, FPS and existing library data on the device. [RC 11 findings and outstanding checks](checks/2026-12-26-board-runtimes.md). The base and ARMv7 builds do not use this platform runtime set.
+
 ## README platform catalogue
 
 Run the offline check from the repository root during release preparation:

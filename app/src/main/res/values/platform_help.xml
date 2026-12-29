@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="library_bada_import_hint">Add a Samsung bada Marmalade game (.zip, .oap or .rar). No firmware is needed.</string>
+    <string name="library_bada_osp_hint">Add a native Samsung bada OSP game (.zip or .oap). No firmware is needed.</string>
+    <string name="library_bada_combined_hint">Add a Samsung bada OSP or Marmalade game (.zip, .oap or .rar). No firmware is needed.</string>
     <string name="library_cbe_import_hint">Add a CBE game or a ZIP with its resources. Games run offline without a BIOS.</string>
     <string name="library_exen_import_hint">Add an ExEn game (.exn) or a game ZIP. Install gensimu.exe under System files.</string>
     <string name="library_hiptop_import_hint">Add a Danger handset bundle (.bndl) or simulator game (.jar).</string>

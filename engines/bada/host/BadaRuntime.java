@@ -8,20 +8,25 @@ import java.util.*;
 import java.util.zip.*;
 
 final class BadaRuntime {
-    private static boolean cleanedSessions;
+    private static final Set<String> cleaned = new HashSet<>();
 
     private BadaRuntime() {}
 
-    static synchronized File newSession(Context context) throws IOException {
+    static File newSession(Context context) throws IOException {
+        return newSession(context, false);
+    }
+
+    static synchronized File newSession(Context context, boolean osp) throws IOException {
         Path cache = context.getCacheDir().toPath();
-        if (!cleanedSessions) {
+        String prefix = osp ? "bada-osp-session-" : "bada-session-";
+        if (!cleaned.contains(prefix)) {
             // A force-stop kills the worker before it can remove its extracted Data tree.
-            try (DirectoryStream<Path> stale = Files.newDirectoryStream(cache, "bada-session-*")) {
+            try (DirectoryStream<Path> stale = Files.newDirectoryStream(cache, prefix + "*")) {
                 for (Path path : stale) remove(path.toFile());
             }
-            cleanedSessions = true;
+            cleaned.add(prefix);
         }
-        return Files.createTempDirectory(cache, "bada-session-").toFile();
+        return Files.createTempDirectory(cache, prefix).toFile();
     }
 
     static synchronized File prepare(Context c) throws IOException {

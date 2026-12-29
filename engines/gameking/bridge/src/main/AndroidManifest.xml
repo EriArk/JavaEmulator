@@ -60,6 +60,8 @@
                 <data android:pathSuffix=".MV" android:pathPattern=".*.MV" />
                 <data android:pathSuffix=".egpc" android:pathPattern=".*.egpc" />
                 <data android:pathSuffix=".EGPC" android:pathPattern=".*.EGPC" />
+                <data android:pathSuffix=".tgc" android:pathPattern=".*.tgc" />
+                <data android:pathSuffix=".TGC" android:pathPattern=".*.TGC" />
                 <data android:pathSuffix=".GM" android:pathPattern=".*.GM" />
                 <data android:pathSuffix=".u1" android:pathPattern=".*.u1" />
                 <data android:pathSuffix=".U1" android:pathPattern=".*.U1" />
@@ -81,6 +83,8 @@
                 <data android:pathSuffix=".gm" android:pathPattern=".*.gm" />
                 <data android:pathSuffix=".egpc" android:pathPattern=".*.egpc" />
                 <data android:pathSuffix=".EGPC" android:pathPattern=".*.EGPC" />
+                <data android:pathSuffix=".tgc" android:pathPattern=".*.tgc" />
+                <data android:pathSuffix=".TGC" android:pathPattern=".*.TGC" />
                 <data android:pathSuffix=".GM" android:pathPattern=".*.GM" />
                 <data android:pathSuffix=".u1" android:pathPattern=".*.u1" />
                 <data android:pathSuffix=".U1" android:pathPattern=".*.U1" />

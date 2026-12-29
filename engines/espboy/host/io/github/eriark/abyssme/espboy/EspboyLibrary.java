@@ -20,7 +20,8 @@ public final class EspboyLibrary extends ManagedGameLibrary {
     public EspboyLibrary() { super("espboy", EspboyActivity.class); }
     @Override protected String inspect(Context c, File file, String name, Properties info) throws IOException {
         byte[] input;
-        if (name.toLowerCase(Locale.ROOT).endsWith(".zip")) {
+        boolean archive = name.toLowerCase(Locale.ROOT).endsWith(".zip");
+        if (archive) {
             try (ZipFile zip = new ZipFile(file)) {
                 List<ZipEntry> packed = new ArrayList<>(), raw = new ArrayList<>();
                 for (Enumeration<? extends ZipEntry> it=zip.entries(); it.hasMoreElements();) {
@@ -43,6 +44,10 @@ public final class EspboyLibrary extends ManagedGameLibrary {
                 input = readGame(in, file.length());
             }
         }
+        if (BoardFirmware.isEspRom(input))
+            throw new IOException(archive
+                    ? "Extract the ESP8266 silicon ROM from the ZIP, then choose ESPboy → Install system files."
+                    : "Use ESPboy → Install system files for the ESP8266 silicon ROM.");
         if (BoardFirmware.espHeader(input)) {
             BoardFirmware.checkEsp(input);
             Files.write(file.toPath(), input);
@@ -100,18 +105,13 @@ public final class EspboyLibrary extends ManagedGameLibrary {
     }
 
     @Override public void installSystemFile(Context context, Uri uri, String model) throws IOException {
-        byte[] rom = new byte[65536];
+        byte[] rom = new byte[BoardFirmware.ESP_ROM_SIZE];
         try (InputStream source = context.getContentResolver().openInputStream(uri)) {
             if (source == null) throw new IOException("Cannot open ESP8266 ROM");
             new DataInputStream(source).readFully(rom);
             if (source.read() != -1) throw new IOException("Choose the 64 KiB ESP8266 silicon ROM");
         }
-        try {
-            byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(rom);
-            if (!new java.math.BigInteger(1, digest).toString(16).equals(
-                    "32f199bf10da9a08c6c4e1b556b29c7606656b8a6d04e4f17d5afa74e5d98c68"))
-                throw new IOException("Unrecognized ESP8266 silicon ROM");
-        } catch (java.security.NoSuchAlgorithmException impossible) { throw new AssertionError(impossible); }
+        if (!BoardFirmware.isEspRom(rom)) throw new IOException("Unrecognized ESP8266 silicon ROM");
         File target = siliconRom(context);
         Files.createDirectories(target.getParentFile().toPath());
         AtomicFile image = new AtomicFile(target);

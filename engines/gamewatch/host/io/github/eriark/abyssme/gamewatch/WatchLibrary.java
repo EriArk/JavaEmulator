@@ -32,7 +32,7 @@ public final class WatchLibrary extends ManagedGameLibrary {
                 for (ZipEntry entry; (entry=zip.getNextEntry())!=null;) {
                     String path=entry.getName().replace('\\','/');
                     if (entry.isDirectory()) continue;
-                    if (BuildConfig.GAMEKING_PROBE && BallSet.region(path)) {
+                    if (BuildConfig.MAME_HANDHELDS_PROBE && BallSet.region(path)) {
                         if (ball==null) ball=new BallSet();
                         ball.read(path,zip);
                         continue;
@@ -88,7 +88,7 @@ public final class WatchLibrary extends ManagedGameLibrary {
     }
     private boolean isBall(Properties p) { return BallSet.MACHINE.equals(p.getProperty("machine")); }
     @Override protected String activityName(Properties p) {
-        return isBall(p) && BuildConfig.GAMEKING_PROBE ? "io.github.eriark.abyssme.gameking.BallActivity" : super.activityName(p);
+        return isBall(p) && BuildConfig.MAME_HANDHELDS_PROBE ? "io.github.eriark.abyssme.gameking.BallActivity" : super.activityName(p);
     }
     @Override protected String filename(Properties p) { return isBall(p) ? BallSet.ARCHIVE : "game.mgw"; }
     @Override protected String variant(Properties p) { return isBall(p) ? "Nintendo AC-01" : "MADrigal simulator"; }

@@ -30,6 +30,44 @@ public final class LcdMachineSet {
         return false;
     }
 
+    private void checkSize(int i, long size) throws IOException {
+        if (size < 1 || size > sizes[i] || (i < names.length - 1 && size != sizes[i]))
+            throw new IOException("Unexpected size for " + names[i]);
+    }
+
+    /** Copy installed regions in CPU, optional melody, glass order. Recheck on every launch. */
+    public void writePacked(File rom, OutputStream out) throws IOException {
+        if (rom.length() > sizes[sizes.length - 1] + 65536L)
+            throw new IOException("Oversized " + label + " package");
+        try (ZipFile zip = new ZipFile(rom)) {
+            if (zip.size() != names.length) throw new IOException("Unexpected " + label + " region count");
+            byte[] buffer = new byte[8192];
+            for (int i = 0; i < names.length; ++i) {
+                ZipEntry entry = zip.getEntry(names[i]);
+                if (entry == null || !names[i].equals(entry.getName()))
+                    throw new IOException("Missing " + label + " region: " + names[i]);
+                checkSize(i, entry.getSize());
+                copyRegion(zip, entry, i, out, buffer);
+            }
+        }
+    }
+
+    private void copyRegion(ZipFile zip, ZipEntry entry, int i, OutputStream out, byte[] buffer) throws IOException {
+        CRC32 crc = new CRC32();
+        try (InputStream in = zip.getInputStream(entry)) {
+            int remaining = (int) entry.getSize();
+            while (remaining > 0) {
+                int n = in.read(buffer, 0, Math.min(remaining, buffer.length));
+                if (n <= 0) throw new IOException("Truncated " + label + " region: " + names[i]);
+                crc.update(buffer, 0, n);
+                out.write(buffer, 0, n);
+                remaining -= n;
+            }
+            if (in.read() != -1 || crc.getValue() != entry.getCrc())
+                throw new IOException("Damaged " + label + " region: " + names[i]);
+        }
+    }
+
     public String normalize(File source) throws IOException {
         ZipEntry[] regions = new ZipEntry[names.length];
         Path packed = Files.createTempFile(source.getParentFile().toPath(), "lcd-", ".zip");
@@ -43,12 +81,12 @@ public final class LcdMachineSet {
                     if (regions[index] != null) throw new IOException("Duplicate " + label + " region: " + names[index]);
                     regions[index] = entry;
                 }
+                byte[] buffer = new byte[8192];
                 for (int i = 0; i < regions.length; i++) {
                     ZipEntry entry = regions[i];
                     if (entry == null) throw new IOException("Missing " + label + " file: " + names[i]);
                     long size = entry.getSize();
-                    if (size < 1 || size > sizes[i] || (i < names.length - 1 && size != sizes[i]))
-                        throw new IOException("Unexpected size for " + names[i]);
+                    checkSize(i, size);
                     // Stored entries give a stable package identity independent of the original packing.
                     ZipEntry target = new ZipEntry(names[i]);
                     target.setMethod(ZipEntry.STORED);
@@ -56,15 +94,7 @@ public final class LcdMachineSet {
                     target.setSize(size);
                     target.setCrc(entry.getCrc());
                     out.putNextEntry(target);
-                    try (InputStream in = zip.getInputStream(entry)) {
-                        byte[] buffer = new byte[8192];
-                        long total = 0;
-                        for (int n; (n = in.read(buffer)) != -1;) {
-                            total += n;
-                            if (total > size) throw new IOException("Damaged " + label + " file: " + names[i]);
-                            out.write(buffer, 0, n);
-                        }
-                    }
+                    copyRegion(zip, entry, i, out, buffer);
                     out.closeEntry();
                 }
             }

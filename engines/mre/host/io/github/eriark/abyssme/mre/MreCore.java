@@ -2,7 +2,8 @@
 package io.github.eriark.abyssme.mre;
 
 final class MreCore {
-    static { System.loadLibrary("abyssmre"); }
+    static { System.loadLibrary(io.github.eriark.abyssme.mre.bridge.BuildConfig.PORTABLE
+            ? "abyssmre_portable" : "abyssmre"); }
     static synchronized native boolean start(String file, String saves);
     static synchronized native void stop();
     static synchronized native boolean checkpoint(String directory, boolean save);

@@ -1,8 +1,10 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 package io.github.eriark.abyssme.tinyarcade;
 
+import io.github.eriark.abyssme.tinyarcade.bridge.BuildConfig;
+
 final class TinyCore {
-    static { System.loadLibrary("abysstinyarcade"); }
+    static { System.loadLibrary(BuildConfig.PORTABLE ? "abysstinyarcade_portable" : "abysstinyarcade"); }
     static synchronized native boolean start(String file, String saves);
     static synchronized native void stop();
     static native void speed(int percent);

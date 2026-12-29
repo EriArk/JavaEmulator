@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-3.0-only
+#pragma once
+#include <stddef.h>
+#include <stdint.h>
+#include <stdbool.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+bool pocket_open(const char *command, unsigned *width, unsigned *height);
+bool pocket_open_with_saves(const char *command, const char *saves, unsigned *width, unsigned *height);
+bool pocket_flush(void);
+bool pocket_uses_pen(void);
+void pocket_pen(int cell);
+unsigned pocket_slot(void);
+void pocket_close(void);
+void pocket_paddle(unsigned position);
+void pocket_frame(unsigned buttons, uint32_t *pixels, int16_t *stereo);
+size_t retro_serialize_size(void);
+bool retro_serialize(void *out, size_t bytes);
+bool retro_unserialize(const void *in, size_t bytes);
+#ifdef __cplusplus
+}
+#endif

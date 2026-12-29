@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Keep optional replacement checks out of the base, production and legacy builds.
+def enabled = []
+for (name in ['picosystem', 'gameking', 'gp32', 'mre', 'bada', 'gamebuinometa', 'tinyarcade']) {
+    if (findProject(":${name}-probe") == null) continue
+    def core = providers.gradleProperty("${name}Core").orNull
+    def selected = name == 'bada' ? core in ['osp', 'both'] :
+            core == 'portable' || (name == 'gameking' && core == 'both')
+    if (selected) enabled.add(name)
+}
+if (!enabled) return
+
+// These libraries have already been stripped by their NDK build scripts.
+// Preserve the exact bytes inspected before the APK merge.
+enabled.each { name ->
+    def suffix = name == 'bada' ? 'osp' : 'portable'
+    android.packagingOptions.jniLibs.keepDebugSymbols.add("**/libabyss${name}_${suffix}.so".toString())
+}
+def python = providers.gradleProperty('museumPython').getOrElse(
+        System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3')
+def verifier = rootProject.file('tools/portable_cores.py')
+def verify = tasks.register('verifyPortableCores') {
+    doLast {
+        project.exec {
+            commandLine python, '-B', verifier, 'verify', '--staged'
+            enabled.each { name -> args '--core', name }
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn verify }

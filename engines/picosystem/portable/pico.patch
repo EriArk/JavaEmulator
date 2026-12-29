@@ -1,0 +1,111 @@
+--- a/include/clocks.h
++++ b/include/clocks.h
+@@ -70,6 +70,6 @@
+ #ifndef RP2350_WATCHDOG_BASE
+-#define RP2350_WATCHDOG_BASE    0x400d8000
++#define RP2350_WATCHDOG_BASE    0x400D8000
+ #endif
+ #ifndef RP2350_ROSC_BASE
+-#define RP2350_ROSC_BASE        0x400e8000
++#define RP2350_ROSC_BASE        0x400E8000
+ #endif
+--- a/include/emulator.h
++++ b/include/emulator.h
+@@ -32,7 +32,7 @@
+ #define FLASH_SIZE_4MB  (4 * 1024 * 1024)    /* RP2350: 4 MB XIP flash (Pico 2 default) */
+ #define FLASH_SIZE_16MB (16 * 1024 * 1024)   /* RP2350: 16 MB max */
+ #define FLASH_SIZE_MAX  FLASH_SIZE_16MB      /* Max static allocation */
+-#define FLASH_SIZE      FLASH_SIZE_2MB       /* Default (RP2040 compat) */
++#define FLASH_SIZE      FLASH_SIZE_16MB      /* PicoSystem XIP flash */
+ #define RAM_BASE        0x20000000
+ #define RAM_SIZE        (264 * 1024)         /* 264 KB on-chip SRAM */
+ #define RAM_TOP         (RAM_BASE + RAM_SIZE)
+--- a/src/cpu.c
++++ b/src/cpu.c
+@@ -1016,14 +1016,6 @@
+                    cpu.r[15]);
+         }
+         cores[ac].is_halted = 1;
+-        { FILE *f = fopen("/tmp/picoemu_arena.bin", "w");
+-          if (f) {
+-            for (uint32_t a = 0x20004F2Cu; a < 0x20043A8Cu; a += 4) {
+-              uint32_t w = mem_read32(a);
+-              if (w >= 0x20043900u && w <= 0x20045000u) fprintf(f, "%08X: %08X\n", a, w);
+-            }
+-            fclose(f);
+-          } }
+         cpu.r[15] = 0xFFFFFFFF;
+         return;
+     }
+@@ -1732,8 +1724,8 @@
+     memset(spinlocks, 0, sizeof(spinlocks));
+     memset(shared_ram, 0, sizeof(shared_ram));
+
+-    /* Reset Core 1 bootrom launch state machine */
+-    core1_bootrom.waiting_for_launch = 0;
++    /* Boot from the SDK vector table. Core 1 waits in the launch protocol. */
++    core1_bootrom.waiting_for_launch = 1;
+     core1_bootrom.launch_count = 0;
+
+     /* Initialize dispatch table if needed */
+@@ -1972,8 +1964,8 @@
+             if (c == CORE0 &&
+                 (num_active_cores == 1 || cores[CORE1].is_wfi || cores[CORE1].is_halted)) {
+                 uint32_t chunk_us = timer_next_wakeup_us();
+-                if (chunk_us > 10000)
+-                    chunk_us = 10000;
++                if (chunk_us > 20)
++                    chunk_us = 20; /* Host samples the piezo at 48 kHz. */
+                 /* ND address-resolution wait: while a guest NS is
+                  * unanswered, freeze fast-forward (0-length quanta) so
+                  * 1s nd6 timers can't outrun wall-ms peer answers. Host
+@@ -2041,7 +2033,12 @@
+         /* Use bind/unbind to avoid double save/restore overhead of cpu_step_core */
+         cpu_bind_context_t ctx;
+         if (!cpu_bind_core_context(c, &ctx)) continue;
+-        cpu_step();
++        /* Amortise the context copy without letting one core run through
++         * a wait, or starving the other core between display transfers. */
++        for (unsigned step = 0; step < 32; ++step) {
++            cpu_step();
++            if (cores[c].is_wfi || cpu.r[15] == 0xffffffffu) break;
++        }
+         cpu_unbind_core_context(c, &ctx);
+     }
+ }
+--- a/src/pio.c
++++ b/src/pio.c
+@@ -694,6 +694,7 @@
+
+     case PIO_FDEBUG: {
+         uint32_t fdebug_val = p->fdebug;
++        if (pio_num == 0 && (p->sm[0].pinctrl & 31) == 7) fdebug_val |= 1u << 24;
+         /* Dynamically set TXSTALL for CYW43 SM when idle (no pending TX) */
+         if (cyw43.enabled && pio_num == cyw43.pio_num && cyw43.pio_sm >= 0) {
+             if (cyw43_pio_phase_is_idle())
+@@ -894,6 +895,11 @@
+     /* TX FIFOs: push into SM's TX FIFO */
+     case PIO_TXF0: case PIO_TXF1: case PIO_TXF2: case PIO_TXF3: {
+         int sm = (offset - PIO_TXF0) / 4;
++        if (pio_num == 0 && sm == 0 && (p->sm[sm].pinctrl & 31) == 7) {
++            extern void picosystem_tx(uint32_t, unsigned);
++            picosystem_tx(val, ((p->sm[sm].execctrl >> 12) & 31) - ((p->sm[sm].execctrl >> 7) & 31));
++            break;
++        }
+         /* CYW43 WiFi intercept: PIO0 SM0 TX triggers gSPI processing */
+         if (cyw43.enabled && pio_num == cyw43.pio_num && sm == cyw43.pio_sm) {
+             cyw43_pio_tx_write(val);
+--- a/src/spi.c
++++ b/src/spi.c
+@@ -210,6 +210,11 @@
+ }
+
+ void spi_write32(int spi_num, uint32_t offset, uint32_t val) {
++    if (spi_num == 0 && offset == SPI_SSPDR) {
++        extern void picosystem_spi(uint8_t);
++        if ((spi_state[0].cr0 & 15) >= 8) picosystem_spi(val >> 8);
++        picosystem_spi(val);
++    }
+     spi_state_t *s = &spi_state[spi_num];
+
+     switch (offset) {

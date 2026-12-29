@@ -38,8 +38,21 @@ class RestoreSourcesTest(unittest.TestCase):
                 "path": component, "sha256": hashlib.sha256(archive.read_bytes()).hexdigest()}]}
         (self.bundle / "sources.json").write_text(json.dumps(lock))
 
-    def run_restore(self, repair=False):
+    def test_checkout_lock_must_match_before_restore(self):
+        reference = self.root / 'source-lock.json'
+        reference.write_text('{}')
+        result = self.run_restore(lock=reference)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Symbian source lock mismatch", result.stderr)
+        self.assertFalse(self.dest.exists())
+        contents = json.loads((self.bundle / 'sources.json').read_text())
+        reference.write_text(json.dumps(contents, sort_keys=True, indent=2))
+        self.assertEqual(self.run_restore(lock=reference).returncode, 0)
+
+    def run_restore(self, repair=False, lock=None):
         args = [sys.executable, str(RESTORE), str(self.bundle), str(self.dest)]
+        if lock:
+            args.extend(["--lock", str(lock)])
         if repair:
             args.append("--prepare-posix")
         return subprocess.run(args, capture_output=True, text=True)

@@ -1,0 +1,36 @@
+AbyssME standalone Tiger LCD and R-Zone cores
+29 December 2026
+
+The AbyssME adapter and its tests are GPL-3.0-only. The files below
+retain their individual terms. The combined notice includes the full
+BSD-3-Clause terms. The player supplies the program, optional melody,
+LCD glass mask and any printed background.
+
+Source revision
+https://github.com/libretro/mame/tree/5f5a07748ce5c239c4118463ce8e6473743d4859/src
+
+BSD-3-Clause
+Copyright hap, SM510, SM511 and SM512 CPU sources and R-Zone driver
+Copyright hap and Henrik Algestam, handheld machine descriptions
+R-Zone hardware research by Sean Riddle
+Handheld research credits include Sean Riddle, Igor, Lee Robson and Milan Galcik.
+
+AbyssME adapts instruction behaviour, tone dividers, LCD wiring and
+input circuits in a separate C++17 interpreter. The local implementation
+uses a single oscillator, a 48 kHz audio accumulator, per-pin persistence,
+a bounded SVG renderer and a board-local save format. It links none of
+the libretro frontend, MAME device framework, scheduler or media files.
+The red backlight is based on the CC0-1.0 layout by hap.
+
+SHA-256 of individual references relative to src/
+b59b98760103c5f704f334f2951e82a44e0965efc8489e92ebca05af46a1f7c4  mame/handheld/hh_sm510.cpp
+73757580d3e3aa24a492e51b79511b88eac551fdfa5ffcc9e6bad80fe999e688  mame/handheld/hh_sm510.h
+e929afd1df4a9aea8768c84cf60a0a1da34b35d95f76f8f04ca357725b39f68b  mame/handheld/rzone.cpp
+7839d21aec171a68c851c05c49dee87e48891ef2d87c2f90e904e2a44116f687  mame/layout/rzone.lay
+0c29272aacf488affca11284455a2c2c59725d6829db1ef1a4fc8d62644d5f45  devices/cpu/sm510/sm510.cpp
+32406940f57e9fa750f1143dff6a62b339d9d7b32f474ac860effbbb800e53ac  devices/cpu/sm510/sm510.h
+abbb8f5de644341c6195b4854e8c06b196a99688db6bbfe960d6c17a1a712ed7  devices/cpu/sm510/sm510base.cpp
+cd29b43a7ab35951c5900721dbc34c67facbec077633678928ba4a273f2a0f1e  devices/cpu/sm510/sm510base.h
+59fa2aee4b3481fd739bc7ae5541f08e24a3e955334b47e7d357be9ac2eef920  devices/cpu/sm510/sm510op.cpp
+294936395bb8fc79ec408c2ddb52dba5b5f34366f54450d6fb4b6f1c07d1def2  devices/cpu/sm510/sm511.cpp
+7731fb3d4b7be99e92c06b61daf3e5cabe426a614f6a026487fdfbcf3e2106c3  devices/cpu/sm510/sm511.h

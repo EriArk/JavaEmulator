@@ -5,7 +5,21 @@ mode=${2:-unsigned}
 target=${3:-combined}
 [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || { echo 'Expected full Git SHA' >&2; exit 2; }
 [[ "$mode" == unsigned || "$mode" == debug ]] || exit 2
-[[ "$target" == combined || "$target" == armv7 ]] || exit 2
+pins=()
+case "$target" in
+  combined|armv7) (( $# <= 3 )) || exit 2 ;;
+  platform)
+    [[ $# == 5 && ${4:-} =~ ^[0-9a-f]{64}$ && ${5:-} =~ ^[0-9a-f]{64}$ ]] || {
+      echo 'Pass reviewed platform inputs and sources SHA-256 values' >&2; exit 2;
+    }
+    pins=("$4" "$5") ;;
+  portable)
+    [[ "$mode" == debug && $# == 4 && ${4:-} =~ ^[0-9a-f]{64}$ ]] || {
+      echo 'Use debug portable with the reviewed portable kit SHA-256' >&2; exit 2;
+    }
+    pins=("$4") ;;
+  *) exit 2 ;;
+esac
 root=${ABYSSME_BUILD_ROOT:-"$HOME/abyssme-build"}
 mkdir -p "$root"
 root=$(realpath "$root")
@@ -25,39 +39,66 @@ wait_for_memory() {
 }
 wait_for_memory
 mkdir -p "$root/cache/gradle" "$root/cache/home" "$root/tmp" "$root/sources" "$root/out"
-if [[ ! -d "$root/repo/.git" ]]; then
-  git init "$root/repo"
-  git -C "$root/repo" remote add origin https://github.com/EriArk/JavaEmulator.git
+repo="$root/repo"
+symbian="$root/symbian"
+unpacked="$root/sources/unpacked"
+source_mount=()
+if [[ "$target" == platform || "$target" == portable ]]; then
+  archives=(platform-inputs.zip platform-sources.zip)
+  if [[ "$target" == portable ]]; then archives=(portable-kit.zip); fi
+  for name in "${archives[@]}"; do
+    archive="$root/sources/$target/$revision/$name"
+    [[ -f "$archive" && ! -L "$archive" ]] || { echo "Missing regular file: $archive" >&2; exit 2; }
+    source_mount+=(-v "$archive:/sources/$name:ro")
+  done
+  # Neither the normal checkout nor its ignored inputs/outputs enter this build.
+  scratch=$(mktemp -d "$root/$target.XXXXXXXX")
+  trap 'rm -rf -- "$scratch"' EXIT
+  repo="$scratch/repo"
+  symbian="$scratch/symbian"
+  unpacked="$scratch/unpacked"
 fi
-test -z "$(git -C "$root/repo" status --porcelain --untracked-files=normal)" || {
+if [[ ! -d "$repo/.git" ]]; then
+  git init "$repo"
+  git -C "$repo" remote add origin https://github.com/EriArk/JavaEmulator.git
+fi
+test -z "$(git -C "$repo" status --porcelain --untracked-files=normal)" || {
   echo 'Remote checkout has changes; refusing to overwrite them' >&2; exit 2;
 }
-git -C "$root/repo" fetch --depth=1 origin "$revision"
-git -C "$root/repo" -c advice.detachedHead=false checkout --detach "$revision"
-test ! -e "$root/repo/keystore.properties" || { echo 'Remove signing configuration from builder' >&2; exit 2; }
-if [[ "$target" == combined ]]; then
-bundle="$root/sources/symbian.zip"
-if [[ ! -f "$bundle" ]]; then
-  curl --fail --location --retry 3 -o "$bundle.part" \
-    https://github.com/EriArk/JavaEmulator/releases/download/v0.7.0-beta.1/AbyssME-0.7.0-beta.1-symbian-sources.zip
-  echo "2128b3019b5e2c8adbc0c57f4fd71e576b5d2707a18e3715da49aebf258b5c55  $bundle.part" | sha256sum -c -
-  mv "$bundle.part" "$bundle"
+git -C "$repo" fetch --depth=1 origin "$revision"
+git -C "$repo" -c advice.detachedHead=false checkout --detach "$revision"
+test ! -e "$repo/keystore.properties" || { echo 'Remove signing configuration from builder' >&2; exit 2; }
+if [[ "$target" == combined || "$target" == platform ]]; then
+  version=0.7.0-beta.1
+  bundle="$root/sources/symbian.zip"
+  digest=2128b3019b5e2c8adbc0c57f4fd71e576b5d2707a18e3715da49aebf258b5c55
+  lock=()
+  if [[ "$target" == platform ]]; then
+    version=1.0.0-rc.11
+    bundle="$root/sources/symbian-rc11.zip"
+    digest=37fc5b31f03739cb0b82764b69387e6bc52d150e74114f110c3062cd9a9731b8
+    lock=(--lock "$repo/engines/symbian/source-lock.json")
+  fi
+  if [[ ! -f "$bundle" ]]; then
+    curl --fail --location --retry 3 -o "$bundle.part" \
+      "https://github.com/EriArk/JavaEmulator/releases/download/v$version/AbyssME-$version-symbian-sources.zip"
+    echo "$digest  $bundle.part" | sha256sum -c -
+    mv "$bundle.part" "$bundle"
+  fi
+  echo "$digest  $bundle" | sha256sum -c -
+  if [[ ! -d "$symbian" ]]; then
+    mkdir -p "$unpacked"
+    unzip -q -o "$bundle" -d "$unpacked"
+    python3 "$repo/tools/restore-symbian-sources.py" "$unpacked" "$symbian" "${lock[@]}"
+  fi
+  test -f "$symbian/ABYSS_REVISION" || {
+    echo 'Incomplete source restoration retained; inspect it before retrying' >&2; exit 2;
+  }
+  python3 "$repo/tools/restore-symbian-sources.py" "$unpacked" "$symbian" "${lock[@]}" --prepare-posix
+  source_mount+=(-v "$symbian:/sources/symbian")
 fi
-echo "2128b3019b5e2c8adbc0c57f4fd71e576b5d2707a18e3715da49aebf258b5c55  $bundle" | sha256sum -c -
-if [[ ! -d "$root/symbian" ]]; then
-  mkdir -p "$root/sources/unpacked"
-  unzip -q -o "$bundle" -d "$root/sources/unpacked"
-  python3 "$root/repo/tools/restore-symbian-sources.py" "$root/sources/unpacked" "$root/symbian"
-fi
-test -f "$root/symbian/ABYSS_REVISION" || {
-  echo 'Incomplete source restoration retained; inspect it before retrying' >&2; exit 2;
-}
-python3 "$root/repo/tools/restore-symbian-sources.py" "$root/sources/unpacked" "$root/symbian" --prepare-posix
-fi
-source_mount=()
-if [[ "$target" == combined ]]; then source_mount=(-v "$root/symbian:/sources/symbian"); fi
 image=abyssme-builder:android34-jdk21-v1
-docker build -t "$image" "$root/repo/tools/remote-build"
+docker build -t "$image" "$repo/tools/remote-build"
 run="$(date -u +%Y%m%dT%H%M%SZ)-${revision:0:12}-$mode-$target"
 out="$root/out/$run"
 mkdir "$out"
@@ -66,7 +107,7 @@ wait_for_memory
 docker run --rm --name abyssme-build-run --cpus=2 --memory=4g --memory-swap=4g \
   --pids-limit=512 --cap-drop=ALL --security-opt=no-new-privileges --read-only \
   --user "$(id -u):$(id -g)" \
-  -v "$root/repo:/work" "${source_mount[@]}" \
+  -v "$repo:/work" "${source_mount[@]}" \
   -v "$root/cache:/cache" -v "$root/tmp:/tmp" -v "$out:/out" \
-  "$image" bash tools/remote-build/container-build.sh "$mode" "$target" 2>&1 | tee "$out/build.log"
+  "$image" bash tools/remote-build/container-build.sh "$mode" "$target" "${pins[@]}" 2>&1 | tee "$out/build.log"
 printf 'Artifacts: %s\n' "$out"

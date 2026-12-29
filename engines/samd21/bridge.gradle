@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Share the selector between the Java loader and the packaged native files.
+def board = project.name.replaceFirst(/-probe$/, '')
+def pins = [
+    gamebuinometa: ['441904b0772e2fb0767c0e5c37d070e0085426bf7a0638f8603b80405101e0c7',
+                    'cc0d683033d00a6ab3aef8c9f1a949d82c784b557c2f6255d5e9fa72a5ac8da9'],
+    tinyarcade: ['e218f54736a1d66714bf98219e33eb1c25db628d1070055cccc22c62d8bd0ded',
+                 '0abfdef06acc24b9c862a3286974d97b05d6bedb4f04b4d5c217851e64cb3d59']
+]
+if (!pins.containsKey(board)) throw new GradleException("Unknown SAMD21 board $board")
+def core = providers.gradleProperty("${board}Core").getOrElse('gm0')
+if (!(core in ['gm0', 'portable'])) throw new GradleException("Use ${board}Core=gm0 or portable")
+def portable = core == 'portable'
+def staging = rootProject.file("build/$board" + (portable ? '-portable' : ''))
+def art = rootProject.file("design-concepts/platform-stickers/${board}.webp")
+android {
+    buildFeatures { buildConfig true }
+    defaultConfig { buildConfigField 'boolean', 'PORTABLE', portable.toString() }
+    sourceSets.main.jniLibs.setSrcDirs([new File(staging, 'jniLibs')])
+    if (portable) sourceSets.main.assets.setSrcDirs([new File(staging, 'assets')])
+}
+def stickers = tasks.register('prepareSamdStickers', Sync) {
+    from(art) { rename { name -> 'sticker_' + name } }
+    into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+}
+android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
+tasks.named('preBuild').configure {
+    dependsOn stickers
+    doFirst {
+        def name = "libabyss${board}" + (portable ? '_portable.so' : '.so')
+        def expected = new File(staging, "jniLibs/arm64-v8a/$name")
+        if (!expected.length() || fileTree(new File(staging, 'jniLibs')).files != ([expected] as Set))
+            throw new GradleException("Stage only the $core $board frontend (engines/$board/README.md)")
+        if (portable) {
+            def notice = new File(staging, "assets/licenses/${board}-portable.txt")
+            if (fileTree(new File(staging, 'assets')).files != ([notice] as Set) ||
+                    notice.bytes.digest('SHA-256') != pins[board][0] ||
+                    art.bytes.digest('SHA-256') != pins[board][1])
+                throw new GradleException("Missing or unexpected portable $board notices or artwork")
+        }
+    }
+}

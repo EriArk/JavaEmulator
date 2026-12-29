@@ -12,6 +12,10 @@ final class Gp32Archive {
     private static final long CARD_BYTES = 128L * 1024 * 1024 / 512 * 528 + 1024;
 
     static String unpack(File archive) throws IOException {
+        return unpack(archive, false);
+    }
+
+    static String unpack(File archive, boolean portable) throws IOException {
         File staged = new File(archive.getParentFile(), "unwrapped");
         String name;
         try (ZipFile zip = new ZipFile(archive);
@@ -27,7 +31,8 @@ final class Gp32Archive {
                 total += entry.getSize();
                 files.add(entry);
                 String path = entry.getName().toLowerCase(Locale.ROOT);
-                if (path.endsWith(".smc") || path.endsWith(".fpk") || path.endsWith(".fxe")) images.add(entry);
+                if (path.endsWith(".smc") || path.endsWith(".fpk") || path.endsWith(".fxe")
+                        || (portable && path.endsWith(".gxb"))) images.add(entry);
                 if (path.endsWith(".bin")) firmware.add(entry);
             }
             if (images.isEmpty()) images.addAll(firmware);
@@ -35,6 +40,8 @@ final class Gp32Archive {
             ZipEntry main = images.get(0);
             name = new File(main.getName().replace('\\', '/')).getName();
             boolean sidecars = files.size() > 1;
+            if (portable && sidecars)
+                throw new IOException("Choose one standalone GP32 file or a ZIP containing only that file");
             if (name.toLowerCase(Locale.ROOT).endsWith(".fxe") && sidecars) {
                 writePackage(zip, files, main, out);
                 name = name.substring(0, name.length() - 4) + ".fpk";

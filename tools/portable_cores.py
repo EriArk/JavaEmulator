@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""Check isolated ARM64 candidates and their reviewed third-party source inputs."""
+import argparse
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import struct
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import BadZipFile, ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+BUILD = ROOT / 'build'
+sys.path[:0] = [str(ROOT / 'engines/boards'), str(ROOT / 'engines')]
+from arm.sky import prepare as sky
+from bada.osp import prepare as hle, sources as dynarmic
+from gameking.portable import prepare as pocket
+from mre.portable import prepare as mre
+from kit import GPL, PICOSYSTEM, check_module, check_paths, gpl_text, write_zip
+from runtime import read_tree, validate_sources
+
+COMMON = 'start stop frame button speed pause exited'
+# The SAMD21 interpreters build entirely from repository sources.
+SAMD = {
+    'gamebuinometa': 'cc0d683033d00a6ab3aef8c9f1a949d82c784b557c2f6255d5e9fa72a5ac8da9',
+    'tinyarcade': '0abfdef06acc24b9c862a3286974d97b05d6bedb4f04b4d5c217851e64cb3d59',
+}
+JNI = {
+    'gamebuinometa': ('MetaCore', COMMON),
+    'tinyarcade': ('TinyCore', COMMON),
+    'picosystem': ('PicoCore', COMMON),
+    'gameking': ('PocketCore', COMMON + ' checkpoint paddle pen displaySlot'),
+    'gp32': ('Gp32Core', COMMON + ' checkpoint'),
+    'mre': ('MreCore', COMMON + ' checkpoint key pen'),
+    'bada': ('OspCore', 'inspect start stop frame touch key'),
+}
+NOTICES = {
+    'gamebuinometa': {'gamebuinometa-portable.txt': '441904b0772e2fb0767c0e5c37d070e0085426bf7a0638f8603b80405101e0c7'},
+    'tinyarcade': {'tinyarcade-portable.txt': 'e218f54736a1d66714bf98219e33eb1c25db628d1070055cccc22c62d8bd0ded'},
+    'picosystem': {
+        'picosystem-pico-emulator.txt': '84a438709d54092b97528e5ec7062a7d8a2cfca84e5a165a6821df8301c0a7a3',
+        'picosystem.txt': 'e7f734804e080e771dceb715266e7a15658ae37511f31c24cd3acc60634e75ea'},
+    'gameking': {'gameking-portable.txt': 'b5fda60be64b472e7673dd85c64368f25058a2c24067ee3f1c4352c02503fb87'},
+    'gp32': {'gp32-portable.txt': '50ef078d23360c04ce73b758537a8dcc85db7ad54ab3745482de9d9a11203cde'},
+    'mre': {'mre-portable.txt': 'dd59bf99b10684fbc258c88afce03eeaa7acc694768f9490be9d3171cbceec34'},
+    'bada': {'bada-osp.txt': '18430180e1c1f7fd7976ab3f0cb897bf931aa9fbaa4a52c41336b6cbefda6487'},
+}
+LEGACY_LIBS = {'libabysspicosystem.so', 'libabyssgp32.so', 'libabyssmre.so', 'libunicorn.so',
+               'libabyssgameking.so', 'libgkmame.so', 'libabysstama.so', 'libbadapython.so',
+               'libabyssbadarar.so', 'libabyssgamebuinometa.so', 'libabysstinyarcade.so'}
+LEGACY_ASSETS = ('assets/bada/', 'assets/licenses/bada/', 'assets/licenses/mre/',
+                 'assets/licenses/gameking/', 'assets/licenses/gp32-', 'assets/microvision/',
+                 'assets/licenses/tinyarcade.txt', 'assets/licenses/gamebuinometa.txt',
+                 'assets/licenses/mre-art.txt', 'assets/licenses/mre-unifont.txt',
+                 'assets/leapster-cart-crcs.txt', 'assets/vsmile-cart-crcs.txt')
+ABI = 'arm64-v8a'
+RZONE_STICKER = 'eab017d8feeb92a822dd845ee12a18bb3a45f9b06c121bf61459b9a39c9a9ebf'
+GAMECOM_STICKER = 'd88df63e655e69523ccbc298daf58cb864bd782bdada82ac8a1074e346a9ad65'
+GAMEKING_ART = '0367586a1a2843e4b0c0fef210083af5a685d1890b05484c78ac7a8ac50576dd'
+MICROVISION_LIST = '003d2704746690d89d75ac3351c827e51b7894958fd465b7b6809c71211ff2c5'
+UNIFONT_TERMS = 'e04c2b7fcb5df795898f64de13396ad69718d9052985171c5be8d41503d8e054'
+MAME_ART = '6d8aea3f7f9f7edd7fc228aa4314400a21611d59d1c2b06e145b2b35e6570c81'
+
+
+def stage_name(core):
+    return core + ('-osp' if core == 'bada' else '-portable')
+
+
+def library(core):
+    return 'libabyss' + stage_name(core).replace('-', '_') + '.so'
+
+
+def symbian_pins():
+    lock = {r['path']: r for r in json.loads(dynarmic.LOCK.read_text())['components']}
+    for name, revision in dynarmic.INPUTS.items():
+        pin = lock['src/external/' + name]
+        if pin['revision'] != revision:
+            raise ValueError(f'Unexpected Symbian dependency revision for {name}')
+        digest = dynarmic.STANDALONE_DYNARMIC_SHA256 if name == 'dynarmic' else pin['sha256']
+        yield pin['archive'], digest
+
+
+def check_source(core, files):
+    if core == 'picosystem':
+        validate_sources('pico', files)
+        return
+    if core in SAMD:
+        expected = {}
+    elif core == 'bada':
+        expected = {**{'hle/' + k: v for k, v in hle.FILES.items()},
+                    **{'symbian/' + k: v for k, v in symbian_pins()}}
+    else:
+        expected = {
+            'gameking': pocket.HASHES,
+            'gp32': sky.FILES,
+            'mre': {**mre.FILES, 'mre-unifont.txt': UNIFONT_TERMS,
+                    **{'sky/' + k: v for k, v in sky.FILES.items()}},
+        }[core]
+    if files.keys() != expected.keys():
+        raise ValueError(f'{core}: missing or extra source paths {sorted(files.keys() ^ expected.keys())}')
+    for name, data in files.items():
+        if sha256(data).hexdigest() != expected[name]:
+            raise ValueError(f'{core}: unexpected source {name}')
+
+
+def sources(cores, archive=None, symbian=None):
+    files = {}
+    for core in cores:
+        prefix = 'portable/' + core + '/'
+        if core == 'picosystem':
+            prefix += 'pico/'
+        if archive is not None:
+            items = {k[len(prefix):]: v for k, v in archive.items() if k.startswith(prefix)}
+        elif core in SAMD:
+            items = {}
+        elif core == 'picosystem':
+            items = read_tree(BUILD / 'boards/sources/pico')
+        else:
+            items = read_tree(BUILD / stage_name(core) / 'sources')
+            if core == 'mre':
+                notice = ROOT / 'engines/mre/bridge/src/main/assets/licenses/mre-unifont.txt'
+                items[notice.name] = notice.read_bytes()
+            if core == 'bada':
+                if not symbian:
+                    raise ValueError('Supply --symbian with the two locked source ZIPs for OSP')
+                for name, digest in symbian_pins():
+                    data = (symbian / name).read_bytes()
+                    if digest == dynarmic.STANDALONE_DYNARMIC_SHA256 and sha256(data).hexdigest() != digest:
+                        data = dynarmic.standalone_zip(data)
+                    items['symbian/' + name] = data
+        check_source(core, items)
+        files.update({prefix + k: v for k, v in items.items()})
+    if archive is not None and archive.keys() != files.keys():
+        raise ValueError('Unselected or unexpected content in standalone source archive')
+    return files
+
+
+def verify_zip(cores, path):
+    check_paths(path, ('',))
+    with ZipFile(path) as z:
+        archive = {name: z.read(name) for name in z.namelist() if not name.endswith('/')}
+    return sources(cores, archive=archive)
+
+
+def export(cores, path, symbian):
+    files = sources(cores, symbian=symbian)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=path.parent) as folder:
+        dest = Path(folder) / path.name
+        write_zip(dest, files)
+        if verify_zip(cores, dest) != files:
+            raise ValueError('Source ZIP verification failed')
+        with dest.open('rb') as src, path.open('xb') as out:
+            shutil.copyfileobj(src, out)
+    print(f'{sha256(path.read_bytes()).hexdigest()}  {path.name} ({len(files)} files)')
+
+
+def readelf(tool):
+    if tool:
+        return tool
+    ndks = []
+    if 'ANDROID_NDK_HOME' in os.environ:
+        ndks.append(Path(os.environ['ANDROID_NDK_HOME']))
+    for sdk in ('ANDROID_HOME', 'ANDROID_SDK_ROOT'):
+        if sdk in os.environ:
+            ndks.extend(sorted((Path(os.environ[sdk]) / 'ndk').glob('*'), reverse=True))
+    for ndk in ndks:
+        for path in (ndk / 'toolchains/llvm/prebuilt').glob('*/bin/llvm-readelf*'):
+            if path.is_file() and os.access(path, os.X_OK):
+                return path
+    for name in ('llvm-readelf', 'readelf'):
+        if shutil.which(name):
+            return name
+    raise ValueError('Set ANDROID_NDK_HOME or supply --readelf')
+
+
+def check_elf(core, path, tool):
+    data = path.read_bytes()
+    if len(data) < 64 or data[:6] != b'\x7fELF\x02\x01' or struct.unpack_from('<HH', data, 16) != (3, 183):
+        raise ValueError(f'{path}: expected an AArch64 shared object')
+    report = subprocess.check_output([readelf(tool), '-W', '-l', '-d', '--dyn-syms', path],
+                                     env={**os.environ, 'LC_ALL': 'C'}, text=True)
+    loads = [int(line.split()[-1], 0) for line in report.splitlines() if line.lstrip().startswith('LOAD ')]
+    if not loads or min(loads) < 16384 or any(value & (value - 1) for value in loads):
+        raise ValueError(f'{path}: expected at least 16 KiB LOAD alignment')
+    if re.findall(r'\(SONAME\)[^\n]*\[([^\]]+)\]', report) != [library(core)]:
+        raise ValueError(f'{path}: wrong or missing library SONAME')
+    needed = set(re.findall(r'\(NEEDED\)[^\n]*\[([^\]]+)\]', report))
+    allowed = {'libc.so', 'libdl.so', 'libm.so', 'liblog.so'}
+    allowed.update({'libEGL.so', 'libGLESv2.so'} if core == 'bada' else {'libaaudio.so', 'libz.so'})
+    if needed - allowed:
+        raise ValueError(f'{path}: unexpected linked libraries {sorted(needed - allowed)}')
+    cls, methods = JNI[core]
+    exports = {line.split()[-1].split('@')[0] for line in report.splitlines()
+               if 'Java_' in line and 'UND' not in line and 'GLOBAL' in line and 'DEFAULT' in line and 'FUNC' in line}
+    expected = {f'Java_io_github_eriark_abyssme_{core}_{cls}_{m}' for m in methods.split()}
+    if exports != expected:
+        raise ValueError(f'{path}: JNI export mismatch {sorted(exports ^ expected)}')
+    print(f'{core}: {len(exports)} JNI methods, LOAD >= {min(loads)}, needed {sorted(needed)}')
+    return data
+
+
+def guest_files(files=None):
+    if files is None:
+        files = read_tree(BUILD / 'rp2040-boot/assets')
+    if sha256(files.get('rp2040/guest.rom', b'')).hexdigest() != PICOSYSTEM:
+        raise ValueError('PicoSystem requires the reviewed 16 KiB guest ROM')
+    check_module('rp2040-boot', files)
+    return files
+
+
+def staged(cores, tool):
+    files = {GPL: gpl_text()}
+    for core in cores:
+        root = BUILD / stage_name(core)
+        binary = f'{ABI}/{library(core)}'
+        folder = root / 'jniLibs'
+        if {p.relative_to(folder).as_posix() for p in folder.rglob('*') if p.is_file()} != {binary}:
+            raise ValueError(f'Expected only {binary} in {folder}')
+        files['lib/' + binary] = check_elf(core, folder / binary, tool)
+        assets = read_tree(root / 'assets')
+        expected = {'licenses/' + name: value for name, value in NOTICES[core].items()}
+        if {k: sha256(v).hexdigest() for k, v in assets.items()} != expected:
+            raise ValueError(f'{core}: notice or staged asset mismatch')
+        files.update({'assets/' + k: v for k, v in assets.items()})
+        if core == 'gameking':
+            name = 'assets/microvision/catalog.xml'
+            data = (ROOT / 'engines/gameking/bridge/src/main' / name).read_bytes()
+            if sha256(data).hexdigest() != MICROVISION_LIST:
+                raise ValueError('Unexpected Microvision software list')
+            files[name] = data
+        if core == 'picosystem':
+            files.update({'assets/' + k: v for k, v in guest_files().items()})
+    return files
+
+
+def check_tiger_resources(archive):
+    """Check the three standalone Tiger shelves without bundling player inputs."""
+    vector, headset, gamecom = [], [], []
+    external = {'tbatmana', 'rzbatfor', 'rztoshden', 'rzindy500'}
+    regions = {'n81.program', 'n81.melody', 'ml4', '12_02.program', '12_02.melody', '10_22'}
+    for item in archive.infolist():
+        name = item.filename.rsplit('/', 1)[-1].casefold()
+        stem = name.split('.', 1)[0]
+        if stem in external or name in regions or stem == 'tigerlcd':
+            raise ValueError(f'Unexpected Tiger player input or cabinet art: {item.filename}')
+        if (name in {'internal.bin', 'external.bin', 'gamecom.zip', 'gamecom.sram'}
+                or name.endswith(('.tgc', '.pocketstate', '.gamekingstate'))):
+            raise ValueError(f'Unexpected Tiger Game.com firmware, cartridge or save: {item.filename}')
+        if stem == 'sticker_tigerlcd':
+            vector.append(item)
+        if stem == 'sticker_rzone':
+            headset.append(item)
+        if stem == 'sticker_gamecom':
+            gamecom.append(item)
+    # aapt2 compiles the XML. The source hash is pinned in the Gradle preflight.
+    if len(vector) != 1 or not re.fullmatch(r'res/drawable[^/]*/sticker_tigerlcd\.xml', vector[0].filename):
+        raise ValueError('Expected only the Tiger LCD vector')
+    with archive.open(vector[0]) as data:
+        if data.read(4) != b'\x03\x00\x08\x00':
+            raise ValueError('Expected compiled Tiger LCD XML')
+    if (len(headset) != 1 or not re.fullmatch(r'res/drawable[^/]*/sticker_rzone\.webp', headset[0].filename)
+            or sha256(archive.read(headset[0])).hexdigest() != RZONE_STICKER):
+        raise ValueError('Missing or changed R-Zone sticker')
+    if (len(gamecom) != 1 or not re.fullmatch(r'res/drawable[^/]*/sticker_gamecom\.webp', gamecom[0].filename)
+            or sha256(archive.read(gamecom[0])).hexdigest() != GAMECOM_STICKER):
+        raise ValueError('Missing or changed Tiger Game.com sticker')
+
+
+def check_samd_resources(archive, boards):
+    for core in boards:
+        sticker = f'sticker_{core}.webp'
+        matches = [i for i in archive.infolist()
+                   if i.filename.rsplit('/', 1)[-1].casefold().split('.')[0] == sticker[:-5]]
+        if (len(matches) != 1 or not matches[0].filename.startswith('res/drawable') or
+                not matches[0].filename.endswith('/' + sticker) or
+                sha256(archive.read(matches[0])).hexdigest() != SAMD[core]):
+            raise ValueError(f'{core}: missing or changed device artwork')
+    for name in archive.namelist():
+        if name.rsplit('/', 1)[-1].casefold() in {'sd.img', 'flash.bin', 'game.bin', 'gm0.c', 'gm0.zip'}:
+            raise ValueError(f'Unexpected SAMD21 save, game or private source: {name}')
+
+
+def check_apk(path, files, mixed):
+    check_paths(path, ('lib/', 'assets/licenses/', 'assets/rp2040/', 'assets/microvision/'))
+    with ZipFile(path) as z:
+        entries = set(z.namelist())
+        for name, data in files.items():
+            if name not in entries or z.read(name) != data:
+                raise ValueError(f'{path}: missing or changed {name}')
+        if f'lib/{ABI}/{library("gameking")}' in files:
+            art = 'assets/licenses/gameking-art.txt'
+            allowed = {GAMEKING_ART, MAME_ART} if mixed else {GAMEKING_ART}
+            if art not in entries or sha256(z.read(art)).hexdigest() not in allowed:
+                raise ValueError(f'{path}: missing or changed {art}')
+            if not mixed:
+                check_tiger_resources(z)
+        boards = [c for c in SAMD if f'lib/{ABI}/{library(c)}' in files]
+        if boards and not mixed:
+            check_samd_resources(z, boards)
+        libraries = {library(core) for core in JNI}
+        guest = 'assets/rp2040/guest.rom' in files
+        for name in entries:
+            if name.endswith('/'):
+                continue
+            module = name.rsplit('/', 1)[-1].casefold()
+            if name not in files and (module in libraries or
+                                      guest and name.casefold().startswith('assets/rp2040/')):
+                raise ValueError(f'{path}: unexpected portable component {name}')
+            if not mixed and name not in files and (module in LEGACY_LIBS or name.casefold().startswith(LEGACY_ASSETS)):
+                raise ValueError(f'{path}: private component in isolated candidate {name}')
+    if mixed:
+        print('Mixed private build. Legacy component exclusions were not applied.')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    output = commands.add_parser('export', help='Write a new standalone source ZIP')
+    output.add_argument('dest', type=Path)
+    output.add_argument('--symbian', type=Path, help='Directory holding locked Dynarmic and Boost ZIPs')
+    check = commands.add_parser('verify', help='Verify an isolated source ZIP or native stage and APK')
+    check.add_argument('--sources', type=Path)
+    check.add_argument('--staged', action='store_true', help='Verify the builder outputs before assembly')
+    check.add_argument('--apk', type=Path, help='Compare an actual APK with the staged files')
+    check.add_argument('--readelf', type=Path)
+    check.add_argument('--mixed', action='store_true', help='Allow private legacy components in a tester APK')
+    for cmd in (check, output):
+        cmd.add_argument('--core', choices=JNI, action='append', help='Repeat for a subset. Default is all listed cores')
+    args = parser.parse_args()
+    cores = list(dict.fromkeys(args.core or JNI))
+    try:
+        if args.command == 'export':
+            export(cores, args.dest, args.symbian)
+            return
+        if args.mixed and not args.apk:
+            parser.error('--mixed only applies to an explicit private APK')
+        if not (args.sources or args.staged or args.apk):
+            parser.error('Select --sources, --staged or --apk')
+        if args.sources:
+            files = verify_zip(cores, args.sources)
+            print(f'Verified {len(files)} standalone source inputs for {", ".join(cores)}')
+        if args.staged or args.apk:
+            files = staged(cores, args.readelf)
+            if args.apk:
+                check_apk(args.apk, files, args.mixed)
+                print(f'{args.apk}: all selected stages match')
+    except (OSError, ValueError, BadZipFile, subprocess.CalledProcessError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == '__main__':
+    main()

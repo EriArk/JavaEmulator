@@ -2,7 +2,8 @@
 package io.github.eriark.abyssme.gp32;
 
 final class Gp32Core {
-    static { System.loadLibrary("abyssgp32"); }
+    static { System.loadLibrary(ru.playsoftware.j2meloader.BuildConfig.GP32_PORTABLE
+            ? "abyssgp32_portable" : "abyssgp32"); }
     static synchronized native boolean start(String file, String saves);
     static synchronized native void stop();
     static synchronized native boolean checkpoint(String directory, boolean save);

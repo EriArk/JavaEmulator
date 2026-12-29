@@ -29,6 +29,13 @@ final class LibraryNavigation {
                 && id != DojaPackages.SHELF && id != DojaPackages.STAR_SHELF && available(id);
     }
 
+    static boolean hasExternalLibrary() {
+        for (int id = 3; id < LibraryQuery.PLATFORMS.length; id++) {
+            if (usesExternalLibrary(id)) return true;
+        }
+        return false;
+    }
+
     static boolean available(int id) {
         return id == 1 || id == 2 || ((id == 3 || id == 4) && BuildConfig.SYMBIAN_EXPERIMENT)
                 || (id == 5 && BuildConfig.WIPI_PROBE) || ((id == 6 || id == 7) && BuildConfig.DINGOO_PROBE)
@@ -58,9 +65,9 @@ final class LibraryNavigation {
                 || (id == 46 && BuildConfig.PICOPAD_PROBE)
                 || (id == 45 && BuildConfig.PEWPEW_PROBE)
                 || (id == 44 && BuildConfig.PLAYDATE_PROBE)
-                || ((id >= 41 && id <= 43 || id == 52 || id == 53) && BuildConfig.GAMEKING_PROBE)
+                || ((id == 52 || id == 53) && BuildConfig.MAME_HANDHELDS_PROBE)
                 || (id == 40 && BuildConfig.GAMEWATCH_PROBE)
-                || ((id == 37 || id == 38) && BuildConfig.GAMEKING_PROBE)
+                || ((id == 37 || id == 38 || id == 41 || id == 42 || id == 43) && BuildConfig.GAMEKING_PROBE)
                 || (id == 39 && BuildConfig.TAMAGOTCHI_PROBE)
                 || (id == 36 && BuildConfig.MAKECODE_PROBE)
                 || (id == 35 && BuildConfig.TIZEN_PROBE)

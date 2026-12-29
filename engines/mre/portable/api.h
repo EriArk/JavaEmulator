@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#pragma once
+#include "vm.h"
+
+typedef enum {
+    RESOLVE, RETURN_GATE,
+#define VM_SERVICE(name, impl) API_##name,
+#include "services.def"
+#undef VM_SERVICE
+    NUM_SERVICES
+} Service;
+
+uint32_t standard(Service id, const uint32_t *args);
+uint32_t graphics(Service id, const uint32_t *args);
+uint32_t sound(Service id, const uint32_t *args);
+uint32_t resources(Service id, const uint32_t *args);
+uint32_t mix_frame(int16_t *stereo);
+unsigned vm_length(uint32_t addr, unsigned unit);
+bool valid_layers(const Machine *m);
+uint32_t storage(Service id, const uint32_t *args);
+bool drives_open(const char *path);
+bool drives_close(void);
+bool drives_busy(void);
+uint32_t phone_clock(void);

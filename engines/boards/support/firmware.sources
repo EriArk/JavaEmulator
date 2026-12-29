@@ -1,0 +1,234 @@
+. LICENSE
+drivers/bus softspi.c spi.h
+drivers/dht dht.c dht.h dht.py
+drivers/neopixel manifest.py neopixel.py
+drivers/onewire ds18x20.py onewire.py
+examples/usercmodule/emulator emulatormodule.c micropython.cmake
+extmod extmod.cmake extmod.mk font_petme128_8x8.h machine_bitstream.c machine_bitstream.h machine_i2c.c
+extmod machine_i2c.h machine_mem.c machine_mem.h machine_pinbase.c machine_pulse.c machine_pulse.h
+extmod machine_pwm.c machine_pwm.h machine_signal.c machine_signal.h machine_spi.c machine_spi.h misc.h
+extmod modbluetooth.c modbluetooth.h modbtree.c modframebuf.c modnetwork.c modnetwork.h modonewire.c
+extmod moduasyncio.c modubinascii.c moducryptolib.c moductypes.c moduhashlib.c moduheapq.c modujson.c moduos.c
+extmod moduplatform.c moduplatform.h modurandom.c modure.c moduselect.c modusocket.c modussl_axtls.c
+extmod modussl_mbedtls.c modutimeq.c moduwebsocket.c moduwebsocket.h moduzlib.c modwebrepl.c uos_dupterm.c
+extmod utime_mphal.c utime_mphal.h vfs.c vfs.h vfs_blockdev.c vfs_fat.c vfs_fat.h vfs_fat_diskio.c
+extmod vfs_fat_file.c vfs_lfs.c vfs_lfs.h vfs_lfsx.c vfs_lfsx_file.c vfs_posix.c vfs_posix.h vfs_posix_file.c
+extmod vfs_reader.c virtpin.c virtpin.h
+extmod/nimble modbluetooth_nimble.c
+extmod/uasyncio __init__.py core.py event.py funcs.py lock.py manifest.py stream.py
+lib/littlefs lfs1.c lfs1.h lfs1_util.c lfs1_util.h lfs2.c lfs2.h lfs2_util.c lfs2_util.h
+lib/mbedtls LICENSE apache-2.0.txt gpl-2.0.txt
+lib/mbedtls/include/mbedtls aes.h asn1.h bignum.h bn_mul.h certs.h check_config.h cipher.h cipher_internal.h
+lib/mbedtls/include/mbedtls config.h ctr_drbg.h debug.h ecp.h entropy.h entropy_poll.h error.h md.h md5.h
+lib/mbedtls/include/mbedtls md_internal.h oid.h pk.h pk_internal.h pkcs11.h pkcs5.h platform.h platform_util.h
+lib/mbedtls/include/mbedtls rsa.h rsa_internal.h sha1.h sha256.h sha512.h ssl.h ssl_ciphersuites.h
+lib/mbedtls/include/mbedtls ssl_internal.h threading.h version.h x509.h x509_crl.h x509_crt.h
+lib/mbedtls/library aes.c aesni.c arc4.c asn1parse.c asn1write.c base64.c bignum.c blowfish.c camellia.c ccm.c
+lib/mbedtls/library certs.c chacha20.c chachapoly.c cipher.c cipher_wrap.c cmac.c ctr_drbg.c debug.c des.c
+lib/mbedtls/library dhm.c ecdh.c ecdsa.c ecjpake.c ecp.c ecp_curves.c entropy.c entropy_poll.c error.c gcm.c
+lib/mbedtls/library havege.c hmac_drbg.c md.c md2.c md4.c md5.c md_wrap.c oid.c padlock.c pem.c pk.c pk_wrap.c
+lib/mbedtls/library pkcs11.c pkcs12.c pkcs5.c pkparse.c pkwrite.c platform.c platform_util.c poly1305.c
+lib/mbedtls/library ripemd160.c rsa.c rsa_internal.c sha1.c sha256.c sha512.c ssl_cache.c ssl_ciphersuites.c
+lib/mbedtls/library ssl_cli.c ssl_cookie.c ssl_srv.c ssl_ticket.c ssl_tls.c timing.c x509.c x509_create.c
+lib/mbedtls/library x509_crl.c x509_crt.c x509_csr.c x509write_crt.c x509write_csr.c xtea.c
+lib/mbedtls_errors mp_mbedtls_errors.c
+lib/oofatfs diskio.h ff.c ff.h ffconf.h ffunicode.c
+lib/pico-sdk CMakeLists.txt LICENSE.TXT pico_sdk_init.cmake pico_sdk_version.cmake
+lib/pico-sdk/cmake pico_pre_load_platform.cmake pico_pre_load_toolchain.cmake pico_utils.cmake
+lib/pico-sdk/cmake/Platform PICO.cmake
+lib/pico-sdk/cmake/preload/platforms rp2040.cmake
+lib/pico-sdk/cmake/preload/platforms/pico pico.cmake
+lib/pico-sdk/cmake/preload/toolchains find_compiler.cmake pico_arm_gcc.cmake
+lib/pico-sdk/docs CMakeLists.txt
+lib/pico-sdk/src CMakeLists.txt board_setup.cmake rp2040.cmake rp2_common.cmake
+lib/pico-sdk/src/boards generic_board.cmake
+lib/pico-sdk/src/boards/include/boards pico.h
+lib/pico-sdk/src/common CMakeLists.txt
+lib/pico-sdk/src/common/boot_picoboot CMakeLists.txt
+lib/pico-sdk/src/common/boot_uf2 CMakeLists.txt
+lib/pico-sdk/src/common/boot_uf2/include/boot uf2.h
+lib/pico-sdk/src/common/pico_base CMakeLists.txt generate_config_header.cmake
+lib/pico-sdk/src/common/pico_base/include pico.h
+lib/pico-sdk/src/common/pico_base/include/pico assert.h config.h error.h types.h version.h.in
+lib/pico-sdk/src/common/pico_binary_info CMakeLists.txt
+lib/pico-sdk/src/common/pico_binary_info/include/pico binary_info.h
+lib/pico-sdk/src/common/pico_binary_info/include/pico/binary_info code.h defs.h structure.h
+lib/pico-sdk/src/common/pico_bit_ops CMakeLists.txt
+lib/pico-sdk/src/common/pico_divider CMakeLists.txt
+lib/pico-sdk/src/common/pico_stdlib CMakeLists.txt
+lib/pico-sdk/src/common/pico_stdlib/include/pico stdlib.h
+lib/pico-sdk/src/common/pico_sync CMakeLists.txt critical_section.c lock_core.c mutex.c sem.c
+lib/pico-sdk/src/common/pico_sync/include/pico critical_section.h lock_core.h mutex.h sem.h sync.h
+lib/pico-sdk/src/common/pico_time CMakeLists.txt time.c timeout_helper.c
+lib/pico-sdk/src/common/pico_time/include/pico time.h timeout_helper.h
+lib/pico-sdk/src/common/pico_usb_reset_interface CMakeLists.txt
+lib/pico-sdk/src/common/pico_util CMakeLists.txt datetime.c pheap.c queue.c
+lib/pico-sdk/src/common/pico_util/include/pico/util datetime.h pheap.h queue.h
+lib/pico-sdk/src/rp2040 CMakeLists.txt
+lib/pico-sdk/src/rp2040/hardware_regs CMakeLists.txt
+lib/pico-sdk/src/rp2040/hardware_regs/include/hardware platform_defs.h
+lib/pico-sdk/src/rp2040/hardware_regs/include/hardware/regs adc.h addressmap.h clocks.h dma.h dreq.h i2c.h
+lib/pico-sdk/src/rp2040/hardware_regs/include/hardware/regs intctrl.h io_bank0.h io_qspi.h m0plus.h
+lib/pico-sdk/src/rp2040/hardware_regs/include/hardware/regs pads_bank0.h pads_qspi.h pio.h pll.h psm.h pwm.h
+lib/pico-sdk/src/rp2040/hardware_regs/include/hardware/regs resets.h rosc.h rtc.h sio.h spi.h ssi.h sysinfo.h
+lib/pico-sdk/src/rp2040/hardware_regs/include/hardware/regs tbman.h timer.h uart.h usb.h vreg_and_chip_reset.h
+lib/pico-sdk/src/rp2040/hardware_regs/include/hardware/regs watchdog.h xosc.h
+lib/pico-sdk/src/rp2040/hardware_structs CMakeLists.txt
+lib/pico-sdk/src/rp2040/hardware_structs/include/hardware/structs adc.h clocks.h dma.h i2c.h interp.h
+lib/pico-sdk/src/rp2040/hardware_structs/include/hardware/structs iobank0.h ioqspi.h mpu.h padsbank0.h pio.h
+lib/pico-sdk/src/rp2040/hardware_structs/include/hardware/structs pll.h psm.h pwm.h resets.h rosc.h rtc.h
+lib/pico-sdk/src/rp2040/hardware_structs/include/hardware/structs scb.h sio.h spi.h ssi.h systick.h timer.h
+lib/pico-sdk/src/rp2040/hardware_structs/include/hardware/structs uart.h usb.h vreg_and_chip_reset.h
+lib/pico-sdk/src/rp2040/hardware_structs/include/hardware/structs watchdog.h xosc.h
+lib/pico-sdk/src/rp2_common CMakeLists.txt
+lib/pico-sdk/src/rp2_common/boot_stage2 CMakeLists.txt boot2_w25q080.S boot_stage2.ld compile_time_choice.S
+lib/pico-sdk/src/rp2_common/boot_stage2 pad_checksum
+lib/pico-sdk/src/rp2_common/boot_stage2/asminclude/boot2_helpers exit_from_boot2.S read_flash_sreg.S
+lib/pico-sdk/src/rp2_common/boot_stage2/asminclude/boot2_helpers wait_ssi_ready.S
+lib/pico-sdk/src/rp2_common/boot_stage2/include/boot_stage2 config.h
+lib/pico-sdk/src/rp2_common/cmsis CMakeLists.txt
+lib/pico-sdk/src/rp2_common/cmsis/include/cmsis rename_exceptions.h
+lib/pico-sdk/src/rp2_common/hardware_adc CMakeLists.txt adc.c
+lib/pico-sdk/src/rp2_common/hardware_adc/include/hardware adc.h
+lib/pico-sdk/src/rp2_common/hardware_base CMakeLists.txt
+lib/pico-sdk/src/rp2_common/hardware_base/include/hardware address_mapped.h
+lib/pico-sdk/src/rp2_common/hardware_claim CMakeLists.txt claim.c
+lib/pico-sdk/src/rp2_common/hardware_claim/include/hardware claim.h
+lib/pico-sdk/src/rp2_common/hardware_clocks CMakeLists.txt clocks.c
+lib/pico-sdk/src/rp2_common/hardware_clocks/include/hardware clocks.h
+lib/pico-sdk/src/rp2_common/hardware_divider CMakeLists.txt divider.S
+lib/pico-sdk/src/rp2_common/hardware_divider/include/hardware divider_helper.S
+lib/pico-sdk/src/rp2_common/hardware_dma CMakeLists.txt dma.c
+lib/pico-sdk/src/rp2_common/hardware_dma/include/hardware dma.h
+lib/pico-sdk/src/rp2_common/hardware_exception CMakeLists.txt
+lib/pico-sdk/src/rp2_common/hardware_flash CMakeLists.txt flash.c
+lib/pico-sdk/src/rp2_common/hardware_flash/include/hardware flash.h
+lib/pico-sdk/src/rp2_common/hardware_gpio CMakeLists.txt gpio.c
+lib/pico-sdk/src/rp2_common/hardware_gpio/include/hardware gpio.h
+lib/pico-sdk/src/rp2_common/hardware_i2c CMakeLists.txt i2c.c
+lib/pico-sdk/src/rp2_common/hardware_i2c/include/hardware i2c.h
+lib/pico-sdk/src/rp2_common/hardware_interp CMakeLists.txt
+lib/pico-sdk/src/rp2_common/hardware_irq CMakeLists.txt irq.c irq_handler_chain.S
+lib/pico-sdk/src/rp2_common/hardware_irq/include/hardware irq.h
+lib/pico-sdk/src/rp2_common/hardware_pio CMakeLists.txt pio.c
+lib/pico-sdk/src/rp2_common/hardware_pio/include/hardware pio.h pio_instructions.h
+lib/pico-sdk/src/rp2_common/hardware_pll CMakeLists.txt pll.c
+lib/pico-sdk/src/rp2_common/hardware_pll/include/hardware pll.h
+lib/pico-sdk/src/rp2_common/hardware_pwm CMakeLists.txt
+lib/pico-sdk/src/rp2_common/hardware_pwm/include/hardware pwm.h
+lib/pico-sdk/src/rp2_common/hardware_resets CMakeLists.txt
+lib/pico-sdk/src/rp2_common/hardware_resets/include/hardware resets.h
+lib/pico-sdk/src/rp2_common/hardware_rtc CMakeLists.txt rtc.c
+lib/pico-sdk/src/rp2_common/hardware_rtc/include/hardware rtc.h
+lib/pico-sdk/src/rp2_common/hardware_spi CMakeLists.txt spi.c
+lib/pico-sdk/src/rp2_common/hardware_spi/include/hardware spi.h
+lib/pico-sdk/src/rp2_common/hardware_sync CMakeLists.txt sync.c
+lib/pico-sdk/src/rp2_common/hardware_sync/include/hardware sync.h
+lib/pico-sdk/src/rp2_common/hardware_timer CMakeLists.txt timer.c
+lib/pico-sdk/src/rp2_common/hardware_timer/include/hardware timer.h
+lib/pico-sdk/src/rp2_common/hardware_uart CMakeLists.txt uart.c
+lib/pico-sdk/src/rp2_common/hardware_uart/include/hardware uart.h
+lib/pico-sdk/src/rp2_common/hardware_vreg CMakeLists.txt vreg.c
+lib/pico-sdk/src/rp2_common/hardware_vreg/include/hardware vreg.h
+lib/pico-sdk/src/rp2_common/hardware_watchdog CMakeLists.txt watchdog.c
+lib/pico-sdk/src/rp2_common/hardware_watchdog/include/hardware watchdog.h
+lib/pico-sdk/src/rp2_common/hardware_xosc CMakeLists.txt xosc.c
+lib/pico-sdk/src/rp2_common/hardware_xosc/include/hardware xosc.h
+lib/pico-sdk/src/rp2_common/pico_bit_ops CMakeLists.txt bit_ops_aeabi.S
+lib/pico-sdk/src/rp2_common/pico_bootrom CMakeLists.txt bootrom.c
+lib/pico-sdk/src/rp2_common/pico_bootrom/include/pico bootrom.h
+lib/pico-sdk/src/rp2_common/pico_bootsel_via_double_reset CMakeLists.txt
+lib/pico-sdk/src/rp2_common/pico_cxx_options CMakeLists.txt
+lib/pico-sdk/src/rp2_common/pico_divider CMakeLists.txt divider.S
+lib/pico-sdk/src/rp2_common/pico_double CMakeLists.txt
+lib/pico-sdk/src/rp2_common/pico_fix CMakeLists.txt
+lib/pico-sdk/src/rp2_common/pico_fix/rp2040_usb_device_enumeration CMakeLists.txt
+lib/pico-sdk/src/rp2_common/pico_fix/rp2040_usb_device_enumeration rp2040_usb_device_enumeration.c
+lib/pico-sdk/src/rp2_common/pico_fix/rp2040_usb_device_enumeration/include/pico/fix rp2040_usb_device_enumeration.h
+lib/pico-sdk/src/rp2_common/pico_float CMakeLists.txt
+lib/pico-sdk/src/rp2_common/pico_int64_ops CMakeLists.txt pico_int64_ops_aeabi.S
+lib/pico-sdk/src/rp2_common/pico_malloc CMakeLists.txt pico_malloc.c
+lib/pico-sdk/src/rp2_common/pico_malloc/include/pico malloc.h
+lib/pico-sdk/src/rp2_common/pico_mem_ops CMakeLists.txt mem_ops_aeabi.S
+lib/pico-sdk/src/rp2_common/pico_multicore CMakeLists.txt multicore.c
+lib/pico-sdk/src/rp2_common/pico_multicore/include/pico multicore.h
+lib/pico-sdk/src/rp2_common/pico_platform CMakeLists.txt platform.c
+lib/pico-sdk/src/rp2_common/pico_platform/include/pico asm_helper.S platform.h
+lib/pico-sdk/src/rp2_common/pico_printf CMakeLists.txt printf.c
+lib/pico-sdk/src/rp2_common/pico_printf/include/pico printf.h
+lib/pico-sdk/src/rp2_common/pico_runtime CMakeLists.txt runtime.c
+lib/pico-sdk/src/rp2_common/pico_standard_link CMakeLists.txt binary_info.c crt0.S new_delete.cpp
+lib/pico-sdk/src/rp2_common/pico_stdio CMakeLists.txt stdio.c
+lib/pico-sdk/src/rp2_common/pico_stdio/include/pico stdio.h
+lib/pico-sdk/src/rp2_common/pico_stdio/include/pico/stdio driver.h
+lib/pico-sdk/src/rp2_common/pico_stdio_semihosting CMakeLists.txt
+lib/pico-sdk/src/rp2_common/pico_stdio_uart CMakeLists.txt stdio_uart.c
+lib/pico-sdk/src/rp2_common/pico_stdio_uart/include/pico stdio_uart.h
+lib/pico-sdk/src/rp2_common/pico_stdio_usb CMakeLists.txt
+lib/pico-sdk/src/rp2_common/pico_stdlib CMakeLists.txt stdlib.c
+lib/pico-sdk/src/rp2_common/pico_unique_id CMakeLists.txt unique_id.c
+lib/pico-sdk/src/rp2_common/pico_unique_id/include/pico unique_id.h
+lib/pico-sdk/src/rp2_common/tinyusb CMakeLists.txt
+lib/pico-sdk/tools CMakeLists.txt FindELF2UF2.cmake
+lib/pico-sdk/tools/elf2uf2 CMakeLists.txt elf.h main.cpp
+lib/re1.5 charclass.c compilecode.c re1.5.h recursiveloop.c
+lib/tinyusb LICENSE
+lib/tinyusb/hw/bsp family_support.cmake
+lib/tinyusb/hw/bsp/rp2040 family.cmake pico_sdk_import.cmake
+lib/tinyusb/hw/bsp/rp2040/boards/pico_sdk board.cmake
+lib/tinyusb/src tusb.c tusb.h tusb_option.h
+lib/tinyusb/src/class/audio audio_device.c
+lib/tinyusb/src/class/cdc cdc.h cdc_device.c cdc_device.h
+lib/tinyusb/src/class/dfu dfu_device.c dfu_rt_device.c
+lib/tinyusb/src/class/hid hid_device.c
+lib/tinyusb/src/class/midi midi_device.c
+lib/tinyusb/src/class/msc msc_device.c
+lib/tinyusb/src/class/net ecm_rndis_device.c ncm_device.c
+lib/tinyusb/src/class/usbtmc usbtmc_device.c
+lib/tinyusb/src/class/vendor vendor_device.c
+lib/tinyusb/src/class/video video_device.c
+lib/tinyusb/src/common tusb_common.h tusb_compiler.h tusb_error.h tusb_fifo.c tusb_fifo.h tusb_timeout.h
+lib/tinyusb/src/common tusb_types.h tusb_verify.h
+lib/tinyusb/src/device dcd.h dcd_attr.h usbd.c usbd.h usbd_control.c usbd_pvt.h
+lib/tinyusb/src/osal osal.h osal_pico.h
+lib/tinyusb/src/portable/raspberrypi/rp2040 dcd_rp2040.c rp2040_usb.c rp2040_usb.h
+lib/uzlib adler32.c crc32.c defl_static.h tinf.h tinf_compat.h tinfgzip.c tinflate.c tinfzlib.c uzlib.h
+lib/uzlib uzlib_conf.h
+mpy-cross Makefile gccollect.c main.c mpconfigport.h mphalport.h qstrdefsport.h
+ports/rp2 CMakeLists.txt Makefile fatfs_port.c machine_adc.c machine_bitstream.c machine_i2c.c machine_i2s.c
+ports/rp2 machine_pin.c machine_pwm.c machine_rtc.c machine_spi.c machine_timer.c machine_uart.c machine_wdt.c
+ports/rp2 main.c memmap_mp.ld modmachine.c modmachine.h modrp2.c modrp2.h moduos.c modutime.c mpbthciport.h
+ports/rp2 mpconfigport.h mphalport.c mphalport.h mpnetworkport.c mpthreadport.c mpthreadport.h msc_disk.c
+ports/rp2 qstrdefsport.h rp2_flash.c rp2_pio.c tusb_config.h tusb_port.c uart.c uart.h
+ports/rp2/boards manifest.py
+ports/rp2/boards/PICO mpconfigboard.cmake mpconfigboard.h
+ports/rp2/mbedtls mbedtls_config.h mbedtls_port.c
+ports/rp2/modules _boot.py _boot_fat.py rp2.py
+py argcheck.c asmarm.c asmarm.h asmbase.c asmbase.h asmthumb.c asmthumb.h asmx64.c asmx64.h asmx86.c asmx86.h
+py asmxtensa.c asmxtensa.h bc.c bc.h bc0.h binary.c binary.h builtin.h builtinevex.c builtinhelp.c
+py builtinimport.c compile.c compile.h dynruntime.mk emit.h emitbc.c emitcommon.c emitglue.c emitglue.h
+py emitinlinethumb.c emitinlinextensa.c emitnarm.c emitnative.c emitnthumb.c emitnx64.c emitnx86.c
+py emitnxtensa.c emitnxtensawin.c formatfloat.c formatfloat.h frozenmod.c frozenmod.h gc.c gc.h grammar.h
+py lexer.c lexer.h makecompresseddata.py makemoduledefs.py makeqstrdata.py makeqstrdefs.py makeversionhdr.py
+py malloc.c map.c misc.h mkenv.mk mkrules.cmake mkrules.mk modarray.c modbuiltins.c modcmath.c
+py modcollections.c modgc.c modio.c modmath.c modmicropython.c modstruct.c modsys.c modthread.c moduerrno.c
+py mpconfig.h mperrno.h mphal.h mpprint.c mpprint.h mpstate.c mpstate.h mpthread.h mpz.c mpz.h nativeglue.c
+py nativeglue.h nlr.c nlr.h nlraarch64.c nlrpowerpc.c nlrsetjmp.c nlrthumb.c nlrx64.c nlrx86.c nlrxtensa.c
+py obj.c obj.h objarray.c objarray.h objattrtuple.c objbool.c objboundmeth.c objcell.c objclosure.c
+py objcomplex.c objdeque.c objdict.c objenumerate.c objexcept.c objexcept.h objfilter.c objfloat.c objfun.c
+py objfun.h objgenerator.c objgenerator.h objgetitemiter.c objint.c objint.h objint_longlong.c objint_mpz.c
+py objlist.c objlist.h objmap.c objmodule.c objmodule.h objnamedtuple.c objnamedtuple.h objnone.c objobject.c
+py objpolyiter.c objproperty.c objrange.c objreversed.c objset.c objsingleton.c objslice.c objstr.c objstr.h
+py objstringio.c objstringio.h objstrunicode.c objtuple.c objtuple.h objtype.c objtype.h objzip.c opmethods.c
+py pairheap.c pairheap.h parse.c parse.h parsenum.c parsenum.h parsenumbase.c parsenumbase.h persistentcode.c
+py persistentcode.h profile.c profile.h py.cmake py.mk pystack.c pystack.h qstr.c qstr.h qstrdefs.h reader.c
+py reader.h repl.c repl.h ringbuf.c ringbuf.h runtime.c runtime.h runtime0.h runtime_utils.c scheduler.c
+py scope.c scope.h sequence.c showbc.c smallint.c smallint.h stackctrl.c stackctrl.h stream.c stream.h
+py unicode.c unicode.h usermod.cmake vm.c vmentrytable.h vstr.c warning.c
+shared/libc abort_.c printf.c
+shared/netutils netutils.c netutils.h trace.c
+shared/readline readline.c readline.h
+shared/runtime gchelper.h gchelper_generic.c gchelper_m0.s gchelper_native.c interrupt_char.h mpirq.c mpirq.h
+shared/runtime pyexec.c pyexec.h stdout_helpers.c sys_stdio_mphal.c
+shared/timeutils timeutils.c timeutils.h
+tools makemanifest.py mpy-tool.py

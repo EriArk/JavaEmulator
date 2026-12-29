@@ -13,6 +13,8 @@ public final class MicrovisionGameActivity extends GameKingGameActivity {
         MicrovisionCatalog entry = MicrovisionCatalog.identify(this, game);
         File work = new File(getCacheDir(), "microvision");
         Files.createDirectories(work.toPath());
+        if (entry != null && "sprblock".equals(entry.software)) usePlatformControls("microvision-sprblock");
+        if (portableCore()) return portableCommand(work, game, entry);
         String args = "microvsn -skip_gameinfo -nothrottle -view \"Screen 0\" -paddle_device joystick";
         if (entry != null) {
             File cart = new File(work, entry.software);
@@ -22,13 +24,23 @@ public final class MicrovisionGameActivity extends GameKingGameActivity {
                 Files.copy(in, new File(work, "microvision.xml").toPath(), StandardCopyOption.REPLACE_EXISTING);
             }
             args += " -hashpath " + quoted(work) + " -rompath " + quoted(work) + " -cart " + entry.software;
-            if ("sprblock".equals(entry.software)) usePlatformControls("microvision-sprblock");
         } else {
             args += " -cart " + quoted(game);
         }
         File cmd = new File(work, "microvsn.cmd");
         Files.write(cmd.toPath(), args.getBytes(StandardCharsets.UTF_8));
         return cmd;
+    }
+
+    static File portableCommand(File work, File game, MicrovisionCatalog entry) throws IOException {
+        String path = game.getCanonicalPath();
+        if (path.contains("\n") || path.contains("\r") || path.getBytes(StandardCharsets.UTF_8).length >= 1000)
+            throw new IOException("The Microvision core cannot read this library path");
+        String wiring = entry == null ? "0,0,0,0" : entry.clock + "," + entry.pla + ","
+                + (entry.paddle ? 1 : 0) + "," + entry.butmask;
+        File command = new File(work, "microvsn.portable");
+        Files.write(command.toPath(), ("microvsn\n" + wiring + "\n" + path + "\n").getBytes(StandardCharsets.UTF_8));
+        return command;
     }
 
     @Override protected boolean frame(int[] pixels) {
@@ -44,7 +56,7 @@ public final class MicrovisionGameActivity extends GameKingGameActivity {
 
     @Override protected boolean usesStylus() { return true; }
     @Override protected void stylus(float x, float y, boolean down) {
-        if (down) GameKingCore.paddle(Math.max(0, Math.min(255, Math.round(x * 255 / 15))));
+        if (down) paddle(Math.max(0, Math.min(255, Math.round(x * 255 / 15))));
     }
     @Override protected int width() { return 16; }
     @Override protected int displayWidth() { return 16; }

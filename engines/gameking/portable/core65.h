@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-3.0-only
+#pragma once
+#include <stdbool.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+struct Cpu65 {
+    uint16_t pc, instruction, temporary;
+    uint8_t a, x, y, sp, flags, opcode, clocks, waiting, stopped;
+};
+
+bool core65_reset(struct Cpu65 *);
+void core65_load(const struct Cpu65 *);
+void core65_save(struct Cpu65 *);
+void core65_tick(bool irq);
+void core65_close(void);
+
+uint8_t st_read(uint16_t address, bool debug);
+void st_write(uint16_t address, uint8_t value);
+uint16_t st_vector(uint16_t address, bool irq);
+void st_return(void);
+#ifdef __cplusplus
+}
+#endif

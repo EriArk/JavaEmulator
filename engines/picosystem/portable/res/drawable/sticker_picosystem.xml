@@ -1,0 +1,22 @@
+<!-- Original AbyssME launcher artwork. SPDX-License-Identifier: GPL-3.0-only -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp" android:height="85dp" android:viewportWidth="160" android:viewportHeight="85">
+    <path android:fillColor="#FFF9EB" android:pathData="M12,1H148Q159,1 159,12V73Q159,84 148,84H12Q1,84 1,73V12Q1,1 12,1Z"/>
+    <path android:fillColor="#151D2B" android:pathData="M12,4H148Q156,4 156,12V73Q156,81 148,81H12Q4,81 4,73V12Q4,4 12,4Z"/>
+    <path android:fillColor="#485769" android:pathData="M12,5H148Q155,5 155,12V65Q155,72 148,72H12Q5,72 5,65V12Q5,5 12,5Z"/>
+    <path android:fillColor="#313E50" android:pathData="M12,8H148Q155,8 155,15V68Q155,75 148,75H12Q5,75 5,68V15Q5,8 12,8Z"/>
+    <path android:fillColor="#1A2331" android:pathData="M50,10H110V70H50Z"/>
+    <path android:fillColor="#5FB7C5" android:pathData="M55,15H105V65H55Z"/>
+    <path android:fillColor="#FFE291" android:pathData="M87,20H96V23H99V32H96V35H87V32H84V23H87Z"/>
+    <path android:fillColor="#356183" android:pathData="M55,34H61V29H66V24H72V29H77V34H82V39H89V44H105V65H55Z"/>
+    <path android:fillColor="#EAF4EE" android:pathData="M61,29H66V24H72V29H77V34H71V31H67V34H61Z"/>
+    <path android:fillColor="#233C5C" android:pathData="M55,44H65V48H70V53H77V48H82V43H88V38H95V33H100V29H105V65H55Z"/>
+    <path android:fillColor="#F49B63" android:pathData="M55,55H105V58H55ZM70,60H87V62H70Z"/>
+    <path android:fillColor="#182331" android:pathData="M20,26H32V36H42V48H32V58H20V48H10V36H20Z"/>
+    <path android:fillColor="#EEE9D7" android:pathData="M21,25H31V35H41V45H31V55H21V45H11V35H21Z"/>
+    <path android:fillColor="#B5B6B0" android:pathData="M24,38H28V42H24ZM21,52H31V55H21ZM11,43H21V45H11ZM31,43H41V45H31Z"/>
+    <path android:fillColor="#182331" android:pathData="M126,30a7,7 0,1 0,14,0a7,7 0,1 0,-14,0M114,42a7,7 0,1 0,14,0a7,7 0,1 0,-14,0M138,42a7,7 0,1 0,14,0a7,7 0,1 0,-14,0M126,54a7,7 0,1 0,14,0a7,7 0,1 0,-14,0"/>
+    <path android:fillColor="#EEE9D7" android:pathData="M127,28a6,6 0,1 0,12,0a6,6 0,1 0,-12,0M115,40a6,6 0,1 0,12,0a6,6 0,1 0,-12,0M139,40a6,6 0,1 0,12,0a6,6 0,1 0,-12,0M127,52a6,6 0,1 0,12,0a6,6 0,1 0,-12,0"/>
+    <path android:fillColor="#76E0B1" android:pathData="M41,13H45V17H41Z"/>
+    <path android:fillColor="#182331" android:pathData="M119,65H122V68H119ZM125,65H128V68H125ZM131,65H134V68H131Z"/>
+</vector>

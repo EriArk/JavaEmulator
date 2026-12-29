@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-12-20**. This is not a claim that all
+local/private build records through **2026-12-29**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -10,6 +10,46 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+
+## 2026-12-29 — Standalone Tiger Game.com
+
+**Local, unreleased.** The optional handheld core can run Game.com with both player-supplied system files and up to two cartridges. The importer recognizes cartridges after ZIP metadata and checks compressed firmware sizes. Each cartridge pair keeps its own battery memory and checkpoint. Earlier MAME states remain available to the original core. [Generated diagnostics, import checks and device limits](docs/checks/2026-12-29-gamecom-portable.md).
+
+## 2026-12-29 — Standalone Gamebuino META and Tiny Arcade
+
+**Local, unreleased.** The two optional debug shelves can run without gm0. Their new SAMD21 implementation keeps ZIP resources and the per-game SD and flash paths. On Linux, Jumprope retained a new high score across launches. Gruniożerca META wrote its score and played music but still showed zero on the next zero-point round. [Checks and device work](docs/checks/2026-12-29-samd21-portable.md). No new APK.
+
+## 2026-12-29 — Standalone Tiger LCD and R-Zone
+
+**Local, unreleased.** The optional handheld core now accepts the existing Tiger LCD and R-Zone ZIP formats without the shared MAME binary. It keeps earlier saves separate and replaces the private Tiger photo with original launcher art. [Four synthetic machine checks and remaining device work](docs/checks/2026-12-29-tiger-portable.md).
+
+## 2026-12-29 — Touch profile import and settings
+
+**Local, unreleased.** Saving a layout opened from a file now returns to the caller. Discarding an editor draft keeps separately saved profiles visible. Game settings identify which fields actually follow the selected profile. The new actions and messages are available in all eight supported languages. The isolated test APK remains uninstalled pending USB debugging approval on the Retroid. [Verification and Retroid status](docs/checks/2026-12-29-touch-retroid.md).
+
+## 2026-12-28 — One touch layout across platforms
+
+**Local, unreleased.** Choose a saved or imported touch profile as the default for all platforms and restore the previous defaults later. Games keep their own profile assignments and overrides. Compatible actions adapt to the target controls. The editor distinguishes saving a profile, applying a copy and previewing game settings. [Four host checks and remaining Android tests](docs/checks/2026-12-28-touch-default.md).
+
+## 2026-12-27 — Local platform checks and ExEn prototype
+
+**Local, unreleased.** The independent ExEn host player started Crazy Cobra, changed screens on input and replayed a checkpoint. Support stops before the next dialog. A clean Linux build of the five optional modules repeated the bada save check. ESPboy and Thumby Color reached a race in browser tests. Longer runs exposed unresolved input and display issues. [Checks and restart notes](docs/checks/2026-12-27-platform-handoff.md). No public selection or Android installation changed.
+
+## 2026-12-26 — Board runtime preparation and save compatibility
+
+**Local, unreleased.** The public RC 11 ARM64 package lacks the native ESPboy and Thumby Color modules. Platform builds now check for both modules before assembly and verify their contents in the release output. Launch errors identify the missing runtime separately from the player-supplied ESP8266 ROM. The original Thumby runtime now builds from pinned TypeScript and keeps the earlier flash layout without bundling the two editor logos. Formula 1 and Donut Clicker restored progress in host tests. The [board kit](docs/checks/2026-12-26-board-runtimes.md#offline-distribution-rehearsal) reproduced all 120 staged files and checked the LGE and Color Python save paths.
+
+The optional PicoSystem probe now has a second core built from MIT-licensed pico-emulator and the AbyssME hardware adapter. Invader, Match 3, PiKart and Formula 1 ran on the desktop probe. The default private build still selects DERP. No platform was added to the public edition. [Checks, source inventory and remaining device work](docs/checks/2026-12-26-board-runtimes.md).
+
+**Local, unreleased.** The [standalone handheld option](docs/checks/2026-12-26-standalone-handhelds.md) covers GameKing, Hartung Game Master, Epoch Game Pocket Computer, Microvision and Brick Game. Dual mode retains MAME sessions. Eight host cases replayed in a new process. Microvision and Brick Game have synthetic CPU, display and save checks only. Real GameKing and Game Master firmware and Android hardware checks are outstanding.
+
+**Local, unreleased.** The [server preparation tools](docs/checks/2026-12-26-platform-restoration.md) restore the public ARM64 inputs, retain the ExEn audio fix and compare the staged assets and libraries with the built package. A separate [debug-only target](docs/checks/2026-12-26-portable-packaging.md) prepares five replacement modules from a reviewed source kit. The workflows have local checks only. No new Android package was issued.
+
+**Local, unreleased.** A [GP32 debug option](docs/checks/2026-12-26-gp32-portable.md) replaces the GP32emu dependency with SkyEmu and a standalone board. Firmware and direct GXB runs restored Gtris on Linux. This core keeps its own states and writable cards. It cannot open GP32emu states or packaged FXE/FPK games. No retail game or Android device acceptance followed.
+
+**Local, unreleased.** An [independent MediaTek MRE option](docs/checks/2026-12-26-mre-portable.md) replaces Handyplay and Unicorn for a subset of VXP applications. Linux checks covered four programs, pen and key input, audio and persistence. The old virtual drives and states stay available through the previous engine. Crossfire and device checks remain open.
+
+**Local, unreleased.** The [Samsung bada OSP option](docs/checks/2026-12-26-bada-osp.md) uses Dynarmic and selected GPLv3 bada-hle code on the existing shelf. BadaDoom reached gameplay and recovered an in-game save on Linux. Mixed packages keep the Marmalade route. The OSP option is silent and experimental. No Android acceptance or public addition followed.
 
 ## 2026-12-20 — Museum histories, tours and games
 

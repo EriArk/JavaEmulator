@@ -1,28 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-only
-#include "uf2.h"
+#include "flash.h"
 #include <SDL.h>
 #include <algorithm>
-#include <cstdio>
-#include <map>
 #include <memory>
 #include "ARMv6MCore.h"
 #include "Logging.h"
 #include "board/PicoSystem.h"
 
 namespace {
-constexpr size_t flashSize = 16u << 20;
-using Page = std::array<uint8_t, 4096>;
-using Changes = std::map<uint32_t, Page>;
 struct Session {
     MemoryBus memory;
     ARMv6MCore cpu[2]{memory, memory};
     std::array<uint8_t, 16384> boot;
     std::unique_ptr<PicoSystemBoard> board;
     uint32_t pixels[240*240];
-    uint8_t *flash = memory.mapAddress(0x10000000);
-    std::vector<uint8_t> original;
-    Changes saved;
-    std::string saveFile;
+    picosystem::FlashPages pages;
     unsigned held = 0;
     bool presented = false;
     bool audioStarted = false;
@@ -30,19 +22,6 @@ struct Session {
 };
 std::unique_ptr<Session> session;
 
-bool restore(Session &s) {
-    std::ifstream in(s.saveFile, std::ios::binary);
-    if (!in) return errno == ENOENT;
-    while (in.peek() != EOF) {
-        uint32_t index;
-        if (!in.read(reinterpret_cast<char *>(&index), sizeof(index)) ||
-            index >= flashSize / sizeof(Page) || s.saved.count(index)) return false;
-        auto &page = s.saved[index];
-        if (!in.read(reinterpret_cast<char *>(page.data()), page.size())) return false;
-        memcpy(s.flash + index * page.size(), page.data(), page.size());
-    }
-    return !in.bad();
-}
 uint32_t rgb(uint16_t v, int format) {
     if (format == SDL_PIXELFORMAT_ARGB4444 || format == SDL_PIXELFORMAT_BGRA4444) {
         unsigned r = format == SDL_PIXELFORMAT_ARGB4444 ? v >> 8 : v >> 4;
@@ -80,11 +59,7 @@ void picoWindowCompleted() { if (session) session->presented = true; }
 extern "C" bool pico_open(const char *game, const char *dir, const uint8_t *boot) {
     auto s = std::make_unique<Session>();
     memcpy(s->boot.data(), boot, s->boot.size());
-    memset(s->flash, 0xff, flashSize);
-    if (!picosystem::loadFirmware(game, s->flash)) return false;
-    s->original.assign(s->flash, s->flash + flashSize);
-    s->saveFile = std::string(dir) + "/flash.pages";
-    if (!restore(*s)) return false;
+    if (!s->pages.open(game, dir, s->memory.mapAddress(0x10000000))) return false;
     s->memory.setCPUs(s->cpu);
     s->memory.setBootROM(s->boot.data());
     for (auto &c : s->cpu) s->memory.getClocks().addClockTarget(5,c.getClock());
@@ -96,24 +71,7 @@ extern "C" bool pico_open(const char *game, const char *dir, const uint8_t *boot
     return true;
 }
 extern "C" bool pico_flush() {
-    if (!session) return true;
-    auto &s = *session;
-    Changes changes;
-    for (size_t pos = 0; pos < flashSize; pos += sizeof(Page)) {
-        if (memcmp(s.flash + pos, s.original.data() + pos, sizeof(Page)))
-            memcpy(changes[pos / sizeof(Page)].data(), s.flash + pos, sizeof(Page));
-    }
-    if (changes == s.saved) return true;
-    auto tmp = s.saveFile + ".tmp";
-    std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
-    for (auto &entry : changes) {
-        out.write(reinterpret_cast<const char *>(&entry.first), sizeof(entry.first));
-        out.write(reinterpret_cast<const char *>(entry.second.data()), entry.second.size());
-    }
-    out.close();
-    if (!out || std::rename(tmp.c_str(), s.saveFile.c_str()) != 0) return false;
-    s.saved.swap(changes);
-    return true;
+    return !session || session->pages.flush();
 }
 extern "C" void pico_close() { session.reset(); }
 extern "C" const uint32_t *pico_step(int mask) {

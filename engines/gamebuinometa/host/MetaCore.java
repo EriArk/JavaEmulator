@@ -1,8 +1,10 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 package io.github.eriark.abyssme.gamebuinometa;
 
+import io.github.eriark.abyssme.gamebuinometa.bridge.BuildConfig;
+
 final class MetaCore {
-    static { System.loadLibrary("abyssgamebuinometa"); }
+    static { System.loadLibrary(BuildConfig.PORTABLE ? "abyssgamebuinometa_portable" : "abyssgamebuinometa"); }
     static synchronized native boolean start(String file, String saves);
     static synchronized native void stop();
     static native void speed(int percent);

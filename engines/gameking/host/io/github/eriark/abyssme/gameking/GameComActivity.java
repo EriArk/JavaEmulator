@@ -31,15 +31,26 @@ public final class GameComActivity extends GameKingGameActivity {
         File bios = GameComLibrary.biosDir(this);
         for (String part : new String[]{"internal.bin","external.bin"})
             if (!new File(bios,part).isFile()) throw new IOException("Use Install system files on the Game.com shelf to add " + part + ".");
-        String args = "gamecom -skip_gameinfo -nothrottle -rompath " + quoted(bios.getParentFile());
         File game = library.cartridge(this,id);
+        File second = secondary == null ? null : library.cartridge(this,secondary);
         systemCard = game == null;
+        if (portableCore()) {
+            File command = new File(getFilesDir(),"gamecom.portable");
+            Files.write(command.toPath(), portableCommand(bios, game, second).getBytes(StandardCharsets.UTF_8));
+            return command;
+        }
+        String args = "gamecom -skip_gameinfo -nothrottle -rompath " + quoted(bios.getParentFile());
         if (game != null) args += " -cart1 " + quoted(game);
-        if (secondary != null) args += " -cart2 " + quoted(library.cartridge(this,secondary));
+        if (second != null) args += " -cart2 " + quoted(second);
         File command = new File(getFilesDir(),"gamecom.cmd");
         Files.write(command.toPath(),args.getBytes(StandardCharsets.UTF_8));
         return command;
     }
+    static String portableCommand(File bios, File game, File second) throws IOException {
+        return "gamecom\n" + checkedPath(bios) + "\n" + (game == null ? "" : checkedPath(game))
+                + "\n" + (second == null ? "" : checkedPath(second)) + "\n";
+    }
+
     @Override protected void more(GameMenuDialog menu) {
         super.more(menu);
         menu.action("Cartridge slot 2",0,() -> {
@@ -76,12 +87,18 @@ public final class GameComActivity extends GameKingGameActivity {
     @Override protected boolean usesStylus() { return true; }
     @Override protected boolean directTouchFirst() { return true; }
     @Override protected void stylus(float x,float y,boolean down) {
-        GameKingCore.pen(down ? (Math.min(159,Math.max(0,(int)y)) / 16 << 4) | (Math.min(199,Math.max(0,(int)x)) / 16) : -1);
+        int cell = down ? (Math.min(159, Math.max(0, (int)y)) / 16 << 4)
+                | (Math.min(199, Math.max(0, (int)x)) / 16) : -1;
+        if (portableCore()) PocketCore.pen(cell);
+        else GameKingCore.pen(cell);
     }
     @Override protected boolean frame(int[] pixels) {
         if (!super.frame(pixels)) return false;
         frames++;
         return true;
     }
-    @Override protected boolean artworkReady() { return systemCard ? frames > 650 : GameKingCore.displaySlot() == 1; }
+    @Override protected boolean artworkReady() {
+        if (systemCard) return frames > 650;
+        return (portableCore() ? PocketCore.displaySlot() : GameKingCore.displaySlot()) == 1;
+    }
 }

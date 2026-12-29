@@ -1,0 +1,22 @@
+AbyssME native Samsung bada OSP profile
+The host and service implementations are GPL-3.0-only.
+
+This engine uses the ELF types, symbol lookup and name normalization from
+mariotaku/bada-hle under GPLv3. The original ELF reader is replaced with a
+bounded ARM32 loader. The OSP lifecycle and interface layout are adapted
+from observations of applications and the upstream OSP service definitions.
+https://github.com/mariotaku/bada-hle/tree/0b3fafa406720012b81c64bae13695d4356607c1
+Modified by AbyssME on 26 December 2026.
+
+Dynarmic 6.6.2 from EKA2L1 is used under 0BSD for ARM guest execution.
+https://github.com/EKA2L1/dynarmic/tree/2375a96d2848401986ff65c3e5c37aeca80253f5
+The matching ext-boost headers are at 717900f94b5e9acbc69377cdeee9d7f952ff725c.
+The licenses for Dynarmic, fmt, mcl, oaknut, robin-map and Boost follow.
+
+The Samsung Wave S8500 sticker is a resized cutout of Samsung s8500.JPG
+by Thomashangman, shared under Creative Commons Attribution-ShareAlike 3.0.
+https://commons.wikimedia.org/wiki/File:Samsung_s8500.JPG
+https://creativecommons.org/licenses/by-sa/3.0/
+The cutout retains that license.
+
+No Samsung SDK, firmware, guest C++ libraries, game or game assets are included.

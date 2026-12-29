@@ -1,0 +1,7 @@
+PicoSystem emulator for AbyssME
+pico-emulator (MIT)
+https://github.com/danish9661/pico-emulator/tree/b83786f856eafee9158300234145747169643dec
+Modified in December 2026 for the PicoSystem hardware and Android frontend.
+The board adapter and frontend use GPL-3.0-only.
+See engines/picosystem/portable for the source patch and build recipe.
+The separate RP2040 guest and its notices are in rp2040/guest-source.zip.

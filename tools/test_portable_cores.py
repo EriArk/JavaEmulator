@@ -1,0 +1,266 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""Packaging checks with small local fixtures. No Android toolchain or guest inputs."""
+from contextlib import ExitStack, redirect_stdout
+from hashlib import sha256
+from io import StringIO
+from pathlib import Path
+import re
+import struct
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+import portable_cores as cores
+import kit
+import runtime
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def elf(core):
+    header = bytearray(64)
+    header[:6] = b'\x7fELF\x02\x01'
+    struct.pack_into('<HH', header, 16, 3, 183)
+    return bytes(header) + core.encode()
+
+
+def report(core):
+    cls, methods = cores.JNI[core]
+    return '\n'.join([
+        '  LOAD 0x00 0x00 0x00 0x00 0x00 R E 0x4000',
+        '  LOAD 0x01 0x01 0x01 0x01 0x01 RW  0x10000',
+        f'  (SONAME) Library soname: [{cores.library(core)}]',
+        '  (NEEDED) Shared library: [libc.so]',
+        '  1: 0 0 FUNC GLOBAL DEFAULT UND Java_in_another_library',
+        *[f'  2: 1 12 FUNC GLOBAL DEFAULT 11 Java_io_github_eriark_abyssme_{core}_{cls}_{m}'
+          for m in methods.split()]
+    ])
+
+
+class PortablePackaging(unittest.TestCase):
+    def setUp(self):
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        self.tmp = Path(stack.enter_context(TemporaryDirectory()))
+        self.build = self.tmp / 'build'
+        self.archive = self.tmp / 'sources.zip'
+        self.app = self.tmp / 'merged.zip'
+        self.reports = {cores.library(c): report(c) for c in cores.JNI}
+        notices = {c: {name: digest(name.encode()) for name in names}
+                   for c, names in cores.NOTICES.items()}
+        guest = {'rp2040/guest-source.zip': b'sources', 'rp2040/thumby.rom': b'thumby'}
+        stage = self.build / 'rp2040-boot/assets'
+        runtime.write_files(stage, {**guest, 'rp2040/guest.rom': b'pico'})
+        stack.enter_context(redirect_stdout(StringIO()))
+        stack.enter_context(patch.multiple(cores, BUILD=self.build, NOTICES=notices,
+                                           PICOSYSTEM=digest(b'pico')))
+        stack.enter_context(patch.multiple(kit, PICOSYSTEM=digest(b'pico'),
+                                           COMPANIONS={'rp2040-boot': runtime.digest(guest)}))
+        stack.enter_context(patch.object(cores.subprocess, 'check_output',
+                                         side_effect=lambda command, **kw: self.reports[command[-1].name]))
+        for c, names in notices.items():
+            runtime.write_files(self.build / cores.stage_name(c), {
+                f'jniLibs/{cores.ABI}/{cores.library(c)}': elf(c),
+                **{'assets/licenses/' + name: name.encode() for name in names}
+            })
+
+    def merged(self, items):
+        if self.app.exists():
+            self.app.unlink()
+        cores.write_zip(self.app, items)
+
+    def test_inventory_matches_java_methods(self):
+        for core, (cls, expected) in cores.JNI.items():
+            folder = cores.ROOT / 'engines' / core / 'host'
+            path, = folder.rglob(cls + '.java')
+            actual = set(re.findall(r'\bnative\s+\w+\s+(\w+)\(', path.read_text()))
+            if core == 'mre':
+                # The legacy MIDI bank is not used in portable mode.
+                actual.remove('assets')
+                activity = path.with_name('MreGameActivity.java').read_text()
+                self.assertIn('if (!BuildConfig.PORTABLE) MreCore.assets(', activity)
+                # The shared C frontend also exports button(). This host
+                # dispatches phone keys and stylus events through key/pen.
+                shared = (cores.ROOT / 'engines/handheld/native/frontend.h').read_text()
+                self.assertIn('JNI_METHOD(button)', shared)
+                actual.add('button')
+            self.assertEqual(actual, set(expected.split()), core)
+
+    def test_gamecom_uses_main_activity_for_external_files(self):
+        android = '{http://schemas.android.com/apk/res/android}'
+        for profile in ('portable', 'main'):
+            manifest = cores.ROOT / 'engines/gameking/bridge/src' / profile / 'AndroidManifest.xml'
+            activities = ElementTree.parse(manifest).findall('application/activity')
+            console, = [a for a in activities if a.get(android + 'name').endswith('.GameComActivity')]
+            self.assertEqual('false', console.get(android + 'exported'))
+            self.assertEqual(':gamecom', console.get(android + 'process'))
+            launcher, = [a for a in activities if a.get(android + 'name').endswith('.MainActivity')]
+            for ext in ('.tgc', '.TGC'):
+                filters = [f for f in launcher.findall('intent-filter') if any(
+                    d.get(android + 'pathSuffix') == ext and d.get(android + 'pathPattern') == '.*' + ext
+                    for d in f.findall('data'))]
+                self.assertEqual(len(filters), 2, (profile, ext))
+                self.assertEqual({any(d.get(android + 'mimeType') for d in f.findall('data'))
+                                  for f in filters}, {False, True})
+
+    def tiger_resources(self):
+        return {'res/drawable/sticker_tigerlcd.xml': b'\x03\x00\x08\x00compiled-xml-test',
+                'res/drawable-nodpi-v4/sticker_gamecom.webp':
+                    (cores.ROOT / 'design-concepts/platform-stickers/gamecom.webp').read_bytes(),
+                'res/drawable-nodpi-v4/sticker_rzone.webp':
+                    (cores.ROOT / 'design-concepts/platform-stickers/rzone.webp').read_bytes()}
+
+    def samd_resources(self):
+        return {f'res/drawable-nodpi-v4/sticker_{c}.webp':
+                (cores.ROOT / f'design-concepts/platform-stickers/{c}.webp').read_bytes()
+                for c in cores.SAMD}
+
+    def test_samd_isolation(self):
+        self.assertEqual(cores.sources(cores.SAMD), {})
+        with self.assertRaisesRegex(ValueError, 'extra source'):
+            cores.sources(cores.SAMD, archive={'portable/gamebuinometa/gm0.c': b'unreviewed'})
+        files = cores.staged(cores.SAMD, 'test-readelf')
+        package = {**files, **self.samd_resources()}
+        self.merged(package)
+        cores.check_apk(self.app, files, False)
+        for board in cores.SAMD:
+            loader = next((cores.ROOT / f'engines/{board}/host').glob('*Core.java')).read_text()
+            self.assertIn(f'BuildConfig.PORTABLE ? "abyss{board}_portable" : "abyss{board}"', loader)
+            for extra in (f'lib/arm64-v8a/libabyss{board}.so', f'assets/licenses/{board}.txt'):
+                self.merged({**package, extra: b'private'})
+                with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, 'private component'):
+                    cores.check_apk(self.app, files, False)
+        for name in (*self.samd_resources(), 'assets/sd.img', 'assets/flash.bin',
+                     'assets/gm0.zip', 'assets/game.bin'):
+            self.merged({**package, name: b'unreviewed'})
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'SAMD21|device artwork'):
+                cores.check_apk(self.app, files, False)
+
+    def test_tiger_assets_exclude_cabinet_photo_and_player_files(self):
+        files = cores.staged(['gameking'], 'test-readelf')
+        art = 'assets/licenses/gameking-art.txt'
+        credit = (cores.ROOT / 'engines/gameking/bridge/src/portable' / art).read_bytes()
+        resources = self.tiger_resources()
+        for name in (*resources, 'res/drawable-nodpi-v4/sticker_tigerlcd.webp', 'assets/rztoshden.zip',
+                     'assets/TBATMANA.svg', 'assets/N81.program', 'assets/12_02.melody',
+                     'res/drawable/sticker_gamecom.webp', 'assets/GameCom.zip', 'assets/bios/INTERNAL.BIN',
+                     'assets/external.bin', 'assets/TEST.tgc', 'assets/gamecom.sram',
+                     'assets/slot.pocketstate', 'assets/slot.gamekingstate'):
+            self.merged({**files, art: credit, **resources, name: b'unreviewed'})
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'Tiger|R-Zone'):
+                cores.check_apk(self.app, files, False)
+
+    def test_release_and_private_art_credits(self):
+        files = cores.staged(cores.JNI, 'test-readelf')
+        art = 'assets/licenses/gameking-art.txt'
+        for profile in ('main', 'portable'):
+            credit = (cores.ROOT / 'engines/gameking/bridge/src' / profile / art).read_bytes()
+            self.merged({**files, art: credit, **self.tiger_resources(), **self.samd_resources()})
+            cores.check_apk(self.app, files, True)
+            if profile == 'main':
+                with self.assertRaisesRegex(ValueError, 'gameking-art'):
+                    cores.check_apk(self.app, files, False)
+            else:
+                cores.check_apk(self.app, files, False)
+        self.merged(files)
+        with self.assertRaisesRegex(ValueError, 'gameking-art'):
+            cores.check_apk(self.app, files, True)
+
+    def test_elf_checks_architecture_layout_links_and_exports(self):
+        path = self.build / 'gp32-portable/jniLibs' / cores.ABI / cores.library('gp32')
+        for bad in (b'empty', elf('gp32').replace(b'\xb7\0', b'\x3e\0'), b'\0' * 64):
+            path.write_bytes(bad)
+            with self.assertRaisesRegex(ValueError, 'AArch64'):
+                cores.staged(['gp32'], 'test-readelf')
+        path.write_bytes(elf('gp32'))
+        for before, after, diagnostic in [
+                ('0x4000', '0x1000', 'alignment'), ('0x10000', '0x5000', 'alignment'),
+                ('libc.so', 'libunicorn.so', 'linked'), ('libc.so', 'libc++_shared.so', 'linked'),
+                ('gp32_portable.so', 'gp32.so', 'SONAME'), ('LOAD ', 'NOTE ', 'alignment'),
+                ('Gp32Core_stop', 'Gp32Core_unknown', 'JNI'), ('GLOBAL', 'LOCAL', 'JNI'),
+                ('FUNC', 'OBJECT', 'JNI'), ('DEFAULT 11', 'DEFAULT UND', 'JNI')]:
+            with self.subTest(after=after), self.assertRaisesRegex(ValueError, diagnostic):
+                self.reports[path.name] = report('gp32').replace(before, after)
+                cores.staged(['gp32'], 'test-readelf')
+
+    def test_only_the_reviewed_microvision_list_is_staged(self):
+        files = cores.staged(['gameking'], 'test-readelf')
+        name = 'assets/microvision/catalog.xml'
+        self.assertEqual(digest(files[name]), cores.MICROVISION_LIST)
+        art = 'assets/licenses/gameking-art.txt'
+        credit = (cores.ROOT / 'engines/gameking/bridge/src/portable' / art).read_bytes()
+        for item in (name, 'assets/microvision/cart.mv'):
+            self.merged({**files, art: credit, **self.tiger_resources(), item: b'unreviewed'})
+            with self.subTest(item=item), self.assertRaisesRegex(ValueError, 'microvision'):
+                cores.check_apk(self.app, files, False)
+
+    def test_no_stale_stages_or_guest_files(self):
+        for core, name in [('gp32', 'jniLibs/x86/libabyssgp32_portable.so'),
+                           ('mre', 'assets/licenses/mre-portable.txt'),
+                           ('bada', 'assets/bada/runtime.zip')]:
+            runtime.write_files(self.build / cores.stage_name(core), {name: b'wrong'})
+            with self.subTest(core=core), self.assertRaises(ValueError):
+                cores.staged([core], 'test-readelf')
+        for name in ('guest.rom', 'thumby.rom', 'guest-source.zip'):
+            file = self.build / 'rp2040-boot/assets/rp2040' / name
+            good = file.read_bytes()
+            file.unlink()
+            with self.subTest(guest=name), self.assertRaises(ValueError):
+                cores.staged(['picosystem'], 'test-readelf')
+            file.write_bytes(good)
+
+    def test_package_exclusions_and_mixed_mode(self):
+        files = cores.staged(['bada', 'gp32'], 'test-readelf')
+        self.merged({name: data for name, data in files.items() if name != kit.GPL})
+        with self.assertRaisesRegex(ValueError, 'GPL-3.0.txt'):
+            cores.check_apk(self.app, files, False)
+        for name in ('assets/licenses/GP32-miniz.txt', 'assets/bada/runtime.zip',
+                     'lib/arm64-v8a/libunicorn.so', 'lib/arm64-v8a/libgkmame.so'):
+            self.merged({**files, name: b'private'})
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'private component'):
+                cores.check_apk(self.app, files, False)
+            cores.check_apk(self.app, files, True)
+        for name in (*files, 'lib/arm64-v8a/libabyssmre_portable.so',
+                     'lib/x86/libabyssgp32_portable.so', 'assets/licenses/GP32-PORTABLE.txt'):
+            self.merged({**files, name: b'wrong'})
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                cores.check_apk(self.app, files, True)
+
+    def test_unifont_travels_with_the_license(self):
+        with patch.object(cores.mre, 'FILES', {'font': digest(b'font')}), patch.object(cores.sky, 'FILES', {}):
+            folder = self.build / 'mre-portable/sources'
+            runtime.write_files(folder, {'font': b'font'})
+            files = cores.sources(['mre'])
+            notice = 'portable/mre/mre-unifont.txt'
+            self.assertIn(b'SIL OPEN FONT LICENSE', files.pop(notice))
+            with self.assertRaisesRegex(ValueError, 'mre-unifont'):
+                cores.sources(['mre'], archive=files)
+
+    def test_source_archive_identity_selection_and_no_overwrite(self):
+        source = {'src/arm7.h': b'test header', 'LICENSE': b'terms'}
+        runtime.write_files(self.build / 'gp32-portable/sources', source)
+        selected = ['gp32']
+        with patch.object(cores.sky, 'FILES', {k: digest(v) for k, v in source.items()}):
+            cores.export(selected, self.archive, None)
+            entries = cores.verify_zip(selected, self.archive)
+            self.assertEqual(len(entries), 2)
+            copy = self.tmp / 'copy.zip'
+            cores.export(selected, copy, None)
+            self.assertEqual(self.archive.read_bytes(), copy.read_bytes())
+            with self.assertRaises(FileExistsError):
+                cores.export(selected, self.archive, None)
+            for name in ('portable/gp32/src/arm7.h', 'portable/gp32/extra', 'guest.bin',
+                         'portable/bada/shim.so', 'portable/GP32/LICENSE', 'portable'):
+                self.merged({**entries, name: b'wrong'})
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    cores.verify_zip(selected, self.app)
+            with ZipFile(self.archive) as archive:
+                self.assertEqual(set(archive.namelist()), set(entries))
+
+
+if __name__ == '__main__':
+    unittest.main()

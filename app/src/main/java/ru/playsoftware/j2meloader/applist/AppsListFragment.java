@@ -128,7 +128,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	private boolean changingPlatform;
 	private boolean bothNgageGenerations;
 	private boolean databaseLoaded;
-	private boolean externalLoaded = !BuildConfig.CASIO_PROBE && !BuildConfig.TINYARCADE_PROBE && !BuildConfig.GAMEBUINOMETA_PROBE && !BuildConfig.BB10_PROBE && !BuildConfig.SYMBIAN_EXPERIMENT && !BuildConfig.WIPI_PROBE && !BuildConfig.DINGOO_PROBE && !BuildConfig.PIECE_PROBE && !BuildConfig.GP32_PROBE && !BuildConfig.SUPERVISION_PROBE && !BuildConfig.MEGADUCK_PROBE && !BuildConfig.CYBIKO_PROBE && !BuildConfig.FLASH_PROBE && !BuildConfig.GAMATE_PROBE && !BuildConfig.GAMEKING_PROBE && !BuildConfig.PALM_PROBE && !BuildConfig.MRE_PROBE && !BuildConfig.WEBOS_PROBE && !BuildConfig.B2G_PROBE && !BuildConfig.PORTFOLIO_PROBE && !BuildConfig.ESPBOY_PROBE && !BuildConfig.TIZEN_PROBE && !BuildConfig.MAKECODE_PROBE && !BuildConfig.THUMBY_PROBE && !BuildConfig.POCKETPC_PROBE;
+	private boolean externalLoaded = !LibraryNavigation.hasExternalLibrary();
 	private boolean restoreLocation = true;
 	private String restoredSelection;
 	private boolean searchExpanded;
@@ -820,7 +820,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
             case 3: return R.string.platform_files_symbian;
             case 4: return R.string.platform_files_ngage;
             case 8: return R.string.platform_files_piece;
-            case 9: return R.string.platform_files_gp32;
+            case 9: return BuildConfig.GP32_PORTABLE ? R.string.platform_files_gp32_portable : R.string.platform_files_gp32;
             case 12: return R.string.platform_files_cybiko;
             case 14: return R.string.platform_files_gamate;
             case 15: return R.string.platform_files_gameking;
@@ -2134,7 +2134,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	private void reloadExternalLibrary() {
 		if (!isAdded() || binding == null) return;
-		if (!BuildConfig.CASIO_PROBE && !BuildConfig.TINYARCADE_PROBE && !BuildConfig.GAMEBUINOMETA_PROBE && !BuildConfig.BB10_PROBE && !BuildConfig.SYMBIAN_EXPERIMENT && !BuildConfig.WIPI_PROBE && !BuildConfig.DINGOO_PROBE && !BuildConfig.PIECE_PROBE && !BuildConfig.GP32_PROBE && !BuildConfig.SUPERVISION_PROBE && !BuildConfig.MEGADUCK_PROBE && !BuildConfig.CYBIKO_PROBE && !BuildConfig.FLASH_PROBE && !BuildConfig.GAMATE_PROBE && !BuildConfig.GAMEKING_PROBE && !BuildConfig.PALM_PROBE && !BuildConfig.MRE_PROBE && !BuildConfig.WEBOS_PROBE && !BuildConfig.B2G_PROBE && !BuildConfig.PORTFOLIO_PROBE && !BuildConfig.ESPBOY_PROBE && !BuildConfig.TIZEN_PROBE && !BuildConfig.MAKECODE_PROBE && !BuildConfig.THUMBY_PROBE && !BuildConfig.POCKETPC_PROBE) return;
+		if (!LibraryNavigation.hasExternalLibrary()) return;
 		Context context = requireContext().getApplicationContext();
 		android.app.Activity activity = requireActivity();
 		int generation = ++externalGeneration;
@@ -2214,7 +2214,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
 	private void onDbUpdated(List<AppItem> items) {
 		databaseLoaded = true;
-		databaseItems = items;
+		databaseItems = LibraryQuery.availableDatabaseItems(items);
 		publishLibrary();
 		if (appUri != null) {
 			ru.playsoftware.j2meloader.catalog.AdditionalGames.install(requireContext(), getParentFragmentManager(), appUri, true, true);
@@ -2286,7 +2286,9 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 : platform == 70 ? getString(R.string.library_snowfish_import_hint)
                 : platform == 69 ? getString(R.string.library_picosystem_import_hint)
                 : platform == 68 ? getString(R.string.library_hiptop_import_hint)
-                : platform == 67 ? getString(R.string.library_bada_import_hint)
+                : platform == 67 ? getString(!BuildConfig.BADA_OSP ? R.string.library_bada_import_hint
+                        : BuildConfig.BADA_MARMALADE ? R.string.library_bada_combined_hint
+                        : R.string.library_bada_osp_hint)
                 : platform == 66 ? getString(R.string.library_wp7_import_hint)
                 : platform == 65 ? getString(R.string.library_sailfish_import_hint)
                 : platform == 64 ? getString(R.string.library_meego_import_hint)
@@ -2310,7 +2312,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 : platform == 43 ? getString(R.string.library_gamecom_import_hint)
 				: platform == 42 ? getString(R.string.library_rzone_import_hint)
 				: platform == 41 ? getString(R.string.library_tiger_import_hint)
-				: platform == 40 ? getString(BuildConfig.GAMEKING_PROBE ? R.string.library_gamewatch_ball_import_hint : R.string.library_gamewatch_import_hint)
+				: platform == 40 ? getString(BuildConfig.MAME_HANDHELDS_PROBE ? R.string.library_gamewatch_ball_import_hint : R.string.library_gamewatch_import_hint)
 				: platform == 39 ? getString(R.string.library_tama_import_hint)
 				: platform == 38 ? getString(R.string.library_brick_import_hint)
 				: platform == 37 ? getString(R.string.library_microvision_import_hint)
@@ -2328,7 +2330,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				: platform == 18 ? getString(R.string.library_webos_import_hint)
 				: platform == 17 ? getString(R.string.library_mre_import_hint)
 				: platform == 16 ? getString(R.string.library_palm_import_hint)
-				: platform == 9 ? getString(R.string.library_gp32_import_hint)
+				: platform == 9 ? getString(BuildConfig.GP32_PORTABLE
+						? R.string.library_gp32_portable_hint : R.string.library_gp32_import_hint)
 				: platform == 8 ? getString(R.string.library_piece_import_hint)
 				: platform != 0 ? getString(R.string.library_no_platform_games, LibraryQuery.PLATFORMS[platform])
 				: getString(R.string.library_no_games);

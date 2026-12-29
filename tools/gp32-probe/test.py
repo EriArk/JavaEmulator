@@ -1,0 +1,388 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-only
+"""Exercise the standalone GP32 core without an SDK, retail firmware or cartridges."""
+import argparse
+import ctypes as ct
+from hashlib import sha256
+import os
+from pathlib import Path
+import struct
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from zlib import crc32
+
+ROOT = Path(__file__).resolve().parents[2]
+LIB = ROOT / 'build/gp32-portable/libabyssgp32_portable.so'
+GP_RAM = 0x0c000000
+PAGE = 528
+WIDTH, HEIGHT = 320, 240
+
+
+class Arm:
+    """Small ARM-mode bus program. All code and literals are generated here."""
+    def __init__(self):
+        self.words = [0xea000006, GP_RAM, 0, 0, 0, 0, 0, 0]
+        self.pending = []
+        self.load(8, 0x15600000)  # GPIO
+        self.load(9, GP_RAM + 0x4000)
+        self.load(10, 0x14a00000)  # LCD
+        for offset, value in [(0, 0x379), (16, 1), (20, (GP_RAM + 0x4000) >> 1), (28, 240)]:
+            self.store(offset, value, 10)
+
+    def load(self, register, value):
+        if 0 <= value < 256:
+            self.words.append(0xe3a00000 | register << 12 | value)
+        else:
+            self.pending.append((len(self.words), value))
+            self.words.append(0xe59f0000 | register << 12)
+
+    def store(self, offset, value, base=8):
+        self.load(0, value)
+        self.words.append(0xe5800000 | base << 16 | offset)
+
+    def sample(self, offset, pixel, high=False):
+        self.words.append(0xe5980000 | offset)
+        if high:
+            self.words.append(0xe1a00420)  # mov r0,r0,lsr #8
+        self.words.extend([0xe20000ff, 0xe1a00080, 0xe5890000 | pixel * 4])
+
+    def send(self, mode, byte):
+        self.store(8, 1)
+        self.store(12, byte)
+        for bit in [8, 0, 8]:
+            self.store(48, mode | bit)
+
+    def command(self, byte, *args):
+        self.send(32, byte)
+        for value in args:
+            self.send(16, value)
+
+    def received(self, pixel):
+        self.store(8, 0)
+        self.store(48, 8)
+        self.store(36, 0x40)
+        self.sample(12, pixel)
+        self.store(36, 0x140)
+
+    def finish(self):
+        loop = len(self.words)
+        self.sample(12, 12, True)
+        self.sample(48, 13)
+        self.words.append(0xea000000 | ((loop - len(self.words) - 2) & 0xffffff))
+        for index, value in self.pending:
+            offset = (len(self.words) - index - 2) * 4
+            assert 0 <= offset < 4096
+            self.words[index] |= offset
+            self.words.append(value)
+        self.words[2:5] = [GP_RAM + len(self.words) * 4] * 3
+        return struct.pack('<%dI' % len(self.words), *self.words)
+
+
+def nand_test():
+    arm = Arm()
+    arm.store(36, 0x140)
+    arm.command(0x90, 0)
+    arm.received(0)
+    arm.received(1)
+    arm.command(0, 3, 35, 0)
+    arm.received(2)
+    arm.command(0x80, 3, 35, 0)
+    arm.send(0, 0x5a)
+    arm.command(0x10)
+    arm.command(0x70)
+    arm.received(3)
+    arm.command(0, 3, 35, 0)
+    arm.received(4)
+    arm.command(0x50, 0, 35, 0)
+    arm.received(5)
+    arm.command(0x60, 16, 0)
+    arm.command(0xd0)
+    arm.command(0, 0, 17, 0)
+    arm.received(6)
+    arm.command(0x80, 1, 255, 255)
+    arm.send(0, 1)
+    arm.command(0x10)
+    arm.command(0x70)
+    arm.received(7)
+    return arm.finish()
+
+
+def bind():
+    lib = ct.CDLL(os.environ.get('GP32_LIB', str(LIB)))
+    for name, result, args in [
+        ('gp_open', ct.c_bool, [ct.c_char_p, ct.c_char_p]),
+        ('gp_close', None, []),
+        ('card_flush', ct.c_bool, []),
+        ('gp_frame', None, [ct.c_uint, ct.c_void_p, ct.c_void_p]),
+        ('retro_serialize_size', ct.c_size_t, []),
+        ('retro_serialize', ct.c_bool, [ct.c_void_p, ct.c_size_t]),
+        ('retro_unserialize', ct.c_bool, [ct.c_void_p, ct.c_size_t]),
+    ]:
+        func = getattr(lib, name)
+        func.restype = result
+        func.argtypes = args
+    return lib
+
+
+lib = bind()
+pixels = (ct.c_uint32 * (WIDTH * HEIGHT))()
+stereo = (ct.c_int16 * 1470)()
+
+
+def sample(i):
+    value = pixels[(HEIGHT - 1 - i * 2) * WIDTH]
+    return ((value >> 6) & 224) | ((value >> 3) & 31)
+
+
+def checkpoint():
+    size = lib.retro_serialize_size()
+    state = ct.create_string_buffer(size)
+    if not size or not lib.retro_serialize(state, size):
+        raise AssertionError('save failed')
+    return state.raw
+
+
+def restore(data):
+    return lib.retro_unserialize(data, len(data))
+
+
+class TestMachine(unittest.TestCase):
+    def setUp(self):
+        self.directory = TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.addCleanup(lib.gp_close)
+        root = Path(self.directory.name)
+        self.saves = root / 'data/game'
+        self.saves.mkdir(parents=True)
+        (root / 'system').mkdir()
+        self.fw = root / 'system/gp32166m.bin'
+        self.gxb = root / 'input.gxb'
+        self.gxb.write_bytes(Arm().finish())
+        self.image = root / 'original.smc'
+        self.older = self.saves / 'card.smc'
+        self.newer = self.saves / 'card.portable.smc'
+
+    def start(self, path):
+        return lib.gp_open(bytes(path), bytes(self.saves))
+
+    def test_direct_inputs(self):
+        for ext in ['.gxb', '.fxe']:
+            game = self.gxb.with_suffix(ext)
+            game.write_bytes(Arm().finish())
+            self.assertTrue(self.start(game))
+            for index, key in enumerate([6, 5, 7, 4, 10, 0, 8, 11]):
+                lib.gp_frame(1 << key, pixels, stereo)
+                self.assertEqual(255 ^ (1 << index), sample(12))
+            for key, mask in [(0, 192), (8, 128), (4, 64), (12, 0)]:
+                lib.gp_frame(key, pixels, stereo)
+                self.assertEqual(mask | 12, sample(13))
+            lib.gp_close()
+
+    def test_state_checks_before_commit(self):
+        self.assertTrue(self.start(self.gxb))
+        lib.gp_frame(0, pixels, stereo)
+        before = checkpoint()
+        self.assertTrue(restore(before))
+        lib.gp_frame(8, pixels, stereo)
+        now = checkpoint()
+        self.assertNotEqual(before, now)
+        for offset in [0, 4, 8, 12, 16, 20, 24, 28, len(before) - 1]:
+            broken = bytearray(before)
+            broken[offset] ^= 1
+            self.assertFalse(restore(bytes(broken)))
+        self.assertFalse(restore(before[:-1]))
+        self.assertFalse(restore(before + b'!'))
+        invalid = bytearray(before)
+        struct.pack_into('<I', invalid, 32 + 16 * 4, 0)
+        struct.pack_into('<I', invalid, 28, crc32(invalid[32:]))
+        self.assertFalse(restore(bytes(invalid)))
+        self.assertEqual(checkpoint(), now)
+        lib.gp_close()
+        self.gxb.write_bytes(self.gxb.read_bytes() + b'X')
+        self.assertTrue(self.start(self.gxb))
+        self.assertFalse(restore(now))
+
+    def test_card_gpio_persistence(self):
+        self.fw.write_bytes(nand_test())
+        self.image.write_bytes(b'\xff' * (8192 * PAGE))
+        old = bytearray(self.image.read_bytes())
+        old[35 * PAGE + 3] = 0x3f
+        old[35 * PAGE + 512] = 0x43
+        old[17 * PAGE] = old[32 * PAGE] = 0
+        self.older.write_bytes(old)
+        self.assertTrue(self.start(self.image))
+        lib.gp_frame(0, pixels, stereo)
+        self.assertEqual([0xec, 0xe3, 0x3f, 0xc0, 0x1a, 0x43, 0xff, 0xc1],
+                         [sample(i) for i in range(8)])
+        self.assertEqual(0, sample(13) & 4)
+        tmp = self.saves / 'card.portable.smc.tmp'
+        tmp.mkdir()
+        self.assertFalse(lib.card_flush())
+        self.assertFalse(self.newer.exists())
+        tmp.rmdir()
+        state = checkpoint()  # retries and flushes the card
+        lib.gp_close()
+        self.assertEqual(old, self.older.read_bytes())
+        self.assertEqual(b'\xff' * (8192 * PAGE), self.image.read_bytes())
+        old[35 * PAGE + 3] = 0x1a
+        old[17 * PAGE] = 255
+        self.assertEqual(old, self.newer.read_bytes())
+        self.assertTrue(self.start(self.image))
+        lib.gp_frame(0, pixels, stereo)
+        self.assertEqual(0x1a, sample(2))
+        self.assertTrue(restore(state))
+        lib.gp_close()
+        old[40 * PAGE] ^= 1
+        self.newer.write_bytes(old)
+        self.assertTrue(self.start(self.image))
+        self.assertFalse(restore(state))
+        lib.gp_close()
+        self.newer.write_bytes(b'truncated')
+        self.assertFalse(self.start(self.image))
+        self.assertEqual(b'truncated', self.newer.read_bytes())
+
+    def test_card_column_selection(self):
+        arm = Arm()
+        arm.store(36, 0x140)
+        # The upper half selector is consumed by one column address.
+        arm.command(1, 3, 35, 0)
+        arm.received(0)
+        arm.command(0x80, 3, 35, 0)
+        arm.send(0, 0x42)
+        arm.command(0x10)
+        arm.command(1)
+        arm.command(0x80, 4, 35, 0)
+        arm.send(0, 0x24)
+        arm.command(0x10)
+        # Spare selection persists across program and status commands.
+        arm.command(0x50)
+        for row in (36, 37):
+            arm.command(0x80, 2, row, 0)
+            arm.send(0, row)
+            if row == 37:
+                # Poll Start before confirming the pending spare byte.
+                arm.words.extend([0xe5980030, 0xe3100040, 0x1afffffc])
+            arm.command(0x10)
+            arm.command(0x70)
+            arm.received(row - 35)
+        arm.command(0)
+        arm.command(0x80, 2, 38, 0)
+        arm.send(0, 38)
+        arm.command(0x10)
+        firmware = arm.finish()
+        self.fw.write_bytes(firmware)
+        expected = bytearray(1024) + b'\xff' * (8192 * PAGE)
+        expected[:3] = b'\xec\xe3\x01'
+        expected[1024 + 35 * PAGE + 259] = 0xa7
+        self.image.write_bytes(expected)
+        self.assertTrue(self.start(self.image))
+        lib.gp_frame(0, pixels, stereo)
+        pending = checkpoint()
+        lib.gp_close()
+        self.assertEqual(0xff, self.newer.read_bytes()[1024 + 37 * PAGE + 514])
+        self.fw.write_bytes(firmware + b'X')
+        self.assertTrue(self.start(self.image))
+        self.assertFalse(restore(pending))
+        lib.gp_close()
+        self.fw.write_bytes(firmware)
+        self.assertTrue(self.start(self.image))
+        self.assertTrue(restore(pending))
+        lib.gp_frame(8, pixels, stereo)
+        self.assertEqual([0xa7, 0xc0, 0xc0], [sample(i) for i in range(3)])
+        self.assertFalse(restore(pending))  # Also guard newer, unflushed writes.
+        self.assertTrue(lib.card_flush())
+        lib.gp_close()
+        expected[1024 + 35 * PAGE + 3] = 0x42
+        expected[1024 + 35 * PAGE + 260] = 0x24
+        for row in (36, 37):
+            expected[1024 + row * PAGE + 514] = row
+        expected[1024 + 38 * PAGE + 2] = 38
+        actual = self.newer.read_bytes()
+        for row in range(35, 39):
+            start = 1024 + row * PAGE
+            self.assertEqual(expected[start:start + PAGE], actual[start:start + PAGE], row)
+        self.assertEqual(expected, actual)
+
+    def test_geometries(self):
+        self.fw.write_bytes(Arm().finish())
+        for i, model in enumerate([0xe3, 0xe6, 0x73, 0x75, 0x76, 0x79]):
+            with self.image.open('wb') as f:
+                f.write(bytes([0xec, model, 1]))
+                f.truncate(1024 + PAGE * (8192 << i))
+            self.assertTrue(self.start(self.image))
+            lib.gp_close()
+            with self.image.open('r+b') as f:
+                f.write(bytes([0xec, 0]))
+            self.assertFalse(self.start(self.image))
+
+    def test_invalid_images(self):
+        self.assertFalse(self.start(self.fw))
+        self.image.write_bytes(b'\0' * (8192 * PAGE))
+        self.assertFalse(self.start(self.image))
+        for suffix in ['.bin', '.smc', '.fxe', '.fpk', '.gxb']:
+            path = self.gxb.with_suffix(suffix)
+            path.write_bytes(b'\0' * 1024)
+            self.assertFalse(self.start(path))
+        for i, value in [(1, GP_RAM - 4), (1, GP_RAM + 0x800000), (2, GP_RAM + 40000),
+                         (3, GP_RAM - 1), (4, GP_RAM + 0x800001)]:
+            data = bytearray(Arm().finish())
+            struct.pack_into('<I', data, i * 4, value)
+            self.gxb.write_bytes(data)
+            self.assertFalse(self.start(self.gxb))
+
+
+def play(path, save, captures):
+    if not lib.gp_open(bytes(path), bytes(save)):
+        raise AssertionError('cannot open GP32 fixture')
+    slot = save / 'test.slot'
+    cold = slot.exists()
+    if cold and not restore(slot.read_bytes()):
+        raise AssertionError('cannot restore GP32 fixture')
+    video, sound, changes, last = 0, 0, 0, 0
+    for i in range(720 if cold else 0, 1160):
+        if i == 720 and not cold:
+            slot.write_bytes(checkpoint())
+        key = 8 if 465 < i < 490 else 16 if 715 < i < 731 else 64 if 790 <= i < 870 else 0
+        lib.gp_frame(key, pixels, stereo)
+        if i in [39, 359, 519, 719, 959, 1159] and not cold and captures:
+            (captures / f'{i}.xrgb').write_bytes(bytes(pixels))
+        if i >= 720:
+            video = crc32(pixels, video)
+            sound = crc32(stereo, sound)
+            for v in stereo:
+                changes += v != last
+                last = v
+    if changes < 1000 or sum(bool(v) for v in pixels) < 2000:
+        raise AssertionError('inactive GP32 display or audio')
+    print(f'{video:08x} {sound:08x} {changes} {sha256(checkpoint()).hexdigest()}')
+    lib.gp_close()
+
+
+def run_external(path, captures):
+    if captures:
+        captures = captures / path.stem
+        captures.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory() as save:
+        cmd = [sys.executable, __file__, '--play', path, save]
+        if captures:
+            cmd.extend(['--captures', captures])
+        first, second = [subprocess.check_output(cmd, text=True).strip() for _ in range(2)]
+        if first != second:
+            raise AssertionError(f'cold resume differs for {path.name}\n{first}\n{second}')
+        print(path.name, 'cold resume matched', first, flush=True)
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--external', type=Path, nargs='+')
+    ap.add_argument('--captures', type=Path)
+    ap.add_argument('--play', type=Path, nargs=2)
+    args = ap.parse_args()
+    if args.play:
+        play(*args.play, args.captures)
+    else:
+        unittest.main(argv=[sys.argv[0]], verbosity=2, exit=False).result.wasSuccessful() or sys.exit(1)
+        for file in args.external or []:
+            run_external(file, args.captures)

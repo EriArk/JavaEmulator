@@ -1,0 +1,19 @@
+<!-- Original AbyssME launcher artwork. SPDX-License-Identifier: GPL-3.0-only -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp" android:height="106dp" android:viewportWidth="180" android:viewportHeight="106">
+    <path android:fillColor="#FFF9EB" android:pathData="M21,4Q90,-2 159,4Q175,5 177,21L179,79Q180,98 163,102L141,105L122,100H58L39,105L17,102Q0,98 1,79L3,21Q5,5 21,4Z"/>
+    <path android:fillColor="#181627" android:pathData="M21,7Q90,1 159,7Q172,8 174,21L176,79Q177,95 162,99L141,102L122,97H58L39,102L18,99Q3,95 4,79L6,21Q8,8 21,7Z"/>
+    <path android:fillColor="#665C91" android:pathData="M22,9Q90,3 158,9Q171,10 172,23L174,76Q175,90 161,93L141,96L122,91H58L39,96L19,93Q5,90 6,76L8,23Q9,10 22,9Z"/>
+    <path android:fillColor="#3F3863" android:pathData="M20,15Q90,9 160,15Q170,16 172,30L174,76Q175,90 161,93L141,96L122,91H58L39,96L19,93Q5,90 6,76L8,30Q10,16 20,15Z"/>
+    <path android:fillColor="#24213D" android:pathData="M19,19L40,15L46,83L22,87Q11,87 11,75L12,29Q12,20 19,19ZM161,19L140,15L134,83L158,87Q169,87 169,75L168,29Q168,20 161,19Z"/>
+    <path android:fillColor="#100F1C" android:pathData="M42,13H138V84H42Z"/>
+    <path android:fillColor="#82947B" android:pathData="M47,17H133V80H47Z"/>
+    <path android:fillColor="#C2D2AE" android:pathData="M49,20H133V80H49Z"/>
+    <path android:fillColor="#ABBFA1" android:pathData="M49,59L66,43L75,50L89,34L117,54L133,44V80H49Z"/>
+    <path android:fillColor="#596B5E" android:pathData="M49,68H58V57H65V68H73V60H84V68H97V52H103V47H108V52H114V68H120V59H126V68H133V73H49ZM55,25H63V29H55ZM66,25H74V29H66ZM77,25H85V29H77Z"/>
+    <path android:fillColor="#F2DEA0" android:pathData="M20,33L27,26L34,33ZM20,71H34L27,78ZM145,32H161V35H145ZM145,39H161V42H145ZM145,46H161V49H145Z"/>
+    <path android:fillColor="#A13D37" android:pathData="M17,38H37V52H17ZM17,54H37V68H17ZM142,65A11,11 0,1 0,164 65A11,11 0,1 0,142 65Z"/>
+    <path android:fillColor="#FF9252" android:pathData="M17,36H37V48H17ZM17,52H37V64H17ZM142,62A11,11 0,1 0,164 62A11,11 0,1 0,142 62Z"/>
+    <path android:fillColor="#FFCF89" android:pathData="M19,37H35V40H19ZM19,53H35V56H19ZM145,61Q146,53 154,54Q148,57 145,61Z"/>
+    <path android:fillColor="#D3C7E8" android:pathData="M57,86H70V90H57ZM75,86H88V90H75ZM92,86H105V90H92ZM110,86H123V90H110Z"/>
+</vector>

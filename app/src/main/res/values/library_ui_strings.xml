@@ -30,6 +30,8 @@
     <string name="library_megaduck_import_hint">Add a Mega Duck cartridge (.bin, .md1, .md2 or .duck), or a ZIP containing a game. No BIOS is required.</string>
     <string name="library_cybiko_import_hint">Choose a Cybiko .app or a ZIP containing one application.</string>
     <string name="library_gp32_import_hint">Add an FXE game, FPK package or SmartMedia card (.smc). Add your GP32 BIOS (.bin) for firmware boot. ZIP archives are supported.</string>
+    <string name="library_gp32_portable_hint">Add a standalone GXB game, a GP32 BIOS (.bin) or a raw SmartMedia image (.smc). Single-image ZIPs are supported.</string>
+    <string name="platform_files_gp32_portable">Import your GP32 BIOS (.bin) to boot a SmartMedia image. GXB homebrew can start directly.</string>
     <string name="library_piece_import_hint">Add the system updater (.exe), kernel (all.bin) or a base .pfi image first, then a .pex game or a game ZIP with a .pfs file list.</string>
     <string name="library_no_platform_games">No %1$s games</string>
     <string name="library_no_games">No games yet</string>

@@ -18,7 +18,11 @@ import java.util.zip.ZipFile;
 public final class BadaPackage {
     /** Null for native OSP. A non-null root locates the playable Marmalade package. */
     public final String marmaladeRoot;
-    private BadaPackage(String marmaladeRoot) { this.marmaladeRoot = marmaladeRoot; }
+    public final String nativeExecutable;
+    private BadaPackage(String marmaladeRoot, String nativeExecutable) {
+        this.marmaladeRoot = marmaladeRoot;
+        this.nativeExecutable = nativeExecutable;
+    }
 
     /** Match manifests and payloads under one package prefix, even inside a wrapper directory. */
     public static BadaPackage inspect(ZipFile zip) throws IOException {
@@ -36,7 +40,7 @@ public final class BadaPackage {
                 for (int data = absolute.indexOf("/Data/"); data >= 0; data = absolute.indexOf("/Data/", data + 1)) {
                     String prefix = path.substring(0, data);
                     if (zip.getEntry(prefix + "Info/application.xml") != null && zip.getEntry(prefix + "Info/manifest.xml") != null)
-                        return new BadaPackage(prefix);
+                        return new BadaPackage(prefix, null);
                 }
             } else {
                 int slash = lower.lastIndexOf('/');
@@ -51,7 +55,7 @@ public final class BadaPackage {
         for (ZipEntry exe : executables) {
             String path = exe.getName().toLowerCase(Locale.ROOT);
             String root = path.substring(0, path.lastIndexOf('/') + 1 - "bin/".length());
-            if (nativeRoots.contains(root) && armExecutable(zip, exe)) return new BadaPackage(null);
+            if (nativeRoots.contains(root) && armExecutable(zip, exe)) return new BadaPackage(null, exe.getName());
         }
         return null;
     }
@@ -83,7 +87,7 @@ public final class BadaPackage {
     }
 
     public static void unpack(File source, File output) throws IOException {
-        System.loadLibrary("abyssbadarar");
+        if (!hasRarDecoder()) throw new IOException("Use a ZIP or OAP package with this bada build.");
         convertRar(source.getPath(), output.getPath());
     }
     static boolean containsCod(Context context, Uri uri) throws IOException {
@@ -113,7 +117,7 @@ public final class BadaPackage {
         }
     }
     static boolean recognizesRar(Context context, Uri uri) throws IOException {
-        System.loadLibrary("abyssbadarar");
+        if (!hasRarDecoder()) return false;
         if ("file".equals(uri.getScheme())) return hasBadaManifest(uri.getPath());
         File tmp = File.createTempFile("bada-", ".rar", context.getCacheDir());
         try (InputStream in = context.getContentResolver().openInputStream(uri)) {

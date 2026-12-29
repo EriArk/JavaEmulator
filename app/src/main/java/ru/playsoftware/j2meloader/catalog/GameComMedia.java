@@ -44,7 +44,32 @@ public final class GameComMedia {
         return true;
     }
 
-    public static boolean recognizes(File file) throws IOException {
+    // Inspect the central directory first. In a streaming ZIP the size of a
+    // deflated member may still be unknown when getNextEntry returns it.
+    static boolean recognizes(ZipFile zip) throws IOException {
+        for (Enumeration<? extends ZipEntry> entries = zip.entries(); entries.hasMoreElements();) {
+            ZipEntry e = entries.nextElement();
+            if (e.isDirectory()) continue;
+            String name = basename(e.getName()).toLowerCase(Locale.ROOT);
+            if (firmware(name, e.getSize()) != null || name.endsWith(".tgc")) return true;
+            if (name.endsWith(".bin") && cartridgeSize(e.getSize())) {
+                try (InputStream in = zip.getInputStream(e)) {
+                    if (cartridge(in, e.getSize())) return true;
+                }
+            } else if (name.endsWith(".zip")) {
+                try (ZipInputStream nested = new ZipInputStream(zip.getInputStream(e))) {
+                    if (probe(nested, false)) return true;
+                } catch (ZipException | EOFException | IllegalArgumentException invalid) {
+                    // A nested file belonging to another platform need not be a readable ZIP.
+                }
+            }
+        }
+        return false;
+    }
+
+    // Some collections have complete games but a truncated trailing metadata
+    // member and no central directory. The installer checks each member's CRC.
+    static boolean recognizesPartial(File file) throws IOException {
         try (ZipInputStream z = new ZipInputStream(new BufferedInputStream(new FileInputStream(file)))) {
             return probe(z, true);
         } catch (ZipException | EOFException | IllegalArgumentException invalid) {
@@ -53,15 +78,34 @@ public final class GameComMedia {
     }
 
     private static boolean probe(ZipInputStream z, boolean outer) throws IOException {
+        int metadataLeft = 65536;
         for (ZipEntry e; (e = z.getNextEntry()) != null;) {
             if (e.isDirectory()) continue;
             String name = basename(e.getName()).toLowerCase(Locale.ROOT);
-            if (firmware(name,e.getSize()) != null || name.endsWith(".tgc")) return true;
-            if (name.endsWith(".bin") && cartridge(z,e.getSize())) return true;
+            if (name.endsWith(".tgc")) return true;
+            if (firmware(name, -1) != null) {
+                long length = e.getSize();
+                if (length < 0) length = boundedSize(z, 262144);
+                return length >= 0 && firmware(name, length) != null;
+            }
+            if (name.endsWith(".bin")) return cartridge(z,e.getSize());
             if (outer && name.endsWith(".zip")) return probe(new ZipInputStream(z),false);
-            if (!name.endsWith(".xml") || e.getSize() < 0 || e.getSize() > 65536) break;
+            int size = boundedSize(z, metadataLeft);
+            if (size < 0) break;
+            metadataLeft -= size;
         }
         return false;
+    }
+
+    private static int boundedSize(InputStream stream, int limit) throws IOException {
+        int size = 0;
+        byte[] buffer = new byte[4096];
+        while (size <= limit) {
+            int n = stream.read(buffer, 0, Math.min(buffer.length, limit - size + 1));
+            if (n < 0) return size;
+            size += n;
+        }
+        return -1;
     }
 
     public static String basename(String path) {

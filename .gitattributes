@@ -1,6 +1,37 @@
 *.h linguist-language=C
 *.inl linguist-language=C
 
+# Keep reviewed worker and runtime inputs identical across checkout hosts.
+/LICENSE text eol=lf
+/app/src/main/assets/licenses/GPL-3.0.txt text eol=lf
+/app/src/main/assets/boards/common/* text eol=lf
+/engines/webgames/assets/webgames/session.js text eol=lf
+/engines/boards/*.sources text eol=lf
+/engines/boards/support/*.sources text eol=lf
+/engines/boards/*.patch text eol=lf
+/engines/espboy/assets/** text eol=lf
+/engines/thumby/rp2040.sources text eol=lf
+/engines/thumby/bridge/src/main/assets/** text eol=lf
+/engines/thumby/color/assets/** text eol=lf
+/engines/thumby/color/native/*.patch text eol=lf
+/engines/thumby/color/native/mixer.inc text eol=lf
+/engines/thumby/firmware/guest.patch text eol=lf
+/engines/picosystem/portable/*.patch text eol=lf
+/engines/picosystem/portable/NOTICE.txt text eol=lf
+/engines/gameking/portable/*.txt text eol=lf
+/engines/gameking/bridge/src/main/assets/licenses/gameking-art.txt text eol=lf
+/engines/gameking/bridge/src/main/assets/microvision/catalog.xml text eol=lf
+/engines/gameking/portable/inputs.sha256 text eol=lf
+/engines/gameking/bridge/src/portable/assets/licenses/gameking-art.txt text eol=lf
+/engines/rp2040-boot/README.md text eol=lf
+/engines/rp2040-boot/build.sh text eol=lf
+/engines/rp2040-boot/*.S text eol=lf
+/engines/gp32/portable/NOTICE.txt text eol=lf
+/engines/bada/osp/NOTICE.txt text eol=lf
+/engines/mre/portable/NOTICE.txt text eol=lf
+/engines/mre/bridge/src/main/assets/licenses/*.txt text eol=lf
+/engines/gp32/bridge/src/main/assets/licenses/GP32-device-art.txt text eol=lf
+
 # These diffs carry CRLF context from the pinned BREW sources.
 /engines/brew/patches/*.patch -text whitespace=cr-at-eol
 
@@ -18,17 +49,25 @@ test-games/sudoku-j2me/*.zip -text
 /design-concepts/platform-stickers -export-ignore
 /design-concepts/platform-stickers/* export-ignore
 /design-concepts/platform-stickers/arduboy.webp -export-ignore
+/design-concepts/platform-stickers/bada.webp -export-ignore
 /design-concepts/platform-stickers/cybiko.webp -export-ignore
 /design-concepts/platform-stickers/dingoo.webp -export-ignore
 /design-concepts/platform-stickers/espboy.webp -export-ignore
 /design-concepts/platform-stickers/firefox.webp -export-ignore
 /design-concepts/platform-stickers/flash.webp -export-ignore
+/design-concepts/platform-stickers/epoch.webp -export-ignore
 /design-concepts/platform-stickers/gamate.webp -export-ignore
+/design-concepts/platform-stickers/gameking.webp -export-ignore
+/design-concepts/platform-stickers/microvision.webp -export-ignore
+/design-concepts/game-genre-taxonomy.json -export-ignore text eol=lf
+/design-concepts/platform-stickers/hartung.webp -export-ignore
 /design-concepts/platform-stickers/gamebuino.webp -export-ignore
 /design-concepts/platform-stickers/gemei.webp -export-ignore
+/design-concepts/platform-stickers/gp32.webp -export-ignore
 /design-concepts/platform-stickers/iphone.webp -export-ignore
 /design-concepts/platform-stickers/kaios.webp -export-ignore
 /design-concepts/platform-stickers/megaduck.webp -export-ignore
+/design-concepts/platform-stickers/mre.webp -export-ignore
 /design-concepts/platform-stickers/palm.webp -export-ignore
 /design-concepts/platform-stickers/piece.webp -export-ignore
 /design-concepts/platform-stickers/pokitto.webp -export-ignore

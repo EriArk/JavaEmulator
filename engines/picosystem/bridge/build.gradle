@@ -1,19 +1,47 @@
 plugins { id 'com.android.library' }
+def core = providers.gradleProperty('picosystemCore').getOrElse('derp')
+if (!(core in ['derp', 'portable'])) throw new GradleException('Use picosystemCore=derp or portable')
+def portable = core == 'portable'
+def staging = rootProject.file(portable ? 'build/picosystem-portable' : 'build/picosystem')
+def library = portable ? 'abysspicosystem_portable' : 'abysspicosystem'
 android {
     namespace 'io.github.eriark.abyssme.picosystem.bridge'
     compileSdk 34
-    defaultConfig { minSdk 29 }
-    sourceSets.main.jniLibs.srcDir rootProject.file('build/picosystem/jniLibs')
-}
-if (!rootProject.file('build/picosystem/jniLibs/arm64-v8a/libabysspicosystem.so').isFile())
-    throw new GradleException('Build the pinned PicoSystem frontend first (engines/picosystem/README.md)')
-
-def stickers = tasks.register('preparePicoSystemStickers', Sync) {
-    from(rootProject.file('design-concepts/platform-stickers')) {
-        include 'picosystem.webp'
-        rename { name -> "sticker_" + name }
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        minSdk 29
+        buildConfigField 'String', 'CORE_LIBRARY', '"' + library + '"'
     }
-    into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+    sourceSets.main.jniLibs.srcDir new File(staging, 'jniLibs')
+    if (portable) sourceSets.main.assets.srcDir new File(staging, 'assets')
 }
-android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
-tasks.named('preBuild').configure { dependsOn stickers }
+tasks.named('preBuild').configure {
+    doFirst {
+        def binaries = fileTree(new File(staging, 'jniLibs')).files
+        def expected = new File(staging, "jniLibs/arm64-v8a/lib${library}.so")
+        if (binaries != ([expected] as Set) || !expected.length())
+            throw new GradleException("Stage only the ${core} PicoSystem frontend (engines/picosystem/README.md)")
+        if (portable) {
+            def license = new File(staging, 'assets/licenses/picosystem-pico-emulator.txt')
+            def notice = new File(staging, 'assets/licenses/picosystem.txt')
+            if (fileTree(new File(staging, 'assets')).files != ([license, notice] as Set) ||
+                    license.bytes.digest('SHA-256') != '84a438709d54092b97528e5ec7062a7d8a2cfca84e5a165a6821df8301c0a7a3' ||
+                    notice.text != rootProject.file('engines/picosystem/portable/NOTICE.txt').text)
+                throw new GradleException('Missing or unexpected PicoSystem runtime assets')
+        }
+    }
+}
+
+if (portable) {
+    android.sourceSets.main.res.srcDir rootProject.file('engines/picosystem/portable/res')
+} else {
+    def stickers = tasks.register('preparePicoSystemStickers', Sync) {
+        from(rootProject.file('design-concepts/platform-stickers')) {
+            include 'picosystem.webp'
+            rename { name -> "sticker_" + name }
+        }
+        into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
+    }
+    android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
+    tasks.named('preBuild').configure { dependsOn stickers }
+}

@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// A library can compile with empty generated asset directories. Check the
+// actual platforms selected by settings.gradle, including single-engine probes.
+def platforms = providers.gradleProperty('platformRelease').orNull == 'true'
+def boards = []
+if (findProject(':espboy-probe') != null) boards.add('esp')
+if (platforms || providers.gradleProperty('thumbyColorProbe').orNull == 'true') boards.add('pico')
+def original = findProject(':thumby-probe') != null
+if (!boards && !original) return
+
+def python = providers.gradleProperty('museumPython').getOrElse(
+        System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3')
+def runtime = rootProject.file('engines/boards/runtime.py')
+def thumby = rootProject.file('engines/thumby/prepare.py')
+def kit = rootProject.file('engines/boards/kit.py')
+def check = tasks.register('verifyBoardRuntimes') {
+    doLast {
+        if (platforms) {
+            project.exec { commandLine python, '-B', kit, 'verify' }
+            return
+        }
+        if (boards) project.exec {
+            commandLine python, '-B', runtime, 'verify'
+            boards.each { board -> args '--board', board }
+        }
+        if (original) project.exec {
+            commandLine python, '-B', thumby, '--verify', rootProject.file('build/thumby/assets')
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn check }
+
+if (platforms) {
+    tasks.named('verifyProductionApks').configure {
+        doLast {
+            def dir = layout.buildDirectory.dir('outputs/apk/fdroid/release').get().asFile
+            def metadata = new groovy.json.JsonSlurper().parse(new File(dir, 'output-metadata.json'))
+            metadata.elements.each { element ->
+                def apk = new File(dir, element.outputFile)
+                project.exec { commandLine python, '-B', kit, 'verify', '--apk', apk }
+            }
+        }
+    }
+}

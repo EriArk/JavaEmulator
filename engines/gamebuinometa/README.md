@@ -4,6 +4,13 @@ The private ARM64 module runs SAMD21 games on the 160 × 128 colour display. Sel
 
 AbyssME creates a writable FAT card on first launch. The SD image and guest flash changes live in the game's data directory and travel with a library backup. Reimporting the same package keeps its data. ZIP editions use the archive digest so resource revisions can coexist. The in-game menu provides graphics, frame rate, artwork, touch controls and physical profiles. The device layout includes the D-pad, A, B, Menu and Home. Start and Select initially map to Menu and Home.
 
+## Standalone debug option
+
+The [SAMD21 adapter](../samd21/README.md) uses the same importer and save directory.
+Select `-PgamebuinometaProbe=true -PgamebuinometaCore=portable` for its isolated stage.
+The [Linux checks](../../docs/checks/2026-12-29-samd21-portable.md) cover this option.
+The following instructions describe the original private backend.
+
 ## Private build
 
 Use r043v's [gm0](https://github.com/r043v/gm0/tree/152ebe5c5021450c2b20f771b493312c68d03adc) at the pinned revision. Set `ANDROID_NDK_HOME` to NDK 28.2 and `SDL_HEADERS` to an SDL2 include directory. Run the following in the checkout:

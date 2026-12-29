@@ -1,12 +1,18 @@
 plugins { id 'com.android.library' }
+def core = providers.gradleProperty('gp32Core').getOrElse('gp32emu')
+if (!(core in ['gp32emu', 'portable'])) throw new GradleException('Use gp32Core=gp32emu or portable')
+def portable = core == 'portable'
+def staging = rootProject.file(portable ? 'build/gp32-portable' : 'build/gp32')
 android {
     namespace 'io.github.eriark.abyssme.gp32.bridge'
     compileSdk 34
     defaultConfig { minSdk 29 }
-    sourceSets.main.jniLibs.srcDir rootProject.file('build/gp32/jniLibs')
+    sourceSets.main.jniLibs.srcDir new File(staging, 'jniLibs')
+    if (portable) {
+        sourceSets.main.manifest.srcFile 'src/portable/AndroidManifest.xml'
+        sourceSets.main.assets.setSrcDirs([new File(staging, 'assets')])
+    }
 }
-if (!rootProject.file('build/gp32/jniLibs/arm64-v8a/libabyssgp32.so').isFile())
-    throw new GradleException('Build the pinned Gp32 frontend first (engines/gp32/README.md)')
 
 def stickers = tasks.register('prepareGp32Stickers', Sync) {
     from(rootProject.file('design-concepts/platform-stickers')) {
@@ -16,4 +22,20 @@ def stickers = tasks.register('prepareGp32Stickers', Sync) {
     into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
 }
 android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
-tasks.named('preBuild').configure { dependsOn stickers }
+tasks.named('preBuild').configure {
+    dependsOn stickers
+    doFirst {
+        def name = portable ? 'libabyssgp32_portable.so' : 'libabyssgp32.so'
+        def expected = new File(staging, "jniLibs/arm64-v8a/$name")
+        if (fileTree(new File(staging, 'jniLibs')).files != ([expected] as Set) || !expected.length())
+            throw new GradleException("Stage only the $core GP32 frontend (engines/gp32/README.md)")
+        if (portable) {
+            def notice = new File(staging, 'assets/licenses/gp32-portable.txt')
+            if (fileTree(new File(staging, 'assets')).files != ([notice] as Set) ||
+                    notice.bytes.digest('SHA-256') != '50ef078d23360c04ce73b758537a8dcc85db7ad54ab3745482de9d9a11203cde' ||
+                    rootProject.file('design-concepts/platform-stickers/gp32.webp').bytes.digest('SHA-256') !=
+                            '455c01c1935fc968a268b1425effe01077fe0c54fc4c911f3c34087bacb471aa')
+                throw new GradleException('Missing or unexpected portable GP32 notices or artwork')
+        }
+    }
+}

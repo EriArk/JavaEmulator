@@ -1,0 +1,11 @@
+Original Thumby
+TinyCircuits editor and Thumby API
+https://github.com/TinyCircuits/TinyCircuits-Thumby-Code-Editor/tree/5b3710cc100a5e9aefeb627bb5b4e166abebc879
+The API, three bitmap fonts and the modified MicroPython SSD1306 driver
+come from CoreThumbyFiles. See thumby-editor.txt for the GPL and
+thumby-firmware.txt for the MicroPython MIT notice.
+
+RP2040js, TinyCircuits fork of Uri Shaked's emulator
+See thumby-rp2040js.txt for the MIT license. AbyssME builds the modules
+used by the game host from TypeScript with 2 MiB of emulated flash.
+Modified in December 2026. See engines/thumby/prepare.py.

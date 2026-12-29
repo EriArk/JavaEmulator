@@ -7,7 +7,8 @@ import hashlib
 import shutil
 import subprocess
 
-parser = argparse.ArgumentParser()
+parser = argparse.ArgumentParser(description="Build both guest ROMs with Arm GNU Toolchain 15.3.Rel2 "
+                                  "(GCC 15.3.1). See engines/boards/README.md for the offline build.")
 parser.add_argument("bootrom", type=Path, help="pinned Raspberry Pi checkout with pico_sdk populated")
 parser.add_argument("qfplib", type=Path, help="original extracted Qfplib-M0-full 20240105")
 parser.add_argument("assets", type=Path)
@@ -27,6 +28,8 @@ if hashlib.sha256(math.read_bytes()).hexdigest() != "4495dec08942c7f5ecc003f01f6
 with TemporaryDirectory() as tmp:
     src = Path(tmp) / "src"
     src.mkdir()
+    # README.md is a member of the reviewed guest source ZIP. Keep builder
+    # configuration in engines/boards/README.md so it cannot change this input.
     files = {name: own / name for name in ("build.sh", "guest.S", "math.S", "README.md")}
     files.update({"qfplib-m0-full.s": math, "COPYING": args.qfplib / "LICENCE",
                   "bootrom/LICENSE.TXT": upstream / "LICENSE.TXT",

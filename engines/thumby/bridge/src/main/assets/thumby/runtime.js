@@ -33,10 +33,14 @@ async function install(flash, game) {
     const mkdir = fs.cwrap('make_directory','number',['string']);
     const store = fs.cwrap('store_file','number',['string','number','number']);
     const libs = await (await fetch('/lib.json')).json();
-    const entries = libs.map(n => ['/lib/'+n, '/lib/'+n]);
+    // Keep the RC11 file creation order, sizes and LittleFS block layout.
+    // The editor's two startup logos are unused by the game API.
+    const reserved = new Set(['TClogo.bin', 'thumbyLogo.bin']);
+    const entries = [...libs, ...reserved].sort().map(n =>
+        ['/lib/'+n, reserved.has(n) ? null : '/lib/'+n]);
     game.files.forEach((name,i) => entries.push(['/Games/'+game.title+'/'+name, '/file/'+i]));
     for (const [name, url] of entries) {
-        const data = await bytes(url);
+        const data = url === null ? new Uint8Array(216) : await bytes(url);
         for (let i = name.indexOf('/',1); i >= 0; i = name.indexOf('/',i+1)) {
             const rc = mkdir(name.slice(0,i));
             if (rc !== -17) check(rc,'Create directory');

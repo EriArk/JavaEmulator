@@ -204,6 +204,13 @@ The retained queue supports cancellation and retry of unfinished work without re
 
 ## 7. Touchscreen controls
 
+### Can I set one touch layout for all platforms?
+
+**Local development only.** Open **Settings → Global profiles → Touch controls**.
+Choose a saved profile and select **Use as default for all platforms**. To undo it,
+open **Default for all platforms → Restore previous defaults**. Games keep their
+individual settings. [Creating, importing and adapting layouts](SHARED_PROFILES.md#one-default-layout-for-all-platforms).
+
 ### Can I use my own button layout in another game?
 
 From RC 8, open **Controls → Touch control profiles →

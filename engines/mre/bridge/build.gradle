@@ -1,13 +1,20 @@
 plugins { id 'com.android.library' }
+def core = providers.gradleProperty('mreCore').getOrElse('handyplay')
+if (!(core in ['handyplay', 'portable'])) throw new GradleException('Use mreCore=handyplay or portable')
+def portable = core == 'portable'
+def staging = rootProject.file(portable ? 'build/mre-portable' : 'build/mre')
 android {
     namespace 'io.github.eriark.abyssme.mre.bridge'
     compileSdk 34
-    defaultConfig { minSdk 29 }
-    sourceSets.main.assets.srcDir rootProject.file('build/mre/assets')
-    sourceSets.main.jniLibs.srcDir rootProject.file('build/mre/jniLibs')
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        minSdk 29
+        buildConfigField 'boolean', 'PORTABLE', portable.toString()
+    }
+    if (portable) sourceSets.main.assets.setSrcDirs([new File(staging, 'assets')])
+    else sourceSets.main.assets.srcDir new File(staging, 'assets')
+    sourceSets.main.jniLibs.srcDir new File(staging, 'jniLibs')
 }
-if (!rootProject.file('build/mre/jniLibs/arm64-v8a/libabyssmre.so').isFile())
-    throw new GradleException('Build the pinned Mre frontend first (engines/mre/README.md)')
 
 def stickers = tasks.register('prepareMreStickers', Sync) {
     from(rootProject.file('design-concepts/platform-stickers')) {
@@ -17,10 +24,26 @@ def stickers = tasks.register('prepareMreStickers', Sync) {
     into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
 }
 android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
-tasks.named('preBuild').configure { dependsOn stickers }
+tasks.named('preBuild').configure {
+    dependsOn stickers
+    doFirst {
+        def names = portable ? ['libabyssmre_portable.so'] : ['libabyssmre.so', 'libunicorn.so']
+        def expected = names.collect { new File(staging, "jniLibs/arm64-v8a/$it") } as Set
+        if (fileTree(new File(staging, 'jniLibs')).files != expected || expected.any { !it.length() })
+            throw new GradleException("Stage only the $core MRE frontend (engines/mre/README.md)")
+        if (portable) {
+            def notice = new File(staging, 'assets/licenses/mre-portable.txt')
+            if (fileTree(new File(staging, 'assets')).files != ([notice] as Set) ||
+                    notice.bytes.digest('SHA-256') != 'dd59bf99b10684fbc258c88afce03eeaa7acc694768f9490be9d3171cbceec34' ||
+                    rootProject.file('design-concepts/platform-stickers/mre.webp').bytes.digest('SHA-256') !=
+                            'dc34262122bafdc1fa471b5c8239632405d64b65497325282256653c46ef9bc3')
+                throw new GradleException('Missing or unexpected standalone MRE notices or artwork')
+        }
+    }
+}
 
 // The combined ARM64 build already contains this bank and its notice.
-if (findProject(':symbian-core') == null && findProject(':wipi-probe') == null) {
+if (!portable && findProject(':symbian-core') == null && findProject(':wipi-probe') == null) {
     def bank = tasks.register('copyProbeMidiBank', Sync) {
         from(rootProject.file('engines/symbian/core/src/main/assets')) {
             include 'resources/generaluser-gs.sf2', 'licenses/GeneralUser-GS.txt'

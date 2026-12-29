@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package io.github.eriark.abyssme.bada;
 
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.EditText;
+import io.github.eriark.abyssme.bada.bridge.BuildConfig;
 import java.io.*;
 import java.nio.*;
 import java.nio.charset.StandardCharsets;
@@ -13,13 +16,15 @@ import io.github.eriark.abyssme.storage.StoragePaths;
 import ru.playsoftware.j2meloader.config.Config;
 import ru.playsoftware.j2meloader.handheld.HandheldActivity;
 import ru.playsoftware.j2meloader.input.ControllerInput;
+import ru.playsoftware.j2meloader.input.GameMenuDialog;
 import ru.playsoftware.j2meloader.storage.StorageActivity;
 
-public final class BadaActivity extends HandheldActivity {
+public class BadaActivity extends HandheldActivity {
     private int width, height, penX, penY;
     private boolean touching, paused = true;
     private volatile boolean closed, done;
     private volatile String failure;
+    private OspPlayer osp;
     private Process process;
     private int speed = 100;
     private OutputStream commands;
@@ -34,8 +39,16 @@ public final class BadaActivity extends HandheldActivity {
             String id = getIntent().getStringExtra("installed");
             File directory = new BadaLibrary().directory(this, id);
             Properties p = BadaLibrary.details(directory);
+            if (OspArchive.nativeGame(p)) {
+                if (!BuildConfig.HAS_OSP) throw new IOException("This game needs the native bada OSP player.");
+                if (!(this instanceof OspActivity)) throw new IOException("Reopen the native game from the library.");
+                osp = new OspPlayer();
+            } else if (!BuildConfig.HAS_MARMALADE) {
+                throw new IOException("This game needs the bada Marmalade player.");
+            }
             width = Integer.parseInt(p.getProperty("width", "480"));
             height = Integer.parseInt(p.getProperty("height", "800"));
+            if (osp != null) { width = OspArchive.WIDTH; height = OspArchive.HEIGHT; }
             if (width <= 0 || height <= 0 || (long)width * height > 4096L * 4096) throw new IOException("Invalid game surface size");
             File saves = new File(StoragePaths.library(this), "bada/data/" + id);
             Files.createDirectories(saves.toPath());
@@ -49,6 +62,13 @@ public final class BadaActivity extends HandheldActivity {
         File temp = null;
         Process guest = null;
         try {
+            if (osp != null) {
+                temp = BadaRuntime.newSession(this, true);
+                File program = OspArchive.stage(game, temp);
+                osp.play(program, new File(temp, "Res"), saves);
+                done = true;
+                return;
+            }
             File root = BadaRuntime.prepare(this);
             temp = BadaRuntime.newSession(this);
             synchronized (this) {
@@ -77,7 +97,7 @@ public final class BadaActivity extends HandheldActivity {
             } catch (EOFException end) { /* Exit status distinguishes normal completion from failure. */ }
             if (!closed && guest.waitFor() != 0) throw new IOException(lastError == null ? "bada game stopped" : lastError);
             done = true;
-        } catch (IOException | InterruptedException | RuntimeException e) {
+        } catch (IOException | InterruptedException | RuntimeException | LinkageError e) {
             if (!closed) {
                 failure = e.toString();
                 Log.e("AbyssBada", "Game stopped", e);
@@ -104,18 +124,36 @@ public final class BadaActivity extends HandheldActivity {
         } catch (IOException e) { if (!closed) Log.w("AbyssBada", "Player closed its input", e); }
     }
     @Override protected synchronized boolean frame(int[] pixels) {
+        if (osp != null) return osp.read(pixels);
         if (latest == null) return false;
         latest.get(pixels);
         latest = null;
         return true;
     }
-    @Override protected synchronized long presentedFrames() { return serial; }
+    @Override protected synchronized long presentedFrames() { return osp == null ? serial : osp.presented(); }
+    @Override protected void more(GameMenuDialog menu) {
+        if (osp == null || !osp.canType()) return;
+        menu.action("Type text", android.R.drawable.ic_menu_edit, () -> {
+            EditText input = new EditText(this);
+            input.setSingleLine(true);
+            input.setHint("English letters and numbers");
+            input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(32)});
+            new AlertDialog.Builder(this).setTitle("Type in game").setView(input)
+                    .setPositiveButton("Send", (dialog, which) -> {
+                        osp.text(input.getText().toString());
+                        menu.dismiss();
+                    })
+                    .setNegativeButton(android.R.string.cancel, null).show();
+        });
+    }
     @Override protected boolean directTouchFirst() { return true; }
     @Override protected boolean usesStylus() { return true; }
     @Override protected synchronized void stylus(float x, float y, boolean down) {
         if (!touching && !down) return;
         if (down) { penX = (int)x; penY = (int)y; }
-        command((down ? touching ? "move" : "down" : "up") + " " + penX + " " + penY);
+        if (osp != null) osp.touch(down, touching,
+                Math.max(0, Math.min(width - 1, penX)), Math.max(0, Math.min(height - 1, penY)));
+        else command((down ? touching ? "move" : "down" : "up") + " " + penX + " " + penY);
         touching = down;
     }
     @Override protected ControllerInput.Sink keys() { return new ControllerInput.Sink() {
@@ -129,9 +167,11 @@ public final class BadaActivity extends HandheldActivity {
     }; }
     @Override protected synchronized void pauseCore(boolean value) {
         paused = value;
+        if (osp != null) osp.pause(value);
         command(value ? "pause" : "resume");
     }
     @Override protected synchronized void stopCore() {
+        if (osp != null) osp.close();
         command("quit");
         closed = true;
         Process guest = process;
@@ -142,6 +182,7 @@ public final class BadaActivity extends HandheldActivity {
     }
     @Override protected synchronized void setSpeed(int percent) {
         speed = percent;
+        if (osp != null) osp.speed(percent);
         command("speed " + percent);
     }
     @Override protected int width() { return width; }

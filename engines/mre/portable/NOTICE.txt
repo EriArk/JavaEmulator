@@ -1,0 +1,12 @@
+AbyssME standalone MediaTek MRE profile
+The VXP loader, API implementations, Android adapter and build scripts are
+under GPL-3.0-only. No MRE SDK, third-party emulator framework, sound bank,
+firmware, application or game is bundled with this engine.
+
+The ARM interpreter is src/arm7.h from SkyEmu, used under the MIT license.
+https://github.com/skylersaleh/SkyEmu/tree/c40cef7797143a37ae57dc771cd32899e02191f9
+The MPEG Layer III decoder is minimp3.h, dedicated under CC0 1.0.
+https://github.com/lieff/minimp3/tree/142823796ab8efa55e1bf11406028f3be77ecceb
+
+The MIT license, CC0 dedication, hardware image credit and GNU Unifont
+notice with the SIL Open Font License follow.

@@ -13,12 +13,33 @@ For a comparison run, use `--no-frame-sampled-touch` on the game's line in its s
 Use an external checkout of [touchHLE v0.3.0](https://github.com/touchHLE/touchHLE/releases/tag/v0.3.0) at `8eb3418b3343bc1e3d1a330b55cb1d708a015721` with its recursive submodules. Use the Android AArch64 ZIP from that release. The patches in this directory target that revision and its pinned SDL and Dynarmic submodules. Keep the checkout, generated assets, game files and native libraries outside source control.
 
 1. Set `frontend` to this directory's absolute path and switch to the touchHLE checkout. Run `git apply "$frontend/arguments.patch" "$frontend/compatibility.patch"`, `git -C vendor/SDL apply "$frontend/sdl-host.patch"`, `git -C vendor/dynarmic apply "$frontend/dynarmic.patch"` and `cp "$frontend/android_host.rs" src/abyss_android.rs`.
-2. Provide Boost headers at `vendor/boost/boost` as described in upstream's build instructions. Extract `lib/arm64-v8a/libSDL2.so` from the official APK into `android-sdl/libSDL2.so` in the checkout.
+2. Provide Boost headers at `vendor/boost/boost` as described in upstream's build instructions. By default, extract `lib/arm64-v8a/libSDL2.so` from the official APK into `android-sdl/libSDL2.so` in the checkout. For the optional source build, follow [the SDL instructions below](#optional-16-kib-sdl2-build) for steps 2–4.
 3. Set `ANDROID_NDK_HOME` (tested with 28.2.13676358). Install the Rust target `aarch64-linux-android` and upstream's CMake and native build prerequisites. Run `sh "$frontend/build-core.sh"` from the checkout.
 4. Run `python3 "$frontend/prepare.py" "$PWD" /path/to/official-Android-AArch64.zip /path/to/AbyssME`. This stages the native core, matching SDL Java and binary, guest libraries, fonts, upstream configuration and notices under the project's ignored build directory.
 5. Add `-PiphoneProbe=true` to the combined ARM64 debug build. The combined app supplies the NDK C++ shared runtime.
 
 The SDL host presents a guest surface. The common handheld UI composites its frames, maps touches into the game area and handles overlays, controller mapping and display settings. The D-pad moves a cursor and the Touch action holds/releases a finger. Device acceptance is recorded in the [project check](../../docs/checks/2026-11-21-iphone.md).
+
+### Optional 16 KiB SDL2 build
+
+The staged upstream `libSDL2.so` has three 4 KiB-aligned load segments. To try a replacement on the Linux builder, use the patched checkout and prerequisites above, NDK 28.2.13676358, CMake 3.22.1 and Ninja. Skip the official SDL extraction. Run these commands from the touchHLE root with `ANDROID_NDK_HOME` and `frontend` set.
+
+```sh
+sh "$frontend/build-sdl.sh"
+sh "$frontend/build-core.sh"
+python3 "$frontend/prepare.py" "$PWD" /path/to/official-Android-AArch64.zip /path/to/AbyssME \
+    --sdl-lib "$PWD/android-sdl/libSDL2.so"
+```
+
+The first command builds only the shared SDL2 target for `arm64-v8a` at API 29. It exports the pinned [SDL 2.26.4 commit](https://github.com/libsdl-org/SDL/tree/07d0f51fa292895443f563f0cbde4cb3802d87fa) from `vendor/SDL`. The AbyssME changes in `sdl-host.patch` affect only Java. The native build uses the unmodified Android sources and enables flexible page sizes. Keep the SDL license and Java patch with the corresponding source.
+
+For an offline build from the [pinned source supplement](../../tools/remote-build/platform-archives.sha256), replace the first command with `sh "$frontend/build-sdl.sh" /path/to/AbyssME-0.8.0-beta.1-platform-sources.zip`. This verifies the ZIP digest, extracts only the SDL subtree and supplies an empty RPM template in the temporary copy for CMake. Preparing the full module still requires the checkout and official release resources.
+
+Before replacing `android-sdl/libSDL2.so`, the script checks the ARM64 ELF type, SONAME, every load segment, revision string and JNI exports. With `--sdl-lib`, preparation repeats those checks and verifies the patched Java files and the core's SDL imports using the NDK's `llvm-readelf` or host `readelf`. Without the flag, preparation always stages the official library. Use the same library for linking and staging.
+
+Only host checks with mock builds have run for this option. A server build, final package alignment and runtime checks on 4 KiB and 16 KiB devices remain open. This option leaves platform selection and the existing release inputs unchanged.
+
+### Source and compatibility checks
 
 The staging tool compares the guest libraries, fonts, notices and source manifests in the upstream APK with all 28 entries in the pinned Git directories. For the GNU guest libraries, run `bash engines/iphone/prepare-guest-sources.sh /path/to/release-sources` to produce the Apple source archives and checksums identified by touchHLE. The Android host, modified touchHLE/SDL code and other native dependencies still belong in the corresponding-source package for the final APK.
 
