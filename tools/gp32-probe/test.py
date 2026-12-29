@@ -10,6 +10,7 @@ import struct
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from time import process_time_ns
 import unittest
 from zlib import crc32
 
@@ -180,6 +181,34 @@ class TestMachine(unittest.TestCase):
                 self.assertEqual(mask | 12, sample(13))
             lib.gp_close()
 
+    def test_ram_transfer_widths(self):
+        arm = Arm()
+        arm.load(11, GP_RAM + 0x800000 - 4)
+        arm.store(0, 0x12345678, 11)
+        arm.load(1, 0xdeadbeef)
+        arm.words.extend([
+            0xe1cb10b2,  # strh r1, [r11, #2]
+            0xe5cb1001,  # strb r1, [r11, #1]
+        ])
+        # The last byte and halfword must zero-extend. Adjacent bytes survive.
+        for i, (load, expected) in enumerate([
+                (0xe59b0000, 0xbeefef78),  # ldr r0, [r11]
+                (0xe5db0003, 0xbe),        # ldrb r0, [r11, #3]
+                (0xe1db00b2, 0xbeef),      # ldrh r0, [r11, #2]
+        ]):
+            arm.words.append(load)
+            arm.load(2, expected)
+            arm.words.extend([
+                0xe1500002,                  # cmp r0, r2
+                0x03a00002,                  # moveq r0, #2
+                0x13a00000,                  # movne r0, #0
+                0xe5890000 | (i * 4),        # str r0, [r9, #offset]
+            ])
+        self.gxb.write_bytes(arm.finish())
+        self.assertTrue(self.start(self.gxb))
+        lib.gp_frame(0, pixels, stereo)
+        self.assertEqual([1, 1, 1], [sample(i) for i in range(3)])
+
     def test_state_checks_before_commit(self):
         self.assertTrue(self.start(self.gxb))
         lib.gp_frame(0, pixels, stereo)
@@ -333,30 +362,52 @@ class TestMachine(unittest.TestCase):
             self.assertFalse(self.start(self.gxb))
 
 
-def play(path, save, captures):
+def play(path, save, captures, frames=None):
     if not lib.gp_open(bytes(path), bytes(save)):
         raise AssertionError('cannot open GP32 fixture')
-    slot = save / 'test.slot'
-    cold = slot.exists()
-    if cold and not restore(slot.read_bytes()):
+    if frames:
+        first, stop = frames
+        slot = save / f'frame-{first}.slot'
+        capture_at = {stop - 1}
+    else:
+        slot = save / 'test.slot'
+        first, stop = (720 if slot.exists() else 0), 1160
+        capture_at = set() if first else {39, 359, 519, 719, 959, 1159}
+    if first and not restore(slot.read_bytes()):
         raise AssertionError('cannot restore GP32 fixture')
     video, sound, changes, last = 0, 0, 0, 0
-    for i in range(720 if cold else 0, 1160):
-        if i == 720 and not cold:
+    cpu_ns = 0
+    for i in range(first, stop):
+        if i == 720 and not first and not frames:
             slot.write_bytes(checkpoint())
         key = 8 if 465 < i < 490 else 16 if 715 < i < 731 else 64 if 790 <= i < 870 else 0
+        if frames:
+            start = process_time_ns()
         lib.gp_frame(key, pixels, stereo)
-        if i in [39, 359, 519, 719, 959, 1159] and not cold and captures:
+        if frames:
+            cpu_ns += process_time_ns() - start
+        if captures and i in capture_at:
             (captures / f'{i}.xrgb').write_bytes(bytes(pixels))
-        if i >= 720:
+        if frames or i >= 720:
             video = crc32(pixels, video)
             sound = crc32(stereo, sound)
             for v in stereo:
                 changes += v != last
                 last = v
-    if changes < 1000 or sum(bool(v) for v in pixels) < 2000:
+    if not frames and (changes < 1000 or sum(bool(v) for v in pixels) < 2000):
         raise AssertionError('inactive GP32 display or audio')
-    print(f'{video:08x} {sound:08x} {changes} {sha256(checkpoint()).hexdigest()}')
+    state = checkpoint()
+    if frames:
+        # Replaying a window with another build must leave the reference intact.
+        target = save / f'frame-{stop}.slot'
+        if target.exists():
+            if target.read_bytes() != state:
+                raise AssertionError(f'different state before frame {stop}')
+        else:
+            with target.open('xb') as out:
+                out.write(state)
+        print(f'frames {first}..{stop - 1} CPU {cpu_ns / (stop - first) / 1e6:.4f} ms/frame')
+    print(f'{video:08x} {sound:08x} {changes} {sha256(state).hexdigest()}')
     lib.gp_close()
 
 
@@ -379,9 +430,13 @@ if __name__ == '__main__':
     ap.add_argument('--external', type=Path, nargs='+')
     ap.add_argument('--captures', type=Path)
     ap.add_argument('--play', type=Path, nargs=2)
+    ap.add_argument('--frames', type=int, nargs=2, metavar=('FIRST', 'STOP'),
+                    help='With --play, time [FIRST, STOP) and keep boundary states in the probe directory')
     args = ap.parse_args()
+    if args.frames and (not args.play or not 0 <= args.frames[0] < args.frames[1] <= 1160):
+        ap.error('--frames requires --play and 0 <= FIRST < STOP <= 1160')
     if args.play:
-        play(*args.play, args.captures)
+        play(*args.play, args.captures, args.frames)
     else:
         unittest.main(argv=[sys.argv[0]], verbosity=2, exit=False).result.wasSuccessful() or sys.exit(1)
         for file in args.external or []:

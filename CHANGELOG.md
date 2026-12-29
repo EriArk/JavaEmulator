@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Standalone GP32 memory access
+
+- Reduced CPU work in GP32 RAM reads and writes without changing the guest clock or save format. [Gtris on Linux](docs/checks/2026-12-30-gp32-compatibility.md) matched the previous frames and audio. The existing black screen after Select is still under investigation.
+
 ## 2026-12-30 — Standalone MRE file search, graphics and playback
 
 - Improved file discovery, short WAV and MP3 playback, string operations and RGB565 drawing in the [standalone MRE player](docs/checks/2026-12-30-mre-compatibility.md). Checked an older checkpoint, graphics and audio continuation on a host. No games or SDKs added.

@@ -11,10 +11,20 @@ static uint32_t read_bus(uint32_t address, unsigned bytes);
 static void write_bus(uint32_t address, uint32_t value, unsigned bytes);
 static bool servicing_dma;
 
+// Use constant sizes so instruction fetches and data transfers inline even
+// with checked libc copies. A narrow read may end at the last byte of RAM.
 static uint32_t memory(const uint8_t *p, unsigned bytes) {
-    uint32_t value = 0;
-    memcpy(&value, p, bytes);
-    return value;
+    if (bytes == 4) {
+        uint32_t word;
+        memcpy(&word, p, sizeof(word));
+        return word;
+    }
+    if (bytes == 2) {
+        uint16_t half;
+        memcpy(&half, p, sizeof(half));
+        return half;
+    }
+    return *p;
 }
 
 static uint32_t cpu_hz(void) {
@@ -139,7 +149,10 @@ static uint32_t read_bus(uint32_t address, unsigned bytes) {
 static void write_bus(uint32_t address, uint32_t value, unsigned bytes) {
     uint32_t a = address & ~(bytes - 1);
     if (a - GP_RAM < GP_RAM_SIZE) {
-        memcpy(gp.ram + (a - GP_RAM), &value, bytes);
+        uint8_t *dst = gp.ram + (a - GP_RAM);
+        if (bytes == 4) memcpy(dst, &value, 4);
+        else if (bytes == 2) memcpy(dst, &value, 2);
+        else *dst = value;
         return;
     }
     unsigned bit = (a & 3) * 8;
