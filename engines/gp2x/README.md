@@ -22,9 +22,13 @@ python3 -B tools/gp2x-probe/check.py build/gp2x-portable/host/libabyssgp2x_porta
 ```
 
 The portable player stores files in `gph.files` and a manual checkpoint in
-`slot.gphstate`. A previous virtual SD card stays with its original build.
-A card with `sd.qcow2` stops before import into this runtime. Keep the
-original card, game and backup together.
+`slot.gphstate`. A supported `sd.qcow2` can supply in-game files once.
+The player keeps the original card intact and records its digest in
+`gph.legacy`. Keep those files together when backing up. Later card
+changes or conflicting saves stop the launch. A QEMU checkpoint still
+requires the original engine. See the [transfer limits and recovery
+procedure](../../docs/checks/2026-12-30-gamepark-saves.md) for unsupported
+cards and journal recovery on a separate copy.
 
 ## Original GP2X F100 private host
 

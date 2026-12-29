@@ -99,8 +99,65 @@ final class HandheldBackup {
                 }
             }
         }
-        merge(new File(root, data()), new File(destination, data()), cancelled);
+        File saves = new File(root, data()), local = new File(destination, data());
+        if (engine.equals("gp2x") || engine.equals("wiz") || engine.equals("caanoo")) {
+            restoreGamePark(saves, local, cancelled);
+        } else {
+            merge(saves, local, cancelled);
+        }
         restoreCard(new File(root, card()), new File(destination, card()), cancelled);
+    }
+
+    private static final List<String> GAMEPARK_SAVES = Arrays.asList(
+            "sd.qcow2", "sd.new", "gph.files", "slot.gphstate", "gph.legacy");
+
+    // The import receipt binds an SD image to a particular history of standalone saves.
+    // Filling missing files from another history can make a working installation refuse to open.
+    private static void restoreGamePark(File source, File target, AtomicBoolean cancelled) throws IOException {
+        if (!source.exists()) return;
+        if (!source.isDirectory() || !target.getCanonicalFile().equals(target))
+            throw new IOException("Invalid GamePark save directory");
+        if (cancelled.get() || Thread.currentThread().isInterrupted()) throw new CancellationException();
+        File sd = new File(source, "sd.qcow2"), receipt = new File(source, "gph.legacy");
+        File progress = new File(source, "gph.files"), slot = new File(source, "slot.gphstate");
+        for (String name : GAMEPARK_SAVES) {
+            File file = new File(source, name);
+            if (Files.isSymbolicLink(file.toPath()) || file.exists() && !file.isFile())
+                throw new IOException("Invalid GamePark save in backup");
+        }
+        if (new File(source, "sd.new").exists()
+                || receipt.exists() != (sd.exists() && (progress.exists() || slot.exists()))
+                || receipt.exists() && (!progress.exists() || receipt.length() != 32
+                || !SourceIdentity.hex(Files.readAllBytes(receipt.toPath())).equals(SourceIdentity.sha256(sd))))
+            throw new IOException("Incomplete or mismatched GamePark card and saves in backup");
+        if (!target.exists()) {
+            restoreCard(source, target, cancelled);
+            return;
+        }
+        File[] files = source.listFiles();
+        if (files == null || !target.isDirectory()) throw new IOException("Cannot read GamePark saves");
+        boolean add = false;
+        for (File file : files) {
+            if (GAMEPARK_SAVES.contains(file.getName()) && !new File(target, file.getName()).exists())
+                add = true;
+        }
+        if (add) {
+            for (String name : GAMEPARK_SAVES) {
+                if (cancelled.get() || Thread.currentThread().isInterrupted()) throw new CancellationException();
+                File current = new File(target, name), incoming = new File(source, name);
+                if (Files.isSymbolicLink(current.toPath())) throw new IOException("Linked GamePark save");
+                if (!current.exists()) continue;
+                if (!incoming.isFile() || !current.isFile() || current.length() != incoming.length()
+                        || !SourceIdentity.sha256(current).equals(SourceIdentity.sha256(incoming))) {
+                    add = false;
+                    break;
+                }
+            }
+        }
+        for (File file : files) {
+            if (add || !GAMEPARK_SAVES.contains(file.getName()))
+                merge(file, new File(target, file.getName()), cancelled);
+        }
     }
 
     private static void restoreCard(File source, File target, AtomicBoolean cancelled) throws IOException {

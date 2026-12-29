@@ -44,5 +44,5 @@ JAVA
 mkdir "$1"
 javac --release 11 -classpath "$ANDROID_JAR" -d "$1" "$stubs"/*.java \
     "$root/app/src/main/java/ru/playsoftware/j2meloader/catalog/SourceIdentity.java" \
-    "$host"/{Gp2xProgram,Gp2xPlayer,Gp2xPortable,Gp2xCore,Gp2xLibrary,WizLibrary,CaanooLibrary}.java \
+    "$host"/{Gp2xProgram,Gp2xPlayer,Gp2xPortable,Gp2xLegacyCard,Gp2xLegacyExt4,Gp2xLegacySaves,Gp2xCore,Gp2xLibrary,WizLibrary,CaanooLibrary}.java \
     "$here/ImportProbe.java" "$here/JniProbe.java"

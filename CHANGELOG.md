@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GamePark in-game saves and backup protection
+
+The standalone [GamePark host](docs/checks/2026-12-30-gamepark-saves.md) can import game files from compatible legacy cards. Backup restore preserves newer local progress and rejects inconsistent save sets. Keep the original virtual card for QEMU checkpoints. Local tests used generated data only.
+
 ## 2026-12-30 — Tapwave Zodiac without Palm firmware
 
 Added an experimental [Tapwave Zodiac runner](docs/checks/2026-12-29-zodiac-portable.md) for selected native PRCs and ZIPs. Verified an OpenQuest save and cold load on Linux. Unrelated Palm PRCs retain their old route. No game, SDK or ROM is packaged.

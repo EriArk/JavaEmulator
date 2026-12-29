@@ -73,7 +73,7 @@ public final class SourceIdentity {
         }
     }
 
-    private static String hex(byte[] bytes) {
+    static String hex(byte[] bytes) {
         StringBuilder result = new StringBuilder(bytes.length * 2);
         for (byte b : bytes) result.append(Character.forDigit((b & 255) >>> 4,16)).append(Character.forDigit(b & 15,16));
         return result.toString();

@@ -8,17 +8,15 @@ import java.util.Properties;
 import java.util.function.Consumer;
 
 final class Gp2xPortable extends Gp2xPlayer {
+    private final boolean imported;
     private volatile boolean closed;
     private int previous;
 
     Gp2xPortable(File cache, File card, Properties meta, File saves) throws IOException {
         Files.createDirectories(saves.toPath());
-        // A legacy card contains the player's files and QEMU checkpoint.
-        // Do not replace it or silently start a game with empty progress.
-        if (new File(saves,"sd.qcow2").exists())
-            throw new IOException("This game has a virtual SD card. Open it in the original GamePark build to keep its progress.");
         File image=Gp2xProgram.create(card,meta,cache);
         try {
+            imported=Gp2xLegacySaves.prepare(saves.toPath(),card,meta,image,null);
             if (!Gp2xCore.start(image.getPath(),saves.getPath())) {
                 String error=Gp2xCore.error();
                 throw new IOException(error!=null ? error : "Could not open the GamePark program");
@@ -68,6 +66,7 @@ final class Gp2xPortable extends Gp2xPlayer {
                 success=Gp2xCore.checkpoint(save);
             }
             result.accept(success ? null : save ? "Could not save the game state" :
+                    imported ? "No compatible standalone state. Open QEMU checkpoints in the original GamePark build." :
                     "No compatible state was found for this game");
         },"GamePark checkpoint").start();
     }
