@@ -21,6 +21,7 @@ sys.path[:0] = [str(ROOT / 'engines/boards'), str(ROOT / 'engines')]
 from arm.sky import prepare as sky
 from bada.osp import prepare as hle, sources as dynarmic
 from gameking.portable import prepare as pocket
+from gp2x.portable import prepare as gamepark
 from mre.portable import prepare as mre
 from kit import GPL, PICOSYSTEM, check_module, check_paths, gpl_text, write_zip
 from runtime import read_tree, validate_sources
@@ -36,7 +37,13 @@ SAMD = {
 }
 REPO_ONLY = {*SAMD, 'exen'}
 EXEN_ART = '59d314e4ccffe07eecfbade63652199feb99c047f997ed70c636ddc1fd84940c'
+GAMEPARK_ART = {
+    'gp2x': '00473e983dc4038f674022823a36613229e7b571a6921c0ba33bbbca67b570b1',
+    'wiz': '0f3988d2bbb0a743e8caf06a9742ca34d188c5535ed216fb34e6036b90bcef25',
+    'caanoo': 'cd2cca6776bf352ddb022542afd20f3cb434e305b1e3a9c022ed46f914886187',
+}
 JNI = {
+    'gp2x': ('Gp2xCore', COMMON + ' axes pen checkpoint error'),
     'exen': ('ExenCore', COMMON + ' checkpoint geometry icon'),
     'gamebuinometa': ('MetaCore', COMMON),
     'tinyarcade': ('TinyCore', COMMON),
@@ -47,6 +54,7 @@ JNI = {
     'bada': ('OspCore', 'inspect start stop frame touch key'),
 }
 NOTICES = {
+    'gp2x': {'gp2x-portable.txt': '2926d64751d09e2aa5a163ef8c6fdc37e234907ab63320ba89fb46d346306668'},
     'exen': {'exen-portable.txt': 'c8510dad1c469cb1840886fc99ab2ffc8e6d63b10d00453744f6f3b3d19c4d26'},
     'gamebuinometa': {'gamebuinometa-portable.txt': '441904b0772e2fb0767c0e5c37d070e0085426bf7a0638f8603b80405101e0c7'},
     'tinyarcade': {'tinyarcade-portable.txt': 'e218f54736a1d66714bf98219e33eb1c25db628d1070055cccc22c62d8bd0ded'},
@@ -118,6 +126,7 @@ def check_source(core, files):
         expected = {
             'gameking': pocket.HASHES,
             'gp32': sky.FILES,
+            'gp2x': gamepark.FILES,
             'mre': {**mre.FILES, 'mre-unifont.txt': UNIFONT_TERMS,
                     **{'sky/' + k: v for k, v in sky.FILES.items()}},
         }[core]
@@ -334,6 +343,23 @@ def check_samd_resources(archive, boards):
             raise ValueError(f'Unexpected SAMD21 save, game or private source: {name}')
 
 
+def check_gamepark_resources(archive):
+    for name in archive.namelist():
+        path = name.casefold()
+        leaf = path.rsplit('/', 1)[-1]
+        if (path.startswith('assets/gp2x/') or leaf.startswith(('libgp2x_', 'libqemu')) or
+                leaf in {'card.pkg', 'gph.files', 'board.dtb', 'kernel', 'phones.img', 'boot.img'} or
+                leaf.endswith(('.gpe', '.gph', '.gphstate', '.qcow2'))):
+            raise ValueError(f'Unexpected GamePark input {name}')
+    for model, expected in GAMEPARK_ART.items():
+        stem = 'sticker_' + model
+        matches = [i for i in archive.infolist()
+                   if i.filename.rsplit('/', 1)[-1].split('.', 1)[0].casefold() == stem]
+        if (len(matches) != 1 or not re.fullmatch(r'res/drawable[^/]*/' + stem + r'\.webp', matches[0].filename)
+                or sha256(archive.read(matches[0])).hexdigest() != expected):
+            raise ValueError(f'Missing or changed GamePark device artwork for {model}')
+
+
 def check_exen_resources(archive):
     artwork = []
     for item in archive.infolist():
@@ -379,6 +405,8 @@ def check_apk(path, files, mixed):
             if not mixed:
                 check_tiger_resources(z)
                 check_vsmile_resources(z)
+        if not mixed and f'lib/{ABI}/{library("gp2x")}' in files:
+            check_gamepark_resources(z)
         if not mixed and f'lib/{ABI}/{library("exen")}' in files:
             check_exen_resources(z)
         boards = [c for c in SAMD if f'lib/{ABI}/{library(c)}' in files]

@@ -11,7 +11,11 @@ import java.util.zip.*;
 
 public class Gp2xLibrary extends ManagedGameLibrary {
     public Gp2xLibrary() { this("gp2x"); }
-    protected Gp2xLibrary(String engine) { super(engine, Gp2xActivity.class); }
+    private final String machine;
+    protected Gp2xLibrary(String engine) {
+        super(engine, Gp2xActivity.class);
+        machine=engine;
+    }
     @Override protected int platformId(Properties info) { return 56; }
     @Override protected String platformName(Properties info) { return "GP2X"; }
     @Override protected String variant(Properties info) { return "GP2X F100"; }
@@ -61,6 +65,10 @@ public class Gp2xLibrary extends ManagedGameLibrary {
             }
             info.setProperty("entry", "game.gpe");
         }
+        if (ru.playsoftware.j2meloader.BuildConfig.GP2X_PORTABLE &&
+                ("gp2x".equals(machine) || "wiz".equals(machine) ||
+                ("caanoo".equals(machine) && !"true".equals(info.getProperty("archive")))))
+            Gp2xProgram.validate(input,info,machine);
         return SourceIdentity.sha256(input);
     }
     File installed(Context c, String id) throws IOException {

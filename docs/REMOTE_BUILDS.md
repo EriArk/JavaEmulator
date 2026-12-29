@@ -160,10 +160,24 @@ python3 -B tools/linux-guest-probe/prepare.py fetch zaurus build/portable-upstre
 python3 -B tools/linux-guest-probe/prepare.py fetch didj build/portable-upstreams/didj
 ```
 
-Select all ten modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
+For the [GamePark handhelds](checks/2026-12-29-gamepark-portable.md),
+stage the five pinned files and their combined notice first.
+
+```bash
+python3 -B engines/gp2x/portable/prepare.py build/gp2x-portable/sources \
+    build/gp2x-portable/assets/licenses/gp2x-portable.txt
+python3 -B tools/portable_matrix.py
+```
+
+The matrix compares source selections to the published ARM64 inventory
+and tester catalogue. Pass `--config PATH` to also compare the complete
+portable debug BuildConfig.java after Gradle. Additional shelves stay
+separate from replacements for already public engines.
+
+Select all eleven modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
 requires six more pinned files after the [Tiger LCD and R-Zone work](checks/2026-12-29-tiger-portable.md).
-Export 731 upstream files and three RP2040 companions. Earlier 129-file
-source archives are incomplete. Rebuild the eight-shelf handheld library
+Export 736 upstream files and three RP2040 companions. Earlier 129-file and 731-file
+source archives are incomplete. Rebuild the nine-shelf handheld library
 and its notice together.
 Supply the two locked Symbian ZIPs for OSP in `SYMBIAN_BUNDLE`. The GameKing
 stage also needs the LunaSVG ZIP at preparation time. Retain the verified
@@ -189,7 +203,7 @@ any APK preparation or transfer.
 
 The [restorer](../tools/remote-build/portable_kit.py) validates the kit
 and creates a new stage. The [builder](../tools/remote-build/build-portable.sh)
-runs the ten ARM64 builds serially with NDK r28c using the supplied inputs.
+runs the eleven ARM64 builds serially with NDK r28c using the supplied inputs.
 Gradle assembles F-Droid debug and compiles its instrumentation sources.
 A second check compares the packaged libraries, notices and guest assets.
 The builder reports the input pin, without claiming device results.

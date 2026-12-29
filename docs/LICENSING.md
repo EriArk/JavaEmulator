@@ -240,6 +240,17 @@ The private Android shelf builds its ARM64 runtime from Brew2Droid 1.1 and carri
 
 The Zeebo shelf selects the console backend in the same pinned sources. Its sticker uses CrazySpy’s public-domain photograph. The Android bridge includes the [image credit](../engines/brew/assets/licenses/brew-art.txt).
 
+## Standalone GamePark handhelds
+
+The GP2X, Wiz and Caanoo debug alternative uses AbyssME GPL-3.0-only
+implementations of the ARM program loader, Linux and SDL services, guest
+devices, mixer and storage. The [five-file allowlist](../engines/gp2x/portable/prepare.py)
+covers SkyEmu and stb at reviewed revisions. Their MIT notices and the
+three existing device image credits accompany the library.
+[Source and game provenance](checks/2026-12-29-gamepark-portable.md)
+distinguishes local fixtures from redistributable inputs. This path does
+not package QEMU, Linux, SDL, a vendor SDK, a game, a BIOS or a player card.
+
 ## Original GP2X private host
 
 The optional GP2X build stages a QEMU ARM system and its Alpine dependencies, a Linux guest and a Debian BusyBox binary. The build uses project-written GP2X device code. The kernel device driver is GPL-2.0-only. Before binary distribution, record the exact source and license for each staged binary and provide the corresponding sources and notices required for that build. The current check covers a private install. [Build inputs](../engines/gp2x/README.md)

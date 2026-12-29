@@ -1,4 +1,32 @@
-# Original GP2X F100 private host
+# GamePark handhelds
+
+## Standalone ARM host
+
+For the optional debug variant select `-Pgp2xProbe=true -Pgp2xCore=portable`.
+This selects GP2X F100, GP2X Wiz and Caanoo. Each shelf retains its own
+importer, controls, artwork, game directory and save location. Use the
+matching handheld edition of a game. ZIPs can contain a GPE or a launcher
+with one relative ARM program. Launcher commands never run on the host.
+See the [Linux checks and limitations](../../docs/checks/2026-12-29-gamepark-portable.md).
+
+The [input manifest](portable/prepare.py) verifies the interpreter, image
+and audio sources and their notices. Use a fresh staging directory. For an
+offline build, point `ABYSSME_GP2X_SOURCES` at the five verified files under
+`build/portable/gp2x/`. Without it, preparation downloads pinned source files.
+The Android build belongs on the [remote builder](../../docs/REMOTE_BUILDS.md).
+The Linux host can run the original diagnostic program independently.
+
+```sh
+bash engines/gp2x/portable/build.sh host
+python3 -B tools/gp2x-probe/check.py build/gp2x-portable/host/libabyssgp2x_portable.so
+```
+
+The portable player stores files in `gph.files` and a manual checkpoint in
+`slot.gphstate`. A previous virtual SD card stays with its original build.
+A card with `sd.qcow2` stops before import into this runtime. Keep the
+original card, game and backup together.
+
+## Original GP2X F100 private host
 
 The optional ARM64 development target uses `-Pgp2xProbe=true`. It boots an ARM Linux guest in QEMU, imports the game archive into its initial ramdisk and gives each game a separate writable SD image. GP2X processes and their launcher scripts run inside the guest. The host exposes the virtual disk and two virtio serial ports. Video, buttons and PCM pass over those ports. The Linux guest supplies the original ARM syscall ABI and LinuxThreads semantics used by statically linked GP2X games. The runtime has no firmware picker requirement.
 

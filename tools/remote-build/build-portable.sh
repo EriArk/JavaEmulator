@@ -6,10 +6,11 @@ inputs="$PWD/build/portable"
 export ABYSSME_BOARD_SOURCES="$inputs/picosystem"
 export ABYSSME_POCKET_SOURCES="$inputs/gameking"
 export ABYSSME_SKYEMU_SOURCES="$inputs/gp32"
+export ABYSSME_GP2X_SOURCES="$inputs/gp2x"
 export ABYSSME_MRE_SOURCES="$inputs/mre"
 export OSP_HLE_SOURCES="$inputs/bada/hle"
 export BUILD_JOBS=1
-for core in picosystem gameking gp32 mre; do
+for core in picosystem gameking gp32 mre gp2x; do
     bash "engines/$core/portable/build.sh" android
 done
 bash engines/samd21/build.sh android

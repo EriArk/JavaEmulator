@@ -1,0 +1,11 @@
+AbyssME standalone GP2X, Wiz and Caanoo host
+Original guest loader, API implementations and host integration, GPL-3.0-only.
+This component interprets the player's ARM programs. It includes no Linux
+image, vendor SDK, firmware loader, SDL binary, game or example artwork.
+
+SkyEmu ARM interpreter (src/arm7.h), Skyler "Sky" Saleh, MIT.
+https://github.com/skylersaleh/SkyEmu/tree/c40cef7797143a37ae57dc771cd32899e02191f9
+stb_image.h (PNG and BMP) and stb_vorbis.c, Sean Barrett and contributors,
+under the MIT option of the upstream license.
+https://github.com/nothings/stb/tree/21866938dc8288aec83f31bb02e655a0d3847cd7
+The upstream notices follow.

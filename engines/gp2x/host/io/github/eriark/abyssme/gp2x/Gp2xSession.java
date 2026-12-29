@@ -12,7 +12,7 @@ import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.*;
 
-final class Gp2xSession {
+final class Gp2xSession extends Gp2xPlayer {
     private final File run;
     private final ExecutorService commands = Executors.newSingleThreadExecutor();
     private final int[] latest;
@@ -24,7 +24,6 @@ final class Gp2xSession {
     private LocalSocket video, audio, monitor;
     private BufferedReader replies;
     private volatile boolean closed;
-    volatile String failure;
 
     private static boolean cleanedPreviousProcess;
 

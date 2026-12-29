@@ -1,24 +1,44 @@
 plugins { id 'com.android.library' }
+
+def core = providers.gradleProperty('gp2xCore').getOrElse('linux')
+if (!(core in ['linux', 'portable'])) throw new GradleException('Use gp2xCore=linux or portable')
+def portable = core == 'portable'
+if (portable && (providers.gradleProperty('platformRelease').orNull == 'true' ||
+        providers.gradleProperty('armv7').orNull == 'true'))
+    throw new GradleException('Standalone GamePark requires an ARM64 debug probe')
+def stage = rootProject.file(portable ? 'build/gp2x-portable' : 'build/gp2x')
 android {
     namespace 'io.github.eriark.abyssme.gp2x.bridge'
     compileSdk 34
     defaultConfig { minSdk 29 }
-    sourceSets.main.jniLibs.srcDir rootProject.file('build/gp2x/jniLibs')
-    sourceSets.debug.assets.srcDir rootProject.file('build/gp2x/motomagx-assets')
-    sourceSets.debug.assets.srcDir rootProject.file('build/gp2x/motoezx-assets')
-    sourceSets.main.assets.srcDir rootProject.file('build/gp2x/assets')
+    if (portable) {
+        sourceSets.main.manifest.srcFile 'src/portable/AndroidManifest.xml'
+        sourceSets.main.jniLibs.setSrcDirs([new File(stage,'jniLibs')])
+        sourceSets.main.assets.setSrcDirs([new File(stage,'assets')])
+    } else {
+        sourceSets.main.jniLibs.srcDir new File(stage,'jniLibs')
+        sourceSets.debug.assets.srcDir new File(stage,'motomagx-assets')
+        sourceSets.debug.assets.srcDir new File(stage,'motoezx-assets')
+        sourceSets.main.assets.srcDir new File(stage,'assets')
+    }
 }
 def stickerDir = layout.buildDirectory.dir('generated/sticker/res')
-def sticker = tasks.register('prepareGp2xSticker', Copy) {
-    from rootProject.file('design-concepts/platform-stickers/gp2x.webp'), rootProject.file('design-concepts/platform-stickers/wiz.webp'), rootProject.file('design-concepts/platform-stickers/caanoo.webp'), rootProject.file('design-concepts/platform-stickers/maemo.webp'), rootProject.file('design-concepts/platform-stickers/meego.webp'), rootProject.file('design-concepts/platform-stickers/sailfish.webp'), rootProject.file('design-concepts/platform-stickers/motoezx.webp'), rootProject.file('design-concepts/platform-stickers/motomagx.webp')
+def models = ['gp2x', 'wiz', 'caanoo']
+if (!portable) models.addAll(['maemo', 'meego', 'sailfish', 'motoezx', 'motomagx'])
+def sticker = tasks.register('prepareGp2xSticker', Sync) {
+    from(rootProject.file('design-concepts/platform-stickers')) {
+        include models.collect { it + '.webp' }
+        rename { 'sticker_' + it }
+    }
     into stickerDir.map { it.dir('drawable-nodpi') }
-    rename { 'sticker_' + it }
 }
 android.sourceSets.main.res.srcDir stickerDir
 tasks.named('preBuild').configure {
     dependsOn sticker
-    doLast {
-        if (!rootProject.file('build/gp2x/assets/gp2x/kernel').isFile())
+    doFirst {
+        if (portable && !new File(stage,'jniLibs/arm64-v8a/libabyssgp2x_portable.so').isFile())
+            throw new GradleException('Build the standalone GamePark module first (engines/gp2x/README.md)')
+        if (!portable && !new File(stage,'assets/gp2x/kernel').isFile())
             throw new GradleException('Stage the GP2X guest using engines/gp2x/prepare.py first')
     }
 }

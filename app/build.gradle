@@ -73,6 +73,7 @@ android {
         buildConfigField 'boolean', 'MOTOMAGX_PROBE', 'false'
         buildConfigField 'boolean', 'MOTOEZX_PROBE', 'false'
         buildConfigField 'boolean', 'GP2X_PROBE', 'false'
+        buildConfigField 'boolean', 'GP2X_PORTABLE', 'false'
         buildConfigField 'boolean', 'WIZ_PROBE', 'false'
         buildConfigField 'boolean', 'PMB887X_PROBE', 'false'
         buildConfigField 'boolean', 'NOKIAGEOS_PROBE', 'false'
@@ -587,7 +588,7 @@ if (findProject(':mre-probe') != null) {
     android.sourceSets.androidTest.java.srcDir rootProject.file('engines/mre/tests')
 }
 
-if (findProject(':gp2x-probe') != null || findProject(':makecode-probe') != null || findProject(':tizen-probe') != null || findProject(':espboy-probe') != null || findProject(':thumby-probe') != null || findProject(':webos-probe') != null || findProject(':b2g-probe') != null || findProject(':portfolio-probe') != null || findProject(':gamebuino-probe') != null) {
+if ((findProject(':gp2x-probe') != null && providers.gradleProperty('gp2xCore').orNull != 'portable') || findProject(':makecode-probe') != null || findProject(':tizen-probe') != null || findProject(':espboy-probe') != null || findProject(':thumby-probe') != null || findProject(':webos-probe') != null || findProject(':b2g-probe') != null || findProject(':portfolio-probe') != null || findProject(':gamebuino-probe') != null) {
     android.sourceSets.debug.assets.srcDir rootProject.file('engines/webgames/assets')
 }
 
@@ -924,16 +925,22 @@ if (findProject(':wp7-probe') != null) {
 }
 if (findProject(':gp2x-probe') != null) {
     dependencies.add('debugImplementation', project(':gp2x-probe'))
-    if (rootProject.file('build/gp2x/assets/gp2x/sailfish.img').isFile())
-        dependencies.add('debugImplementation', 'com.github.luben:zstd-jni:1.5.7-6@aar')
-    android.buildTypes.debug.buildConfigField 'boolean', 'MOTOMAGX_PROBE', ['motomagx-assets/gp2x/motomagx.img', 'assets/gp2x/phone-kernel', 'assets/gp2x/phones.img'].every { rootProject.file("build/gp2x/$it").isFile() }.toString()
-    android.buildTypes.debug.buildConfigField 'boolean', 'MOTOEZX_PROBE', ['motoezx.img', 'motoezx-kernel'].every { rootProject.file("build/gp2x/motoezx-assets/gp2x/$it").isFile() }.toString()
     android.buildTypes.debug.buildConfigField 'boolean', 'GP2X_PROBE', 'true'
-    android.buildTypes.debug.buildConfigField 'boolean', 'WIZ_PROBE', rootProject.file('build/gp2x/assets/gp2x/wiz.img').isFile().toString()
-    android.buildTypes.debug.buildConfigField 'boolean', 'SAILFISH_PROBE', ['phone-kernel','phones.img','sailfish.img'].every { rootProject.file('build/gp2x/assets/gp2x/' + it).isFile() }.toString()
-    android.buildTypes.debug.buildConfigField 'boolean', 'WEBOS_PDK_PROBE', (findProject(':webos-probe') != null && ['phone-kernel','phones.img','pdk-lib'].every { rootProject.file('build/gp2x/assets/gp2x/' + it).isFile() }).toString()
-    android.buildTypes.debug.buildConfigField 'boolean', 'LINUX_PHONE_PROBE', ['phone-kernel','phones.img'].every { rootProject.file('build/gp2x/assets/gp2x/' + it).isFile() }.toString()
-    android.buildTypes.debug.buildConfigField 'boolean', 'CAANOO_PROBE', rootProject.file('build/gp2x/assets/gp2x/caanoo.img').isFile().toString()
+    if (providers.gradleProperty('gp2xCore').getOrElse('linux') == 'portable') {
+        android.buildTypes.debug.buildConfigField 'boolean', 'GP2X_PORTABLE', 'true'
+        android.buildTypes.debug.buildConfigField 'boolean', 'WIZ_PROBE', 'true'
+        android.buildTypes.debug.buildConfigField 'boolean', 'CAANOO_PROBE', 'true'
+    } else {
+        if (rootProject.file('build/gp2x/assets/gp2x/sailfish.img').isFile())
+            dependencies.add('debugImplementation', 'com.github.luben:zstd-jni:1.5.7-6@aar')
+        android.buildTypes.debug.buildConfigField 'boolean', 'MOTOMAGX_PROBE', ['motomagx-assets/gp2x/motomagx.img', 'assets/gp2x/phone-kernel', 'assets/gp2x/phones.img'].every { rootProject.file("build/gp2x/$it").isFile() }.toString()
+        android.buildTypes.debug.buildConfigField 'boolean', 'MOTOEZX_PROBE', ['motoezx.img', 'motoezx-kernel'].every { rootProject.file("build/gp2x/motoezx-assets/gp2x/$it").isFile() }.toString()
+        android.buildTypes.debug.buildConfigField 'boolean', 'WIZ_PROBE', rootProject.file('build/gp2x/assets/gp2x/wiz.img').isFile().toString()
+        android.buildTypes.debug.buildConfigField 'boolean', 'SAILFISH_PROBE', ['phone-kernel','phones.img','sailfish.img'].every { rootProject.file('build/gp2x/assets/gp2x/' + it).isFile() }.toString()
+        android.buildTypes.debug.buildConfigField 'boolean', 'WEBOS_PDK_PROBE', (findProject(':webos-probe') != null && ['phone-kernel','phones.img','pdk-lib'].every { rootProject.file('build/gp2x/assets/gp2x/' + it).isFile() }).toString()
+        android.buildTypes.debug.buildConfigField 'boolean', 'LINUX_PHONE_PROBE', ['phone-kernel','phones.img'].every { rootProject.file('build/gp2x/assets/gp2x/' + it).isFile() }.toString()
+        android.buildTypes.debug.buildConfigField 'boolean', 'CAANOO_PROBE', rootProject.file('build/gp2x/assets/gp2x/caanoo.img').isFile().toString()
+    }
     android.sourceSets.debug.java.srcDir rootProject.file('engines/gp2x/host')
 }
 if (findProject(':brew-probe') != null) {

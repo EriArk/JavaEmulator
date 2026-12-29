@@ -166,9 +166,7 @@ def config_flags(config):
             re.findall(r'\bboolean\s+(\w+)\s*=\s*(true|false)\s*;', config)}
 
 
-def run(args):
-    data = ROOT / CATALOGUE
-    published = json.loads((data / "published.json").read_text(encoding="utf-8"))
+def tester_flags(data):
     properties = (data / "tester.properties").read_text().splitlines()
     flags = {}
     for line in properties:
@@ -177,6 +175,13 @@ def run(args):
             if value not in ("true", "false") or key in flags:
                 raise ValueError(f"Invalid tester gate: {line}")
             flags[key] = value == "true"
+    return flags
+
+
+def run(args):
+    data = ROOT / CATALOGUE
+    published = json.loads((data / "published.json").read_text(encoding="utf-8"))
+    flags = tester_flags(data)
     labels, tester = registry(flags)
     if args.tester_config:
         check_ids(tester, registry(config_flags(args.tester_config.read_text(encoding="utf-8")))[1], "Combined BuildConfig")

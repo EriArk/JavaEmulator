@@ -16,6 +16,18 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GP2X, Wiz and Caanoo source selections (2026-12-29)
+
+The local ARM64 [source matrix](../tools/portable_matrix.py) reports
+**20 of 31** additional tester shelves at this step, with 11 outstanding.
+It checks the recorded 59 public ARM64 IDs, 90 tester IDs and the separate
+ExEn replacement. The optional GamePark selection uses a standalone ARM
+interpreter and services for native programs. [Host results and inputs](checks/2026-12-29-gamepark-portable.md)
+include level 01 on all three Xump editions, separate score changes on Wiz
+and Caanoo, manual restore, generated guest tests and a 736-source kit
+round trip. The old virtual disk is preserved. No Gradle build, device
+acceptance or release.
+
 ## Touch layout inheritance and recovery (2026-12-29)
 
 The local editor and game settings keep explicit assignments, the target

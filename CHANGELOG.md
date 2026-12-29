@@ -11,6 +11,15 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-29 — GP2X, Wiz and Caanoo source selections
+
+- Added optional standalone GP2X, GP2X Wiz and Caanoo debug paths.
+  Xump reached the first level on three native binaries on Linux.
+  [Reproduction and licensing](docs/checks/2026-12-29-gamepark-portable.md)
+  cover source inputs, audio scheduling, import, saves and device limits.
+  The new matrix keeps public shelves separate from replacement engines
+  and local candidates. Public package contents have not changed.
+
 ## 2026-12-29 — Touch layout inheritance and recovery
 
 - Kept the shared touch default portable across target platforms without

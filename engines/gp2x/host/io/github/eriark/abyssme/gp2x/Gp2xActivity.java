@@ -22,7 +22,7 @@ import java.io.*;
 import java.util.Properties;
 
 public final class Gp2xActivity extends HandheldActivity {
-    private Gp2xSession session;
+    private Gp2xPlayer session;
     private int mask;
     private boolean caanoo, touchscreen, phone, terminal;
     private boolean pdk, ezx, magx;
@@ -46,6 +46,8 @@ public final class Gp2xActivity extends HandheldActivity {
         if (phone) panelWidth = LinuxPhoneLibrary.panelWidth(requested);
         touchscreen = phone || caanoo || "wiz".equals(requested);
         String engine = touchscreen ? requested : "gp2x";
+        final boolean portable = ru.playsoftware.j2meloader.BuildConfig.GP2X_PORTABLE;
+        if (portable && phone) { fail("This build only supports GamePark handhelds"); return; }
         machineName = magx ? "Motorola MotoMAGX" : ezx ? "Motorola MotoEZX" : pdk ? "Palm webOS" : terminal ? "Sailfish OS" : phone ? ("maemo".equals(engine) ? "Maemo 5" : "MeeGo Harmattan") : caanoo ? "Caanoo" : touchscreen ? "GP2X Wiz" : "GP2X";
         FrameLayout loading=new FrameLayout(this);
         ProgressBar spinner=new ProgressBar(this);
@@ -73,7 +75,9 @@ public final class Gp2xActivity extends HandheldActivity {
             }
             new Thread(()->{
                 try {
-                    Gp2xSession started=new Gp2xSession(this,new File(dir,(ezx || magx) ? "payload.zip" : pdk ? "game.ipk" : "card.pkg"),meta,saves);
+                    File card=new File(dir,(ezx || magx) ? "payload.zip" : pdk ? "game.ipk" : "card.pkg");
+                    Gp2xPlayer started=portable ? new Gp2xPortable(getCacheDir(),card,meta,saves)
+                            : new Gp2xSession(this,card,meta,saves);
                     runOnUiThread(()->{
                         if (isDestroyed() || isFinishing()) { started.close(); return; }
                         session=started;
@@ -130,7 +134,7 @@ public final class Gp2xActivity extends HandheldActivity {
     @Override protected ControllerInput.Sink keys() {
         if (phone) return new LinuxPhoneKeys(this::sendPhoneKey, magxKeys);
         return new LibretroKeys() {
-            final int[] bits={13,15,9,8,0,4,2,6,12,14,10,11,16,17,18,-1};
+            final int[] bits=Gp2xPlayer.PAD;
             @Override protected void button(int id,boolean down) {
                 if (bits[id]<0) return;
                 int bit=1<<bits[id];

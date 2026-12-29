@@ -57,6 +57,8 @@ public final class CaanooLibrary extends Gp2xLibrary {
                 break;
             }
         }
+        if (ru.playsoftware.j2meloader.BuildConfig.GP2X_PORTABLE)
+            Gp2xProgram.validate(input,info,"caanoo");
         return id;
     }
 

@@ -220,6 +220,30 @@ class PortablePackaging(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         cores.check_source(core, bad)
 
+    def gamepark_resources(self):
+        art = cores.ROOT / 'design-concepts/platform-stickers'
+        return {f'res/drawable-nodpi-v4/sticker_{model}.webp': (art / f'{model}.webp').read_bytes()
+                for model in ('gp2x', 'wiz', 'caanoo')}
+
+    def test_gamepark_isolation(self):
+        files = cores.staged(['gp2x'], 'test-readelf')
+        package = {**files, **self.gamepark_resources()}
+        self.merged(package)
+        cores.check_apk(self.app, files, False)
+        for name in (*self.gamepark_resources(), 'res/drawable/sticker_gp2x.png',
+                     'assets/gp2x/wiz.img', 'assets/gp2x/phones.img', 'assets/board.dtb',
+                     'assets/sd.qcow2', 'assets/card.pkg', 'assets/gph.files', 'assets/game.GPE',
+                     'assets/slot.gphstate', 'lib/arm64-v8a/libgp2x_main.so'):
+            self.merged({**package, name: b'unreviewed'})
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'GamePark'):
+                cores.check_apk(self.app, files, False)
+        portable = cores.ROOT / 'engines/gp2x/bridge/src/portable/AndroidManifest.xml'
+        activity, = ElementTree.parse(portable).findall('application/activity')
+        android = '{http://schemas.android.com/apk/res/android}'
+        self.assertEqual(':gp2x', activity.get(android + 'process'))
+        self.assertEqual('false', activity.get(android + 'exported'))
+        self.assertTrue(activity.get(android + 'name').endswith('.Gp2xActivity'))
+
     def exen_resources(self):
         return {'res/drawable-nodpi-v4/sticker_exen.webp':
                     (cores.ROOT / 'design-concepts/platform-stickers/exen.webp').read_bytes()}
@@ -245,7 +269,8 @@ class PortablePackaging(unittest.TestCase):
         art = 'assets/licenses/gameking-art.txt'
         for profile in ('main', 'portable'):
             credit = (cores.ROOT / 'engines/gameking/bridge/src' / profile / art).read_bytes()
-            self.merged({**files, art: credit, **self.handheld_resources(), **self.samd_resources(), **self.exen_resources()})
+            self.merged({**files, art: credit, **self.handheld_resources(), **self.samd_resources(),
+                         **self.exen_resources(), **self.gamepark_resources()})
             cores.check_apk(self.app, files, True)
             if profile == 'main':
                 with self.assertRaisesRegex(ValueError, 'gameking-art'):
