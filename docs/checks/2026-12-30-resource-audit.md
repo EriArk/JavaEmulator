@@ -44,6 +44,8 @@ the simulator. Selected native Zodiac programs can skip the Palm ROM.
    and all four launchers. Swerve and EEPROM remain optional.
    The [Communicator check](2026-12-30-geos-setup.md) adds 62 for both
    backends when the game still needs a base disk.
+   [Sharp Zaurus](2026-12-30-zaurus-start.md) asks for the NAND even
+   for an existing machine. The seed is only needed for a new game disk.
 3. IDs 47, 48 and the legacy route for 49 use firmware directories.
    The [private backup probe](2026-12-30-firmware-backup.md) separately
    exercises export, preview and restore with generated files. The audit

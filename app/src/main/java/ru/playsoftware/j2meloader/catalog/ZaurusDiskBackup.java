@@ -8,7 +8,7 @@ import java.util.Arrays;
 
 /** Store the occupied parts of the SL-C3000 Microdrive within the normal library backup. */
 public final class ZaurusDiskBackup {
-    private static final long SIZE = 4095737856L;
+    public static final long SIZE = 4095737856L;
     private static final int CHUNK = 65536;
     private static final int MAGIC = 0x5a4d4431;
     public static final String PORTABLE = "microdrive.extents";

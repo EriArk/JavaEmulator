@@ -27,6 +27,7 @@ for candidate in (NOKIA, MOTO):
     if not candidate.is_file():
         sys.exit(f"This probe requires the local player source {candidate.relative_to(ROOT)}")
 DIDJ = ROOT / "engines/didj/host/io/github/eriark/abyssme/didj"
+ZAURUS = ROOT / "engines/zaurus/host/io/github/eriark/abyssme/zaurus"
 ZODIAC = ROOT / "engines/zodiac/host/io/github/eriark/abyssme/palm"
 TARGETS = [BASE / "handheld/HandheldScreen.java", DIDJ / "DidjActivity.java", ZODIAC / "ZodiacActivity.java"]
 if len(sys.argv) > 1:
@@ -115,10 +116,11 @@ stub("android.app.AlertDialog", """
         public void show(){throw new AssertionError("Unexpected picker");}
     }
 """)
-stub("android.R", "public static class drawable {public static int ic_menu_upload;}")
+stub("android.R", "public static class drawable {public static int ic_menu_upload, ic_menu_save;}")
 extend("android.widget.TextView", "public void setGravity(int i){}")
 extend("android.view.Gravity", "public static int CENTER;")
 extend("android.widget.Toast", """
+    public static final int LENGTH_SHORT = 0;
     public static int messages;
     public static Toast makeText(Context c,String s,int t){messages++;return new Toast();}
 """)
@@ -140,6 +142,16 @@ stub(APP + ".handheld.LibretroKeys", """
 """, "implements " + APP + ".input.ControllerInput.Sink")
 extend("javax.microedition.lcdui.Canvas", "public static final int KEY_UP=-1, KEY_DOWN=-2, KEY_LEFT=-3, KEY_RIGHT=-4, KEY_FIRE=-5, KEY_SOFT_LEFT=-6, KEY_SOFT_RIGHT=-7;")
 stub(ENGINE + ".storage.StoragePaths", "public static File library(Context c){return ((android.app.Activity)c).getCacheDir();}")
+stub(ENGINE + ".zaurus.ZaurusLibrary", """
+    public File installed(android.app.Activity a,String id){return new File(a.getCacheDir(),"game.ipk");}
+    public static File system(android.app.Activity a){return a.getCacheDir();}
+""")
+stub(ENGINE + ".zaurus.ZaurusDisk", """
+    public static File nand(File system){return new File(system,"nand.bin");}
+    public static File open(File system, File game, File runner, File cache) throws IOException {
+        return new File(cache,"microdrive.img");
+    }
+""")
 stub(ENGINE + ".didj.DidjLibrary", """
     public File installed(android.app.Activity a,String id){return new File(a.getCacheDir(),"cart");}
     public static Path runtime(android.app.Activity a) throws IOException {
@@ -181,7 +193,7 @@ player = (HERE / "PlayerHost.java").read_text().replace("// EXIT_METHODS", "\n".
 file(ENGINE + ".gp2x.PlayerHost").write_text(player)
 
 sources = [
-    *TARGETS, *SRC.rglob("*.java"), HERE / "ExitProbe.java", HERE / "TestCore.java", HERE / "ProcessBuilder.java",
+    *TARGETS, ZAURUS / "ZaurusActivity.java", *SRC.rglob("*.java"), HERE / "ExitProbe.java", HERE / "TestCore.java", HERE / "ProcessBuilder.java",
     ROOT / "tools/handheld-lifecycle-probe/LifecycleProbe.java",
     JAVA / "javax/microedition/lcdui/overlay/FpsCounter.java",
     BASE / "handheld/HandheldActivity.java", BASE / "handheld/NativeHandheldProcess.java",

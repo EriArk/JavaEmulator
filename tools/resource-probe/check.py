@@ -22,7 +22,7 @@ HOSTS = {
 }
 
 
-def sources(work):
+def sources(work, *, zaurus=False):
     files = [HERE / "ResourceProbe.java", JAVA / "applist/AppItem.java",
              JAVA / "handheld/ManagedGameLibrary.java", JAVA / "handheld/CartridgeLibrary.java",
              ROOT / "engines/hiptop/host/HiptopResources.java"]
@@ -43,20 +43,29 @@ public {kind} {short} {parent} {{
 """, encoding="utf-8")
         files.append(path)
 
-    for engine, (library, activity) in HOSTS.items():
+    hosts = dict(HOSTS)
+    if zaurus:
+        hosts["zaurus"] = ("ZaurusLibrary", "ZaurusActivity")
+        files.extend(catalog / (name + ".java") for name in
+                     ("LinuxPhoneDeb", "ZaurusMedia", "ZaurusDiskBackup"))
+    for engine, (library, activity) in hosts.items():
         host = ROOT / "engines" / engine / "host"
-        if engine == "gnex":
-            host /= "io/github/eriark/abyssme/gnex"
+        if engine in ("gnex", "zaurus"):
+            host /= "io/github/eriark/abyssme/" + engine
+        if engine == "zaurus":
+            files.append(host / "ZaurusDisk.java")
         files.append(host / (library + ".java"))
         stub(f"{ENGINE}.{engine}.{activity}", parent="extends android.app.Activity")
 
-    # Keep the real registry and dispatch. Only these four providers are on this classpath.
+    # Keep the real registry and dispatch. Only the selected providers are on this classpath.
     registry = (catalog / "ExternalLibrary.java").read_text(encoding="utf-8")
     flags = sorted(set(re.findall(r"BuildConfig\.(\w+)", registry)))
-    enabled = {name.upper() + "_PROBE" for name in HOSTS}
+    enabled = {name.upper() + "_PROBE" for name in hosts}
     stub(APP + ".BuildConfig", "\n".join(
         f"public static final boolean {flag} = {str(flag in enabled).lower()};" for flag in flags))
     for name in sorted(set(re.findall(r"case (\w+)\.", registry))):
+        if zaurus and name == "LinuxPhoneDeb":
+            continue
         text = (catalog / (name + ".java")).read_text(encoding="utf-8")
         fields = re.findall(rf"case {name}\.(\w+):", registry)
         values = [re.search(rf"\b{field}\s*=\s*(\d+)\b", text)[1] for field in fields]

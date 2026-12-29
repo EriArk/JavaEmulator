@@ -8,6 +8,7 @@ import io.github.eriark.abyssme.didj.DidjActivity;
 import io.github.eriark.abyssme.gp2x.PlayerHost;
 import io.github.eriark.abyssme.gp2x.TestCore;
 import io.github.eriark.abyssme.palm.ZodiacActivity;
+import io.github.eriark.abyssme.zaurus.ZaurusActivity;
 import io.github.eriark.abyssme.zodiac.bridge.BuildConfig;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
@@ -72,9 +73,11 @@ public final class ExitProbe {
         check(r != null, "Missing UI event");
         return r;
     }
-    private static Runnable prepare(boolean didj, boolean portable) throws Exception {
+    private enum Player { Didj, Zodiac, Zaurus }
+    private static Runnable prepare(Player player, boolean portable) throws Exception {
         BuildConfig.PORTABLE = portable;
-        host = didj ? new DidjActivity() : new ZodiacActivity();
+        host = player == Player.Didj ? new DidjActivity() :
+                player == Player.Zodiac ? new ZodiacActivity() : new ZaurusActivity();
         host.onCreate(null);
         host.onResume();
         host.onWindowFocusChanged(true);
@@ -89,18 +92,18 @@ public final class ExitProbe {
             listener = (NativeHandheldProcess.Listener)field(NativeHandheldProcess.class, machine, "listener");
         }
     }
-    private static void launch(boolean didj, boolean portable, boolean destroyFirst) throws Exception {
-        Runnable action = prepare(didj, portable);
+    private static void launch(Player player, boolean portable, boolean destroyFirst) throws Exception {
+        Runnable action = prepare(player, portable);
         if (destroyFirst) host.onDestroy();
         start(action);
         check((machine == null) == destroyFirst && screen() == null && errors.isEmpty(),
                 "Unexpected launch state " + errors);
     }
-    private static void switchGame(boolean didj, boolean beforeLaunch) throws Exception {
-        Runnable action = prepare(didj, true);
+    private static void switchGame(Player player, boolean beforeLaunch) throws Exception {
+        Runnable action = prepare(player, true);
         if (!beforeLaunch) {
             start(action);
-            child.ready(320, 240);
+            child.ready(host instanceof ZaurusActivity ? 640 : 320, host instanceof ZaurusActivity ? 480 : 240);
             action = callback();
         }
         PlayerHost current = new PlayerHost("gp2x");
@@ -122,7 +125,7 @@ public final class ExitProbe {
         }
     }
     private static void ready() throws Exception {
-        child.ready(320, 240);
+        child.ready(host instanceof ZaurusActivity ? 640 : 320, host instanceof ZaurusActivity ? 480 : 240);
         callback().run();
         check(screen() != null && !screen().paused, "Screen did not start");
     }
@@ -133,9 +136,9 @@ public final class ExitProbe {
         listener.saved(null);
         listener.legacy();
     }
-    private static void pending(boolean didj, boolean finish) throws Exception {
-        launch(didj, true, false);
-        child.ready(320, 240);
+    private static void pending(Player player, boolean finish) throws Exception {
+        launch(player, true, false);
+        child.ready(host instanceof ZaurusActivity ? 640 : 320, host instanceof ZaurusActivity ? 480 : 240);
         Runnable stale = callback();
         if (finish) host.finish();
         else host.onDestroy();
@@ -146,8 +149,8 @@ public final class ExitProbe {
         check(screen() == null && errors.isEmpty() && host.finishes == (finish ? 1 : 0), "Late listener action");
         checkFiles();
     }
-    private static void terminal(boolean didj, boolean started, boolean failure) throws Exception {
-        launch(didj, true, false);
+    private static void terminal(Player player, boolean started, boolean failure) throws Exception {
+        launch(player, true, false);
         if (started) ready();
         child.packet(failure ? 'E' : 'X', failure ? "runner error".getBytes(UTF_8) : new byte[0]);
         callback().run();
@@ -164,8 +167,46 @@ public final class ExitProbe {
         check(process() == null, "Destroyed runner retained");
         checkFiles();
     }
+    private static void zaurusSave(boolean quitting) throws Exception {
+        launch(Player.Zaurus, true, false);
+        ready();
+        child.frame(640 * 480, 18);
+        callback().run();
+        screen().onDraw(new Canvas());
+        screen().onDraw(new Canvas());
+        check(screen().presentationSerial() == 1, "Zaurus repeated a frame");
+        if (quitting) {
+            host.onDestroy();
+            while (true) {
+                Integer command = child.commands.poll(2, TimeUnit.SECONDS);
+                check(command != null, "Missing final Q");
+                if (command == 'Q') break;
+            }
+            check(child.isAlive() && process() == null, "Destroyed runner before flushing");
+        } else {
+            listener.saved("unsolicited");
+            check(Toast.messages == 0, "Spurious notification");
+            host.saveAndExit();
+            host.saveAndExit();
+            check(!host.canSaveOnExit() && Integer.valueOf(1).equals(child.saveModes.poll(2, TimeUnit.SECONDS)),
+                    "Exit did not wait for save");
+            child.packet('s', "no space".getBytes(UTF_8));
+            callback().run();
+            check(Toast.messages == 1 && !host.isFinishing() && host.canSaveOnExit(), "Cannot retry");
+            host.saveAndExit();
+            check(Integer.valueOf(1).equals(child.saveModes.poll(2, TimeUnit.SECONDS)), "Missing save retry");
+        }
+        child.packet('X', new byte[0]);
+        callback().run();
+        child.join();
+        replay();
+        if (!quitting) host.onDestroy();
+        check(host.finishes == (quitting ? 0 : 1) && process() == null && errors.isEmpty()
+                && child.saveModes.isEmpty() && !child.commands.contains((int)'Q'), "Double save or exit");
+    }
+
     private static void resize() throws Exception {
-        launch(false, false, false);
+        launch(Player.Zodiac, false, false);
         ready();
         HandheldScreen view = screen();
         child.frame(320 * 240, 7);
@@ -192,7 +233,7 @@ public final class ExitProbe {
                 "Late resize or exit");
     }
     private static void legacy() throws Exception {
-        launch(false, false, false);
+        launch(Player.Zodiac, false, false);
         child.packet('W', new byte[0]);
         callback().run();
         replay();
@@ -200,7 +241,7 @@ public final class ExitProbe {
                 && process() == null && screen() == null, "Legacy package handling");
     }
     private static void save(boolean portable) throws Exception {
-        launch(false, portable, false);
+        launch(Player.Zodiac, portable, false);
         ready();
         listener.saved(null);
         check(!host.isFinishing() && host.canSaveOnExit(), "Unsolicited save accepted");
@@ -275,19 +316,21 @@ public final class ExitProbe {
                 "Stale or duplicate exit");
     }
     public static void main(String[] args) throws Exception {
-        for (boolean didj : new boolean[]{true, false}) {
-            String name = didj ? "Didj " : "Zodiac ";
-            test(name + "destroy before launch", () -> { launch(didj, true, true); checkFiles(); });
-            test(name + "switch before launch", () -> switchGame(didj, true));
-            test(name + "switch before ready", () -> switchGame(didj, false));
-            test(name + "finish before ready", () -> pending(didj, true));
-            test(name + "destroy before ready", () -> pending(didj, false));
+        for (Player player : Player.values()) {
+            String name = player + " ";
+            test(name + "destroy before launch", () -> { launch(player, true, true); checkFiles(); });
+            test(name + "switch before launch", () -> switchGame(player, true));
+            test(name + "switch before ready", () -> switchGame(player, false));
+            test(name + "finish before ready", () -> pending(player, true));
+            test(name + "destroy before ready", () -> pending(player, false));
             for (boolean started : new boolean[]{false, true}) {
                 String stage = name + (started ? "running" : "pending");
-                test(stage + " E", () -> terminal(didj, started, true));
-                test(stage + " X", () -> terminal(didj, started, false));
+                test(stage + " E", () -> terminal(player, started, true));
+                test(stage + " X", () -> terminal(player, started, false));
             }
         }
+        test("Zaurus save retry and exit", () -> zaurusSave(false));
+        test("Zaurus shutdown drain", () -> zaurusSave(true));
         test("Zodiac runtime resize", ExitProbe::resize);
         test("Zodiac legacy result", ExitProbe::legacy);
         test("Zodiac portable retry", () -> save(true));

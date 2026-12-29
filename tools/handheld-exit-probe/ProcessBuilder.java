@@ -22,6 +22,7 @@ final class ProcessBuilder {
 
     static final class Child extends Process {
         final Thread reader = Thread.currentThread();
+        final BlockingQueue<Integer> saveModes = new LinkedBlockingQueue<>();
         final BlockingQueue<Integer> commands = new LinkedBlockingQueue<>();
         private final PipedInputStream input = new PipedInputStream(1 << 20);
         private final DataOutputStream wire = new DataOutputStream(new PipedOutputStream(input));
@@ -29,6 +30,7 @@ final class ProcessBuilder {
             @Override public void write(int b) { throw new AssertionError(); }
             @Override public void write(byte[] bytes,int pos,int count) {
                 if (count != 12) throw new AssertionError();
+                if (bytes[pos] == 'S') saveModes.add(ByteBuffer.wrap(bytes, pos+4, 4).order(ByteOrder.LITTLE_ENDIAN).getInt());
                 commands.add((int)bytes[pos]);
             }
         };

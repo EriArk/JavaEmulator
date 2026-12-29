@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Sharp Zaurus disk reuse and safe exit (2026-12-30)
+
+Local main requests missing SL-C3000 NAND and, only for a new disk, HDD1 through Play setup. Existing or compact Microdrives can reopen without the archive. A late start cannot supersede another game. [Three JVM runs, 50 shared exit checks and eight native save cases](checks/2026-12-30-zaurus-start.md) passed with generated data. The portable runner passed a syntax check. No real NAND, Android, gameplay or device run.
+
 ## Fresh frames after handheld checkpoint loads (2026-12-30)
 
 Local main applies the frame fix to the shared fixed-size and LZ4 readers. A successful load retires the old pending frame, retains a synchronous redraw and leaves the previous frame available on rejection without redraw. [Eight host C cases and eight JNI checks](checks/2026-12-30-checkpoint-frames.md) passed. Actual Android display, audio and on-device FPS remain open.

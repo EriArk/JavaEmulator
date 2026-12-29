@@ -24,8 +24,19 @@ public final class ZaurusLibrary extends CartridgeLibrary {
         ZaurusMedia.arguments(desktop);
     }
     static File system(Context c) { return new File(StoragePaths.library(c),"zaurus/system"); }
+    @Override protected String missingSystemFile(Context c, String id, String format) {
+        if (id == null || !id.matches("[0-9a-f]{64}")) return null;
+        try {
+            return ZaurusDisk.missing(system(c), new File(root(c), id + "/machine"));
+        } catch (IOException invalid) {
+            // A seed cannot repair a partial save or an inaccessible card. Explain at open.
+            return null;
+        }
+    }
     @Override public void installSystemFile(Context c, Uri uri, String model) throws IOException {
         Path folder = system(c).toPath();
+        ZaurusDisk.directory(folder.getParent().toFile());
+        ZaurusDisk.directory(folder.toFile());
         Files.createDirectories(folder);
         Path tmp = Files.createTempFile(folder,".import-",null);
         try {
@@ -34,13 +45,7 @@ public final class ZaurusLibrary extends CartridgeLibrary {
                 Files.copy(in,tmp,StandardCopyOption.REPLACE_EXISTING);
             }
             String target;
-            long n = Files.size(tmp);
-            if (n == 17317904L || n == 17301504L) {
-                if (n == 17317904L) try (DataInputStream in = new DataInputStream(Files.newInputStream(tmp))) {
-                    byte[] header = new byte[12]; in.readFully(header);
-                    if (!"[I]JFFS2TOP:".equals(new String(header,java.nio.charset.StandardCharsets.US_ASCII)))
-                        throw new IOException("Invalid SL-C3000 NAND header");
-                }
+            if (ZaurusDisk.nandImage(tmp.toFile())) {
                 target = "nand.bin";
             } else {
                 ZaurusMedia.checkSystem(tmp.toFile());

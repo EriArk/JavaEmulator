@@ -14,13 +14,14 @@
 #include "MainLoop.h"
 #include "MachineSession.h"
 #include "disk.h"
+#include "session-save.h"
 #include "audio_queue.h"
 #include "cputil.h"
 #include "soc_PXA.h"
 #include "spitz_nand.h"
 
 static FILE* channel;
-static void send(char type, const void* data, uint32_t length) {
+static void sendPacket(char type, const void* data, uint32_t length) {
     if (fputc(type, channel) == EOF || fwrite(&length, 4, 1, channel) != 1 ||
         (length && fwrite(data, 1, length, channel) != length) || fflush(channel))
         throw std::runtime_error("Zaurus host disconnected");
@@ -90,7 +91,7 @@ static void run(const char* nandFile, const char* driveFile) {
     MainLoop loop(&soc);
     loop.SetFollowCoreClock(true);
     int32_t dimensions[]{640, 480};
-    send('R', dimensions, sizeof(dimensions));
+    sendPacket('R', dimensions, sizeof(dimensions));
     bool paused = false;
     for (;;) {
         const auto now = timestampUsec();
@@ -102,11 +103,11 @@ static void run(const char* nandFile, const char* driveFile) {
                     const uint32_t p = frame[x * 480 + 479 - y];
                     pixels[y * 640 + x] = 0xff000000u | ((p & 255) << 16) | (p & 0xff00) | ((p >> 16) & 255);
                 }
-                send('F', pixels.data(), pixels.size() * 4);
+                sendPacket('F', pixels.data(), pixels.size() * 4);
                 soc.ResetPendingFrame();
             }
             auto count = audioQueuePopChunk(audio, samples.data(), std::min(samples.size(), audioQueuePendingSamples(audio)));
-            if (count) send('A', samples.data(), count * 4);
+            if (count) sendPacket('A', samples.data(), count * 4);
         }
         pollfd fd{STDIN_FILENO, POLLIN, 0};
         const int delay = paused ? -1 : std::max<int64_t>(0, loop.GetSuggestedDelayUsec(timestampUsec())) / 1000;
@@ -119,17 +120,12 @@ static void run(const char* nandFile, const char* driveFile) {
         switch (cmd[0]) {
             case 'T': if (cmd[1] < 0) soc.PenUp(); else soc.PenDown(479 - cmd[2], cmd[1]); break;
             case 'K': if (cmd[2]) soc.KeyDown(KeyId(cmd[1])); else soc.KeyUp(KeyId(cmd[1])); break;
-            case 'P': paused = cmd[1]; if (paused) send('P', nullptr, 0); break;
+            case 'P': paused = cmd[1]; if (paused) sendPacket('P', nullptr, 0); break;
             case 'V': soc.SetClockMultiplier(std::clamp(cmd[1], 10, 800), 100); break;
-            case 'S': {
-                const char* error = save() ? "" : "Could not save the Zaurus checkpoint";
-                send('s', error, strlen(error));
-                break;
-            }
+            case 'S':
             case 'Q':
-                if (!save()) throw std::runtime_error("Could not save the Zaurus checkpoint");
-                send('X',nullptr,0);
-                return;
+                if (zaurusSave(cmd[0], cmd[1] != 0, save, sendPacket)) return;
+                break;
         }
     }
     save();
@@ -142,6 +138,6 @@ int main(int argc, char** argv) {
     if (!channel || dup2(STDERR_FILENO, STDOUT_FILENO) < 0) return 1;
     setvbuf(stdin, nullptr, _IONBF, 0);
     try { run(argv[1], argv[2]); }
-    catch (const std::exception& e) { send('E', e.what(), strlen(e.what())); return 1; }
+    catch (const std::exception& e) { sendPacket('E', e.what(), strlen(e.what())); return 1; }
     return 0;
 }

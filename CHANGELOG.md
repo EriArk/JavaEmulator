@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Sharp Zaurus disk reuse and safe exit
+
+Sharp Zaurus reopens a game disk without repeating HDD1 setup and refuses to regenerate a broken session. Save and exit writes once and permits retry on failure. [Local startup, recovery and exit checks](docs/checks/2026-12-30-zaurus-start.md) use generated packages.
+
 ## 2026-12-30 — Fresh frames after handheld checkpoint loads
 
 The shared handheld player drops stale frames after loading a save and preserves a redraw from the restored core. [Linux checks](docs/checks/2026-12-30-checkpoint-frames.md) cover both slot formats and early handheld regressions. No checkpoint format change.
