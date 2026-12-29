@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## PicoSystem colour output for two homebrew games (2026-12-30)
+
+**Unreleased local source.** The [PicoSystem checks](checks/2026-12-30-picosystem-compatibility.md) cover the RGB444 FIFO and frame handoff fixes. Linux runs of InkTide and OrbitStop produced 18 and 40 frames, with moves, scoring and restarts. Two InkTide captures matched the reference pixels. Sound and flash checks used diagnostics. Four earlier games, APK and device testing remain separate.
+
 ## Standalone Windows Phone 7 XNA subset (2026-12-30)
 
 **Local source only.** The [Java player](checks/2026-12-29-wp7-portable.md)

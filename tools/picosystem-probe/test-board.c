@@ -15,6 +15,7 @@ set root to the checkout and use the C units from portable/build.sh:
 #include "pio.h"
 #include "pwm.h"
 #include "rom.h"
+#include "spi.h"
 #include "timer.h"
 #include <assert.h>
 #include <stdio.h>
@@ -116,6 +117,101 @@ static void controls(void) {
     assert(((~mem_read32(SIO_GPIO_IN) >> 16) & 255) == 0);
 }
 
+// Finish one transfer, then overwrite the start of the next one before
+// pico_step returns to the host. A second step must report no new frame.
+static const uint32_t *two_writes(uint8_t *data, uint32_t port, uint32_t last, uint32_t next) {
+    const uint32_t vectors[] = {RAM_TOP, FLASH_BASE + 0x109};
+    const uint16_t code[] = {0x6001, 0x6002, 0xe7fe}; // str r1,[r0] / str r2,[r0] / b .
+    memcpy(data + 0x100, vectors, sizeof(vectors));
+    memcpy(data + 0x108, code, sizeof(code));
+    assert(pico_boot());
+    cores[0].r[0] = port;
+    cores[0].r[1] = last;
+    cores[0].r[2] = next;
+    const uint32_t *frame = pico_step(0);
+    assert(frame && !pico_step(0));
+    return frame;
+}
+
+static void spi_command(unsigned cmd) {
+    gpio_state.gpio_out &= ~(1u << 9);
+    spi_write32(0, SPI_SSPDR, cmd);
+    gpio_state.gpio_out |= 1u << 9;
+}
+
+static void spi_range(unsigned cmd, unsigned first, unsigned last) {
+    spi_command(cmd);
+    spi_write32(0, SPI_SSPDR, first >> 8);
+    spi_write32(0, SPI_SSPDR, first & 255);
+    spi_write32(0, SPI_SSPDR, last >> 8);
+    spi_write32(0, SPI_SSPDR, last & 255);
+}
+
+static void display(void) {
+    uint8_t *data = pico_reset(boot);
+    pio_write32(0, PIO_SM0_EXECCTRL, 14 << 12);
+    pio_write32(0, PIO_INSTR_MEM0, 0x80a0);
+    for (unsigned i = 1; i <= 14; ++i) pio_write32(0, PIO_INSTR_MEM0 + i * 4, 0xa042);
+
+    // A disabled SM and a different loop of the same length keep their data.
+    pio_write32(0, PIO_TXF0, 1);
+    assert(pio_read32(0, PIO_FLEVEL) == 1);
+    pio_write32(0, PIO_CTRL, 1);
+    pio_write32(0, PIO_INSTR_MEM0 + 14 * 4, 0);
+    pio_write32(0, PIO_TXF0, 2);
+    assert(pio_read32(0, PIO_FLEVEL) == 2);
+    pio_write32(0, PIO_CTRL, 0x11); // Restart and enable SM0.
+    pio_write32(0, PIO_INSTR_MEM0 + 14 * 4, 0xa042);
+    for (unsigned i = 0; i < 240 * 240 / 4 - 1; ++i) pio_write32(0, PIO_TXF0, 0xf123f456);
+    assert(pio_read32(0, PIO_FLEVEL) == 0);
+    const uint32_t *frame = two_writes(data, PIO0_BASE + PIO_TXF0, 0xf789fabc, 0);
+    assert(frame[0] == 0x112233 && frame[1] == frame[0]);
+    assert(frame[2] == 0x445566 && frame[3] == frame[2]);
+    assert(frame[240 * 240 - 3] == 0x778899 && frame[240 * 240 - 1] == 0xaabbcc);
+
+    // Replace two pixels through SPI0, keeping the full frame around them.
+    spi_range(0x2a, 5, 6);
+    spi_range(0x2b, 8, 8);
+    spi_command(0x2c);
+    spi_write32(0, SPI_SSPCR0, 15);
+    spi_write32(0, SPI_SSPDR, 0xf800);
+    frame = two_writes(data, SPI0_BASE + SPI_SSPDR, 0x07e0, 0x001f);
+    const unsigned pos = 8 * 240 + 5;
+    assert(frame[pos] == 0xff0000 && frame[pos+1] == 0x00ff00);
+    assert(frame[pos-1] == 0x112233 && frame[pos+2] == 0x445566);
+
+    // The RGB565 window extends past both edges of the panel.
+    spi_write32(0, SPI_SSPCR0, 7);
+    spi_range(0x2a, 239, 240);
+    spi_range(0x2b, 239, 240);
+    spi_command(0x2c);
+    spi_write32(0, SPI_SSPCR0, 15);
+    spi_write32(0, SPI_SSPDR, 0x001f);
+    spi_write32(0, SPI_SSPDR, 0);
+    spi_write32(0, SPI_SSPDR, 0);
+    frame = two_writes(data, SPI0_BASE + SPI_SSPDR, 0, 0);
+    assert(frame[240 * 240 - 1] == 0x0000ff && frame[pos] == 0xff0000);
+
+    // Original 32blit low-half-first RGB565 on GPIO 7.
+    data = pico_reset(boot);
+    pio_write32(0, PIO_SM0_PINCTRL, 7);
+    pio_write32(0, PIO_SM0_EXECCTRL, 18 << 12);
+    pio_write32(0, PIO_INSTR_MEM0 + 4, 0x6050);
+    for (unsigned i = 0; i < 240 * 240 / 4 - 1; ++i) pio_write32(0, PIO_TXF0, 0x001ff800);
+    frame = two_writes(data, PIO0_BASE + PIO_TXF0, 0x07e0ffff, 0);
+    assert(frame[0] == 0xff0000 && frame[2] == 0x0000ff);
+    assert(frame[240 * 240 - 4] == 0xffffff && frame[240 * 240 - 1] == 0x00ff00);
+
+    // The SDK can also send full resolution RGB444 pairs on the same pin.
+    data = pico_reset(boot);
+    pio_write32(0, PIO_SM0_PINCTRL, 7);
+    pio_write32(0, PIO_SM0_EXECCTRL, 8 << 12);
+    for (unsigned i = 0; i < 240 * 240 / 2 - 1; ++i) pio_write32(0, PIO_TXF0, 0xff00f00f);
+    frame = two_writes(data, PIO0_BASE + PIO_TXF0, 0xf123f456, 0);
+    assert(frame[0] == 0xff0000 && frame[1] == 0x0000ff);
+    assert(frame[240 * 240 - 2] == 0x112233 && frame[240 * 240 - 1] == 0x445566);
+}
+
 static void audio(void) {
     pico_reset(boot);
     cores[0].is_halted = 1;
@@ -148,6 +244,7 @@ int main(void) {
     controls();
     flash();
     timer();
+    display();
     audio();
     puts("PicoSystem board checks passed");
 }

@@ -56,7 +56,8 @@ int rom_intercept(uint32_t pc) {
 
 enum { SIDE = 240, SAMPLES = 768 };
 static struct {
-    uint32_t pixels[SIDE * SIDE];
+    uint32_t pixels[2][SIDE * SIDE];
+    unsigned front;
     uint32_t x0, y0, x1, y1, x, y;
     unsigned command, bytes, data;
     uint64_t pwm_phase, tone_phase;
@@ -70,13 +71,32 @@ static uint32_t rgb565(unsigned v) {
     return ((v >> 11) * 255 / 31 << 16) | (((v >> 5) & 63) * 255 / 63 << 8) | ((v & 31) * 255 / 31);
 }
 
+// One step can finish a window and start the next. Keep the completed
+// image intact until the frontend polls it, even when another write starts.
+static void finish_window(void) {
+    if (!lcd.x0 && !lcd.y0 && lcd.x1 == SIDE - 1 && lcd.y1 == SIDE - 1) {
+        lcd.front ^= 1;
+    } else {
+        // SPI updates can cover just a rectangle. Keep the previous border.
+        const unsigned right = lcd.x1 < SIDE ? lcd.x1 + 1 : SIDE;
+        const unsigned bottom = lcd.y1 < SIDE ? lcd.y1 + 1 : SIDE;
+        if (lcd.x0 >= right || lcd.y0 >= bottom) return;
+        for (unsigned y = lcd.y0; y < bottom; ++y) {
+            const unsigned offset = y * SIDE + lcd.x0;
+            memcpy(lcd.pixels[lcd.front] + offset, lcd.pixels[lcd.front ^ 1] + offset,
+                   (right - lcd.x0) * sizeof(uint32_t));
+        }
+    }
+    lcd.frame = true;
+}
+
 static void pixel(uint32_t rgb) {
-    if (lcd.x < SIDE && lcd.y < SIDE) lcd.pixels[lcd.y * SIDE + lcd.x] = rgb;
+    if (lcd.x < SIDE && lcd.y < SIDE) lcd.pixels[lcd.front ^ 1][lcd.y * SIDE + lcd.x] = rgb;
     if (++lcd.x > lcd.x1) {
         lcd.x = lcd.x0;
         if (++lcd.y > lcd.y1) {
             lcd.y = lcd.y0;
-            lcd.frame = true;
+            finish_window();
         }
     }
 }
@@ -104,27 +124,46 @@ void picosystem_spi(uint8_t byte) {
     }
 }
 
-// Stream complete pixels at the PIO output. DMA already expands rows.
+// The direct-boot colour cartridges in archive/games/microkit send pairs
+// to the output shift register without configuring GPIO. Only consume the
+// enabled PULL BLOCK + 14 NOP loop. Other programs still own their FIFO.
+static bool direct_rgb444(const pio_block_t *pio) {
+    const pio_sm_t *sm = &pio->sm[0];
+    if (sm->pinctrl || !(pio->ctrl & 1) || sm->execctrl != (14u << 12) ||
+        pio->instr_mem[0] != 0x80a0) return false;
+    for (unsigned i = 1; i <= 14; ++i)
+        if (pio->instr_mem[i] != 0xa042) return false;
+    return true;
+}
+
+// Stream complete pixels at the PIO output. The sender already expands rows.
 // The PicoSystem SDK uses byte-swapped RGB444. 32blit uses RGB565, either
 // 16-bit autopull for high resolution or two low-half-first pixels per word.
-void picosystem_tx(uint32_t word, unsigned wrap) {
-    const unsigned pull = (pio_state[0].sm[0].shiftctrl >> 25) & 31;
-    const unsigned start = (pio_state[0].sm[0].execctrl >> 7) & 31;
+int picosystem_tx(uint32_t word) {
+    const pio_block_t *pio = &pio_state[0];
+    const pio_sm_t *sm = &pio->sm[0];
+    const bool direct = direct_rgb444(pio);
+    if (!direct && (sm->pinctrl & 31) != 7) return 0;
+    const unsigned pull = (sm->shiftctrl >> 25) & 31;
+    const unsigned start = (sm->execctrl >> 7) & 31;
+    const unsigned wrap = ((sm->execctrl >> 12) & 31) - start;
     const bool hires = wrap == 1 && pull == 16;
-    const bool packed565 = wrap == 18 && pio_state[0].instr_mem[(start+1) & 31] == 0x6050;
+    const bool packed565 = wrap == 18 && pio->instr_mem[(start+1) & 31] == 0x6050;
     if (wrap == 1 && pull == 8) {
         picosystem_spi(word & 255);
-        return;
+        return 1;
     }
-    if (!hires && wrap != 8 && wrap != 18) return;
+    const bool doubled = direct || wrap == 18;
+    if (!hires && wrap != 8 && !doubled) return 1;
     for (unsigned index = 0; index < (hires ? 1u : 2u); ++index) {
         const unsigned shift = (hires || packed565 ? index : 1 - index) * 16;
         const uint32_t v = (word >> shift) & 65535;
         const uint32_t rgb = hires || packed565 ? rgb565(v) :
             (((v >> 8) & 15) << 16 | ((v >> 4) & 15) << 8 | (v & 15)) * 17;
         pixel(rgb);
-        if (wrap == 18) pixel(rgb);
+        if (doubled) pixel(rgb);
     }
+    return 1;
 }
 
 uint8_t *pico_reset(const uint8_t *boot) {
@@ -245,5 +284,5 @@ const uint32_t *pico_step(int mask) {
         pcm[2*i] = pcm[2*i+1] = sample();
     }
     pico_pcm(pcm, SAMPLES);
-    return lcd.frame ? lcd.pixels : NULL;
+    return lcd.frame ? lcd.pixels[lcd.front] : NULL;
 }

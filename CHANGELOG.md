@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — PicoSystem colour output for two homebrew games
+
+Fixed a stalled RGB444 transfer and kept incomplete PicoSystem frames off screen. [Two local MIT game checks](docs/checks/2026-12-30-picosystem-compatibility.md) verified moves, scoring and restarts on Linux. No device or release check.
+
 ## 2026-12-30 — Standalone Windows Phone 7 XNA subset
 
 - Added an opt-in Java CIL and XNA player for Windows Phone 7 without the private engine APK. [Host tests](docs/checks/2026-12-29-wp7-portable.md) cover generated games, controller mapping, sound, cold resume and restoration over existing progress. The isolated build checks DEX definitions. No release selection change.

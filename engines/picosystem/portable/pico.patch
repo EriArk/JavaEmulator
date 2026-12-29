@@ -83,14 +83,13 @@
          /* Dynamically set TXSTALL for CYW43 SM when idle (no pending TX) */
          if (cyw43.enabled && pio_num == cyw43.pio_num && cyw43.pio_sm >= 0) {
              if (cyw43_pio_phase_is_idle())
-@@ -894,6 +895,11 @@
+@@ -894,6 +895,10 @@
      /* TX FIFOs: push into SM's TX FIFO */
      case PIO_TXF0: case PIO_TXF1: case PIO_TXF2: case PIO_TXF3: {
          int sm = (offset - PIO_TXF0) / 4;
-+        if (pio_num == 0 && sm == 0 && (p->sm[sm].pinctrl & 31) == 7) {
-+            extern void picosystem_tx(uint32_t, unsigned);
-+            picosystem_tx(val, ((p->sm[sm].execctrl >> 12) & 31) - ((p->sm[sm].execctrl >> 7) & 31));
-+            break;
++        if (pio_num == 0 && sm == 0) {
++            extern int picosystem_tx(uint32_t);
++            if (picosystem_tx(val)) break;
 +        }
          /* CYW43 WiFi intercept: PIO0 SM0 TX triggers gSPI processing */
          if (cyw43.enabled && pio_num == cyw43.pio_num && sm == cyw43.pio_sm) {
