@@ -1,9 +1,11 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 package com.pockethle.app;
 
+import io.github.eriark.abyssme.pocketpc.bridge.BuildConfig;
+
 /** JNI entry points exported by the pinned PocketHLE Android core. */
 public final class NativeBridge {
-    static { System.loadLibrary("pockethle_jni"); }
+    static { System.loadLibrary(BuildConfig.WINCE_LIBRARY); }
     public static native String importCab(String library, String source);
     public static native String importExe(String library, String source);
     public static native String importZip(String library, String source);

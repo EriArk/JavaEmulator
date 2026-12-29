@@ -174,9 +174,22 @@ and tester catalogue. Pass `--config PATH` to also compare the complete
 portable debug BuildConfig.java after Gradle. Additional shelves stay
 separate from replacements for already public engines.
 
-Select all eleven modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
+The [WinCE hosts](checks/2026-12-29-wince-portable.md) add two frozen
+workspaces. Use Python 3.11+ and Cargo 1.91.1. With a fresh cache, run
+the following to collect 268 and 462 files respectively. For offline
+reuse omit `--fetch`, retain the registry cache and set
+`ABYSSME_SKYEMU_SOURCES` to the verified SkyEmu directory.
+
+```bash
+python3 -B engines/wince-portable/wince_sources.py collect pc "$WINCE_CACHE" \
+    build/pocketpc-portable/sources --fetch
+python3 -B engines/wince-portable/wince_sources.py collect giz "$WINCE_CACHE" \
+    build/gizmondo-portable/sources --fetch
+```
+
+Select all thirteen modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
 requires six more pinned files after the [Tiger LCD and R-Zone work](checks/2026-12-29-tiger-portable.md).
-Export 736 upstream files and three RP2040 companions. Earlier 129-file and 731-file
+Export 1,466 upstream files and three RP2040 companions. Earlier 736-file
 source archives are incomplete. Rebuild the nine-shelf handheld library
 and its notice together.
 Supply the two locked Symbian ZIPs for OSP in `SYMBIAN_BUNDLE`. The GameKing
@@ -203,9 +216,12 @@ any APK preparation or transfer.
 
 The [restorer](../tools/remote-build/portable_kit.py) validates the kit
 and creates a new stage. The [builder](../tools/remote-build/build-portable.sh)
-runs the eleven ARM64 builds serially with NDK r28c using the supplied inputs.
+runs the thirteen ARM64 builds serially with NDK r28c using the supplied inputs.
+Only this target extends the base Android image with the [pinned Rust
+toolchain](../tools/remote-build/portable-rust.sha256) for frozen builds.
 Gradle assembles F-Droid debug and compiles its instrumentation sources.
-A second check compares the packaged libraries, notices and guest assets.
+The generated debug BuildConfig must agree with the portable matrix.
+A separate check compares the packaged libraries, notices and guest assets.
 The builder reports the input pin, without claiming device results.
 The isolated package is for testing away from the Retroid installation.
 Use the existing combined application ID and signing key for an in-place

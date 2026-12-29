@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Pocket PC and Gizmondo opt-in CPU replacements (2026-12-29)
+
+[Local WinCE checks](checks/2026-12-29-wince-portable.md) covered two SkyEmu-backed PocketHLE variants, generated ARM and Thumb guests, both Java library selections, 22 JNI declarations and 730 pinned inputs. The portable debug projection is now 22 of 31 extra ARM64 shelves. The 59 public shelves are unchanged. Full Rust Android builds, license and relinking review, actual games and Retroid remain open.
+
 ## GP2X F100 in-level checkpoint (2026-12-29)
 
 Local Linux only. [Xump](checks/2026-12-29-gamepark-portable.md) reached score 1 from 0. All 126 gameplay ticks after loading matched video presentation and stereo audio. Reusing a prior checkpoint is now supported by the replay tool. The Android host and physical controls remain unchecked.

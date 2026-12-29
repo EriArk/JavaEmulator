@@ -7,7 +7,8 @@ import portable_matrix as audit
 
 def build_config(extra=(), exclude=()):
     flags = audit.catalogue.tester_flags(audit.catalogue.ROOT / audit.catalogue.CATALOGUE)
-    enabled = set(extra)
+    flags.update(GP32_PORTABLE=True, GP2X_PORTABLE=True)
+    enabled = {'GP32_PORTABLE', 'GP2X_PORTABLE', *extra}
     for gates, _ in audit.SELECTIONS.values():
         enabled.update(gates.split())
     enabled.difference_update(exclude)
@@ -29,6 +30,16 @@ class Matrix(unittest.TestCase):
     def test_rejects_disabled_shared_route(self):
         with self.assertRaisesRegex(ValueError, r'missing \[57\]'):
             audit.matrix(build_config(exclude=['WIZ_PROBE']))
+
+    def test_rejects_partial_wince_selection(self):
+        for flag, shelf in [('POCKETPC_PROBE', 22), ('GIZMONDO_PROBE', 23)]:
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, rf'missing \[{shelf}\]'):
+                audit.matrix(build_config(exclude=[flag]))
+
+    def test_rejects_private_routes_on_visible_shelves(self):
+        for flag in ('GP32_PORTABLE', 'GP2X_PORTABLE'):
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, flag):
+                audit.matrix(build_config(exclude=[flag]))
 
     def test_rejects_private_leak(self):
         with self.assertRaisesRegex(ValueError, r'extra \[87\]'):

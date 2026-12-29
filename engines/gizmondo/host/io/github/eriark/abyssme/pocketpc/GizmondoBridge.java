@@ -1,8 +1,10 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 package io.github.eriark.abyssme.pocketpc;
 
+import io.github.eriark.abyssme.gizmondo.bridge.BuildConfig;
+
 final class GizmondoBridge {
-    static { System.loadLibrary("gizmondo_jni"); }
+    static { System.loadLibrary(BuildConfig.WINCE_LIBRARY); }
     static native String importCard(String runtime, String archive);
     static native String start(String runtime, String guest);
     static native byte[] nativePollFrame(long session);

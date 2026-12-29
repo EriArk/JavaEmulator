@@ -21,6 +21,7 @@ case "$target" in
             -PgamebuinometaProbe=true -PgamebuinometaCore=portable
             -PtinyarcadeProbe=true -PtinyarcadeCore=portable
             -Pgp2xProbe=true -Pgp2xCore=portable
+            -PgizmondoProbe=true -PwinceCore=portable
             -PexenProbe=true -PexenCore=portable
             -PzaurusProbe=true -PzaurusCore=portable -PdidjProbe=true -PdidjCore=portable
             -PbadaProbe=true -PbadaCore=osp)
@@ -76,6 +77,12 @@ if target_name == 'platform':
                     '--apk', source], check=True)
     provenance = dict(platformInputsSha256=pins[0], platformSourcesSha256=pins[1])
 elif target_name == 'portable':
+    config_dir = base / 'generated/source/buildConfig'
+    configs = [path for path in config_dir.glob('**/ru/playsoftware/j2meloader/BuildConfig.java')
+               if path.relative_to(config_dir).parts[:-4] in (('fdroid', 'debug'), ('fdroidDebug',))]
+    if len(configs) != 1:
+        raise ValueError(f'Expected a single F-Droid debug BuildConfig, found {configs}')
+    subprocess.run([sys.executable, '-B', 'tools/portable_matrix.py', '--config', configs[0]], check=True)
     subprocess.run([sys.executable, '-B', 'tools/portable_cores.py', 'verify', '--apk', source], check=True)
     provenance = dict(portableKitSha256=pins[0])
 target = pathlib.Path('/out') / source.name

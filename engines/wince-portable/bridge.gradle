@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Both modules use the same selector. Gizmondo depends on the Pocket PC host.
+def shelf = project.name - '-probe'
+def choice = providers.gradleProperty('winceCore').getOrElse('private')
+if (!(choice in ['private', 'portable']) || !(shelf in ['pocketpc', 'gizmondo'])) {
+    throw new GradleException("Invalid WinCE engine selection for $shelf ($choice)")
+}
+def portable = choice == 'portable'
+def directory = rootProject.file("build/" + shelf + (portable ? '-portable' : ''))
+def privateName = shelf == 'pocketpc' ? 'pockethle_jni' : 'gizmondo_jni'
+def library = portable ? "abyss${shelf}_portable" : privateName
+def nativeFile = new File(directory, "jniLibs/arm64-v8a/lib${library}.so")
+
+android.buildFeatures.buildConfig = true
+android.defaultConfig.buildConfigField 'String', 'WINCE_LIBRARY', '"' + library + '"'
+if (portable) {
+    // Do not merge default assets or JNI paths into the isolated kit.
+    def notice = new File(directory, "assets/licenses/${shelf}-portable.txt")
+    def expected = [nativeFile, notice] as Set
+    def files = fileTree(directory) { exclude 'sources/**' }.files
+    if (files != expected || expected.any { !it.isFile() || !it.length() || it.canonicalFile != it.absoluteFile }) {
+        throw new GradleException("Expected only $nativeFile and $notice")
+    }
+    def digest = java.security.MessageDigest.getInstance('SHA-256').digest(notice.bytes).encodeHex().toString()
+    if (!rootProject.file('engines/wince-portable/notices.sha256').readLines().contains(digest + '  ' + notice.name)) {
+        throw new GradleException("Unexpected license file $notice")
+    }
+    android.sourceSets.main.assets.setSrcDirs([new File(directory, 'assets')])
+    android.sourceSets.main.jniLibs.setSrcDirs([new File(directory, 'jniLibs')])
+} else {
+    if (!nativeFile.isFile()) {
+        throw new GradleException("Build the pinned frontend first (engines/$shelf/README.md)")
+    }
+    android.sourceSets.main.assets.srcDir new File(directory, 'assets')
+    android.sourceSets.main.jniLibs.srcDir new File(directory, 'jniLibs')
+}

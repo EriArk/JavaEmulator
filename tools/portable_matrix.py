@@ -15,6 +15,8 @@ SELECTIONS = {
     'gp32': ('GP32_PROBE', {9}),
     'gameking': ('GAMEKING_PROBE', {15, 28, 29, 37, 38, 41, 42, 43, 52}),
     'mre': ('MRE_PROBE', {17}),
+    'pocketpc': ('POCKETPC_PROBE', {22}),
+    'gizmondo': ('GIZMONDO_PROBE', {23}),
     'gp2x': ('GP2X_PROBE WIZ_PROBE CAANOO_PROBE', {56, 57, 58}),
     'bada': ('BADA_PROBE', {67}),
     'picosystem': ('PICOSYSTEM_PROBE', {69}),
@@ -74,9 +76,15 @@ def matrix(config=None):
     catalogue.check_ids(union, catalogue.registry(combined)[1], 'Public plus portable projection')
     if config is not None:
         # The isolated debug configuration need not include the public hosts.
-        _, built = catalogue.registry(catalogue.config_flags(config))
+        generated = catalogue.config_flags(config)
+        _, built = catalogue.registry(generated)
         catalogue.check_ids(set(owner), built - (public - owner.keys()),
                             'Portable debug selection')
+        # A visible shelf alone cannot prove which host opens the game.
+        for name, wanted in [('GP32_PORTABLE', True), ('GP2X_PORTABLE', True),
+                             ('MAME_HANDHELDS_PROBE', False)]:
+            if generated.get(name) is not wanted:
+                raise ValueError(f'Expected {name}={wanted} in portable debug build')
     return dict(tag=published['tag'], public=len(public), tester=len(tester),
                 additional=len(tester-public), candidates=len(union-public),
                 remaining=len(tester-union), replacements=sorted(owner.keys() & public),

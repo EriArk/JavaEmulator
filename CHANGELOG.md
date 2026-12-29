@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-29 — Pocket PC and Gizmondo opt-in CPU replacements
+
+Added an isolated ARM64 debug option for [Pocket PC and Gizmondo](docs/checks/2026-12-29-wince-portable.md) with a replacement ARM CPU. Checked generated guests and both Java bridge variants on Linux. The portable builder now checks its generated shelf selection. No APK or device result.
+
 ## 2026-12-29 — GP2X F100 in-level checkpoint
 
 The standalone F100 host resumed a real [Xump level](docs/checks/2026-12-29-gamepark-portable.md) with matching video and audio. The replay tool can branch from an earlier run without changing it. No APK was built.

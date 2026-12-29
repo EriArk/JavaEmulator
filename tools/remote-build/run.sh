@@ -99,6 +99,12 @@ if [[ "$target" == combined || "$target" == platform ]]; then
 fi
 image=abyssme-builder:android34-jdk21-v1
 docker build -t "$image" "$repo/tools/remote-build"
+if [[ "$target" == portable ]]; then
+  base=$image
+  image=abyssme-builder:android34-jdk21-portable-rust1911
+  docker build -t "$image" --build-arg "ANDROID_BUILDER=$base" \
+    -f "$repo/tools/remote-build/Dockerfile.portable" "$repo/tools/remote-build"
+fi
 run="$(date -u +%Y%m%dT%H%M%SZ)-${revision:0:12}-$mode-$target"
 out="$root/out/$run"
 mkdir "$out"

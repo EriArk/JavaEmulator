@@ -29,6 +29,13 @@ from runtime import read_tree, validate_sources
 linux_sources = import_module('linux-guest-probe.prepare')
 linux_stage = import_module('linux-guest-probe.check')
 RUNNERS = tuple(linux_stage.NOTICE)
+wince = import_module('wince-portable.build')
+wince_inputs = import_module('wince-portable.wince_sources')
+WINCE = {shelf: profile for profile, shelf in wince.SHELF.items()}
+WINCE_ART = {
+    'pocketpc': '232f59572c4b26e6c88fff0d2565e580d9fda8aca75e7823e975711b9bca70a4',
+    'gizmondo': 'c361bd8a85286a81e9e36cb0da48b27b01f9e154625cedcf751e45ab096e3210',
+}
 COMMON = 'start stop frame button speed pause exited'
 # The SAMD21 interpreters build entirely from repository sources.
 SAMD = {
@@ -66,10 +73,21 @@ NOTICES = {
     'mre': {'mre-portable.txt': 'dd59bf99b10684fbc258c88afce03eeaa7acc694768f9490be9d3171cbceec34'},
     'bada': {'bada-osp.txt': '18430180e1c1f7fd7976ab3f0cb897bf931aa9fbaa4a52c41336b6cbefda6487'},
 }
-LEGACY_LIBS = {'libdidj_unicorn.so', 'libabyssexen.so', 'libabysspicosystem.so', 'libabyssgp32.so', 'libabyssmre.so', 'libunicorn.so',
+for pin in (wince.HERE / 'notices.sha256').read_text().splitlines():
+    digest, filename = pin.split()
+    shelf = filename.removesuffix('-portable.txt')
+    if shelf not in WINCE or shelf in NOTICES or filename != shelf + '-portable.txt':
+        raise ValueError(f'Unexpected WinCE notice entry {filename}')
+    NOTICES[shelf] = {filename: digest}
+if WINCE.keys() - NOTICES.keys():
+    raise ValueError('Missing WinCE notice entry')
+
+LEGACY_LIBS = {'libpockethle_jni.so', 'libgizmondo_jni.so', 'libdidj_unicorn.so', 'libabyssexen.so', 'libabysspicosystem.so', 'libabyssgp32.so', 'libabyssmre.so', 'libunicorn.so',
                'libabyssgameking.so', 'libgkmame.so', 'libabysstama.so', 'libbadapython.so',
                'libabyssbadarar.so', 'libabyssgamebuinometa.so', 'libabysstinyarcade.so'}
-LEGACY_ASSETS = ('assets/licenses/zaurus/', 'assets/licenses/didj/', 'assets/licenses/exen/', 'assets/bada/', 'assets/licenses/bada/', 'assets/licenses/mre/',
+LEGACY_ASSETS = ('assets/licenses/pocketpc/', 'assets/licenses/gizmondo/',
+                 'assets/licenses/pocketpc-art.txt', 'assets/licenses/gizmondo-art.txt',
+                 'assets/licenses/zaurus/', 'assets/licenses/didj/', 'assets/licenses/exen/', 'assets/bada/', 'assets/licenses/bada/', 'assets/licenses/mre/',
                  'assets/licenses/gameking/', 'assets/licenses/gp32-', 'assets/microvision/',
                  'assets/licenses/tinyarcade.txt', 'assets/licenses/gamebuinometa.txt',
                  'assets/licenses/mre-art.txt', 'assets/licenses/mre-unifont.txt',
@@ -88,7 +106,7 @@ MAME_ART = '6d8aea3f7f9f7edd7fc228aa4314400a21611d59d1c2b06e145b2b35e6570c81'
 def selections():
     # Native child processes have no JNI symbols. Validate their ELF
     # interpreter, marker, dependencies and notice with the runner gate.
-    return [*JNI, *RUNNERS]
+    return [*JNI, *WINCE, *RUNNERS]
 
 
 def stage_name(core):
@@ -115,7 +133,9 @@ def check_source(core, files):
     if core == 'picosystem':
         validate_sources('pico', files)
         return
-    if core in RUNNERS:
+    if core in WINCE:
+        expected = wince_inputs.source_hashes(WINCE[core])
+    elif core in RUNNERS:
         expected = linux_sources.manifest(ROOT / 'engines' / core)[1]
     elif core in REPO_ONLY:
         expected = {}
@@ -216,6 +236,11 @@ def check_elf(core, path, tool):
         raise ValueError(f'{path}: expected an AArch64 shared object')
     report = subprocess.check_output([readelf(tool), '-W', '-l', '-d', '--dyn-syms', path],
                                      env={**os.environ, 'LC_ALL': 'C'}, text=True)
+    if core in WINCE:
+        profile = WINCE[core]
+        wince.check_report(profile, report)
+        print(f'{core}: {len(wince.exports(profile))} WinCE JNI methods, checked ELF and linked libraries')
+        return data
     loads = [int(line.split()[-1], 0) for line in report.splitlines() if line.lstrip().startswith('LOAD ')]
     if not loads or min(loads) < 16384 or any(value & (value - 1) for value in loads):
         raise ValueError(f'{path}: expected at least 16 KiB LOAD alignment')
@@ -343,6 +368,25 @@ def check_samd_resources(archive, boards):
             raise ValueError(f'Unexpected SAMD21 save, game or private source: {name}')
 
 
+def check_wince_resources(archive, cores):
+    if not cores:
+        return
+    for name in archive.namelist():
+        path = name.casefold()
+        if (path.startswith(('assets/pocketpc/', 'assets/gizmondo/', 'assets/portable/',
+                             'assets/registry/', 'assets/cargo/')) or
+                path.endswith(('.crate', '.xap', '.cab', '.exe', '/cargo.lock', '/cargo.toml'))):
+            raise ValueError(f'Unexpected WinCE input {name}')
+    for core in cores:
+        stem = 'sticker_' + core
+        matches = [i for i in archive.infolist()
+                   if i.filename.rsplit('/', 1)[-1].split('.', 1)[0].casefold() == stem]
+        if (len(matches) != 1 or not matches[0].filename.startswith('res/drawable') or
+                not matches[0].filename.endswith('.webp') or
+                sha256(archive.read(matches[0])).hexdigest() != WINCE_ART[core]):
+            raise ValueError(f'Unexpected or missing {core} sticker')
+
+
 def check_gamepark_resources(archive):
     for name in archive.namelist():
         path = name.casefold()
@@ -414,7 +458,8 @@ def check_apk(path, files, mixed):
             check_samd_resources(z, boards)
         if not mixed:
             check_linux_resources(z, [c for c in RUNNERS if f'lib/{ABI}/{library(c)}' in files])
-        libraries = {library(core) for core in (JNI if mixed else selections())}
+            check_wince_resources(z, [c for c in WINCE if f'lib/{ABI}/{library(c)}' in files])
+        libraries = {library(core) for core in ([*JNI, *WINCE] if mixed else selections())}
         guest = 'assets/rp2040/guest.rom' in files
         for name in entries:
             if name.endswith('/'):

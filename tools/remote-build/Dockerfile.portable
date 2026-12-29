@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# The base comes from this revision's Dockerfile under the existing builder lock.
+ARG ANDROID_BUILDER=abyssme-builder:android34-jdk21-v1
+FROM ${ANDROID_BUILDER}
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+RUN test "$(uname -m)" = x86_64 && apt-get update && \
+    apt-get install -y --no-install-recommends xz-utils && rm -rf /var/lib/apt/lists/*
+COPY portable-rust.sha256 /tmp/rust-dist/
+# Rust 1.91.1, https://static.rust-lang.org/dist/channel-rust-1.91.1.toml
+# Install only the compiler, Cargo and the two target standard libraries.
+RUN set -eu; cd /tmp/rust-dist; \
+    while read -r digest archive; do \
+        curl -fsSL --retry 3 -o "$archive" "https://static.rust-lang.org/dist/2025-11-10/$archive"; \
+        echo "$digest  $archive" | sha256sum -c -; \
+        tar -xJf "$archive"; \
+        "${archive%.tar.xz}/install.sh" --prefix=/opt/rust --disable-ldconfig </dev/null; \
+    done < portable-rust.sha256; \
+    cd /work; rm -rf /tmp/rust-dist
+ENV PATH=/opt/rust/bin:$PATH
+RUN rustc -V | grep -F 'rustc 1.91.1 ' && cargo -V | grep -F 'cargo 1.91.1 ' && \
+    test -d "$(rustc --print target-libdir --target aarch64-linux-android)"

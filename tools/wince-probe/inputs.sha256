@@ -1,0 +1,6 @@
+23f9663625638d71cd6ffa1efd4a993ef706594c0f878101c5400c9b4c210703  pc/crates/pocket-winceapi/src/lib.rs
+28a11763c7d82b8933045981b21c0049498c0b71447973d6e7e5cfe6647ea263  pc/crates/pocket-winceapi/src/coredll.rs
+b4ca935ac9be540b562414d5fdc3516e95c3a85fc4c4af6d1603cf5151b41bb0  pc/crates/pocket-pe/src/lib.rs
+f86bd6c9906d3e14983e40bc9b0708f00ada81aa626533f7f567d04ba6f7b2f9  giz/crates/pocket-winceapi/src/lib.rs
+b6412e96b66fe826d47202cf351b30e8c8be66e848eb78c60db94d377a80f525  giz/crates/pocket-winceapi/src/coredll.rs
+f3845b22cb1a94d07da0282c3279d5f2fb5013b62bed78eef79ae3d64d6e5711  giz/crates/pocket-pe/src/lib.rs

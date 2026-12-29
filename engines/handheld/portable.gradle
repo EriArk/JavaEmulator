@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Keep optional replacement checks out of the base, production and legacy builds.
 def enabled = []
-for (name in ['picosystem', 'gameking', 'gp32', 'mre', 'bada', 'gamebuinometa', 'tinyarcade', 'gp2x', 'exen', 'zaurus', 'didj']) {
+for (name in ['picosystem', 'gameking', 'gp32', 'mre', 'bada', 'gamebuinometa', 'tinyarcade', 'gp2x', 'pocketpc', 'gizmondo', 'exen', 'zaurus', 'didj']) {
     if (findProject(":${name}-probe") == null) continue
-    def core = providers.gradleProperty("${name}Core").orNull
+    def selector = name in ['pocketpc', 'gizmondo'] ? 'winceCore' : name + 'Core'
+    def core = providers.gradleProperty(selector).orNull
     def selected = name == 'bada' ? core in ['osp', 'both'] :
             core == 'portable' || (name == 'gameking' && core == 'both')
     if (selected) enabled.add(name)

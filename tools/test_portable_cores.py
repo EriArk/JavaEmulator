@@ -73,6 +73,55 @@ class PortablePackaging(unittest.TestCase):
             self.app.unlink()
         cores.write_zip(self.app, items)
 
+    def test_wince_sources_and_bridges(self):
+        self.assertEqual(cores.WINCE, {'pocketpc': 'pc', 'gizmondo': 'giz'})
+        for core, profile in cores.WINCE.items():
+            hashes = cores.wince_inputs.source_hashes(profile)
+            self.assertEqual(len(hashes), 268 if core == 'pocketpc' else 462)
+            self.assertEqual(len(cores.wince.exports(profile)), 12 if core == 'pocketpc' else 10)
+            self.assertEqual(cores.wince.library(profile), cores.library(core))
+            self.assertFalse(any('unicorn' in p.lower() for p in hashes))
+            self.assertIn('registry/index.jsonl', hashes)
+            with patch.object(cores.wince_inputs, 'source_hashes', return_value={'src': digest(b'input')}):
+                cores.check_source(core, {'src': b'input'})
+                for wrong in ({}, {'src': b'other'}, {'src': b'input', 'lib.so': b'e'}):
+                    with self.assertRaises(ValueError):
+                        cores.check_source(core, wrong)
+
+    def test_wince_native_and_package_exclusions(self):
+        artwork = {}
+        for core, profile in cores.WINCE.items():
+            symbols = sorted(cores.wince.exports(profile))
+            lib = cores.library(core)
+            self.reports[lib] = '\n'.join([
+                '  LOAD 0x00 0x00 0x00 0x00 0x00 R E 0x4000',
+                f'  (SONAME) Library soname: [{lib}]',
+                '  (NEEDED) Shared library: [libc.so]',
+                '  (NEEDED) Shared library: [libEGL.so]' if profile == 'giz' else '',
+                *[f'  2: 1 12 FUNC GLOBAL DEFAULT 11 {symbol}' for symbol in symbols]
+            ])
+            old = self.reports[lib]
+            for before, after in [(lib, 'other.so'), ('0x4000', '0x1000'),
+                                  ('libc.so', 'libunicorn.so'), (symbols[0], 'removed')]:
+                self.reports[lib] = old.replace(before, after)
+                with self.assertRaises(ValueError):
+                    cores.staged([core], 'test-readelf')
+            self.reports[lib] = old
+            artwork[f'res/drawable-nodpi-v4/sticker_{core}.webp'] = (
+                cores.ROOT / 'design-concepts/platform-stickers' / (core + '.webp')).read_bytes()
+        files = cores.staged(cores.WINCE, 'test-readelf')
+        self.merged({**files, **artwork})
+        cores.check_apk(self.app, files, False)
+        for name in [*artwork, 'assets/pocketpc/game.exe', 'assets/other.crate',
+                     'assets/licenses/pocketpc/x.txt', 'assets/licenses/gizmondo/x.txt',
+                     'assets/licenses/pocketpc-art.txt', 'assets/licenses/gizmondo-art.txt',
+                     'lib/arm64-v8a/libpockethle_jni.so', 'lib/arm64-v8a/libunicorn.so',
+                     'lib/arm64-v8a/libgizmondo_jni.so']:
+            with self.subTest(name=name):
+                self.merged({**files, **artwork, name: b'changed'})
+                with self.assertRaises(ValueError):
+                    cores.check_apk(self.app, files, False)
+
     def test_inventory_matches_java_methods(self):
         for core, (cls, expected) in cores.JNI.items():
             folder = cores.ROOT / 'engines' / core / 'host'

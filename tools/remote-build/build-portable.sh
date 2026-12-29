@@ -19,4 +19,8 @@ for core in zaurus didj; do
     bash tools/linux-guest-probe/build.sh "$core" "$inputs/$core"
 done
 bash engines/bada/osp/build.sh android "$inputs/bada/symbian"
+python3 -B engines/wince-portable/build.py android pc \
+    "$inputs/pocketpc" build/wince-work-pc build/pocketpc-portable
+python3 -B engines/wince-portable/build.py android giz \
+    "$inputs/gizmondo" build/wince-work-giz build/gizmondo-portable
 python3 -B tools/portable_cores.py verify --staged
