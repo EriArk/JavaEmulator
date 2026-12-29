@@ -15,9 +15,15 @@ typedef struct {
     uint32_t address, size;
 } Allocation;
 typedef struct {
-    int32_t x, y, width, height, transparent;
+    int32_t x, y;
+    // Valid widths were 1..1024. The upper two bytes of that little-endian
+    // word are zero in earlier states, preserving ordinary layers on load.
+    int16_t width;
+    uint8_t prefix, owner;
+    int32_t height, transparent;
     uint32_t data;
 } Layer;
+_Static_assert(sizeof(Layer) == 24, "Keep the original checkpoint layout");
 typedef struct {
     uint32_t period, callback;
     uint64_t next;

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Standalone MRE file search, graphics and playback
+
+- Improved file discovery, short WAV and MP3 playback, string operations and RGB565 drawing in the [standalone MRE player](docs/checks/2026-12-30-mre-compatibility.md). Checked an older checkpoint, graphics and audio continuation on a host. No games or SDKs added.
+
 ## 2026-12-30 — Pending handheld launch and exit
 
 - Fixed early close and overlapping launches for Didj and Zodiac. Retain errors reported at exit and avoid a blank saved preview on a Zodiac resolution change. [Host regressions](docs/checks/2026-12-30-handheld-exit.md) passed. Device testing remains open.

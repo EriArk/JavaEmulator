@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #include "api.h"
+#include <stdlib.h>
 #define MINIMP3_ONLY_MP3
 #define MINIMP3_NO_SIMD
 #define MINIMP3_IMPLEMENTATION
@@ -81,27 +82,47 @@ static void stop(void) {
     vm.voice.volume = volume;
 }
 
+static int clip(const uint8_t *data, unsigned size, unsigned format, bool play,
+                uint32_t start_ms, uint32_t callback) {
+    if (!data || !size || size > 4 * 1024 * 1024 || (callback && !program(callback))) return -1;
+    if (play) stop();
+    Decode s = {0, 0, play ? vm.voice.stereo : NULL};
+    if (format == 5) {
+        if (!mp3(&s, data, size)) return -1;
+    } else if (format == 13) {
+        if (!wave(&s, data, size)) return -1;
+    } else return -1;
+    if (!play) return (uint64_t)s.frames * 1000 / 44100;
+    uint64_t start = (uint64_t)start_ms * 44100 / 1000;
+    if (start >= s.frames) return -1;
+    vm.voice.length = s.frames;
+    vm.voice.position = start;
+    vm.voice.callback = callback;
+    return 0;
+}
+
 uint32_t sound(Service id, const uint32_t *a) {
     Voice *v = &vm.voice;
     switch (id) {
         case API_audio_play_bytes: case API_audio_play_bytes_no_block: case API_audio_bytes_duration: {
-            if (a[1] > 4 * 1024 * 1024 || !range(a[0], a[1]) || !a[1]) return -1;
+            if (!range(a[0], a[1])) return -1;
             bool play = id != API_audio_bytes_duration;
-            if (play) stop();
-            Decode s = {0, 0, play ? v->stereo : NULL};
-            if (a[2] == 5) {
-                if (!mp3(&s, mem(a[0]), a[1])) return -1;
-            } else if (a[2] == 13) {
-                if (!wave(&s, mem(a[0]), a[1])) return -1;
-            } else return -1;
-            if (!play) return (uint64_t)s.frames * 1000 / 44100;
-            uint64_t start = id == API_audio_play_bytes ? (uint64_t)a[3] * 44100 / 1000 : 0;
-            uint32_t callback = a[id == API_audio_play_bytes ? 5 : 4];
-            if (start >= s.frames || (callback && !program(callback))) return -1;
-            v->length = s.frames;
-            v->position = start;
-            v->callback = callback;
-            return 0;
+            uint32_t start = id == API_audio_play_bytes ? a[3] : 0;
+            uint32_t callback = play ? a[id == API_audio_play_bytes ? 5 : 4] : 0;
+            return clip(mem(a[0]), a[1], a[2], play, start, callback);
+        }
+        case API_audio_play_file: case API_audio_play_file_ex: case API_audio_duration: {
+            unsigned size = 0;
+            uint8_t *data = read_drive_file(a[0], &size);
+            if (!data) return -1;
+            bool play = id != API_audio_duration;
+            uint32_t start = id == API_audio_play_file_ex ? a[1] : 0;
+            uint32_t callback = play ? a[id == API_audio_play_file_ex ? 3 : 1] : 0;
+            unsigned format = size >= 4 && !memcmp(data, "RIFF", 4) ? 13 : 5;
+            int result = clip(data, size, format, play, start, callback);
+            free(data);
+            // File duration is in seconds. Playback positions use milliseconds.
+            return !play && result >= 0 ? result / 1000 : result;
         }
         case API_audio_get_time: return (uint64_t)v->position * 1000 / 44100;
         case API_audio_stop: case API_audio_stop_all: stop(); return 0;

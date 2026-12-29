@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Synthetic VXP tests and optional external releases with cold process checks."""
+"""Synthetic VXP tests and optional digest-checked programs in fresh processes."""
 import argparse
 import ctypes as ct
 from hashlib import sha256
@@ -11,6 +11,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+import wave
 from zlib import crc32
 
 from fixture import program
@@ -18,11 +19,15 @@ from fixture import program
 ROOT = Path(__file__).resolve().parents[2]
 LIB = ROOT / 'build/mre-portable/libabyssmre_portable.so'
 SAMPLES = 1470
-RELEASES = {
+PROGRAMS = {
     'flappybird.vxp': '0b08a19277c18084c8ad9450872a9c374384906ff84fce39d6c331c600fbe6b6',
     'Calculator.vxp': 'a768d24c21f06964d75879d3744e298a6855bebd98583c40b6979435c16d2f30',
     'GradTest.vxp': 'd38f9ca7a99988887316809a6bd6a94635c4f76564bddea607c90d31604c46a7',
     'LittleDues.vxp': 'a254a9975e97b552285deb80f5e367484ab7d1759750cc129694da1ba4e9c183',
+    'ABookPlayer-v1-3.vxp': '1155513bef42ad95a526031bcddbfe2540b196d2da1900f8a4a7853ce3c77c80',
+    'peanut.vxp': 'd42a5611422d10bf2a454f0c43bb7da86b3ea48caa9c4ea3b22c6d97d9461e6f',
+    # Local build from the game sources, see the 2026-12-30 MRE check.
+    'mtmine64-local.vxp': '5e0c346a8d67cbd6856b6d9395b2d5bd8fe94eca28967333d40b069b0fa82de8',
 }
 
 
@@ -167,8 +172,167 @@ def capture(directory, number):
         (directory / f'{number}.rgb').write_bytes(bytes(pixels))
 
 
+def track_block(track, tick):
+    # Distinct tracks, channels and offsets, exactly 1/30 second per block.
+    level = (track + 1) * 5000 + tick * 73
+    return struct.pack('<hhhh', level, -level, -level, level) * (SAMPLES // 2)
+
+
+def audiobook(path, directory, captures):
+    drive = directory / 'fs/c'
+    slot = directory / 'slot'
+    if not slot.exists():
+        drive.mkdir(parents=True)
+        for track, name in enumerate(['A.wav', 'B.WAV']):
+            with wave.open(str(drive / name), 'wb') as out:
+                out.setparams((2, 2, 44100, 0, 'NONE', ''))
+                out.writeframes(b''.join(track_block(track, i) for i in range(30)))
+    require(lib.mre_open(bytes(path), bytes(directory)), 'ABookPlayer launch')
+    if slot.exists():
+        require(load(slot.read_bytes()), 'ABookPlayer restore')
+    else:
+        frame()
+        capture(captures, 0)
+        key(-2)
+        key(-5)
+        for tick in range(24):
+            frame()
+            require(bytes(pcm) == track_block(1, tick), 'Second track not playing')
+        capture(captures, 1)
+        key(-5)
+        for _ in range(2):
+            frame()
+            require(not any(pcm), 'Pause did not silence the player')
+        capture(captures, 2)
+        tap(60, 54)
+        frame()
+        require(bytes(pcm) == track_block(1, 24), 'Pen resume lost position')
+        slot.write_bytes(save())
+    audio = video = 0
+    for i in range(11):
+        frame()
+        # End of file should advance from B back to A via the guest callback.
+        expected = track_block(1, 25 + i) if i < 5 else track_block(0, i - 5)
+        require(bytes(pcm) == expected, f'Wrong samples at replay tick {i}')
+        audio = crc32(pcm, audio)
+        # The header contains the live local clock.
+        video = crc32(bytes(pixels)[22 * 240 * 2:], video)
+    capture(captures, 3)
+    lib.mre_close()
+    require(not lib.mre_error(), 'ABookPlayer shutdown')
+    print(f'11 blocks B to A, PCM {audio:08x}, video below clock {video:08x}')
+
+
+def peanut(path, directory, captures):
+    drive = directory / 'fs/e/peanutvxp'
+    slot = drive / 'input.ss0'
+    cold = slot.is_file()
+    if not cold:
+        drive.mkdir(parents=True)
+        # Original diagnostic. Poll the A button and choose the background
+        # palette accordingly. No boot image, logo, game or external data.
+        data = bytearray(32768)
+        data[0x100:0x104] = bytes.fromhex('00 c3 50 01')  # jump to $0150
+        data[0x134:0x139] = b'INPUT'
+        data[0x14d] = (-sum(data[0x134:0x14d]) - 25) & 255
+        code = bytes.fromhex('f3 3e 10 e0 00 f0 00 e6 01 3c e0 47 18 f3')
+        data[0x150:0x150 + len(code)] = code
+        (drive / 'input.gb').write_bytes(data)
+        (drive / 'ignore.txt').write_bytes(b'not a program')
+    require(lib.mre_open(bytes(path), bytes(directory)), 'Peanut launch')
+    frame()
+    key(-5)
+    require(frame() == 0xa12d1b5a, 'Peanut file picker')
+    capture(captures, 0)
+    key(-5)
+    idle = frame()
+    require(idle == 0x4292f055, 'Missing centred 160x144 surface')
+    capture(captures, 1)
+    if not cold:
+        lib.mre_key(2, -7)
+        require(frame() == 0xc08bb7c3, 'Peanut A down')
+    key(48)
+    frame()
+    for _ in range(3 if cold else 4):
+        key(-2)
+    key(-5)  # Load state or Save state
+    frame()
+    capture(captures, 3 if cold else 2)
+    key(-5)  # first slot
+    if cold:
+        require(frame() == 0xc08bb7c3, 'Peanut did not reload the held button')
+        capture(captures, 4)
+        lib.mre_key(1, -7)
+        require(frame() == idle, 'Peanut A release')
+        tap(10, 10)  # enables the on-screen keypad and rebuilds the canvas
+        frame()
+        lib.mre_pen(1, 210, 180)
+        frame()
+        require(pixels[80 * 240 + 120] == 0xd50a, 'Touch A down')
+        capture(captures, 5)
+        lib.mre_pen(2, 210, 180)
+        frame()
+        require(pixels[80 * 240 + 120] == 0xa2e9, 'Touch A release')
+    lib.mre_close()
+    require(not lib.mre_error() and slot.stat().st_size == 0x4208, 'Peanut guest save')
+    print('160x144 input, slot 1, 16904 bytes')
+
+
+def mine(path, directory, captures):
+    drive = directory / 'fs/e/mtmine64'
+    player = drive / 'player.bin'
+    world = drive / 'world.bin'
+    cold = player.is_file()
+    # A two-plane map in the game's own format. Start beside a tree.
+    terrain = bytearray(256 * 256 * 4)
+    terrain[2 * (126 * 256 + 128) + 1] = 3
+    tree = 2 * (128 * 256 + 129) + 1
+    if not cold:
+        drive.mkdir(parents=True)
+        terrain[tree] = 1
+        world.write_bytes(terrain)
+        player.write_bytes(struct.pack('<3I72x', 128, 128, 0))
+    require(lib.mre_open(bytes(path), bytes(directory)), 'mtmine64 launch')
+    video = frame()
+    capture(captures, 7 if cold else 0)
+    if not cold:
+        for i, (code, expected) in enumerate([
+            (-4, 0x38a84b8f), (54, 0x67bc9413), (-5, 0xc4da19ce),
+            (-5, 0x67bc9413), (-4, 0xfd3bd67b), (54, 0xe4481e9b),
+        ], 1):
+            key(code)
+            video = frame()
+            require(video == expected, f'mtmine64 action {i}')
+            capture(captures, i)
+        terrain[tree] = 0
+        terrain[tree + 2] = 6
+    else:
+        require(video == 0xe4481e9b, 'mtmine64 world after restart')
+        key(-5)
+        require(frame() == 0x271c918e, 'Three planks in inventory')
+        capture(captures, 8)
+        key(-5)
+        key(54)  # reclaim the placed plank
+        key(-4)
+        frame()
+        capture(captures, 9)
+    lib.mre_close()
+    require(not lib.mre_error(), 'mtmine64 shutdown')
+    require(world.read_bytes() == terrain, 'Unexpected map edits')
+    # This GNU Arm build stores Direction in one byte, followed by 32 inventory pairs.
+    expected = struct.pack('<3I3B69x', 130 if cold else 129, 128, 0, 2, 6, 4 if cold else 3)
+    require(player.read_bytes() == expected, 'Unexpected player or inventory')
+    print(f'mtmine64 saved position, inventory and world, frame {video:08x}')
+
+
 def play(path, directory, captures):
-    require(sha256(path.read_bytes()).hexdigest() == RELEASES[path.name], 'Wrong external VXP')
+    require(sha256(path.read_bytes()).hexdigest() == PROGRAMS[path.name], 'Wrong external VXP')
+    if path.name == 'ABookPlayer-v1-3.vxp':
+        return audiobook(path, directory, captures)
+    if path.name == 'peanut.vxp':
+        return peanut(path, directory, captures)
+    if path.name == 'mtmine64-local.vxp':
+        return mine(path, directory, captures)
     require(lib.mre_open(bytes(path), bytes(directory)), 'Cannot launch')
     slot = directory / 'slot'
     cold = slot.is_file()
@@ -256,7 +420,7 @@ def calculator(path, directory, captures):
 
 def pet(path, directory, captures):
     save_path = directory / 'fs/c/ld_pet.sav'
-    require(sha256(path.read_bytes()).hexdigest() == RELEASES[path.name], 'Wrong LittleDues')
+    require(sha256(path.read_bytes()).hexdigest() == PROGRAMS[path.name], 'Wrong LittleDues')
     # A known valid initial pet, age zero and no items. Values are created by
     # the running application, then checked for continuity across reboots.
     for i in range(3):

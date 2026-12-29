@@ -3,20 +3,48 @@
 #include <stdlib.h>
 
 extern const uint8_t mre_glyphs[]; // Indexed, digest-checked GNU Unifont BMP
+enum { CANVAS_HEADER = 32, VM_BUF = 3 };
 
 static bool valid(int32_t x, int32_t y, unsigned w, unsigned h) {
     return x >= -4096 && x <= 4096 && y >= -4096 && y <= 4096 &&
            w > 0 && w <= 1024 && h > 0 && h <= 1024;
 }
 
-static uint32_t create(int32_t x, int32_t y, unsigned w, unsigned h, int32_t transparent) {
+static uint32_t create(int32_t x, int32_t y, unsigned w, unsigned h, int32_t transparent, unsigned prefix) {
     if (!valid(x, y, w, h)) return -1;
     for (unsigned i = 0; i < LAYERS; ++i) {
         if (vm.layer[i].data) continue;
-        uint32_t data = vm_alloc(w * h * 2);
+        uint32_t data = vm_alloc(prefix + w * h * 2);
         if (!data) return -1;
-        vm.layer[i] = (Layer){x, y, w, h, transparent, data};
+        vm.layer[i] = (Layer){x, y, w, prefix, 0, h, transparent, data};
         return i + 1;
+    }
+    return -1;
+}
+
+static bool bound_to(const Layer *l, const Layer *canvas) {
+    return !l->prefix && canvas->data && !canvas->owner && canvas->prefix == CANVAS_HEADER &&
+           canvas->width == l->width && canvas->height == l->height && l->data == canvas->data + CANVAS_HEADER;
+}
+
+static bool mapped(unsigned handle) {
+    for (unsigned i = 0; i < LAYERS; ++i) if (vm.layer[i].owner == handle) return true;
+    return false;
+}
+
+// VM_BUF is a view of an existing RGB565 canvas. A guest cannot supply
+// an arbitrary memory region or map the same canvas to multiple layers.
+static uint32_t bind_canvas(const uint32_t *a) {
+    if (!valid(a[1], a[2], a[3], a[4]) || a[8] < a[3] * a[4] * 2) return -1;
+    Layer view = {a[1], a[2], a[3], 0, 0, a[4], -1, a[7]};
+    for (unsigned i = 0; i < LAYERS; ++i) {
+        if (!bound_to(&view, vm.layer + i) || mapped(i + 1)) continue;
+        view.owner = i + 1;
+        for (unsigned j = 0; j < LAYERS; ++j) {
+            if (vm.layer[j].data) continue;
+            vm.layer[j] = view;
+            return j + 1;
+        }
     }
     return -1;
 }
@@ -25,15 +53,23 @@ bool valid_layers(const Machine *m) {
     if (m->current > LAYERS) return false;
     for (unsigned i = 0; i < LAYERS; ++i) {
         const Layer *l = &m->layer[i];
-        if (!l->data) continue;
+        if (!l->data) {
+            if (l->owner || l->prefix) return false;
+            continue;
+        }
         if (!valid(l->x, l->y, l->width, l->height)) return false;
+        for (unsigned j = 0; j < i; ++j) if (m->layer[j].data == l->data) return false;
+        if (l->owner) {
+            if (l->owner > LAYERS || !bound_to(l, &m->layer[l->owner - 1])) return false;
+            continue;
+        }
+        if (l->prefix && l->prefix != CANVAS_HEADER) return false;
         bool found = false;
         for (unsigned j = 0; j < m->count; ++j) {
             Allocation b = m->blocks[j];
-            if (b.address == l->data && b.size >= (unsigned)l->width * l->height * 2) found = true;
+            if (b.address == l->data && b.size >= l->prefix + (unsigned)l->width * l->height * 2) found = true;
         }
         if (!found) return false;
-        for (unsigned j = 0; j < i; ++j) if (m->layer[j].data == l->data) return false;
     }
     return true;
 }
@@ -48,7 +84,7 @@ static Layer *buffer(uint32_t ptr) {
 }
 
 static uint32_t position(const Layer *l, int x, int y) {
-    return l->data + 2 * (y * l->width + x);
+    return l->data + l->prefix + 2 * (y * l->width + x);
 }
 
 static void point(const Layer *l, int x, int y, uint16_t color) {
@@ -141,15 +177,17 @@ uint32_t graphics(Service id, const uint32_t *a) {
     switch (id) {
         case API_graphic_get_screen_width: return MRE_WIDTH;
         case API_graphic_get_screen_height: return MRE_HEIGHT;
-        case API_graphic_create_layer: return create(a[0], a[1], a[2], a[3], a[4]);
-        case API_graphic_create_canvas: return create(0, 0, a[0], a[1], -1);
+        case API_graphic_create_layer: return create(a[0], a[1], a[2], a[3], a[4], 0);
+        case API_graphic_create_canvas: return create(0, 0, a[0], a[1], -1, 0);
         case API_graphic_create_layer_cf:
-            return a[0] ? UINT32_MAX : create(a[1], a[2], a[3], a[4], -1);
+            if (a[0]) return -1;
+            if (a[6] == VM_BUF) return bind_canvas(a);
+            return create(a[1], a[2], a[3], a[4], -1, 0);
         case API_graphic_create_canvas_cf:
-            return a[0] ? UINT32_MAX : create(0, 0, a[1], a[2], -1);
+            return a[0] ? UINT32_MAX : create(0, 0, a[1], a[2], -1, CANVAS_HEADER);
         case API_graphic_delete_layer: case API_graphic_release_canvas: {
-            if (!l) return -1;
-            uint32_t addr = l->data;
+            if (!l || mapped(a[0])) return -1;
+            uint32_t addr = l->owner ? 0 : l->data;
             *l = (Layer){0};
             if (vm.current == a[0]) vm.current = 0;
             vm_free(addr);
@@ -161,7 +199,7 @@ uint32_t graphics(Service id, const uint32_t *a) {
             return 0;
         case API_graphic_get_layer_buffer: case API_graphic_get_canvas_buffer:
             return l ? l->data : 0;
-        case API_graphic_get_canvas_buffer_size: return l ? l->width * l->height * 2 : 0;
+        case API_graphic_get_canvas_buffer_size: return l ? l->prefix + l->width * l->height * 2 : 0;
         case API_graphic_flush_layer: case API_graphic_flush_layer_non_block: return flush(a[0], a[1]);
         case API_graphic_set_clip: memcpy(vm.clip, a, sizeof(vm.clip)); return 0;
         case API_graphic_reset_clip:

@@ -16,6 +16,16 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Standalone MRE file search, graphics and playback (2026-12-30)
+
+**Local source, ARM64 debug alternative.** [MediaTek checks](checks/2026-12-30-mre-compatibility.md)
+cover bounded guest directory search, RGB565 canvas layers and short file
+playback. ABookPlayer resumed with 11 matching PCM blocks, Peanut restored
+input and display, and mtmine64 game logic with a test wrapper preserved
+construction between processes. The new library resumed a previous Flappy
+Bird slot. GradTest, Calculator and LittleDues passed on Linux. The private
+engine and release selection are unchanged. No new device result.
+
 ## Pending handheld launch and exit (2026-12-30)
 
 **Local source.** Didj and Zodiac now release a guest that exits before the first

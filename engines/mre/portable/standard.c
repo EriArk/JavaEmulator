@@ -78,6 +78,26 @@ unsigned vm_length(uint32_t addr, unsigned unit) {
     return n;
 }
 
+static bool wide_length(uint32_t addr, unsigned *length) {
+    *length = vm_length(addr, 2);
+    return range(addr, 2 * (*length + 1)) && !read16(addr + 2 * *length);
+}
+
+static int wide_string(Service id, uint32_t dst, uint32_t src) {
+    unsigned left = 0, right;
+    if (!wide_length(src, &right) || (id != API_wstrcpy && !wide_length(dst, &left))) return -1;
+    if (id == API_wstrcmp) {
+        for (unsigned i = 0; i < left && i < right; ++i) {
+            int delta = read16(dst + 2 * i) - read16(src + 2 * i);
+            if (delta) return delta;
+        }
+        return (int)left - (int)right;
+    }
+    if (!range(dst, 2 * (left + right + 1))) return -1;
+    memmove(mem(dst + 2 * left), mem(src), 2 * (right + 1));
+    return left + right;
+}
+
 static unsigned convert(uint32_t dst, unsigned size, uint32_t src, bool wide) {
     unsigned step = wide ? 2 : 1, input = wide ? 1 : 2;
     if (!range(dst, size) || !range(src, input) || size < step) return 0;
@@ -215,6 +235,8 @@ uint32_t standard(Service id, const uint32_t *a) {
             return (vm.random >> 16) & 32767;
         case API_srand: vm.random = a[0]; return 0;
         case API_wstrlen: return vm_length(a[0], 2);
+        case API_wstrcpy: case API_wstrcat: case API_wstrcmp:
+            return wide_string(id, a[0], a[1]);
         case API_strlen: return vm_length(a[0], 1);
         case API_ascii_to_ucs2: case API_gb2312_to_ucs2:
             return convert(a[0], a[1], a[2], true);

@@ -69,8 +69,9 @@ static bool service(uint32_t id, uint32_t *r) {
     } else if (!id) {
         r[0] = resolve(r[0]);
     } else {
-        uint32_t args[8] = {r[0], r[1], r[2], r[3]};
+        uint32_t args[9] = {r[0], r[1], r[2], r[3]};
         if (range(r[13], 16)) memcpy(args + 4, mem(r[13]), 16);
+        if (id == API_graphic_create_layer_cf && range(r[13], 20)) args[8] = read32(r[13] + 16);
 #ifdef MRE_TRACE
         static unsigned calls;
         if (calls++ < 60) fprintf(stderr, "%s %08x %08x %08x %08x sp=%08x\n",

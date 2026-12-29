@@ -2,6 +2,7 @@
 // The only host paths visible to a VXP are relative to its own fs/c, d or e.
 // Resolve one component at a time without following symlinks.
 #include "api.h"
+#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -21,6 +22,15 @@ typedef struct {
 
 static int root = -1;
 static File files[HANDLES];
+enum { SEARCHES = 8, SEARCH_LIMIT = 4096, INFO_BYTES = 524, EXT_INFO_BYTES = 592 };
+typedef struct {
+    DIR *dir;
+    char pattern[NAME_BYTES];
+    unsigned remaining;
+    bool extended;
+    char drive;
+} Search;
+static Search searches[SEARCHES];
 static unsigned allocated;
 static uint32_t minimum_time, last_time;
 
@@ -61,7 +71,7 @@ bool drives_open(const char *path) {
     return true;
 }
 
-static int resolve(uint32_t addr, char *name) {
+static int resolve(uint32_t addr, char *name, bool directory, char *letter) {
     char path[NAME_BYTES];
     unsigned n = vm_length(addr, 2);
     if (!n || n >= NAME_BYTES || !range(addr, 2 * n + 2)) return -1;
@@ -70,6 +80,7 @@ static int resolve(uint32_t addr, char *name) {
         if (c < 32 || c >= 127 || (c == ':' && i != 1)) return -1;
         path[i] = c == '\\' ? '/' : (char)c;
     }
+    if (directory && path[n - 1] == '/') --n;
     path[n] = 0;
     char *part = path;
     char drive = 'c';
@@ -79,6 +90,7 @@ static int resolve(uint32_t addr, char *name) {
         part += 2;
     }
     if (*part == '/') ++part;
+    if (letter) *letter = drive - 'a' + 'A';
     int dir = subdir(root, (char[]){drive, 0}, false);
     while (dir >= 0) {
         char *slash = strchr(part, '/');
@@ -98,6 +110,114 @@ static int resolve(uint32_t addr, char *name) {
         part = slash + 1;
     }
     return -1;
+}
+
+static int get_path(uint32_t src, uint32_t dst) {
+    unsigned n = vm_length(src, 2);
+    if (!n || n >= 260 || !range(src, 2 * (n + 1))) return -1;
+    while (n && read16(src + 2 * (n - 1)) != '\\' && read16(src + 2 * (n - 1)) != '/') --n;
+    if (!n || !range(dst, 2 * (n + 1))) return -1;
+    memmove(mem(dst), mem(src), 2 * n);
+    write16(dst + 2 * n, 0);
+    return 0;
+}
+
+static void wide_name(uint32_t dst, const char *name) {
+    do {
+        write16(dst, (unsigned char)*name);
+        dst += 2;
+    } while (*name++);
+}
+
+static char uppercase(char c) { return c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c; }
+
+// DOS-style wildcards apply only to the final component. A phone's *.*
+// also finds directories and filenames without an extension.
+static bool matches(const char *pattern, const char *name) {
+    if (!strcmp(pattern, "*.*")) return true;
+    const char *star = NULL, *retry = NULL;
+    while (*name) {
+        if (*pattern == '*') {
+            star = ++pattern;
+            retry = name;
+        } else if (*pattern == '?' || uppercase(*pattern) == uppercase(*name)) {
+            ++pattern;
+            ++name;
+        } else if (star) {
+            pattern = star;
+            name = ++retry;
+        } else return false;
+    }
+    while (*pattern == '*') ++pattern;
+    return !*pattern;
+}
+
+static void close_search(Search *s) {
+    if (s->dir) closedir(s->dir);
+    *s = (Search){0};
+}
+
+static int next_entry(Search *s, uint32_t out) {
+    unsigned bytes = s->extended ? EXT_INFO_BYTES : INFO_BYTES;
+    if (!range(out, bytes)) return -1;
+    while (s->remaining) {
+        --s->remaining;
+        struct dirent *entry = readdir(s->dir);
+        if (!entry) break;
+        const char *name = entry->d_name;
+        if (name[0] == '.' || strlen(name) >= NAME_BYTES || strpbrk(name, "\\/:*?")) continue;
+        const char *p = name;
+        while (*p >= 32 && *p < 127) ++p;
+        if (*p || !matches(s->pattern, name)) continue;
+        struct stat st;
+        if (fstatat(dirfd(s->dir), name, &st, AT_SYMLINK_NOFOLLOW)) continue;
+        bool directory = S_ISDIR(st.st_mode);
+        if (!directory && (!S_ISREG(st.st_mode) || st.st_size < 0 || st.st_size > FILE_LIMIT)) continue;
+
+        // ARM vm_fileinfo_t and vm_fileinfo_ext both begin with 260 UCS2
+        // code units. Never expose a host path, inode or native structure.
+        memset(mem(out), 0, bytes);
+        wide_name(out, name);
+        write32(out + (s->extended ? 580 : 520), directory ? 0 : st.st_size);
+        if (s->extended) {
+            const char *dot = strrchr(name, '.');
+            unsigned base = dot ? (unsigned)(dot - name) : strlen(name);
+            if (base <= 8 && (!dot || strlen(dot + 1) <= 3)) {
+                for (unsigned i = 0; i < base; ++i) mem(out)[520 + i] = uppercase(name[i]);
+                if (dot) for (unsigned i = 0; dot[i + 1]; ++i) mem(out)[528 + i] = uppercase(dot[i + 1]);
+            }
+            mem(out)[531] = directory ? 0x10 : 0x20;
+            write32(out + 584, s->drive);
+        }
+        return 0;
+    }
+    s->remaining = 0;
+    return -1;
+}
+
+static int find_file(Service id, uint32_t value, uint32_t out) {
+    bool extended = id == API_find_first_ext || id == API_find_next_ext || id == API_find_close_ext;
+    if (id == API_find_first || id == API_find_first_ext) {
+        unsigned i = 0;
+        while (i < SEARCHES && searches[i].dir) ++i;
+        if (i == SEARCHES) return -1;
+        Search *s = searches + i;
+        int fd = resolve(value, s->pattern, false, &s->drive);
+        if (fd < 0) return -1;
+        s->dir = fdopendir(fd);
+        if (!s->dir) { close(fd); return -1; }
+        s->extended = extended;
+        s->remaining = SEARCH_LIMIT;
+        if (next_entry(s, out)) { close_search(s); return -1; }
+        return HANDLES + i + 1;
+    }
+    unsigned index = value - HANDLES - 1;
+    if (index >= SEARCHES) return -1;
+    Search *s = searches + index;
+    if (!s->dir || s->extended != extended) return -1;
+    if (id == API_find_next || id == API_find_next_ext) return next_entry(s, out);
+    close_search(s);
+    return 0;
 }
 
 static bool reserve(File *f, unsigned size) {
@@ -126,7 +246,7 @@ static int open_file(uint32_t address, unsigned mode) {
     while (index < HANDLES && files[index].open) ++index;
     if (index == HANDLES) return -1;
     File *f = &files[index];
-    f->directory = resolve(address, f->name);
+    f->directory = resolve(address, f->name, false, NULL);
     if (f->directory < 0) return -1;
     f->open = true;
     f->writable = mode != 1;
@@ -157,6 +277,19 @@ error:
     return -1;
 }
 
+// Transfer the bounded read-only buffer to the decoder. No file handle
+// or host pointer survives the service call or enters a checkpoint.
+uint8_t *read_drive_file(uint32_t path, unsigned *length) {
+    int handle = open_file(path, 1);
+    if (handle < 0) return NULL;
+    File *f = &files[handle - 1];
+    uint8_t *data = f->bytes;
+    *length = f->length;
+    f->bytes = NULL;
+    release(f);
+    return data;
+}
+
 static bool commit(File *f) {
     if (f->write_failed) return false;
     if (!f->dirty) return true;
@@ -182,12 +315,14 @@ static bool commit(File *f) {
 }
 
 bool drives_busy(void) {
+    for (unsigned i = 0; i < SEARCHES; ++i) if (searches[i].dir) return true;
     for (unsigned i = 0; i < HANDLES; ++i) if (files[i].open) return true;
     return false;
 }
 
 bool drives_close(void) {
     bool ok = true;
+    for (unsigned i = 0; i < SEARCHES; ++i) close_search(searches + i);
     for (unsigned i = 0; i < HANDLES; ++i) {
         // Preserve the last commit if guest execution failed during a save.
         if ((files[i].dirty && *mre_error()) || !commit(&files[i])) ok = false;
@@ -209,7 +344,7 @@ bool drives_close(void) {
 
 static int path_op(Service id, uint32_t path) {
     char name[NAME_BYTES];
-    int dir = resolve(path, name);
+    int dir = resolve(path, name, id == API_file_mkdir, NULL);
     if (dir < 0) return -1;
     int result = -1;
     struct stat st;
@@ -226,6 +361,15 @@ static int path_op(Service id, uint32_t path) {
 
 uint32_t storage(Service id, const uint32_t *a) {
     switch (id) {
+        case API_get_exec_filename:
+            // MreLibrary installs each title as game.vxp in its own sandbox.
+            if (!range(a[0], 2 * sizeof("C:\\game.vxp"))) return -1;
+            wide_name(a[0], "C:\\game.vxp");
+            return 0;
+        case API_get_path: return get_path(a[0], a[1]);
+        case API_find_first: case API_find_first_ext: case API_find_next: case API_find_next_ext:
+            return find_file(id, a[0], a[1]);
+        case API_find_close: case API_find_close_ext: return find_file(id, a[0], 0);
         case API_get_system_driver: return 'C';
         case API_get_removeable_driver: case API_get_removable_driver: return 'E';
         case API_file_open: return open_file(a[0], a[1]);

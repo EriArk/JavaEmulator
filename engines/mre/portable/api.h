@@ -18,6 +18,7 @@ uint32_t mix_frame(int16_t *stereo);
 unsigned vm_length(uint32_t addr, unsigned unit);
 bool valid_layers(const Machine *m);
 uint32_t storage(Service id, const uint32_t *args);
+uint8_t *read_drive_file(uint32_t path, unsigned *length);
 bool drives_open(const char *path);
 bool drives_close(void);
 bool drives_busy(void);

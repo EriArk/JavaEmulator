@@ -11,6 +11,64 @@ static uint32_t path(const char *name) {
     return target;
 }
 
+static void search_files(const char *root) {
+    assert(drives_open(root));
+    unsigned out = VM_BASE + 2048, other = out + 1024;
+    assert(SYS(get_exec_filename, out) == 0);
+    assert(!memcmp(mem(out), mem(path("C:\\game.vxp")), 24));
+    assert(SYS(get_path, out, other) == 0 && !memcmp(mem(other), mem(path("C:\\")), 8));
+    assert(SYS(get_path, out, VM_TOP - 6) == UINT32_MAX);
+    assert(SYS(get_exec_filename, VM_TOP - 2) == UINT32_MAX);
+    assert(SYS(file_mkdir, path("d:\\songs\\")) == 0);
+    assert(SYS(file_mkdir, path("d:/songs/empty")) == 0);
+    unsigned f = SYS(file_open, path("d:/songs/a.WAV"), 4);
+    assert(f == 1 && SYS(file_write, f, out, 24, other) == 24 && SYS(file_close, f) == 0);
+    assert(SYS(find_first, path("C:/*"), out) == UINT32_MAX); // only a symlink
+    assert(SYS(find_first, path("E:/link/*"), out) == UINT32_MAX);
+    assert(SYS(find_first_ext, path("E:/../*"), out) == UINT32_MAX);
+    assert(SYS(find_first, path("D:/songs/*.wav"), VM_TOP - 523) == UINT32_MAX);
+    assert(SYS(find_first_ext, path("D:/songs/*"), VM_TOP - 591) == UINT32_MAX);
+    assert(!drives_busy());
+    write32(out + 524, 0xdeadcafe);
+    unsigned a = SYS(find_first, path("d:/songs/*.wa*"), out);
+    assert(a != UINT32_MAX && !memcmp(mem(out), mem(path("a.WAV")), 12));
+    assert(read32(out + 520) == 24 && read32(out + 524) == 0xdeadcafe);
+    assert(SYS(find_next, a, out) == UINT32_MAX && drives_busy());
+    assert(SYS(find_close_ext, a) == UINT32_MAX);
+    unsigned b = SYS(find_first_ext, path("D:\\songs\\*.*"), other);
+    assert(b != UINT32_MAX && a != b);
+    assert(SYS(find_close, a) == 0 && SYS(find_close, a) == UINT32_MAX && drives_busy());
+    assert(SYS(find_next_ext, b, VM_TOP - 2) == UINT32_MAX);
+    unsigned found = 0;
+    for (int i = 0; i < 2; i++) {
+        if (i) assert(SYS(find_next_ext, b, other) == 0);
+        assert(read32(other + 584) == 'D');
+        if (mem(other)[531] == 0x10) {
+            assert(!memcmp(mem(other), mem(path("empty")), 12) && !read32(other + 580));
+            found |= 1;
+        } else {
+            assert(mem(other)[531] == 0x20 && read32(other + 580) == 24);
+            assert(!memcmp(mem(other + 528), "WAV", 3));
+            found |= 2;
+        }
+    }
+    assert(found == 3 && SYS(find_next_ext, b, other) == UINT32_MAX);
+    assert(SYS(find_close_ext, b) == 0 && !drives_busy());
+    assert(SYS(find_first_ext, path("D:/songs/?.wav"), other) != UINT32_MAX);
+    assert(drives_close() && !drives_busy()); // abandoned cursor
+    assert(drives_open(root) && SYS(find_next_ext, b, other) == UINT32_MAX);
+    assert(drives_close());
+    assert(standard(API_wstrcpy, (uint32_t[]){out, path("abc")}) == 3);
+    assert(standard(API_wstrcat, (uint32_t[]){out, path("def")}) == 6);
+    assert(!standard(API_wstrcmp, (uint32_t[]){out, path("abcdef")}));
+    assert(standard(API_wstrcmp, (uint32_t[]){out, path("abcd")}));
+    write16(VM_TOP - 2, 'x');
+    assert(standard(API_wstrcat, (uint32_t[]){VM_TOP - 2, out}) == UINT32_MAX);
+    assert(standard(API_wstrcpy, (uint32_t[]){out, VM_TOP - 2}) == UINT32_MAX);
+    assert(standard(API_wstrcpy, (uint32_t[]){VM_TOP - 2, out}) == UINT32_MAX);
+    assert(read16(VM_TOP - 2) == 'x');
+}
+
 static void files(const char *root) {
     assert(drives_open(root));
     assert(SYS(file_open, path("C:\\..\\outside"), 4) == UINT32_MAX);
@@ -77,8 +135,8 @@ static void files(const char *root) {
     assert(drives_close());
 }
 
-static void audio(void) {
-    uint32_t a = VM_BASE;
+static void audio(const char *root) {
+    uint32_t a = VM_BASE + 4096;
     uint32_t samples = 1600;
     uint8_t *p = mem(a);
     memcpy(p, "RIFF", 4);
@@ -107,6 +165,19 @@ static void audio(void) {
     assert(!mix_frame(pcm) && vm.voice.position == 2 * MRE_SAMPLES);
     assert(!sound(API_audio_stop_all, args));
     assert(!vm.voice.length);
+    assert(drives_open(root));
+    unsigned f = SYS(file_open, path("c:/tone.wav"), 4);
+    assert(f == 1 && SYS(file_write, f, a, samples + 44, VM_BASE) == samples + 44);
+    assert(!SYS(file_close, f));
+    assert(sound(API_audio_play_file, (uint32_t[]){path("C:/link"), 0}) == UINT32_MAX);
+    assert(sound(API_audio_play_file, (uint32_t[]){path("E:/link/file"), 0}) == UINT32_MAX);
+    assert(sound(API_audio_play_file, (uint32_t[]){path("C:/../file"), 0}) == UINT32_MAX);
+    assert(!sound(API_audio_play_file, (uint32_t[]){path("C:/tone.wav"), 0}));
+    assert(!drives_busy() && vm.voice.length == 8820 && !vm.voice.position);
+    assert(!sound(API_audio_play_file_ex, (uint32_t[]){path("C:/tone.wav"), 100, 4, 0}));
+    assert(!drives_busy() && vm.voice.position == 4410);
+    assert(sound(API_audio_play_file_ex, (uint32_t[]){path("C:/tone.wav"), 200, 4, 0}) == UINT32_MAX);
+    assert(drives_close());
     write32(a + 40, samples + 1);
     assert(sound(API_audio_play_bytes, args) == UINT32_MAX);
 }
@@ -144,11 +215,49 @@ static void layers(void) {
     assert(!vm.count);
 }
 
+static void canvas(void) {
+    unsigned h = graphics(API_graphic_create_canvas_cf, (uint32_t[]){0, 8, 4});
+    assert(h == 1 && vm.count == 1 && valid_layers(&vm));
+    uint32_t buf = graphics(API_graphic_get_canvas_buffer, &h);
+    assert(graphics(API_graphic_get_canvas_buffer_size, &h) == 32 + 64);
+    uint32_t args[] = {0, 6, 8, 8, 4, UINT32_MAX, 3, buf + 32, 63};
+    assert(graphics(API_graphic_create_layer_cf, args) == UINT32_MAX);
+    args[8] = 64;
+    args[7] = buf + 34;
+    assert(graphics(API_graphic_create_layer_cf, args) == UINT32_MAX);
+    args[7] = buf + 32;
+    unsigned view = graphics(API_graphic_create_layer_cf, args);
+    assert(view == 2 && vm.count == 1 && valid_layers(&vm));
+    assert(graphics(API_graphic_create_layer_cf, args) == UINT32_MAX);
+    assert(graphics(API_graphic_release_canvas, &h) == UINT32_MAX);
+    assert(!vm_resize(buf, 2048));
+    vm_free(buf);
+    write16(buf + 32, 0xf800);
+    write16(buf + 94, 0x001f);
+    write32(VM_BASE, view);
+    assert(!graphics(API_graphic_flush_layer, (uint32_t[]){VM_BASE, 1}));
+    assert(vm.frame[8 * MRE_WIDTH + 6] == 0xf800 && vm.frame[11 * MRE_WIDTH + 13] == 0x001f);
+    vm.layer[1].owner = 2;
+    assert(!valid_layers(&vm));
+    vm.layer[1].owner = 1;
+    vm.layer[1].data += 2;
+    assert(!valid_layers(&vm));
+    vm.layer[1].data -= 2;
+    vm.blocks[0].size -= 8;
+    assert(!valid_layers(&vm));
+    vm.blocks[0].size += 8;
+    assert(valid_layers(&vm));
+    assert(!graphics(API_graphic_delete_layer, &view) && vm.count == 1);
+    assert(!graphics(API_graphic_release_canvas, &h) && !vm.count);
+}
+
 int main(int argc, char **argv) {
     assert(argc == 2);
+    search_files(argv[1]);
+    audio(argv[1]);
     files(argv[1]);
     layers();
-    audio();
-    puts("MRE storage, guest memory, clipped RGB565, indexed images and WAV passed");
+    canvas();
+    puts("MRE drives, searches, strings, guest memory, RGB565 views, images and WAV passed");
     return 0;
 }
