@@ -12,6 +12,11 @@ case "$target" in
       pins=("${3:?Expected inputs SHA-256}" "${4:?Expected sources SHA-256}")
     fi ;;
   armv7) engine=(-Parmv7=true); build_dir=armv7 ;;
+  pmb)
+    [[ "$mode" == debug && $# == 3 && ${3:-} =~ ^[0-9a-f]{64}$ ]] || exit 2
+    pins=("$3")
+    engine=(-Ppmb887xProbe=true -PpmbCore=portable)
+    build_dir=. ;;
   portable)
     [[ "$mode" == debug && $# == 3 && ${3:-} =~ ^[0-9a-f]{64}$ ]] || exit 2
     pins=("$3")
@@ -29,7 +34,7 @@ case "$target" in
             -PzaurusProbe=true -PzaurusCore=portable -PdidjProbe=true -PdidjCore=portable
             -PbadaProbe=true -PbadaCore=osp)
     build_dir=. ;;
-  *) echo 'Expected combined, platform, portable or armv7 target' >&2; exit 2 ;;
+  *) echo 'Expected combined, platform, portable, pmb or armv7 target' >&2; exit 2 ;;
 esac
 case "$mode" in
   unsigned) variant=Release; extra=(-PunsignedRelease=true); guard=(:app:verifyProductionApks) ;;
@@ -53,6 +58,13 @@ if [[ "$target" == portable ]]; then
   bash tools/remote-build/build-portable.sh
   # Compile the instrumentation code even though this builder has no device.
   extra+=(:app:compileFdroidDebugAndroidTestJavaWithJavac)
+elif [[ "$target" == pmb ]]; then
+  # A fresh checkout must not contain artifacts from a previous private run.
+  [[ ! -e build && ! -L build ]]
+  python3 -B tools/pmb887x-probe/receipt.py verify /sources/pmb-stage /out/PMB-BUILD.json "${pins[0]}"
+  mkdir build
+  cp -a /sources/pmb-stage build/pmb887x-portable
+  python3 -B tools/portable_cores.py verify --staged --core pmb887x
 elif [[ "$target" != armv7 ]]; then
   python3 tools/test_restore_symbian_sources.py
   bash tools/remote-build/verify-build-guards.sh
@@ -79,15 +91,24 @@ if target_name == 'platform':
                     '--inputs', '/sources/platform-inputs.zip', '--inputs-sha256', pins[0],
                     '--apk', source], check=True)
     provenance = dict(platformInputsSha256=pins[0], platformSourcesSha256=pins[1])
-elif target_name == 'portable':
+elif target_name in ('portable', 'pmb'):
     config_dir = base / 'generated/source/buildConfig'
     configs = [path for path in config_dir.glob('**/ru/playsoftware/j2meloader/BuildConfig.java')
                if path.relative_to(config_dir).parts[:-4] in (('fdroid', 'debug'), ('fdroidDebug',))]
     if len(configs) != 1:
         raise ValueError(f'Expected a single F-Droid debug BuildConfig, found {configs}')
-    subprocess.run([sys.executable, '-B', 'tools/portable_matrix.py', '--config', configs[0]], check=True)
-    subprocess.run([sys.executable, '-B', 'tools/portable_cores.py', 'verify', '--apk', source], check=True)
-    provenance = dict(portableKitSha256=pins[0])
+    pmb = target_name == 'pmb'
+    flag = '--pmb-config' if pmb else '--config'
+    subprocess.run([sys.executable, '-B', 'tools/portable_matrix.py', flag, configs[0]], check=True)
+    subset = ['--core', 'pmb887x'] if pmb else []
+    subprocess.run([sys.executable, '-B', 'tools/portable_cores.py', 'verify', *subset, '--apk', source], check=True)
+    if pmb:
+        subprocess.run([sys.executable, '-B', 'tools/pmb887x-probe/receipt.py', 'verify',
+                        'build/pmb887x-portable', '/out/PMB-BUILD.json', pins[0]], check=True)
+        receipt = pathlib.Path('/out/PMB-BUILD.json')
+        provenance = dict(pmbSourcesSha256=pins[0], pmbBuildSha256=hashlib.sha256(receipt.read_bytes()).hexdigest())
+    else:
+        provenance = dict(portableKitSha256=pins[0])
 target = pathlib.Path('/out') / source.name
 shutil.copy2(source, target)
 mapping = base / 'outputs/mapping/fdroidRelease/mapping.txt'

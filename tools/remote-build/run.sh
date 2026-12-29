@@ -18,6 +18,11 @@ case "$target" in
       echo 'Use debug portable with the reviewed portable kit SHA-256' >&2; exit 2;
     }
     pins=("$4") ;;
+  pmb)
+    [[ "$mode" == debug && $# == 4 && ${4:-} =~ ^[0-9a-f]{64}$ ]] || {
+      echo 'Use debug pmb with the verified Siemens sources SHA-256' >&2; exit 2;
+    }
+    pins=("$4") ;;
   *) exit 2 ;;
 esac
 root=${ABYSSME_BUILD_ROOT:-"$HOME/abyssme-build"}
@@ -43,12 +48,17 @@ repo="$root/repo"
 symbian="$root/symbian"
 unpacked="$root/sources/unpacked"
 source_mount=()
-if [[ "$target" == platform || "$target" == portable ]]; then
+if [[ "$target" == platform || "$target" == portable || "$target" == pmb ]]; then
   archives=(platform-inputs.zip platform-sources.zip)
   if [[ "$target" == portable ]]; then archives=(portable-kit.zip); fi
+  if [[ "$target" == pmb ]]; then archives=(pmb-sources.zip); fi
   for name in "${archives[@]}"; do
     archive="$root/sources/$target/$revision/$name"
     [[ -f "$archive" && ! -L "$archive" ]] || { echo "Missing regular file: $archive" >&2; exit 2; }
+    if [[ "$target" == pmb && $(sha256sum < "$archive") != "${pins[0]}  -" ]]; then
+      echo 'Wrong Siemens archive digest' >&2
+      exit 2
+    fi
     source_mount+=(-v "$archive:/sources/$name:ro")
   done
   # Neither the normal checkout nor its ignored inputs/outputs enter this build.
@@ -109,6 +119,16 @@ run="$(date -u +%Y%m%dT%H%M%SZ)-${revision:0:12}-$mode-$target"
 out="$root/out/$run"
 mkdir "$out"
 docker image inspect "$image" --format '{{.Id}}' > "$out/IMAGE-ID.txt"
+if [[ "$target" == pmb ]]; then
+  # Keep the Linux process and all of its build evidence separate from the NDK.
+  # The server lock remains held across both serial container invocations.
+  wait_for_memory
+  work="$root/pmb-work/$run"
+  mkdir -p "$root/pmb-work"
+  mkdir "$work"
+  bash "$repo/tools/remote-build/build-pmb.sh" "$repo" "$archive" "${pins[0]}" "$work" "$out"
+  source_mount=(-v "$work/clean/stage:/sources/pmb-stage:ro")
+fi
 wait_for_memory
 docker run --rm --name abyssme-build-run --cpus=2 --memory=4g --memory-swap=4g \
   --pids-limit=512 --cap-drop=ALL --security-opt=no-new-privileges --read-only \

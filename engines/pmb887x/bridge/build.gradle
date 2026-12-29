@@ -1,21 +1,48 @@
 plugins { id 'com.android.library' }
+def core = providers.gradleProperty('pmbCore').getOrElse('private')
+if (!(core in ['private', 'portable'])) throw new GradleException('Use pmbCore=private or portable')
+def portable = core == 'portable'
+if (portable && (providers.gradleProperty('pmb887xProbe').orNull != 'true' ||
+        providers.gradleProperty('platformRelease').orNull == 'true' ||
+        providers.gradleProperty('armv7').orNull == 'true'))
+    throw new GradleException('The portable PMB887x runtime requires the ARM64 debug probe')
+def stage = rootProject.file(portable ? 'build/pmb887x-portable' : 'build/pmb887x')
 android {
     namespace 'io.github.eriark.abyssme.pmb887x.bridge'
     compileSdk 34
-    defaultConfig { minSdk 29 }
-    sourceSets.main.jniLibs.srcDir rootProject.file('build/pmb887x/jniLibs')
-    sourceSets.main.assets.srcDir rootProject.file('build/pmb887x/assets')
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        minSdk 29
+        buildConfigField 'boolean', 'PORTABLE', portable.toString()
+        if (portable) ndk { abiFilters 'arm64-v8a' }
+    }
+    if (portable) {
+        // Never merge the private notice or libraries into the portable variant.
+        sourceSets.main.jniLibs.setSrcDirs([new File(stage, 'jniLibs')])
+        sourceSets.main.assets.setSrcDirs([new File(stage, 'assets')])
+    } else {
+        sourceSets.main.jniLibs.srcDir new File(stage, 'jniLibs')
+        sourceSets.main.assets.srcDir new File(stage, 'assets')
+    }
 }
-def sticker = tasks.register('preparePmbSticker', Copy) {
+def sticker = tasks.register('preparePmbSticker', Sync) {
     from rootProject.file('design-concepts/platform-stickers/pmb.webp')
     into layout.buildDirectory.dir('generated/sticker/res/drawable-nodpi')
     rename { 'sticker_pmb887x.webp' }
 }
 android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/sticker/res')
-tasks.named('preBuild').configure {
-    dependsOn sticker
-    doLast {
-        if (!rootProject.file('build/pmb887x/assets/pmb887x/libraries').isFile())
-            throw new GradleException('Stage the native PMB887x runtime before building this private variant')
+tasks.named('preBuild').configure { dependsOn sticker }
+if (portable) {
+    def verify = tasks.register('verifyPmbPortable', Exec) {
+        commandLine providers.gradleProperty('museumPython').getOrElse('python3'), '-B',
+                rootProject.file('tools/pmb887x-probe/check.py'), stage
+    }
+    tasks.named('preBuild').configure { dependsOn verify }
+} else {
+    tasks.named('preBuild').configure {
+        doLast {
+            if (!new File(stage, 'assets/pmb887x/libraries').isFile())
+                throw new GradleException('Stage the native PMB887x runtime before building this private variant')
+        }
     }
 }

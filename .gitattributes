@@ -123,6 +123,7 @@ test-games/sudoku-j2me/*.zip -text
 /design-concepts/platform-stickers/leapster.webp -export-ignore
 /design-concepts/platform-stickers/motoezx.webp -export-ignore
 /design-concepts/platform-stickers/motomagx.webp -export-ignore
+/design-concepts/platform-stickers/pmb.webp -export-ignore
 /design-concepts/platform-stickers/pocketpc.webp -export-ignore
 /design-concepts/platform-stickers/rzone.webp -export-ignore
 /design-concepts/platform-stickers/tinyarcade.webp -export-ignore

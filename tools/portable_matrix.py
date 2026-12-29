@@ -19,6 +19,7 @@ SELECTIONS = {
     'gizmondo': ('GIZMONDO_PROBE', {23}),
     'zodiac': ('ZODIAC_PROBE', {49}),
     'gp2x': ('GP2X_PROBE WIZ_PROBE CAANOO_PROBE', {56, 57, 58}),
+    'pmb887x': ('PMB887X_PROBE', {61}),
     'nokiageos': ('NOKIAGEOS_PROBE', {62}),
     'nokia': ('LINUX_PHONE_PROBE', {63, 64}),
     'wp7': ('WP7_PROBE', {66}),
@@ -47,7 +48,7 @@ def release_gates(settings, app):
             | set(re.findall(r"'([A-Z0-9_]+_PROBE)'", extra)) | {'SYMBIAN_EXPERIMENT'})
 
 
-def matrix(config=None):
+def matrix(config=None, pmb_config=None):
     root = catalogue.ROOT
     data = root / catalogue.CATALOGUE
     flags = catalogue.tester_flags(data)
@@ -61,7 +62,10 @@ def matrix(config=None):
     catalogue.check_ids(public, catalogue.registry(release)[1], 'ARM64 public selection')
     if not public <= tester:
         raise ValueError(f'Public shelves absent from tester: {sorted(public-tester)}')
-    catalogue.check_ids(set(portable_cores.selections()), set(SELECTIONS), 'Portable targets')
+    separate = portable_cores.PMB
+    catalogue.check_ids({*portable_cores.selections(), separate}, set(SELECTIONS), 'Portable targets')
+    if separate in portable_cores.selections():
+        raise ValueError('Siemens must use the separate Linux process build')
     blank = dict.fromkeys(flags, False)
     base = catalogue.registry(blank)[1]
     owner = {}
@@ -79,35 +83,54 @@ def matrix(config=None):
         combined.update(selected)
     union = public.union(owner)
     catalogue.check_ids(union, catalogue.registry(combined)[1], 'Public plus portable projection')
+    # The public projection above counts distinct shelves across both targets.
+    # No single shipping APK is inferred from this union.
+    separate_ids = SELECTIONS[separate][1]
+    shared = set(owner) - separate_ids
+    if pmb_config is not None:
+        generated = catalogue.config_flags(pmb_config)
+        catalogue.check_ids(base | separate_ids, catalogue.registry(generated)[1], 'Siemens debug selection')
+        for name, wanted in [('PMB887X_PROBE', True), ('PMB887X_PORTABLE', True),
+                             ('MAME_HANDHELDS_PROBE', False)]:
+            if generated.get(name) is not wanted:
+                raise ValueError(f'Expected {name}={wanted} in Siemens debug build')
     if config is not None:
         # The isolated debug configuration need not include the public hosts.
         generated = catalogue.config_flags(config)
         _, built = catalogue.registry(generated)
-        catalogue.check_ids(set(owner), built - (public - owner.keys()),
+        catalogue.check_ids(shared, built - (public - owner.keys()),
                             'Portable debug selection')
         # A visible shelf alone cannot prove which host opens the game.
         for name, wanted in [('GP32_PORTABLE', True), ('GP2X_PORTABLE', True), ('ZODIAC_PORTABLE', True),
                              ('WP7_PORTABLE', True), ('NOKIAGEOS_PORTABLE', True),
+                             ('PMB887X_PORTABLE', False),
                              ('MAME_HANDHELDS_PROBE', False)]:
             if generated.get(name) is not wanted:
                 raise ValueError(f'Expected {name}={wanted} in portable debug build')
     return dict(tag=published['tag'], public=len(public), tester=len(tester),
                 additional=len(tester-public), candidates=len(union-public),
+                shared_candidates=len(shared-public), separate_candidates=sorted(separate_ids-public),
                 remaining=len(tester-union), replacements=sorted(owner.keys() & public),
-                shelves=[dict(id=i, name=labels[i], module=owner.get(i)) for i in sorted(tester-public)])
+                shelves=[dict(id=i, name=labels[i], module=owner.get(i),
+                              target='pmb' if i in separate_ids else 'portable' if i in shared else None)
+                         for i in sorted(tester-public)])
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, help='Optional generated BuildConfig.java for all portable modules')
+    parser.add_argument('--pmb-config', type=Path, help='Generated BuildConfig.java for the isolated Siemens target')
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
-    result = matrix(args.config.read_text(encoding='utf-8') if args.config else None)
+    result = matrix(args.config.read_text(encoding='utf-8') if args.config else None,
+                    args.pmb_config.read_text(encoding='utf-8') if args.pmb_config else None)
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         print('{tag} ARM64 {public}, tester {tester}, additions {additional}, '
               'local source candidates {candidates}, remaining {remaining}'.format(**result))
+        print('Shared portable additions:', result['shared_candidates'],
+              'Separate Siemens IDs:', *result['separate_candidates'])
         print('Already public replacement IDs:', *result['replacements'])
         for shelf in result['shelves']:
             print(f"{shelf['id']:2}  {shelf['module'] or '-':16} {shelf['name']}")

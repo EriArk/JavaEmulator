@@ -106,7 +106,9 @@ def inputs(ids):
             paths.update(f'engines/{engine}/portable/{file}' for file in ('NOTICE.txt', 'build.sh'))
             paths.add(f'tools/{engine}-probe/check.py')
     if 61 in ids:
-        paths.add('tools/pmb887x-probe/configure.py')
+        paths.update('tools/pmb887x-probe/' + name for name in
+                     ('configure.py', 'collect.py', 'kit.py', 'receipt.py'))
+        paths.add('tools/remote-build/build-pmb.sh')
     return paths
 
 

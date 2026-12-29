@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Siemens PMB887x isolated debug build and source inventory
+
+Added a [separate Siemens debug workflow](docs/checks/2026-12-30-pmb-integration.md) that requires user-supplied phone files. It preserves the previous flash and records sources, package versions and the Linux-to-Android handoff. The source matrix covers all 31 additional shelves across two targets. Input and simulated packaging tests passed. QEMU has not been cross-linked or released.
+
 ## 2026-12-30 — Windows Phone 7 input, elapsed time and sound
 
 Improved simultaneous touch, fixed-step timing and overlapping sounds in the WP7 player. [Host tests](docs/checks/2026-12-30-wp7-compat.md) exercised original diagnostics and an adapted PongTwo. The unmodified C# build still stopped at its first unsupported exception region in this run.

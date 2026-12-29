@@ -34,6 +34,9 @@ linux_stage = import_module('linux-guest-probe.check')
 RUNNERS = tuple(linux_stage.NOTICE)
 geos_stage = import_module('nokiageos-probe.check')
 ISOLATED = {'nokiageos': geos_stage}
+# A separate Linux sysroot, source kit and build. Never add it to the NDK kit.
+PMB = 'pmb887x'
+pmb_stage = import_module('pmb887x-probe.check')
 PIE = {'zodiac': 'libzodiac_portable.so',
        **{key: Path(module.RUNNER).name for key, module in ISOLATED.items()}}
 ZODIAC_ART = '0b61eaa477bd63847d449131516738ce86009277e4745353963dd69f6da98e8a'
@@ -159,6 +162,8 @@ def stage_name(core):
 
 
 def library(core):
+    if core == PMB:
+        return pmb_stage.library(pmb_stage.RUNNER)
     if core in JAVA_ONLY:
         raise ValueError(f'{core} has no native stage')
     if core in PIE:
@@ -329,6 +334,9 @@ def guest_files(files=None):
 def staged(cores, tool):
     files = {GPL: gpl_text()}
     for core in cores:
+        if core == PMB:
+            files.update(pmb_stage.apk_files(BUILD / stage_name(core), tool or 'readelf'))
+            continue
         if core == 'wp7':
             source = ROOT / 'engines/winphone/bridge/src/portable'
             assets = read_tree(source / 'assets')
@@ -553,7 +561,8 @@ def check_linux_resources(archive, runners):
 
 
 def check_apk(path, files, mixed):
-    check_paths(path, ('lib/', 'assets/licenses/', 'assets/rp2040/', 'assets/microvision/', 'assets/nokiageos/'))
+    check_paths(path, ('lib/', 'assets/licenses/', 'assets/rp2040/', 'assets/microvision/',
+                       'assets/nokiageos/', 'assets/pmb887x/'))
     with ZipFile(path) as z:
         entries = set(z.namelist())
         for name, data in files.items():
@@ -584,6 +593,9 @@ def check_apk(path, files, mixed):
             check_linux_resources(z, [c for c in RUNNERS if f'lib/{ABI}/{library(c)}' in files])
             check_wince_resources(z, [c for c in WINCE if f'lib/{ABI}/{library(c)}' in files])
             java_players = [c for c in PHONES if c in handhelds]
+            pmb_stage.check_apk(z, files)
+            if f'lib/{ABI}/{library(PMB)}' in files:
+                java_players.append(PMB)
             for core, verifier in ISOLATED.items():
                 selected = f'lib/{ABI}/{library(core)}' in files
                 verifier.check_apk(z, selected)
@@ -624,7 +636,9 @@ def main():
     check.add_argument('--readelf', type=Path)
     check.add_argument('--mixed', action='store_true', help='Allow private legacy components in a tester APK')
     for cmd in (check, output):
-        cmd.add_argument('--core', choices=selections(), action='append', help='Repeat for a subset. Default is all listed cores')
+        options = selections() + ([PMB] if cmd is check else [])
+        cmd.add_argument('--core', choices=options, action='append',
+                         help='Repeat for a subset. Default is the shared portable target. Siemens requires an explicit stage.')
     args = parser.parse_args()
     cores = list(dict.fromkeys(args.core or selections()))
     try:
@@ -635,6 +649,8 @@ def main():
             parser.error('--mixed only applies to an explicit private APK')
         if not (args.sources or args.staged or args.apk):
             parser.error('Select --sources, --staged or --apk')
+        if args.sources and PMB in cores:
+            parser.error('Check separate Siemens sources with tools/pmb887x-probe/kit.py verify')
         if args.sources:
             files = verify_zip(cores, args.sources)
             print(f'Verified {len(files)} standalone source inputs for {", ".join(cores)}')

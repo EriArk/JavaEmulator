@@ -255,6 +255,24 @@ three existing device image credits accompany the library.
 distinguishes local fixtures from redistributable inputs. This path does
 not package QEMU, Linux, SDL, a vendor SDK, a game, a BIOS or a player card.
 
+## Siemens and BenQ-Siemens standalone source option
+
+The [input ledger](checks/2026-12-29-pmb-portable.md) and
+[notice](../engines/pmb887x/portable/NOTICE.txt) record the four pinned
+trees, separate QEMU executable, MIT board data, keymap and TOML license
+files and the CC BY-SA 2.5 device adaptation. The GPL-3.0-only host and
+parent communicate with the QEMU process. The file-backed ROM reader in
+that process carries GPL-2.0-or-later terms. The builder omits the embedded
+ROM tables, launcher profile and handset files. The player must provide
+the authorized fullflash and matching boot and DSP companions.
+
+The [builder record](checks/2026-12-30-pmb-integration.md) links the
+installed Debian package versions to the staged libraries and notices.
+It does not provide the Debian sources. Retain the exact packages,
+matching source, modifications, build scripts and parent relink inputs.
+Review the resolved dependencies and terms after an actual server link.
+This option is confined to a separate debug target.
+
 ## Standalone Nokia Communicator
 
 The [local debug candidate](checks/2026-12-30-geos-integration.md) uses the

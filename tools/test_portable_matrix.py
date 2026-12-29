@@ -5,12 +5,17 @@ from unittest.mock import patch
 import portable_matrix as audit
 
 
-def build_config(extra=(), exclude=()):
+def build_config(extra=(), exclude=(), pmb=False):
     flags = audit.catalogue.tester_flags(audit.catalogue.ROOT / audit.catalogue.CATALOGUE)
     flags.update(GP32_PORTABLE=True, GP2X_PORTABLE=True, ZODIAC_PORTABLE=True, WP7_PORTABLE=True, NOKIAGEOS_PORTABLE=True)
     enabled = {'GP32_PORTABLE', 'GP2X_PORTABLE', 'ZODIAC_PORTABLE', 'WP7_PORTABLE', 'NOKIAGEOS_PORTABLE', *extra}
-    for gates, _ in audit.SELECTIONS.values():
-        enabled.update(gates.split())
+    flags.update(PMB887X_PORTABLE=False)
+    if pmb:
+        enabled = {'PMB887X_PORTABLE', 'PMB887X_PROBE', *extra}
+    else:
+        for core, (gates, _) in audit.SELECTIONS.items():
+            if core != audit.portable_cores.PMB:
+                enabled.update(gates.split())
     enabled.difference_update(exclude)
     return '\n'.join(f"public static final boolean {key} = {str(key in enabled).lower()};" for key in flags)
 
@@ -27,6 +32,20 @@ class Matrix(unittest.TestCase):
         self.assertEqual([s['id'] for s in totals['shelves'] if s['module'] == 'gp2x'], [56, 57, 58])
         for shelf in (52, 53):
             self.assertEqual([s['module'] for s in totals['shelves'] if s['id'] == shelf], ['gameking'])
+
+    def test_dedicated_siemens_selection(self):
+        counts = audit.matrix(build_config(), build_config(pmb=True))
+        self.assertEqual(counts['separate_candidates'], [61])
+        self.assertEqual(counts['candidates'], counts['shared_candidates'] + 1)
+        self.assertEqual([s['id'] for s in counts['shelves'] if s['target'] == 'pmb'], [61])
+        for bad in (build_config(pmb=True, exclude=['PMB887X_PORTABLE']),
+                    build_config(pmb=True, exclude=['PMB887X_PROBE']),
+                    build_config(pmb=True, extra=['GP32_PROBE']),
+                    build_config(pmb=True, extra=['MAME_HANDHELDS_PROBE'])):
+            with self.assertRaises(ValueError):
+                audit.matrix(pmb_config=bad)
+        with self.assertRaisesRegex(ValueError, 'PMB887X_PORTABLE'):
+            audit.matrix(build_config(extra=['PMB887X_PORTABLE']))
 
     def test_rejects_disabled_shared_route(self):
         with self.assertRaisesRegex(ValueError, r'missing \[57\]'):

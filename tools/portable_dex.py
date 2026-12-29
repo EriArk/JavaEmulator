@@ -11,6 +11,8 @@ from struct import unpack_from
 
 PREFIX = b'Lio/github/eriark/abyssme/'
 REQUIRED = {
+    'pmb887x': {'pmb887x/PhoneDisplay', 'pmb887x/PmbActivity', 'pmb887x/PmbSession',
+                'pmb887x/PmbImages', 'pmb887x/PmbLibrary'},
     'nokiageos': {'nokiageos/GeosActivity', 'nokiageos/GeosSession', 'nokiageos/GeosLibrary',
                   'nokiageos/GeosDisk', 'nokiageos/GeosFat16', 'nokiageos/GeosPortable'},
     'nokia': {'gp2x/NokiaPlayer', 'gp2x/NokiaCore', 'gp2x/Gp2xPhones'},

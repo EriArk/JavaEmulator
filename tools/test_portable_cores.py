@@ -394,6 +394,36 @@ class PortablePackaging(unittest.TestCase):
         self.assertEqual('false', activity.get(android + 'exported'))
         self.assertTrue(activity.get(android + 'name').endswith('.Gp2xActivity'))
 
+    def test_siemens_runtime_and_firmware_are_separate(self):
+        core = cores.PMB
+        self.assertNotIn(core, cores.selections())
+        lib = f'lib/arm64-v8a/{cores.library(core)}'
+        libraries = {lib: b'runner', 'lib/arm64-v8a/libpmb_portable_parent.so': b'parent',
+                     'lib/arm64-v8a/libpmb_portable_libc_so_6.so': b'libc',
+                     'assets/pmb887x/libraries': b'map', 'assets/licenses/pmb887x/runtime.tsv': b'index',
+                     'assets/licenses/pmb887x/debian/libc.so.6.txt': b'copyright'}
+        with patch.object(cores.pmb_stage, 'apk_files', return_value=libraries) as stage:
+            files = cores.staged([core], 'test-readelf')
+            stage.assert_called_once_with(self.build / 'pmb887x-portable', 'test-readelf')
+        self.assertEqual(files, {cores.GPL: cores.gpl_text(), **libraries})
+        sticker = 'res/drawable-nodpi-v4/sticker_pmb887x.webp'
+        art = (cores.ROOT / 'design-concepts/platform-stickers/pmb.webp').read_bytes()
+        package = {**files, sticker: art, **debug_classes([core])}
+        self.merged(package)
+        cores.check_apk(self.app, files, False)
+        for name in (*libraries, sticker, 'res/drawable/sticker_pmb887x.png', 'classes.dex',
+                     'assets/pmb887x/reference.properties', 'assets/licenses/pmb887x.txt',
+                     'assets/siemens/phone.bin', 'assets/PHONE.BIN.0602.PROM', 'assets/test.cfi-otp1', 'assets/test.cfi-efa',
+                     'assets/0801.drom', 'assets/pmb8876-r16.brom', 'assets/fullflash.bin',
+                     'lib/arm64-v8a/libpmb_qemu_system_arm.so', 'lib/arm64-v8a/libpmb_parent.so',
+                     'lib/arm64-v8a/libpmb_portable_mystery.so', 'assets/qemu-system-arm'):
+            self.merged({**package, name: b'wrong'})
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                cores.check_apk(self.app, files, False)
+        self.merged(package)
+        with self.assertRaisesRegex(ValueError, 'Siemens'):
+            cores.check_apk(self.app, {cores.GPL: cores.gpl_text()}, False)
+
     def test_communicator_sources_and_independent_stage(self):
         core = 'nokiageos'
         self.assertEqual(len(cores.geos_inputs.manifest()), 166)

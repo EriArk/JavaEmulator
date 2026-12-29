@@ -1,0 +1,37 @@
+AbyssME Siemens and BenQ-Siemens debug candidate
+
+The AbyssME Android host and parent process use GPL-3.0-only.
+https://github.com/EriArk/JavaEmulator
+The phone emulator runs as a separate process using QMP and RFB.
+
+QEMU PMB887x 96ef1208ad49fea7c25ae4a43c9ac2c9b0745ad9
+https://github.com/Azq2/qemu-pmb887x
+QEMU as a whole uses GPL version 2. See LICENSE, COPYING, COPYING.LIB and
+the per-file notices in the source, including the en-us keymap. QEMU is
+a trademark of Fabrice Bellard. The AbyssME changes of 2026-12-29 replace
+embedded ROM tables with an external file reader (GPL-2.0-or-later), omit
+the serial diagnostic guest routine and omit firmware and desktop targets.
+The build instructions and changes are in engines/pmb887x/portable.
+
+Siemens board descriptions e0a593722cf0a4e7a6e138fba308e26de0742f2a
+https://github.com/Azq2/pmb887x-dev
+See board-MIT.
+
+tomlc17 aa4ca1bc5fe6382ac631a8d1428077a9a084a64d
+https://github.com/cktan/tomlc17
+See tomlc17-MIT.
+
+keycodemapdb f5772a62ec52591ff6870b7e8ef32482371f22c6
+https://github.com/qemu/keycodemapdb
+See keycodemapdb-README and both keycodemapdb-LICENSE files for the
+GPL-2.0-or-later and BSD-3-Clause alternatives for generated maps.
+The Debian runtime inventory and package copyright files accompany the
+native libraries. Corresponding source must be prepared before distribution.
+
+The Siemens S65 sticker adapts the original photograph by Afrank99
+for the platform grid. The adaptation retains CC BY-SA 2.5.
+https://commons.wikimedia.org/wiki/File:Siemens_S65_AF.jpg
+https://creativecommons.org/licenses/by-sa/2.5/
+
+The player supplies authorized boot ROM, DSP program and data, fullflash,
+matching flash regions and games separately. No handset image is included.

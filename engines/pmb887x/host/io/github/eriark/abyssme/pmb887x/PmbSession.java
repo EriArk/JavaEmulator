@@ -8,6 +8,7 @@ import android.media.AudioTrack;
 import android.net.LocalSocket;
 import android.net.LocalSocketAddress;
 import android.os.SystemClock;
+import io.github.eriark.abyssme.pmb887x.bridge.BuildConfig;
 import java.io.*;
 import java.nio.channels.*;
 import java.nio.file.*;
@@ -50,14 +51,12 @@ final class PmbSession implements Closeable {
             lockChannel = FileChannel.open(new File(saves, "session.lock").toPath(),
                     StandardOpenOption.CREATE, StandardOpenOption.WRITE);
             if (lockChannel.tryLock() == null) throw new IOException("This phone is already running");
-            File flash = new File(saves, "phone.bin");
-            copyOnce(original, flash);
-            for (String suffix : new String[]{".cfi-efa", ".cfi-otp0", ".cfi-otp1"}) {
-                File sidecar = new File(original.getPath() + suffix);
-                if (sidecar.isFile()) copyOnce(sidecar, new File(flash.getPath() + suffix));
-            }
+            Path roms = BuildConfig.PORTABLE ? PmbImages.requireRoms(original, board, PmbLibrary.profiles(context)) : null;
             Properties libs = new Properties();
             try (InputStream in = context.getAssets().open("pmb887x/libraries")) { libs.load(in); }
+            if (BuildConfig.PORTABLE && !"libpmb_portable_run.so".equals(libs.getProperty("qemu-system-arm")))
+                throw new IOException("Missing portable Siemens engine");
+            File flash = PmbImages.writable(original, saves, BuildConfig.PORTABLE);
             File nativeDir = new File(context.getApplicationInfo().nativeLibraryDir);
             for (String name : libs.stringPropertyNames()) Files.createSymbolicLink(new File(run, name).toPath(),
                     new File(nativeDir, libs.getProperty(name)).toPath());
@@ -67,7 +66,8 @@ final class PmbSession implements Closeable {
             try (InputStream in = context.getAssets().open("pmb887x/en-us")) {
                 Files.copy(in, new File(keys, "en-us").toPath());
             }
-            ProcessBuilder builder = new ProcessBuilder(new File(nativeDir, "libpmb_parent.so").getPath(),
+            String parent = BuildConfig.PORTABLE ? "libpmb_portable_parent.so" : "libpmb_parent.so";
+            ProcessBuilder builder = new ProcessBuilder(new File(nativeDir, parent).getPath(),
                     new File(nativeDir, libs.getProperty("ld-linux-aarch64.so.1")).getPath(), "--library-path", run.getPath(),
                     new File(nativeDir, libs.getProperty("qemu-system-arm")).getPath(),
                     "-L", run.getPath(), "-machine", "pmb887x,gsm-network=gsm0", "-accel", "tcg,vcpu-timers=on,cross-page-links=on",
@@ -78,11 +78,17 @@ final class PmbSession implements Closeable {
             builder.redirectError(new File("/dev/null"));
             Map<String,String> env = builder.environment();
             env.remove("LD_PRELOAD");
+            if (BuildConfig.PORTABLE) {
+                env.keySet().removeIf(key -> key.startsWith("PMB887X_"));
+                env.put("ABYSSME_PMB_ROM_DIR", roms.toString());
+            }
             env.put("GLIBC_TUNABLES", "glibc.pthread.rseq=0");
             env.put("PMB887X_BOARD", new File(run, "board/" + board + ".toml").getPath());
             env.put("PMB887X_STARTUP", "ONLINE");
             Properties defaults = new Properties();
-            try (InputStream in = context.getAssets().open("pmb887x/reference.properties")) { defaults.load(in); }
+            if (!BuildConfig.PORTABLE) {
+                try (InputStream in = context.getAssets().open("pmb887x/reference.properties")) { defaults.load(in); }
+            }
             for (String region : new String[]{"otp0","otp1","efa"}) {
                 String var = "PMB887X_FLASH0_" + region.toUpperCase(Locale.ROOT);
                 File local = new File(flash.getPath() + ".cfi-" + region);
@@ -110,15 +116,6 @@ final class PmbSession implements Closeable {
                 catch (IOException failure) { if (!closed.get()) error = "Siemens display disconnected"; }
             }, "Siemens LCD").start();
         } catch (IOException | RuntimeException e) { close(); throw e; }
-    }
-
-    private static void copyOnce(File source, File target) throws IOException {
-        if (target.isFile()) return;
-        Path tmp = Files.createTempFile(target.getParentFile().toPath(), "copy-", ".tmp");
-        try {
-            Files.copy(source.toPath(), tmp, StandardCopyOption.REPLACE_EXISTING);
-            Files.move(tmp, target.toPath(), StandardCopyOption.ATOMIC_MOVE);
-        } finally { Files.deleteIfExists(tmp); }
     }
 
     private static void copyBoards(Context context, String path, File to) throws IOException {

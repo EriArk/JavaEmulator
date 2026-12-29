@@ -251,7 +251,7 @@ any APK preparation or transfer.
 
 The [restorer](../tools/remote-build/portable_kit.py) validates the kit
 and creates a new stage. The [builder](../tools/remote-build/build-portable.sh)
-runs the fourteen ARM64 builds serially with NDK r28c using the supplied inputs.
+runs the ARM64 builds serially with NDK r28c using the supplied inputs.
 Only this target extends the base Android image with the [pinned Rust
 toolchain](../tools/remote-build/portable-rust.sha256) for frozen builds.
 Gradle assembles F-Droid debug and compiles its instrumentation sources.
@@ -261,6 +261,45 @@ The builder reports the input pin, without claiming device results.
 The isolated package is for testing away from the Retroid installation.
 Use the existing combined application ID and signing key for an in-place
 Retroid update. Neither new server path has completed a real remote build.
+
+## Isolated Siemens debug build
+
+The `pmb` target selects only the optional Siemens PMB887x shelf alongside
+the base app. It runs separately from `portable`, which still checks its
+18 modules together. It requires debug mode, the [pinned source ZIP](checks/2026-12-30-pmb-input-kit.md)
+and a clean source revision available to the server. Never put a phone
+dump or the private QEMU package in the builder inputs.
+
+Use Python 3.11 or newer and a fresh reviewed [input cache](../engines/pmb887x/README.md#server-preparation).
+The collector requests selected Git blobs after checking the source manifests.
+A complete cache needs no further downloads.
+
+```bash
+python3 -B tools/pmb887x-probe/collect.py "$CACHE"
+python3 -B tools/pmb887x-probe/kit.py export "$CACHE" "$OUT/pmb-sources.zip"
+python3 -B tools/pmb887x-probe/kit.py verify "$OUT/pmb-sources.zip" "$PIN"
+```
+
+Use the printed lowercase SHA-256 for `PIN`. The server reads
+`$ABYSSME_BUILD_ROOT/sources/pmb/<full-revision>/pmb-sources.zip`.
+The PowerShell entry point accepts `-Mode debug -Target pmb -PmbSourcesSha256 <pin>`.
+On the Linux workstation keep APK operations under `test-build.py`.
+The server command is `bash run.sh <full-revision> debug pmb <pin>`.
+
+The [launcher](../tools/remote-build/run.sh) validates the input digest
+before building images. Under the same build lock the [Linux job](../tools/remote-build/build-pmb.sh)
+uses one CPU, a 4 GiB limit, no runtime network, a read-only checkout and
+an isolated disk directory. Image provisioning needs the pinned Debian
+snapshot. Keep `pmb-work/<run>`, the exact source ZIP, both image IDs,
+all build reports, `parent.o` and `PMB-BUILD.json`. The Android job takes
+the stage read-only, verifies the record again, and compares every staged
+library and asset with the generated debug APK. A failed build leaves
+the separate Linux work directory available for inspection.
+
+This [local implementation](checks/2026-12-30-pmb-integration.md) still
+needs the first real cross-link, two clean comparisons, review of the
+matching Debian sources, runtime license obligations and device checks.
+Do not distribute this debug build.
 
 ## Signing Boundary
 

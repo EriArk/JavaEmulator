@@ -12,6 +12,12 @@ the selected pattern. The preview preceded the separate Siemens step.
 This is a static sample. The distribution hold remains for unverified
 component rights, source completeness, clean binary builds and device work.
 
+The [separate Siemens integration](2026-12-30-pmb-integration.md)
+subsequently extended the source check to 19 modules, 32 selected images
+and 172 sampled inputs. All were present. The 31 additions span two
+independent build targets. Earlier observations below refer to their
+respective commits.
+
 ## Original findings
 
 After GEOS integration, the checkout contains all 31 selected shelf
@@ -128,9 +134,9 @@ Retain board `e0a59372` and tomlc17 `aa4ca1bc` MIT texts, keycodemapdb
   `reference.properties`, flash, boot and DSP data out of a source-only
   export. Review the filtered result separately from the four input lists.
 * For a modified QEMU source supplement, address [GPLv2 section 2(a)](https://raw.githubusercontent.com/Azq2/qemu-pmb887x/96ef1208ad49fea7c25ae4a43c9ac2c9b0745ad9/COPYING).
-  `patch()` dates `board.c`. Add dated change comments to the edited
+  The integration pass kept the `board.c` stamp and added dated comments to
   `meson.build`, `ui/meson.build`, `util/meson.build` and
-  `hw/arm/pmb887x/meson.build` as well. These generated edits are absent
+  `hw/arm/pmb887x/meson.build`. These generated edits are absent
   from the baseline Git archive.
 * For a later binary review preserve package versions, Debian copyright
   files and matching sources, link commands and `parent.o`. The checker

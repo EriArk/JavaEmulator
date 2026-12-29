@@ -3,15 +3,17 @@ param(
     [ValidatePattern('^[A-Za-z0-9_][A-Za-z0-9_.-]*\z')][string]$RemoteHost = 'books-server',
     [string]$Revision = 'HEAD',
     [ValidateSet('unsigned', 'debug')][string]$Mode = 'unsigned',
-    [ValidateSet('combined', 'armv7', 'platform', 'portable')][string]$Target = 'combined',
+    [ValidateSet('combined', 'armv7', 'platform', 'portable', 'pmb')][string]$Target = 'combined',
     [string]$PlatformInputsSha256,
     [string]$PlatformSourcesSha256,
-    [string]$PortableKitSha256
+    [string]$PortableKitSha256,
+    [string]$PmbSourcesSha256
 )
 $ErrorActionPreference = 'Stop'
 $pins = ''
 $Target = $Target.ToLowerInvariant()
 $Mode = $Mode.ToLowerInvariant()
+if ($Target -ne 'pmb' -and $PmbSourcesSha256) { throw 'Siemens input pin requires -Target pmb.' }
 if ($Target -ne 'portable' -and $PortableKitSha256) { throw 'Portable kit pin requires -Target portable.' }
 if ($Target -eq 'platform') {
     if ($PlatformInputsSha256 -cnotmatch '^[0-9a-fA-F]{64}\z' -or $PlatformSourcesSha256 -cnotmatch '^[0-9a-fA-F]{64}\z') {
@@ -25,6 +27,11 @@ if ($Target -eq 'platform') {
         throw 'The portable target requires -Mode debug and -PortableKitSha256.'
     }
     $pins = " $PortableKitSha256".ToLowerInvariant()
+} elseif ($Target -eq 'pmb') {
+    if ($Mode -ne 'debug' -or $PmbSourcesSha256 -cnotmatch '^[0-9a-fA-F]{64}\z') {
+        throw 'The Siemens target requires -Mode debug and -PmbSourcesSha256.'
+    }
+    $pins = " $PmbSourcesSha256".ToLowerInvariant()
 }
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 Push-Location $repo
@@ -50,7 +57,7 @@ try {
     } finally { $ErrorActionPreference = 'Stop' }
     if ($buildExit -ne 0) { throw "Remote build failed; retained log: $log" }
     $line = Get-Content $log | Where-Object { $_ -match '^Artifacts: ' } | Select-Object -Last 1
-    if (!$line -or $line -notmatch '/out/(\d{8}T\d{6}Z-[0-9a-f]{12}-(unsigned|debug)-(combined|armv7|platform|portable))$') {
+    if (!$line -or $line -notmatch '/out/(\d{8}T\d{6}Z-[0-9a-f]{12}-(unsigned|debug)-(combined|armv7|platform|portable|pmb))$') {
         throw 'Missing/invalid artifact directory in build response'
     }
     $run = $Matches[1]
@@ -68,6 +75,7 @@ try {
     $fields = @('revision','mode','target','sha256','apk')
     if ($Target -eq 'platform') { $fields += @('platformInputsSha256','platformSourcesSha256') }
     if ($Target -eq 'portable') { $fields += 'portableKitSha256' }
+    if ($Target -eq 'pmb') { $fields += @('pmbSourcesSha256', 'pmbBuildSha256') }
     foreach ($field in $fields) {
         if ($info.$field -isnot [string]) { throw "Expected a string for $field" }
     }
@@ -78,6 +86,16 @@ try {
     }
     if ($Target -eq 'portable' -and $info.portableKitSha256 -ne $PortableKitSha256) {
         throw 'Portable kit provenance mismatch'
+    }
+    if ($Target -eq 'pmb') {
+        $record = Join-Path $destination 'PMB-BUILD.json'
+        $linux = Get-Content $record -Raw | ConvertFrom-Json
+        $image = (Get-Content (Join-Path $destination 'PMB-IMAGE-ID.txt') -Raw).Trim()
+        if ($info.pmbSourcesSha256 -ne $PmbSourcesSha256 -or $linux.sources -ne $PmbSourcesSha256 -or
+                $info.pmbBuildSha256 -ne (Get-FileHash -Algorithm SHA256 -LiteralPath $record).Hash -or
+                $image -ne $linux.image) {
+            throw 'Siemens cross-build provenance mismatch'
+        }
     }
     $files = @(Get-ChildItem -LiteralPath $destination -File -Force | Where-Object { $_.Extension -eq '.apk' })
     if ($files.Count -ne 1 -or $files[0].Name -cne $info.apk) { throw 'Unexpected APK inventory' }
