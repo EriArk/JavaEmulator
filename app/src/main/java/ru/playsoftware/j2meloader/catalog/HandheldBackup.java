@@ -5,6 +5,8 @@ import android.content.Context;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.*;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -14,29 +16,51 @@ final class HandheldBackup {
     static final List<String> ENGINES = Arrays.asList("wipi", "dingoo", "piece", "gp32", "supervision", "megaduck", "cybiko", "flash", "gamate", "gameking", "palm", "mre", "webos", "firefox", "kaios", "portfolio", "pocketpc", "gizmondo", "iphone", "arduboy", "gamebuino", "pokitto", "hartung", "epoch", "thumby", "thumby_color", "espboy", "tizen", "makecode", "microvision", "brick", "tamagotchi", "gamewatch", "tigerlcd", "rzone", "brew", "zeebo", "gp2x", "wiz", "caanoo", "gnex", "blackberry", "pmb887x", "nokiageos", "maemo", "meego", "sailfish", "wp7", "bada", "hiptop", "picosystem", "snowfish", "mythroad", "lavax", "bbk", "wqx", "zaurus", "didj", "explorer", "bb10", "gamebuinometa", "tinyarcade", "casio", "prizm", "motoezx", "motomagx", "nspire", "zune", "spmp8000", "coolbar", "exen", "leapster", "vsmile", "gamecom", "playdate", "pewpew", "picopad", "psion", "newton", "zodiac");
     final String engine, id, title, format;
     final File root;
+    final String firmwarePackage;
     HandheldBackup(File root, String engine, String id, Properties metadata) {
         this.root = root; this.engine = engine; this.id = id;
         title = metadata.getProperty("title", id);
         format = metadata.getProperty("format", metadata.getProperty("carrier", "")).toUpperCase(Locale.ROOT);
+        switch (engine) {
+            case "psion": firmwarePackage = "EPOC32".equals(metadata.getProperty("runtime")) ? "source" : null; break;
+            case "newton": firmwarePackage = "game.pkg"; break;
+            case "zodiac": firmwarePackage = "true".equals(metadata.getProperty("bundle")) ? "game.zip" : "game.prc"; break;
+            default: firmwarePackage = null;
+        }
     }
     String card() { return engine + "/packages/" + id; }
     String data() { return engine + "/data/" + id; }
     String config() { return "configs/" + engine + "-" + id; }
     static boolean handheldPath(String[] p) {
         return p.length >= 3 && ENGINES.contains(p[0]) && (p[1].equals("system") ||
+                p.length == 3 && p[1].equals("firmware") && firmwareName(p[0], p[2]) ||
                 p.length >= 4 && (p[1].equals("packages") || p[1].equals("data")) && p[2].matches("[0-9a-f]{64}"));
+    }
+    static void checkPath(File root, File file) throws IOException {
+        Path base = root.toPath().toAbsolutePath(), path = file.toPath().toAbsolutePath();
+        if (!path.startsWith(base) || !path.equals(path.normalize()) || Files.isSymbolicLink(base))
+            throw new IOException("Unsafe library path");
+        for (Path part : base.relativize(path)) {
+            base = base.resolve(part);
+            if (Files.isSymbolicLink(base)) throw new IOException("Linked library path");
+        }
     }
     static List<HandheldBackup> list(File root) throws IOException {
         List<HandheldBackup> result = new ArrayList<>();
         for (String engine : ENGINES) {
             File packages = new File(root, engine + "/packages");
+            checkPath(root, packages);
             if (!packages.exists()) continue;
             File[] cards = packages.listFiles();
             if (cards == null) throw new IOException("Cannot read " + packages);
             for (File card : cards) {
                 if (!card.getName().matches("[a-f0-9]{64}")) continue;
                 Properties meta = new Properties();
-                try (InputStream in = new FileInputStream(new File(card,"card.properties"))) { meta.load(in); }
+                File info = new File(card, "card.properties");
+                checkPath(root, info);
+                if (!info.isFile() || firmwareEngine(engine) && info.length() > 1024 * 1024)
+                    throw new IOException("Missing or oversized handheld card metadata");
+                try (InputStream in = Files.newInputStream(info.toPath(), LinkOption.NOFOLLOW_LINKS)) { meta.load(in); }
                 result.add(new HandheldBackup(root,engine,card.getName(),meta));
             }
         }
@@ -50,6 +74,178 @@ final class HandheldBackup {
         try { Files.write(marker.toPath(), id.getBytes(StandardCharsets.US_ASCII), StandardOpenOption.CREATE_NEW); }
         catch (FileAlreadyExistsException ignored) { }
     }
+
+    // The importer passes the same unpacked directory through preview, selection and retry.
+    // Keep verified metadata with that directory, never in global state or the live library.
+    interface VerifiedStage {
+        Map<String, String> firmwareHashes(HandheldBackup card, AtomicBoolean cancelled) throws IOException;
+        void restoreSelection(HandheldBackup card, File destination) throws IOException;
+    }
+
+    static final List<String> FIRMWARE_ENGINES = Collections.unmodifiableList(Arrays.asList("psion", "newton", "zodiac"));
+
+    static boolean firmwareEngine(String engine) { return FIRMWARE_ENGINES.contains(engine); }
+
+    static boolean firmwareName(String engine, String name) {
+        if (engine.equals("zodiac")) return name.equals("zodiac.rom");
+        return firmwareEngine(engine) && name.matches("[a-f0-9]{64}\\.rom");
+    }
+
+    static int firmwareLimit(String engine) {
+        switch (engine) {
+            case "psion": return 16 * 1024 * 1024;
+            case "newton": return 8 * 1024 * 1024;
+            case "zodiac": return 8 * 1024 * 1024 - 0x1000;
+            default: throw new IllegalArgumentException("Unknown firmware");
+        }
+    }
+
+    // Match the installed raw images accepted by EpocActivity, NewtonLibrary and ZodiacMedia.
+    // Updaters, temporary imports and arbitrary files beside an image are never portable.
+    static void validateFirmware(String engine, File file, String hash) throws IOException {
+        Path path = file.toPath();
+        boolean zodiac = engine.equals("zodiac");
+        if (!firmwareName(engine, file.getName()) || !Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)
+                || !zodiac && hash != null && !file.getName().equals(hash + ".rom"))
+            throw new IOException("Invalid " + engine + " firmware identity");
+        try {
+            if (((Number) Files.getAttribute(path, "unix:nlink", LinkOption.NOFOLLOW_LINKS)).longValue() != 1)
+                throw new IOException("Linked firmware file");
+        } catch (UnsupportedOperationException | IllegalArgumentException unsupported) {
+            throw new IOException("Cannot verify firmware file links on this storage", unsupported);
+        }
+        long length = Files.size(path);
+        if (zodiac ? length < 0x10000 || length > firmwareLimit(engine) : length != firmwareLimit(engine))
+            throw new IOException("Invalid " + engine + " firmware size");
+        byte[] head = new byte[24];
+        try (DataInputStream in = new DataInputStream(Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS))) {
+            in.readFully(head);
+        }
+        boolean valid = zodiac ? head[8] == (byte) 0xef && head[9] == (byte) 0xbe
+                && head[10] == (byte) 0xed && head[11] == (byte) 0xfe
+                && "PalmCard".equals(new String(head, 16, 8, StandardCharsets.US_ASCII))
+                : head[engine.equals("psion") ? 3 : 0] == (byte) 0xea;
+        if (!valid) throw new IOException("Invalid " + engine + " firmware header");
+    }
+
+    // Hash the same bytes we copy, with no link following, growth past the checked size or
+    // replacement of an existing file. Only a private, unpublished directory receives copies.
+    private static String fingerprint(File file, Path copy, AtomicBoolean cancelled) throws IOException {
+        checkCancelled(cancelled);
+        Path path = file.toPath();
+        if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) throw new IOException("Invalid backup file");
+        long remaining = Files.size(path);
+        MessageDigest digest;
+        try { digest = MessageDigest.getInstance("SHA-256"); }
+        catch (NoSuchAlgorithmException impossible) { throw new AssertionError(impossible); }
+        try (InputStream in = Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS);
+             OutputStream out = copy == null ? null : Files.newOutputStream(copy, StandardOpenOption.CREATE_NEW)) {
+            byte[] buffer = new byte[65536];
+            int n;
+            while ((n = in.read(buffer)) != -1) {
+                checkCancelled(cancelled);
+                remaining -= n;
+                if (remaining < 0) throw new IOException("Backup file grew while reading");
+                digest.update(buffer, 0, n);
+                if (out != null) out.write(buffer, 0, n);
+            }
+        }
+        if (remaining != 0) throw new IOException("Incomplete backup file");
+        return SourceIdentity.hex(digest.digest());
+    }
+
+    static String firmwareHash(String engine, File file, Path copy, AtomicBoolean cancelled) throws IOException {
+        validateFirmware(engine, file, null);
+        String hash = fingerprint(file, copy, cancelled);
+        validateFirmware(engine, copy == null ? file : copy.toFile(), hash);
+        return hash;
+    }
+
+    String metadataHash(AtomicBoolean cancelled) throws IOException {
+        File file = new File(root, card() + "/card.properties");
+        checkPath(root, file);
+        if (file.length() > 1024 * 1024) throw new IOException("Oversized handheld card metadata");
+        return fingerprint(file, null, cancelled);
+    }
+
+    static List<File> firmwareFiles(File root, String engine, boolean strict) throws IOException {
+        File dir = new File(root, engine + "/firmware");
+        checkPath(root, dir);
+        if (Files.notExists(dir.toPath(), LinkOption.NOFOLLOW_LINKS)) return Collections.emptyList();
+        File[] files = dir.listFiles();
+        if (files == null) throw new IOException("Cannot read " + engine + " firmware directory");
+        List<File> images = new ArrayList<>();
+        for (File file : files) {
+            if (Files.isSymbolicLink(file.toPath())) throw new IOException("Linked firmware path");
+            if (firmwareName(engine, file.getName())) images.add(file);
+            else if (strict) throw new IOException("Unexpected file in " + engine + " firmware backup");
+        }
+        Collections.sort(images);
+        return images;
+    }
+
+    private static void checkCancelled(AtomicBoolean cancelled) {
+        if (cancelled.get() || Thread.currentThread().isInterrupted()) throw new CancellationException();
+    }
+
+    private void restoreFirmware(File destination, AtomicBoolean cancelled) throws IOException {
+        checkCancelled(cancelled);
+        VerifiedStage stage = root instanceof VerifiedStage ? (VerifiedStage) root : null;
+        List<File> incoming = firmwareFiles(root, engine, true);
+        File metadata = new File(root, card() + "/card.properties");
+        checkPath(root, metadata);
+        Map<String, String> expected = stage == null ? null : stage.firmwareHashes(this, cancelled);
+        if (expected != null && incoming.size() != expected.size())
+            throw new IOException("Firmware changed after backup preview");
+        if (incoming.isEmpty()) return; // Older backups and games installed before firmware setup.
+        File payload = new File(root, card() + "/" + firmwarePackage);
+        if (!metadata.isFile() || !id.equals(fingerprint(payload, null, cancelled)))
+            throw new IOException("Missing or changed " + engine + " package for firmware");
+
+        File target = new File(destination, engine + "/firmware");
+        List<File> local = firmwareFiles(destination, engine, false);
+        if (!local.isEmpty() && local.size() != incoming.size()) throw firmwareConflict();
+        Path pending = null;
+        if (local.isEmpty()) {
+            if (target.exists() && !emptyDirectory(target)) throw firmwareConflict();
+            Files.createDirectories(target.getParentFile().toPath());
+            pending = Files.createTempDirectory(target.getParentFile().toPath(), ".restore-firmware-");
+        }
+        try {
+            for (int i = 0; i < incoming.size(); i++) {
+                File file = incoming.get(i);
+                String name = file.getName();
+                Path copy = pending == null ? null : pending.resolve(name);
+                String hash = firmwareHash(engine, file, copy, cancelled);
+                if (expected != null && !hash.equals(expected.get(name)))
+                    throw new IOException("Firmware changed after backup preview");
+                if (pending == null && (!local.get(i).getName().equals(name)
+                        || !hash.equals(firmwareHash(engine, local.get(i), null, cancelled)))) throw firmwareConflict();
+            }
+            checkCancelled(cancelled);
+            if (pending != null) {
+                checkPath(destination, target);
+                if (target.exists() && !emptyDirectory(target)) throw firmwareConflict();
+                // Rename as a unit. A concurrent nonempty directory cannot be replaced by this rename.
+                Files.move(pending, target.toPath(), StandardCopyOption.ATOMIC_MOVE);
+                pending = null;
+            }
+        } finally {
+            if (pending != null) LibraryArchive.remove(pending.toFile());
+        }
+        if (stage != null) stage.restoreSelection(this, destination);
+    }
+
+    private static boolean emptyDirectory(File file) {
+        String[] children = file.list();
+        return children != null && children.length == 0;
+    }
+
+    private IOException firmwareConflict() {
+        return new IOException("Different " + engine + " firmware is already installed. "
+                + "Local firmware and saves were kept. Restore this game in a separate library.");
+    }
+
     static void merge(File source, File target, AtomicBoolean cancelled) throws IOException {
         if (Files.isSymbolicLink(source.toPath()) || Files.isSymbolicLink(target.toPath()))
             throw new IOException("Linked backup or restore path: " + source.getName());
@@ -72,7 +268,13 @@ final class HandheldBackup {
         }
     }
     void restore(File destination, AtomicBoolean cancelled) throws IOException {
+        if (!ENGINES.contains(engine) || !id.matches("[a-f0-9]{64}")) throw new IOException("Invalid handheld card");
+        checkPath(root, new File(root, card()));
+        checkPath(root, new File(root, data()));
+        checkPath(destination, new File(destination, card()));
+        checkPath(destination, new File(destination, data()));
         destination = destination.getCanonicalFile();
+        if (firmwarePackage != null) restoreFirmware(destination, cancelled);
         File system = new File(root, engine + "/system");
         if (engine.equals("piece") && !new File(destination, "piece/system/base").exists()) {
             File marker = new File(system, "base");

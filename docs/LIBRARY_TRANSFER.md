@@ -81,7 +81,9 @@ Temporary free space is needed for the snapshot and the new phone together.
 ## Between AbyssME installations
 
 1. Exit the running game, then choose **Back up library** in Library transfer.
-2. Save the ZIP using Android's file picker and transfer it to the other device.
+2. Save the ZIP in a private location using the Android file picker. Transfer it
+   only to another authorized device. The ZIP is unencrypted and can contain
+   games, personal data, system files and firmware. Never publish it.
 3. In the destination app choose **Restore backup**, select the ZIP, review and restore.
 
 Backups contain installed resources, saves, compatible per-game settings,
@@ -90,6 +92,14 @@ first; they cause an explicit backup error rather than being silently omitted.
 Restoring does not overwrite an existing game's saves. Own-backup metadata such
 as favorites is retained; global storage paths and external shader references
 are not imported. An optional engine must be present to restore its games.
+
+On unreleased main, a library with a matching Psion EPOC32, Newton or legacy
+Zodiac game and installed firmware uses backup version 3. Older readers
+cannot open this version. Without these images the previous versions 1 and 2
+remain in use. Restore the matching game to recover its firmware. Existing
+choices win. An incompatible local set stops the affected card before copying
+its saves. Keep the original library and see the [transfer rules and tested
+limits](checks/2026-12-30-firmware-backup.md) before moving a mixed collection.
 
 Archive paths, declared sizes and SHA-256 hashes are checked before preview.
 Malformed archives fail without installation. Limits: 2 GiB uncompressed,

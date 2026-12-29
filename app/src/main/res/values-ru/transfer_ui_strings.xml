@@ -3,6 +3,7 @@
     <string name="transfer_options">Параметры переноса</string>
     <string name="transfer_allow_access">Разрешить доступ к папке</string>
     <string name="transfer_backup_java">Создать резервную копию Java / Mophun</string>
+    <string name="transfer_backup_privacy">Храните ZIP в закрытом доступе. Игры, сохранения и включённые в архив прошивки не зашифрованы.</string>
     <string name="transfer_backup_library">Создать резервную копию библиотеки</string>
     <string name="transfer_restore_java">Восстановить резервную копию Java / Mophun</string>
     <string name="transfer_restore_backup">Восстановить резервную копию</string>

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Private firmware recovery for three handhelds
+
+Library transfer warns about unencrypted games, saves and firmware. A new [private backup path](docs/checks/2026-12-30-firmware-backup.md) checks three firmware directories and selected models, stops conflicting restores and leaves existing choices intact. Local source only.
+
 ## 2026-12-30 — System requirements by launch route and four more setup checks
 
 Added [launch checks](docs/checks/2026-12-30-resource-preflight.md) for GNEX, Hiptop, ExEn and Wenquxing NC1020. Added a [machine-readable resource audit](docs/checks/2026-12-30-resource-audit.md) with separate shared and Siemens launch routes. Host tests used generated inputs.

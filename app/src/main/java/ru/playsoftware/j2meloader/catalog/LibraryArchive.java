@@ -1,15 +1,21 @@
 package ru.playsoftware.j2meloader.catalog;
 
+import android.content.SharedPreferences;
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import io.github.eriark.abyssme.storage.StoragePaths;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.StandardOpenOption;
 import java.util.*;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.*;
+import javax.microedition.util.ContextHolder;
 import ru.playsoftware.j2meloader.applist.AppItem;
 import ru.playsoftware.j2meloader.R;
 
@@ -20,6 +26,7 @@ public final class LibraryArchive {
     private static final long MAX_BYTES = 2L * 1024 * 1024 * 1024;
     private static final int MAX_FILES = 50000;
     private final AtomicBoolean cancelled;
+    private final FirmwarePreferences preferences;
     private long bytes;
     private int files;
 
@@ -27,7 +34,21 @@ public final class LibraryArchive {
     LibraryArchive(AtomicBoolean cancelled, android.content.Context context) {
         this(cancelled); genres = ru.playsoftware.j2meloader.applist.GameGenres.get(context);
     }
-    public LibraryArchive(AtomicBoolean cancelled) { this.cancelled = cancelled; }
+    public LibraryArchive(AtomicBoolean cancelled) {
+        this(cancelled, (root, name) -> {
+            android.content.Context context = ContextHolder.getAppContext();
+            if (context == null || !StoragePaths.library(context).getCanonicalFile().equals(root.getCanonicalFile()))
+                return null;
+            return context.getSharedPreferences(name, 0);
+        });
+    }
+    interface FirmwarePreferences {
+        SharedPreferences get(File root, String name) throws IOException;
+    }
+    LibraryArchive(AtomicBoolean cancelled, FirmwarePreferences preferences) {
+        this.cancelled = cancelled;
+        this.preferences = preferences;
+    }
 
     interface Destination { OutputStream open() throws IOException; }
 
@@ -65,6 +86,7 @@ public final class LibraryArchive {
         manifest.add("files", hashes); manifest.add("games", catalog);
         int count = 0;
         try (ZipOutputStream zip = new ZipOutputStream(new BufferedOutputStream(output))) {
+            HandheldBackup.checkPath(root, root);
             for (AppItem game : games) {
                 check();
                 String id = game.getPath();
@@ -98,8 +120,10 @@ public final class LibraryArchive {
                 count++;
             }
             for (String engine : HandheldBackup.ENGINES)
-                pack(root, new File(root, engine + "/system"), zip, hashes, 0);
+                if (!HandheldBackup.firmwareEngine(engine))
+                    pack(root, new File(root, engine + "/system"), zip, hashes, 0);
             if (count == 0) throw LibraryTransferFailure.of(R.string.library_transfer_no_games,"No installed games to back up");
+            packFirmware(root, handhelds, zip, hashes, manifest);
             pack(root, new File(root, "fs"), zip, hashes, 0);
             ru.playsoftware.j2meloader.config.SharedProfiles.read(root); // Validate before publishing the archive.
             pack(root, new File(root, ru.playsoftware.j2meloader.config.SharedProfiles.FILE), zip, hashes, 0);
@@ -117,10 +141,154 @@ public final class LibraryArchive {
         return count;
     }
 
+    private void packFirmware(File root, List<HandheldBackup> cards, ZipOutputStream zip,
+                              JsonObject hashes, JsonObject manifest) throws IOException {
+        JsonObject selections = new JsonObject();
+        Set<String> visited = new HashSet<>();
+        for (HandheldBackup card : cards) {
+            String engine = card.engine;
+            if (card.firmwarePackage == null || !visited.add(engine)) continue;
+            Firmware firmware = new Firmware(engine);
+            for (File file : HandheldBackup.firmwareFiles(root, engine, false)) {
+                check();
+                String hash = HandheldBackup.firmwareHash(engine, file, null, cancelled);
+                String path = engine + "/firmware/" + file.getName();
+                packFile(file, path, zip, hashes);
+                if (!hash.equals(hashes.get(path).getAsString())) throw new IOException("Firmware changed during backup");
+                firmware.images.put(file.getName(), hash);
+            }
+            if (firmware.images.isEmpty()) continue;
+            firmware.bind(cards, hashes);
+            firmware.capture(root, preferences);
+            selections.add(engine, firmware.choices);
+        }
+        if (selections.size() != 0) {
+            manifest.addProperty("version", 3);
+            manifest.add("firmware", selections);
+        }
+    }
+
+    /** Only installer-created identities and the selectors that point to them travel with a card. */
+    private static final class Firmware {
+        final String engine;
+        final Map<String, String> images = new HashMap<>();
+        final Map<String, String> games = new HashMap<>();
+        final JsonObject choices = new JsonObject();
+
+        Firmware(String engine) { this.engine = engine; }
+
+        void bind(List<HandheldBackup> cards, JsonObject hashes) throws IOException {
+            for (HandheldBackup card : cards) {
+                if (!engine.equals(card.engine) || card.firmwarePackage == null) continue;
+                JsonElement payload = hashes.get(card.card() + "/" + card.firmwarePackage);
+                JsonElement metadata = hashes.get(card.card() + "/card.properties");
+                if (metadata == null || payload == null || !card.id.equals(payload.getAsString()))
+                    throw new IOException("Missing or mismatched " + engine + " package for firmware");
+                games.put("game-" + card.id, metadata.getAsString());
+            }
+            if (games.isEmpty()) throw new IOException("No matching " + engine + " game for firmware");
+        }
+
+        private SharedPreferences settings(File root, FirmwarePreferences preferences) throws IOException {
+            if (engine.equals("zodiac")) return null;
+            return preferences.get(root, engine.equals("psion") ? "psion-epoc" : "newton");
+        }
+
+        private List<String> romKeys() {
+            switch (engine) {
+                case "newton": return Collections.singletonList("rom");
+                case "psion": return Arrays.asList("rom-7", "rom-5mx");
+                default: return Collections.emptyList();
+            }
+        }
+
+        private static String modelKey(String model) {
+            return "rom-" + (model.equals("5mx-gray16") ? "5mx" : model);
+        }
+
+        private boolean model(String key, String value, JsonObject selectors) {
+            return engine.equals("psion") && games.containsKey(key)
+                    && (value.equals("7") || value.equals("5mx") || value.equals("5mx-gray16"))
+                    && selectors.has(modelKey(value));
+        }
+
+        void capture(File root, FirmwarePreferences preferences) throws IOException {
+            SharedPreferences local = settings(root, preferences);
+            if (local == null) return;
+            for (String key : romKeys()) {
+                String hash = local.getString(key, "");
+                if (images.containsKey(hash + ".rom")) choices.addProperty(key, hash);
+            }
+            if (engine.equals("psion")) for (String key : games.keySet()) {
+                String value = local.getString(key, "");
+                if (model(key, value, choices)) choices.addProperty(key, value);
+            }
+        }
+
+        void read(JsonObject selectors) throws IOException {
+            for (Map.Entry<String, JsonElement> entry : selectors.entrySet()) {
+                String key = entry.getKey();
+                JsonElement item = entry.getValue();
+                if (!item.isJsonPrimitive() || !item.getAsJsonPrimitive().isString())
+                    throw new IOException("Invalid firmware selection");
+                String value = item.getAsString();
+                if (!(romKeys().contains(key) && images.containsKey(value + ".rom")) && !model(key, value, selectors))
+                    throw new IOException("Unknown firmware selection");
+                choices.addProperty(key, value);
+            }
+        }
+
+        void restore(File destination, String id, FirmwarePreferences preferences) throws IOException {
+            if (choices.size() == 0) return;
+            SharedPreferences local = settings(destination, preferences);
+            if (local == null) return;
+            Map<String, String> missing = new HashMap<>();
+            for (String key : romKeys()) {
+                if (choices.has(key) && !local.contains(key)) missing.put(key, choices.get(key).getAsString());
+            }
+            String game = "game-" + id;
+            if (choices.has(game) && !local.contains(game)) {
+                String model = choices.get(game).getAsString(), rom = modelKey(model);
+                if (!local.contains(rom) || choices.get(rom).getAsString().equals(local.getString(rom, "")))
+                    missing.put(game, model);
+            }
+            if (missing.isEmpty()) return;
+            SharedPreferences.Editor edit = local.edit();
+            for (Map.Entry<String, String> item : missing.entrySet()) edit.putString(item.getKey(), item.getValue());
+            if (!edit.commit()) throw new IOException("Cannot save firmware selection. Choose the ROM on launch.");
+        }
+    }
+
+    // File is the existing scanBackup contract. Retain only the verified set and its typed choices
+    // until the user selects a card. Extracting or previewing a ZIP must never update preferences.
+    private static final class Stage extends File implements HandheldBackup.VerifiedStage {
+        private static final long serialVersionUID = 1L;
+        private final transient Map<String, Firmware> firmware;
+        private final transient FirmwarePreferences preferences;
+
+        Stage(File path, Map<String, Firmware> firmware, FirmwarePreferences preferences) {
+            super(path.getPath());
+            this.firmware = firmware;
+            this.preferences = preferences;
+        }
+        @Override public Map<String, String> firmwareHashes(HandheldBackup card, AtomicBoolean cancelled) throws IOException {
+            Firmware set = firmware.get(card.engine);
+            if (set == null) return Collections.emptyMap();
+            String expected = set.games.get("game-" + card.id);
+            if (expected == null || !expected.equals(card.metadataHash(cancelled)))
+                throw new IOException("Firmware card changed after backup preview");
+            return set.images;
+        }
+        @Override public void restoreSelection(HandheldBackup card, File destination) throws IOException {
+            firmware.get(card.engine).restore(destination, card.id, preferences);
+        }
+    }
+
     private void pack(File root, File file, ZipOutputStream zip, JsonObject hashes, int depth) throws IOException {
         check();
-        if (!file.exists()) return;
+        if (depth == 0) HandheldBackup.checkPath(root, file);
         if (depth > 24 || Files.isSymbolicLink(file.toPath())) throw LibraryTransferFailure.of(R.string.library_transfer_unsafe_path,"Unsupported backup path");
+        if (!file.exists()) return;
         safeName(file.getName());
         if (file.isDirectory()) {
             File[] children = file.listFiles();
@@ -156,6 +324,8 @@ public final class LibraryArchive {
     }
 
     private void packFile(File file, String path, ZipOutputStream zip, JsonObject hashes) throws IOException {
+        if (!Files.isRegularFile(file.toPath(), LinkOption.NOFOLLOW_LINKS))
+            throw LibraryTransferFailure.of(R.string.library_transfer_unsafe_path, "Expected a regular backup file");
         if (++files > MAX_FILES) throw LibraryTransferFailure.of(R.string.library_transfer_import_limit,"Too many backup files");
         long length = file.length(), modified = file.lastModified(), written = 0;
         java.security.MessageDigest digest = digest();
@@ -163,7 +333,8 @@ public final class LibraryArchive {
         byte[] portable = path.startsWith("configs/") && file.getName().equals("config.json")
                 ? ru.playsoftware.j2meloader.config.SharedProfiles.portableConfig(file) : null;
         if(portable!=null)length=portable.length;
-        try (InputStream input = portable==null ? new FileInputStream(file) : new ByteArrayInputStream(portable)) {
+        try (InputStream input = portable==null ? Files.newInputStream(file.toPath(), LinkOption.NOFOLLOW_LINKS)
+                : new ByteArrayInputStream(portable)) {
             byte[] buffer = new byte[65536]; int n;
             while ((n = input.read(buffer)) != -1) {
                 check(); limit(n); written += n; digest.update(buffer, 0, n); zip.write(buffer, 0, n);
@@ -178,9 +349,11 @@ public final class LibraryArchive {
     /** Extraction is private staging; nothing is installed until all hashes have been checked. */
     public File unpack(InputStream input, File cache) throws IOException {
         bytes = 0; files = 0;
+        HandheldBackup.checkPath(cache, cache);
         File stage = Files.createTempDirectory(cache.toPath(), "library-backup-").toFile();
         boolean complete = false;
         Map<String, String> hashes = new HashMap<>();
+        Map<String, Firmware> firmware = new HashMap<>();
         Set<String> names = new HashSet<>();
         try (ZipInputStream zip = new ZipInputStream(new BufferedInputStream(input))) {
             boolean loader = false;
@@ -217,32 +390,59 @@ public final class LibraryArchive {
                 if (!loader && !path.equals(MANIFEST) && !path.equals(ru.playsoftware.j2meloader.config.SharedProfiles.FILE) && !path.equals(ru.playsoftware.j2meloader.config.SharedProfiles.GRAPHICS_FILE) && !path.equals(ru.playsoftware.j2meloader.config.SharedProfiles.PHYSICAL_FILE) && !(parts.length >= 3 && Arrays.asList("converted", "data", "configs").contains(parts[0]))
                         && !HandheldBackup.handheldPath(parts) && !(parts.length >= 2 && parts[0].equals("fs")))
                     throw LibraryTransferFailure.of(R.string.library_transfer_source_invalid,"Unexpected backup file: " + path);
+                boolean image = !loader && parts.length == 3 && parts[1].equals("firmware")
+                        && HandheldBackup.firmwareName(parts[0], parts[2]);
                 if (entry.isDirectory()) {
-                    if (!HandheldBackup.handheldPath(parts)) throw new IOException("Unexpected directory: " + path);
+                    if (image || !HandheldBackup.handheldPath(parts) || zip.read() != -1)
+                        throw new IOException("Unexpected backup directory");
                     Files.createDirectories(new File(stage,path).toPath()); hashes.put(path,"directory"); continue;
                 }
                 File target = new File(stage, path);
                 if (!target.getParentFile().isDirectory() && !target.getParentFile().mkdirs()) throw LibraryTransferFailure.of(R.string.library_transfer_storage_failure,"Cannot unpack backup");
                 java.security.MessageDigest digest = digest();
-                try (FileOutputStream out = new FileOutputStream(target)) {
+                try (OutputStream out = Files.newOutputStream(target.toPath(), StandardOpenOption.CREATE_NEW)) {
                     byte[] buffer = new byte[65536]; int n; long size = 0;
                     while ((n = zip.read(buffer)) != -1) {
                         check(); limit(n); size += n;
+                        if (image && size > HandheldBackup.firmwareLimit(parts[0]))
+                            throw new IOException("Oversized firmware in backup");
                         if (path.equals(MANIFEST) && size > 16 * 1024 * 1024) throw LibraryTransferFailure.of(R.string.library_transfer_import_limit,"Backup metadata too large");
                         digest.update(buffer, 0, n); out.write(buffer, 0, n);
                     }
                 }
                 if (!loader && !path.equals(MANIFEST)) hashes.put(path, hex(digest.digest()));
+                if (image) {
+                    HandheldBackup.validateFirmware(parts[0], target, hashes.get(path));
+                    firmware.computeIfAbsent(parts[0], Firmware::new).images.put(parts[2], hashes.get(path));
+                }
             }
             if (loader) { complete = true; return stage; }
             JsonObject manifest = readManifest(stage);
             JsonObject expected = manifest.getAsJsonObject("files");
             if (expected.size() != hashes.size()) throw LibraryTransferFailure.of(R.string.library_transfer_source_invalid,"Backup is incomplete");
-            for (Map.Entry<String, String> file : hashes.entrySet())
-                if (!expected.has(file.getKey()) || !file.getValue().equals(expected.get(file.getKey()).getAsString()))
+            for (Map.Entry<String, String> file : hashes.entrySet()) {
+                JsonElement hash = expected.get(file.getKey());
+                if (hash == null || !hash.isJsonPrimitive() || !hash.getAsJsonPrimitive().isString()
+                        || !file.getValue().equals(hash.getAsString()))
                     throw LibraryTransferFailure.of(R.string.library_transfer_source_invalid,"Backup checksum mismatch: " + file.getKey());
+            }
+            if (manifest.get("version").getAsInt() == 3) {
+                JsonObject selections = manifest.getAsJsonObject("firmware");
+                if (firmware.isEmpty() || selections == null || !selections.keySet().equals(firmware.keySet()))
+                    throw new IOException("Incomplete firmware backup");
+                for (String engine : HandheldBackup.FIRMWARE_ENGINES)
+                    if (new File(stage, engine + "/system").exists())
+                        throw new IOException("Unexpected system directory in firmware backup");
+                List<HandheldBackup> cards = HandheldBackup.list(stage);
+                for (Firmware set : firmware.values()) {
+                    set.bind(cards, expected);
+                    set.read(selections.getAsJsonObject(set.engine));
+                }
+            } else if (!firmware.isEmpty() || manifest.has("firmware")) {
+                throw new IOException("Unexpected firmware in a legacy backup");
+            }
             complete = true;
-            return stage;
+            return new Stage(stage, firmware, preferences);
         } catch (RuntimeException e) {
             if (e instanceof CancellationException) throw e;
             throw LibraryTransferFailure.caused(R.string.library_transfer_source_invalid,"Invalid AbyssME backup", e);
@@ -264,8 +464,13 @@ public final class LibraryArchive {
     static JsonObject readManifest(File stage) throws IOException {
         try (Reader reader = new FileReader(new File(stage, MANIFEST))) {
             JsonObject manifest = JsonParser.parseReader(reader).getAsJsonObject();
-            if (manifest.get("version").getAsInt() != 1 && manifest.get("version").getAsInt() != 2) throw LibraryTransferFailure.of(R.string.library_transfer_backup_version,"Unsupported backup version");
+            JsonElement version = manifest.get("version");
+            if (!version.isJsonPrimitive() || !version.getAsJsonPrimitive().isNumber()
+                    || !version.getAsString().matches("[123]"))
+                throw LibraryTransferFailure.of(R.string.library_transfer_backup_version,"Unsupported backup version");
             UUID.fromString(manifest.get("id").getAsString());
+            if (!manifest.get("files").isJsonObject() || !manifest.get("games").isJsonObject())
+                throw new IOException("Incomplete backup manifest");
             return manifest;
         } catch (RuntimeException e) { throw LibraryTransferFailure.caused(R.string.library_transfer_source_invalid,"Invalid backup metadata", e); }
     }

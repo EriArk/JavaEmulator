@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Private firmware recovery for three handhelds (2026-12-30)
+
+Local main includes authorized Psion EPOC32, Newton and legacy Zodiac firmware in version 3 library backups when a matching game exists. The ZIP is unencrypted. Existing selections and saves take priority. Versions 1 and 2 remain readable. [24 generated backup and restore checks](checks/2026-12-30-firmware-backup.md) passed on Linux. Android storage, provider writes, restored boots and Retroid remain open. No image is supplied with the app.
+
 ## System requirements by launch route and four more setup checks (2026-12-30)
 
 **Local work for #185.** The [resource inventory](checks/2026-12-30-resource-audit.md) covers 126 routes across 90 shelves, with six plans kept separate. [GNEX, Hiptop, ExEn and NC1020](checks/2026-12-30-resource-preflight.md) now use shared setup before Play when required files are absent. Swerve and EEPROM stay optional. Ten audit tests and 16 generated imports passed. No rendered Android prompt, physical device, genuine firmware or release check.

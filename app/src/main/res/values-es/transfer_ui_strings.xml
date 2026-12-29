@@ -11,6 +11,7 @@
     <string name="transfer_options">Opciones de transferencia</string>
     <string name="transfer_allow_access">Permitir acceso a la carpeta</string>
     <string name="transfer_backup_java">Crear copia de Java / Mophun</string>
+    <string name="transfer_backup_privacy">Guarda el ZIP en privado. Los juegos, las partidas y el firmware que incluya no están cifrados.</string>
     <string name="transfer_backup_library">Crear copia de la biblioteca</string>
     <string name="transfer_restore_java">Restaurar copia de Java / Mophun</string>
     <string name="transfer_restore_backup">Restaurar copia</string>

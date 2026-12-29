@@ -3,6 +3,7 @@
     <string name="transfer_options">迁移选项</string>
     <string name="transfer_allow_access">允许访问文件夹</string>
     <string name="transfer_backup_java">备份 Java / Mophun</string>
+    <string name="transfer_backup_privacy">请妥善保管 ZIP 文件，切勿公开分享。压缩包中的游戏、存档数据和固件均未加密。</string>
     <string name="transfer_backup_library">备份游戏库</string>
     <string name="transfer_restore_java">恢复 Java / Mophun 备份</string>
     <string name="transfer_restore_backup">恢复备份</string>

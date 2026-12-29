@@ -111,6 +111,10 @@ public class LibraryImportActivity extends CompactSettingsActivity {
         choices.addView(button(getString(javaAndMophunOnly ? R.string.transfer_backup_java : R.string.transfer_backup_library), android.R.drawable.ic_menu_save, () -> launchPicker(backupPicker,
                 "AbyssME-" + new java.text.SimpleDateFormat("yyyy-MM-dd-HHmm", java.util.Locale.ROOT)
                         .format(new java.util.Date()) + ".zip")), actionParams());
+        TextView privacy = text(14, MUTED);
+        privacy.setText(R.string.transfer_backup_privacy);
+        privacy.setPadding(dp(4), 0, dp(4), dp(6));
+        choices.addView(privacy, actionParams());
         choices.addView(button(getString(javaAndMophunOnly ? R.string.transfer_restore_java : R.string.transfer_restore_backup), android.R.drawable.ic_menu_revert,
                 () -> launchPicker(restorePicker, new String[]{"application/zip", "application/octet-stream"})), actionParams());
         choices.addView(button(getString(R.string.transfer_import_loader), R.drawable.ic_setting_folder, this::showImportSources), actionParams());

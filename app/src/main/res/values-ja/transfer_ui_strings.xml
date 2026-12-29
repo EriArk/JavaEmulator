@@ -3,6 +3,7 @@
     <string name="transfer_options">移行オプション</string>
     <string name="transfer_allow_access">フォルダーへのアクセスを許可</string>
     <string name="transfer_backup_java">Java / Mophun をバックアップ</string>
+    <string name="transfer_backup_privacy">ZIP は非公開で保管してください。ゲーム、セーブデータ、同梱のファームウェアは暗号化されていません。</string>
     <string name="transfer_backup_library">ライブラリをバックアップ</string>
     <string name="transfer_restore_java">Java / Mophun のバックアップを復元</string>
     <string name="transfer_restore_backup">バックアップを復元</string>

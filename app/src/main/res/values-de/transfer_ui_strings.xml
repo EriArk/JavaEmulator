@@ -3,6 +3,7 @@
     <string name="transfer_options">Übertragungsoptionen</string>
     <string name="transfer_allow_access">Ordnerzugriff erlauben</string>
     <string name="transfer_backup_java">Java / Mophun sichern</string>
+    <string name="transfer_backup_privacy">Bewahre die ZIP-Datei privat auf. Spiele, Spielstände und enthaltene Firmware sind unverschlüsselt.</string>
     <string name="transfer_backup_library">Bibliothek sichern</string>
     <string name="transfer_restore_java">Java- / Mophun-Sicherung wiederherstellen</string>
     <string name="transfer_restore_backup">Sicherung wiederherstellen</string>
