@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Windows Phone 7 input, elapsed time and sound (2026-12-30)
+
+**Unreleased host changes.** The [XNA checks](checks/2026-12-30-wp7-compat.md) cover simultaneous contacts, four-step catch-up and up to 16 overlapping sounds. Meter covered persistent saves, tempo and audio failure recovery. An adapted MIT PongTwo played through a round in 734 steps. The unmodified source build stopped on exception regions before the first frame. No Android test or release.
+
 ## GP32 8-bit system palette and Gtris Select (2026-12-30)
 
 **Local Linux checks.** The [Gtris trace](checks/2026-12-30-gp32-exit.md) shows Select opens a tracker. A fresh launch now exposes an RGB332 palette after the default 8-bit display call. Eight tests passed, including the previous 440-frame video and PCM comparison and replay from an old state. Saved palettes are preserved. Occasional coloured glyphs after returning and hardware colour accuracy remain open.

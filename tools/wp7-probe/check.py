@@ -25,7 +25,8 @@ def inputs():
     portable = bridge / 'src/portable'
     files = {p.relative_to(portable).as_posix() for p in portable.rglob('*') if p.is_file()}
     check(files == {'assets/licenses/wp7-portable.txt', 'AndroidManifest.xml',
-                    'java/EngineLoader.java', 'java/Player.java'}, 'Unexpected portable bridge inputs')
+                    'java/EngineLoader.java', 'java/Player.java', 'java/PlayerSession.java'},
+          'Unexpected portable bridge inputs')
     check(all(p.suffix == '.java' for p in (base / 'portable').rglob('*') if p.is_file()),
           'Unexpected portable core inputs')
     art = Path('design-concepts/platform-stickers/wp7.webp')
@@ -59,14 +60,15 @@ def inputs():
     for path in java:
         code = path.read_text()
         for token in ('engine.apk', 'mono.MonoPackageManager', 'DelegateLastClassLoader', 'loadLibrary(',
-                      'java.net.', 'TideLights', 'Bay.Lanterns'):
+                      'java.net.', 'TideLights', 'Bay.Lanterns', 'PongTwo', 'SignalDock'):
             check(token not in code, 'Unexpected player dependency in ' + str(path))
     print(f'Source inventory OK for {len(java)} Java files, portable manifest, notice and sticker')
 
 
 def prepare(output):
-    if output.resolve().parent != Path('build/continuation-wp7').resolve():
-        raise ValueError('Use a new folder directly under build/continuation-wp7')
+    roots = (Path('build/continuation-wp7').resolve(), Path('build/continuation-wp7-compat').resolve())
+    if output.resolve().parent not in roots:
+        raise ValueError('Use a new folder directly under a WP7 test directory')
     output.mkdir(parents=True)
     build(output)
     game = output / 'play/game.xap'

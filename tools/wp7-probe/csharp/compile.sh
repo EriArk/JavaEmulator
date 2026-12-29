@@ -5,9 +5,12 @@ set -eu
 : "${DOTNET_ROOT:?Set DOTNET_ROOT to the extracted Linux runtime}"
 : "${CSC_DLL:?Set CSC_DLL to the standalone Roslyn compiler}"
 out=${1:?Choose an ignored host output directory}
+case "/$out/" in
+    */../*|*/./*) echo 'Use a direct output path' >&2; exit 2 ;;
+esac
 case "$out" in
-    build/continuation-wp7/*) ;;
-    *) echo 'Use build/continuation-wp7 for the test output' >&2; exit 2 ;;
+    build/continuation-wp7/*|build/continuation-wp7-compat/*) ;;
+    *) echo 'Use a WP7 test output directory under build' >&2; exit 2 ;;
 esac
 mkdir -p "$out"
 src=tools/wp7-probe/csharp
@@ -20,7 +23,17 @@ case "${2:-}" in
         if [[ $2 == game-unoptimized ]]; then optimization=-optimize-; fi
         set -- -out:"$out/SignalDock.dll" -r:"$out/Microsoft.Xna.Framework.dll" \
             -r:"$out/System.Windows.dll" "$src/SignalDock.cs" ;;
-    *) echo 'Select framework, storage, game or game-unoptimized' >&2; exit 2 ;;
+    meter)
+        set -- -out:"$out/Meter.dll" -r:"$out/Microsoft.Xna.Framework.dll" \
+            -r:"$out/System.Windows.dll" "$src/Meter.cs" ;;
+    original|adapted)
+        # Only compile the checked source copies prepared by compat.py. Never execute a project file.
+        [[ $out == build/continuation-wp7-compat/* && $out != build/continuation-wp7-compat/upstream* ]] || exit 2
+        dir="$out/$2"
+        set -- -out:"$dir/PongTwo.dll" -r:"$out/Microsoft.Xna.Framework.dll" \
+            -r:"${core%/*}/System.Linq.dll" -define:TRACE,WINDOWS_PHONE -nowarn:0414 \
+            "$dir/AssemblyInfo.cs" "$dir/Program.cs" "$dir/Game1.cs" ;;
+    *) echo 'Select framework, storage, game, game-unoptimized, meter, original or adapted' >&2; exit 2 ;;
 esac
 export DOTNET_PROCESSOR_COUNT=1 DOTNET_EnableDiagnostics=0 DOTNET_CLI_TELEMETRY_OPTOUT=1
 exec "$DOTNET_ROOT/dotnet" "$CSC_DLL" -nologo -parallel- -noconfig -nostdlib+ \

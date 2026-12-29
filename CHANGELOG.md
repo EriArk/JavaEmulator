@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Windows Phone 7 input, elapsed time and sound
+
+Improved simultaneous touch, fixed-step timing and overlapping sounds in the WP7 player. [Host tests](docs/checks/2026-12-30-wp7-compat.md) exercised original diagnostics and an adapted PongTwo. The unmodified C# build still stopped at its first unsupported exception region in this run.
+
 ## 2026-12-30 — GP32 8-bit system palette and Gtris Select
 
 Made the Gtris tracker visible on a fresh GP32 launch by initializing the default palette. The [Linux comparison](docs/checks/2026-12-30-gp32-exit.md) retained earlier saved palettes and game frame checksums. Some coloured glyphs remain after returning.

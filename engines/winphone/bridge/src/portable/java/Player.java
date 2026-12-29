@@ -22,16 +22,14 @@ import java.io.File;
 import java.io.IOException;
 
 /** The existing WP7 host installs its shared controls and FPS overlay over this surface. */
-public final class Player extends Activity implements Xna.Host, SurfaceHolder.Callback {
+public final class Player extends Activity implements PlayerSession.Output, SurfaceHolder.Callback {
     private final HandlerThread thread = new HandlerThread("XNA game");
     private Handler worker;
     private Display display;
-    private volatile Xna game;
+    private volatile PlayerSession session;
     private volatile boolean playing;
     private boolean resumed, surfaceReady;
-    private long nextTick;
     private Bitmap bitmap;
-    private AudioTrack sound;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -51,13 +49,13 @@ public final class Player extends Activity implements Xna.Host, SurfaceHolder.Ca
                 if (id == null || !id.matches("[a-f0-9]{64}") || !file.getName().equals("game.xap") ||
                         !file.getParentFile().getName().equals(id))
                     throw new IOException("Choose an installed Windows Phone game");
-                Xna loaded = new Xna(file, this);
+                PlayerSession loaded = new PlayerSession(file, this);
                 runOnUiThread(() -> {
                     if (isDestroyed() || isFinishing()) {
                         closeGame(loaded);
                         return;
                     }
-                    game = loaded;
+                    session = loaded;
                     display.requestLayout();
                     sync();
                 });
@@ -69,7 +67,7 @@ public final class Player extends Activity implements Xna.Host, SurfaceHolder.Ca
         Display() { super(Player.this); }
 
         @Override protected void onMeasure(int widthSpec, int heightSpec) {
-            Xna current = game;
+            Xna current = session == null ? null : session.game;
             int width = current == null ? 800 : current.screen.width;
             int height = current == null ? 480 : current.screen.height;
             Screen.Rect size = Screen.fit(MeasureSpec.getSize(widthSpec), MeasureSpec.getSize(heightSpec), width, height);
@@ -77,24 +75,27 @@ public final class Player extends Activity implements Xna.Host, SurfaceHolder.Ca
         }
 
         @Override public boolean onTouchEvent(MotionEvent event) {
-            Xna current = game;
-            if (current == null || !playing) return true;
+            if (session == null || !playing) return true;
+            Xna current = session.game;
             int device = event.getDeviceId(), action = event.getActionMasked();
             if (action == MotionEvent.ACTION_CANCEL) {
                 current.touches.cancel(device);
                 return true;
             }
-            for (int i = 0; i < event.getPointerCount(); i++) {
-                int state = Touches.MOVED;
-                if (i == event.getActionIndex()) {
-                    if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN)
-                        state = Touches.PRESSED;
-                    if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP)
-                        state = Touches.RELEASED;
+            // A single multi-pointer event must not straddle two TouchPanel snapshots.
+            synchronized (current.touches) {
+                for (int i = 0; i < event.getPointerCount(); i++) {
+                    int state = Touches.MOVED;
+                    if (i == event.getActionIndex()) {
+                        if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN)
+                            state = Touches.PRESSED;
+                        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP)
+                            state = Touches.RELEASED;
+                    }
+                    current.touches.event(device, event.getPointerId(i), state,
+                            Screen.coordinate(event.getX(i), getWidth(), current.screen.width),
+                            Screen.coordinate(event.getY(i), getHeight(), current.screen.height));
                 }
-                current.touches.event(device, event.getPointerId(i), state,
-                        Screen.coordinate(event.getX(i), getWidth(), current.screen.width),
-                        Screen.coordinate(event.getY(i), getHeight(), current.screen.height));
             }
             return true;
         }
@@ -102,17 +103,15 @@ public final class Player extends Activity implements Xna.Host, SurfaceHolder.Ca
 
     private final Runnable loop = new Runnable() {
         @Override public void run() {
-            Xna current = game;
+            PlayerSession current = session;
             if (!playing || current == null) return;
             try {
-                current.frame();
-                if (current.exited) {
+                current.advance(System.nanoTime());
+                if (current.game.exited) {
                     runOnUiThread(Player.this::finish);
                     return;
                 }
-                long now = System.nanoTime();
-                nextTick = Math.max(now, nextTick + current.interval * 100L);
-                if (playing) worker.postDelayed(this, (nextTick - now + 999999) / 1000000);
+                if (playing) worker.postDelayed(this, current.delayMillis(System.nanoTime()));
             } catch (IOException | RuntimeException error) { report(error); }
         }
     };
@@ -130,9 +129,9 @@ public final class Player extends Activity implements Xna.Host, SurfaceHolder.Ca
         return true;
     }
 
-    @Override public boolean play(Xap.Sound effect) {
-        if (!playing) return false;
-        releaseSound();
+    @Override public PlayerSession.Voice start(Xap.Sound effect) {
+        if (!playing) return null;
+        AudioTrack sound = null;
         try {
             sound = new AudioTrack.Builder().setAudioAttributes(new AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_GAME).build())
@@ -143,38 +142,45 @@ public final class Player extends Activity implements Xna.Host, SurfaceHolder.Ca
                     .setTransferMode(AudioTrack.MODE_STATIC).build();
             if (sound.write(effect.samples, 0, effect.samples.length) == effect.samples.length) {
                 sound.play();
-                return true;
+                return new Track(sound, effect.samples.length);
             }
-        } catch (IllegalArgumentException | IllegalStateException error) {
+        } catch (IllegalArgumentException | IllegalStateException | UnsupportedOperationException error) {
             Log.w("AbyssXNA", "Cannot play XNA effect", error);
         }
-        releaseSound();
-        return false;
+        if (sound != null) sound.release();
+        return null;
     }
 
-    private void releaseSound() {
-        if (sound != null) {
-            sound.release();
-            sound = null;
+    private static final class Track implements PlayerSession.Voice {
+        private final AudioTrack sound;
+        private final int frames;
+
+        Track(AudioTrack sound, int frames) {
+            this.sound = sound;
+            this.frames = frames;
         }
+
+        @Override public boolean finished() {
+            return sound.getPlayState() == AudioTrack.PLAYSTATE_STOPPED || sound.getPlaybackHeadPosition() >= frames;
+        }
+
+        @Override public void release() { sound.release(); }
     }
 
     private void sync() {
-        boolean run = resumed && surfaceReady && hasWindowFocus() && game != null && !isFinishing();
+        boolean run = resumed && surfaceReady && hasWindowFocus() && session != null && !isFinishing();
         if (playing == run) return;
         playing = run;
         if (run) {
-            game.resume();
+            session.resume(System.nanoTime());
             worker.post(() -> {
                 worker.removeCallbacks(loop);
-                nextTick = System.nanoTime();
                 loop.run();
             });
         } else {
             worker.removeCallbacks(loop);
-            try { game.pause(); }
+            try { session.pause(); }
             catch (IOException error) { report(error); }
-            releaseSound();
         }
     }
 
@@ -196,15 +202,15 @@ public final class Player extends Activity implements Xna.Host, SurfaceHolder.Ca
     @Override protected void onResume() { super.onResume(); resumed = true; sync(); }
     @Override protected void onPause() { resumed = false; sync(); super.onPause(); }
 
-    private void closeGame(Xna current) {
+    private void closeGame(PlayerSession current) {
         try { current.close(); }
         catch (IOException error) { Log.e("AbyssXNA", "Cannot close XNA game", error); }
     }
 
     @Override protected void onDestroy() {
+        playing = false;
         thread.quitSafely();
-        if (game != null) closeGame(game);
-        releaseSound();
+        if (session != null) closeGame(session);
         super.onDestroy();
     }
 }

@@ -10,8 +10,9 @@ from tide_lights import Art, GLYPHS, assets
 
 
 def package(out):
-    if out.resolve().parent != Path('build/continuation-wp7').resolve():
-        raise ValueError('Choose a test folder directly under build/continuation-wp7')
+    roots = (Path('build/continuation-wp7').resolve(), Path('build/continuation-wp7-compat').resolve())
+    if out.resolve().parent not in roots:
+        raise ValueError('Choose a test folder directly under a WP7 test directory')
     dll = (out / 'SignalDock.dll').read_bytes()
     if dll[:2] != b'MZ':
         raise ValueError('Build SignalDock.dll first')
