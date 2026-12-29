@@ -31,4 +31,18 @@
     <string name="template_tip">Toucher pour attribuer · Glisser pour déplacer · Maintenir pour modifier</string>
     <string name="template_layouts">Dispositions</string>
     <string name="template_limit">12 boutons supplémentaires maximum</string>
+    <string name="layout_default">Profil par défaut pour toutes les plateformes</string>
+    <string name="layout_default_use">Utiliser par défaut sur toutes les plateformes</string>
+    <string name="layout_default_name">Utiliser « %1$s » sur toutes les plateformes ?</string>
+    <string name="layout_default_help">Le changement prend effet au prochain lancement du jeu. Les réglages propres aux jeux et les profils attribués sont conservés. Les boutons s’adaptent à la plateforme. Les claviers incompatibles restent inchangés.</string>
+    <string name="layout_default_clear">Rétablir les réglages précédents</string>
+    <string name="layout_default_delete">La suppression de ce profil rétablit aussi les anciens réglages par défaut.</string>
+    <string name="layout_default_empty">Importez une disposition ou enregistrez un profil de commandes au préalable.</string>
+    <string name="layout_default_off">Aucun profil</string>
+    <string name="layout_default_changed">Ce profil a changé. Ouvrez-le à nouveau pour vérifier les réglages.</string>
+    <string name="layout_fallback">Modifier les réglages de base</string>
+    <string name="layout_saved_name">Enregistré · %1$s</string>
+    <string name="layout_save_as">Enregistrer sous…</string>
+    <string name="layout_game_save_hint">Choisissez « Enregistrer » dans les réglages du jeu pour conserver cette disposition pour ce jeu.</string>
+    <string name="layout_preview_only">Aperçu seul</string>
 </resources>

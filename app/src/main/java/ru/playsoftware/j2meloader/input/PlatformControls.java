@@ -40,10 +40,16 @@ public final class PlatformControls {
     /** Only roles explicitly shared by the two control sets may inherit geometry. */
     public String equivalentSlot(String slot, PlatformControls target) {
         if (!slot.startsWith(prefix)) return null;
-        Button original = find(Integer.parseInt(slot.substring(prefix.length())));
-        if (original == null) return null;
-        for (Button b : target.buttons()) if (original == b) return target.prefix + b.code;
-        return null;
+        try {
+            int code = equivalentCode(Integer.parseInt(slot.substring(prefix.length())),target);
+            return code == ControllerInput.UNBOUND ? null : target.prefix + code;
+        } catch (NumberFormatException invalidSlot) { return null; }
+    }
+
+    public int equivalentCode(int code, PlatformControls target) {
+        Button original = find(code);
+        if (original != null) for (Button b : target.buttons()) if (original == b) return b.code;
+        return ControllerInput.UNBOUND;
     }
 
     int touchTarget(ProfileModel profile, int code) {

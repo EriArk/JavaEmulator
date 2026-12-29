@@ -75,7 +75,7 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
             if (!config.isDirectory() && !config.mkdirs()) android.util.Log.w("AbyssXNA", "Cannot create game settings");
             ProfileModel saved = ProfilesManager.loadConfig(config);
             profile = saved != null ? saved : new ProfileModel(config);
-            profile.platformControls = PlatformControls.forEngine("wp7");
+            ru.playsoftware.j2meloader.config.SharedProfiles.bindControls(profile, PlatformControls.forEngine("wp7"));
             profile.ensureKeyMappingProfiles();
             FrameLayout root = a.findViewById(android.R.id.content);
             surface = findSurface(root);

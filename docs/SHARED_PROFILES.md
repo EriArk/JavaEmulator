@@ -7,6 +7,16 @@ build; install Beta 7 over the official app.
 [Release verification](releases/v0.7.0-beta.7-checks.md).
 [Implementation checks](checks/2026-11-14-graphics-profiles.md).
 
+## One default layout for all platforms
+
+**Local development only, 28 December 2026.** In the touch layout editor open **Layouts → Save as new profile**. Give the layout a name. To import an existing file, open **Settings → Global profiles → Touch controls → Import layout**, review it and choose **Save as…**. For a new set from scratch, add a profile in Touch controls, select the original platform, edit the buttons and save the profile.
+
+Choose **Use as default for all platforms** after saving or open the profile later in Touch controls. Confirm the choice. If an older profile has several possible sources, choose the system it was designed for. Use **Default for all platforms → Restore previous defaults** to remove the selection without deleting the profile.
+
+The next time you open a game it uses the current version of that profile unless you assigned a different one. Individual settings still win. To resume inheritance, choose the global base for that game and reset only the fields you want to follow it. Saving a profile is independent of saving local game edits. **Preview only** starts a temporary trial. Choose **Save** to keep ordinary game edits.
+
+Check portrait and landscape separately. The same button set keeps its assignments. Other platforms use matching controls and their own gamepad actions. Incompatible keypads retain their buttons. To tune a single game, use a template copy and save it in game settings.
+
 <a id="touch-layout-templates-local-development-build-december-19"></a>
 ## Touch layout templates
 

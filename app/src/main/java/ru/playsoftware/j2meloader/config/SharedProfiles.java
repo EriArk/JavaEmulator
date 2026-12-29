@@ -2,6 +2,7 @@
 package ru.playsoftware.j2meloader.config;
 
 import ru.playsoftware.j2meloader.input.TouchDeck;
+import ru.playsoftware.j2meloader.input.PlatformControls;
 import android.util.AtomicFile;
 import com.google.gson.*;
 import java.io.*;
@@ -45,6 +46,9 @@ public final class SharedProfiles {
         public int version = 2;
         /** True only for the independent graphics catalog split from Beta 6. */
         public boolean legacyCombined;
+        // Optional link. Keep the underlying defaults intact for named profiles and undo.
+        @com.google.gson.annotations.SerializedName("touchDefaultId")
+        public String touchDefaultId;
         // Graphics catalog metadata, never mixed into inherited picture settings.
         public int javaMeWidth, javaMeHeight;
         @com.google.gson.annotations.JsonAdapter(SharedValuesAdapter.class)
@@ -120,6 +124,7 @@ public final class SharedProfiles {
                         || e.name==null || e.name.trim().isEmpty() || e.name.length()>64) throw new IOException("Invalid profile identity");
                 e.values=filtered(e.values);validateValues(e.values);
             }
+            if (this != CONTROLS || !ids.contains(c.touchDefaultId)) c.touchDefaultId = null;
         }
         private void validateValues(JsonObject v) throws IOException {
             try {
@@ -171,6 +176,51 @@ public final class SharedProfiles {
             Entry e=new Entry();e.id=UUID.randomUUID().toString();e.name=clean;e.values=filtered(from);c.profiles.add(e);return e;
         }
         private JsonObject base(Catalog c,String id){JsonObject b=builtIn();overlay(b,c.defaults);Entry e=find(c,id);if(e!=null)overlay(b,e.values);return b;}
+        public Entry touchDefault(Catalog c) {
+            return this == CONTROLS && c.touchDefaultId != null ? find(c,c.touchDefaultId) : null;
+        }
+
+        public void selectTouchDefault(Catalog c, Entry entry, String source) {
+            if (this != CONTROLS) throw new IllegalStateException();
+            if (entry != null) {
+                String known = TouchTemplate.knownSource(source);
+                if (known == null || find(c,entry.id) != entry) throw new IllegalArgumentException();
+                entry.controlSet = known;
+            }
+            c.touchDefaultId = entry == null ? null : entry.id;
+        }
+
+        // Resolve before applying game overrides. The profile editor always uses the raw
+        // base, so editing a partial definition cannot feed its own inherited values back.
+        private JsonObject effective(Catalog c, ProfileModel game) {
+            String id = profileId(game);
+            JsonObject settings = base(c,id);
+            Entry entry = id == null ? touchDefault(c) : null;
+            if (this == CONTROLS) game.usesTouchDefault = entry != null;
+            if (entry != null) overlay(settings,projected(c,entry,game,settings));
+            return settings;
+        }
+
+        private JsonObject projected(Catalog c, Entry entry, ProfileModel game, JsonObject settings) {
+            if (TouchTemplate.knownSource(entry.controlSet) == null) return new JsonObject();
+            ProfileModel target = new ProfileModel();
+            target.platformControls = game.platformControls;
+            applyValues(target,settings);
+            ProfileModel source = editor(c,entry.id);
+            source.platformControls = PlatformControls.forEngine(entry.controlSet);
+            return new TouchTemplate(entry.name,source).defaultsFor(target);
+        }
+
+        // The per-field UI must use the same compatibility decision as the game.
+        // For example, an incompatible keypad may supply opacity, but not its keys.
+        Set<String> linkedFields(Catalog c, ProfileModel game, Entry selected) {
+            if (selected == null) return Collections.emptySet();
+            if (profileId(game) != null || selected != touchDefault(c)) return selected.values.keySet();
+            Set<String> fields = new HashSet<>(selected.values.keySet());
+            fields.retainAll(projected(c,selected,game,base(c,null)).keySet());
+            return fields;
+        }
+
         public void applyValues(ProfileModel p,JsonObject settings){
             JsonObject all=JSON.toJsonTree(p).getAsJsonObject();overlay(all,settings);
             ProfileModel copy=JSON.fromJson(all,ProfileModel.class);
@@ -192,7 +242,7 @@ public final class SharedProfiles {
             if(overrides(p)==null)setOverrides(p,new JsonObject());
             setOverrides(p,filtered(overrides(p)));
             try{
-                Catalog c=read(root(p));JsonObject b=base(c,profileId(p));overlay(b,overrides(p));applyValues(p,b);
+                Catalog c=read(root(p));JsonObject b=effective(c,p);overlay(b,overrides(p));applyValues(p,b);
             }catch(IOException|RuntimeException e){android.util.Log.w("SharedProfiles","Retaining stored settings; shared profile unavailable",e);}
             if(!graphics && !physical && p.extraTouchButtons!=null){
                 java.util.ArrayList<ru.playsoftware.j2meloader.input.ExtraTouchButton> valid=new java.util.ArrayList<>();
@@ -228,26 +278,32 @@ public final class SharedProfiles {
             } else overrides(p).remove(key);
             refresh(p,c);
         }
-        private void refresh(ProfileModel p,Catalog c){JsonObject b=base(c,profileId(p));overlay(b,overrides(p));applyValues(p,b);setSnapshot(p,values(p));}
+        private void refresh(ProfileModel p,Catalog c){JsonObject b=effective(c,p);overlay(b,overrides(p));applyValues(p,b);setSnapshot(p,values(p));}
         public ProfileModel editor(Catalog c,String id){ProfileModel p=new ProfileModel();applyValues(p,base(c,id));return p;}
         public String source(ProfileModel p,String key,Catalog c){
             if(overrides(p)!=null && overrides(p).has(key))return "Game override";
-            Entry e=find(c,profileId(p));return e!=null && e.values.has(key)?e.name:"Global default";
+            Entry e=find(c,profileId(p));
+            if (profileId(p)==null) e=touchDefault(c);
+            return linkedFields(c,p,e).contains(key) ? e.name : "Global default";
         }
         /** Portable definition travels inside each config, including whole-phone backups. */
         public void prepareSave(ProfileModel p){
             capture(p);
             try { Catalog c=read(root(p));Entry e=find(c,profileId(p));
-                setPortable(p,base(c,profileId(p)));setPortableName(p,e==null?"Imported defaults":e.name);
+                if (profileId(p)==null) e=touchDefault(c);
+                setPortable(p,effective(c,p));setPortableName(p,e==null?"Imported defaults":e.name);
             }catch(IOException ignored){/* Retain the last known portable definition. */}
         }
         /** Never overwrite destination profiles/defaults during restore. Collisions receive a new identity. */
         public void importPortable(ProfileModel p,File root) throws IOException {
+            importPortable(p,root,null);
+        }
+        private void importPortable(ProfileModel p,File root,String sourceControls) throws IOException {
             if(!settings(p) || portable(p)==null)return;
             JsonObject portable=filtered(portable(p));validateValues(portable);Catalog c=read(root);
             Entry same=find(c,profileId(p));
             if(same!=null && base(c,same.id).equals(portable))return;
-            if(profileId(p)==null && base(c,null).equals(portable))return;
+            if(profileId(p)==null && effective(c,p).equals(portable))return;
             // Reuse an identical imported definition so a multi-game restore remains linked.
             String sourceId=profileId(p)==null?"global-default":profileId(p);
             for(Entry e:c.profiles)if(sourceId.equals(e.importedFrom) && base(c,e.id).equals(portable)){setProfileId(p,e.id);return;}
@@ -256,11 +312,17 @@ public final class SharedProfiles {
             String unique=name;int n=2;boolean collision;
             do{collision=false;for(Entry e:c.profiles)if(e.name.equalsIgnoreCase(unique)){collision=true;unique=name+" ("+(n++)+")";break;}}while(collision);
             Entry e=create(c,unique,portable);e.importedFrom=sourceId;
+            if (this == CONTROLS) e.controlSet = sourceControls;
             if(profileId(p)!=null && same==null && profileId(p).matches("[a-zA-Z0-9-]{1,64}"))e.id=profileId(p);
             write(root,c);setProfileId(p,e.id);
         }
         public void importCatalog(Catalog source,File destination) throws IOException {
             validate(source);
+            if (this == CONTROLS && source.touchDefaultId != null &&
+                    !new File(destination,FILE).exists() && !new File(destination,FILE+".bak").exists()) {
+                write(destination,source);
+                return;
+            }
             // Restore a new library's fallback, never replace the destination's explicit Auto or size.
             if (graphics && JavaScreen.valid(source.javaMeWidth, source.javaMeHeight)
                     && !new File(destination,FILE).exists() && !new File(destination,FILE+".bak").exists()) {
@@ -270,11 +332,21 @@ public final class SharedProfiles {
                 write(destination,restored);
             }
             for(Entry e:source.profiles){ProfileModel p=new ProfileModel();setSettings(p,true);setProfileId(p,e.id);
-                setPortable(p,base(source,e.id));setPortableName(p,e.name);importPortable(p,destination);}
+                setPortable(p,base(source,e.id));setPortableName(p,e.name);importPortable(p,destination,e.controlSet);}
             if(source.defaults.size()>0){ProfileModel p=new ProfileModel();setSettings(p,true);
                 setPortable(p,base(source,null));setPortableName(p,"Imported defaults");importPortable(p,destination);}
         }
     }
+    /** Handheld hosts learn their control set after the common game config is loaded. */
+    public static void bindControls(ProfileModel p, PlatformControls controls) {
+        if (p.platformControls == controls) return;
+        p.platformControls = controls;
+        if (p.usesTouchDefault && p.sharedProfileId == null) {
+            CONTROLS.capture(p);
+            CONTROLS.resolve(p,true);
+        }
+    }
+
     // Compatibility facade: assignments and editors now refer only to controls.
     public static Catalog read(File root) throws IOException { return CONTROLS.read(root); }
     public static void write(File root,Catalog c) throws IOException { CONTROLS.write(root,c); }

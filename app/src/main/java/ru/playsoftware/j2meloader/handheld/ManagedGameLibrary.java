@@ -255,7 +255,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
             Files.createDirectories(config.toPath());
             ProfileModel profile=ProfilesManager.loadConfig(config);
             if (profile == null) profile = new ProfileModel(config);
-            profile.platformControls = ru.playsoftware.j2meloader.input.PlatformControls.forEngine(controls);
+            ru.playsoftware.j2meloader.config.SharedProfiles.bindControls(profile, ru.playsoftware.j2meloader.input.PlatformControls.forEngine(controls));
             configureProfile(profile);
             return profile;
         }

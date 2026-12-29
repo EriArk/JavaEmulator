@@ -280,6 +280,34 @@ public class SharedProfileUiTest {
         } finally {remove(root);}
     }
 
+    @Test public void selectAndRestoreTouchDefaultWithoutAssigningTheOpenGame() throws Exception {
+        Context c = ApplicationProvider.getApplicationContext();
+        File root = Files.createTempDirectory(c.getCacheDir().toPath(),"layout-default-").toFile();
+        ProfileModel game = new ProfileModel(new File(root,"configs/Game"));
+        SharedProfiles.Store store = SharedProfiles.CONTROLS;
+        SharedProfiles.Catalog catalog = new SharedProfiles.Catalog();
+        SharedProfiles.Entry entry = store.create(catalog,"ActionProfile",store.values(game));
+        entry.controlSet = "phone";
+        store.write(root,catalog);
+        try (ActivityScenario<SettingsActivity> scenario = ActivityScenario.launch(SettingsActivity.class)) {
+            waitForHost(scenario);
+            scenario.onActivity(host -> menu=SharedProfileDialog.show(host,game,null,store));
+            press(menu.text(R.string.settings_profiles));
+            press(entry.name);
+            press(menu.text(R.string.layout_default_use));
+            confirm();
+            press(menu.text(R.string.layout_default) + " · " + entry.name);
+            assertEquals(entry.id,store.read(root).touchDefaultId);
+            press(menu.text(R.string.layout_default_clear));
+            confirm();
+            waitFor(menu.text(R.string.layout_default) + " · " + menu.text(R.string.layout_default_off));
+            assertNull(store.read(root).touchDefaultId);
+            assertNull(game.sharedProfileId);
+            assertEquals(0,game.sharedOverrides.size());
+            main(()->menu.dismiss());
+        } finally { remove(root); }
+    }
+
     @Test public void knownLayoutsGoStraightToEditableCopy() throws Exception {
         Context c = ApplicationProvider.getApplicationContext();
         File root = Files.createTempDirectory(c.getCacheDir().toPath(),"layout-known-").toFile();

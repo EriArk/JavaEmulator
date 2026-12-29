@@ -1,0 +1,184 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package ru.playsoftware.j2meloader.config;
+
+import android.content.Context;
+import androidx.test.core.app.ApplicationProvider;
+import java.io.*;
+import java.nio.file.Files;
+import java.util.*;
+import org.junit.*;
+import ru.playsoftware.j2meloader.input.*;
+import static org.junit.Assert.*;
+import static ru.playsoftware.j2meloader.config.SharedProfiles.CONTROLS;
+
+public class TouchDefaultTest {
+    private File root;
+
+    @Before public void setup() throws Exception {
+        Context context = ApplicationProvider.getApplicationContext();
+        root = Files.createTempDirectory(context.getCacheDir().toPath(),"touch-default-").toFile();
+    }
+    @After public void cleanup() { remove(root); }
+    private void remove(File f) {
+        File[] files = f.listFiles();
+        if (files != null) for (File child : files) remove(child);
+        assertTrue(f.delete());
+    }
+    private ProfileModel open(String engine) throws Exception {
+        ProfileModel p = ProfilesManager.openGameConfig(new File(root,"configs/" + engine + "-test"));
+        SharedProfiles.bindControls(p,PlatformControls.forEngine(engine));
+        return p;
+    }
+    private SharedProfiles.Entry choose(SharedProfiles.Catalog c, TouchTemplate t) throws Exception {
+        SharedProfiles.Entry e = CONTROLS.create(c,t.name,TouchTemplate.values(t.source));
+        CONTROLS.selectTouchDefault(c,e,t.controlSet);
+        CONTROLS.write(root,c);
+        return e;
+    }
+    @Test public void importedPadAdaptsAtLaunchAndKeepsExceptionsAfterRestart() throws Exception {
+        SharedProfiles.Catalog c = CONTROLS.read(root);
+        c.defaults.addProperty("touchOpacity",79);
+        SharedProfiles.Entry own = CONTROLS.create(c,"Personal",c.defaults);
+        CONTROLS.write(root,c);
+        ProfileModel pinned = open("arduboy");
+        CONTROLS.assign(pinned,own.id,c);
+        assertTrue(ProfilesManager.saveConfig(pinned));
+        ProfileModel before = open("espboy");
+        before.touchSize = 2;
+        assertTrue(ProfilesManager.saveConfig(before));
+
+        ProfileModel pad = new ProfileModel();
+        pad.touchLayout = TouchDeck.GAMEPAD;
+        pad.touchOpacity = 88;
+        pad.touchGamepadMappings = new HashMap<>();
+        pad.touchGamepadMappings.put("action_bottom",(int)'8');
+        pad.extraTouchButtons = new ArrayList<>(Collections.singletonList(new ExtraTouchButton()));
+        pad.buttonGeometry = new HashMap<>();
+        pad.touchPlacements = new HashMap<>();
+        for (int i = 0; i < 2; i++) {
+            ButtonGeometry g = new ButtonGeometry();
+            g.x = i == 0 ? -.12f : .09f;
+            g.caption = "Eight";
+            pad.buttonGeometry.put((i == 0 ? "tall:" : "wide:") + "1:action_bottom",g);
+            TouchPlacement group = new TouchPlacement();
+            group.x = i == 0 ? .25f : .75f;
+            pad.touchPlacements.put((i == 0 ? "portrait:" : "landscape:") + "1:0",group);
+        }
+        byte[] file = TouchLayoutFile.encode(new TouchTemplate("ActionProfile",pad));
+        TouchTemplate imported = TouchLayoutFile.decode(new ByteArrayInputStream(file));
+        SharedProfiles.Entry entry = choose(c,imported);
+        ProfileModel phone = open("java");
+        assertEquals((Integer)(int)'8',phone.touchGamepadMappings.get("action_bottom"));
+        assertEquals(1,phone.extraTouchButtons.size());
+        assertEquals("Eight",phone.buttonGeometry.get("tall:1:action_bottom").caption);
+        for (String engine : new String[]{"espboy","thumby_color"}) {
+            ProfileModel game = open(engine);
+            assertEquals((Integer)TouchDeck.GAMEPAD,game.touchLayout);
+            assertEquals(88,game.touchOpacity);
+            assertEquals((Integer)(-5),game.touchGamepadMappings.get("action_bottom"));
+            assertEquals((Integer)(-7),game.touchGamepadMappings.get("action_right"));
+            assertEquals((Integer)(int)'9',game.touchGamepadMappings.get("soft_right"));
+            assertEquals((Integer)(engine.equals("espboy") ? (int)'7' : ControllerInput.UNBOUND),
+                    game.touchGamepadMappings.get("soft_left"));
+            if (engine.equals("thumby_color")) {
+                assertEquals((Integer)(int)'*',game.touchGamepadMappings.get("action_left"));
+                assertEquals((Integer)(int)'#',game.touchGamepadMappings.get("action_top"));
+            } else assertEquals((Integer)ControllerInput.UNBOUND,game.touchGamepadMappings.get("action_left"));
+            assertTrue(game.extraTouchButtons == null || game.extraTouchButtons.isEmpty());
+            assertNull(game.buttonGeometry.get("wide:1:action_bottom").caption);
+            assertEquals(-.12f,game.buttonGeometry.get("tall:1:action_bottom").x,0f);
+            assertEquals(.09f,game.buttonGeometry.get("wide:1:action_bottom").x,0f);
+            assertEquals(.25f,game.touchPlacements.get("portrait:1:0").x,0f);
+            assertEquals(.75f,game.touchPlacements.get("landscape:1:0").x,0f);
+            assertTrue(ProfilesManager.saveConfig(game));
+            assertFalse(game.sharedOverrides.has("touchGamepadMappings"));
+        }
+        assertEquals(2,open("espboy").touchSize);
+        ProfileModel local = open("espboy");
+        local.touchOpacity = 45;
+        assertTrue(ProfilesManager.saveConfig(local));
+        entry.name = "Renamed";
+        entry.values.addProperty("touchOpacity",62);
+        CONTROLS.write(root,c);
+        assertEquals(45,open("espboy").touchOpacity);
+        assertEquals(62,open("thumby_color").touchOpacity);
+        assertEquals(79,open("arduboy").touchOpacity);
+        assertEquals(own.id,open("arduboy").sharedProfileId);
+        local = open("espboy");
+        CONTROLS.clear(local,"touchOpacity",c);
+        assertEquals(62,local.touchOpacity);
+        assertTrue(ProfilesManager.saveConfig(local));
+        CONTROLS.selectTouchDefault(c,null,null);
+        CONTROLS.write(root,c);
+        assertEquals(79,open("espboy").touchOpacity);
+        assertEquals(2,open("espboy").touchSize);
+        assertEquals((Integer)TouchDeck.PHONE,open("thumby_color").touchLayout);
+        assertEquals(2,CONTROLS.read(root).profiles.size());
+    }
+
+    @Test public void explicitGameCopySurvivesDefaultReplacementAndMergedCatalog() throws Exception {
+        SharedProfiles.Catalog c = CONTROLS.read(root);
+        ProfileModel pad = new ProfileModel();
+        pad.touchLayout = TouchDeck.GAMEPAD;
+        pad.touchOpacity = 50;
+        choose(c,new TouchTemplate("First",pad));
+        ProfileModel local = open("espboy");
+        TouchTemplate.apply(ProfilesManager.copy(local),local);
+        assertTrue(ProfilesManager.saveConfig(local));
+        pad.touchLayout = TouchDeck.PHONE;
+        pad.touchOpacity = 80;
+        SharedProfiles.Entry second = choose(c,new TouchTemplate("Second",pad));
+        assertEquals((Integer)TouchDeck.GAMEPAD,open("espboy").touchLayout);
+        assertEquals(50,open("espboy").touchOpacity);
+        assertEquals(80,open("thumby_color").touchOpacity);
+        File existing = new File(root,"another");
+        assertTrue(existing.mkdir());
+        SharedProfiles.Catalog other = new SharedProfiles.Catalog();
+        SharedProfiles.Entry own = CONTROLS.create(other,"First",CONTROLS.values(pad));
+        CONTROLS.selectTouchDefault(other,own,"phone");
+        CONTROLS.write(existing,other);
+        CONTROLS.importCatalog(CONTROLS.read(root),existing);
+        SharedProfiles.Catalog merged = CONTROLS.read(existing);
+        assertEquals(own.id,merged.touchDefaultId);
+        assertEquals(3,merged.profiles.size());
+        assertEquals("phone",CONTROLS.find(merged,second.id).controlSet);
+    }
+
+    @Test public void nativeProfileUsesOnlyCommonRolesAndDeletionRestoresFallback() throws Exception {
+        ProfileModel source = open("gp32");
+        source.buttonGeometry = new HashMap<>();
+        for (int code : new int[]{-5,'7'}) source.buttonGeometry.put(
+                "wide:0:platform:gp32:platform:gp32:" + code,new ButtonGeometry());
+        SharedProfiles.Catalog c = CONTROLS.read(root);
+        SharedProfiles.Entry e = choose(c,new TouchTemplate("Buttons",source));
+        ProfileModel target = open("thumby_color");
+        assertEquals(Collections.singleton("wide:0:platform:thumby_color:platform:thumby_color:-5"),
+                target.buttonGeometry.keySet());
+        assertNull(open("java").buttonGeometry);
+        c.profiles.remove(e);
+        CONTROLS.write(root,c);
+        assertNull(CONTROLS.read(root).touchDefaultId);
+        assertNull(open("thumby_color").buttonGeometry);
+    }
+
+    @Test public void incompatibleKeypadKeepsNativeActionsAndCatalogRestorePreservesSelection() throws Exception {
+        ProfileModel source = open("java");
+        source.touchLayout = TouchDeck.SPLIT;
+        source.touchOpacity = 76;
+        SharedProfiles.Catalog c = CONTROLS.read(root);
+        SharedProfiles.Entry entry = choose(c,new TouchTemplate("Split",source));
+        ProfileModel nativeGame = open("espboy");
+        assertEquals((Integer)TouchDeck.PHONE,nativeGame.touchLayout);
+        assertFalse(nativeGame.forcePhoneKeypad);
+        assertEquals(76,nativeGame.touchOpacity);
+        assertEquals("Global default",CONTROLS.source(nativeGame,"touchLayout",c));
+        assertEquals("Split",CONTROLS.source(nativeGame,"touchOpacity",c));
+        assertEquals("Split",CONTROLS.source(open("java"),"touchLayout",c));
+        File other = new File(root,"restored");
+        assertTrue(other.mkdir());
+        CONTROLS.importCatalog(CONTROLS.read(root),other);
+        assertEquals(entry.id,CONTROLS.read(other).touchDefaultId);
+        assertEquals("phone",CONTROLS.touchDefault(CONTROLS.read(other)).controlSet);
+        assertEquals((Integer)TouchDeck.SPLIT,open("java").touchLayout);
+    }
+}

@@ -20,7 +20,7 @@ public final class PmbLibrary extends ManagedGameLibrary {
     @Override protected String filename(Properties info) { return "original.bin"; }
     @Override protected int firstCardId() { return -861000000; }
     @Override protected void configureProfile(ProfileModel profile) {
-        profile.platformControls = PlatformControls.forEngine("pmb887x");
+        ru.playsoftware.j2meloader.config.SharedProfiles.bindControls(profile, PlatformControls.forEngine("pmb887x"));
     }
 
     @Override protected String inspect(Context c, File input, String name, Properties info) throws IOException {

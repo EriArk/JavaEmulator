@@ -44,7 +44,7 @@ public final class GameMenuDialog extends Dialog {
                     back.run();
             }
         };
-        decisionButtons(new String[]{text(R.string.save), testLabel}, new Runnable[]{accept, test});
+        decisionButtons(new String[]{text(R.string.save), text(R.string.layout_preview_only)}, new Runnable[]{accept, test});
         exit = new EditorSave(this, scopeTitle(), () -> session.dirty(GameEdits.Scope.PAGE, session.draft), accept);
         exit.setTestLabel(session::protectedChange, testLabel, (Button) decisions.getChildAt(0), decisions.getChildAt(1));
         exit.bind(decisions.getChildAt(0));

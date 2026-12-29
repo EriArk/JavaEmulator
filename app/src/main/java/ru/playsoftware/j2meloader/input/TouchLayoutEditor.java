@@ -156,10 +156,14 @@ public final class TouchLayoutEditor extends Dialog {
             if (handleMode) copyHandle(draft, target); else copyLayout(draft, target);
             dismiss(); done.run();
         };
-        if (modern == null && edits == null) icon(header, getContext().getString(R.string.controls_use_layout), R.drawable.ic_check, apply);
+        if (modern == null && edits == null && acceptLabel == 0) icon(header, getContext().getString(R.string.controls_use_layout), R.drawable.ic_check, apply);
         else {
             TextView doneButton = label(getContext().getString(R.string.pause_done), 14);
             doneButton.setContentDescription(getContext().getString(R.string.controls_use_layout));
+            if (acceptLabel != 0) {
+                doneButton.setText(acceptLabel);
+                doneButton.setContentDescription(getContext().getString(acceptLabel));
+            }
             doneButton.setGravity(Gravity.CENTER);
             doneButton.setPadding(dp(12), 0, dp(12), 0);
             if (modern != null) modern.primary(doneButton);
@@ -332,11 +336,7 @@ public final class TouchLayoutEditor extends Dialog {
             plus.setMaxLines(2);
             plus.setAutoSizeTextTypeUniformWithConfiguration(10,14,1,android.util.TypedValue.COMPLEX_UNIT_SP);
             actions.addView(plus,new LinearLayout.LayoutParams(0,dp(48),1));
-            TextView layouts = mappingButton(getContext().getString(R.string.template_layouts),false,()->
-                    ru.playsoftware.j2meloader.config.SharedProfileDialog.layouts(getContext(),draft,()-> {
-                        preview.rebuild();
-                        buildControls();
-                    }));
+            TextView layouts = mappingButton(getContext().getString(R.string.template_layouts),false,this::layouts);
             layouts.setMaxLines(2);
             layouts.setAutoSizeTextTypeUniformWithConfiguration(10,14,1,android.util.TypedValue.COMPLEX_UNIT_SP);
             actions.addView(layouts,new LinearLayout.LayoutParams(0,dp(48),1));
@@ -426,6 +426,7 @@ public final class TouchLayoutEditor extends Dialog {
         choice(getContext().getString(R.string.game_button_size), getContext().getResources().getStringArray(R.array.game_button_sizes), Math.max(0,Math.min(2,draft.touchSize)), i -> {
             draft.touchSize=i; preview.rebuild(); updateScale();
         });
+        extraAction(getContext().getString(R.string.template_layouts), this::layouts);
         extraAction(getContext().getString(R.string.template_export), () -> exportDraft(false));
         extraAction(getContext().getString(R.string.template_share), () -> exportDraft(true));
         } else if (tab == 1) {
@@ -462,6 +463,12 @@ public final class TouchLayoutEditor extends Dialog {
     private void extraAction(String text, Runnable action) {
         TextView b = mappingButton(text,false,action);
         controls.addView(b,new LinearLayout.LayoutParams(-1,dp(48)));
+    }
+    private void layouts() {
+        ru.playsoftware.j2meloader.config.SharedProfileDialog.layouts(getContext(),draft,() -> {
+            preview.rebuild();
+            buildControls();
+        });
     }
     private void exportDraft(boolean share) {
         ru.playsoftware.j2meloader.config.LayoutExchange.export(getContext(),
@@ -568,6 +575,12 @@ public final class TouchLayoutEditor extends Dialog {
             if (right) draft.touchRightDeadZone = n + 10; else draft.touchLeftDeadZone = n + 10;
             caption.setText(name + " · " + (n + 10) + "%");
         });
+    }
+
+    private int acceptLabel;
+    public TouchLayoutEditor acceptLabel(int label) {
+        acceptLabel = label;
+        return this;
     }
 
     private boolean assigning, adapting;

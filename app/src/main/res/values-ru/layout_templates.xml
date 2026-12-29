@@ -31,4 +31,18 @@
     <string name="template_tip">Тап — назначить · Сдвиг — переместить · Удержание — изменить</string>
     <string name="template_layouts">Раскладки</string>
     <string name="template_limit">Можно добавить до 12 кнопок</string>
+    <string name="layout_default">По умолчанию для всех платформ</string>
+    <string name="layout_default_use">Использовать по умолчанию для всех платформ</string>
+    <string name="layout_default_name">Использовать «%1$s» для всех платформ?</string>
+    <string name="layout_default_help">Раскладка изменится при следующем запуске игры. Личные настройки игр и назначенные профили сохранятся. Кнопки подстроятся под платформу. Несовместимые клавиатуры останутся прежними.</string>
+    <string name="layout_default_clear">Вернуть прежние настройки</string>
+    <string name="layout_default_delete">При удалении этого профиля вернутся прежние настройки по умолчанию.</string>
+    <string name="layout_default_empty">Сначала импортируй раскладку или сохрани профиль управления.</string>
+    <string name="layout_default_off">Профиль не выбран</string>
+    <string name="layout_default_changed">Профиль изменился. Открой его снова и проверь настройки.</string>
+    <string name="layout_fallback">Изменить базовые настройки</string>
+    <string name="layout_saved_name">Сохранено · %1$s</string>
+    <string name="layout_save_as">Сохранить как…</string>
+    <string name="layout_game_save_hint">Чтобы оставить эту раскладку для игры, нажми «Сохранить» в настройках игры.</string>
+    <string name="layout_preview_only">Только просмотр</string>
 </resources>

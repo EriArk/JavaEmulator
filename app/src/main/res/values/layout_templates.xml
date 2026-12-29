@@ -31,4 +31,18 @@
     <string name="template_tip">Tap to assign · Drag to move · Hold to edit</string>
     <string name="template_layouts">Layouts</string>
     <string name="template_limit">Up to 12 extra buttons</string>
+    <string name="layout_default">Default for all platforms</string>
+    <string name="layout_default_use">Use as default for all platforms</string>
+    <string name="layout_default_name">Use “%1$s” for all platforms?</string>
+    <string name="layout_default_help">Applies on next launch. Games keep their own settings and assigned profiles. Buttons adapt to each platform. Incompatible keypads keep their own controls.</string>
+    <string name="layout_default_clear">Restore previous defaults</string>
+    <string name="layout_default_delete">Deleting this profile also restores the previous defaults.</string>
+    <string name="layout_default_empty">Import a layout or save a control profile first.</string>
+    <string name="layout_default_off">No profile</string>
+    <string name="layout_default_changed">This profile changed. Open it again to review the new settings.</string>
+    <string name="layout_fallback">Edit underlying defaults</string>
+    <string name="layout_saved_name">Saved · %1$s</string>
+    <string name="layout_save_as">Save as…</string>
+    <string name="layout_game_save_hint">Choose Save in game settings to keep this layout for this game.</string>
+    <string name="layout_preview_only">Preview only</string>
 </resources>

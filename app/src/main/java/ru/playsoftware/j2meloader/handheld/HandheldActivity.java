@@ -50,7 +50,7 @@ public abstract class HandheldActivity extends Activity {
     protected int artworkWarmupFrames() { return 240; }
     protected boolean artworkReady() { return true; }
     protected void configureProfile(ProfileModel profile) {}
-    protected void usePlatformControls(String engine) { profile.platformControls = PlatformControls.forEngine(engine); }
+    protected void usePlatformControls(String engine) { ru.playsoftware.j2meloader.config.SharedProfiles.bindControls(profile, PlatformControls.forEngine(engine)); }
     protected int framebufferGeometry() { return 0; } // Packed dimensions for cores that switch LCD modes.
     protected int nativeDisplayRotation() { return 0; }
     protected abstract int width();

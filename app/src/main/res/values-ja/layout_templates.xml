@@ -31,4 +31,18 @@
     <string name="template_tip">タップで割り当て・ドラッグで移動・長押しで編集</string>
     <string name="template_layouts">レイアウト</string>
     <string name="template_limit">追加ボタンは12個まで</string>
+    <string name="layout_default">全プラットフォームの既定の設定</string>
+    <string name="layout_default_use">全プラットフォームで既定として使う</string>
+    <string name="layout_default_name">すべてのプラットフォームで「%1$s」を使いますか？</string>
+    <string name="layout_default_help">ゲームの次回起動時から適用されます。ゲームごとの設定と割り当て済みのプロファイルは保持されます。ボタンは各プラットフォームに合わせて調整されます。互換性のないキーパッドは変更されません。</string>
+    <string name="layout_default_clear">以前の既定の設定に戻す</string>
+    <string name="layout_default_delete">このプロファイルを削除すると、以前の既定の設定に戻ります。</string>
+    <string name="layout_default_empty">先に配置をインポートするか、操作プロファイルを保存してください。</string>
+    <string name="layout_default_off">プロファイルなし</string>
+    <string name="layout_default_changed">このプロファイルは変更されました。もう一度開いて設定を確認してください。</string>
+    <string name="layout_fallback">基本設定を編集</string>
+    <string name="layout_saved_name">保存済み · %1$s</string>
+    <string name="layout_save_as">名前を付けて保存…</string>
+    <string name="layout_game_save_hint">このゲームでこの配置を使い続けるには、ゲーム設定で「保存」を選んでください。</string>
+    <string name="layout_preview_only">プレビューのみ</string>
 </resources>

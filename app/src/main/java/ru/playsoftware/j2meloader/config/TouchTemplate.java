@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package ru.playsoftware.j2meloader.config;
 
+import android.util.SparseIntArray;
+import static android.view.KeyEvent.*;
 import com.google.gson.JsonObject;
 import java.io.File;
 import java.util.*;
@@ -136,6 +138,66 @@ public final class TouchTemplate {
         if (compatible(target) || source.touchLayout==GAMEPAD) return true;
         if (nativeKeys(source)) return keypad(source)==keypad(target);
         return keypad(target);
+    }
+
+    /** Automatic inheritance must leave working actions without a manual mapping step. */
+    JsonObject defaultsFor(ProfileModel target) {
+        if (compatible(target)) return values(draft(target));
+        PlatformControls controls = target.platformControls;
+        if (!supports(target) || source.touchLayout == GAMEPAD && !keypad(target)
+                && (!controls.hasKey(-5) || !controls.hasKey(-1) || !controls.hasKey(-3))) {
+            JsonObject style = values(source);
+            style.keySet().retainAll(Arrays.asList("touchSize","touchTheme","touchOpacity",
+                    "minimalTouchStyle","touchPortraitReach","touchLandscapeReach"));
+            return style;
+        }
+        ProfileModel result = draft(target);
+        if (!nativeKeys(source) && source.touchLayout == PHONE) result.forcePhoneKeypad = controls != null;
+        if (source.touchLayout == GAMEPAD) {
+            result.touchGamepadMappings.clear();
+            if (!keypad(target)) {
+                SparseIntArray map = PlatformControls.resolveMappings(controls,null);
+                bind(result,map,"action_bottom",KEYCODE_BUTTON_A);
+                bind(result,map,"action_right",KEYCODE_BUTTON_B);
+                // Two-button handhelds often have shoulders instead of X and Y.
+                bind(result,map,"action_left",KEYCODE_BUTTON_X,KEYCODE_BUTTON_L1);
+                bind(result,map,"action_top",KEYCODE_BUTTON_Y,KEYCODE_BUTTON_R1);
+                bind(result,map,"fire",KEYCODE_BUTTON_A);
+                bind(result,map,"soft_left",KEYCODE_BUTTON_SELECT);
+                bind(result,map,"soft_right",KEYCODE_BUTTON_START);
+                for (char digit : "0123456789*#".toCharArray())
+                    result.touchGamepadMappings.put("literal:" + (int)digit, ControllerInput.UNBOUND);
+            }
+            // Captions and hidden states describe the old action, not the new role.
+            if (result.buttonGeometry != null) result.buttonGeometry.forEach((key,g) -> {
+                if (activeGeometry(result,key)) { g.caption = null; g.hidden = false; }
+            });
+        }
+        // Keep only extras with a verified equivalent action. Never match on guest numbers alone.
+        if (result.extraTouchButtons != null) result.extraTouchButtons.removeIf(button -> {
+            if (source.extraTouchButtons == null) return false;
+            for (ExtraTouchButton original : source.extraTouchButtons) if (original.id.equals(button.id)) {
+                if (source.touchChords != null && source.touchChords.containsKey("extra:" + button.id)) return true;
+                if (keypad(source) && keypad(target) && TouchMappings.validCode(original.code))
+                    button.code = original.code;
+                else if (source.platformControls != null && controls != null)
+                    button.code = source.platformControls.equivalentCode(original.code,controls);
+                return button.code == ControllerInput.UNBOUND;
+            }
+            return false;
+        });
+        return values(result);
+    }
+
+    private static void bind(ProfileModel p, SparseIntArray map, String slot, int... keys) {
+        for (int key : keys) {
+            int code = map.get(key,ControllerInput.UNBOUND);
+            if (p.platformControls.hasKey(code)) {
+                p.touchGamepadMappings.put(slot,code);
+                return;
+            }
+        }
+        p.touchGamepadMappings.put(slot,ControllerInput.UNBOUND);
     }
 
     /** Copy only the active geometry variant. Never translate guest key numbers between engines. */

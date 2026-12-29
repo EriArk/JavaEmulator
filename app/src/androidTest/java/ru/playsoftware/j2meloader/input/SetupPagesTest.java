@@ -160,7 +160,7 @@ public class SetupPagesTest {
                             assertTrue(layout.performClick());
                             content(menu,size[0],size[1]);
                             assertNotNull(tag,find(root,ctx.getString(R.string.game_button_size)));
-                            assertTrue(find(root,ctx.getString(R.string.game_try_in_game)).performClick());
+                            assertTrue(find(root,ctx.getString(R.string.layout_preview_only)).performClick());
                             menu.onBackPressed();
                             content(menu,size[0],size[1]);
                             assertNotNull(tag,find(root,ctx.getString(R.string.game_controller_mapping)));

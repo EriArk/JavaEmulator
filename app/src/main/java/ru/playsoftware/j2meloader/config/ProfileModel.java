@@ -242,6 +242,7 @@ public class ProfileModel {
     @SerializedName("PlaydateCrankStick")
     public int playdateCrankStick; // 0 right, 1 left, 2 buttons only
     public transient ru.playsoftware.j2meloader.input.PlatformControls platformControls;
+    transient boolean usesTouchDefault;
     @SerializedName("forcePhoneKeypad")
     public boolean forcePhoneKeypad;
 	@SerializedName("touchKeypadOverlay")

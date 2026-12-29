@@ -31,4 +31,18 @@
     <string name="template_tip">点按分配 · 拖动移动 · 长按编辑</string>
     <string name="template_layouts">布局</string>
     <string name="template_limit">最多12个附加按钮</string>
+    <string name="layout_default">所有平台的默认配置</string>
+    <string name="layout_default_use">设为所有平台的默认配置</string>
+    <string name="layout_default_name">在所有平台上使用“%1$s”吗？</string>
+    <string name="layout_default_help">下次启动游戏时生效。游戏的单独设置和已分配的配置会保留。按键会根据平台进行调整。不兼容的键盘保持原样。</string>
+    <string name="layout_default_clear">恢复原来的默认设置</string>
+    <string name="layout_default_delete">删除此配置也会恢复原来的默认设置。</string>
+    <string name="layout_default_empty">请先导入布局或保存控制配置。</string>
+    <string name="layout_default_off">未选择配置</string>
+    <string name="layout_default_changed">此配置已更改。请重新打开并检查设置。</string>
+    <string name="layout_fallback">编辑基础设置</string>
+    <string name="layout_saved_name">已保存 · %1$s</string>
+    <string name="layout_save_as">另存为…</string>
+    <string name="layout_game_save_hint">要为此游戏保留当前布局，请在游戏设置中选择“保存”。</string>
+    <string name="layout_preview_only">仅预览</string>
 </resources>

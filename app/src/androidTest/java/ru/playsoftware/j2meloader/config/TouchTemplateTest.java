@@ -114,6 +114,27 @@ public class TouchTemplateTest {
         d.layout(w,h);
         return d;
     }
+    @Test public void automaticPadActionsReachBothBoardsAtDifferentAspectRatios() throws Exception {
+        TouchTemplate source = roundTrip(new TouchTemplate("ActionProfile",pad()));
+        for (String engine : new String[]{"espboy","thumby_color"}) {
+            ProfileModel target = new ProfileModel();
+            target.touchLayout = TouchDeck.PHONE;
+            target.platformControls = PlatformControls.forEngine(engine);
+            SharedProfiles.CONTROLS.applyValues(target,source.defaultsFor(target));
+            for (int[] size : new int[][]{{360,780},{480,480},{800,400}}) {
+                List<Integer> events = new ArrayList<>();
+                TouchDeck d = deck(target,events,size[0],size[1]);
+                TouchDeck.Key a = key(d,"action_bottom");
+                assertArrayEquals(new int[]{-5},a.codes);
+                assertArrayEquals(new int[]{-7},key(d,"action_right").codes);
+                assertTrue(d.down(0,a.bounds.centerX(),a.bounds.centerY()));
+                assertEquals(Collections.singletonList(-5),events);
+                d.up(0);
+                assertTrue(events.isEmpty());
+            }
+        }
+    }
+
     @Test public void multiTouchAndSwitch() throws Exception {
         ProfileModel p=roundTrip(new TouchTemplate("Controls",pad())).source;
         InstrumentationRegistry.getInstrumentation().runOnMainSync(()->{

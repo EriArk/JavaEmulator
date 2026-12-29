@@ -31,4 +31,18 @@
     <string name="template_tip">Toque para atribuir · Arraste para mover · Segure para editar</string>
     <string name="template_layouts">Layouts</string>
     <string name="template_limit">Até 12 botões extras</string>
+    <string name="layout_default">Padrão para todas as plataformas</string>
+    <string name="layout_default_use">Usar como padrão em todas as plataformas</string>
+    <string name="layout_default_name">Usar “%1$s” em todas as plataformas?</string>
+    <string name="layout_default_help">A mudança vale na próxima vez que você abrir o jogo. As configurações próprias dos jogos e os perfis atribuídos serão mantidos. Os botões se adaptam à plataforma. Teclados incompatíveis ficam como estão.</string>
+    <string name="layout_default_clear">Restaurar padrões anteriores</string>
+    <string name="layout_default_delete">Excluir este perfil também restaura os padrões anteriores.</string>
+    <string name="layout_default_empty">Primeiro importe um layout ou salve um perfil de controles.</string>
+    <string name="layout_default_off">Nenhum perfil</string>
+    <string name="layout_default_changed">Este perfil mudou. Abra-o de novo para conferir as configurações.</string>
+    <string name="layout_fallback">Editar configurações básicas</string>
+    <string name="layout_saved_name">Salvo · %1$s</string>
+    <string name="layout_save_as">Salvar como…</string>
+    <string name="layout_game_save_hint">Escolha “Salvar” nas configurações do jogo para manter este layout neste jogo.</string>
+    <string name="layout_preview_only">Só testar</string>
 </resources>

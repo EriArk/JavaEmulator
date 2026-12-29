@@ -31,4 +31,18 @@
     <string name="template_tip">Tippen zum Belegen · Ziehen zum Bewegen · Halten zum Bearbeiten</string>
     <string name="template_layouts">Layouts</string>
     <string name="template_limit">Maximal 12 Zusatztasten</string>
+    <string name="layout_default">Standard für alle Plattformen</string>
+    <string name="layout_default_use">Als Standard für alle Plattformen verwenden</string>
+    <string name="layout_default_name">„%1$s“ für alle Plattformen verwenden?</string>
+    <string name="layout_default_help">Gilt ab dem nächsten Spielstart. Eigene Spieleinstellungen und zugewiesene Profile bleiben erhalten. Die Tasten passen sich der Plattform an. Inkompatible Tastenfelder bleiben unverändert.</string>
+    <string name="layout_default_clear">Vorherige Standards wiederherstellen</string>
+    <string name="layout_default_delete">Beim Löschen dieses Profils werden auch die vorherigen Standards wiederhergestellt.</string>
+    <string name="layout_default_empty">Importiere zuerst ein Layout oder speichere ein Steuerungsprofil.</string>
+    <string name="layout_default_off">Kein Profil</string>
+    <string name="layout_default_changed">Dieses Profil wurde geändert. Öffne es erneut und prüfe die Einstellungen.</string>
+    <string name="layout_fallback">Grundeinstellungen bearbeiten</string>
+    <string name="layout_saved_name">Gespeichert · %1$s</string>
+    <string name="layout_save_as">Speichern unter…</string>
+    <string name="layout_game_save_hint">Wähle in den Spieleinstellungen „Speichern“, um dieses Layout für das Spiel zu behalten.</string>
+    <string name="layout_preview_only">Nur Vorschau</string>
 </resources>
