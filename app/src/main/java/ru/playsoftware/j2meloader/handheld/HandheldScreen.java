@@ -18,7 +18,7 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
     private final NativeTouchControls touch;
     private Bitmap bitmap;
     private int[] pixels;
-    private boolean pixelsStale;
+    private boolean pixelsStale, hasFrame;
     private final RectF dest = new RectF();
     private final Paint paint = new Paint();
     private final LcdEffect lcd = new LcdEffect();
@@ -29,6 +29,7 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
     private java.io.File preview;
     private long nextPreviewFrame;
     boolean paused = true;
+    private boolean ended;
     int fps;
     MophunGpuView gpu;
 
@@ -66,14 +67,14 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
     private int penPointer = -1;
     private boolean controllerPen;
     synchronized Bitmap recentFrame() {
-        if (serial == 0) return null;
+        if (!hasFrame) return null;
         float scale = 384f / Math.max(bitmap.getWidth(), bitmap.getHeight());
         return scale >= 1 ? zoneFrame() : Bitmap.createScaledBitmap(bitmap,
                 Math.max(1, Math.round(bitmap.getWidth() * scale)),
                 Math.max(1, Math.round(bitmap.getHeight() * scale)), true);
     }
 
-    synchronized Bitmap zoneFrame() { return serial == 0 ? null : bitmap.copy(Bitmap.Config.ARGB_8888, false); }
+    synchronized Bitmap zoneFrame() { return hasFrame ? bitmap.copy(Bitmap.Config.ARGB_8888, false) : null; }
     public int width() { return W; }
     public int height() { return H; }
     public int contacts() { return host.multiTouch() ? 8 : penPointer == -1 ? 1 : 0; }
@@ -178,7 +179,7 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
     public int frameHeight() { return H; }
     public long presentationSerial() { return serial; }
     public synchronized boolean copyPresented(int[] out, long[] stamp, long previous) {
-        if (serial == 0 || serial == previous || out.length < pixels.length) return false;
+        if (!hasFrame || serial == previous || out.length < pixels.length) return false;
         if (pixelsStale) bitmap.getPixels(out, 0, W, 0, 0, W, H);
         else System.arraycopy(pixels, 0, out, 0, pixels.length);
         stamp[0] = serial;
@@ -208,12 +209,15 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
             H = geometry & 65535;
             bitmap = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
             pixels = new int[W * H];
+            // Keep the presentation count, but the new buffer has no image yet.
+            hasFrame = false;
         }
         HandheldWebDisplay web = host.webFrameSource();
         if (web != null ? web.frame(bitmap) : host.frame(pixels)) {
             pixelsStale = web != null;
             if (!pixelsStale) bitmap.setPixels(pixels, 0, W, 0, 0, W, H);
             nanos = System.nanoTime();
+            hasFrame = true;
             serial++;
             if (preview != null && serial >= nextPreviewFrame && host.artworkReady()) {
                 nextPreviewFrame = serial + Math.max(1, Math.min(60, host.artworkWarmupFrames()));
@@ -232,7 +236,18 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
             }
         }
     }
+    private void endSession(String error) {
+        ended = paused = true;
+        post(() -> {
+            if (!isAttachedToWindow() || host.isFinishing() || host.isDestroyed()) return;
+            if (error != null) host.fail(error);
+            else host.finish();
+        });
+    }
+
     @Override protected void onDraw(Canvas canvas) {
+        // A focus transition can clear paused before the posted result runs.
+        if (ended) paused = true;
         if (!paused) poll();
         RectF area = touch.gameArea();
         int rotation = Math.floorMod(profile.screenRotation + host.nativeDisplayRotation(), 360);
@@ -264,8 +279,9 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
         touch.draw(canvas);
         if (paused) return;
         String error = host.error();
-        if (error != null) { paused = true; post(() -> host.fail(error)); return; }
-        if (host.exited()) { paused = true; post(host::finish); return; }
+        if (error != null) { endSession(error); return; }
+        // Some native players publish their final diagnostic inside exited().
+        if (host.exited()) { endSession(host.error()); return; }
         if (fps > 0 && fps < 60) postInvalidateDelayed(Math.max(1, 1000 / fps));
         else postInvalidateOnAnimation();
     }

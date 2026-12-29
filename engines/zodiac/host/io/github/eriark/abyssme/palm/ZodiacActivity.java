@@ -24,7 +24,7 @@ public final class ZodiacActivity extends HandheldActivity {
     private NativeHandheldProcess machine;
     private File game;
     private volatile boolean closed;
-    private boolean initialized, exiting, awaitingFirmware;
+    private boolean launchRequested, initialized, exiting, awaitingFirmware;
     private String pendingEntry;
     private int width = 480, height = 320;
 
@@ -66,7 +66,11 @@ public final class ZodiacActivity extends HandheldActivity {
         }
     }
 
+    private boolean leaving() {
+        return closed || isFinishing() || isDestroyed();
+    }
     private void open(String entry) {
+        if (leaving() || launchRequested) return;
         if (BuildConfig.PORTABLE || ZodiacLibrary.firmware(this).isFile()
             || getPreferences(0).getBoolean("skipFirmware", false)) {
             launch(entry);
@@ -78,11 +82,13 @@ public final class ZodiacActivity extends HandheldActivity {
             .setMessage("Select a Zodiac ROM or the 1.1 ROM Update ZIP for system fonts and services.")
             .setPositiveButton("Choose firmware",
                 (d, w) -> {
+                    if (leaving()) return;
                     awaitingFirmware = true;
                     pickFirmware();
                 })
             .setNeutralButton("Continue without ROM",
                 (d, w) -> {
+                    if (leaving()) return;
                     getPreferences(0).edit().putBoolean("skipFirmware", true).apply();
                     launch(entry);
                 })
@@ -91,6 +97,7 @@ public final class ZodiacActivity extends HandheldActivity {
             .show();
     }
     private void pickFirmware() {
+        if (leaving()) return;
         startActivityForResult(
             new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), 71);
     }
@@ -101,6 +108,8 @@ public final class ZodiacActivity extends HandheldActivity {
         state.putString("pendingEntry", pendingEntry);
     }
     private void launch(String entry) {
+        if (leaving() || launchRequested) return;
+        launchRequested = true;
         new Thread(() -> {
             try {
                 File data = new File(StoragePaths.library(this), "zodiac/data/" + id);
@@ -108,12 +117,12 @@ public final class ZodiacActivity extends HandheldActivity {
                     new File(getCacheDir(), "zodiac/" + id), data, ZodiacLibrary.firmware(this),
                     game, entry, BuildConfig.PORTABLE);
                 runOnUiThread(() -> {
-                    if (!closed && !isFinishing())
+                    if (!leaving())
                         start(launch.command, launch.directory);
                 });
             } catch (Exception e) {
                 runOnUiThread(() -> {
-                    if (!closed)
+                    if (!leaving())
                         fail(e.toString());
                 });
             }
@@ -122,6 +131,7 @@ public final class ZodiacActivity extends HandheldActivity {
     private void start(List<String> cmd, File data) {
         machine = new NativeHandheldProcess(new NativeHandheldProcess.Listener() {
             public void ready(int w, int h) {
+                if (leaving()) return;
                 width = w;
                 height = h;
                 if (!initialized) {
@@ -130,21 +140,24 @@ public final class ZodiacActivity extends HandheldActivity {
                 }
             }
             public void legacy() {
-                fail("This package needs a Palm OS device");
+                failed("This package needs a Palm OS device");
             }
             public void failed(String reason) {
+                if (leaving()) return;
+                stopCore();
                 fail(reason);
             }
             public void finished() {
-                finish();
+                if (!leaving()) finish();
             }
             public void saved(String error) {
+                if (leaving() || !exiting) return;
+                exiting = false;
                 if (error != null && BuildConfig.PORTABLE) {
-                    exiting = false;
                     Toast.makeText(ZodiacActivity.this, error, Toast.LENGTH_LONG).show();
                 } else if (error != null)
-                    fail(error);
-                else if (exiting)
+                    failed(error);
+                else
                     finish();
             }
         }, BuildConfig.PORTABLE);
@@ -161,7 +174,7 @@ public final class ZodiacActivity extends HandheldActivity {
     @Override
     protected void onActivityResult(int request, int result, Intent value) {
         super.onActivityResult(request, result, value);
-        if (request != 71)
+        if (request != 71 || leaving())
             return;
         if (result != RESULT_OK || value == null || value.getData() == null) {
             if (awaitingFirmware) {
@@ -178,9 +191,9 @@ public final class ZodiacActivity extends HandheldActivity {
                 new ZodiacLibrary().installSystemFile(this, uri, "");
                 if (initial) {
                     runOnUiThread(() -> {
+                        if (leaving()) return;
                         awaitingFirmware = false;
-                        if (!closed)
-                            launch(pendingEntry);
+                        launch(pendingEntry);
                     });
                     return;
                 }
@@ -190,7 +203,7 @@ public final class ZodiacActivity extends HandheldActivity {
             }
             final String status = message;
             runOnUiThread(() -> {
-                if (closed)
+                if (leaving())
                     return;
                 awaitingFirmware = false;
                 Toast.makeText(this, status, Toast.LENGTH_LONG).show();
@@ -210,6 +223,11 @@ public final class ZodiacActivity extends HandheldActivity {
     @Override
     protected int height() {
         return height;
+    }
+    @Override
+    protected int framebufferGeometry() {
+        // The native runner can announce another LCD mode on the same connection.
+        return (width << 16) | height;
     }
     @Override
     protected boolean frame(int[] pixels) {
@@ -318,18 +336,33 @@ public final class ZodiacActivity extends HandheldActivity {
     }
     @Override
     protected boolean canSaveOnExit() {
-        return initialized;
+        return initialized && !exiting && !leaving();
     }
     @Override
     protected void saveAndExit() {
+        if (!canSaveOnExit()) return;
         exiting = true;
         command('S', 0, 0);
     }
     @Override
     protected void stopCore() {
         closed = true;
-        if (machine != null)
+        initialized = exiting = awaitingFirmware = false;
+        if (machine != null) {
             machine.close();
+            machine = null;
+        }
+    }
+    @Override
+    public void finish() {
+        super.finish();
+        if (!initialized && isFinishing()) stopCore();
+    }
+    @Override
+    public void onDestroy() {
+        // Pending launches and firmware pickers have no running host session yet.
+        if (!initialized) stopCore();
+        super.onDestroy();
     }
     @Override
     protected boolean exited() {

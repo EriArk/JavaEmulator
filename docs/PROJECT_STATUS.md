@@ -16,6 +16,15 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Pending handheld launch and exit (2026-12-30)
+
+**Local source.** Didj and Zodiac now release a guest that exits before the first
+frame and ignore callbacks after a different game takes over. The shared screen
+keeps the last diagnostic and waits for new pixels after a geometry change.
+[Exit tests](checks/2026-12-30-handheld-exit.md) passed 39 of 39 JVM cases,
+up from nine. The 26 existing lifecycle cases also passed. Android views,
+native players and process events were simulated. No Retroid check.
+
 ## Standalone Nokia and Motorola Linux games (2026-12-30)
 
 **Local ARM64 debug selection, no APK.** [Maemo and MeeGo](checks/2026-12-29-nokia-linux.md)

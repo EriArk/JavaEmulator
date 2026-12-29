@@ -18,10 +18,15 @@ public final class DidjActivity extends HandheldActivity {
     private NativeHandheldProcess machine;
     private Path runtime;
     private boolean ready, closing;
+    private boolean leaving() { return closing || isFinishing() || isDestroyed(); }
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         if (StorageActivity.guard(this)) return;
         String id=getIntent().getStringExtra("installed");
+        // Claim the session before the worker can be overtaken by a newer game.
+        if (id==null || !id.matches("[0-9a-f]{64}")) { fail("Invalid cartridge identity"); return; }
+        try { prepareSession(new File(Config.getConfigsDir(),"didj-"+id)); }
+        catch (IOException ex) { fail(ex.getMessage()); return; }
         TextView status=new TextView(this);
         status.setGravity(Gravity.CENTER);
         status.setText("Preparing LeapFrog Didj…");
@@ -38,23 +43,27 @@ public final class DidjActivity extends HandheldActivity {
                 Path tree=DidjLibrary.runtime(this);
                 runOnUiThread(()->{
                     runtime=tree;
-                    if (closing || isFinishing()) { cleanup(); return; }
-                    try { prepareSession(new File(Config.getConfigsDir(),"didj-"+id)); }
-                    catch (IOException ex) { fail(ex.getMessage()); return; }
+                    if (leaving()) { cleanup(); return; }
                     machine=new NativeHandheldProcess(new NativeHandheldProcess.Listener() {
                         public void ready(int w,int h) {
-                            if (!closing) { ready=true; sessionStarted(getIntent().getStringExtra("title")); }
+                            if (leaving() || ready) return;
+                            ready=true;
+                            sessionStarted(getIntent().getStringExtra("title"));
                         }
                         public void legacy() {}
                         public void saved(String error) {}
-                        public void failed(String error) { if (!closing) fail(error); }
-                        public void finished() { if (!closing) finish(); }
+                        public void failed(String error) {
+                            if (leaving()) return;
+                            stopCore();
+                            fail(error);
+                        }
+                        public void finished() { if (!leaving()) finish(); }
                     },true);
                     File runner=new File(getApplicationInfo().nativeLibraryDir,"libdidj_run.so");
                     machine.start(Arrays.asList(runner.toString(),new File(folder,"cart").toString(),"--root",tree.toString(),
                             "--userdata",userdata.toString()),getCacheDir(),null,null,folder);
                 });
-            } catch (IOException | RuntimeException ex) { runOnUiThread(()->{ if (!closing) fail(ex.getMessage()); }); }
+            } catch (IOException | RuntimeException ex) { runOnUiThread(()->{ if (!leaving()) fail(ex.getMessage()); }); }
         },"Didj system").start();
     }
     @Override protected int width() { return 320; }
@@ -70,8 +79,23 @@ public final class DidjActivity extends HandheldActivity {
         protected void button(int id,boolean down) { if (id>=0 && id<buttons.length) send('K',buttons[id],down?1:0); }
     }; }
     private void cleanup() {
-        if (runtime!=null) try { DidjFiles.remove(runtime); } catch (IOException ex) { Log.w("Didj","Session cleanup",ex); }
+        if (runtime==null) return;
+        try { DidjFiles.remove(runtime); runtime=null; }
+        catch (IOException ex) { Log.w("Didj","Session cleanup",ex); }
     }
-    @Override protected void stopCore() { if (machine!=null) machine.close(); ready=false; }
-    @Override public void onDestroy() { closing=true; super.onDestroy(); cleanup(); }
+    @Override protected void stopCore() {
+        closing=true;
+        ready=false;
+        if (machine!=null) { machine.close(); machine=null; }
+        cleanup();
+    }
+    @Override public void finish() {
+        super.finish();
+        // The shared host only owns a running core after the first ready packet.
+        if (!ready && isFinishing()) stopCore();
+    }
+    @Override public void onDestroy() {
+        if (!ready) stopCore();
+        super.onDestroy();
+    }
 }

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Pending handheld launch and exit
+
+- Fixed early close and overlapping launches for Didj and Zodiac. Retain errors reported at exit and avoid a blank saved preview on a Zodiac resolution change. [Host regressions](docs/checks/2026-12-30-handheld-exit.md) passed. Device testing remains open.
+
 ## 2026-12-30 — Standalone Nokia and Motorola Linux games
 
 - Connected the [Nokia](docs/checks/2026-12-29-nokia-linux.md) and [Motorola](docs/checks/2026-12-29-moto-portable.md) application players to the optional GamePark host, imported cards, profiles, game saves, checkpoints and shared FPS path. Recognize EZX packages with a .pkg extension even when Newton is off.
