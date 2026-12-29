@@ -120,6 +120,40 @@ int main() {
     assert(rejects(66, {displayable, g, label}));
     assert(rejects(66, {displayable, g, 0, 0}));
 
+    // Measure and paint the same synthetic DialogBox. Glyph 1 marks x + 3.
+    const Word dialog = make(17, 14);
+    vm.state.height = 176;
+    vm.object(label).text = "abc def\nghijk";
+    assert(call(101, {dialog, label, 24}) == 4);
+    vm.object(label).text = "a\nb";
+    assert(call(101, {dialog, label, 0}) == 3); // bounded even below one glyph
+    vm.state.height = 80;
+    assert(call(101, {dialog, label, 24}) == 3);
+    vm.state.height = 176;
+    const Word title = vm.string("\x01");
+    vm.slot(dialog, 17, 0) = title;
+    vm.slot(dialog, 17, 1) = label;
+    vm.slot(dialog, 17, 13) = 2;
+    vm.object(label).text = "\x01\n\x01\x01\n\x01\n\x01";
+    call(24, {screen, 24, 40, 8});
+    call(11, {g, 0, 0, 24, 40});
+    call(102, {dialog, g, 24, 40, 0, 1});
+    assert(pixels[0] == 3 && pixels[12] == 255 && pixels[13] == 255 && pixels[14] == 3);
+    assert(pixels[10 * 24 + 21] == 0 && pixels[10 * 24 + 15] == 255);
+    assert(pixels[20 * 24 + 15] == 0 && pixels[35 * 24 + 9] == 0);
+    call(102, {dialog, g, 24, 40, 1, 1});
+    assert(pixels[10 * 24 + 15] == 0 && pixels[35 * 24 + 9] == 255);
+    const Word list = make(20, 3), captions = vm.array(0x99, 5), properties = vm.array(0x59, 5);
+    vm.arrayObject(captions).slots.assign(5, title);
+    vm.arrayObject(properties).slots.assign(5, 1);
+    vm.object(list).slots = {captions, properties, 4};
+    call(24, {screen, 24, 44, 8});
+    call(11, {g, 0, 0, 24, 44});
+    call(109, {list, g, 24, 44});
+    assert(pixels[24 + 8] == 0 && pixels[33 * 24] == 16 && pixels[34 * 24 + 8] == 255);
+    vm.arrayObject(captions).slots.pop_back();
+    assert(rejects(109, {list, g, 24, 44}));
+
     const Word resource = make(6, 5);
     vm.program.game = {3, 0, 2, 0, 2, 0, 0xa0, 0x40};
     vm.program.resources.push_back({0, 8, 0x0d});

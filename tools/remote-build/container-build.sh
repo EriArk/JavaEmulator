@@ -20,6 +20,7 @@ case "$target" in
             -Pgp32Probe=true -Pgp32Core=portable -PmreProbe=true -PmreCore=portable
             -PgamebuinometaProbe=true -PgamebuinometaCore=portable
             -PtinyarcadeProbe=true -PtinyarcadeCore=portable
+            -PexenProbe=true -PexenCore=portable
             -PbadaProbe=true -PbadaCore=osp)
     build_dir=. ;;
   *) echo 'Expected combined, platform, portable or armv7 target' >&2; exit 2 ;;

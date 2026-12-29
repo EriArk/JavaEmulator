@@ -77,7 +77,7 @@ class PortablePackaging(unittest.TestCase):
         for core, (cls, expected) in cores.JNI.items():
             folder = cores.ROOT / 'engines' / core / 'host'
             path, = folder.rglob(cls + '.java')
-            actual = set(re.findall(r'\bnative\s+\w+\s+(\w+)\(', path.read_text()))
+            actual = set(re.findall(r'\bnative\s+\w+(?:\[\])*\s+(\w+)\(', path.read_text()))
             if core == 'mre':
                 # The legacy MIDI bank is not used in portable mode.
                 actual.remove('assets')
@@ -154,12 +154,32 @@ class PortablePackaging(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'Tiger|R-Zone'):
                 cores.check_apk(self.app, files, False)
 
+    def exen_resources(self):
+        return {'res/drawable-nodpi-v4/sticker_exen.webp':
+                    (cores.ROOT / 'design-concepts/platform-stickers/exen.webp').read_bytes()}
+
+    def test_exen_only_accepts_the_independent_player(self):
+        self.assertEqual({}, cores.sources(['exen']))
+        with self.assertRaisesRegex(ValueError, 'source paths'):
+            cores.sources(['exen'], archive={'portable/exen/gensimu.exe': b'dummy'})
+        files = cores.staged(['exen'], 'test-readelf')
+        package = {**files, **self.exen_resources()}
+        self.merged(package)
+        cores.check_apk(self.app, files, False)
+        for key in (*self.exen_resources(), 'res/drawable/sticker_exen.png', 'assets/demo.EXN',
+                    'assets/GENSIMU.exe', 'assets/exen/EEPROM.dat', 'assets/eeprom.bin',
+                    'assets/slot.exnstate', 'lib/arm64-v8a/libabyssexen.so',
+                    'assets/licenses/exen/Handyplay-AGPL-3.0.txt'):
+            self.merged({**package, key: b'unreviewed'})
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'ExEn|private component'):
+                cores.check_apk(self.app, files, False)
+
     def test_release_and_private_art_credits(self):
         files = cores.staged(cores.JNI, 'test-readelf')
         art = 'assets/licenses/gameking-art.txt'
         for profile in ('main', 'portable'):
             credit = (cores.ROOT / 'engines/gameking/bridge/src' / profile / art).read_bytes()
-            self.merged({**files, art: credit, **self.tiger_resources(), **self.samd_resources()})
+            self.merged({**files, art: credit, **self.tiger_resources(), **self.samd_resources(), **self.exen_resources()})
             cores.check_apk(self.app, files, True)
             if profile == 'main':
                 with self.assertRaisesRegex(ValueError, 'gameking-art'):

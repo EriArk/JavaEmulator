@@ -148,8 +148,9 @@ on the signed artifact.
 The separate `portable` target requires `debug` mode. Use a prepared Linux
 host stage for the five [original module selections](checks/2026-12-26-portable-packaging.md).
 The [two SAMD21 additions](checks/2026-12-29-samd21-portable.md) build from
-the checkout and use no external kit entries. Select all seven modules by
-default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
+the checkout and use no external kit entries. The [independent ExEn player](checks/2026-12-29-exen-runtime.md)
+also builds from this checkout. It replaces the engine on an existing shelf
+and uses separate saves. Select all eight modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
 requires six more pinned files after the [Tiger LCD and R-Zone work](checks/2026-12-29-tiger-portable.md).
 Export 129 upstream files and three RP2040 companions. Earlier 123-file
 source archives are incomplete. Rebuild the eight-shelf handheld library
@@ -178,7 +179,7 @@ any APK preparation or transfer.
 
 The [restorer](../tools/remote-build/portable_kit.py) validates the kit
 and creates a new stage. The [builder](../tools/remote-build/build-portable.sh)
-runs the seven ARM64 builds serially with NDK r28c using the supplied inputs.
+runs the eight ARM64 builds serially with NDK r28c using the supplied inputs.
 Gradle assembles F-Droid debug and compiles its instrumentation sources.
 A second check compares the packaged libraries, notices and guest assets.
 The builder reports the input pin, without claiming device results.

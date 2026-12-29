@@ -8,7 +8,8 @@
 namespace exn {
 namespace {
 constexpr size_t maxState = 32u << 20;
-constexpr Word version = 0x31505845; // EXP1, separate from the Handyplay format
+constexpr Word prototype = 0x31505845; // EXP1 had no sound position or timer fraction.
+constexpr Word version = 0x32505845;   // EXP2, separate from the Handyplay format
 
 Word checksum(Bytes bytes) {
     return Word(crc32(0, bytes.data(), static_cast<uInt>(bytes.size())));
@@ -94,15 +95,30 @@ Buffer VM::save() const {
         out.bytes(image.pixels);
         out.words(image.palette);
     }
+    out.word(state.timerElapsed);
+    out.word(state.speedRemainder);
+    const auto &music = state.music;
+    music.validate();
+    out.bytes(music.data);
+    out.word(music.cursor);
+    out.word(music.remaining);
+    out.word(music.note);
+    out.word(music.phase);
+    out.word(music.tempo);
+    out.word(music.volume);
+    out.word(music.balance);
     out.word(checksum(out.data));
     return std::move(out.data);
 }
 
-void VM::restore(Bytes encoded) {
+void VM::restore(Bytes encoded, const std::function<void(const State &)> &beforeCommit) {
     require(!depth && state.gamelet && encoded.size() >= 8 && encoded.size() <= maxState,
             "Invalid ExEn checkpoint");
-    Reader in{encoded.first(encoded.size() - 4)};
-    require(u32(encoded, encoded.size() - 4) == checksum(in.rest) && in.word() == version &&
+    const auto body = encoded.first(encoded.size() - 4);
+    Reader in{body};
+    const Word format = in.word();
+    require(u32(encoded, body.size()) == checksum(body) &&
+            (format == version || format == prototype) &&
             in.word() == checksum(program.game) && in.word() == checksum(program.system),
             "Wrong ExEn checkpoint or firmware");
     State next;
@@ -116,9 +132,7 @@ void VM::restore(Bytes encoded) {
     next.seed = in.word();
     next.context = in.word();
     auto eeprom = in.bytes(next.eeprom.size());
-    require(eeprom.size() == next.eeprom.size() && next.context == state.context &&
-            next.context >= 0x260 && next.context <= eeprom.size() - 300 &&
-            u32(eeprom, next.context - 48) == Word(int16_t(u16(program.game, 4))),
+    require(next.context == eepromContext(eeprom),
             "Invalid ExEn EEPROM record");
     std::copy(eeprom.begin(), eeprom.end(), next.eeprom.begin());
     next.lcd = in.words(state.lcd.size());
@@ -136,7 +150,7 @@ void VM::restore(Bytes encoded) {
     }
     const Word count = in.word();
     require(count > 1 && count <= 32768, "Invalid ExEn heap length");
-    size_t remaining = 4u << 20;
+    size_t remaining = 4u << 20, pixelBudget = 16u << 20;
     Words holes;
     for (Word i = 0; i < count; ++i) {
         auto &item = next.heap.emplace_back();
@@ -166,21 +180,41 @@ void VM::restore(Bytes encoded) {
         image.depth = in.word();
         image.transparent = in.word();
         image.alpha = in.flag();
-        auto pixels = in.bytes(4u << 20);
-        require(uint64_t(image.width) * image.height == pixels.size() &&
-                ((!image.width && !image.height) || (image.width && image.height)),
+        auto pixels = in.bytes(std::min<size_t>(1u << 20, pixelBudget));
+        pixelBudget -= pixels.size();
+        require(image.width <= 4096 && image.height <= 4096 &&
+                image.width * image.height == pixels.size() &&
+                ((!image.width && !image.height) ||
+                 (image.width && image.height && (image.depth == 4 || image.depth == 8))),
                 "Invalid ExEn image dimensions");
         image.pixels.assign(pixels.begin(), pixels.end());
         image.palette = in.words(256);
     }
+    if (format == version) {
+        next.timerElapsed = in.word();
+        require(next.period ? next.timerElapsed < next.period : !next.timerElapsed,
+                "Invalid ExEn timer position");
+        next.speedRemainder = in.word();
+        require(next.speedRemainder < 100, "Invalid ExEn clock fraction");
+        auto &music = next.music;
+        const auto data = in.bytes(UINT16_MAX);
+        music.data.assign(data.begin(), data.end());
+        music.cursor = in.word();
+        music.remaining = in.word();
+        music.note = in.word();
+        music.phase = in.word();
+        music.tempo = in.word();
+        music.volume = in.word();
+        music.balance = in.word();
+        music.validate();
+    }
     require(in.rest.empty() && next.gamelet && next.gamelet < count &&
             next.heap[next.gamelet].type == program.entry, "Invalid ExEn root");
     std::reverse(holes.begin(), holes.end());
+    if (beforeCommit) beforeCommit(next);
     state = std::move(next);
     freeHandles = std::move(holes);
     wordsUsed = (4u << 20) - remaining;
-    melody.clear();
-    audioChanged = false; // The frontend restores the synthesizer with the VM.
     dirty = presented = true;
 }
 } // namespace exn

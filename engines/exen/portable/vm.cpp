@@ -23,20 +23,30 @@ struct Call {
     ~Call() { --depth; }
 };
 
+Word scanRecords(Bytes data, Word id, Word &pos) {
+    require(data.size() == 2048 && !u32(data, 0), "Expected a plain ExEn EEPROM");
+    const Word count = u16(data, countOffset);
+    Word context = 0;
+    pos = tableStart;
+    for (Word i = 0; i < count; ++i) {
+        require(pos + 28 <= data.size(), "Truncated ExEn EEPROM table");
+        const Word size = u32(data, pos + 8);
+        require(size >= 28 && size <= data.size() - pos, "Invalid ExEn EEPROM record");
+        if (u32(data, pos + 12) == id && size >= dataOffset + contextSize && !context)
+            context = pos + dataOffset;
+        pos += size;
+    }
+    return context;
+}
+
 Word prepareEeprom(State &s, Bytes game) {
     // Each library card owns a copy of the original 2048-byte handset settings.
     // Select its record without disturbing other records from the optional seed.
     auto &data = s.eeprom;
     const Word id = Word(int16_t(u16(game, 4)));
+    Word pos;
+    if (Word found = scanRecords(data, id, pos)) return found;
     const Word count = u16(data, countOffset);
-    Word pos = tableStart;
-    for (Word i = 0; i < count; ++i) {
-        require(pos + 28 <= data.size(), "Truncated ExEn EEPROM table");
-        const Word size = u32(data, pos + 8);
-        require(size >= 28 && size <= data.size() - pos, "Invalid ExEn EEPROM record");
-        if (u32(data, pos + 12) == id && size >= dataOffset + contextSize) return pos + dataOffset;
-        pos += size;
-    }
     require(recordSize <= data.size() - pos, "No room in ExEn EEPROM table");
     std::fill_n(data.begin() + pos, recordSize, 0);
     for (Word n = 0; n < 4; ++n) {
@@ -48,6 +58,13 @@ Word prepareEeprom(State &s, Bytes game) {
     return pos + dataOffset;
 }
 } // namespace
+
+Word VM::eepromContext(Bytes data) const {
+    Word end;
+    const Word context = scanRecords(data, Word(int16_t(u16(program.game, 4))), end);
+    require(context, "Missing ExEn EEPROM record");
+    return context;
+}
 
 Word VM::reserve(Word type, Word element, size_t count) {
     require(count <= wordLimit - wordsUsed, "ExEn heap exhausted");
@@ -203,15 +220,22 @@ Result VM::native(Word index, Args args) {
         for (Word v : args) std::fprintf(stderr, " %08x", v);
         std::fputc('\n', stderr);
     }
-    if (index <= 29 || index == 66) return graphics(index, args);
+    if (index <= 29 || index == 66 || index == 101 || index == 102 || index == 109)
+        return graphics(index, args);
     if (index == 65) return 1; // Both soft keys are available on this profile.
     if (index <= 45) return resource(index, args);
+    if (index <= 53) return playfield(index, args);
     if (index >= 67 && index <= 88) return gamelet(index, args);
     if (index >= 110 && index <= 184) return language(index, args);
     throw Error("Unsupported ExEn native " + std::to_string(index));
 }
 
 Result VM::gamelet(Word index, Args args) {
+    static constexpr Byte arity[] = {
+        0, 0, 0, 0, 0, 3, 1, 1, 0, 2, 1, 2, 2, 2, 1, 2, 1, 1, 1, 1, 1, 2
+    };
+    require(index >= 67 && index <= 88 && args.size() == arity[index - 67],
+            "Invalid ExEn gamelet arguments");
     auto &s = state;
     switch (index) {
     case 67: return 1;
@@ -224,20 +248,24 @@ Result VM::gamelet(Word index, Args args) {
         return {};
     case 73:
         s.done = true;
-        melody.clear();
-        audioChanged = true;
+        s.music = {};
         return {};
     case 74:
         throw Error("ExEn game requested an internal exception");
     case 75: return s.now;
     case 76:
-        if (int32_t(args[1]) >= 0) s.period = std::clamp(args[1], 10u, 60000u);
+        if (int32_t(args[1]) >= 0) {
+            s.period = std::clamp(args[1], 10u, 60000u);
+            s.timerElapsed = 0;
+        }
         return {};
     case 77:
-        s.period = 0;
+        s.period = s.timerElapsed = 0;
         return {};
     case 79: case 80: {
-        auto &data = arrayObject(args[1]).slots;
+        auto &array = arrayObject(args[1]);
+        require(array.element == 0x90, "Expected ExEn byte context");
+        auto &data = array.slots;
         require(s.context >= tableStart + dataOffset && s.context <= s.eeprom.size() - contextSize,
                 "Invalid ExEn EEPROM context");
         for (Word i = 0; i < std::min<size_t>(contextSize, data.size()); ++i) {
@@ -249,15 +277,13 @@ Result VM::gamelet(Word index, Args args) {
     }
     case 81: return {}; // No haptics in the portable player.
     case 82: {
-        const auto &data = arrayObject(args[1]).slots;
-        require(data.size() <= UINT16_MAX, "ExEn melody too long");
-        melody.assign(data.begin(), data.end());
-        audioChanged = true;
+        const auto &array = arrayObject(args[1]);
+        require(array.element == 0x90, "Expected ExEn melody bytes");
+        s.music.play(array.slots);
         return {};
     }
     case 83:
-        melody.clear();
-        audioChanged = true;
+        s.music = {};
         return {};
     case 84: {
         Word len = 0;
@@ -267,8 +293,8 @@ Result VM::gamelet(Word index, Args args) {
         return nickname;
     }
     case 86:
-        return (Word(s.eeprom[4]) << 24) | (Word(s.eeprom[5]) << 16) |
-               (Word(s.eeprom[6]) << 8) | s.eeprom[7];
+        return (Word(int8_t(s.eeprom[4])) << 24) | (Word(int8_t(s.eeprom[5])) << 16) |
+               (Word(int8_t(s.eeprom[6])) << 8) | Word(int8_t(s.eeprom[7]));
     case 87: case 88:
         return 0; // No handset properties or external requests.
     default:
@@ -306,13 +332,34 @@ void VM::start() {
     event(memberHash("onInit", "()V"), receiver);
 }
 
-void VM::tick(Word ms) {
+void VM::stop() {
     if (state.done) return;
-    state.now += ms;
-    if (state.period) {
-        const std::array<Word, 1> args{state.gamelet};
-        event(memberHash("onTimerTick", "()V"), args);
+    event(memberHash("onExit", "()V"), std::array{state.gamelet});
+    state.music = {};
+    state.done = true;
+}
+
+void VM::tick(Word ms, Pcm stereo) {
+    require(ms <= 60000 && (stereo.empty() || stereo.size() == ms * Melody::samplesPerMs),
+            "Invalid ExEn clock interval");
+    while (ms && !state.done) {
+        // A callback can rearm the timer or replace the melody at this boundary.
+        const Word step = state.period ? std::min(ms, state.period - state.timerElapsed) : ms;
+        const size_t samples = stereo.empty() ? 0 : step * Melody::samplesPerMs;
+        state.music.advance(step, stereo.first(samples));
+        stereo = stereo.subspan(samples);
+        state.now += step;
+        ms -= step;
+        if (state.period) {
+            state.timerElapsed += step;
+            if (state.timerElapsed == state.period) {
+                state.timerElapsed = 0;
+                const std::array<Word, 1> args{state.gamelet};
+                event(memberHash("onTimerTick", "()V"), args);
+            }
+        }
     }
+    std::fill(stereo.begin(), stereo.end(), 0);
 }
 
 void VM::key(int code, bool pressed) {

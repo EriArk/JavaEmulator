@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Host regression checks using the unmodified Beta 2 exen-vm.tar.gz."""
 import gzip
+import hashlib
 from io import BytesIO
 import os
 from pathlib import Path
@@ -21,6 +22,13 @@ import prepare_sources as sources
 ARCHIVE = APP_SOURCE = None
 # Independent reference prepared with RC11 app-source patches and SpriteList.zig.
 PREPARED = 'b9b3bb472255e504b6f82dc854ebc4be087951120ddd072cad6ee43e95d4052b'
+# Only these three files changed for opt-in selection. Pin their original
+# archive bytes separately. The native adapter comparison remains exact.
+RC11_SELECTORS = {
+    'engines/exen/bridge/build.gradle': '601b6332f818421d103b8bc249593da2626c296202bdd48edf889be5be522508',
+    'engines/exen/host/ExenActivity.java': '769e8da3b5dae9700bfb170cb5a078ecd2e5c98a2ecdb3e43ca715816b27473a',
+    'engines/exen/host/ExenCore.java': 'babc857d518a553de2830a537d071cbe7b28643ba3c8c538d046f4283e792e58',
+}
 
 
 class SourceTest(unittest.TestCase):
@@ -60,8 +68,13 @@ class SourceTest(unittest.TestCase):
             names = [name for name in release.namelist()
                      if name.startswith(prefixes) and not name.endswith('/')]
             self.assertEqual(len(names), 13)
+            self.assertTrue(RC11_SELECTORS.keys() <= set(names))
             for name in [*names, 'engines/handheld/native/frontend.h']:
-                self.assertEqual((MODULE.parents[1] / name).read_bytes(), release.read(name), name)
+                original = release.read(name)
+                if name in RC11_SELECTORS:
+                    self.assertEqual(hashlib.sha256(original).hexdigest(), RC11_SELECTORS[name], name)
+                else:
+                    self.assertEqual((MODULE.parents[1] / name).read_bytes(), original, name)
 
     def test_checkout(self):
         # Stand in for the external Git repository. A git archive is uncompressed.

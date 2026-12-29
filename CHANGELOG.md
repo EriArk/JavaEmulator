@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-29 — Independent ExEn player and persistent progress
+
+**Local, unreleased.** The optional ExEn player supports playfields, dialogs, timers, sound and per-game saves. Crazy Cobra reached level 002 from a cold start on Linux. The isolated debug build recipe selects this player without bundling the simulator or game files. [Checks and limits](docs/checks/2026-12-29-exen-runtime.md).
+
 ## 2026-12-29 — Software reset on the standalone SAMD21 boards
 
 **Local, unreleased.** Gamebuino META and Tiny Arcade can restart under program control while retaining completed card and flash writes. Host replays confirmed the Jumprope high score after a cold start. The tested Gruniożerca META release can overwrite an earlier record after a relaunch. [Evidence and limits](docs/checks/2026-12-29-samd21-score.md).

@@ -13,5 +13,6 @@ for core in picosystem gameking gp32 mre; do
     bash "engines/$core/portable/build.sh" android
 done
 bash engines/samd21/build.sh android
+bash engines/exen/portable/build-android.sh
 bash engines/bada/osp/build.sh android "$inputs/bada/symbian"
 python3 -B tools/portable_cores.py verify --staged

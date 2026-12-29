@@ -51,7 +51,7 @@ public final class ExenActivity extends HandheldActivity {
             }
         });
         menu.action("Save state", android.R.drawable.ic_menu_save, () -> checkpoint(menu,true));
-        if (new File(saves,"slot.exnstate").isFile())
+        if (new File(saves, ExenCore.SLOT).isFile())
             menu.action("Load state", android.R.drawable.ic_menu_revert, () -> checkpoint(menu,false));
     }
 

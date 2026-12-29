@@ -287,6 +287,8 @@ The private module links the BSD-3-Clause CoolbarEmu v0.2.0 ARM64 core. Its noti
 
 ## In-Fusio ExEn
 
+The optional [independent ExEn player](checks/2026-12-29-exen-runtime.md) builds the repository's GPL-3.0-only C++ sources with Android system zlib and AAudio. The isolated ARM64 debug recipe excludes Handyplay and the simulator, framework, EEPROM, fonts and games. Players supply their own files. See the [notice and artwork attribution](../engines/exen/portable/notice.txt) and the [input provenance record](checks/2026-12-29-exen-runtime.md#inputs-and-scope). There is no change to the public package in this work.
+
 The public RC 11 ARM64 package and private module use the [Handyplay VM at 460b1493](https://github.com/mohamedahmed166e/my-mre-emulator/tree/460b149302e9a52523bc314a37efabbee9f3d666) with the [AbyssME modifications and build instructions](../engines/exen/README.md). Its AGPLv3 text is packaged under `assets/licenses/exen/`. The modified VM uses AGPLv3 and the Android frontend uses GPLv3. Preserve both licenses and the corresponding source for any future distribution. Framework and font bytes are read from the owner's simulator at runtime. The game and simulator are external inputs.
 
 The [offline source path](../engines/exen/prepare_sources.py) checks the prior public source tarball and the selected VM inputs. [Platform restoration](checks/2026-12-26-platform-restoration.md) keeps the audio fix from RC 11. The [independent host prototype](checks/2026-12-27-platform-handoff.md) for [#161](https://github.com/EriArk/JavaEmulator/issues/161) stays outside the Android build. Keep the simulator, game, EEPROM and extracted data outside the repository and distribution.

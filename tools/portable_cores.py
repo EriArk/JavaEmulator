@@ -30,7 +30,10 @@ SAMD = {
     'gamebuinometa': 'cc0d683033d00a6ab3aef8c9f1a949d82c784b557c2f6255d5e9fa72a5ac8da9',
     'tinyarcade': '0abfdef06acc24b9c862a3286974d97b05d6bedb4f04b4d5c217851e64cb3d59',
 }
+REPO_ONLY = {*SAMD, 'exen'}
+EXEN_ART = '59d314e4ccffe07eecfbade63652199feb99c047f997ed70c636ddc1fd84940c'
 JNI = {
+    'exen': ('ExenCore', COMMON + ' checkpoint geometry icon'),
     'gamebuinometa': ('MetaCore', COMMON),
     'tinyarcade': ('TinyCore', COMMON),
     'picosystem': ('PicoCore', COMMON),
@@ -40,6 +43,7 @@ JNI = {
     'bada': ('OspCore', 'inspect start stop frame touch key'),
 }
 NOTICES = {
+    'exen': {'exen-portable.txt': 'c8510dad1c469cb1840886fc99ab2ffc8e6d63b10d00453744f6f3b3d19c4d26'},
     'gamebuinometa': {'gamebuinometa-portable.txt': '441904b0772e2fb0767c0e5c37d070e0085426bf7a0638f8603b80405101e0c7'},
     'tinyarcade': {'tinyarcade-portable.txt': 'e218f54736a1d66714bf98219e33eb1c25db628d1070055cccc22c62d8bd0ded'},
     'picosystem': {
@@ -50,10 +54,10 @@ NOTICES = {
     'mre': {'mre-portable.txt': 'dd59bf99b10684fbc258c88afce03eeaa7acc694768f9490be9d3171cbceec34'},
     'bada': {'bada-osp.txt': '18430180e1c1f7fd7976ab3f0cb897bf931aa9fbaa4a52c41336b6cbefda6487'},
 }
-LEGACY_LIBS = {'libabysspicosystem.so', 'libabyssgp32.so', 'libabyssmre.so', 'libunicorn.so',
+LEGACY_LIBS = {'libabyssexen.so', 'libabysspicosystem.so', 'libabyssgp32.so', 'libabyssmre.so', 'libunicorn.so',
                'libabyssgameking.so', 'libgkmame.so', 'libabysstama.so', 'libbadapython.so',
                'libabyssbadarar.so', 'libabyssgamebuinometa.so', 'libabysstinyarcade.so'}
-LEGACY_ASSETS = ('assets/bada/', 'assets/licenses/bada/', 'assets/licenses/mre/',
+LEGACY_ASSETS = ('assets/licenses/exen/', 'assets/bada/', 'assets/licenses/bada/', 'assets/licenses/mre/',
                  'assets/licenses/gameking/', 'assets/licenses/gp32-', 'assets/microvision/',
                  'assets/licenses/tinyarcade.txt', 'assets/licenses/gamebuinometa.txt',
                  'assets/licenses/mre-art.txt', 'assets/licenses/mre-unifont.txt',
@@ -89,7 +93,7 @@ def check_source(core, files):
     if core == 'picosystem':
         validate_sources('pico', files)
         return
-    if core in SAMD:
+    if core in REPO_ONLY:
         expected = {}
     elif core == 'bada':
         expected = {**{'hle/' + k: v for k, v in hle.FILES.items()},
@@ -116,7 +120,7 @@ def sources(cores, archive=None, symbian=None):
             prefix += 'pico/'
         if archive is not None:
             items = {k[len(prefix):]: v for k, v in archive.items() if k.startswith(prefix)}
-        elif core in SAMD:
+        elif core in REPO_ONLY:
             items = {}
         elif core == 'picosystem':
             items = read_tree(BUILD / 'boards/sources/pico')
@@ -286,6 +290,19 @@ def check_samd_resources(archive, boards):
             raise ValueError(f'Unexpected SAMD21 save, game or private source: {name}')
 
 
+def check_exen_resources(archive):
+    artwork = []
+    for item in archive.infolist():
+        name = item.filename.rsplit('/', 1)[-1].casefold()
+        if name in ('gensimu.exe', 'eeprom.dat', 'eeprom.bin') or name.endswith(('.exn', '.exnstate')):
+            raise ValueError(f'Unexpected ExEn player input {item.filename}')
+        if name.split('.', 1)[0] == 'sticker_exen':
+            artwork.append(item)
+    if (len(artwork) != 1 or not re.fullmatch(r'res/drawable[^/]*/sticker_exen\.webp', artwork[0].filename)
+            or sha256(archive.read(artwork[0])).hexdigest() != EXEN_ART):
+        raise ValueError('Missing or changed ExEn device artwork')
+
+
 def check_apk(path, files, mixed):
     check_paths(path, ('lib/', 'assets/licenses/', 'assets/rp2040/', 'assets/microvision/'))
     with ZipFile(path) as z:
@@ -300,6 +317,8 @@ def check_apk(path, files, mixed):
                 raise ValueError(f'{path}: missing or changed {art}')
             if not mixed:
                 check_tiger_resources(z)
+        if not mixed and f'lib/{ABI}/{library("exen")}' in files:
+            check_exen_resources(z)
         boards = [c for c in SAMD if f'lib/{ABI}/{library(c)}' in files]
         if boards and not mixed:
             check_samd_resources(z, boards)

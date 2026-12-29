@@ -29,7 +29,7 @@ int main(int argc, char **argv) {
         std::copy(ee.begin(), ee.end(), vm.state.eeprom.begin());
         vm.start();
         const auto initial = vm.state.lcd;
-        require(vm.presented && !vm.melody.empty(), "Missing initial screen or melody");
+        require(vm.presented && !vm.state.music.data.empty(), "Missing initial screen or melody");
         for (int step = 0; step < 20; ++step) {
             if (step == 10) vm.key('5', true);
             if (step == 13) vm.key('5', false);

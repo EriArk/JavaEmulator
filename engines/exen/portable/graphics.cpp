@@ -294,6 +294,108 @@ void drawCommand(VM &vm, Args a) {
     drawText(vm, full, text, x, target.height - 9);
 }
 
+std::string_view label(VM &vm, Word handle) {
+    const auto &value = vm.object(handle);
+    require(value.type == 33, "Expected ExEn label");
+    return value.text;
+}
+
+// The built-in font advances six pixels per character. Keep slices into the
+// guest string so measurement, scrolling and painting share the same breaks.
+std::vector<std::string_view> wrap(std::string_view text, Coord width) {
+    const size_t columns = std::max<Coord>(1, width / 6);
+    std::vector<std::string_view> lines;
+    while (!text.empty()) {
+        auto line = text.substr(0, columns);
+        const auto newline = line.find('\n');
+        if (newline != line.npos) {
+            lines.push_back(line.substr(0, newline));
+            text.remove_prefix(newline + 1);
+        } else {
+            if (line.size() == columns) {
+                const auto space = line.rfind(' ');
+                if (space != line.npos && space) line = line.substr(0, space);
+            }
+            lines.push_back(line);
+            text.remove_prefix(line.size());
+        }
+        if (!text.empty() && text.front() == ' ') text.remove_prefix(1);
+    }
+    return lines;
+}
+
+Result display(VM &vm, Word index, Args a) {
+    constexpr Word dialog = 17, list = 20;
+    require(a.size() == (index == 101 ? 3u : index == 102 ? 6u : 4u),
+            "Invalid ExEn display arguments");
+    const Coord width = coord(a[2]);
+    const Word extraLine = vm.state.height % 10 == 0;
+    if (index == 101)
+        return Word(wrap(label(vm, a[1]), width).size()) + extraLine;
+    const Coord height = coord(a[3]);
+    auto field = [&](Word i) { return coord(vm.slot(a[1], graphicsClass, i)); };
+    Image &image = bitmap(vm, field(0));
+    const Box bounds{0, 0, image.width, image.height};
+    const Box clip = bounds.crop(field(3), field(4), field(5), field(6));
+    Canvas out{image, clip, 0};
+    out.fill(clip.crop(0, 0, field(5), field(6)), 255);
+    if (width <= 0 || height <= 0) return {};
+    auto bold = [&](std::string_view s, Coord x, Coord y) {
+        drawText(vm, out, s, x, y);
+        drawText(vm, out, s, x + 1, y);
+    };
+    if (index == 109) {
+        const auto &captions = elements(vm, vm.slot(a[0], list, 0), 0x99);
+        const auto &properties = elements(vm, vm.slot(a[0], list, 1), 0x59);
+        require(captions.size() == properties.size(), "Inconsistent ExEn list");
+        const Coord selected = coord(vm.slot(a[0], list, 2));
+        const Coord first = std::max<Coord>(0, selected - 3);
+        for (Coord i = first, y = 0; i < Coord(captions.size()) &&
+                y + 11 <= height && y < clip.bottom; ++i, y += 11) {
+            const bool leaf = properties[i] == 1;
+            if (i == selected) out.fill(clip.crop(0, y, width, 12), 0x10);
+            out.ink = i == selected ? 255 : leaf ? 0 : 2;
+            bold(label(vm, captions[i]), leaf ? 5 : 0, y + 1);
+            if (leaf) continue;
+            out.fill(clip.crop(0, y + 10, width - 24, 1), 0);
+            Coord x = width - 22;
+            for (Coord length = 4; length > 0; --length) {
+                out.fill(clip.crop(x, y + 10, length, 1), 0);
+                x += length + 2;
+            }
+        }
+        return {};
+    }
+    auto box = [&](Word i) { return vm.slot(a[0], dialog, i); };
+    Coord top = 0;
+    if (box(0)) {
+        const auto title = label(vm, box(0));
+        out.fill(clip.crop(0, 0, image.width, 9), 3);
+        out.ink = 255;
+        bold(title, (width - Coord(title.size()) * 6) / 2, 0);
+        out.ink = 0;
+        top = 10;
+    }
+    const Coord start = coord(box(5)), scroll = coord(a[4]);
+    const auto lines = wrap(box(1) ? label(vm, box(1)) : std::string_view{}, width);
+    const Coord skip = std::max<Coord>(0, scroll - start / 10);
+    Coord y = std::max(top, top + start - 10 * scroll);
+    for (Coord i = skip; i < Coord(lines.size()) && top + y + 1 < height && y < clip.bottom;
+         ++i, y += 10) {
+        const Coord spare = width - Coord(lines[i].size()) * 6;
+        const Coord x = box(13) == 1 ? spare / 2 : box(13) == 2 ? spare : 0;
+        drawText(vm, out, lines[i], x, y);
+    }
+    const Coord last = std::max<Coord>(0, Coord(lines.size()) + extraLine + start / 10 - height / 10 + 1);
+    if (scroll != last && a[5]) {
+        const Coord x = (width - 6) / 2;
+        out.fill(clip.crop(x, height - 5, 8, 4), 255);
+        for (Coord row = 0; row < 4; ++row)
+            out.fill(clip.crop(x + row, height - 5 + row, 8 - 2 * row, 1), 0);
+    }
+    return {};
+}
+
 Result draw(VM &vm, Word index, Args a) {
     auto field = [&](Word i) -> Word & { return vm.slot(a[0], graphicsClass, i); };
     // Normal and inverse video select paint modes which both perform a copy.
@@ -448,6 +550,7 @@ void init(VM &vm, Args a) {
 } // namespace
 
 Result VM::graphics(Word index, Args a) {
+    if (index == 101 || index == 102 || index == 109) return display(*this, index, a);
     if (index == 66) {
         drawCommand(*this, a);
         return {};

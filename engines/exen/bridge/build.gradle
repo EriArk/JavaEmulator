@@ -1,12 +1,29 @@
 plugins { id 'com.android.library' }
+def core = providers.gradleProperty('exenCore').getOrElse('handyplay')
+if (!(core in ['handyplay', 'portable'])) throw new GradleException('Use exenCore=handyplay or portable')
+def portable = core == 'portable'
+if (portable && (providers.gradleProperty('exenProbe').orNull != 'true' ||
+        providers.gradleProperty('platformRelease').orNull == 'true' ||
+        providers.gradleProperty('armv7').orNull == 'true'))
+    throw new GradleException('The independent ExEn player requires the ARM64 debug probe')
+def staging = rootProject.file(portable ? 'build/exen-portable' : 'build/exen')
 android {
     namespace 'io.github.eriark.abyssme.exen.bridge'
     compileSdk 34
-    defaultConfig { minSdk 29 }
-    sourceSets.main.assets.srcDir rootProject.file('build/exen/assets')
-    sourceSets.main.jniLibs.srcDir rootProject.file('build/exen/jniLibs')
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        minSdk 29
+        buildConfigField 'boolean', 'PORTABLE', portable.toString()
+    }
+    if (portable) {
+        sourceSets.main.assets.setSrcDirs([new File(staging, 'assets')])
+        sourceSets.main.jniLibs.setSrcDirs([new File(staging, 'jniLibs')])
+    } else {
+        sourceSets.main.assets.srcDir rootProject.file('build/exen/assets')
+        sourceSets.main.jniLibs.srcDir rootProject.file('build/exen/jniLibs')
+    }
 }
-if (!rootProject.file('build/exen/jniLibs/arm64-v8a/libabyssexen.so').isFile())
+if (!portable && !rootProject.file('build/exen/jniLibs/arm64-v8a/libabyssexen.so').isFile())
     throw new GradleException('Build the pinned Exen frontend first (engines/exen/README.md)')
 
 def stickers = tasks.register('prepareExenStickers', Sync) {
@@ -17,4 +34,16 @@ def stickers = tasks.register('prepareExenStickers', Sync) {
     into layout.buildDirectory.dir('generated/deviceArt/drawable-nodpi')
 }
 android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/deviceArt')
-tasks.named('preBuild').configure { dependsOn stickers }
+tasks.named('preBuild').configure {
+    dependsOn stickers
+    if (portable) doFirst {
+        def lib = new File(staging, 'jniLibs/arm64-v8a/libabyssexen_portable.so')
+        def notice = new File(staging, 'assets/licenses/exen-portable.txt')
+        if (!lib.length() || fileTree(new File(staging, 'jniLibs')).files != ([lib] as Set) ||
+                fileTree(new File(staging, 'assets')).files != ([notice] as Set) ||
+                notice.bytes.digest('SHA-256') != rootProject.file('engines/exen/portable/notice.txt').bytes.digest('SHA-256') ||
+                rootProject.file('design-concepts/platform-stickers/exen.webp').bytes.digest('SHA-256') !=
+                        '59d314e4ccffe07eecfbade63652199feb99c047f997ed70c636ddc1fd84940c')
+            throw new GradleException('Stage only the independent ExEn library and notice (engines/exen/README.md)')
+    }
+}

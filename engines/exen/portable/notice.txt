@@ -1,0 +1,14 @@
+In-Fusio ExEn independent player
+
+AbyssME's VM, synthesizer, JNI bridge and Android frontend are GPL-3.0-only.
+See the AbyssME source, engines/exen/portable and LICENSE.
+This option uses the system zlib and AAudio libraries.
+
+The Sagem myX-6 sticker is a crop of User:Thelb4's public domain photograph.
+https://commons.wikimedia.org/wiki/File:Sagem_myx-6.JPG
+
+Format and hardware observations
+https://github.com/zdiemer/exen-reloaded/tree/182627df7ed9d12cd9299e17e639cd520c9b05d9/docs
+
+Players supply their own simulator and games. The framework, font, EEPROM
+and game content are external inputs.

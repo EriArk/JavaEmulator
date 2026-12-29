@@ -4,6 +4,7 @@
 #include <array>
 #include <cstdint>
 #include <deque>
+#include <functional>
 #include <span>
 #include <stdexcept>
 #include <string>
@@ -94,12 +95,25 @@ struct Object {
     Word auxiliary = 0; // Class index or StringBuffer capacity
     Image image;
 };
+
+using Pcm = std::span<std::int16_t>;
+struct Melody {
+    static constexpr Word rate = 48000, samplesPerMs = 2 * rate / 1000;
+    Buffer data;
+    Word cursor = 0, remaining = 0, note = 0, phase = 0;
+    Word tempo = 120, volume = 128, balance = 128;
+    void play(Args bytes);
+    void advance(Word ms, Pcm stereo);
+    void validate() const;
+};
+
 struct State {
     std::deque<Object> heap;
     std::vector<Words> statics;
     Buffer initialized;
     Word gamelet = 0, width = 132, height = 176, now = 0, period = 0, seed = 1;
-    Word context = 0;
+    Word timerElapsed = 0, speedRemainder = 0, context = 0;
+    Melody music;
     std::array<Byte, 2048> eeprom{};
     Words lcd;
     bool done = false;
@@ -118,11 +132,11 @@ public:
     Program program;
     State state;
     bool presented = false, dirty = false, trace = false;
-    Buffer melody;
-    bool audioChanged = false;
     Word budget = 0, depth = 0;
     void start();
-    void tick(Word ms);
+    void stop();
+    // Advance the guest clock. An empty buffer skips output but keeps audio in sync.
+    void tick(Word ms, Pcm stereo = {});
     void key(int code, bool pressed);
     void finishEvent();
     void initialize(Word type);
@@ -139,12 +153,14 @@ public:
     Result execute(const Method &method, Args args);
     Result native(Word index, Args args);
     Result graphics(Word index, Args args);
+    Result playfield(Word index, Args args);
     Result resource(Word index, Args args);
     Result language(Word index, Args args);
     Result gamelet(Word index, Args args);
     void present(Word image);
     Buffer save() const;
-    void restore(Bytes encoded);
+    void restore(Bytes encoded, const std::function<void(const State &)> &beforeCommit = {});
+    Word eepromContext(Bytes bytes) const;
 private:
     void event(Word hash, Args args);
     Word reserve(Word type, Word element, size_t count);
