@@ -11,7 +11,26 @@ The optional ARM64 debug module runs ExEn gamelets on the [Handyplay VM](https:/
 
 ## Maintainer build
 
-Use Zig 0.15.2 and the Linux Android NDK (verified with 28.2.13676358). Check out Handyplay at `460b149302e9a52523bc314a37efabbee9f3d666`, set `ANDROID_NDK_HOME` and run `bash engines/exen/build-native.sh /path/to/Handyplay` in the build environment. The script prepares the patched VM, the ARM64 JNI library and its license under `build/exen`. Enable it with `-PexenProbe=true` in the combined debug build. The build takes no game or simulator image as input.
+Use either a clean Handyplay checkout at `460b149302e9a52523bc314a37efabbee9f3d666` or the original `exen-vm.tar.gz` member of `AbyssME-0.9.0-beta.2-platform-sources.zip`. The latter works offline without Git. Keep the tarball intact. Its SHA-256 is `3b74ebe5b69a88b5ade480ddc7936fb4def9511032ea30d332a663b5de318e26`.
+
+The [source helper](prepare_sources.py) checks the archive revision and the names and contents of all 107 files under `Handyplay/exen-core` and `Handyplay/LICENSE` before copying them into a fresh temporary directory. The checkout path rejects staged, modified and untracked files and reads both the core and license from the pinned commit. Both paths apply the Android, image and SMS patches and copy `SpriteList.zig`.
+
+### Offline source check
+
+Run from the AbyssME root with Bash, Python 3.8+ (standard library) and GNU patch. The first command extracts the single member into a scratch directory. Skip it if the tarball is already available.
+
+```sh
+unzip -p /path/to/AbyssME-0.9.0-beta.2-platform-sources.zip exen-vm.tar.gz > /path/to/scratch/exen-vm.tar.gz
+vm=/path/to/scratch/exen-vm.tar.gz
+bash engines/exen/build-native.sh --check-sources "$vm"
+python3 -B engines/exen/tests/test_sources.py "$vm" /path/to/AbyssME-1.0.0-rc.11-app-source.zip
+```
+
+`--check-sources` runs the build's preparation steps, checks for the Zig session, C frontend, melody and shared handheld headers, reports the prepared tree digest and removes the temporary files. It takes no output directory and requires neither Zig nor the NDK. The [regression test](tests/test_sources.py) checks the 108-file result against the RC11 patches and sprite implementation (SHA-256 `b9b3bb472255e504b6f82dc854ebc4be087951120ddd072cad6ee43e95d4052b`). Omit the optional RC11 ZIP to skip the separate byte comparison of the native, host, bridge and shared frontend files. These checks cover source preparation only.
+
+### ARM64 build environment
+
+Use Zig 0.15.2 and the Linux Android NDK (verified previously with 28.2.13676358). Set `ANDROID_NDK_HOME` and run `bash engines/exen/build-native.sh "$vm"` or `bash engines/exen/build-native.sh /path/to/Handyplay`. An optional second argument overrides the default `build/exen` output directory for the ARM64 JNI library and license. Enable it with `-PexenProbe=true` in the combined debug build. The build takes no game or simulator image as input.
 
 The VM modifications and Zig adapter are AGPL-3.0-only. The Android library and frontend are GPL-3.0-only. See [licensing](../../docs/LICENSING.md#in-fusio-exen) and [device checks](../../docs/checks/2026-11-30-exen.md). ExEn Reloaded was evaluated separately.
 
