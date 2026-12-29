@@ -9,6 +9,13 @@ for (name in ['picosystem', 'gameking', 'gp32', 'mre', 'bada', 'gamebuinometa', 
             core == 'portable' || (name == 'gameking' && core == 'both')
     if (selected) enabled.add(name)
 }
+for (name in ['nokia', 'moto']) {
+    def core = providers.gradleProperty(name + 'Core').orNull
+    if (core == null) continue
+    if (core != 'portable' || !enabled.contains('gp2x'))
+        throw new GradleException("Use ${name}Core=portable with gp2xProbe=true and gp2xCore=portable")
+    enabled.add(name)
+}
 if (!enabled) return
 // Guest launchers execute a PIE from ApplicationInfo.nativeLibraryDir.
 def runners = [zaurus: 'libzaurus_run.so', didj: 'libdidj_run.so', zodiac: 'libzodiac_portable.so']

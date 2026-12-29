@@ -11,6 +11,11 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Standalone Nokia and Motorola Linux games
+
+- Connected the [Nokia](docs/checks/2026-12-29-nokia-linux.md) and [Motorola](docs/checks/2026-12-29-moto-portable.md) application players to the optional GamePark host, imported cards, profiles, game saves, checkpoints and shared FPS path. Recognize EZX packages with a .pkg extension even when Newton is off.
+- Checked host gameplay in four applications, cross-process replay and the isolated packaging rules. Local source candidates reached 28 of 31. No production change or Android acceptance.
+
 ## 2026-12-30 — Shared pause, input, audio and FPS handling
 
 [Shared handheld controls](docs/checks/2026-12-30-handheld-lifecycle.md) release held keys on rotation and avoid duplicate pauses. Undo updates the FPS label immediately. Native sessions can keep delivering frames and save replies after an audio output error. Local JVM tests only.

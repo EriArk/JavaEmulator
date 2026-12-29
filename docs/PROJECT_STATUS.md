@@ -16,6 +16,18 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Standalone Nokia and Motorola Linux games (2026-12-30)
+
+**Local ARM64 debug selection, no APK.** [Maemo and MeeGo](checks/2026-12-29-nokia-linux.md)
+and [MotoEZX and MotoMAGX](checks/2026-12-29-moto-portable.md) add shelves
+63, 64, 87 and 88. The source projection is 28 of 31 additional shelves over
+the published 59. The private Linux guests remain separate. Host checks
+reached gameplay in Alien Blaster, A Quest Too Far, Color Lines and LBreakout2.
+Import routing passed 42 JVM checks across six configurations. No new
+firmware, game, kernel or guest library enters the kit. An existing virtual
+SD card blocks the portable player to protect progress. No device, audible
+playback, upgrade or release validation.
+
 ## Shared pause, input, audio and FPS handling (2026-12-30)
 
 Local [lifecycle checks](checks/2026-12-30-handheld-lifecycle.md) passed 26 of 26 cases after the change, up from 7. Undo refreshes the FPS overlay, focus transitions no longer repeat pause requests, rotation releases held inputs and a failed native audio output no longer stops frame or save delivery. A separate profile check preserved Java preferences. Android rendering, audible output and per-platform #136 acceptance remain open.

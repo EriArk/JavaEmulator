@@ -254,6 +254,22 @@ three existing device image credits accompany the library.
 distinguishes local fixtures from redistributable inputs. This path does
 not package QEMU, Linux, SDL, a vendor SDK, a game, a BIOS or a player card.
 
+## Standalone Nokia and Motorola applications
+
+The optional debug players share the GamePark code and source allowlist.
+The [Maemo and MeeGo player](checks/2026-12-29-nokia-linux.md) uses original
+AbyssME ARM and SDL compatibility code under GPL-3.0-only and the MIT option
+for stb. The [MotoEZX and MotoMAGX player](checks/2026-12-29-moto-portable.md)
+also uses the pinned SkyEmu interpreter under MIT. Both rely on system zlib.
+The [Nokia notice](../engines/gp2x/mobile/NOTICE.txt) credits N900 and N9
+adaptations under CC BY-SA 4.0 and 3.0 respectively. The
+[Motorola notice](../engines/gp2x/motorola-portable/NOTICE.txt) includes the
+Z6 credit under CC BY-SA 2.5. The generated file appends the
+[E6 credit](../engines/gp2x/bridge/src/main/assets/licenses/MotoEZX.txt)
+under CC BY-SA 4.0. Each adaptation retains its corresponding license.
+Player packages, saves, firmware, vendor libraries and the private guest
+images are excluded. The public release selection has not changed.
+
 ## Original GP2X private host
 
 The optional GP2X build stages a QEMU ARM system and its Alpine dependencies, a Linux guest and a Debian BusyBox binary. The build uses project-written GP2X device code. The kernel device driver is GPL-2.0-only. Before binary distribution, record the exact source and license for each staged binary and provide the corresponding sources and notices required for that build. The current check covers a private install. [Build inputs](../engines/gp2x/README.md)

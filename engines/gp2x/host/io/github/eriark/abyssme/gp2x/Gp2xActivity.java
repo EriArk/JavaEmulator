@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package io.github.eriark.abyssme.gp2x;
 
+import ru.playsoftware.j2meloader.BuildConfig;
+
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.util.SparseIntArray;
@@ -46,8 +48,12 @@ public final class Gp2xActivity extends HandheldActivity {
         if (phone) panelWidth = LinuxPhoneLibrary.panelWidth(requested);
         touchscreen = phone || caanoo || "wiz".equals(requested);
         String engine = touchscreen ? requested : "gp2x";
-        final boolean portable = ru.playsoftware.j2meloader.BuildConfig.GP2X_PORTABLE;
-        if (portable && phone) { fail("This build only supports GamePark handhelds"); return; }
+        final boolean portable = BuildConfig.GP2X_PORTABLE;
+        if (portable && phone && !Gp2xPhones.supports(engine, BuildConfig.LINUX_PHONE_PROBE,
+                BuildConfig.MOTOEZX_PROBE, BuildConfig.MOTOMAGX_PROBE)) {
+            fail("This phone is unavailable in this build");
+            return;
+        }
         machineName = magx ? "Motorola MotoMAGX" : ezx ? "Motorola MotoEZX" : pdk ? "Palm webOS" : terminal ? "Sailfish OS" : phone ? ("maemo".equals(engine) ? "Maemo 5" : "MeeGo Harmattan") : caanoo ? "Caanoo" : touchscreen ? "GP2X Wiz" : "GP2X";
         FrameLayout loading=new FrameLayout(this);
         ProgressBar spinner=new ProgressBar(this);
@@ -76,8 +82,10 @@ public final class Gp2xActivity extends HandheldActivity {
             new Thread(()->{
                 try {
                     File card=new File(dir,(ezx || magx) ? "payload.zip" : pdk ? "game.ipk" : "card.pkg");
-                    Gp2xPlayer started=portable ? new Gp2xPortable(getCacheDir(),card,meta,saves)
-                            : new Gp2xSession(this,card,meta,saves);
+                    Gp2xPlayer started;
+                    if (!portable) started = new Gp2xSession(this,card,meta,saves);
+                    else if (phone) started = Gp2xPhones.open(getCacheDir(),card,meta,saves);
+                    else started = new Gp2xPortable(getCacheDir(),card,meta,saves);
                     runOnUiThread(()->{
                         if (isDestroyed() || isFinishing()) { started.close(); return; }
                         session=started;

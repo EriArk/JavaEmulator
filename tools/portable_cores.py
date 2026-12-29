@@ -51,7 +51,22 @@ GAMEPARK_ART = {
     'wiz': '0f3988d2bbb0a743e8caf06a9742ca34d188c5535ed216fb34e6036b90bcef25',
     'caanoo': 'cd2cca6776bf352ddb022542afd20f3cb434e305b1e3a9c022ed46f914886187',
 }
+# These optional Android hosts share the GamePark source kit and process.
+# Nokia uses only the pinned stb subset. Motorola also uses the SkyEmu files.
+PHONES = {
+    'nokia': {
+        'maemo': '5077e36f6b34b14a4a13c528d604b43982cb0fe84d1d8a7f4a52beb000a62502',
+        'meego': '8faa3bc91e548b6474f3f44b79ba4f758ff96e6cc30306d8c60c2685997fb4c8',
+    },
+    'moto': {
+        'motoezx': '3df2fe8661e6a6d0bc007bc58b1b36f09d1f14fa4e5a4c3c071de42202f5de8e',
+        'motomagx': '052ee31ea1fadaa3dc1fe4d836841e935b4a09a75731030324d957c484cff390',
+    },
+}
+JNI_PACKAGE = {'nokia': 'gp2x'}
 JNI = {
+    'nokia': ('NokiaCore', COMMON + ' input setPaused checkpoint error'),
+    'moto': ('MotoCore', COMMON + ' key pen cancel checkpoint error'),
     'gp2x': ('Gp2xCore', COMMON + ' axes pen checkpoint error'),
     'exen': ('ExenCore', COMMON + ' checkpoint geometry icon'),
     'gamebuinometa': ('MetaCore', COMMON),
@@ -63,6 +78,8 @@ JNI = {
     'bada': ('OspCore', 'inspect start stop frame touch key'),
 }
 NOTICES = {
+    'nokia': {'nokia-portable.txt': '9840fa512a83ef3b2e055965967e1babf04431e3e8b4b1c15d20bc7fb2c841d5'},
+    'moto': {'moto-portable.txt': '77a6cb227aada092b3a2cfbe72adc050f07d67a28aae117ce52b5eea50bc78f4'},
     'gp2x': {'gp2x-portable.txt': '2926d64751d09e2aa5a163ef8c6fdc37e234907ab63320ba89fb46d346306668'},
     'exen': {'exen-portable.txt': 'c8510dad1c469cb1840886fc99ab2ffc8e6d63b10d00453744f6f3b3d19c4d26'},
     'gamebuinometa': {'gamebuinometa-portable.txt': '441904b0772e2fb0767c0e5c37d070e0085426bf7a0638f8603b80405101e0c7'},
@@ -167,7 +184,7 @@ def check_source(core, files):
 
 def sources(cores, archive=None, symbian=None):
     files = {}
-    for core in cores:
+    for core in dict.fromkeys('gp2x' if c in PHONES else c for c in cores):
         prefix = 'portable/' + core + '/'
         if core == 'picosystem':
             prefix += 'pico/'
@@ -266,7 +283,7 @@ def check_elf(core, path, tool):
     cls, methods = JNI[core]
     exports = {line.split()[-1].split('@')[0] for line in report.splitlines()
                if 'Java_' in line and 'UND' not in line and 'GLOBAL' in line and 'DEFAULT' in line and 'FUNC' in line}
-    expected = {f'Java_io_github_eriark_abyssme_{core}_{cls}_{m}' for m in methods.split()}
+    expected = {f'Java_io_github_eriark_abyssme_{JNI_PACKAGE.get(core, core)}_{cls}_{m}' for m in methods.split()}
     if exports != expected:
         raise ValueError(f'{path}: JNI export mismatch {sorted(exports ^ expected)}')
     print(f'{core}: {len(exports)} JNI methods, LOAD >= {min(loads)}, needed {sorted(needed)}')
@@ -420,15 +437,26 @@ def check_wince_resources(archive, cores):
             raise ValueError(f'Unexpected or missing {core} sticker')
 
 
-def check_gamepark_resources(archive):
+def check_gamepark_resources(archive, selected):
+    artwork = dict(GAMEPARK_ART) if 'gp2x' in selected else {}
+    for core in selected:
+        artwork.update(PHONES.get(core, {}))
     for name in archive.namelist():
         path = name.casefold()
         leaf = path.rsplit('/', 1)[-1]
-        if (path.startswith('assets/gp2x/') or leaf.startswith(('libgp2x_', 'libqemu')) or
+        if (path.startswith(('assets/gp2x/', 'assets/maemo/', 'assets/meego/',
+                             'assets/motoezx/', 'assets/motomagx/')) or
+                leaf.startswith(('libgp2x_', 'libqemu')) or
+                leaf in {'gph.legacy', 'payload.zip', 'moto.files', 'motoezx-kernel', 'phone-kernel',
+                         'motoezx.img', 'motomagx.img', 'sailfish.img'} or
+                leaf.endswith(('.deb', '.mpkg', '.pep', '.mgx', '.motostate', '.mot')) or
                 leaf in {'card.pkg', 'gph.files', 'board.dtb', 'kernel', 'phones.img', 'boot.img'} or
                 leaf.endswith(('.gpe', '.gph', '.gphstate', '.qcow2'))):
             raise ValueError(f'Unexpected GamePark input {name}')
-    for model, expected in GAMEPARK_ART.items():
+        for core, models in PHONES.items():
+            if core not in selected and any(leaf.split('.')[0] == 'sticker_' + model for model in models):
+                raise ValueError(f'Unexpected GamePark phone artwork {name}')
+    for model, expected in artwork.items():
         stem = 'sticker_' + model
         matches = [i for i in archive.infolist()
                    if i.filename.rsplit('/', 1)[-1].split('.', 1)[0].casefold() == stem]
@@ -487,8 +515,9 @@ def check_apk(path, files, mixed):
                 check_educational_resources(z)
         if not mixed and f'lib/{ABI}/{library("zodiac")}' in files:
             check_zodiac_resources(z)
-        if not mixed and f'lib/{ABI}/{library("gp2x")}' in files:
-            check_gamepark_resources(z)
+        handhelds = [c for c in ('gp2x', *PHONES) if f'lib/{ABI}/{library(c)}' in files]
+        if not mixed and handhelds:
+            check_gamepark_resources(z, handhelds)
         if not mixed and f'lib/{ABI}/{library("exen")}' in files:
             check_exen_resources(z)
         boards = [c for c in SAMD if f'lib/{ABI}/{library(c)}' in files]

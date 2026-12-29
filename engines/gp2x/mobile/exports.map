@@ -1,0 +1,4 @@
+{
+  global: nokia_*; Java_io_github_eriark_abyssme_gp2x_NokiaCore_*;
+  local: *;
+};

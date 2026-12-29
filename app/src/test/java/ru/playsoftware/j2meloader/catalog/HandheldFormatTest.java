@@ -18,6 +18,16 @@ public class HandheldFormatTest {
         assertEquals(BuildConfig.BADA_PROBE, HandheldFormat.candidate("wave.OAP"));
     }
 
+    @Test public void phonePackagesReachInspectionWithoutClaimingNewtonGames() {
+        check("demo.MPKG", 87, BuildConfig.MOTOEZX_PROBE);
+        check("demo.PEP", 88, BuildConfig.MOTOMAGX_PROBE);
+        check("demo.MGX", 88, BuildConfig.MOTOMAGX_PROBE);
+        assertEquals(BuildConfig.LINUX_PHONE_PROBE, HandheldFormat.candidate("demo.DEB"));
+        // MotoEZX and Newton use .pkg. An EZX import still needs to pass the archive check.
+        assertEquals(BuildConfig.MOTOEZX_PROBE || BuildConfig.NEWTON_PROBE, HandheldFormat.candidate("demo.PKG"));
+        assertEquals(BuildConfig.NEWTON_PROBE ? 48 : 0, HandheldFormat.platform("demo.PKG"));
+    }
+
     @Test public void zodiacCanInspectPalmProgramsWithoutClaimingAllPalmFiles() {
         assertEquals(BuildConfig.PALM_PROBE || BuildConfig.ZODIAC_PROBE, HandheldFormat.candidate("demo.PRC"));
         assertEquals(BuildConfig.PALM_PROBE ? 16 : 0, HandheldFormat.platform("demo.PRC"));

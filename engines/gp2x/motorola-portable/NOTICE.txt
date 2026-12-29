@@ -1,0 +1,16 @@
+AbyssME standalone Motorola MotoEZX and MotoMAGX host
+The loader, handset services and frontend are GPL-3.0-only. The player
+supplies the game packages. No handset libraries, firmware, Linux guest,
+QEMU, SDL binary, ROM, game or save data are part of this component.
+
+SkyEmu ARM interpreter (src/arm7.h), Skyler "Sky" Saleh, MIT.
+https://github.com/skylersaleh/SkyEmu/tree/c40cef7797143a37ae57dc771cd32899e02191f9
+stb_image.h and stb_vorbis.c, Sean Barrett and contributors,
+under the MIT option of the upstream license.
+https://github.com/nothings/stb/tree/21866938dc8288aec83f31bb02e655a0d3847cd7
+
+Motorola ROKR Z6 photograph by Alx 91, cropped and isolated, CC BY-SA 2.5.
+https://commons.wikimedia.org/wiki/File:Motorola_ROKR_Z6.jpg
+https://creativecommons.org/licenses/by-sa/2.5/
+
+The Motorola ROKR E6 and upstream source notices follow.

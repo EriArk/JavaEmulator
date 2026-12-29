@@ -7,14 +7,17 @@ if (portable && (providers.gradleProperty('platformRelease').orNull == 'true' ||
         providers.gradleProperty('armv7').orNull == 'true'))
     throw new GradleException('Standalone GamePark requires an ARM64 debug probe')
 def stage = rootProject.file(portable ? 'build/gp2x-portable' : 'build/gp2x')
+def phones = ['nokia', 'moto'].findAll { portable && providers.gradleProperty(it + 'Core').orNull == 'portable' }
+def stages = [stage] + phones.collect { rootProject.file("build/${it}-portable") }
 android {
     namespace 'io.github.eriark.abyssme.gp2x.bridge'
     compileSdk 34
     defaultConfig { minSdk 29 }
     if (portable) {
         sourceSets.main.manifest.srcFile 'src/portable/AndroidManifest.xml'
-        sourceSets.main.jniLibs.setSrcDirs([new File(stage,'jniLibs')])
-        sourceSets.main.assets.setSrcDirs([new File(stage,'assets')])
+        if (phones.contains('nokia')) sourceSets.debug.manifest.srcFile 'src/nokia/AndroidManifest.xml'
+        sourceSets.main.jniLibs.setSrcDirs(stages.collect { new File(it, 'jniLibs') })
+        sourceSets.main.assets.setSrcDirs(stages.collect { new File(it, 'assets') })
     } else {
         sourceSets.main.jniLibs.srcDir new File(stage,'jniLibs')
         sourceSets.debug.assets.srcDir new File(stage,'motomagx-assets')
@@ -24,6 +27,8 @@ android {
 }
 def stickerDir = layout.buildDirectory.dir('generated/sticker/res')
 def models = ['gp2x', 'wiz', 'caanoo']
+if (phones.contains('nokia')) models.addAll(['maemo', 'meego'])
+if (phones.contains('moto')) models.addAll(['motoezx', 'motomagx'])
 if (!portable) models.addAll(['maemo', 'meego', 'sailfish', 'motoezx', 'motomagx'])
 def sticker = tasks.register('prepareGp2xSticker', Sync) {
     from(rootProject.file('design-concepts/platform-stickers')) {
@@ -38,6 +43,10 @@ tasks.named('preBuild').configure {
     doFirst {
         if (portable && !new File(stage,'jniLibs/arm64-v8a/libabyssgp2x_portable.so').isFile())
             throw new GradleException('Build the standalone GamePark module first (engines/gp2x/README.md)')
+        phones.each { name ->
+            if (!rootProject.file("build/${name}-portable/jniLibs/arm64-v8a/libabyss${name}_portable.so").isFile())
+                throw new GradleException("Build the standalone $name component first (engines/gp2x/README.md)")
+        }
         if (!portable && !new File(stage,'assets/gp2x/kernel').isFile())
             throw new GradleException('Stage the GP2X guest using engines/gp2x/prepare.py first')
     }

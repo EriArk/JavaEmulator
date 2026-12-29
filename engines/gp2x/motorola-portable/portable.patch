@@ -1,0 +1,393 @@
+--- a/abi.cpp
++++ b/abi.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-3.0-only
+ #include "guest.h"
++#include "handset.h"
+ #include <cmath>
+ #include <cstdlib>
+ #include <zlib.h>
+@@ -53,6 +54,8 @@
+ }
+
+ U Guest::library(Name name, const U *a) {
++    U result=0;
++    if (handsetCall(name,a,result)) return result;
+     if (name == "__libc_start_main") {
+         U *r = arm_registers();
+         r[1] = a[2]; r[2] = a[2] + (a[1]+1)*4; r[14] = BiosExit;
+@@ -61,6 +64,20 @@
+     }
+     if (name == "exit" || name == "_exit" || name == "execl") { stopped = true; arm_suspend(); return 0; }
+     if (name == "abort") { fail("ARM program aborted"); return 0; }
++    if (name=="vsnprintf") {
++        U args[16]{};
++        if (valid(a[3],sizeof(args))) std::memcpy(args,at(a[3]),sizeof(args));
++        return print(*this,a[0],a[1],stringAt(a[2]),args,16);
++    }
++    if (name=="fprintf" && a[0]>2) {
++        U n=print(*this,TextBuffer,8192,stringAt(a[1]),a+2,10);
++        if (n>=8192 || transfer(a[0],TextBuffer,n,true)!=n) return ~0u;
++        return n;
++    }
++    if (name=="fputc") {
++        write(TextBuffer,a[0],1);
++        return a[1]<=2 || transfer(a[1],TextBuffer,1,true)==1 ? a[0]&255 : ~0u;
++    }
+     if (starts(name,"Mix_")) return sound(name,a);
+     if (starts(name,"SDL_") || starts(name,"IMG_")) return video(name,a);
+     if (name == "malloc" || name == "_Znaj" || name == "_Znwj") return alloc(a[0]);
+--- a/audio.cpp
++++ b/audio.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-3.0-only
+ #include "guest.h"
++#include "handset.h"
+ extern "C" {
+ #define STB_VORBIS_NO_STDIO
+ #define STB_VORBIS_NO_PUSHDATA_API
+@@ -77,7 +78,7 @@
+ U Guest::sound(Name name, const U *a) {
+     constexpr U Music=16;
+     if (name=="Mix_OpenAudio") {
+-        if (!validRate(a[0]) || a[1]!=0x8010 || (a[2]!=1 && a[2]!=2)) return ~0u;
++        if (!validRate(a[0]) || (a[1]!=0x8010 && a[1]!=8) || (a[2]!=1 && a[2]!=2)) return ~0u;
+         s.mixRate=a[0];
+         s.mixChannels=a[2];
+         s.channelCount=8;
+@@ -107,6 +108,7 @@
+         if (id>MaxSounds) return 0;
+         Bytes raw=resource(name=="Mix_LoadMUS" ? fileIndex(stringAt(a[0])) : a[0]);
+         if (name=="Mix_LoadWAV_RW" && a[1]) release(a[0]);
++        s.chunkVolume[id]=128;
+         return decodeSample(samples,id,std::move(raw)) ? id : 0;
+     }
+     if (name=="Mix_FreeChunk" || name=="Mix_FreeMusic") {
+@@ -122,6 +124,7 @@
+             for (n=0;n<s.channelCount && s.channels[n].clip;++n) {}
+         }
+         if (!music && n>=s.channelCount) return ~0u;
++        if (music) s.musicPaused=0;
+         auto &channel=s.channels[n];
+         channel={id,0,music ? a[1] : a[2],channel.volume};
+         return music ? 0 : n;
+@@ -151,7 +154,7 @@
+     constexpr U Frames=Rate/60;
+     constexpr U Buffer=Input+8192, Callback=Gate+MaxSymbols*8;
+     std::fill_n(pcm,Frames*2,0);
+-    if (stopped) return;
++    if (stopped || read(Pan+64)) return;
+     if (!s.mixRate) {
+         if (!s.queued) return;
+         U bytes=s.dspFormat/8, stride=bytes*s.dspChannels, pos=0;
+@@ -202,8 +205,9 @@
+         }
+     }
+     for (auto &ch:s.channels) {
+-        if (!ch.clip) continue;
++        if (!ch.clip || (&ch==s.channels+16 && s.musicPaused)) continue;
+         const auto &clip=samples.at(ch.clip);
++        U pan=&ch==s.channels+16 ? 0 : read(Pan+4*(&ch-s.channels));
+         for (U i=0; i<Frames; ++i) {
+             size_t pos=uint64_t(ch.position)*clip.rate/Rate;
+             if (pos>=clip.stereo.size()/2) {
+@@ -211,7 +215,11 @@
+                 if (ch.loops!=~0u) --ch.loops;
+                 pos=ch.position=0;
+             }
+-            for (U c=0; c<2; ++c) accum[2*i+c]+=clip.stereo[2*pos+c]*int(ch.volume)/128;
++            int volume=int(ch.volume*s.chunkVolume[ch.clip]/128);
++            for (U c=0; c<2; ++c) {
++                int gain=pan ? int((pan>>(8*c))&255) : 255;
++                accum[2*i+c]+=clip.stereo[2*pos+c]*volume*gain/(128*255);
++            }
+             ++ch.position;
+         }
+     }
+--- a/files.cpp
++++ b/files.cpp
+@@ -5,6 +5,7 @@
+ // per-game overlay. The game never sees an Android path or file descriptor.
+ Bytes Guest::resource(U source) {
+     if (source < 4096) return content(source);
++    if (valid(source,32) && read(source+16)==0x31574f52) return content(read(source+20));
+     if (!valid(source,8)) return {};
+     U memory = read(source), n = read(source+4);
+     if (!valid(memory,n) || n > (32u<<20)) return {};
+@@ -17,15 +18,9 @@
+ }
+
+ U Guest::openFile(Name name, U flags) {
+-    if (name=="/dev/mem") return DeviceFd;
+-    if (model==F100) {
+-        if (name=="/dev/fb0" || name=="/dev/fb/0") return FrameFd;
+-        if (name=="/dev/GPIO") return KeysFd;
+-        if (name=="/dev/dsp") return SoundFd;
+-        if (name=="/dev/mixer") return MixerFd;
+-    }
+-    while (starts(name,"./")) name.remove_prefix(2);
+-    U index = fileIndex(name);
++    std::string path=resolve(name);
++    name=path;
++    U index=lookup(name);
+     bool create = flags & 64, truncate = flags & 512, append = flags & 1024;
+     U access = flags & 3;
+     if (!index && !create) return U(-2);
+--- a/guest.h
++++ b/guest.h
+@@ -35,7 +35,7 @@
+ enum : U { Eof = 1, Writable = 2, Append = 4, Readable = 8 };
+ bool symbolOk(Name name);
+ bool pathOk(Name path);
+-enum Platform : U { F100 = 56, Wiz = 57, Caanoo = 58 };
++enum Platform : U { F100 = 56, Wiz = 57, Caanoo = 58, Ezx = 87, Magx = 88 };
+
+ constexpr U MaxBlocks=4096;
+ struct Block { U address, bytes; };
+@@ -76,6 +76,7 @@
+     Event events[64];
+     Channel channels[17];
+     U mixRate, mixChannels, channelCount, hook, hookData, hookRemainder;
++    U musicPaused, chunkVolume[MaxSounds+1];
+ };
+
+ struct Guest {
+@@ -89,6 +90,13 @@
+     std::vector<std::pair<std::string,Bytes>> changes;
+     bool changed = false;
+     U model = 0, identity = 0, base = 0;
++    U fileIdentity = 0;
++    std::string home, dataDir;
++    std::string resolve(Name name) const;
++    U lookup(Name name) const;
++    void initHandset();
++    bool handsetCall(Name name, const U *args, U &result);
++    bool copyObject(U address, Name name, U size);
+     bool stopped = false, inCallback = false;
+     // Translated input is held outside snapshots. The next poll reconciles
+     // held controls with the restored guest input state.
+--- a/loader.cpp
++++ b/loader.cpp
+@@ -34,8 +34,8 @@
+         return true;
+     };
+     U header[3];
+-    if (!take(header, sizeof(header)) || header[0] != 0x31485047 ||
+-            header[1] < F100 || header[1] > Caanoo || !header[2] || header[2] > MaxFiles) return false;
++    if (!take(header, sizeof(header)) || header[0] != 0x31544f4d ||
++            (header[1] != Ezx && header[1] != Magx) || !header[2] || header[2] > MaxFiles) return false;
+     model = header[1];
+     paths.emplace_back();
+     std::array<uint8_t, 32768> buffer{};
+@@ -58,10 +58,17 @@
+     if (std::fgetc(in) != EOF || std::ferror(in)) return false;
+     ram.reset(static_cast<uint8_t *>(std::calloc(RamEnd,1)));
+     if (!ram) return false;
+-    return executable(content(1));
++    auto program = content(1);
++    if (program.size()<52 || little(program.data()+16,2)!=2 ||
++        (model==Ezx ? program[39]!=0 : (program[39]!=4 && program[39]!=5))) return false;
++    // A later EZX companion import may extend the package without replacing
++    // the installed program. Checkpoints still cover the entire directory.
++    fileIdentity=crc32(0,program.data(),program.size());
++    initHandset();
++    return executable(program);
+ }
+
+-U Guest::fileIndex(Name name) const {
++U Guest::lookup(Name name) const {
+     if (name == "/proc/self/exe") return 1;
+     while (starts(name, "./")) name.remove_prefix(2);
+     if (!pathOk(name)) return 0;
+@@ -158,12 +165,17 @@
+             if (!kind) continue;
+             if (!valid(target, 4) || target >= Gate) return false;
+             if (kind == 23 && !sym) { write(target, read(target) + bias); continue; }
+-            if (kind != 21 && kind != 22 && kind != 2) return false;
++            if (kind != 21 && kind != 22 && kind != 2 && kind != 20) return false;
+             U slot = symbols + 16 * sym;
+             if (!valid(slot, 16) || !valid(strings, strsz)) return false;
+             U offset = read(slot);
+             if (offset >= strsz) return false;
+             U value = read(slot + 4) + bias;
++            if (kind == 20) {
++                auto name = stringAt(strings+offset,std::min<U>(strsz-offset,256));
++                if (target!=value || !copyObject(target,name,read(slot+8))) return false;
++                continue;
++            }
+             if (!read(slot + 14, 2)) {
+                 auto name = stringAt(strings + offset, std::min<U>(strsz - offset, 256));
+                 if (!symbolOk(name) || imports.size() >= MaxSymbols) return false;
+@@ -209,7 +221,7 @@
+
+ void Guest::initStack(U entry, U headers, U count) {
+     U filename = Stack - 2048;
+-    copyString(filename, paths[1], 1025);
++    copyString(filename, "/game/"+paths[1], 1032);
+     U sp = filename - 256;
+     U words[] = {1, filename, 0, 0, 3, headers, 4, 32, 5, count, 6, 4096, 9, entry,
+                  11, 1000, 12, 1000, 13, 1000, 14, 1000, 31, filename, 0, 0};
+--- a/machine.cpp
++++ b/machine.cpp
+@@ -105,10 +105,6 @@
+ }
+ unsigned gph_presented() { return guest ? guest->s.flips : 0; }
+
+-void gph_touch(int x, int y) {
+-    if (guest) guest->pointer = x >= 0 && y >= 0 ?
+-        0x80000000u | std::min(x,319) | (std::min(y,239) << 16) : 0;
+-}
+ void gph_axes(int x, int y) {
+     if (guest) guest->axis = (U(std::clamp(x,-32767,32767)) & 65535) | (U(std::clamp(y,-32767,32767)) << 16);
+ }
+--- a/storage.cpp
++++ b/storage.cpp
+@@ -74,7 +74,8 @@
+ };
+
+ bool writeOverlay(Output &out,const Guest &game,U kind) {
+-    if (!out.number(kind) || !out.number(game.model) || !out.number(game.identity) ||
++    if (!out.number(kind) || !out.number(game.model) ||
++        !out.number(kind==Files ? game.fileIdentity : game.identity) ||
+         !out.number(game.changes.size())) return false;
+     for (const auto &item:game.changes)
+         if (!out.bytes(item.first) || !out.bytes(item.second)) return false;
+@@ -82,7 +83,8 @@
+ }
+ bool readOverlay(InputFile &in,const Guest &game,U kind,Overlay &overlay) {
+     U count;
+-    if (!in.expect(kind) || !in.expect(game.model) || !in.expect(game.identity) ||
++    if (!in.expect(kind) || !in.expect(game.model) ||
++            !in.expect(kind==Files ? game.fileIdentity : game.identity) ||
+             !in.number(count) || count>MaxSaves) return false;
+     U remaining=MaxSaveBytes;
+     for (U i=0;i<count;++i) {
+@@ -146,17 +148,19 @@
+         if (f.index<=MaxFiles ? f.index>=game.paths.size() : f.index-MaxFiles-1>=overlay.size()) return false;
+         if ((f.flags&Writable) && f.index<=MaxFiles) return false;
+     }
++    if (s.musicPaused>1) return false;
++    for (U volume:s.chunkVolume) if (volume>128) return false;
+     for (const auto &ch:s.channels) if (ch.volume>128 || (ch.clip && !bank.count(ch.clip))) return false;
+     return true;
+ }
+ }
+
+ bool Guest::mount() {
+-    InputFile in(saves+"/gph.files");
++    InputFile in(saves+"/moto.files");
+     if (in.missing) return true;
+     Overlay saved;
+     if (!readOverlay(in,*this,Files,saved) || !in.finish()) {
+-        error="Cannot read saved game files for this cartridge";
++        error="Cannot read saved files for this Motorola program";
+         return false;
+     }
+     changes.swap(saved);
+@@ -164,14 +168,14 @@
+ }
+ bool Guest::flush() {
+     if (!changed) return true;
+-    Output out(saves+"/gph.files");
++    Output out(saves+"/moto.files");
+     if (!writeOverlay(out,*this,Files) || !out.finish()) return false;
+     changed=false;
+     return true;
+ }
+ bool Guest::checkpoint(bool save) {
+     if (stopped || inCallback || !flush()) return false;
+-    auto path=saves+"/slot.gphstate";
++    auto path=saves+"/slot.motostate";
+     if (save) {
+         arm_save(&s.cpu);
+         Output out(path);
+--- a/video.cpp
++++ b/video.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-3.0-only
+ #include "guest.h"
++#include "handset.h"
+ #define STBI_ONLY_PNG
+ #define STBI_ONLY_BMP
+ #define STBI_NO_STDIO
+@@ -86,9 +87,11 @@
+     Surface src,dst;
+     if (!src.inspect(g,source) || !dst.inspect(g,target)) return ~0u;
+     Rect clip = rectangle(g,region,src.w,src.h), dest = rectangle(g,to,dst.w,dst.h);
+-    int left = std::max({0,-clip.x,-dest.x}), top = std::max({0,-clip.y,-dest.y});
+-    int right = std::min({clip.w,src.w-clip.x,dst.w-dest.x});
+-    int bottom = std::min({clip.h,src.h-clip.y,dst.h-dest.y});
++    Rect limit=rectangle(g,target+32,dst.w,dst.h);
++    int left = std::max({0,-clip.x,-dest.x,limit.x-dest.x});
++    int top = std::max({0,-clip.y,-dest.y,limit.y-dest.y});
++    int right = std::min({clip.w,src.w-clip.x,dst.w-dest.x,limit.x+limit.w-dest.x});
++    int bottom = std::min({clip.h,src.h-clip.y,dst.h-dest.y,limit.y+limit.h-dest.y});
+     U rgbMask = src.fmt.masks[0]|src.fmt.masks[1]|src.fmt.masks[2];
+     for (int y=top; y<bottom; ++y) for (int x=left; x<right; ++x) {
+         U input = src.pixel(clip.x+x,clip.y+y);
+@@ -163,9 +166,12 @@
+ void Guest::display(U surface) {
+     Surface pic;
+     if (!pic.inspect(*this,surface)) { fail("Invalid SDL display surface"); return; }
+-    for (U y=0; y<Height; ++y) for (U x=0; x<Width; ++x) {
+-        U v = pic.fmt.unpack(pic.pixel(x*pic.w/Width,y*pic.h/Height));
+-        write(Screen+(y*Width+x)*4,v | 0xff000000);
++    Viewport view(model,pic.w,pic.h);
++    auto *panel=reinterpret_cast<U*>(at(Screen));
++    std::fill_n(panel,Width*Height,0xff000000u);
++    for (int y=0; y<view.h; ++y) for (int x=0; x<view.w; ++x) {
++        U v = pic.fmt.unpack(pic.pixel(x*pic.w/view.w,y*pic.h/view.h));
++        panel[(view.y+y)*view.pitch+view.x+x]=v | 0xff000000;
+     }
+     ++s.flips;
+     yield();
+@@ -186,7 +192,11 @@
+         if (a[0]!=s.screen) release(a[0]);
+         return 0;
+     }
+-    if (name=="SDL_SetVideoMode") return s.screen=surface(a[0],a[1],a[2]);
++    if (name=="SDL_SetVideoMode") {
++        U next=surface(a[0],a[1],a[2]);
++        if (next) { release(s.screen); s.screen=next; }
++        return next;
++    }
+     if (name=="SDL_GetVideoSurface") return s.screen;
+     if (name=="SDL_GetTicks") return s.ticks;
+     if (name=="SDL_Delay") { sleepMicros(std::min(a[0],10000u)*1000); return 0; }
+@@ -220,12 +230,25 @@
+         return picture;
+     }
+     if (name=="IMG_Load") return loadImage(*this,fileIndex(stringAt(a[0])));
++    if (name=="SDL_SetClipRect") {
++        Surface dst;
++        if (!dst.inspect(*this,a[0])) return 0;
++        Rect r=rectangle(*this,a[1],dst.w,dst.h);
++        int x=std::clamp(r.x,0,dst.w), y=std::clamp(r.y,0,dst.h);
++        int w=std::max(0,std::min(r.x+r.w,dst.w)-x);
++        int h=std::max(0,std::min(r.y+r.h,dst.h)-y);
++        write(a[0]+32,x,2); write(a[0]+34,y,2);
++        write(a[0]+36,w,2); write(a[0]+38,h,2);
++        return w && h;
++    }
+     if (name=="SDL_FillRect") {
+         Surface dst;
+         if (!dst.inspect(*this,a[0])) return ~0u;
+         Rect r = rectangle(*this,a[1],dst.w,dst.h);
+-        for (int y=std::max(0,r.y);y<std::min(dst.h,r.y+r.h);++y)
+-            for (int x=std::max(0,r.x);x<std::min(dst.w,r.x+r.w);++x) dst.put(x,y,a[2]);
++        Rect clip=rectangle(*this,a[0]+32,dst.w,dst.h);
++        for (int y=std::max({0,r.y,clip.y});y<std::min({dst.h,r.y+r.h,clip.y+clip.h});++y)
++            for (int x=std::max({0,r.x,clip.x});x<std::min({dst.w,r.x+r.w,clip.x+clip.w});++x)
++                dst.put(x,y,a[2]);
+         return 0;
+     }
+     if (name=="SDL_UpperBlit" || name=="SDL_LowerBlit") return blit(*this,a[0],a[1],a[2],a[3]);
+@@ -270,7 +293,7 @@
+         return position>>31;
+     }
+     if (name=="SDL_PollEvent") {
+-        if (!s.eventCount) return 0;
++        if (!s.eventCount || inCallback) return 0;
+         if (valid(a[0],24)) {
+             std::memcpy(at(a[0]),s.events[0].bytes,24);
+             std::memmove(s.events,s.events+1,--s.eventCount*sizeof(Event));

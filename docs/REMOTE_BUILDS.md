@@ -191,7 +191,15 @@ python3 -B engines/wince-portable/wince_sources.py collect giz "$WINCE_CACHE" \
 copy of the two verified SkyEmu inputs. Stage them on the preparation
 host with `python3 -B engines/arm/sky/prepare.py build/zodiac-portable/sources`.
 
-Select all fourteen modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
+The Nokia and Motorola modules reuse the GamePark source kit. The
+[Maemo and MeeGo](checks/2026-12-29-nokia-linux.md) interpreter uses its
+three stb files. [MotoEZX and MotoMAGX](checks/2026-12-29-moto-portable.md)
+use all five and patch a temporary copy of the GamePark code. No new
+phone archives, images, Java test stubs or player data belong in the kit.
+The debug task sets `-PnokiaCore=portable -PmotoCore=portable` in addition
+to the GamePark selection. Each library and notice has its own stage.
+
+Select all sixteen modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
 requires six more pinned files after the [Tiger LCD and R-Zone work](checks/2026-12-29-tiger-portable.md).
 Export 1,468 upstream files and three RP2040 companions. Earlier 736-file
 source archives are incomplete. Rebuild the ten-shelf handheld library including [Leapster](checks/2026-12-29-leapster-portable.md)

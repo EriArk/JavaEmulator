@@ -30,6 +30,29 @@ requires the original engine. See the [transfer limits and recovery
 procedure](../../docs/checks/2026-12-30-gamepark-saves.md) for unsupported
 cards and journal recovery on a separate copy.
 
+## Standalone phone players
+
+Use `-Pgp2xProbe=true -Pgp2xCore=portable` on ARM64 debug builds.
+Select `-PnokiaCore=portable` and/or `-PmotoCore=portable`. The shared host
+retains the shelf IDs, control profiles, library cards and data directories.
+Each switch selects its own Java adapter, native library, notices and
+device artwork. The standalone route never starts a private Linux guest.
+A previously used virtual disk blocks startup to protect its contents.
+
+After preparing the GamePark sources, build the chosen players offline.
+
+```sh
+bash engines/gp2x/mobile/build.sh android
+bash engines/gp2x/motorola-portable/build.sh android
+python3 -B tools/portable_cores.py verify --staged --core gp2x --core nokia --core moto
+```
+
+The example verifies both. Omit the unselected player from the check when
+testing only one. Both scripts accept `ABYSSME_GP2X_SOURCES` and default
+to `build/gp2x-portable/sources`. Supported applications, input limits and
+host checks are documented for [Maemo and MeeGo](../../docs/checks/2026-12-29-nokia-linux.md)
+and [MotoEZX and MotoMAGX](../../docs/checks/2026-12-29-moto-portable.md).
+
 ## Original GP2X F100 private host
 
 The optional ARM64 development target uses `-Pgp2xProbe=true`. It boots an ARM Linux guest in QEMU, imports the game archive into its initial ramdisk and gives each game a separate writable SD image. GP2X processes and their launcher scripts run inside the guest. The host exposes the virtual disk and two virtio serial ports. Video, buttons and PCM pass over those ports. The Linux guest supplies the original ARM syscall ABI and LinuxThreads semantics used by statically linked GP2X games. The runtime has no firmware picker requirement.

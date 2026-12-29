@@ -46,9 +46,14 @@ class Matrix(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'MAME_HANDHELDS_PROBE'):
             audit.matrix(build_config(extra=['MAME_HANDHELDS_PROBE']))
 
+    def test_rejects_partial_phone_selection(self):
+        for flag, ids in [('LINUX_PHONE_PROBE', '63, 64'), ('MOTOEZX_PROBE', '87'), ('MOTOMAGX_PROBE', '88')]:
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, rf'missing \[{ids}\]'):
+                audit.matrix(build_config(exclude=[flag]))
+
     def test_rejects_private_leak(self):
-        with self.assertRaisesRegex(ValueError, r'extra \[87\]'):
-            audit.matrix(build_config(extra=['MOTOEZX_PROBE']))
+        with self.assertRaisesRegex(ValueError, r'extra \[61\]'):
+            audit.matrix(build_config(extra=['PMB887X_PROBE']))
 
     def test_fails_on_unassigned_module(self):
         with patch.dict(audit.SELECTIONS, {'unknown': ('TEST_PROBE', {900})}):

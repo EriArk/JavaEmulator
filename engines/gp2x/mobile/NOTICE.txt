@@ -1,0 +1,17 @@
+AbyssME standalone Maemo 5 and MeeGo Harmattan application interpreter
+GPL-3.0-only. Original ARM user-mode interpreter, package reader and
+compatibility code. Uses the AbyssME GamePark software surface, mixer,
+virtual file and checkpoint implementations. No guest system image,
+vendor library, desktop environment, game or firmware is included.
+
+stb_image.h (BMP and PNG) and stb_vorbis.c by Sean Barrett and contributors
+https://github.com/nothings/stb/tree/21866938dc8288aec83f31bb02e655a0d3847cd7
+Use the MIT option in the accompanying upstream notice. Uses system zlib.
+
+Device stickers. The adaptations retain their respective licenses.
+N900 image adapted from © Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons)
+https://commons.wikimedia.org/wiki/File:Nokia_N900,_type_RX-51-7969.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+N9 image by Animist, adapted, CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Nokia_N9.jpg
+https://creativecommons.org/licenses/by-sa/3.0/

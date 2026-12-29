@@ -19,6 +19,7 @@ SELECTIONS = {
     'gizmondo': ('GIZMONDO_PROBE', {23}),
     'zodiac': ('ZODIAC_PROBE', {49}),
     'gp2x': ('GP2X_PROBE WIZ_PROBE CAANOO_PROBE', {56, 57, 58}),
+    'nokia': ('LINUX_PHONE_PROBE', {63, 64}),
     'bada': ('BADA_PROBE', {67}),
     'picosystem': ('PICOSYSTEM_PROBE', {69}),
     'exen': ('EXEN_PROBE', {73}),
@@ -26,6 +27,7 @@ SELECTIONS = {
     'didj': ('DIDJ_PROBE', {79}),
     'gamebuinometa': ('GAMEBUINOMETA_PROBE', {82}),
     'tinyarcade': ('TINYARCADE_PROBE', {83}),
+    'moto': ('MOTOEZX_PROBE MOTOMAGX_PROBE', {87, 88}),
 }
 
 

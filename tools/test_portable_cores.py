@@ -36,7 +36,7 @@ def report(core):
         f'  (SONAME) Library soname: [{cores.library(core)}]',
         '  (NEEDED) Shared library: [libc.so]',
         '  1: 0 0 FUNC GLOBAL DEFAULT UND Java_in_another_library',
-        *[f'  2: 1 12 FUNC GLOBAL DEFAULT 11 Java_io_github_eriark_abyssme_{core}_{cls}_{m}'
+        *[f'  2: 1 12 FUNC GLOBAL DEFAULT 11 Java_io_github_eriark_abyssme_{cores.JNI_PACKAGE.get(core, core)}_{cls}_{m}'
           for m in methods.split()]
     ])
 
@@ -125,8 +125,17 @@ class PortablePackaging(unittest.TestCase):
     def test_inventory_matches_java_methods(self):
         for core, (cls, expected) in cores.JNI.items():
             folder = cores.ROOT / 'engines' / core / 'host'
-            path, = folder.rglob(cls + '.java')
+            if core in cores.PHONES:
+                source = 'mobile' if core == 'nokia' else 'motorola-portable'
+                folder = cores.ROOT / 'engines/gp2x' / source / 'java'
+            path, = folder.rglob('NokiaPlayer.java' if core == 'nokia' else cls + '.java')
             actual = set(re.findall(r'\bnative\s+\w+(?:\[\])*\s+(\w+)\(', path.read_text()))
+            if core in cores.PHONES:
+                # Shared native frontend hooks that these phones do not call from Java.
+                shared = (cores.ROOT / 'engines/handheld/native/frontend.h').read_text()
+                for method in (['button', 'speed', 'pause'] if core == 'nokia' else ['button', 'speed']):
+                    self.assertIn('JNI_METHOD(' + method + ')', shared)
+                    actual.add(method)
             if core == 'mre':
                 # The legacy MIDI bank is not used in portable mode.
                 actual.remove('assets')
@@ -327,10 +336,13 @@ class PortablePackaging(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         cores.check_source(core, bad)
 
-    def gamepark_resources(self):
+    def gamepark_resources(self, phones=()):
+        models = list(cores.GAMEPARK_ART)
+        for phone in phones:
+            models.extend(cores.PHONES[phone])
         art = cores.ROOT / 'design-concepts/platform-stickers'
         return {f'res/drawable-nodpi-v4/sticker_{model}.webp': (art / f'{model}.webp').read_bytes()
-                for model in ('gp2x', 'wiz', 'caanoo')}
+                for model in models}
 
     def test_gamepark_isolation(self):
         files = cores.staged(['gp2x'], 'test-readelf')
@@ -350,6 +362,45 @@ class PortablePackaging(unittest.TestCase):
         self.assertEqual(':gp2x', activity.get(android + 'process'))
         self.assertEqual('false', activity.get(android + 'exported'))
         self.assertTrue(activity.get(android + 'name').endswith('.Gp2xActivity'))
+
+    def test_debian_mime_filter_does_not_register_sailfish(self):
+        manifest = cores.ROOT / 'engines/gp2x/bridge/src/nokia/AndroidManifest.xml'
+        android = '{http://schemas.android.com/apk/res/android}'
+        activity, = ElementTree.parse(manifest).findall('application/activity')
+        self.assertEqual(activity.get(android + 'name'), 'ru.playsoftware.j2meloader.MainActivity')
+        filters = activity.findall('intent-filter/data')
+        self.assertEqual({data.get(android + 'mimeType') for data in filters} - {None},
+                         {'application/vnd.debian.binary-package', 'application/x-debian-package'})
+
+    def test_nokia_header_pins_match_the_kit(self):
+        directory = cores.ROOT / 'engines/gp2x/mobile'
+        lines = (directory / 'stb.sha256').read_text().splitlines()
+        expected = {k: v for k, v in cores.gamepark.FILES.items() if k.startswith('stb/')}
+        self.assertEqual(len(lines), len(expected))
+        self.assertEqual({'stb/' + name: value for value, name in map(str.split, lines)}, expected)
+
+    def test_phones_share_only_the_reviewed_gamepark_inputs(self):
+        source = {'portable/gp2x/' + name: name.encode() for name in cores.gamepark.FILES}
+        with patch.object(cores.gamepark, 'FILES', {k: digest(k.encode()) for k in cores.gamepark.FILES}):
+            for selected in [('nokia',), ('moto',), ('gp2x', *cores.PHONES)]:
+                self.assertEqual(cores.sources(selected, archive=source), source)
+                for extra in ('portable/nokia/phones.img', 'portable/gp2x/lib/libSDL.so'):
+                    with self.assertRaises(ValueError):
+                        cores.sources(selected, archive={**source, extra: b'private'})
+
+    def test_independent_phone_artwork_and_no_player_content(self):
+        for phones in [('nokia',), ('moto',), tuple(cores.PHONES)]:
+            files = cores.staged(['gp2x', *phones], 'test-readelf')
+            package = {**files, **self.gamepark_resources(phones)}
+            self.merged(package)
+            cores.check_apk(self.app, files, False)
+            for name in (*self.gamepark_resources(cores.PHONES), 'assets/gph.legacy', 'assets/payload.zip',
+                         'assets/slot.motostate', 'assets/game.mot', 'assets/moto.files',
+                         'assets/motoezx.img', 'assets/phone-kernel', 'assets/maemo/loader', 'assets/demo.MPKG',
+                         'assets/guest.deb', 'assets/handset.pep', 'assets/game.MGX', 'assets/gp2x/phones.img'):
+                self.merged({**package, name: b'unknown'})
+                with self.subTest(phones=phones, name=name), self.assertRaisesRegex(ValueError, 'GamePark'):
+                    cores.check_apk(self.app, files, False)
 
     def exen_resources(self):
         return {'res/drawable-nodpi-v4/sticker_exen.webp':
@@ -377,7 +428,7 @@ class PortablePackaging(unittest.TestCase):
         for profile in ('main', 'portable'):
             credit = (cores.ROOT / 'engines/gameking/bridge/src' / profile / art).read_bytes()
             self.merged({**files, art: credit, **self.handheld_resources(), **self.samd_resources(),
-                         **self.exen_resources(), **self.gamepark_resources()})
+                         **self.exen_resources(), **self.gamepark_resources(cores.PHONES)})
             cores.check_apk(self.app, files, True)
             if profile == 'main':
                 with self.assertRaisesRegex(ValueError, 'gameking-art'):
