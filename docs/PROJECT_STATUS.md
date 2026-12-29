@@ -16,6 +16,15 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Game.com audio after a checkpoint (2026-12-29)
+
+New standalone checkpoints preserve the mixer phase, filters and active
+clip. Restoring the generated two-cartridge scene matched uninterrupted PCM
+in all eight blocks on Linux. Older slots still load at the same size and
+retain their previous audio restart behavior. The [comparison](checks/2026-12-29-gamecom-restore.md)
+includes SRAM and 12 checks against the earlier library. No retail cartridge,
+Android package, device session or release was involved.
+
 ## Portable V.Smile Pocket selection (2026-12-29)
 
 The GameKing debug selector now includes V.Smile Pocket, bringing the

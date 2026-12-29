@@ -4,19 +4,31 @@
 #include "audio.h"
 #include <algorithm>
 #include <cerrno>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <limits>
 #include <memory>
+#include <new>
 #include <string>
 #include <unistd.h>
 #include <zlib.h>
 
 namespace pocket {
 namespace {
+// The pinned SM8521 feeds the clip callback from a ROM bank. Keep its
+// original source even if the guest subsequently switches cartridges.
+struct Clip {
+    uint16_t offset, blocks, position;
+    uint8_t bank, slot;
+};
+
 struct Console {
     SM8521 cpu;
     GameComAudio audio;
+    Clip clip{};
+    bool saveAudio = true;
     int pen = -1;
     std::string battery;
     uint8_t persisted[sizeof(cpu.nvram)];
@@ -61,6 +73,17 @@ bool cartridge(SM8521 &cpu, int slot, const char *path, GameComMedia &id) {
     return true;
 }
 
+void startClip(void *userdata, const uint8_t *data, size_t length, uint8_t bank) {
+    const auto &cpu = active->cpu;
+    const auto *args = cpu.m_register_ram + 0x38;
+    const unsigned address = (args[2] << 8) | args[3];
+    const unsigned select = cpu.m_p_ram[SM8521_P3] & 0xc0;
+    const unsigned slot = select == 0x40 ? 1 : select == 0x80 ? 2 : cpu.latched_cart_slot;
+    active->clip = {uint16_t(address - 0x6000), uint16_t(length / 32), 0, bank,
+                    uint8_t(bank < 0x20 ? 0 : slot)};
+    gamecom_audio_on_bios_clip(userdata, data, length, bank);
+}
+
 void resetAudio(Console &system) {
     auto &cpu = system.cpu;
     gamecom_audio_init(&system.audio);
@@ -68,15 +91,147 @@ void resetAudio(Console &system) {
     cpu.on_dac_sample = gamecom_audio_on_dac_sample;
     cpu.on_sound_reg_write = gamecom_audio_on_reg_write;
     cpu.on_audio_frame_end = gamecom_audio_end_frame;
-    cpu.on_bios_audio_clip = gamecom_audio_on_bios_clip;
+    cpu.on_bios_audio_clip = startClip;
+    system.clip = {};
     // A restored machine may already have run for hours. Do not replay
     // those cycles into the newly initialized sound pipeline.
     system.audio.last_tone_cycle = cpu.cycles;
     gamecom_audio_on_reg_write(&system.audio, &cpu.m_sound, cpu.cycles);
 }
 
+// CSP2 leaves header bytes 105..127 zero and has a separate 8 KiB page
+// for non-vsync LCD capture. This adapter always runs with vsync enabled.
+// An old core ignores the inactive page and clears the tag on its next
+// save, so stale audio cannot be mistaken for a newly recorded phase.
+constexpr size_t tagOffset = 105;
+constexpr size_t stateBytes = 66184;
+constexpr size_t audioOffset = stateBytes - sizeof(SM8521::display_buffer)
+                               - sizeof(SM8521::committed_vram_page);
+constexpr char audioTag[] = "GCA1";
+struct AudioState {
+    double phase;
+    float toneX, toneY, dacX, dacY;
+    float delay[4][2];
+    uint16_t div[3], lfsr;
+    uint8_t index[2];
+    int8_t sample[3];
+    uint8_t flags;
+    Clip clip;
+    uint16_t reserved;
+};
+// Same little-endian hosts as the outer pocket header. No C bool, size_t,
+// pointers, filter coefficients, output queue or clip samples on disk.
+static_assert(std::numeric_limits<float>::is_iec559 && std::numeric_limits<double>::is_iec559);
+static_assert(sizeof(AudioState) == 80 && offsetof(AudioState, clip) == 70);
+static_assert(sizeof(AudioState) <= sizeof(SM8521::committed_vram_page));
+
+AudioState capture(const Console &system) {
+    const auto &a = system.audio;
+    AudioState s{};
+    s.phase = a.tone_cycle_accum;
+    s.toneX = a.tone_dc_prev_x;
+    s.toneY = a.tone_dc_prev_y;
+    s.dacX = a.dac_dc_prev_x;
+    s.dacY = a.dac_dc_prev_y;
+    const BiquadFilter *filters[] = {&a.hpf_310, &a.bpf_1350, &a.peak_1220, &a.lpf_3450};
+    for (unsigned i = 0; i < 4; ++i) {
+        s.delay[i][0] = filters[i]->z1;
+        s.delay[i][1] = filters[i]->z2;
+    }
+    s.div[0] = a.sg0_div;
+    s.div[1] = a.sg1_div;
+    s.div[2] = a.sg2_div;
+    s.lfsr = a.sg2_lfsr;
+    s.index[0] = a.sg0_index;
+    s.index[1] = a.sg1_index;
+    s.sample[0] = a.sg0_sample;
+    s.sample[1] = a.sg1_sample;
+    s.sample[2] = a.sg2_sample;
+    s.flags = a.sg0_run | (a.sg1_run << 1) | (a.sg2_run << 2) | (a.dac_active << 3);
+    if (a.clip_read_pos != a.clip_write_pos) {
+        s.clip = system.clip;
+        s.clip.position = a.clip_read_pos;
+    }
+    return s;
+}
+
+bool validAudio(const AudioState &s) {
+    constexpr double period = double(SM8521_CPU_CLOCK_HZ) / GAMECOM_AUDIO_SAMPLE_RATE;
+    if (!(s.phase >= 0 && s.phase < period) || s.flags > 15 || s.reserved ||
+        !s.lfsr || s.lfsr > 0x7fff || s.index[0] >= 32 || s.index[1] >= 32) return false;
+    for (auto div : s.div) if (div > 4095) return false;
+    for (auto v : s.sample) if (v < -8 || v > 7) return false;
+    if (!(std::abs(s.toneX) <= 1 && std::abs(s.toneY) <= 3 &&
+          std::abs(s.dacX) <= 1 && std::abs(s.dacY) <= 3)) return false;
+    for (const auto &filter : s.delay)
+        for (float v : filter) if (!(std::abs(v) <= 128)) return false;
+    const auto &c = s.clip;
+    if (!c.blocks) return !c.bank && !c.slot && !c.offset && !c.position;
+    if (c.blocks > 2048 || c.offset >= 8192 || c.position >= GAMECOM_CLIP_RING_SIZE) return false;
+    if (c.bank < 0x20) return c.slot == 0;
+    return (c.slot == 1 && active->cpu.has_cart1) || (c.slot == 2 && active->cpu.has_cart2);
+}
+
+// The pinned clip callback replaces the queue and always starts at zero.
+// Rebuild it from the media already matched by the outer header. Validate
+// the cursor on a temporary mixer before changing the running machine.
+bool rebuildClip(const SM8521 &cpu, const Clip &c, GameComAudio &a) {
+    const uint8_t *source = c.slot == 0 ? cpu.external_rom :
+                            c.slot == 1 ? cpu.cart1_rom : cpu.cart2_rom;
+    const size_t size = c.slot ? sizeof(cpu.cart1_rom) : sizeof(cpu.external_rom);
+    const size_t start = (size_t(c.bank) << 13) + c.offset;
+    const size_t length = size_t(c.blocks) * 32;
+    std::unique_ptr<uint8_t[]> wrapped;
+    if (start + length > size) {
+        wrapped.reset(new (std::nothrow) uint8_t[length]);
+        if (!wrapped) return false;
+        std::memcpy(wrapped.get(), source + start, size - start);
+        std::memcpy(wrapped.get() + (size - start), source, length - (size - start));
+    }
+    gamecom_audio_on_bios_clip(&a, wrapped ? wrapped.get() : source + start, length, c.bank);
+    if (c.position >= a.clip_write_pos) return false;
+    a.clip_read_pos = c.position;
+    return true;
+}
+
+void resumeAudio(Console &system, const AudioState &s) {
+    auto &a = system.audio;
+    // The frame-end callback advances the mixer to exactly cpu.cycles.
+    // resetAudio already restored the register snapshot and cycle anchor.
+    a.tone_cycle_accum = s.phase;
+    a.tone_dc_prev_x = s.toneX;
+    a.tone_dc_prev_y = s.toneY;
+    a.dac_dc_prev_x = s.dacX;
+    a.dac_dc_prev_y = s.dacY;
+    BiquadFilter *filters[] = {&a.hpf_310, &a.bpf_1350, &a.peak_1220, &a.lpf_3450};
+    for (unsigned i = 0; i < 4; ++i) {
+        filters[i]->z1 = s.delay[i][0];
+        filters[i]->z2 = s.delay[i][1];
+    }
+    a.sg0_div = s.div[0];
+    a.sg1_div = s.div[1];
+    a.sg2_div = s.div[2];
+    a.sg2_lfsr = s.lfsr;
+    a.sg0_index = s.index[0];
+    a.sg1_index = s.index[1];
+    a.sg0_sample = s.sample[0];
+    a.sg1_sample = s.sample[1];
+    a.sg2_sample = s.sample[2];
+    a.sg0_run = s.flags & 1;
+    a.sg1_run = s.flags & 2;
+    a.sg2_run = s.flags & 4;
+    if (s.flags & 8)
+        gamecom_audio_on_dac_sample(&a, system.cpu.m_sound.sgda, system.cpu.cycles);
+    system.clip = s.clip;
+}
+
 void save(uint8_t *out) {
-    sm8521_serialize(&active->cpu, out, sm8521_serialize_size());
+    sm8521_serialize(&active->cpu, out, stateBytes);
+    if (active->saveAudio && active->cpu.vsync_enabled && !active->cpu.committed_vram_valid) {
+        const auto sound = capture(*active);
+        std::memcpy(out + tagOffset, audioTag, 4);
+        std::memcpy(out + audioOffset, &sound, sizeof(sound));
+    }
 }
 uint32_t le32(const uint8_t *p) {
     return p[0] | (p[1] << 8) | (p[2] << 16) | (uint32_t(p[3]) << 24);
@@ -92,8 +247,33 @@ bool restore(const uint8_t *in) {
         auto divisor = le32(in+offset+3);
         if (!divisor || divisor > 65536 || le32(in+offset+7) >= divisor) return false;
     }
-    if (!sm8521_unserialize(&active->cpu, in, sm8521_serialize_size())) return false;
+    const bool hasAudio = le32(in + tagOffset) != 0;
+    AudioState sound{};
+    std::unique_ptr<GameComAudio> pending;
+    if (hasAudio) {
+        if (!active->cpu.vsync_enabled || in[27] || std::memcmp(in + tagOffset, audioTag, 4))
+            return false;
+        std::memcpy(&sound, in + audioOffset, sizeof(sound));
+        if (!validAudio(sound)) return false;
+        if (sound.clip.blocks) {
+            pending.reset(new (std::nothrow) GameComAudio{});
+            if (!pending || !rebuildClip(active->cpu, sound.clip, *pending)) return false;
+        }
+    }
+    if (!sm8521_unserialize(&active->cpu, in, stateBytes)) return false;
     resetAudio(*active);
+    // Keep a legacy snapshot byte-identical until the guest runs again.
+    active->saveAudio = hasAudio;
+    if (hasAudio) {
+        std::memset(active->cpu.committed_vram_page, 0, sizeof(sound));
+        resumeAudio(*active, sound);
+        if (pending) {
+            auto &a = active->audio;
+            std::copy_n(pending->clip_ring, pending->clip_write_pos, a.clip_ring);
+            a.clip_read_pos = pending->clip_read_pos;
+            a.clip_write_pos = pending->clip_write_pos;
+        }
+    }
     return true;
 }
 
@@ -126,6 +306,7 @@ void frame(unsigned held, uint32_t *pixels, int16_t *stereo) {
                       cell < 0 ? 0 : (cell >> 4) * 16);
     machine.audio.out_frames = 0;
     sm8521_run_cycles(&cpu, SM8521_CPU_CLOCK_HZ / 60);
+    machine.saveAudio = true;
     constexpr uint32_t palette[] = {0xdfff8f, 0x8fcf8f, 0x6f8f4f, 0x0f4f2f};
     for (unsigned i = 0; i < sizeof(cpu.display_buffer); ++i)
         pixels[i] = palette[cpu.display_buffer[i] & 3];
@@ -135,7 +316,7 @@ void frame(unsigned held, uint32_t *pixels, int16_t *stereo) {
 
 Board gamecom(const char *biosDir, const char *first, const char *second,
               const char *saves, GameComMedia &id) {
-    if (active || *biosDir != '/') return {};
+    if (active || *biosDir != '/' || sm8521_serialize_size() != stateBytes) return {};
     try {
         auto machine = std::make_unique<Console>();
         auto &cpu = machine->cpu;
@@ -157,7 +338,7 @@ Board gamecom(const char *biosDir, const char *first, const char *second,
             std::memcpy(machine->persisted, cpu.nvram, sizeof(cpu.nvram));
         }
         active = std::move(machine);
-        return {SM8521_SCREEN_WIDTH, SM8521_SCREEN_HEIGHT, frame, sm8521_serialize_size(), save, restore};
+        return {SM8521_SCREEN_WIDTH, SM8521_SCREEN_HEIGHT, frame, stateBytes, save, restore};
     } catch (...) { return {}; }
 }
 

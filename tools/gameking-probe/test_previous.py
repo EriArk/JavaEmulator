@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 import fixtures
 import test_gamecom as gamecom
+from test_gamecom_restore import cpu_state
 from test import CARTRIDGES, SHARP, Core, write_command
 
 
@@ -58,7 +59,7 @@ def compare(previous, candidate, folder):
     saved = battery.read_bytes()
     assert new.start(path, folder) and new.load(state) and new.save() == state
     new.run(1 << 8)
-    assert (bytes(new.frame), bytes(new.pcm), new.save()) == expected
+    assert (bytes(new.frame), bytes(new.pcm), cpu_state(new.save())) == expected
     new.close()
     assert battery.read_bytes() == saved and len(saved) == 8192
     print('PASS gamecom', len(state), 'bytes and 8 KiB SRAM')

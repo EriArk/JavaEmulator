@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-29 — Game.com audio after a checkpoint
+
+- Preserved the Game.com mixer's playback position across new checkpoints,
+  including cartridge switches. [Linux regression checks](docs/checks/2026-12-29-gamecom-restore.md)
+  cover generated programs and old state compatibility. Local candidate only.
+
 ## 2026-12-29 — Portable V.Smile Pocket selection
 
 - Added an optional standalone V.Smile Pocket board with separate cartridge
