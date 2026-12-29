@@ -26,6 +26,8 @@ import java.util.function.LongSupplier;
 /** Samples a producer's monotonic presentation count; generated frames are excluded. */
 public final class FpsCounter extends TextView implements Runnable {
     private final LongSupplier frames;
+    private boolean enabled;
+    private String value = "…";
     private String suffix = " FPS";
     private String movieRate;
     private long previousFrames, previousTime;
@@ -63,15 +65,25 @@ public final class FpsCounter extends TextView implements Runnable {
     }
 
     public void active(boolean enabled, boolean interpolation) {
-        suffix = interpolation ? " " + getResources().getString(ru.playsoftware.j2meloader.R.string.game_source_fps) : " FPS";
-        if (enabled == (getVisibility() == VISIBLE)) return;
-        setVisibility(enabled ? VISIBLE : GONE);
+        this.enabled = enabled;
+        String next = interpolation ? " " + getResources().getString(ru.playsoftware.j2meloader.R.string.game_source_fps) : " FPS";
+        boolean changed = !suffix.equals(next);
+        suffix = next;
+        updateVisibility(hasWindowFocus());
+        if (changed && getVisibility() == VISIBLE) setText(value + unit());
+    }
+
+    private void updateVisibility(boolean focused) {
+        boolean show = enabled && focused && isAttachedToWindow();
+        if (show == (getVisibility() == VISIBLE)) return;
+        setVisibility(show ? VISIBLE : GONE);
         removeCallbacks(this);
-        if (enabled && isAttachedToWindow()) begin();
+        if (show) begin();
     }
 
     public void setMovieRate(String rate) {
         movieRate = rate;
+        if (getVisibility() == VISIBLE) setText(value + unit());
     }
 
     private String unit() {
@@ -81,16 +93,18 @@ public final class FpsCounter extends TextView implements Runnable {
     private void begin() {
         previousFrames = frames.getAsLong();
         previousTime = SystemClock.elapsedRealtime();
-        setText("…" + unit());
+        value = "…";
+        setText(value + unit());
         postDelayed(this, 1000);
     }
 
     @Override public void run() {
+        if (!isAttachedToWindow() || getVisibility() != VISIBLE) return;
         long now = SystemClock.elapsedRealtime(), count = frames.getAsLong();
         long delta = count - previousFrames;
-        if (delta >= 0 && now > previousTime)
-            setText(Math.round(delta * 1000.0 / (now - previousTime)) + unit());
-        else setText("…" + unit());
+        value = delta >= 0 && now > previousTime
+                ? Long.toString(Math.round(delta * 1000.0 / (now - previousTime))) : "…";
+        setText(value + unit());
         previousTime = now;
         previousFrames = count;
         postDelayed(this, 1000);
@@ -98,11 +112,16 @@ public final class FpsCounter extends TextView implements Runnable {
 
     @Override protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (getVisibility() == VISIBLE) begin();
+        updateVisibility(hasWindowFocus());
+    }
+
+    @Override public void onWindowFocusChanged(boolean focused) {
+        super.onWindowFocusChanged(focused);
+        updateVisibility(focused);
     }
 
     @Override protected void onDetachedFromWindow() {
-        removeCallbacks(this);
+        updateVisibility(false);
         super.onDetachedFromWindow();
     }
 }

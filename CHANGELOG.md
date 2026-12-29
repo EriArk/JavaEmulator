@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Shared pause, input, audio and FPS handling
+
+[Shared handheld controls](docs/checks/2026-12-30-handheld-lifecycle.md) release held keys on rotation and avoid duplicate pauses. Undo updates the FPS label immediately. Native sessions can keep delivering frames and save replies after an audio output error. Local JVM tests only.
+
 ## 2026-12-30 — GamePark in-game saves and backup protection
 
 The standalone [GamePark host](docs/checks/2026-12-30-gamepark-saves.md) can import game files from compatible legacy cards. Backup restore preserves newer local progress and rejects inconsistent save sets. Keep the original virtual card for QEMU checkpoints. Local tests used generated data only.

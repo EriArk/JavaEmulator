@@ -5,6 +5,7 @@ import javax.microedition.lcdui.overlay.FpsCounter;
 import android.app.Activity;
 import android.content.Context;
 import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.util.SparseIntArray;
 import android.view.*;
@@ -21,7 +22,8 @@ import ru.playsoftware.j2meloader.util.AppearanceContext;
 public abstract class HandheldActivity extends Activity {
     private FpsCounter fpsHud;
     private static HandheldActivity activeSession;
-    private boolean started, resumed, failed;
+    private boolean started, resumed, failed, restarting;
+    private Boolean corePaused;
     private ProfileModel profile;
     private FrameLayout root;
     private HandheldScreen screen;
@@ -98,10 +100,16 @@ public abstract class HandheldActivity extends Activity {
             getIntent().removeExtra("settings_trial");
             SettingsTrial.claim(profile);
         }
+        // Native runners can report readiness after another launch in this process.
+        activeSession = this;
     }
     protected void sessionStarted(String title) {
+        if (screen != null) return;
+        if (activeSession != this || failed || restarting || isFinishing() || isDestroyed()) {
+            stopCore();
+            return;
+        }
         started = true;
-        activeSession = this;
         setTitle(title);
         setup();
     }
@@ -181,12 +189,14 @@ public abstract class HandheldActivity extends Activity {
             screen.gpu.active(enhanced && resumed);
             screen.gpu.setVisibility(enhanced ? View.VISIBLE : View.GONE);
         }
-        chrome.update(menu == null, false, false);
+        // The in-game preview bar can undo a change without opening another window.
+        updateFps();
+        chrome.update(!screen.paused, false, false);
         screen.invalidate();
     }
 
     void openMenu() {
-        if (!started || failed || menu != null || isFinishing()) return;
+        if (!started || failed || restarting || menu != null || isFinishing()) return;
         menu = new GameMenuDialog(this, getTitle().toString());
         menu.useEdgePanel();
         menu.setOnDismissListener(d -> {
@@ -272,17 +282,24 @@ public abstract class HandheldActivity extends Activity {
         if (fast != null) fast.stop();
     }
     private final ru.playsoftware.j2meloader.util.RecentSession recentSession = new ru.playsoftware.j2meloader.util.RecentSession();
+    private void updateFps() {
+        fpsHud.active(profile.showFps && !screen.paused, profile.frameInterpolation);
+    }
     private void syncPause() {
-        if (!started || screen == null) return;
-        boolean paused = failed || !resumed || !hasWindowFocus() || menu != null || isFinishing();
-        if (paused) {
-            releaseKeys();
-            if (fast != null && (!resumed || failed || isFinishing())) fast.cancel();
+        if (!started || screen == null || fpsHud == null) return;
+        boolean leaving = activeSession != this || failed || restarting || !resumed || isFinishing();
+        boolean paused = leaving || !hasWindowFocus() || menu != null;
+        if (leaving) fast.cancel();
+        // Some runners checkpoint on every pause command. Send the initial state
+        // even for an already paused screen, then only actual transitions.
+        if (corePaused == null || corePaused != paused) {
+            corePaused = paused;
+            if (paused) releaseKeys();
+            screen.paused = paused;
+            pauseCore(paused);
+            recentSession.active(this, profile.dir == null ? null : profile.dir.getName(), !paused, screen::recentFrame);
         }
-        recentSession.active(this, profile.dir == null ? null : profile.dir.getName(), !paused, screen::recentFrame);
-        pauseCore(paused);
-        screen.paused = paused;
-        fpsHud.active(profile.showFps && !paused, profile.frameInterpolation);
+        updateFps();
         if (preview != null) { if (paused) preview.suspend(); else preview.resume(); }
         if (chrome != null) chrome.update(!paused, false, false);
         screen.invalidate();
@@ -290,6 +307,13 @@ public abstract class HandheldActivity extends Activity {
     @Override public void onWindowFocusChanged(boolean focus) {
         super.onWindowFocusChanged(focus);
         syncPause();
+    }
+    @Override public void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        if (started && screen != null) {
+            releaseKeys();
+            screen.requestLayout();
+        }
     }
     @Override public void onResume() {
         super.onResume();
@@ -304,18 +328,26 @@ public abstract class HandheldActivity extends Activity {
         if (screen != null && screen.gpu != null) screen.gpu.active(false);
         super.onPause();
     }
+    @Override public void finish() {
+        super.finish();
+        if (isFinishing()) syncPause();
+    }
+    @Override public void recreate() {
+        // A queued dialog dismissal can arrive before the old activity pauses.
+        restarting = true;
+        syncPause();
+        super.recreate();
+    }
     private void closeSession() {
         if (activeSession != this) return;
         activeSession = null;
-        if (fast != null) fast.cancel();
-        if (fpsHud != null) fpsHud.active(false);
-        if (screen != null) screen.paused = true;
-        releaseKeys();
+        if (!started) return;
+        syncPause();
         if (menu != null) { menu.setOnDismissListener(null); menu.dismiss(); }
         if (preview != null) preview.stop();
         if (devices != null) devices.close();
-        if (started) stopCore();
         started = false;
+        stopCore();
     }
     @Override public void onDestroy() {
         closeSession();
@@ -325,11 +357,13 @@ public abstract class HandheldActivity extends Activity {
         if (screen == null || screen.paused) return super.dispatchKeyEvent(event);
         int key = event.getKeyCode();
         if (key == KeyEvent.KEYCODE_BACK || key == KeyEvent.KEYCODE_MENU) {
-            if (event.getAction() == KeyEvent.ACTION_UP) openMenu();
+            if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) openMenu();
             return true;
         }
         if (physical.hasTouchButton(key) || mappings.get(key, 0) != 0 || key == fast.binding()) {
-            physical.key(event.getDeviceId(), key, event.getAction() == KeyEvent.ACTION_DOWN, event.getRepeatCount() > 0);
+            boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
+            if (down || event.getAction() == KeyEvent.ACTION_UP)
+                physical.key(event.getDeviceId(), key, down, down && event.getRepeatCount() > 0);
             return true;
         }
         return super.dispatchKeyEvent(event);
