@@ -83,6 +83,21 @@ Keep the catalogue pointed at the live downloads during candidate testing. When 
 
 ## Publish
 
+Before tagging, compare the requested public selection with the generated
+release flags and verified APK contents. Report missing targets and the
+remaining checks before proceeding. The [source matrix](../tools/portable_matrix.py)
+counts candidates. The [joint Android preview](REMOTE_BUILDS.md#joint-arm64-integration-preview)
+is a separate debug package. Neither establishes public availability.
+
+Record each delivery separately, including skipped channels. For an approved
+private tester update, follow the [RC 10](checks/2026-12-19-rc10.md) and
+[RC 11](checks/2026-12-20-rc11.md) distribution records. Verify the existing
+tester package ID, signer and in-place upgrade first. Preserve the private
+Nextcloud APK and feed file IDs. Compare the original download with the
+tested APK before updating the signed tester feed. Verify its revision and
+the update check from the previous tester. Keep private links and update
+material out of the public release and the website.
+
 For combined builds, use `-PsymbianRelease=true` for every build, inventory
 and APK verification command. Prepare `tools/prepare-release-sources.ps1 -Symbian`
 and `tools/prepare-symbian-sources.py`; include both dependency bundles with the

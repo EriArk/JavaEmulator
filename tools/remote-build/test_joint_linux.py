@@ -9,6 +9,7 @@ from zipfile import ZipFile
 import os
 from pathlib import Path
 import shutil
+import socket
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -51,6 +52,7 @@ class Transport(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
         os.environ.pop('ABYSSME_BUILD_ROOT', None)
+        os.environ.pop('ABYSSME_BUILD_CONTROL', None)
 
     def test_fresh_checkout_uses_only_reviewed_git_objects(self):
         src, dst = self.work / 'source', self.work / 'server'
@@ -117,6 +119,43 @@ class Transport(unittest.TestCase):
                        'ForwardX11=no', 'ClearAllForwardings=yes']:
             self.assertIn('-o' + option, command[:-2])
         self.assertEqual(command[-2], 'fixture')
+        self.assertNotIn('-S', command)
+
+    def test_operator_session_is_bound_to_one_alias_and_cannot_reconnect(self):
+        with TemporaryDirectory(dir='/tmp') as private, socket.socket(socket.AF_UNIX) as master:
+            path = Path(private) / 'builder.ctl'
+            master.bind(str(path))
+            os.environ['ABYSSME_BUILD_CONTROL'] = f'fixture={path}'
+            command = client.ssh_command('fixture', 'true')
+            self.assertEqual(command[command.index('-S') + 1], str(path))
+            self.assertIn('-oProxyCommand=false', command)
+            self.assertIn('-oControlMaster=no', command)
+            self.assertNotIn(str(path), command[-1])
+            with self.assertRaises(ValueError):
+                client.ssh_command('another', 'true')
+            Path(private).chmod(0o755)
+            with self.assertRaises(ValueError):
+                client.ssh_command('fixture', 'true')
+            Path(private).chmod(0o700)
+            path.unlink()
+            with self.assertRaises(ValueError):
+                client.ssh_command('fixture', 'true')
+            path.touch()
+            with self.assertRaises(ValueError):
+                client.ssh_command('fixture', 'true')
+
+    def test_closed_control_stops_before_preparing_inputs(self):
+        args = ['joint_linux.py', '--host', 'fixture', '--base', 'a' * 40, '--revision', 'b' * 40,
+                '--pair', 'unused', '--kit', 'unused', '--pins', *(['c' * 64] * 3)]
+        with patch.dict(os.environ, ABYSSME_BUILD_CONTROL=f'fixture={self.work}/missing',
+                        ABYSSME_WORK_DIR=str(Path.cwd())), patch.object(sys, 'argv', args), \
+                patch.object(client, 'build') as build, patch.object(os, 'nice'), \
+                patch.object(subprocess, 'run') as invoke, patch.object(sys, 'stderr', StringIO()) as err:
+            with self.assertRaises(SystemExit):
+                client.main()
+            self.assertIn('control socket', err.getvalue())
+            build.assert_not_called()
+            invoke.assert_not_called()
 
     def test_service_host_private_paths_and_cpu_budget(self):
         driver = Path(__file__).with_name('run.sh').read_text()

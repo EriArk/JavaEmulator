@@ -16,6 +16,18 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## ARM64 integration after RC 12 (#161, 2026-12-30)
+
+**Local preparation.** The [selection](../tools/portable_matrix.py) still
+adds 30 IDs to the published 59. Siemens uses its own build. The three
+[reviewed archives](checks/2026-12-30-joint-stage.md#reviewed-input-set)
+matched their pins. The Linux builder client can reuse an owner-opened
+[SSH connection](REMOTE_BUILDS.md#committed-preview-from-linux).
+The 89-platform target still needs a real build, distribution review and
+device checks. No new private tester or feed was delivered. The last
+[recorded tester distribution](checks/2026-12-20-rc11.md) was RC 11
+(90 platforms, feed 21). Its current Nextcloud contents were not rechecked.
+
 ## ARM64 RC 12 published (2026-12-30)
 
 [Download RC 12 for ARM64](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.12) (build 355).

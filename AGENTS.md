@@ -15,6 +15,17 @@ and local experiments distinct. Check dates and live release state before
 calling something latest. State which facts were not rechecked. Never convert
 emulator/automated evidence into physical-device or complete-game acceptance.
 
+For a release, read `docs/RELEASING.md`, `docs/REMOTE_BUILDS.md` and the last
+distribution reports for **each** channel. See the RC 10 Nextcloud checks
+in `docs/checks/2026-12-19-rc10.md`, RC 11 tester in
+`docs/checks/2026-12-20-rc11.md` and ARM64 RC 12 in
+`docs/checks/2026-12-30-rc12-signed.md`. Compare the requested platform
+count with the actual build flags and APK before publication. Report any
+shortfall first. Track public ARM64, ARMv7, private tester, signed update
+feeds and website separately. A joint debug APK is never a tester update.
+The tester uses the existing private Nextcloud file and feed IDs. Verify
+the download before updating the signed feed. Keep private links out of Git.
+
 Use descriptive commit subjects and, for substantial changes, a body explaining
 user-visible changes, important limits and checks performed. Do not rewrite
 published history merely to expand old commit messages.

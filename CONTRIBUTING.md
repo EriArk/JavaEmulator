@@ -60,7 +60,8 @@ supported. Publication also requires the source/notice and artifact checks.
 
 Maintainer APK builds use the isolated Linux builder by default through the manual
 [remote build workflow](docs/REMOTE_BUILDS.md). Heavy SDK, Gradle and native
-compilation caches stay on the server; release signing remains local. This does
+compilation caches stay on the server. Maintainers follow the
+[isolated signing workflow](docs/REMOTE_BUILDS.md#signing-boundary). This does
 not enable GitHub Actions or replace emulator/device checks.
 
 ```shell

@@ -53,11 +53,28 @@ def make_delta(repo, base, revision, dest):
     return digest(dest)
 
 
-def ssh_command(host, script, *args):
+def ssh_options(host):
     require(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]*', host), 'Expected a configured SSH alias')
-    return ['ssh', '-T', '-oBatchMode=yes', '-oStrictHostKeyChecking=yes',
-            '-oForwardAgent=no', '-oForwardX11=no', '-oClearAllForwardings=yes',
-            '-oConnectTimeout=15', '-oServerAliveInterval=30', host,
+    options = ['ssh', '-T', '-oBatchMode=yes', '-oStrictHostKeyChecking=yes',
+               '-oForwardAgent=no', '-oForwardX11=no', '-oClearAllForwardings=yes',
+               '-oConnectTimeout=15', '-oServerAliveInterval=30']
+    control = os.environ.get('ABYSSME_BUILD_CONTROL')
+    if control is not None:
+        alias, _, path = control.partition('=')
+        require(alias == host and re.fullmatch(r'/[a-zA-Z0-9_./-]+', path),
+                'Expected ABYSSME_BUILD_CONTROL=host=/absolute/socket for this builder')
+        socket = Path(path)
+        require(socket.resolve() == socket and socket.parent.stat().st_uid == os.getuid()
+                and socket.parent.stat().st_mode & 0o077 == 0
+                and socket.is_socket() and socket.stat().st_uid == os.getuid(),
+                'Expected your open SSH control socket in a private directory')
+        # OpenSSH otherwise tries a fresh connection if the master closes between transfers.
+        options.extend(['-S', path, '-oControlMaster=no', '-oProxyCommand=false'])
+    return options
+
+
+def ssh_command(host, script, *args):
+    return [*ssh_options(host), host,
             shlex.join(['bash', '-ec', script, 'joint', *args])]
 
 
@@ -335,6 +352,9 @@ def main():
         parser.error('a new build requires --base, --revision, --pair, --kit and --pins')
     try:
         os.nice(15)
+        if 'ABYSSME_BUILD_CONTROL' in os.environ:
+            subprocess.run([*ssh_options(args.host), '-O', 'check', args.host],
+                           check=True, stdin=subprocess.DEVNULL, timeout=10)
         evidence = Path(os.environ['ABYSSME_EVIDENCE'])
         artifacts = Path(os.environ['ABYSSME_ARTIFACTS'])
         if args.resume:
@@ -342,7 +362,7 @@ def main():
             download(args.host, json.loads(args.resume.read_bytes()), evidence, artifacts)
         else:
             build(args, Path(os.environ['ABYSSME_REPO']), evidence, artifacts)
-    except (OSError, BadZipFile, ValueError, TypeError, KeyError, IndexError, subprocess.CalledProcessError) as exc:
+    except (OSError, BadZipFile, ValueError, TypeError, KeyError, IndexError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
 
 

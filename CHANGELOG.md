@@ -11,6 +11,14 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Joint ARM64 build preparation
+
+**Local tooling.** The [Linux client](docs/REMOTE_BUILDS.md#committed-preview-from-linux)
+can reuse an operator's dedicated SSH connection across builds and downloads.
+Five focused local checks covered batch mode, socket selection and rejection,
+simulated transfer and download recovery. All three [input hashes](docs/checks/2026-12-30-joint-stage.md#reviewed-input-set)
+matched. No live transfer, new APK or tester update was verified in this step.
+
 ## 2026-12-30 — AbyssME 1.0.0 RC 12 for ARM64
 
 **Released.** [Download build 355](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.12). **Keep RC 11 installed.** The signing key changed. RC 12 installs alongside RC 11 and requires [manual library transfer](docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12). ARMv7 stays on RC 11.

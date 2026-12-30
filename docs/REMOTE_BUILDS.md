@@ -331,6 +331,16 @@ local. Use the authorized builder alias for this workstation. The builder
 must have a trusted host key and working batch SSH. The client disables
 agent, X11 and port forwarding. It never supplies a login secret.
 
+If the operator has already opened a dedicated OpenSSH master for the
+builder, set `ABYSSME_BUILD_CONTROL` for that command to
+`builder-alias=/absolute/path/to/socket`, using the same alias as
+`--host`. Use a private directory owned by the local user. Open the master
+with host verification enabled and all forwarding disabled. The operator
+must verify the destination when opening it. The client checks the master
+before preparing the inputs. A closed socket stops the transfer without a
+new login attempt. The same option works for `--resume` after reconnecting.
+Leave the variable unset for ordinary batch SSH.
+
 On a shared host first check free disk space, memory, builder availability
 and whether the two Android images are already prepared. Image installation
 and Git checkout run outside the compilation container's CPU and RAM limits.
