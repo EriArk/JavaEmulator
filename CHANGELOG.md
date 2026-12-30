@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Switch Game.com audio clips at the requested cycle
+
+Game.com now mixes the elapsed portion of a frame before starting or replacing a clip. [Audio timing and checkpoint results for #93 and #161](docs/checks/2026-12-30-gamecom-compat.md).
+
 ## 2026-12-30 — Save MRE sessions while Peanut keeps its log open
 
 MRE can checkpoint Peanut 2.3.0 with its startup log still open. These slots use v2 and require a matching live stream. Closed-file v1 slots stay compatible. [Host evidence for #58 and #161](docs/checks/2026-12-30-mre-gameplay.md).

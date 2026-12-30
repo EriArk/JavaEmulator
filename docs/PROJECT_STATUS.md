@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Switch Game.com audio clips at the requested cycle (2026-12-30)
+
+The [Game.com clip check](checks/2026-12-30-gamecom-compat.md) covered a mid-frame start and replacement. All 1,600 stereo pairs matched. A 66,212-byte earlier checkpoint loaded and resaved unchanged. Linux host with generated guests and no physical playback.
+
 ## Save MRE sessions while Peanut keeps its log open (2026-12-30)
 
 The [Linux Peanut check](checks/2026-12-30-mre-gameplay.md) restored a held A input in a new process and checked the subsequent release. The older Flappy Bird v1 slot matched byte for byte. Only one eligible sequential output can be open. No firmware, Android or device result.

@@ -75,6 +75,9 @@ bool cartridge(SM8521 &cpu, int slot, const char *path, GameComMedia &id) {
 
 void startClip(void *userdata, const uint8_t *data, size_t length, uint8_t bank) {
     const auto &cpu = active->cpu;
+    // The clip callback replaces the queue immediately. Mix the elapsed
+    // part of this frame with the previous clip before switching sources.
+    gamecom_audio_end_frame(userdata, cpu.cycles);
     const auto *args = cpu.m_register_ram + 0x38;
     const unsigned address = (args[2] << 8) | args[3];
     const unsigned select = cpu.m_p_ram[SM8521_P3] & 0xc0;
