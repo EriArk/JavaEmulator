@@ -48,22 +48,35 @@ android {
     }
 }
 
-// Never package the upstream assets directory wholesale: it contains sound banks,
-// disabled scripts, submodule metadata and build files unrelated to this host.
+// CMake copies into the upstream Android project only when the native link runs.
+// Take the reviewed files from their original paths even on a native cache hit.
+def manifest = file('../runtime-assets.sha256')
+def runtimeAssets = manifest.readLines('UTF-8').collect { line ->
+    def (digest, path, source) = line.split('  ')
+    def origin = source.startsWith('scdv/') ? file('../' + source) : new File(upstream, source)
+    [path: path, origin: origin, digest: digest]
+}
 ['Debug', 'Release'].each { variant ->
     def curateAssets = tasks.register("curateSymbian${variant}Assets", Sync) {
-        dependsOn "externalNativeBuild${variant}"
-        from(new File(upstream, 'src/emu/android/app/src/main/assets')) {
-            include 'patch/*.dll', 'patch/*.map', 'patch/*.inf', 'compat/*.yml', 'resources/*.vert', 'resources/*.frag'
-            exclude 'patch/scdv_general.dll', 'patch/scdv_v81a.dll'
-        }
-        from('../scdv') {
-            include 'patch/scdv_general.dll', 'patch/scdv_v81a.dll'
+        inputs.file(manifest)
+        duplicatesStrategy = DuplicatesStrategy.FAIL
+        runtimeAssets.each { asset ->
+            from(asset.origin) { into asset.path.split('/')[0] }
         }
         into layout.buildDirectory.dir("curated-assets/${variant.toLowerCase()}")
+        doLast {
+            runtimeAssets.each { asset ->
+                def staged = new File(destinationDir, asset.path)
+                if (!staged.isFile() || java.security.MessageDigest.getInstance('SHA-256')
+                        .digest(staged.bytes).encodeHex().toString() != asset.digest) {
+                    throw new GradleException("Missing or changed Symbian asset: ${asset.path}")
+                }
+            }
+        }
     }
     tasks.configureEach {
-        if (name == "package${variant}Assets" || (name.contains(variant) && name.toLowerCase().contains('lint'))) dependsOn curateAssets
+        if (name == "pre${variant}Build" || name == "package${variant}Assets" ||
+                (name.contains(variant) && name.toLowerCase().contains('lint'))) dependsOn curateAssets
     }
 }
 

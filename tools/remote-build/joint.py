@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZipFile
 
@@ -17,6 +18,9 @@ import verify_platform
 from portable_kit import cores, kit
 import portable_matrix
 import platform_catalogue as catalogue
+
+sys.path.insert(0, str(catalogue.ROOT / 'engines/symbian'))
+import runtime_assets
 
 # Only these prior ExEn outputs leave the temporary public stage. Keep all
 # unrelated engines. Require a new review if the pinned layer changes shape.
@@ -209,6 +213,7 @@ def verify(inputs, inputs_pin, apk, config, symbian, readelf=None, strict_16k=Fa
         retained = Retained(stage)
         verify_platform.compare(retained, package, strict_16k)
         verify_platform.check_genres(package)
+        runtime_assets.verify(package)
         companions = public_companions(package)
     check_patch_sources(symbian, companions)
     kit.check_apk(apk, picosystem=True)

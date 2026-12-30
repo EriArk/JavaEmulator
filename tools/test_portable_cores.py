@@ -797,18 +797,21 @@ class PortablePackaging(unittest.TestCase):
 
     def test_package_exclusions_and_mixed_mode(self):
         files = cores.staged(['bada', 'gp32'], 'test-readelf')
-        self.merged({name: data for name, data in files.items() if name != kit.GPL})
+        package = {**files, **debug_classes(['bada'])}
+        self.merged(package)
+        cores.check_apk(self.app, files, False)
+        self.merged({name: data for name, data in package.items() if name != kit.GPL})
         with self.assertRaisesRegex(ValueError, 'GPL-3.0.txt'):
             cores.check_apk(self.app, files, False)
         for name in ('assets/licenses/GP32-miniz.txt', 'assets/bada/runtime.zip',
                      'lib/arm64-v8a/libunicorn.so', 'lib/arm64-v8a/libgkmame.so'):
-            self.merged({**files, name: b'private'})
+            self.merged({**package, name: b'private'})
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'private component'):
                 cores.check_apk(self.app, files, False)
             cores.check_apk(self.app, files, True)
         for name in (*files, 'lib/arm64-v8a/libabyssmre_portable.so',
                      'lib/x86/libabyssgp32_portable.so', 'assets/licenses/GP32-PORTABLE.txt'):
-            self.merged({**files, name: b'wrong'})
+            self.merged({**package, name: b'wrong'})
             with self.subTest(name=name), self.assertRaises(ValueError):
                 cores.check_apk(self.app, files, True)
 
