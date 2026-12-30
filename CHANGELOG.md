@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Java GLES Smooth during frame interpolation
+
+Restored Smooth filtering on Java ME when interpolation is active, including frames reused under load. [#191 software GLES comparisons](docs/checks/2026-12-30-gles-smooth.md)
+
 ## 2026-12-30 — iPhone source build and page alignment
 
 Repaired OpenAL configuration for the retained touchHLE source archive. Wired the offline Cargo home into the builder instructions and requested 16 KiB alignment at the Rust link. [Host plan and limits](docs/checks/2026-12-30-iphone-audio-build.md)

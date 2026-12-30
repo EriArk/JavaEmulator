@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Java GLES Smooth during frame interpolation (2026-12-30)
+
+Java ME uses the requested sampling filter on the final interpolated draw. Three magnification comparisons and one minification comparison now match the ordinary Smooth path byte for byte in Mesa softpipe GLES 2.0. Pixel sharp, filter restoration and the small FSR fallback were checked. [Limits](checks/2026-12-30-gles-smooth.md)
+
 ## iPhone source build and page alignment (2026-12-30)
 
 The isolated archive now configures OpenAL without omitted examples. Its generated HRTF data matched every source byte. The Rust linker option yielded four 16 KiB LOAD segments in a Linux sample. Android native rebuild and playback remain open. The joint inputs still contain the original 4 KiB SDL library. [Evidence](checks/2026-12-30-iphone-audio-build.md)

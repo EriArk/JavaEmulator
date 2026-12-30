@@ -124,7 +124,7 @@ public abstract class Canvas extends Displayable {
 	private static final float FULLSCREEN_HEIGHT_RATIO = 0.85f;
 	private static final float GAMEPAD_AXIS_DEADZONE = 0.35f;
 
-	private static boolean filter;
+	private static volatile boolean filter;
 	private static boolean touchInput;
 	private static int graphicsMode;
 	private static ShaderInfo shaderFilter;
@@ -1262,10 +1262,7 @@ public abstract class Canvas extends Displayable {
 			if (!allowMotion) enhancements.skipInterpolation();
 			int texture = enhancements.renderForPresentation(outW, outH, fsr, sharpness);
 			glViewport(0, 0, screenW, screenH);
-			program.use(); glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, texture);
-			glUniform1i(program.uTextureUnit, 0);
-			program.loadVbo(enhancedVbo, w, h);
-			if (!enhancements.presentSharpened(enhancedVbo)) glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+			enhancements.presentTexture(texture, enhancedVbo, filter && !fsr);
 			program.use(); // Surface callbacks update this program's uniforms between draws.
 			if (motion) {
 				long submitted = System.nanoTime();
