@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Keep GP32 checkpoints independent of the old SmartMedia file (2026-12-30)
+
+On its first checkpoint with inherited SmartMedia, the portable GP32 core saves a private copy even if the guest has not written to the card. It preserves `card.smc` and skips further clean writes. [Host evidence](checks/2026-12-30-gp32-card.md) covers the original failure, three SmartMedia tests and two byte-identical earlier slot round trips. Existing slots still need matching media and no device or app upgrade was tested.
+
 ## Export touch layouts after remapping a shared button (2026-12-30)
 
 Local #190 and #194 follow-up. Sharing a game layout now drops a conflicting inherited chord from the exported copy when the user remapped that button. Stored defaults, local settings and file validation stay intact. [Three host tests](checks/2026-12-30-touch-transfer.md) passed with generated data after two pre-fix failures. No Android or physical controls tested in this pass.

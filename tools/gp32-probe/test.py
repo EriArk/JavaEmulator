@@ -309,6 +309,49 @@ class TestMachine(unittest.TestCase):
         self.assertTrue(self.start(self.gxb))
         self.assertFalse(restore(now))
 
+    def test_card_legacy_checkpoint(self):
+        self.fw.write_bytes(Arm().finish())
+        original = b'\xff' * (8192 * PAGE)
+        self.image.write_bytes(original)
+        legacy = b'\xec\xe3\x01'.ljust(1024, b'\0') + original
+        self.older.write_bytes(legacy)
+        self.assertTrue(self.start(self.image))
+        self.assertTrue(lib.card_flush())  # Ordinary periodic flush before any guest write.
+        self.assertFalse(self.newer.exists())
+        state = checkpoint()
+        lib.gp_close()
+        self.assertEqual(legacy, self.older.read_bytes())
+
+        # GP32emu continues to use its own card after the portable save.
+        changed = legacy[:-1] + b'\x7f'
+        self.older.write_bytes(changed)
+        self.assertTrue(self.start(self.image))
+        self.assertTrue(restore(state))
+        self.assertEqual(legacy, self.newer.read_bytes())
+        self.assertEqual(changed, self.older.read_bytes())
+        self.assertEqual(original, self.image.read_bytes())
+        lib.gp_close()
+
+        # A pre-fix slot may have only the matching legacy image beside it.
+        self.newer.unlink()
+        self.older.write_bytes(legacy)
+        tmp = self.saves / 'card.portable.smc.tmp'
+        tmp.mkdir()
+        self.assertTrue(self.start(self.image))
+        self.assertTrue(restore(state))
+        size = lib.retro_serialize_size()
+        self.assertFalse(lib.retro_serialize(ct.create_string_buffer(size), size))
+        self.assertFalse(self.newer.exists())
+        self.assertEqual(legacy, self.older.read_bytes())
+        tmp.rmdir()
+        self.older.write_bytes(changed)
+        tmp.symlink_to(self.older)  # A stale link must never redirect a write to GP32emu.
+        self.assertEqual(state, checkpoint())
+        self.assertEqual(changed, self.older.read_bytes())
+        self.assertEqual(legacy, self.newer.read_bytes())
+        tmp.mkdir()  # An unchanged private copy needs no further writes.
+        self.assertEqual(state, checkpoint())
+
     def test_card_gpio_persistence(self):
         self.fw.write_bytes(nand_test())
         self.image.write_bytes(b'\xff' * (8192 * PAGE))

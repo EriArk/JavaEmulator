@@ -86,7 +86,7 @@ size_t retro_serialize_size(void) {
 }
 
 bool retro_serialize(void *out, size_t bytes) {
-    if (!out || !session.kind || bytes != retro_serialize_size() || !card_flush()) return false;
+    if (!out || !session.kind || bytes != retro_serialize_size() || !card_checkpoint()) return false;
     Header h = session;
     h.card = card_crc();
     arm_save(&gp.cpu);

@@ -11,7 +11,7 @@
 static struct {
     uint8_t *image, *pages, id[3];
     unsigned rows, row_bytes, block, length;
-    bool dirty;
+    bool dirty, legacy;
     char path[4096];
 } media;
 
@@ -70,6 +70,7 @@ bool card_open(const char *path, const char *saves) {
         if (ok) {
             media.length = length;
             memcpy(media.id, id, 3);
+            media.legacy = i == 1;
         }
         break;
     }
@@ -90,10 +91,18 @@ bool card_present(void) { return media.image != NULL; }
 uint32_t card_crc(void) { return crc32(0, media.image, media.length); }
 
 bool card_flush(void) {
-    if (!media.dirty) return true;
+    return !media.dirty || card_checkpoint();
+}
+
+bool card_checkpoint(void) {
+    // GP32emu can change card.smc after we save its CRC, even before the
+    // first guest write. Keep the exact bytes we opened with this state.
+    if (!media.dirty && !media.legacy) return true;
     char tmp[4096];
     if (snprintf(tmp, sizeof(tmp), "%s.tmp", media.path) >= (int)sizeof(tmp)) return false;
-    FILE *out = fopen(tmp, "wb");
+    // Discard a stale temporary name without truncating any file it links to.
+    if (unlink(tmp) && errno != ENOENT) return false;
+    FILE *out = fopen(tmp, "wbx");
     if (!out) return false;
     bool ok = fwrite(media.image, 1, media.length, out) == media.length &&
               !fflush(out) && !fsync(fileno(out));
@@ -102,7 +111,7 @@ bool card_flush(void) {
         unlink(tmp);
         return false;
     }
-    media.dirty = false;
+    media.dirty = media.legacy = false;
     return true;
 }
 

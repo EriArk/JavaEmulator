@@ -13,6 +13,7 @@ typedef struct {
 bool card_open(const char *path, const char *saves);
 bool card_present(void);
 bool card_flush(void);
+bool card_checkpoint(void);
 void card_close(void);
 uint32_t card_crc(void);
 void card_signal(GpNand *chip, const uint32_t *gpio, unsigned word, uint32_t old);

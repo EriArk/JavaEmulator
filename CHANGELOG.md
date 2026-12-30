@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep GP32 checkpoints independent of the old SmartMedia file
+
+Fixed GP32 checkpoints that became unreadable after GP32emu changed the inherited SmartMedia file. [Linux regression checks](docs/checks/2026-12-30-gp32-card.md) used generated media. Older snapshots cannot recreate an already lost card revision.
+
 ## 2026-12-30 — Export touch layouts after remapping a shared button
 
 Fixed a failed `.abysslayout` export after a game overrode the first key of an inherited combination. The [host comparison](docs/checks/2026-12-30-touch-transfer.md) covers number keys, GP32 and extra buttons. Local source only.
