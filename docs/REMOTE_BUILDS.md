@@ -339,6 +339,29 @@ outputs there, without symlinks to other locations. The private runner uses
 `umask 077` and runs the compilation container with `--cpus=1 --cpu-shares=128`.
 This does not change permissions on existing files.
 
+For a host serving live games, append `--require-warm-images "$warm_record"`
+to the Linux build command above. Use an absolute path to a trusted local
+record from preparation of the two Linux amd64 images. Keep it outside
+the source bundle. Its first three lines are the output of
+`sha256sum Dockerfile Dockerfile.portable portable-rust.sha256` in the
+reviewed builder directory. The next two lines contain each tag, one
+space and its full image ID from the same build or staging record.
+
+```text
+abyssme-builder:android34-jdk21-v1 sha256:<64 lowercase hex digits>
+abyssme-builder:android34-jdk21-portable-rust1911 sha256:<64 lowercase hex digits>
+```
+
+The client checks the three files in the selected commit. Under one
+`build.lock`, the runner checks both local IDs before requesting any
+archive or bundle, verifies the checked-out files and checks both IDs
+again before running the portable ID with `--pull=never`. A mismatch or
+missing image stops the job. This option skips both Docker builds.
+Without it the usual image builds still run. Git fetch, Symbian source
+restoration and dependency access remain possible. Use `--resume` alone
+with the saved transfer record to retry downloads. See the
+[host checks and trust limits](checks/2026-12-30-joint-warm.md).
+
 The upload and download respect the build account's `ABYSSME_BUILD_ROOT`.
 Each input becomes visible only after its digest matches. A conflicting
 file under the same revision stops the run. The selected revision's

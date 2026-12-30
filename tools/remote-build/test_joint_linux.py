@@ -1,14 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """No SSH, Android or credentials. Use a local Git prerequisite and a local shell transfer."""
 from contextlib import chdir
+import fcntl
 from hashlib import sha256
+from io import StringIO
 import json
 from zipfile import ZipFile
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -275,7 +279,7 @@ docker() { printf '%s\\n' "$@"; }
         apk, ticket = self.completed_job()
         with patch.object(client, 'remote', side_effect=AssertionError('Unexpected connection')):
             for bad in [{'host': 'other'}, {'run': '../elsewhere'}, {'revision': 'e' * 40},
-                        {'pins': ticket['pins'][:3]}, {'receiptsSha256': 'invalid'}]:
+                        {'pins': ticket['pins'][:3]}, {'receiptsSha256': 'invalid'}, {'imageId': 'short'}]:
                 with self.subTest(bad=bad), self.assertRaises(ValueError):
                     client.download('fixture', {**ticket, **bad}, self.work, self.work)
         (apk.parent / 'IMAGE-ID.txt').write_text('different build\n')
@@ -284,6 +288,15 @@ docker() { printf '%s\\n' "$@"; }
             client.download('fixture', ticket, self.work, self.work)
         self.assertEqual([c.args[-1] for c in ssh.call_args_list], list(client.RECEIPTS))
         self.assertFalse((self.work / apk.name).exists())
+
+    def test_resume_checks_the_reviewed_warm_id_before_requesting_the_package(self):
+        _, ticket = self.completed_job()
+        ticket['imageId'] = 'sha256:' + '9' * 64
+        with patch.object(client, 'remote', side_effect=local_shell) as ssh, \
+                self.assertRaisesRegex(ValueError, 'reviewed portable image'):
+            client.download('fixture', ticket, self.work, self.work)
+        self.assertEqual([c.args[-1] for c in ssh.call_args_list], list(client.RECEIPTS))
+        self.assertEqual(json.loads((self.work / client.TRANSFER).read_bytes()), ticket)
 
     def test_receipt_pins_and_boundaries(self):
         base, tip = 'a' * 40, 'b' * 40
@@ -311,6 +324,206 @@ docker() { printf '%s\\n' "$@"; }
             with self.subTest(key=key), self.assertRaises(ValueError):
                 record.write_text(json.dumps({**info, key: other}))
                 client.verify_receipts(self.work, base, tip, pins)
+
+
+class WarmImages(unittest.TestCase):
+    """Exercise the full upload and runner with a local shell and inert inputs."""
+    folder = Path(__file__).resolve().parent
+    tags = ('abyssme-builder:android34-jdk21-v1', 'abyssme-builder:android34-jdk21-portable-rust1911')
+    ids = ('sha256:' + '1' * 64, 'sha256:' + '2' * 64)
+    shell = r'''
+awk() { echo 5000000; }
+git() {
+    case "$*" in
+        init\ *)
+            mkdir -p "$2/tools"
+            cp -r "$HOME/checkout" "$2/tools/remote-build"
+            if [[ -f "$HOME/retag" ]]; then cp "$HOME/retag" "$HOME/$portable_image"; fi ;;
+        *"bundle list-heads "*) echo "$revision HEAD" ;;
+        *"rev-parse HEAD") echo "$revision" ;;
+    esac
+}
+# Skip the unrelated Symbian restoration. No ZIP or SDK is required.
+sha256sum() {
+    if [[ ${1:-} == -c ]]; then read -r line; else command sha256sum "$@"; fi
+}
+unzip() { :; }
+python3() { mkdir -p "$symbian"; : > "$symbian/ABYSS_REVISION"; }
+assert_locked() {
+    if (exec 8>>"$root/build.lock"; flock -n 8); then echo 'Missing lock' >&2; exit 3; fi
+}
+head() { assert_locked; command head "$@"; }
+docker() {
+    assert_locked
+    echo "$*" >> "$HOME/docker.log"
+    case "$1 $2" in
+        'image inspect')
+            [[ $4 == --format && $5 == '{{.Id}} {{.Os}}/{{.Architecture}}' ]] || exit 3
+            cat "$HOME/$3" ;;
+        'run --rm')
+            for file in BUILD-INFO.json NDK-LINKS.json SHA256SUMS.txt; do : > "$out/$file"; done ;;
+        *) exit 3 ;;
+    esac
+}
+'''
+
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.work = Path(tmp.name)
+        self.root = self.work / 'builder root'
+        (self.root / 'sources').mkdir(parents=True)
+        (self.root / 'sources/symbian-rc11.zip').touch()
+        tools = self.work / 'bin'
+        tools.mkdir()
+        for name in 'bash cat cp date flock head id ln mkdir mktemp realpath rm sha256sum stat tee'.split():
+            (tools / name).symlink_to(shutil.which(name))
+        self.env = dict(PATH=str(tools), HOME=str(self.work), ABYSSME_BUILD_ROOT=str(self.root))
+        self.checkout = self.work / 'checkout'
+        self.checkout.mkdir()
+        self.record = self.work / 'images.txt'
+        lines = []
+        for name in client.BUILDER_INPUTS:
+            shutil.copyfile(self.folder / name, self.checkout / name)
+            lines.append(f'{client.digest(self.folder / name)}  {name}')
+        for tag, image in zip(self.tags, self.ids):
+            lines.append(f'{tag} {image}')
+            (self.work / tag).write_text(image + ' linux/amd64\n')
+        self.record.write_text('\n'.join(lines) + '\n')
+        for name in client.ARCHIVES[:3]:
+            with ZipFile(self.work / name, 'x') as z:
+                z.writestr('fixture', name + '\n\0')
+        (self.work / 'app.bundle').write_bytes(b'generated test data\n')
+        self.args = SimpleNamespace(host='fixture', base='a' * 40, revision='b' * 40, pair=self.work,
+                                    kit=self.work / 'portable-kit.zip', require_warm_images=self.record,
+                                    pins=[client.digest(self.work / n) for n in client.ARCHIVES[:3]])
+        self.staged = self.root / 'sources/joint' / self.args.revision
+        self.log = self.work / 'docker.log'
+
+    def invoke(self):
+        def committed(repo, op, spec):
+            self.assertEqual(op, 'show')
+            self.assertTrue(spec.startswith(self.args.revision + ':tools/remote-build/'))
+            return (self.folder / Path(spec).name).read_bytes()
+
+        ssh = client.ssh_command
+
+        def local(host, script, *args):
+            self.assertEqual(host, 'fixture')
+            return ['bash', '-c', ssh(host, self.shell + script, *args)[-1]]
+
+        with chdir(self.work), patch.dict(os.environ, self.env, clear=True), \
+                patch.object(client, 'git', committed), patch.object(client, 'ssh_command', local), \
+                patch.object(client, 'make_delta', return_value=client.digest(self.work / 'app.bundle')), \
+                patch.object(client, 'remote', side_effect=AssertionError('Unexpected separate transfer')), \
+                patch.object(client, 'download') as download:
+            client.build(self.args, self.work, self.work, self.work)
+            download.assert_called_once()
+            self.assertEqual(download.call_args.args[1]['imageId'], self.ids[1])
+
+    def test_warm_option_is_only_for_new_builds(self):
+        env = dict.fromkeys(('ABYSSME_WORK_DIR', 'ABYSSME_EVIDENCE', 'ABYSSME_ARTIFACTS', 'ABYSSME_REPO'),
+                            str(self.work))
+        argv = ['client', '--host', 'fixture', '--require-warm-images', str(self.record)]
+        build = ['--base', self.args.base, '--revision', self.args.revision, '--pair', str(self.work),
+                 '--kit', str(self.args.kit), '--pins', *self.args.pins]
+        with chdir(self.work), patch.dict(os.environ, env), patch.object(os, 'nice'), \
+                patch.object(client, 'build') as start, patch.object(client, 'download') as download:
+            with patch.object(sys, 'argv', argv + build):
+                client.main()
+            self.assertEqual(start.call_args.args[0].require_warm_images, self.record)
+            with patch.object(sys, 'argv', argv + ['--resume', 'saved']), \
+                    patch.object(sys, 'stderr', StringIO()) as errors, self.assertRaises(SystemExit):
+                client.main()
+            self.assertIn('--resume accepts only', errors.getvalue())
+            start.assert_called_once()
+            download.assert_not_called()
+
+    def test_warm_upload_reuses_matching_files_and_runs_only_pinned_rust_image(self):
+        self.staged.mkdir(parents=True)
+        shutil.copyfile(self.args.kit, self.staged / self.args.kit.name)
+        self.invoke()
+        for name in client.ARCHIVES:
+            self.assertEqual((self.staged / name).read_bytes(), (self.work / name).read_bytes())
+        log = (self.work / 'runner.log').read_text()
+        self.assertIn('Joint cached portable-kit.zip', log)
+        self.assertEqual(log.count('Joint send '), 3)
+        calls = self.log.read_text().splitlines()
+        self.assertEqual([line.split()[2] for line in calls[:-1]], list(self.tags) * 2)
+        run = calls[-1].split()
+        self.assertEqual(run[0], 'run')
+        for flag in ['--pull=never', '--cpus=1', '--cpu-shares=128', '--pids-limit=512', '--memory=4g',
+                     '--memory-swap=4g', '--read-only', '--cap-drop=ALL', '--security-opt=no-new-privileges']:
+            self.assertIn(flag, run)
+        self.assertEqual(run[run.index('bash') - 1], self.ids[1])
+        self.assertNotIn(self.tags[1], run)
+        report, = (self.root / 'out').glob('*/IMAGE-ID.txt')
+        self.assertEqual(report.read_text(), self.ids[1] + '\n')
+
+    def test_missing_or_wrong_images_request_no_sources(self):
+        for tag in self.tags:
+            inventory = self.work / tag
+            original = inventory.read_text()
+            for entry in (None, 'sha256:bad linux/amd64', original.replace('amd64', 'arm64'),
+                          'sha256:' + '0' * 64 + ' linux/amd64'):
+                with self.subTest(tag=tag, entry=entry):
+                    if entry is None:
+                        inventory.unlink()
+                    else:
+                        inventory.write_text(entry)
+                    with self.assertRaisesRegex(ValueError, 'before upload'):
+                        self.invoke()
+                    self.assertFalse(self.staged.exists())
+                    self.assertTrue(all(s.startswith('image inspect ') for s in self.log.read_text().splitlines()))
+                    (self.work / 'runner.log').unlink()
+            inventory.write_text(original)
+
+    def test_busy_builder_never_inspects_or_requests_inputs(self):
+        with (self.root / 'build.lock').open('a') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            with self.assertRaisesRegex(ValueError, 'before upload'):
+                self.invoke()
+        self.assertFalse(self.log.exists())
+        self.assertFalse(self.staged.exists())
+
+    def test_wrong_version_tag_stops_before_upload_even_with_matching_id(self):
+        self.record.write_text(self.record.read_text().replace('rust1911', 'rust1900'))
+        with self.assertRaisesRegex(ValueError, 'before upload'):
+            self.invoke()
+        self.assertFalse(self.staged.exists())
+        self.assertIn('Unexpected local image', (self.work / 'runner.log').read_text())
+
+    def test_conflicting_staged_input_is_preserved(self):
+        self.staged.mkdir(parents=True)
+        existing = self.staged / client.ARCHIVES[0]
+        existing.write_bytes(b'prior result')
+        with self.assertRaisesRegex(ValueError, 'before upload'):
+            self.invoke()
+        self.assertEqual(list(self.staged.iterdir()), [existing])
+        self.assertEqual(existing.read_bytes(), b'prior result')
+        self.assertEqual(len(self.log.read_text().splitlines()), 2)
+
+    def test_changed_rust_image_after_transfer_stops_before_run(self):
+        (self.work / 'retag').write_text('sha256:' + 'f' * 64 + ' linux/amd64\n')
+        with self.assertRaisesRegex(ValueError, 'Warm build failed'):
+            self.invoke()
+        self.assertTrue((self.staged / 'app.bundle').is_file())
+        self.assertEqual([c.split()[2] for c in self.log.read_text().splitlines()], list(self.tags) * 2)
+        self.assertIn('Unexpected local image', (self.work / 'runner.log').read_text())
+
+    def test_builder_files_bound_before_connection_and_in_checkout(self):
+        original = self.record.read_text()
+        for name in client.BUILDER_INPUTS:
+            self.record.write_text(original.replace(client.digest(self.folder / name), '0' * 64))
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'record differs'):
+                self.invoke()
+            self.assertFalse((self.work / 'runner.log').exists())
+        self.record.write_text(original)
+        (self.checkout / 'portable-rust.sha256').write_text('changed')
+        with self.assertRaisesRegex(ValueError, 'Warm build failed'):
+            self.invoke()
+        self.assertIn('Changed builder inputs', (self.work / 'runner.log').read_text())
+        self.assertEqual(len(self.log.read_text().splitlines()), 2)
 
 
 if __name__ == '__main__':

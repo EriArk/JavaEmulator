@@ -6,6 +6,10 @@ target=${3:-combined}
 [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || { echo 'Expected full Git SHA' >&2; exit 2; }
 [[ "$mode" == unsigned || "$mode" == debug ]] || exit 2
 pins=()
+warm=false
+pull_options=()
+base_image=abyssme-builder:android34-jdk21-v1
+portable_image=abyssme-builder:android34-jdk21-portable-rust1911
 case "$target" in
   combined|armv7) (( $# <= 3 )) || exit 2 ;;
   platform)
@@ -14,11 +18,21 @@ case "$target" in
     }
     pins=("$4" "$5") ;;
   joint)
-    [[ "$mode" == debug && $# == 6 && ${4:-} =~ ^[0-9a-f]{64}$ &&
+    [[ "$mode" == debug && ( $# == 6 || $# == 10 ) && ${4:-} =~ ^[0-9a-f]{64}$ &&
        ${5:-} =~ ^[0-9a-f]{64}$ && ${6:-} =~ ^[0-9a-f]{64}$ ]] || {
       echo 'Use debug joint with the reviewed platform input, source and portable kit digests' >&2; exit 2;
     }
-    pins=("$4" "$5" "$6") ;;
+    pins=("$4" "$5" "$6")
+    if [[ $# == 10 ]]; then
+      [[ "$7" == --require-warm-images && ${ABYSSME_JOINT_BASE:-} =~ ^[0-9a-f]{40}$ &&
+         ${ABYSSME_JOINT_SHA256:-} =~ ^[0-9a-f]{64}$ ]] || exit 2
+      declare -F stage_joint_input >/dev/null || exit 2
+      warm=true
+      pull_options=(--pull=never)
+      recipe=$8
+      base_record=$9
+      portable_record=${10}
+    fi ;;
   portable)
     [[ "$mode" == debug && $# == 4 && ${4:-} =~ ^[0-9a-f]{64}$ ]] || {
       echo 'Use debug portable with the reviewed portable kit SHA-256' >&2; exit 2;
@@ -48,6 +62,31 @@ root=$(realpath "$root")
 [[ "$root" != / && "$root" != "$HOME" ]] || exit 2
 exec 9>"$root/build.lock"
 flock -n 9 || { echo 'An AbyssME build already holds the lock' >&2; exit 2; }
+inspect_warm_image() {
+  local observed
+  observed=$(docker image inspect "$1" --format '{{.Id}} {{.Os}}/{{.Architecture}}') || {
+    echo "Required local image unavailable: $1" >&2; return 2;
+  }
+  [[ "$observed" =~ ^sha256:[0-9a-f]{64}\ linux/amd64$ && "$1 ${observed%% *}" == "$2" ]] || {
+    echo "Unexpected local image or architecture: $1" >&2; return 2;
+  }
+  printf '%s\n' "${observed%% *}"
+}
+check_warm_images() {
+  local android
+  android=$(inspect_warm_image "$base_image" "$base_record")
+  image=$(inspect_warm_image "$portable_image" "$portable_record")
+  [[ "$android" != "$image" ]] || { echo 'Missing distinct portable Rust image' >&2; exit 2; }
+}
+if "$warm"; then
+  # The Linux client supplies the same atomic receiver used for regular
+  # uploads. Keep fd 9 open from the first inspection through docker run.
+  check_warm_images
+  stage_joint_input "$revision" platform-inputs.zip "${pins[0]}" stream
+  stage_joint_input "$revision" platform-sources.zip "${pins[1]}" stream
+  stage_joint_input "$revision" portable-kit.zip "${pins[2]}" stream
+  stage_joint_input "$revision" app.bundle "$ABYSSME_JOINT_SHA256" stream
+fi
 wait_for_memory() {
   for ((attempt=0; attempt<30; attempt++)); do
     local available
@@ -112,6 +151,10 @@ fi
 git -C "$repo" -c advice.detachedHead=false checkout --detach "$revision"
 [[ $(git -C "$repo" rev-parse HEAD) == "$revision" ]] || exit 2
 test ! -e "$repo/keystore.properties" || { echo 'Remove signing configuration from builder' >&2; exit 2; }
+if "$warm"; then
+  inputs=$(cd "$repo/tools/remote-build" && sha256sum Dockerfile Dockerfile.portable portable-rust.sha256)
+  [[ "$inputs" == "$recipe" ]] || { echo 'Changed builder inputs in checkout' >&2; exit 2; }
+fi
 if [[ "$target" == combined || "$target" == platform || "$target" == joint ]]; then
   version=0.7.0-beta.1
   bundle="$root/sources/symbian.zip"
@@ -141,13 +184,14 @@ if [[ "$target" == combined || "$target" == platform || "$target" == joint ]]; t
   python3 "$repo/tools/restore-symbian-sources.py" "$unpacked" "$symbian" "${lock[@]}" --prepare-posix
   source_mount+=(-v "$symbian:/sources/symbian")
 fi
-image=abyssme-builder:android34-jdk21-v1
-docker build -t "$image" "$repo/tools/remote-build"
-if [[ "$target" == portable || "$target" == joint ]]; then
-  base=$image
-  image=abyssme-builder:android34-jdk21-portable-rust1911
-  docker build -t "$image" --build-arg "ANDROID_BUILDER=$base" \
-    -f "$repo/tools/remote-build/Dockerfile.portable" "$repo/tools/remote-build"
+if ! "$warm"; then
+  image=$base_image
+  docker build -t "$image" "$repo/tools/remote-build"
+  if [[ "$target" == portable || "$target" == joint ]]; then
+    image=$portable_image
+    docker build -t "$image" --build-arg "ANDROID_BUILDER=$base_image" \
+      -f "$repo/tools/remote-build/Dockerfile.portable" "$repo/tools/remote-build"
+  fi
 fi
 run="$(date -u +%Y%m%dT%H%M%SZ)-${revision:0:12}-$mode-$target"
 out="$root/out/$run"
@@ -155,7 +199,9 @@ mkdir "$out"
 if [[ "$target" == joint && -n ${ABYSSME_JOINT_BASE:-} ]]; then
   printf '%s %s %s\n' "$ABYSSME_JOINT_BASE" "$revision" "$ABYSSME_JOINT_SHA256" > "$out/JOINT-CHECKOUT.txt"
 fi
-docker image inspect "$image" --format '{{.Id}}' > "$out/IMAGE-ID.txt"
+if ! "$warm"; then
+  docker image inspect "$image" --format '{{.Id}}' > "$out/IMAGE-ID.txt"
+fi
 if [[ "$target" == pmb ]]; then
   # Keep the Linux process and all of its build evidence separate from the NDK.
   # The server lock remains held across both serial container invocations.
@@ -167,7 +213,11 @@ if [[ "$target" == pmb ]]; then
   source_mount=(-v "$work/clean/stage:/sources/pmb-stage:ro")
 fi
 wait_for_memory
-docker run --rm --name abyssme-build-run "${cpu_limits[@]}" --memory=4g --memory-swap=4g \
+if "$warm"; then
+  check_warm_images
+  printf '%s\n' "$image" > "$out/IMAGE-ID.txt"
+fi
+docker run --rm --name abyssme-build-run "${pull_options[@]}" "${cpu_limits[@]}" --memory=4g --memory-swap=4g \
   --pids-limit=512 --cap-drop=ALL --security-opt=no-new-privileges --read-only \
   --user "$(id -u):$(id -g)" \
   -v "$repo:/work" "${source_mount[@]}" \

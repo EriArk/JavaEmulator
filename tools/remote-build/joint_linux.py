@@ -8,12 +8,14 @@ import os
 from pathlib import Path
 import re
 import shlex
+import shutil
 import subprocess
 from zipfile import BadZipFile, ZipFile, is_zipfile
 
 from joint_apk import APP_ID, validate as validate_android
 
 RUNNER = 'tools/remote-build/run.sh'
+BUILDER_INPUTS = ('Dockerfile', 'Dockerfile.portable', 'portable-rust.sha256')
 ARCHIVES = ('platform-inputs.zip', 'platform-sources.zip', 'portable-kit.zip', 'app.bundle')
 RECEIPTS = ('BUILD-INFO.json', 'IMAGE-ID.txt', 'JOINT-CHECKOUT.txt', 'NDK-LINKS.json', 'SHA256SUMS.txt')
 TRANSFER = 'JOINT-TRANSFER.json'
@@ -51,12 +53,16 @@ def make_delta(repo, base, revision, dest):
     return digest(dest)
 
 
-def remote(host, script, *args, **options):
+def ssh_command(host, script, *args):
     require(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]*', host), 'Expected a configured SSH alias')
-    return subprocess.run(['ssh', '-T', '-oBatchMode=yes', '-oStrictHostKeyChecking=yes',
-                           '-oForwardAgent=no', '-oForwardX11=no', '-oClearAllForwardings=yes',
-                           '-oConnectTimeout=15', '-oServerAliveInterval=30', host,
-                           shlex.join(['bash', '-ec', script, 'joint', *args])], **options)
+    return ['ssh', '-T', '-oBatchMode=yes', '-oStrictHostKeyChecking=yes',
+            '-oForwardAgent=no', '-oForwardX11=no', '-oClearAllForwardings=yes',
+            '-oConnectTimeout=15', '-oServerAliveInterval=30', host,
+            shlex.join(['bash', '-ec', script, 'joint', *args])]
+
+
+def remote(host, script, *args, **options):
+    return subprocess.run(ssh_command(host, script, *args), **options)
 
 
 # Use the same build account and configured root for upload, checkout and fetch.
@@ -71,22 +77,32 @@ root=$(realpath -m "$root")
 
 # A failed transfer leaves no selectable archive. A second attempt never
 # overwrites a prior input with different bytes at the same revision.
-STAGE = REMOTE_ROOT + r'''
+STAGE_INPUT = r'''
 dir="$root/sources/joint/$1"
 [[ ! -L "$root/sources" && ! -L "$root/sources/joint" && ! -L "$dir" ]] || exit 2
 mkdir -p "$dir"
 dst="$dir/$2"
 if [[ -e "$dst" || -L "$dst" ]]; then
     [[ -f "$dst" && ! -L "$dst" && $(sha256sum <"$dst") == "$3  -" ]] || exit 2
+    if [[ "$4" == stream ]]; then printf 'Joint cached %s\n' "$2"; fi
     exit 0
 fi
-[[ "$4" == send ]] || exit 44
+[[ "$4" == send || "$4" == stream ]] || exit 44
 tmp=$(mktemp "$dir/.input.XXXXXXXX")
 trap 'rm -f -- "$tmp"' EXIT
-cat >"$tmp"
+if [[ "$4" == stream ]]; then
+    printf 'Joint send %s\n' "$2"
+    IFS= read -r size
+    [[ "$size" =~ ^[1-9][0-9]{0,17}$ ]] || exit 2
+    head -c "$size" >"$tmp"
+    [[ $(stat -c %s "$tmp") == "$size" ]] || exit 2
+else
+    cat >"$tmp"
+fi
 [[ $(sha256sum <"$tmp") == "$3  -" ]] || exit 2
 ln "$tmp" "$dst"
 '''
+STAGE = REMOTE_ROOT + STAGE_INPUT
 
 
 def stage(host, revision, name, file, pin):
@@ -99,6 +115,52 @@ def stage(host, revision, name, file, pin):
             remote(host, STAGE, revision, name, pin, 'send', stdin=data, check=True)
     else:
         result.check_returncode()
+
+
+def warm_record(repo, revision, path):
+    """Bind independently recorded image IDs to the requested Git inputs."""
+    require(re.fullmatch('[0-9a-f]{40}', revision), 'Expected a full Git revision')
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size < 1024,
+            'Expected a regular warm image record')
+    lines = path.read_text(encoding='ascii').splitlines()
+    require(len(lines) == 5 and all(re.fullmatch(r'abyssme-builder:[\w.-]+ sha256:[0-9a-f]{64}', line)
+                                    for line in lines[3:]), 'Invalid warm image record')
+    for name, line in zip(BUILDER_INPUTS, lines):
+        blob = git(repo, 'show', f'{revision}:tools/remote-build/{name}')
+        require(line == f'{sha256(blob).hexdigest()}  {name}', f'Warm image record differs for {name}')
+    return '\n'.join(lines[:3]), lines[3], lines[4]
+
+
+def run_warm(host, script, base, revision, pins, paths, record, output):
+    # Keep one SSH session and one server lock. The runner requests each
+    # missing file only after it has inspected both local images.
+    require(b'--require-warm-images' in script, 'Selected runner lacks warm image support')
+    command = ('export ABYSSME_JOINT_BASE=$1 ABYSSME_JOINT_SHA256=$2; shift 2\n'
+               'stage_joint_input() (\n' + STAGE_INPUT + ')\n' + script.decode())
+    argv = ssh_command(host, command, base, pins[-1], revision, 'debug', 'joint', *pins[:3],
+                       '--require-warm-images', *record)
+    with subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=output) as proc:
+        for name, path in zip(ARCHIVES, paths):
+            request = proc.stdout.readline(256)
+            output.write(request)
+            output.flush()
+            if request == f'Joint cached {name}\n'.encode():
+                continue
+            require(request == f'Joint send {name}\n'.encode(),
+                    f'Warm build stopped before uploading {name}, see runner.log')
+            require(path.is_file() and not path.is_symlink(), f'Expected a regular file for {name}')
+            with path.open('rb') as source:
+                remaining = os.fstat(source.fileno()).st_size
+                proc.stdin.write(f'{remaining}\n'.encode())
+                while remaining:
+                    block = source.read(min(remaining, 1 << 20))
+                    require(block, f'Short input for {name}')
+                    proc.stdin.write(block)
+                    remaining -= len(block)
+                proc.stdin.flush()
+        proc.stdin.close()
+        shutil.copyfileobj(proc.stdout, output)
+        require(proc.wait() == 0, 'Warm build failed, see runner.log')
 
 
 def fetch(host, run, name, dest):
@@ -185,22 +247,28 @@ def verify_receipts(evidence, base, revision, pins):
 
 def build(args, repo, evidence, artifacts):
     base, revision = args.base, args.revision
+    record = warm_record(repo, revision, args.require_warm_images) if args.require_warm_images else None
     bundle = Path.cwd() / 'app.bundle'
     paths = [args.pair / name for name in ARCHIVES[:2]] + [args.kit, bundle]
     for file, expected in zip(paths[:3], args.pins):
         require(file.is_file() and not file.is_symlink() and is_zipfile(file) and digest(file) == expected,
                 f'Unverified local input {file.name}')
     pins = [*args.pins, make_delta(repo, base, revision, bundle)]
-    for name, path, pin in zip(ARCHIVES, paths, pins):
-        print('Checking', name, pin, flush=True)
-        stage(args.host, revision, name, path, pin)
     script = git(repo, 'show', revision + ':' + RUNNER)
-    command = 'export ABYSSME_JOINT_BASE=$1 ABYSSME_JOINT_SHA256=$2; shift 2; exec bash -s -- "$@"'
     # A dedicated script from the pinned revision avoids changing the shared server runner.
     with (evidence / 'runner.log').open('xb') as output:
-        remote(args.host, command, base, pins[-1], revision, 'debug', 'joint', *pins[:3],
-               input=script, stdout=output, stderr=subprocess.STDOUT, check=True)
+        if record:
+            run_warm(args.host, script, base, revision, pins, paths, record, output)
+        else:
+            for name, path, pin in zip(ARCHIVES, paths, pins):
+                print('Checking', name, pin, flush=True)
+                stage(args.host, revision, name, path, pin)
+            command = 'export ABYSSME_JOINT_BASE=$1 ABYSSME_JOINT_SHA256=$2; shift 2; exec bash -s -- "$@"'
+            remote(args.host, command, base, pins[-1], revision, 'debug', 'joint', *pins[:3],
+                   input=script, stdout=output, stderr=subprocess.STDOUT, check=True)
     ticket = completed_run(args.host, base, revision, pins, evidence / 'runner.log')
+    if record:
+        ticket['imageId'] = record[2].split()[1]
     download(args.host, ticket, evidence, artifacts)
 
 
@@ -224,6 +292,8 @@ def download(host, ticket, evidence, artifacts):
     require(isinstance(pins, list) and len(pins) == 4 and
             all(re.fullmatch('[0-9a-f]{64}', v) for v in [*pins, ticket['receiptsSha256']]),
             'Invalid joint build digests')
+    if 'imageId' in ticket:
+        require(re.fullmatch(r'sha256:[0-9a-f]{64}', ticket['imageId']), 'Invalid warm image ID')
     # The launcher retains evidence but discards temporary and partial artifacts.
     with (evidence / TRANSFER).open('x') as out:
         json.dump(ticket, out, indent=2)
@@ -234,6 +304,9 @@ def download(host, ticket, evidence, artifacts):
         fetch(host, run, name, dest)
         summary.update(f'{digest(dest)}  {name}\n'.encode('ascii'))
     require(summary.hexdigest() == ticket['receiptsSha256'], 'Changed build receipts since completion')
+    if 'imageId' in ticket:
+        require((evidence / 'IMAGE-ID.txt').read_text() == ticket['imageId'] + '\n',
+                'Build receipt differs from the reviewed portable image')
     info = verify_receipts(evidence, base, revision, pins)
     candidate = Path.cwd() / 'candidate.apk'
     fetch(host, run, info['apk'], candidate)
@@ -246,6 +319,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', default='abyssdeck-server')
     parser.add_argument('--resume', type=Path, help='Download only, using the saved JOINT-TRANSFER.json')
+    parser.add_argument('--require-warm-images', type=Path, metavar='RECORD',
+                        help='Require the reviewed local builder image pair before uploading, never build or pull')
     parser.add_argument('--base', help='Full public parent SHA')
     parser.add_argument('--revision', help='Full reviewed HEAD SHA')
     parser.add_argument('--pair', type=Path)
@@ -255,7 +330,7 @@ def main():
     if str(Path.cwd()) != os.getenv('ABYSSME_WORK_DIR'):
         parser.error('Invoke through tools/remote-build/test-build.py')
     build_options = (args.base, args.revision, args.pair, args.kit, args.pins)
-    if args.resume and any(v is not None for v in build_options):
+    if args.resume and (args.require_warm_images or any(v is not None for v in build_options)):
         parser.error('--resume accepts only --host and the saved transfer file')
     if not args.resume and not all(build_options):
         parser.error('a new build requires --base, --revision, --pair, --kit and --pins')

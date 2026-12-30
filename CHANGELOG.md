@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Prebuilt images for the private ARM64 preview
+
+Added an opt-in [image check for joint builds](docs/checks/2026-12-30-joint-warm.md) so a shared builder can decline a cold build before upload. No production job or release was started.
+
 ## 2026-12-30 — GameKing ADPCM host check (#94, #161)
 
 Added a local [GM-218 decoding and DAC test](docs/checks/2026-12-30-gameking-service.md) using generated sounds and tables. Guest audio, Android and hardware are unverified.

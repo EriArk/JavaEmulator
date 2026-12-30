@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Prebuilt images for the private ARM64 preview (2026-12-30)
+
+The optional Linux joint builder can verify two existing image IDs and the build recipes under one server lock before it requests private inputs. It skips both Docker builds, checks again and starts the selected image by ID without a pull. [17 local tests](checks/2026-12-30-joint-warm.md) passed. The server, trusted image IDs and APK are unverified.
+
 ## GameKing ADPCM host check (#94, #161) (2026-12-30)
 
 An independent decoder now accepts caller-supplied tables in a Linux probe. Synthetic checks covered all 256 byte values, seven rates, 11,200 stereo frames and seven state restores. No BIOS data was imported. Game playback still needs a permitted table source and verification of the mixer. The active player is unchanged. [Evidence](checks/2026-12-30-gameking-service.md).
