@@ -32,7 +32,7 @@ final class Xna implements Closeable {
     private Touches.Contact[] points = new Touches.Contact[0];
     private boolean paused = true, failed, saveRequested, closed;
     private int soundStarts;
-    private long total;
+    private long elapsed, total;
     private long frames = Long.getLong("abyssme.wp7.frames", 0L);
     final Screen screen = new Screen();
     final Touches touches = new Touches();
@@ -72,7 +72,9 @@ final class Xna implements Closeable {
     synchronized boolean frame() throws IOException {
         if (paused || exited || closed || failed) return false;
         try {
-            total += interval;
+            // A new TargetElapsedTime during Update applies to the next step.
+            elapsed = interval;
+            total += elapsed;
             points = touches.snapshot(total);
             soundStarts = 0;
             vm.start();
@@ -189,7 +191,7 @@ final class Xna implements Closeable {
                 require(interval >= 160000 && interval <= 10000000, "Unsupported XNA tick rate");
                 return null;
             case GAME + ".Exit/0": exited = true; return null;
-            case XNA + "GameTime.get_ElapsedGameTime/0": return interval;
+            case XNA + "GameTime.get_ElapsedGameTime/0": return elapsed;
             case XNA + "GameTime.get_TotalGameTime/0": return total;
             case XNA + "GameTime.get_IsRunningSlowly/0": return 0;
             case "System.TimeSpan.FromTicks/1": return p[0];

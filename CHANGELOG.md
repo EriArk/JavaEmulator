@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep WP7 movement and frame time in sync
+
+WP7 games changing TargetElapsedTime during Update now receive the new interval from the next step. [Host movement and touch test for #77 and #161](docs/checks/2026-12-30-wp7-gameplay.md).
+
 ## 2026-12-30 — Reset PicoSystem wake timing on restart
 
 PicoSystem now starts the boot notification and sleep intervals afresh on reopen. [Host regression and patch evidence for #112 and #161](docs/checks/2026-12-30-picosystem-followup.md).
