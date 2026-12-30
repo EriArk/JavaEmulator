@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep keypad sizes when importing a shared phone layout
+
+Fixed numeric keys reverting to their original size when a shared touch profile crossed native phone layouts. Kept the target's remapped actions and special keys. A manual copy retains its own editing rules. [Checks for #190 and #194](docs/checks/2026-12-30-touch-import-review.md)
+
 ## 2026-12-30 — Wrap V.Smile Pocket pointer accesses at the selected address width
 
 Fixed a V.Smile Pocket palette read that crossed from RAM into cartridge space on pointer overflow. [Generated guest and save check](docs/checks/2026-12-30-vsmile-play.md)

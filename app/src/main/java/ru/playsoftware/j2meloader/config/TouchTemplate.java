@@ -258,7 +258,9 @@ public final class TouchTemplate {
                 b.code = ControllerInput.UNBOUND;
             // A shared group offset is meaningful on another native set. Individual buttons
             // are portable only for common roles, never by the numeric label on a key.
-            if (nativeKeys(source) && nativeKeys(result)) {
+            if (automatic && nativeKeys(source) && keypad(source)) {
+                projectPhonePositions(result, target);
+            } else if (nativeKeys(source) && nativeKeys(result)) {
                 // Keep target-only keys (e.g. a crank) in their existing positions.
                 result.buttonGeometry = target.buttonGeometry == null ? new HashMap<>() :
                         new HashMap<>(target.buttonGeometry);
@@ -268,48 +270,52 @@ public final class TouchTemplate {
                     if (mapped != null) result.buttonGeometry.put(id.substring(0,5) + geometryPrefix(result) + mapped,
                             source.buttonGeometry.get(id));
                 }
-                result.platformTouchMappings = target.platformTouchMappings == null ? null :
-                        new HashMap<>(target.platformTouchMappings);
-            } else if (automatic && nativeKeys(source) && target.platformControls == null) {
-                projectPhonePositions(result);
             }
         }
         preserveOtherVariants(result, target);
         return ProfilesManager.copy(result);
     }
 
-    // A native phone keypad and the generic phone draw the same digit pad and D-pad.
-    // Translate their position IDs before merging missing orientations and overlay modes.
-    private void projectPhonePositions(ProfileModel result) {
-        if (result.touchPlacements != null) {
+    // Native phones construct separate button objects for the same standard keypad.
+    // Translate these slots before merging missing orientations and overlay modes.
+    private void projectPhonePositions(ProfileModel result, ProfileModel target) {
+        boolean nativeTarget = nativeKeys(result);
+        if (nativeTarget && target.platformTouchMappings != null)
+            result.platformTouchMappings = new HashMap<>(target.platformTouchMappings);
+        if (!nativeTarget && result.touchPlacements != null) {
             HashMap<String, TouchPlacement> groups = new HashMap<>();
             result.touchPlacements.forEach((id, p) -> groups.put(id.replace(":platform:", ":" + PHONE + ":"), p));
             result.touchPlacements = groups;
         }
-        if (result.buttonGeometry == null) return;
-        HashMap<String, ButtonGeometry> buttons = new HashMap<>();
+        Map<String, ButtonGeometry> imported = result.buttonGeometry;
+        if (imported == null && !nativeTarget) return;
+        result.buttonGeometry = nativeTarget && target.buttonGeometry != null
+                ? new HashMap<>(target.buttonGeometry) : new HashMap<>();
+        if (imported == null) return;
         String prefix = source.platformControls.slotPrefix();
-        for (Map.Entry<String, ButtonGeometry> item : result.buttonGeometry.entrySet()) {
+        for (Map.Entry<String, ButtonGeometry> item : imported.entrySet()) {
             String id = item.getKey();
             String slot = id.substring(5 + geometryPrefix(source).length());
             if (slot.startsWith(prefix)) {
                 int code;
                 try { code = Integer.parseInt(slot.substring(prefix.length())); }
                 catch (NumberFormatException unknown) { continue; }
-                if (!TouchMappings.validCode(code)) continue; // No Call, Clear or End on the generic pad.
-                // The native binding does not follow this key. Keep its position, but
-                // do not label or hide the destination key for a different action.
-                Integer bound = source.platformTouchMappings == null ? null : source.platformTouchMappings.get(slot);
-                if ((bound != null && bound != code)
-                        || (source.touchChords != null && source.touchChords.containsKey(slot))) {
+                if (!TouchMappings.validCode(code)) continue; // Leave Call, Clear and End to the target.
+                String mapped = nativeTarget ? result.platformControls.slotPrefix() + code : "literal:" + code;
+                // Keep the position without labelling or hiding a different action.
+                if (customPhoneAction(source, slot, code) || nativeTarget && customPhoneAction(target, mapped, code)) {
                     item.getValue().caption = null;
                     item.getValue().hidden = false;
                 }
-                slot = "literal:" + code;
+                slot = mapped;
             } else if (!slot.matches("literal:-[12]:-[34]")) continue; // Diagonals already use literal IDs.
-            buttons.put(id.substring(0, 5) + geometryPrefix(result) + slot, item.getValue());
+            result.buttonGeometry.put(id.substring(0, 5) + geometryPrefix(result) + slot, item.getValue());
         }
-        result.buttonGeometry = buttons;
+    }
+
+    private static boolean customPhoneAction(ProfileModel p, String slot, int code) {
+        Integer bound = p.platformTouchMappings == null ? null : p.platformTouchMappings.get(slot);
+        return bound != null && bound != code || p.touchChords != null && p.touchChords.containsKey(slot);
     }
 
     private void preserveOtherVariants(ProfileModel draft, ProfileModel target) {

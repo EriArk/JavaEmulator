@@ -109,4 +109,76 @@ public class TouchRotationTest {
         assertNull(phone.platformTouchMappings);
         assertTrue(phone.touchGamepadMappings.isEmpty());
     }
+
+    @Test public void nativePhoneFollowsBothWidthsAfterResettingOnlyTheGameGeometry() {
+        ProfileModel source = wipi();
+        String five = "0:platform:wipi:platform:wipi:53";
+        source.buttonGeometry.computeIfAbsent("tall:" + five, k -> new ButtonGeometry()).width = .8f;
+        source.buttonGeometry.computeIfAbsent("wide:" + five, k -> new ButtonGeometry()).width = 1.2f;
+        source.buttonGeometry.put("wide:0:platform:wipi:literal:-1:-3", new ButtonGeometry());
+        SharedProfiles.Catalog catalog = new SharedProfiles.Catalog();
+        SharedProfiles.Entry entry = CONTROLS.create(catalog, "ActionProfile", TouchTemplate.values(source));
+        CONTROLS.selectTouchDefault(catalog, entry, "wipi");
+        ProfileModel game = new ProfileModel();
+        game.sharedSettings = true;
+        game.platformControls = PlatformControls.forEngine("gnex");
+        CONTROLS.assign(game, null, catalog);
+        String target = "0:platform:gnex:platform:gnex:53";
+        assertTrue(game.buttonGeometry.containsKey("tall:" + target));
+        assertEquals(.8f, game.buttonGeometry.get("tall:" + target).width, 0);
+        assertEquals(1.2f, game.buttonGeometry.get("wide:" + target).width, 0);
+        assertTrue(game.buttonGeometry.containsKey("wide:0:platform:gnex:literal:-1:-3"));
+
+        game.buttonGeometry.get("wide:" + target).width = .7f;
+        game.touchOpacity = 65;
+        CONTROLS.capture(game);
+        source.buttonGeometry.get("wide:" + five).width = 1.1f;
+        entry.values = TouchTemplate.values(source);
+        CONTROLS.assign(game, null, catalog);
+        assertEquals(.7f, game.buttonGeometry.get("wide:" + target).width, 0);
+        CONTROLS.clear(game, "buttonGeometry", catalog);
+        assertEquals(1.1f, game.buttonGeometry.get("wide:" + target).width, 0);
+        assertEquals(.8f, game.buttonGeometry.get("tall:" + target).width, 0);
+        assertEquals(65, game.touchOpacity);
+        assertEquals(1, game.sharedOverrides.size());
+    }
+
+    @Test public void nativePhoneKeepsItsOwnActionsAndSpecialKeys() {
+        ProfileModel source = wipi();
+        String from = "tall:0:platform:wipi:platform:wipi:";
+        ButtonGeometry changed = new ButtonGeometry();
+        changed.caption = "Seven";
+        changed.hidden = true;
+        changed.width = .8f;
+        source.buttonGeometry.put(from + 53, changed);
+        source.buttonGeometry.computeIfAbsent(from + 54, k -> new ButtonGeometry()).caption = "Six";
+        source.buttonGeometry.computeIfAbsent(from + 55, k -> new ButtonGeometry()).caption = "Seven";
+        source.buttonGeometry.put(from + "-10", new ButtonGeometry());
+        source.platformTouchMappings = new HashMap<>();
+        source.platformTouchMappings.put("platform:wipi:53", (int) '7');
+        TouchTemplate template = new TouchTemplate("ActionProfile", source);
+        ProfileModel target = new ProfileModel();
+        target.platformControls = PlatformControls.forEngine("brew");
+        String to = "tall:0:platform:keypad:platform:keypad:";
+        target.buttonGeometry = new HashMap<>();
+        target.buttonGeometry.computeIfAbsent(to + "-8", k -> new ButtonGeometry()).width = 1.3f;
+        target.platformTouchMappings = new HashMap<>();
+        target.platformTouchMappings.put("platform:keypad:55", (int) '9');
+        // A manual copy still starts with the target keypad's standard actions.
+        assertFalse(template.draft(target).platformTouchMappings.containsKey("platform:keypad:55"));
+        CONTROLS.applyValues(target, template.defaultsFor(target));
+
+        assertTrue(target.buttonGeometry.containsKey(to + 53));
+        assertEquals(.8f, target.buttonGeometry.get(to + 53).width, 0);
+        assertNull(target.buttonGeometry.get(to + 53).caption);
+        assertFalse(target.buttonGeometry.get(to + 53).hidden);
+        assertEquals("Six", target.buttonGeometry.get(to + 54).caption);
+        assertNull(target.buttonGeometry.get(to + 55).caption);
+        assertEquals(Integer.valueOf('9'), target.platformTouchMappings.get("platform:keypad:55"));
+        assertEquals(1, target.platformTouchMappings.size());
+        assertFalse(target.buttonGeometry.containsKey(to + "-10"));
+        assertEquals(1.3f, target.buttonGeometry.get(to + "-8").width, 0);
+        assertTrue(template.source.buttonGeometry.get(from + 53).hidden);
+        assertEquals("Seven", template.source.buttonGeometry.get(from + 53).caption);
+    }
 }

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Keep keypad sizes when importing a shared phone layout (2026-12-30)
+
+A WIPI default now maps the positions and sizes of standard keys onto GNEX and BREW in portrait and landscape. Platform actions and individual settings stay local. Five JVM tests passed. Separate processes exercised assignment, local edits, reset and export on generated data. Android and physical play are pending. [Results](checks/2026-12-30-touch-import-review.md)
+
 ## Wrap V.Smile Pocket pointer accesses at the selected address width (2026-12-30)
 
 The independent board wraps ordinary pre-increment at 16 bits and keeps DS addressing at 22 bits. The generated guest recovered its red sprite and replayed an earlier checkpoint with byte-identical video, audio and state. Linux only. [Checks](checks/2026-12-30-vsmile-play.md)
