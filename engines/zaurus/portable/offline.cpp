@@ -2,6 +2,7 @@
 // The Spitz uses the PXA interpreter. It cannot execute Palm 68k instructions.
 // Keep Frond's inactive PACE chunk in a whole-machine checkpoint without UAE.
 #include "NetworkSimulation.h"
+#include "native_boundary.h"
 #include "net/WifiRouter.h"
 #include "pace.h"
 #include "pace_patch.h"
@@ -10,6 +11,11 @@
 #include <stdexcept>
 
 extern "C" const char abyssme_zaurus_portable_v1[] = "Zaurus Spitz interpreter";
+
+// The upstream monitor can query the Palm UI. Spitz has no Palm UI task.
+std::string NativeBoundary::InspectUiApp(SoC&) {
+    return R"({"available":false,"reason":"unsupported-profile"})";
+}
 
 namespace {
 [[noreturn]] void unsupported() {
