@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Second GP32 direct-boot program (#87, #161) (2026-12-30)
+
+A source-built GPem diagnostic moved the square, restored the gradient, displayed both button lights and produced the expected stereo tone. A fresh Linux process reproduced six more frames and the next save. [Exact sources, toolchain and checks](checks/2026-12-30-gp32-gpem.md). The extra program is diagnostic only. A packaged FXE, ARM64 and Retroid remain open.
+
 ## WP7 game menu, controller input and cold restore (#77, #161, #190) (2026-12-30)
 
 PongTwo reached a match through the XAP installer. Signal Dock completed six catches, then restored progress, zones and Show FPS. The WP7 editor offers the supported Touch action. D-pad diagonals and stick input work without controller zones. [Isolated Android 13 runs and screenshots](checks/2026-12-30-wp7-card.md) and [11 JVM checks](checks/2026-12-30-wp7-window.md). No ARM64 device or release result.
