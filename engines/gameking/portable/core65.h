@@ -6,8 +6,12 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+// Mark a suspended CPU so older v1 readers reject unfinished transfers.
+enum { CPU65_DMA_ACTIVE = 0x80 };
 struct Cpu65 {
-    uint16_t pc, instruction, temporary;
+    uint16_t pc, instruction;
+    // The v1 temporary address was always zero with the W65C02 opcode table.
+    uint16_t dmaCycles;
     uint8_t a, x, y, sp, flags, opcode, clocks, waiting, stopped;
     // The board keeps its DAC timer phase in the v1 trailing padding byte.
     uint8_t dacOvershoot;
@@ -16,6 +20,7 @@ struct Cpu65 {
 bool core65_reset(struct Cpu65 *);
 void core65_load(const struct Cpu65 *);
 void core65_save(struct Cpu65 *);
+bool core65_instruction_complete(void);
 void core65_tick(bool irq);
 void core65_close(void);
 

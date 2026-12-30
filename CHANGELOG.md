@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GameKing transfer timing and saves (#94, #161)
+
+Fixed missed GameKing button changes and skipped audio values during memory transfers. Kept v1 slot size and marked unfinished transfers so old builds refuse them. [GM-218 and GM-220 host checks](docs/checks/2026-12-30-pocket-io.md).
+
 ## 2026-12-30 — Second GP32 direct-boot program (#87, #161)
 
 Added a [GP32 input, video and audio probe](docs/checks/2026-12-30-gp32-gpem.md) that uses a locally compiled GPem target. The guest sources and compiled GXB stay outside the repository. No change to shipped games or the core.

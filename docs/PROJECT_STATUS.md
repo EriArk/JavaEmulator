@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GameKing transfer timing and saves (#94, #161) (2026-12-30)
+
+The portable GM-218 and GM-220 now keep timers running through DMA and can resume between a read and a write. The generated input and DAC checks passed on Linux. An older Aerial Mini save reproduced 37 frames, PCM and final state. [Model, slot limits and evidence](checks/2026-12-30-pocket-io.md). Physical timing and Android are untested.
+
 ## Second GP32 direct-boot program (#87, #161) (2026-12-30)
 
 A source-built GPem diagnostic moved the square, restored the gradient, displayed both button lights and produced the expected stereo tone. A fresh Linux process reproduced six more frames and the next save. [Exact sources, toolchain and checks](checks/2026-12-30-gp32-gpem.md). The extra program is diagnostic only. A packaged FXE, ARM64 and Retroid remain open.

@@ -9,6 +9,7 @@
 namespace {
 constexpr unsigned program = 0x32, data = 0x34, sourceBank = 0x36;
 constexpr unsigned request = 0x3c, enable = 0x3e;
+constexpr unsigned dmaTrigger = 0x2c;
 const uint8_t *bios, *cartridge;
 bool color;
 unsigned hz;
@@ -19,6 +20,7 @@ struct State {
     unsigned frequency, prescaler, osc, lcd, audio, wake;
     unsigned base[5], oscillatorTimer;
 } s;
+static_assert(offsetof(Cpu65, dmaCycles) == 4 && offsetof(Cpu65, clocks) == 12);
 static_assert(offsetof(Cpu65, dacOvershoot) == 15 && sizeof(Cpu65) == 16);
 static_assert(offsetof(State, io) == 16 && sizeof(State) == 43204);
 
@@ -82,6 +84,26 @@ bool tclkRunning() {
     return (s.io[0x23] & 0x60) == 0x40;
 }
 
+void dmaTick() {
+    // One read and one write per byte. The write-only trigger's unused
+    // backing byte holds the value if a frame ends between the two clocks.
+    uint16_t from = word(0x28);
+    if (--s.cpu.dmaCycles & 1) {
+        s.io[dmaTrigger] = from & 0x8000 ? external(dataAddress(from, true)) : st_read(from, false);
+        return;
+    }
+    uint16_t to = word(0x2a);
+    if (to != dmaTrigger) st_write(to, s.io[dmaTrigger]);
+    s.io[dmaTrigger] = 0;
+    if (++from == 0) {
+        from = 0x8000;
+        put(sourceBank, (word(sourceBank) + 1) & 0x7ff);
+    }
+    put(0x28, from);
+    if (!(s.io[0x2d] & 16)) ++to;
+    put(0x2a, to);
+}
+
 void tick() {
     static constexpr unsigned divisors[] = {65536, 32768, 8192, 2048, 256, 32, 8, 2};
     if (tclkRunning()) {
@@ -127,24 +149,10 @@ void tick() {
         s.io[request] |= s.io[enable] & 16;
         s.wake = 10 + 300u * s.io[2];
     }
-    core65_tick((word(request) & word(enable) & 0x0f7f) != 0);
-}
-
-void dma(unsigned count) {
-    uint16_t from = word(0x28), to = word(0x2a);
-    // Count is inclusive. Transfers into the trigger register cannot start
-    // another DMA while this synchronous transfer owns the bus.
-    for (unsigned i = 0; i <= count; ++i) {
-        uint8_t byte = from & 0x8000 ? external(dataAddress(from, true)) : st_read(from, false);
-        if (to != 0x2c) st_write(to, byte);
-        if (++from == 0) {
-            from = 0x8000;
-            put(sourceBank, (word(sourceBank)+1) & 0x7ff);
-        }
-        if (!(s.io[0x2d] & 16)) ++to;
-    }
-    put(0x28, from);
-    put(0x2a, to);
+    // The interpreter issues the store on the first instruction clock.
+    // Finish that instruction, then hold the CPU while timers keep running.
+    if (s.cpu.dmaCycles && core65_instruction_complete()) dmaTick();
+    else core65_tick((word(request) & word(enable) & 0x0f7f) != 0);
 }
 
 void monochrome(uint32_t *pixels, uint16_t start) {
@@ -207,8 +215,14 @@ void run(unsigned buttons, uint32_t *pixels, int16_t *audio) {
 }
 
 bool valid(const State &state) {
-    return state.frequency < 48000 && state.osc < hz && state.cpu.clocks <= 12 &&
-           state.cpu.waiting <= 1 && state.cpu.stopped <= 1 && state.service <= 1;
+    const auto &cpu = state.cpu;
+    const unsigned clocks = cpu.clocks & ~CPU65_DMA_ACTIVE;
+    if (bool(cpu.clocks & CPU65_DMA_ACTIVE) != bool(cpu.dmaCycles)) return false;
+    if (cpu.dmaCycles > 8192 || (cpu.dmaCycles && (cpu.waiting || cpu.stopped))) return false;
+    // A latched byte implies the triggering instruction has already finished.
+    if ((cpu.dmaCycles & 1) ? clocks != 0 : state.io[dmaTrigger] != 0) return false;
+    return state.frequency < 48000 && state.osc < hz && clocks <= 12 &&
+           cpu.waiting <= 1 && cpu.stopped <= 1 && state.service <= 1;
 }
 }
 
@@ -242,6 +256,7 @@ uint8_t st_read(uint16_t address, bool) {
         return (dir & s.io[address]) | (~dir & pins);
     }
     if (address == 0x23) return s.prescaler;
+    if (address == dmaTrigger) return 0;
     if (address == 0x11 || address == 0x13) return s.io[address] | 0xf0;
     if (address == 0x16) return s.io[address] | 128;
     if (address == 0x30) return s.io[address] | 1;
@@ -289,7 +304,10 @@ void st_write(uint16_t address, uint8_t value) {
             s.reload[1] = value;
             if (tclkRunning() && !(s.io[0x26] & 8)) return;
             break;
-        case 0x2c: dma(((s.io[0x2d] & 15) << 8) | value); return;
+        case dmaTrigger:
+            // Inclusive 12-bit count, two ST2204 clocks per byte.
+            s.cpu.dmaCycles = 2 * (1 + ((s.io[0x2d] & 15) << 8) + value);
+            return;
         case 0x2d: value &= 31; break;
         case 0x3c: case 0x3d: value &= s.io[address]; break;
         case 0x3e: value &= 127; break;
