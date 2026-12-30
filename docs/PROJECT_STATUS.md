@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Check WP7 startup and exit registrations in the joint package (2026-12-30)
+
+The [joint Android check](checks/2026-12-30-joint-preview.md#wp7-manifest-and-process-check) accepted a linked WP7 resource manifest and correctly rejected the public RC 11 manifest. Seven focused tests passed. The PowerShell receipt condition was inspected only. Application merging and gameplay remain open.
+
 ## Assemble the joint ARM64 source supplement for review (2026-12-30)
 
 The [local supplement](checks/2026-12-30-joint-sources.md#full-local-export) at aa98d655 passed readback of 3,403 entries including the correction for the retired ExEn engine. Both source archives matched their pins. The Git checkout, Symbian sources and full rights assessment remain separate. Nothing was released.

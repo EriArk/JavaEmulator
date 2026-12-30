@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Check WP7 startup and exit registrations in the joint package
+
+Check the WP7 factory, launcher, player and close receiver when accepting a joint APK. [Binary resource test and limitations](docs/checks/2026-12-30-joint-preview.md#wp7-manifest-and-process-check).
+
 ## 2026-12-30 — Assemble the joint ARM64 source supplement for review
 
 Combined both reviewed source archives and removed only the superseded ExEn VM. Seven fixture tests and one full local export passed. [Source pins, result and limits for #161](docs/checks/2026-12-30-joint-sources.md).

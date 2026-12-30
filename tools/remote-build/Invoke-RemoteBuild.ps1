@@ -88,6 +88,7 @@ try {
         if ($info.applicationId -cne 'io.github.eriark.abyssme.jointcheck.debug' -or
                 $android.applicationId -cne $info.applicationId -or $android.abi -cne 'arm64-v8a' -or
                 $android.debug -isnot [bool] -or !$android.debug -or $android.zipalign -cne '-c -p 4' -or
+                $android.appComponentFactory -cne 'io.github.eriark.abyssme.wp7.EngineFactory' -or
                 $android.minSdk -cne '29' -or $android.targetSdk -cne '34' -or
                 $android.versionCode -cne [string]$info.versionCode -or $android.versionName -cne $info.version -or
                 $android.certificateSha256 -cnotmatch '^[0-9a-f]{64}$') {

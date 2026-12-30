@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from test_joint_apk import BADGING, CERTS
+from test_joint_apk import BADGING, CERTS, TREE
 
 HERE = Path(__file__).resolve().parent
 REV = 'd' * 40
@@ -80,7 +80,7 @@ class Driver(unittest.TestCase):
             self.assertEqual(CONTAINER.count("<<'PY'\n"), 1)
             code = CONTAINER.split("<<'PY'\n")[1].split('\nPY\n')[0].replace('/out', str(out))
             with patch('subprocess.run') as invoke, patch('subprocess.check_call'), \
-                    patch('subprocess.check_output', side_effect=[CERTS, BADGING]), \
+                    patch('subprocess.check_output', side_effect=[CERTS, BADGING, TREE]), \
                     patch.object(sys, 'argv', ['-', 'debug', REV, 'joint', 'symbian-release', *PINS]):
                 previous = Path.cwd()
                 try:

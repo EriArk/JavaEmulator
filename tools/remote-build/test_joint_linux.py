@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 import joint_linux as client
 import joint_apk
-from test_joint_apk import BADGING, CERTS
+from test_joint_apk import BADGING, CERTS, TREE
 
 
 def local_shell(host, script, *args, **options):
@@ -162,7 +162,7 @@ class Transport(unittest.TestCase):
         info = dict(revision=tip, mode='debug', target='joint', production_signed=False, device_tested=False,
                     applicationId=client.APP_ID, platformInputsSha256=pins[0], platformSourcesSha256=pins[1],
                     portableKitSha256=pins[2], apk=apk, sha256=value, ndkLinksSha256=client.digest(links),
-                    android=joint_apk.parse(BADGING, CERTS, 354, 'test'), versionCode=354, version='test',
+                    android=joint_apk.parse(BADGING, CERTS, 354, 'test', TREE), versionCode=354, version='test',
                     tests=dict(tests=2, errors=0, failures=0))
         record = self.work / 'BUILD-INFO.json'
         record.write_text(json.dumps(info))
@@ -170,6 +170,7 @@ class Transport(unittest.TestCase):
         for key, other in [('applicationId', 'public'), ('revision', base), ('apk', '../other.apk'),
                            ('device_tested', True), ('portableKitSha256', pins[0]),
                            ('ndkLinksSha256', pins[2]), ('mode', 'unsigned'), ('versionCode', 355),
+                           ('android', {**info['android'], 'appComponentFactory': 'other'}),
                            ('android', {**info['android'], 'debug': False})]:
             with self.subTest(key=key), self.assertRaises(ValueError):
                 record.write_text(json.dumps({**info, key: other}))

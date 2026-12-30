@@ -135,6 +135,26 @@ resolution. Confirm the selected variant, ndk-build options and final
 `libabysstama.so` against the unchanged [packaged pin](../../tools/remote-build/joint-public.sha256)
 during the server run.
 
+## WP7 manifest and process check
+
+The [APK inspector](../../tools/remote-build/joint_apk.py) now reads the
+packaged manifest via `aapt dump xmltree`. It requires the WP7 application
+component factory, the private launch activity and the private player
+and close receiver in `:wp7`. Both download clients check the recorded
+factory. No other target needs this factory.
+
+I linked the [portable WP7 manifest](../../engines/winphone/bridge/src/portable/AndroidManifest.xml)
+with a test package name using the cached Android 34 framework, `aapt2`
+and `aapt`. Its binary resource manifest passed. The [RC 11 APK](../releases/v1.0.0-rc.11/SHA256SUMS)
+correctly failed this preview check because it has the AndroidX factory.
+Seven focused tests of Android outputs, the builder and the Linux client
+passed. Their negative cases covered the wrong factory, deleted or misplaced
+components, altered exports and changed processes. The PowerShell change
+was inspected only. There was no merged application build, signature test
+on a joint APK or runtime exercise. Ignored local evidence is in
+`build/continuation-1229/logs/{joint-manifest,rc11-tree}` and the resource
+directory named by `build/continuation-1229/wp7-tree-path`.
+
 ## Remaining evidence
 
 A clean checkout on the authorized builder must still compile the full

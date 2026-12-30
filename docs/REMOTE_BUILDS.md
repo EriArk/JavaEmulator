@@ -337,7 +337,9 @@ the server lock and memory and CPU limits.
 Retain the runner log, image ID, checkout receipt, test counts, APK hash,
 Android verification and NDK report. Android Build Tools must confirm
 the debug package name and flag, version, SDK levels and ARM64 ABI from
-the APK, verify its signature and check regular ZIP alignment. The recorded
+the APK, verify its signature and check regular ZIP alignment. Inspect
+the [WP7 factory, receiver and activity registrations](checks/2026-12-30-joint-preview.md#wp7-manifest-and-process-check)
+in the compiled manifest as part of this check. The recorded
 certificate digest identifies this debug build only. The ZIP check cannot
 certify 16 KiB ELF alignment. The Linux client also checks the exact
 set of direct links and compares their downloaded bytes with the NDK
