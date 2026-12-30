@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## AntiAir scoring during a GameKing effect (#94, #161) (2026-12-30)
+
+The [GM-218 homebrew check](checks/2026-12-30-gameking-effect.md) restored mid-effect and scored 200 with Right and A. The same path with Right alone kept 100. All 49 restored frames and states matched uninterrupted play. This Linux check used a timed substitute for firmware services. Real game audio remains unverified.
+
 ## Five optional iPhone component credits (#161) (2026-12-30)
 
 The [16 KiB candidate selector](checks/2026-12-30-iphone-five.md) can now preserve two native credits and three original GL notices in the same private archive. All five inputs matched their sources. The normal recipe and default selection are unchanged. Local miniature archives only.

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — AntiAir scoring during a GameKing effect (#94, #161)
+
+Added an [AntiAir replay and control](docs/checks/2026-12-30-gameking-effect.md) covering a second fire command while the previous effect is busy. The test records requests and scores. PCM is still silent with the local launcher. No firmware or game was added.
+
 ## 2026-12-30 — Five optional iPhone component credits (#161)
 
 Included verified binding notices from two pinned Cargo archives when the maintainer requests iPhone credits. [Seven focused tests and a source comparison](docs/checks/2026-12-30-iphone-five.md) checked the optional input and source archives. No binary was released.
