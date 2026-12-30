@@ -451,11 +451,17 @@ no signing configuration, and remains non-installable until signed. Ordinary
 Release still fails when signing credentials are missing. Rehearsal/debug modes
 remain separate. Do not upload an unsigned artifact as a public release APK.
 
-Keep `keystore.properties` and the maintainer keystore on the Windows machine.
-Use local Android Build Tools `zipalign` and `apksigner` to align, sign and verify
-the downloaded APK before following [RELEASING](RELEASING.md). Never place the
-keystore in the public checkout, builder image or SSH upload. APK signing, source
-bundles, runtime testing and publication remain explicit release steps.
+For the replacement identity starting with RC 12, the owner authorized
+server-side signing in a separate, private environment. Keep the encrypted
+keystore and its password outside the build tree, image, compiler mounts,
+caches and logs. Allow the signing step to read only the verified unsigned
+APK and required signing files. Disable network access for that step. Use
+`zipalign` and `apksigner`, compare the signer with the recorded public
+certificate and verify the final file again on the workstation. Keep the
+encrypted recovery copy separate from its password. Follow [RELEASING](RELEASING.md)
+before making any file public.
+
+### Historical Windows workflow through RC 11
 
 `SignApk.java` performs alignment, signing and certificate validation locally
 using Java's Properties parser for the existing signing configuration. Passwords
@@ -470,7 +476,7 @@ It refuses an existing output and removes only its own failed output/temp file.
   722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f
 ```
 
-The final argument is the existing official certificate fingerprint. Contributors
+The final argument is the historical RC 11 certificate fingerprint. Contributors
 using their own keys must supply their own expected fingerprint; those APKs are
 not official updates. Signing a server build does not authorize replacing an
 existing public version/tag with different bytes.

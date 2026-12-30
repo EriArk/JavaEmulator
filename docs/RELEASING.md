@@ -1,9 +1,9 @@
 # Manual release checklist
 
 GitHub Actions is disabled. Releases are prepared by a maintainer and published
-manually; this document does not enable automatic publishing. Compilation can
-use the isolated [remote builder](REMOTE_BUILDS.md); signing keys stay local and
-all artifact/source/runtime checks below still apply.
+manually. The [remote builder](REMOTE_BUILDS.md#signing-boundary) produces
+unsigned APKs. Keep signing isolated from compilation and apply all
+artifact, source and runtime checks below.
 
 ## Artifact policy
 
@@ -28,12 +28,17 @@ source sets; stale compiler outputs must not survive into a release.
 2. Run the local checks in [CONTRIBUTING](../CONTRIBUTING.md) for touch and controller modes.
    Record exactly which checks ran and which device/frontend cases remain
    untested; do not turn an earlier report into a fresh verification claim.
-3. From 0.4 onward, use the maintainer's private signing configuration to build
-   the unified `fdroid` release variant. Keep `io.github.eriark.abyssme` for
-   in-place Handheld upgrades. The legacy `phone` flavor is a migration/test
-   target, not a second public APK. The disposable contributor key is not a release key.
+3. Build the unified `fdroid` release variant. Starting with RC 12, use
+   `io.github.eriark.abyssme.app` and the replacement release signer.
+   Reserve `io.github.eriark.abyssme` for the original signing identity
+   through RC 11. The legacy `phone` flavor remains a migration/test target.
+   Never publish a package signed with a contributor or debug key.
 4. Inspect each APK's package ID, version, minimum Android and signing
-   certificate. Check upgrade/signature continuity with the previous release.
+   certificate. For RC 12, install beside an intact, populated RC 11 test
+   installation. Verify [backup and restore](LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12)
+   including a saved position and profiles, restart both apps and verify
+   the source data. Keep RC 11 out of the new automatic update channel.
+   For future releases check in-place upgrades against the new identity.
 5. Create release notes identifying the unified APK, changes, migration limits and
    test results. Compute SHA-256 after the final build, using the exact asset
    filenames in the checksum list. Keep the APKs in local build output until

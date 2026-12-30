@@ -16,6 +16,7 @@ def symbianExperiment = providers.gradleProperty('symbianExperiment').orNull == 
 def symbianRelease = providers.gradleProperty('symbianRelease').orNull == 'true'
 def symbianReleaseCheck = providers.gradleProperty('symbianReleaseCheck').orNull == 'true'
 def symbianEnabled = symbianExperiment || symbianRelease || symbianReleaseCheck
+def unifiedRelease = m3gExperiment == null && !symbianExperiment && !symbianReleaseCheck
 if (armv7 && (symbianEnabled || m3gExperiment != null || m3gReleaseCheck)) {
     throw new GradleException('ARMv7 is a Java/Mophun target without Symbian or research modes')
 }
@@ -293,6 +294,10 @@ android {
     }
 
     applicationVariants.all {
+        if (unifiedRelease && buildType.name == 'release' && flavorName == 'fdroid' && versionName ==~ /.+-rc\.\d+/) {
+            // Distinguish the two launchers and document roots during the RC 11 transfer.
+            resValue 'string', 'app_name', 'AbyssME RC' + versionName.tokenize('.').last()
+        }
         if (buildType.name == 'debug' && flavorName != 'midlet') {
             resValue 'string', 'app_name', (findProject(':dingoo-probe') != null || findProject(':piece-probe') != null || findProject(':gp32-probe') != null || findProject(':supervision-probe') != null || findProject(':megaduck-probe') != null || findProject(':cybiko-probe') != null || findProject(':flash-probe') != null || findProject(':gamate-probe') != null || findProject(':gameking-probe') != null || findProject(':palm-probe') != null || findProject(':mre-probe') != null || findProject(':webos-probe') != null || findProject(':b2g-probe') != null || findProject(':portfolio-probe') != null || findProject(':pocketpc-probe') != null) ? 'AbyssME Handhelds' : findProject(':wipi-probe') != null ? 'AbyssME WIPI' : flavorName == 'phone'
                     ? 'AbyssME Phone Debug' : symbianExperiment ? 'AbyssME Symbian Test' : 'AbyssME Debug'
@@ -312,6 +317,16 @@ android {
         test.java.srcDir 'src/sharedTest/java'
         androidTest.java.srcDir 'src/sharedTest/java'
         androidTest.assets.srcDir rootProject.file('test-games/sudoku-j2me')
+    }
+}
+
+// RC 11 cannot authorize a replacement signer. Keep its data accessible in
+// the original installation. Leave debug, rehearsal and Phone IDs unchanged.
+androidComponents {
+    onVariants(selector().withBuildType('release')) { variant ->
+        if (unifiedRelease && variant.flavorName == 'fdroid') {
+            variant.applicationId.set('io.github.eriark.abyssme.app')
+        }
     }
 }
 

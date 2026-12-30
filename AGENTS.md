@@ -25,8 +25,9 @@ GitHub Actions remains disabled; do not add automatic publishing as a side effec
 
 For maintainer APK builds, use the server workflow in `docs/REMOTE_BUILDS.md`
 by default (`tools/remote-build/Invoke-RemoteBuild.ps1`). Keep heavy SDK, Gradle
-and native compilation caches on the server, and signing keys on the Windows
-machine. Do not silently fall back to a heavy local build if the server is
+and native compilation caches on the server. For RC 12 onward, follow the
+owner-approved server signing boundary in `docs/REMOTE_BUILDS.md`. Keep all
+signing material outside compilation. Do not silently fall back to a heavy local build if the server is
 unavailable. Remote build success is not device or release acceptance.
 
 On the Linux workstation, run APK preparation, transfer, alignment and signing

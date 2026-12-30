@@ -4,6 +4,32 @@ Available from **Settings > Library > Library transfer**, including the 0.3
 beta releases. Keep the original installation and a
 backup until you have checked your games and saves in the destination app.
 
+## Moving from RC 11 to RC 12
+
+**Keep RC 11 installed and do not clear its storage.** The original signing
+key is unavailable. RC 12 installs alongside RC 11 under a new Android
+package ID. The new library starts empty. Nothing moves automatically.
+
+1. In **AbyssME** (RC 11), finish saving and exit all games. Prepare any
+   folder-only entries you want to transfer. Open **Settings > Library >
+   Library transfer > Back up library**. Save the ZIP outside either app's
+   storage in a private location. The ZIP is unencrypted.
+2. Back up each Symbian / N-Gage virtual phone separately through **Phone
+   backups**. Keep your own firmware, original game files and any separate
+   layout exports. Only data included by the source app can be restored.
+3. In **AbyssME RC12**, open **Settings > Library > Library transfer >
+   Restore backup**. Review and restore the ZIP before installing duplicates.
+   Restore each phone through **Phone backups**. An existing game's saves
+   take priority over a backup.
+4. Check your games, open a saved position, and check per-game settings and
+   [shared profiles](SHARED_PROFILES.md#backups-and-storage). Choose the
+   desired default again if it arrived as a named profile. Grant folder
+   access in the new app, review global preferences and recreate shortcuts.
+   Keep the original app and backups until you have checked your own data.
+
+See [backup limits](#between-abyssme-installations) before moving a large
+library. RC 11 cannot export features introduced in later backup formats.
+
 ## Sharp Zaurus in local development builds
 
 Close the player before backup or restore. Keep the ZIP private. It can
