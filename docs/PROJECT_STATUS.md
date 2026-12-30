@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Protect Motorola save transfers at launch (2026-12-30)
+
+[The MAGX launcher check](checks/2026-12-30-gp2x-phone-launch.md) kept existing card bytes and the regular save across two JVMs. Unsupported tar types stopped the transfer before a save was assigned. Generated files and a JNI stand-in only.
+
 ## Carry native phone button positions into the Java default (2026-12-30)
 
 [WIPI to Java inheritance](checks/2026-12-30-touch-rotation.md) preserves the positions and sizes of shared keys and groups across portrait, square and landscape layouts. Discarded bindings no longer hide or relabel the Java button. Three host tests passed and three JVMs exercised inheritance, overrides and removal. Retroid rotation and input remain open.

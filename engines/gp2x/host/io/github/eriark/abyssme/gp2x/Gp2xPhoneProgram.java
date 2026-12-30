@@ -21,6 +21,7 @@ import java.util.zip.CRC32;
 import java.util.zip.GZIPInputStream;
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
+import org.apache.commons.compress.archivers.tar.TarConstants;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
@@ -192,11 +193,14 @@ final class Gp2xPhoneProgram {
             TarArchiveEntry item;
             while ((item = tar.getNextEntry()) != null) {
                 if (++count > 8192 || !item.isCheckSumOK() || item.isSparse()) throw new IOException(PROGRAM);
+                // Commons Compress can classify a FIFO as a file or a link ending in '/' as a directory.
+                byte type = item.getLinkFlag();
+                if (type != TarConstants.LF_NORMAL && type != TarConstants.LF_OLDNORM && type != TarConstants.LF_DIR)
+                    throw new IOException("Save transfer requires regular files and directories in the MAGX tar installer. Keep the original card.");
                 if (item.isDirectory()) {
                     if (item.getSize() != 0) throw new IOException(PROGRAM);
                     continue;
                 }
-                if (!item.isFile() || item.isLink() || item.isSymbolicLink()) throw new IOException(PROGRAM);
                 String name = item.getName();
                 while (name.startsWith("./")) name = name.substring(2);
                 checkName(name);
