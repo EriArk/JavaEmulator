@@ -9,6 +9,7 @@ import android.os.*;
 import android.widget.Toast;
 import java.io.*;
 import java.nio.file.Files;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import io.github.eriark.abyssme.storage.StoragePaths;
@@ -41,21 +42,32 @@ public final class NewtonActivity extends HandheldActivity {
             pkg = library.game(this, id);
             prepareSession(new File(Config.getConfigsDir(), "newton-" + id));
             picking = state != null && state.getBoolean("picking");
-            if (!picking) {
-                if (NewtonLibrary.selected(this).isFile())
-                    open();
-                else
-                    choose();
-            }
+            if (!picking)
+                open();
         } catch (IOException | RuntimeException ex) {
             fail(ex.toString());
         }
     }
-    private void choose() {
-        new AlertDialog.Builder(this)
-            .setTitle("Newton firmware")
-            .setMessage("Choose a MessagePad 2000 or 2100 ROM, or a ZIP containing the ROM.")
-            .setPositiveButton("Choose ROM",
+    private File data(File rom) {
+        return new File(StoragePaths.library(this), "newton/data/" + id + "/" + rom.getName());
+    }
+    private void choose(File unavailable) {
+        AlertDialog.Builder dialog = new AlertDialog.Builder(this).setTitle("Newton firmware");
+        List<File> images = NewtonLibrary.installed(this, Integer.MAX_VALUE);
+        if (unavailable != null && !images.isEmpty())
+            images.remove(unavailable);
+        if (images.isEmpty()) {
+            dialog.setMessage("Choose a MessagePad 2000 or 2100 ROM, or a ZIP containing the ROM.");
+        } else {
+            String[] labels = new String[images.size()];
+            for (int i = 0; i < images.size(); i++) {
+                File rom = images.get(i);
+                boolean saved = new File(data(rom), "session.state").isFile();
+                labels[i] = (saved ? "Session · " : "ROM · ") + rom.getName().substring(0, 12);
+            }
+            dialog.setItems(labels, (d, i) -> changeRom(() -> NewtonLibrary.select(this, images.get(i))));
+        }
+        dialog.setPositiveButton("Choose ROM",
                 (d, w) -> {
                     picking = true;
                     startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
@@ -91,9 +103,23 @@ public final class NewtonActivity extends HandheldActivity {
                 finish();
             return;
         }
+        changeRom(() -> library.installSystemFile(this, file, null));
+    }
+    private interface RomChange {
+        void apply() throws IOException;
+    }
+    private void retryRom(Exception error, File unavailable) {
+        runOnUiThread(() -> {
+            if (!isDestroyed() && !isFinishing()) {
+                Toast.makeText(this, error.getMessage(), Toast.LENGTH_LONG).show();
+                choose(unavailable);
+            }
+        });
+    }
+    private void changeRom(RomChange change) {
         LOADER.execute(() -> {
             try {
-                library.installSystemFile(this, file, null);
+                change.apply();
                 runOnUiThread(() -> {
                     if (isDestroyed() || isFinishing())
                         return;
@@ -103,20 +129,25 @@ public final class NewtonActivity extends HandheldActivity {
                         open();
                 });
             } catch (IOException | RuntimeException ex) {
-                runOnUiThread(() -> {
-                    if (!isDestroyed()) {
-                        Toast.makeText(this, ex.getMessage(), Toast.LENGTH_LONG).show();
-                        choose();
-                    }
-                });
+                retryRom(ex, null);
             }
         });
     }
     private void open() {
-        setContentView(new android.widget.ProgressBar(this));
         File rom = NewtonLibrary.selected(this);
-        File dir = new File(StoragePaths.library(this), "newton/data/" + id + "/" + rom.getName());
+        if (rom == null) {
+            choose(null);
+            return;
+        }
+        setContentView(new android.widget.ProgressBar(this));
+        File dir = data(rom);
         LOADER.execute(() -> {
+            try {
+                NewtonLibrary.verify(this, rom);
+            } catch (IOException | RuntimeException ex) {
+                retryRom(ex, rom);
+                return;
+            }
             try {
                 Files.createDirectories(dir.toPath());
                 long machine = NewtonGuest.open(rom.getPath(), dir.getPath(), pkg.getPath());
@@ -277,7 +308,7 @@ public final class NewtonActivity extends HandheldActivity {
         });
         menu.action("Newton firmware", android.R.drawable.ic_menu_manage, () -> {
             menu.dismiss();
-            choose();
+            choose(null);
         });
     }
     @Override

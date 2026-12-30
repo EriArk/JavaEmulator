@@ -29,7 +29,7 @@ ids	route	player	entry	evidence	scope
 29	base	required	setup	EpochLibrary#egpcboot.bin|EpochGameActivity#bios.isFile()	The 4 KiB firmware also contains playable software. Cartridges need it too.
 30	base	override	shelf	ThumbyFirmware#thumby/system|ThumbyGameActivity#thumby.rom|ThumbyGameActivity#micropython.uf2|catalog/Rp2040Boot.java#NoSuchFileException	Two independent defaults. Recheck both overrides and mixed fallback before replacing either file.
 31	base	none	-	ThumbyColorActivity#startBoard(|engines/boards/rp2350.c#(void)rom|engines/boards/verify.gradle#boards.add('pico')	Python runtime or native RP2350 UF2 game. Current source checks the board module. RC 11 payload gap recorded in engines/boards/README.md.
-32	base	conditional	shelf	EspboyActivity#siliconRom(|engines/boards/esp8266.cpp#rom_length != 65536|engines/boards/verify.gradle#boards.add('esp')	LGE uses its own VM. Native BIN needs both the board module and a player silicon ROM. RC 11 lacks the module per engines/boards/README.md.
+32	base	conditional	setup	EspboyLibrary#missingSystemFile(|handheld/BoardRuntime.java#missingEspSystem(|EspboyActivity#siliconRom(|engines/boards/verify.gradle#boards.add('esp')	LGE uses its own VM. Native BIN requests the user silicon ROM only if the ESP8266 board runtime is present. RC 11 lacks the module per engines/boards/README.md.
 33	base	none	-	catalog/JskyPackages.java#SHELF = 33	Java carrier package.
 34,50	base	none	-	catalog/DojaPackages.java#STAR_SHELF	DoJa and Star share Java installation. JAM describes the game.
 35	base	none	-	catalog/HandheldFormat.java#TizenWidget.SHELF	WGT web widgets. Native TPK is outside this route.
@@ -45,7 +45,7 @@ ids	route	player	entry	evidence	scope
 46	base	none	-	PicoLibrary#picogame Python	Python VM and its board helpers are build inputs. Individual grants still need review.
 47	base	required	player	PsionLibrary#PSION_SIBO|EpocActivity#psion/firmware|EpocActivity#firmwareKey(|app/build.gradle#exclude '**/PsionGuest.java'	EPOC32 SIS uses the player ROM picker. The visible menu lists 5mx and 7. Confirm Series 5 separately.
 47	tester	none	-	PsionLibrary#SiboPackage.install(|app/build.gradle#'PSION_SIBO'	SIBO OPL is a separate psionProbe path. Only EPOC needs the in-player ROM.
-48	base	required	shelf	NewtonLibrary#newton/firmware|NewtonLibrary#copyRom(|NewtonActivity#Newton firmware	Select an 8 MiB Newton ROM. The packaged extension cannot replace the OS.
+48	base	required	setup	NewtonLibrary#newton/firmware|NewtonLibrary#missingSystemFile(|NewtonLibrary#installSystemFile(	Import an 8 MiB Newton ROM if none is installed. Keep the player choice for existing ROMs and sessions.
 49	base	conditional	shelf	ZodiacLibrary#zodiac/firmware|ZodiacActivity#skipFirmware|ZodiacLibrary#installSystemFile(	Ecliptic allows skipping the updater. Verify title-specific database use and generated table provenance.
 51	base	none	-	catalog/EzplusPackages.java#SHELF = 51	KJX uses the Java carrier loader.
 52	base	required	setup	VSmileLibrary#biosRoot(|catalog/VSmileMedia.java#firmware(	Import one matching console BIOS. Recognition uses size and CRC.

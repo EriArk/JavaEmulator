@@ -40,7 +40,7 @@ ROUTES = HERE.relative_to(ROOT) / 'routes.tsv'
 OTHER = {1, 2, 3, 4, 33, 34, 50, 51}
 ENTRIES = {
     'none': {'-', 'artwork'}, 'required': {'phone', 'shelf', 'setup', 'player', 'image'},
-    'conditional': {'shelf'}, 'override': {'shelf'}, 'optional': {'shelf'},
+    'conditional': {'shelf', 'setup'}, 'override': {'shelf'}, 'optional': {'shelf'},
     'companion': {'android'}, 'image': {'image'},
 }
 
@@ -77,7 +77,7 @@ class Sources:
         for ref in refs.split('|'):
             file, _, token = ref.partition('#')
             path = Path(file)
-            if path.parts[:1] == ('catalog',):
+            if path.parts[:1] in (('catalog',), ('handheld',)):
                 path = cat.JAVA / path
             elif re.fullmatch(r'\w+', file) and provider:
                 path = provider.with_name(file + '.java')

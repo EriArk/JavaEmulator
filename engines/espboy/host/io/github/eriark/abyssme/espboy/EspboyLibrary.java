@@ -12,6 +12,7 @@ import ru.playsoftware.j2meloader.catalog.BoardFirmware;
 import java.util.*;
 import java.util.zip.*;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
+import ru.playsoftware.j2meloader.handheld.BoardRuntime;
 import ru.playsoftware.j2meloader.handheld.ManagedGameLibrary;
 
 public final class EspboyLibrary extends ManagedGameLibrary {
@@ -102,6 +103,11 @@ public final class EspboyLibrary extends ManagedGameLibrary {
     }
     static File siliconRom(Context context) {
         return new File(StoragePaths.library(context), "espboy/system/esp8266.rom");
+    }
+
+    @Override protected String missingSystemFile(Context context, String id, String format) {
+        File game = new File(new File(root(context), id), "program.bin");
+        return BoardRuntime.missingEspSystem(context.getAssets()::open, game, siliconRom(context));
     }
 
     @Override public void installSystemFile(Context context, Uri uri, String model) throws IOException {

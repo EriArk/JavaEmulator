@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Play setup for ESPboy and Apple Newton
+
+Added Play setup for [native ESPboy](docs/checks/2026-12-30-espboy-setup.md) and [Newton](docs/checks/2026-12-30-newton-setup.md), preserving the LGE path, existing flash and separate ROM sessions. Verified local host callbacks and eleven resource checks. Android UI and gameplay still need testing.
+
 ## 2026-12-30 — bada OSP touch release across pauses
 
 Fixed repeated presses and stale movements after an OSP pause. Verified callback order, text input and worker shutdown with a [generated ARM guest on Linux](docs/checks/2026-12-30-bada-input.md). Local source only.

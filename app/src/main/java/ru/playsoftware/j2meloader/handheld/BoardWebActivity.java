@@ -16,42 +16,11 @@ public abstract class BoardWebActivity extends PackagedWebActivity {
     protected final boolean boardRunning() { return image != null; }
 
     protected final String startBoard(File game, File rom) throws IOException {
-        requireRuntime(getAssets()::open, rom);
+        BoardRuntime.requireRuntime(getAssets()::open, rom);
         sectors = new File(StoragePaths.library(this), engine() + "/data/" + game.getParentFile().getName() + "/flash");
         image = game;
         silicon = rom;
         return "/board.html";
-    }
-
-    interface AssetSource {
-        InputStream open(String path) throws IOException;
-    }
-
-    private static String coreDirectory(File rom) {
-        return rom == null ? "boards/pico" : "boards/esp";
-    }
-
-    static void requireRuntime(AssetSource assets, File rom) throws IOException {
-        String dir = coreDirectory(rom);
-        try {
-            for (String path : new String[]{"webgames/session.js", "boards/common/board.html",
-                    "boards/common/screen.js", "boards/common/worker.js", dir + "/core.js"}) {
-                try (InputStream in = assets.open(path)) {
-                    if (in.read() < 0) throw new EOFException(path);
-                }
-            }
-            try (DataInputStream in = new DataInputStream(assets.open(dir + "/core.wasm"))) {
-                if (in.readInt() != 0x0061736d || in.readInt() != 0x01000000 || in.read() < 0)
-                    throw new IOException("Invalid WebAssembly header");
-            }
-        } catch (IOException e) {
-            String board = rom != null ? "ESPboy" : "Thumby Color";
-            throw new IOException("This APK is missing a working " + board + " firmware runtime. "
-                    + "Install a build with native board support. You can keep your games and saves.", e);
-        }
-        // The worker uses an empty system image to identify Thumby Color.
-        if (rom != null && (!rom.isFile() || rom.length() != 65536 || !rom.canRead()))
-            throw new IOException("Install the 64 KiB ESP8266 silicon ROM under ESPboy → Install system files.");
     }
 
     protected final InputStream boardResource(String path) throws IOException {
@@ -59,7 +28,7 @@ public abstract class BoardWebActivity extends PackagedWebActivity {
             case "/board.html": case "/screen.js": case "/worker.js":
                 return getAssets().open("boards/common" + path);
             case "/core.js": case "/core.wasm":
-                return getAssets().open(coreDirectory(silicon) + path);
+                return getAssets().open(BoardRuntime.directory(silicon != null) + path);
             case "/sectors.json":
                 JSONArray list = new JSONArray();
                 String[] files = sectors.list();
