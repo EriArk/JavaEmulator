@@ -260,7 +260,7 @@ separate save with an impact confirmation.
 
 In Modern, **Orientation** opens the orientation picker. On Playdate, open **Crank** for stick assignment and orientation. **Sound** opens Android’s device media volume panel. This affects other apps on that device.
 
-**Classic and RC 1.** Open **Game menu → Controls → Edit touch layout**.
+**RC 1 (Classic).** Open **Game menu → Controls → Edit touch layout**.
 
 - **Layout:** select Phone/Gamepad, orientation preview and button size.
 - **Position:** select **Directions**, **Actions** or the full keypad block, then drag in the preview or use the move controls. Change the block size if needed.
@@ -275,7 +275,9 @@ Some old Java games use numeric `2/4/6/8` for movement and `5` for action rather
 
 - Try the **Phone Keypad** so you can press those actual digits.
 - With a **physical controller**, use **Controller mapping** and the built-in **Numpad 2/4/6/8** preset.
-- For the **virtual gamepad**, open **Controls > Edit touch layout > Buttons**. Select a drawn button, then choose the phone key it sends, or start with an arrow/numpad template. Select **Use layout**, then **Try changes** and **Keep** to save it for that game. Cancel/Undo leaves the previous mapping intact; physical-controller mappings are separate.
+- For the **virtual gamepad** in **RC 10 and RC 11**, open the game’s **Controls → Edit touch layout → Buttons**. Under **Button**, select a virtual button, choose the digit it should send and tap **Save**. For example, assign `2` to Up. This saves the mapping for that game and leaves physical-controller mappings alone.
+
+The **Use layout → Try changes → Keep** steps above apply to RC 1. If another setting still prompts you to try changes, check the preview and choose **Keep** or **Undo**.
 
 The wrong-key symptom can also be caused by a phone-specific keyboard layout or a particular game edition. A new mapping preset might help, but is **not a guaranteed fix**.
 
