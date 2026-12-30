@@ -27,6 +27,45 @@ static void clear_input(void) {
     pthread_mutex_unlock(&queue_lock);
 }
 
+static bool down(Input event) {
+    return event.event == (event.pen ? 1 : 2);
+}
+
+static void dispatch(Input input) {
+    if (input.pen) mre_pen(input.event, input.x, input.y);
+    else if (input.event) mre_key(input.event, input.x);
+}
+
+// The session worker holds core_lock. The machine slot stores guest RAM but
+// not the FIFO. Finish releases for already delivered presses before saving
+// or a cold load can leave the guest holding a key or the pen indefinitely.
+static bool snapshot(void *data, size_t bytes) {
+    if (atomic_load(&paused)) {
+        Input pending[CAPACITY];
+        unsigned n = 0;
+        int balance = 0;
+        pthread_mutex_lock(&queue_lock);
+        // Pause follows release of all controls. The suffix beginning with
+        // the first new press must consist entirely of paired taps. Never
+        // consume part of a tap or move its release ahead of an older one.
+        for (unsigned i = 0; i < count; ++i) {
+            Input e = inputs[(head + i) % CAPACITY];
+            if (n == i && !down(e)) pending[n++] = e;
+            else if (e.event != 3) balance += down(e) ? 1 : -1;
+        }
+        if (presses || balance) {
+            pthread_mutex_unlock(&queue_lock);
+            return false;
+        }
+        head = (head + n) % CAPACITY;
+        count -= n;
+        pthread_mutex_unlock(&queue_lock);
+        // No callback on the UI thread, under queue_lock or with a timer tick.
+        for (unsigned i = 0; i < n; ++i) dispatch(pending[i]);
+    }
+    return retro_serialize(data, bytes);
+}
+
 static bool restore(const void *data, size_t bytes) {
     if (!retro_unserialize(data, bytes)) return false;
     clear_input();
@@ -36,9 +75,11 @@ static bool restore(const void *data, size_t bytes) {
 }
 
 #define FRONTEND_STATE_FILE "slot.mrestate"
+#define retro_serialize snapshot
 #define retro_unserialize restore
 #include "../../handheld/native/checkpoint.h"
 #undef retro_unserialize
+#undef retro_serialize
 
 static void close_game(void) {
     mre_close();
@@ -64,7 +105,7 @@ static bool admit(Input event) {
         if (up) pressed[i] = pressed[--presses];
         return !p.refused && (room || up);
     }
-    if (!up && event.event != 3) {
+    if (down(event)) {
         if (presses == QUEUE) return false;
         pressed[presses++] = (Press){event.x, event.pen, !room};
     }
@@ -100,8 +141,7 @@ static void run_machine_frame(void) {
         --count;
     }
     pthread_mutex_unlock(&queue_lock);
-    if (input.pen) mre_pen(input.event, input.x, input.y);
-    else if (input.event) mre_key(input.event, input.x);
+    dispatch(input);
     if (!mre_frame(rgb, samples)) {
         if (*mre_error()) core_log(3, "%s", mre_error());
         atomic_store(&exited, true);

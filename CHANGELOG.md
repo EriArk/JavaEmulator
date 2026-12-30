@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — MRE input at a paused save (#58, #161)
+
+Delivered queued MRE key and pen releases before a paused snapshot. Kept subsequent taps in order and left the save format alone. The [guest probe and worker cases](docs/checks/2026-12-30-mre-held.md) cover a fresh process, held and interleaved input and the previous slot. Tested on Linux only.
+
 ## 2026-12-30 — MRE game state, per-game controls and narrow FPS margins (#58, #161)
 
 Kept the FPS label clear of the guest title when a two-line caption fits the side margin. Verified all three layouts and a per-game keypad change with [the private MRE Android player](docs/checks/2026-12-30-mre-cards.md). A new launcher and log reader cover three separate VXP cards, process stops, machine state and guest storage. The [Calculator animation comparison](docs/checks/2026-12-30-mre-digits.md) traced the early frame differences to button highlights. No public package change.

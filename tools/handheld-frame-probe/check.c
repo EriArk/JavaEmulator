@@ -81,6 +81,9 @@ bool retro_serialize(void *out, size_t size) {
 
 #ifdef TEST_MRE
 Machine vm;
+// This probe never delivers a down event. A checkpoint must not create input.
+void mre_key(unsigned event, int key) { CHECK(false); }
+void mre_pen(unsigned event, int x, int y) { CHECK(false); }
 #else
 static bool redraw, duplicate;
 #endif
