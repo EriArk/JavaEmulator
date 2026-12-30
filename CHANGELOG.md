@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Carry native phone button positions into the Java default
+
+Fixed the WIPI to Java direction for a global phone layout. Keep shared button sizes and placement while ignoring unsupported keys, remapped captions and native bindings. [Generated ActionProfile and restart checks for #190 and #194](docs/checks/2026-12-30-touch-rotation.md).
+
 ## 2026-12-30 — Restore the locked Symbian tree for the joint preview
 
 Verified all 49 component archives and the restored Symbian patch inputs against RC 11. [Local Linux source evidence](docs/checks/2026-12-30-joint-sources.md#separate-symbian-source-check).

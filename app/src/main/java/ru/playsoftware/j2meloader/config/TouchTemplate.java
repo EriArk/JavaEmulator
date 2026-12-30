@@ -270,10 +270,46 @@ public final class TouchTemplate {
                 }
                 result.platformTouchMappings = target.platformTouchMappings == null ? null :
                         new HashMap<>(target.platformTouchMappings);
+            } else if (automatic && nativeKeys(source) && target.platformControls == null) {
+                projectPhonePositions(result);
             }
         }
         preserveOtherVariants(result, target);
         return ProfilesManager.copy(result);
+    }
+
+    // A native phone keypad and the generic phone draw the same digit pad and D-pad.
+    // Translate their position IDs before merging missing orientations and overlay modes.
+    private void projectPhonePositions(ProfileModel result) {
+        if (result.touchPlacements != null) {
+            HashMap<String, TouchPlacement> groups = new HashMap<>();
+            result.touchPlacements.forEach((id, p) -> groups.put(id.replace(":platform:", ":" + PHONE + ":"), p));
+            result.touchPlacements = groups;
+        }
+        if (result.buttonGeometry == null) return;
+        HashMap<String, ButtonGeometry> buttons = new HashMap<>();
+        String prefix = source.platformControls.slotPrefix();
+        for (Map.Entry<String, ButtonGeometry> item : result.buttonGeometry.entrySet()) {
+            String id = item.getKey();
+            String slot = id.substring(5 + geometryPrefix(source).length());
+            if (slot.startsWith(prefix)) {
+                int code;
+                try { code = Integer.parseInt(slot.substring(prefix.length())); }
+                catch (NumberFormatException unknown) { continue; }
+                if (!TouchMappings.validCode(code)) continue; // No Call, Clear or End on the generic pad.
+                // The native binding does not follow this key. Keep its position, but
+                // do not label or hide the destination key for a different action.
+                Integer bound = source.platformTouchMappings == null ? null : source.platformTouchMappings.get(slot);
+                if ((bound != null && bound != code)
+                        || (source.touchChords != null && source.touchChords.containsKey(slot))) {
+                    item.getValue().caption = null;
+                    item.getValue().hidden = false;
+                }
+                slot = "literal:" + code;
+            } else if (!slot.matches("literal:-[12]:-[34]")) continue; // Diagonals already use literal IDs.
+            buttons.put(id.substring(0, 5) + geometryPrefix(result) + slot, item.getValue());
+        }
+        result.buttonGeometry = buttons;
     }
 
     private void preserveOtherVariants(ProfileModel draft, ProfileModel target) {
