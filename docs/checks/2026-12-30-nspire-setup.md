@@ -81,11 +81,13 @@ print(89, hint, src.evidence(row["evidence"], provider))
 
 The separate [route](../../tools/resource-audit/routes.tsv) check resolved
 the provider, `required`, `setup`, `R.string.platform_files_nspire` and four
-source references. The following two shared tests stopped before either ran.
+source references. The following two shared tests initially stopped before either ran.
 The [audit](../../tools/resource-audit/audit.py) expects a literal
 `rp2040/thumby.rom` in the [Thumby recipe](../../engines/thumby/bridge/build.gradle),
 which builds that path from a prefix and a filename. No change to that
-recipe or the shared checker was made here.
+recipe or the shared checker was made in the Nspire change. The subsequent
+[board audit fix](2026-12-30-board-resources.md) ran both tests successfully,
+including the new Nspire route.
 
 ```sh
 python3 -B "$d/gentle.py" python3 -B tools/resource-audit/test_audit.py \

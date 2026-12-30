@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Check the Thumby and PicoSystem resource paths (2026-12-30)
+
+The [#185 source audit](checks/2026-12-30-board-resources.md) now follows Gradle’s actual asset selection for the original Thumby and the joint PicoSystem preview. All 17 tests passed and 47 invalid changes were rejected. Both reports covered 126 routes on 90 shelves, including the TI-Nspire setup check. These are source counts, separate from APK availability.
+
 ## TI-Nspire Play checks the selected calculator (2026-12-30)
 
 Local source for [#185](https://github.com/EriArk/JavaEmulator/issues/185) checks each TI-Nspire card before Play or a trial records history. A new session needs both seed images. A prepared session keeps its own NAND when shared files change. Missing NAND with session markers requests restoration. The [host check](checks/2026-12-30-nspire-setup.md) includes fourteen blocked states and two cards. No calculator firmware, Android boot or release test.

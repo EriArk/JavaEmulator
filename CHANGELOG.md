@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Check the Thumby and PicoSystem resource paths
+
+The system resource audit now checks both the composed RP2040 guest paths and the directly included Thumby firmware against their providers and archive records. [Source checks](docs/checks/2026-12-30-board-resources.md) include missing notices and wrong sizes, names and digests.
+
 ## 2026-12-30 — TI-Nspire Play checks the selected calculator
 
 TI-Nspire now checks the selected game’s boot ROM, writable NAND and document before starting. Reusing a prepared session no longer depends on shared seed files. An OS update is still conditional on guest setup. [Generated-file checks and limits](docs/checks/2026-12-30-nspire-setup.md) cover Play, trial, history and saved data on the host.

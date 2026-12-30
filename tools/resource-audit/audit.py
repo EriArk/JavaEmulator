@@ -194,6 +194,53 @@ def lifecycle(src, records):
                 setup=[s['id'] for s in records if s['routes'][0]['entry'] == 'setup'])
 
 
+def board_assets(src):
+    """Check the Sync inputs, independently of the preBuild existence checks."""
+    bridge = 'engines/thumby/bridge/build.gradle'
+    src.locate(bridge, "def publicPlatforms = gradle.ext.has('releaseHandhelds')")
+    src.locate(bridge, "def preview = gradle.ext.has('previewHosts')")
+    gradle = src.read(bridge)
+    # Only the joint preview adds PicoSystem to the bridge's public guest list.
+    guests = cat.match(r"(?m)^def guestFiles = \[([^\]]+)\]\s*"
+                       r"^if \(preview\) guestFiles\.add\('guest\.rom'\)$", gradle, 'RP2040 guest list')
+    if sorted(item.strip() for item in guests.split(',')) != ["'guest-source.zip'", "'thumby.rom'"]:
+        raise ValueError('Review public RP2040 guests and source archive')
+    sync = cat.match(r"(?m)^def runtime = tasks\.register\('prepareThumbyAssets', Sync\) \{(.*?)^\}",
+                     gradle, 'Thumby asset task')
+    if not re.search(r"(?m)^\s*if \(publicPlatforms\) \{\s*"
+                     r"from\(rootProject\.file\('build/rp2040-boot/assets'\)\) \{\s*"
+                     r"include guestFiles\.collect \{ 'rp2040/' \+ it \}\s*\}\s*\}", sync):
+        raise ValueError('Review RP2040 guest asset paths')
+    includes = cat.match(r"(?m)^\s*from\(rootProject\.file\('build/thumby/assets'\)\) \{\s*"
+                         r"include\s+([^}]+)\}", sync, 'Thumby firmware inputs')
+    firmware = 'thumby/firmware/micropython.uf2'
+    inputs = {item.strip() for item in includes.split(',')}
+    if not {f"'{firmware}'", "'licenses/thumby-firmware.txt'"} <= inputs:
+        raise ValueError('Review Thumby firmware asset and notice')
+
+    dependencies = cat.match(r'DEPENDENCIES = \(([^)]+)\)', src.read('engines/thumby/prepare.py'),
+                             'Thumby runtime dependencies')
+    required = {firmware, 'licenses/thumby-firmware.txt', 'rp2040/thumby.rom', 'rp2040/guest-source.zip'}
+    if not required <= set(re.findall(r"'([^']+)'", dependencies)):
+        raise ValueError('Review Thumby runtime dependencies')
+    stage = 'engines/rp2040-boot/stage.py'
+    src.locate(stage, 'dest = args.assets / "rp2040"')
+    src.locate(stage, 'archive = Path(tmp) / "guest-source.zip"')
+    src.locate(stage, 'shutil.copyfile(archive, dest / archive.name)')
+    src.locate(CAT / 'Rp2040Boot.java', 'getAssets().open("rp2040/" + boardImage)')
+    host = Path('engines/thumby/host/io/github/eriark/abyssme/thumby')
+    src.locate(host / 'ThumbyFirmware.java', 'StoragePaths.library(c), "thumby/system"')
+    src.locate(host / 'ThumbyGameActivity.java', 'ThumbyFirmware.BOOT), "thumby.rom")')
+    src.locate(host / 'ThumbyGameActivity.java', f'getAssets().open("{firmware}")')
+    src.locate('engines/thumby/firmware/build.sh', f'install -m 644 "$build/firmware.uf2" "$out/{firmware}"')
+    src.locate('engines/picosystem/host/PicoActivity.java', 'PicoLibrary.boot(this), "guest.rom")')
+    return {
+        'thumby.rp2040-boot': (30, 'rp2040/thumby.rom', 16384),
+        'thumby.micropython': (30, firmware, 648192),
+        'picosystem.rp2040-boot': (69, 'rp2040/guest.rom', 16384),
+    }
+
+
 def archive(src):
     src.locate('archive/packages/assets.gradle', 'docs/catalogue/system-resources.tsv')
     src.locate(APP / 'ArchiveCatalogue.java', 'archive/system-resources.tsv')
@@ -202,11 +249,14 @@ def archive(src):
     system = APP / 'ArchiveSystemFile.java'
     expected = set(re.findall(r'case "([^"]+)":', src.read(system)))
     cat.check_ids(expected, {d['id'] for d in descriptors}, 'Archive override handlers')
+    assets = board_assets(src)
+    cat.check_ids(set(assets), expected, 'Archive board assets')
     for key in ('id', 'asset', 'override'):
         if len({d[key] for d in descriptors}) != len(descriptors):
             raise ValueError(f'Duplicate Archive {key}')
     for d in descriptors:
-        if not (type(d['size']) is int and d['size'] > 0 and d['license'] and d['source']
+        if not (type(d['platform']) is int and type(d['size']) is int and d['size'] > 0
+                and d['license'] and d['source'] and isinstance(d['sha256'], str)
                 and re.fullmatch('[0-9a-f]{64}', d['sha256'])):
             raise ValueError(f"Review Archive metadata {d['id']}")
         for field in ('asset', 'override'):
@@ -214,23 +264,31 @@ def archive(src):
             if path.is_absolute() or '..' in path.parts:
                 raise ValueError(f'Invalid {field} path {path}')
         # Bind the metadata to both the consuming player and the asset recipe.
+        if (d['platform'], d['asset'], d['size']) != assets[d['id']]:
+            raise ValueError(f"Review Archive board asset {d['id']}")
         boot = d['id'].endswith('.rp2040-boot')
-        if boot and (d['size'] != 16384 or not d['asset'].startswith('rp2040/')):
-            raise ValueError(f"Review guest image {d['id']}")
-        if d['platform'] == 30 and d['id'].startswith('thumby.'):
-            src.locate('engines/thumby/bridge/build.gradle', d['asset'])
+        origin = 'rp2040-boot' if boot else 'thumby'
+        license_name = 'GPL-2.0-only' if boot else 'MicroPython MIT and bundled component notices'
+        if (d['license'] != license_name or
+                d['source'] != 'https://github.com/EriArk/JavaEmulator/tree/eef4c641/engines/' + origin):
+            raise ValueError(f"Review Archive provenance {d['id']}")
+        if d['platform'] == 30:
+            if boot:
+                src.locate('docs/checks/2026-12-10-rp2040.md', f"| Thumby guest | `{d['sha256']}` |")
+            else:
+                src.locate('docs/checks/2026-12-10-thumby-firmware.md', f"UF2 has SHA-256 `{d['sha256']}`")
             src.locate(CAT / 'Rp2040SystemImage.java',
                        ('BOOT' if boot else 'FLASH') + ' = "' + Path(d['override']).name + '"')
-            if Path(d['override']).parent != Path('thumby/system'):
+            if d['override'] != 'thumby/system/' + Path(d['override']).name:
                 raise ValueError('Unexpected Thumby override directory')
-        elif d['platform'] == 69 and d['id'].startswith('picosystem.'):
-            src.locate('engines/boards/kit.py', "PICOSYSTEM = '" + d['sha256'] + "'")
-            src.locate('engines/picosystem/host/PicoLibrary.java', d['override'])
-            src.locate('tools/portable_cores.py', d['asset'])
         else:
-            raise ValueError(f"Unmapped Archive descriptor {d['id']}")
+            src.locate('engines/boards/kit.py', "PICOSYSTEM = '" + d['sha256'] + "'")
+            src.locate('engines/picosystem/host/PicoLibrary.java',
+                       'StoragePaths.library(context), "' + d['override'] + '"')
+            src.locate('tools/portable_cores.py', "files.get('" + d['asset'] + "', b'')")
         if boot:
-            src.locate('engines/rp2040-boot/stage.py', '"' + Path(d['asset']).name + '"')
+            src.locate('engines/rp2040-boot/stage.py',
+                       'shutil.copyfile(work / "rp2040.rom", dest / "' + Path(d['asset']).name + '")')
     return descriptors
 
 
