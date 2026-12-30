@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Zodiac controls before first launch
+
+Editing a Zodiac controller profile before first launch now keeps the platform defaults for the other buttons. Both [JVM regressions](docs/checks/2026-12-30-zodiac-controls.md) passed. Local source only.
+
 ## 2026-12-30 — Keep Sailfish RPM routing consistent
 
 Sailfish now checks which GamePark engine is available before accepting terminal games and reopening native cards. [Host route checks](docs/checks/2026-12-30-sailfish-preview.md) passed for all four combinations. Unreleased.

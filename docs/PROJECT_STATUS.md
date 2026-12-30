@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Zodiac controls before first launch (2026-12-30)
+
+Local #85, #190 and #194 follow-up. The editor and runner share the Zodiac defaults for Start, Select, L2 and R2. Remapping A no longer silently changes Start into B. Explicit bindings, unbound inputs and existing saved tables retain priority. [Two focused JVM regressions](checks/2026-12-30-zodiac-controls.md) failed before the fix and passed after it. No Android screen or device check.
+
 ## Keep Sailfish RPM routing consistent (2026-12-30)
 
 The new GamePark selection cannot execute native Sailfish games. Import and restored launch now require the Linux guest for terminal or Qt packages. The web route and the private Linux option remain available. [All four flag combinations](checks/2026-12-30-sailfish-preview.md) passed a Linux host probe using synthetic RPMs. No APK, Qt or actual game run.

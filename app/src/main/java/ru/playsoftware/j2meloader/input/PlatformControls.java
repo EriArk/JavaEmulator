@@ -362,6 +362,13 @@ public final class PlatformControls {
     }
     public static android.util.SparseIntArray resolveMappings(PlatformControls platform, android.util.SparseIntArray overrides) {
         android.util.SparseIntArray map = javax.microedition.lcdui.keyboard.KeyMapper.resolveMappings(overrides);
+        if (platform == ZODIAC) {
+            // Both the library editor and the runner must start from the same controls.
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_START, '9');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_SELECT, '7');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_L2, '*');
+            putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_R2, '#');
+        }
         if (platform == EXPLORER) {
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_A, KEY_FIRE);
             putDefault(map, overrides, android.view.KeyEvent.KEYCODE_BUTTON_B, KEY_SOFT_RIGHT);

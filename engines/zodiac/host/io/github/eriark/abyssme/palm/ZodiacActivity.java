@@ -213,10 +213,6 @@ public final class ZodiacActivity extends HandheldActivity {
         }, "Import Zodiac firmware").start();
     }
     @Override
-    protected void configureProfile(ProfileModel p) {
-        LibretroKeys.defaultMappings(p, '*', '#');
-    }
-    @Override
     protected int width() {
         return width;
     }
