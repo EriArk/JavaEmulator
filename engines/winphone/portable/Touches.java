@@ -8,6 +8,7 @@ import java.util.List;
 
 /** Take one snapshot per Update, retaining taps shorter than a game tick. */
 final class Touches {
+    private static final int UNSEEN = 0;
     static final int MOVED = 1, PRESSED = 2, RELEASED = 3;
     static final int TAP = 1, HOLD = 16, DOUBLE_TAP = 256;
     private static final long HOLD_TICKS = 10000000, DOUBLE_TICKS = 3000000;
@@ -55,12 +56,14 @@ final class Touches {
     }
 
     private static final class Finger {
-        int device, pointer, id;
-        Point start, current;
-        boolean up, cancelled;
+        int device, pointer, id, state;
+        Point start, current, end;
+        boolean cancelled;
     }
 
     private final List<Finger> fingers = new ArrayList<>();
+    // At most two edges per finger, in arrival order. Moves only update the latest position.
+    private final ArrayDeque<Finger> pending = new ArrayDeque<>();
     private int nextId;
     private final ArrayDeque<Gesture> gestures = new ArrayDeque<>();
     private int enabled, tracking;
@@ -124,9 +127,11 @@ final class Touches {
 
     synchronized void event(int device, int pointer, int state, float x, float y) {
         for (Finger f : fingers) {
-            if (f.device == device && f.pointer == pointer && !f.up) {
-                f.current = new Point(x, y);
-                if (state == RELEASED) f.up = true;
+            if (f.device == device && f.pointer == pointer && f.end == null) {
+                if (state == RELEASED) {
+                    f.end = new Point(x, y);
+                    pending.addLast(f);
+                } else f.current = new Point(x, y);
                 return;
             }
         }
@@ -137,41 +142,68 @@ final class Touches {
         f.pointer = pointer;
         f.start = f.current = new Point(x, y);
         fingers.add(f);
+        pending.addLast(f);
     }
 
     Contact[] snapshot() { return snapshot(0); }
 
-    synchronized Contact[] snapshot(long time) {
-        Contact[] points = new Contact[fingers.size()];
-        int i = 0;
-        int active = 0;
-        for (Finger f : fingers) if (f.start != null || !f.up) active++;
-        if (active > 1) anchor = lastTap = null;
-        for (Iterator<Finger> it = fingers.iterator(); it.hasNext();) {
-            Finger f = it.next();
-            if (f.start != null) {
-                points[i++] = new Contact(f.id, PRESSED, f.start);
-                f.start = null;
+    // Show every new press for one update. A release after any new press marks
+    // the next update, so A-down A-up B-down and A-down B-down A-up stay distinct.
+    private void advanceContacts() {
+        boolean pressed = false;
+        while (!pending.isEmpty()) {
+            Finger f = pending.getFirst();
+            if (f.state == UNSEEN) {
+                f.state = PRESSED;
+                pressed = true;
             } else {
-                points[i++] = new Contact(f.id, f.up ? RELEASED : MOVED, f.current);
-                if (f.up) it.remove();
+                if (pressed) break;
+                f.state = RELEASED;
             }
-            if (enabled != 0 && active <= 1 && !f.cancelled) recognize(points[i - 1], time);
+            pending.removeFirst();
+        }
+    }
+
+    synchronized Contact[] snapshot(long time) {
+        advanceContacts();
+        int visible = 0, active = 0;
+        for (Finger f : fingers) {
+            if (f.state == UNSEEN) break;
+            visible++;
+            if (f.state != RELEASED) active++;
+        }
+        Contact[] points = new Contact[visible];
+        int i = 0;
+        if (active > 1) anchor = lastTap = null;
+        for (Iterator<Finger> it = fingers.iterator(); i < visible;) {
+            Finger f = it.next();
+            Point position = f.state == PRESSED ? f.start : f.state == RELEASED ? f.end : f.current;
+            Contact point = new Contact(f.id, f.state, position);
+            points[i++] = point;
+            if (f.state == RELEASED) it.remove();
+            else f.state = MOVED;
+            if (enabled != 0 && active <= 1 && !f.cancelled) recognize(point, time);
         }
         return points;
     }
 
     synchronized void cancel(int device) {
         resetGestures();
+        pending.removeIf(f -> f.device == device);
         for (Iterator<Finger> it = fingers.iterator(); it.hasNext();) {
             Finger f = it.next();
             if (f.device != device) continue;
-            if (f.start != null) it.remove();
-            else f.up = f.cancelled = true;
+            if (f.state == UNSEEN) it.remove();
+            else {
+                if (f.end == null) f.end = f.current;
+                f.state = RELEASED;
+                f.cancelled = true;
+            }
         }
     }
 
     synchronized void clear() {
+        pending.clear();
         fingers.clear();
         resetGestures();
     }

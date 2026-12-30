@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Windows Phone touch order (#77, #161)
+
+**Unreleased.** Fixed lost double taps and accidental two-finger input after a delayed WP7 update. [PongTwo and Signal Dock](docs/checks/2026-12-30-wp7-guest.md) used unchanged guest code. Verified on the Linux JVM.
+
 ## 2026-12-30 — GameKing homebrew startup timing (#94, #161)
 
 **Local test.** The [GM-218 homebrew launcher](docs/checks/2026-12-30-gameking-guest.md) models waiting for the start effect in two author games. No change to production firmware or game audio.

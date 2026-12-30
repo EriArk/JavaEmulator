@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Windows Phone touch order (#77, #161) (2026-12-30)
+
+**Local portable source.** The XNA player keeps delayed taps in order and distinguishes sequential presses from simultaneous contacts. [Two Linux JVM guest runs](checks/2026-12-30-wp7-guest.md) verified the PongTwo menu, Signal Dock scoring, audio requests and saved score. No hardware timing claim.
+
 ## GameKing homebrew startup timing (#94, #161) (2026-12-30)
 
 **Linux test launcher only.** An optional busy timer separates starting from firing in Aerial Mini and AntiAir Mini. [The two author releases](checks/2026-12-30-gameking-guest.md) resumed with 44 matching frames and states. The running app, audio mixer and firmware requirements are unchanged.

@@ -79,6 +79,47 @@ public final class RuntimeProbe {
         reject("no current", cursor::current);
     }
 
+    private static void contactOrder() {
+        Touches t = new Touches();
+        // Reuse the same pointer before the next Update. The ninth contact exceeds the limit.
+        for (int i = 0; i < 9; i++) {
+            t.event(1, 0, Touches.PRESSED, i, 0);
+            t.event(1, 0, Touches.RELEASED, i, 1);
+        }
+        int previous = 0;
+        for (int i = 0; i <= 8; i++) {
+            Touches.Contact[] points = t.snapshot();
+            check(points.length == (i == 0 || i == 8 ? 1 : 2), "tap count " + i);
+            if (i > 0) check(points[0].state == Touches.RELEASED && points[0].id == previous &&
+                    points[0].position.y == 1, "release " + i);
+            if (i < 8) {
+                Touches.Contact press = points[points.length - 1];
+                check(press.state == Touches.PRESSED && press.id != previous &&
+                        press.position.x == i && press.position.y == 0, "press " + i);
+                previous = press.id;
+            }
+        }
+        check(t.snapshot().length == 0, "queue drained");
+        t.enable(Touches.DOUBLE_TAP);
+        t.event(1, 0, Touches.PRESSED, 10, 15);
+        t.snapshot(0);
+        t.event(1, 1, Touches.PRESSED, 12, 15);
+        t.event(1, 0, Touches.RELEASED, 13, 15);
+        Touches.Contact[] both = t.snapshot(1);
+        check(both.length == 2 && both[0].state == Touches.MOVED && both[0].position.x == 10 &&
+                both[1].state == Touches.PRESSED && !t.available(), "overlap became a double tap");
+        t.event(1, 0, Touches.PRESSED, 21, 15);
+        t.event(2, 0, Touches.PRESSED, 42, 15);
+        t.cancel(1);
+        Touches.Contact[] rest = t.snapshot(2);
+        check(rest.length == 3 && rest[0].state == Touches.RELEASED && rest[1].state == Touches.RELEASED &&
+                rest[2].state == Touches.PRESSED && rest[2].position.x == 42 && !t.available(), "device cancel");
+        t.event(2, 0, Touches.RELEASED, 42, 15);
+        t.event(2, 0, Touches.PRESSED, 42, 15);
+        t.clear();
+        check(t.snapshot(3).length == 0 && !t.available(), "clear queued touches");
+    }
+
     private static ByteBuffer buffer() { return ByteBuffer.allocate(1024).order(ByteOrder.LITTLE_ENDIAN); }
 
     private static void atlas(ByteBuffer b) {
@@ -224,6 +265,7 @@ public final class RuntimeProbe {
 
     public static void main(String[] args) {
         gestures();
+        contactOrder();
         sprites();
         font();
         random();
