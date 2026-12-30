@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Installing indexed Java packages (#196)
+
+Added local [Java folder installation](docs/checks/2026-12-30-folder-install.md) for loose and paired packages and supported single-game archives. Separate copies require consent tied to the reviewed documents. An isolated Android run exercised real conversion and database writes.
+
 ## 2026-12-30 — Remembered folder links and migration (#196)
 
 Added [folder membership and reconnect support](docs/checks/2026-12-30-folder-catalog.md) locally. A removal count is checked again at confirmation and shared cards retain a URI through a remaining source. The previous schema and user files are preserved during migration.

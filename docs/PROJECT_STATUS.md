@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Installing indexed Java packages (#196) (2026-12-30)
+
+The local batch worker uses the Java installer and dx without starting games. It validates paired descriptors, keeps artwork and prompts for duplicates and ambiguous packages. [Five Android cases and the host checks](checks/2026-12-30-folder-install.md) passed. Real picker permissions and game launches remain open.
+
 ## Remembered folder links and migration (#196) (2026-12-30)
 
 Room v5 tracks each document separately from the grants used to read it. Forgetting a folder keeps installations and hides only the unique source cards. Older cards retain their IDs, edits, favorites, play history and art on reconnection. [Five migration and two catalog checks](checks/2026-12-30-folder-catalog.md) passed on isolated Waydroid. A real removable volume and in-place user upgrade remain open.

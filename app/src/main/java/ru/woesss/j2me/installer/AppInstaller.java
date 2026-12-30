@@ -27,9 +27,7 @@ import net.lingala.zip4j.io.inputstream.ZipInputStream;
 import net.lingala.zip4j.model.FileHeader;
 
 import java.io.ByteArrayOutputStream;
-import java.io.DataInputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -38,7 +36,7 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.util.Arrays;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -49,12 +47,12 @@ import io.reactivex.SingleEmitter;
 import ru.playsoftware.j2meloader.applist.AppItem;
 import ru.playsoftware.j2meloader.applist.GameArtwork;
 import ru.playsoftware.j2meloader.appsdb.AppRepository;
+import ru.playsoftware.j2meloader.catalog.LibraryImporter;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 import ru.playsoftware.j2meloader.catalog.SourceHints;
 import ru.playsoftware.j2meloader.config.Config;
 import ru.playsoftware.j2meloader.util.ConverterException;
 import ru.playsoftware.j2meloader.util.FileUtils;
-import ru.playsoftware.j2meloader.util.ZipUtils;
 import ru.woesss.j2me.jar.Descriptor;
 
 public class AppInstaller {
@@ -70,11 +68,14 @@ public class AppInstaller {
 	static final int STATUS_EXISTING_CHOICES = 7;
 	static final int STATUS_REUSED = 8;
 	static final int STATUS_ADDITIONAL_GAME = 9;
+	static final int STATUS_CONFLICT = 10;
+	static final int STATUS_UNSUPPORTED = 11;
 
 	private final int id;
 	private final Application context;
 	private final AppRepository appRepository;
 	private final File cacheDir;
+	private final boolean folderInstall;
 
 	private Uri uri;
 	private Descriptor manifest;
@@ -94,17 +95,24 @@ public class AppInstaller {
 	private List<AppItem> existingChoices = java.util.Collections.emptyList();
 	private String incomingHash, incomingFingerprint;
 	private boolean separateCopy;
+	private FolderInstaller.Duplicate approvedDuplicate;
 
 	AppInstaller(Uri uri, Application context, AppRepository appRepository) {
+		this(uri, context, appRepository, null);
+	}
+
+	AppInstaller(Uri uri, Application context, AppRepository appRepository, File folderCache) {
 		id = -1;
 		this.appRepository = appRepository;
 		this.uri = uri;
 		this.context = context;
-		this.cacheDir = new File(context.getCacheDir(), "installer");
+		folderInstall = folderCache != null;
+		cacheDir = folderInstall ? folderCache : new File(context.getCacheDir(), "installer");
 	}
 
 	public AppInstaller(int id, Application context, AppRepository appRepository) {
 		this.id = id;
+		folderInstall = false;
 		this.context = context;
 		this.appRepository = appRepository;
 		this.cacheDir = new File(context.getCacheDir(), "installer");
@@ -148,18 +156,12 @@ public class AppInstaller {
 		String name = srcFile.getName();
 		String lowerName = name.toLowerCase(Locale.US);
 		if (lowerName.endsWith(".zip") || lowerName.endsWith(".7z")) {
-			archiveSource = srcFile;
-			archiveEntries = listArchiveEntries(srcFile);
-			if (archiveEntries.size() > 1) {
-				emitter.onSuccess(STATUS_ARCHIVE_CHOICE);
+			int status = openArchive();
+			if (status != STATUS_NEW) {
+				emitter.onSuccess(status);
 				return;
 			}
-			resolveArchive(srcFile, archiveEntries.get(0));
 			name = srcFile.getName();
-			if (GameArchive.mophun(name)) {
-				emitter.onSuccess(STATUS_ADDITIONAL_GAME);
-				return;
-			}
 		}
 
 		if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE && name.toLowerCase(Locale.ROOT).endsWith(".jam")) {
@@ -262,8 +264,36 @@ public class AppInstaller {
 		});
 	}
 
-	private List<String> listArchiveEntries(File archive) throws IOException {
-		return GameArchive.list(archive);
+	private int openArchive() throws IOException {
+		archiveSource = srcFile;
+		archiveEntries = GameArchive.list(srcFile);
+		if (archiveEntries.size() > 1) return STATUS_ARCHIVE_CHOICE;
+		String entry = archiveEntries.get(0);
+		if (folderInstall && GameArchive.mophun(entry)) return STATUS_ADDITIONAL_GAME;
+		resolveArchive(srcFile, entry);
+		return GameArchive.mophun(srcFile.getName()) ? STATUS_ADDITIONAL_GAME : STATUS_NEW;
+	}
+
+	/** Only the worker's private snapshot can supply bytes. Never resolve a descriptor URL here. */
+	int loadFolder(File source, String name, Descriptor jad) throws IOException {
+		srcFile = source;
+		sourceName = SourceHints.fileName(name);
+		if (source.getName().endsWith(".zip") || source.getName().endsWith(".7z")) {
+			int status = openArchive();
+			if (status != STATUS_NEW) return status;
+		}
+		if (isKjx(srcFile.getName())) {
+			if (!ru.playsoftware.j2meloader.BuildConfig.EZPLUS_PROBE) return STATUS_UNSUPPORTED;
+			parseKjx();
+		} else {
+			srcJar = srcFile;
+			newDesc = loadManifest(srcJar);
+			if (jad != null) {
+				manifest = newDesc;
+				newDesc = jad;
+			}
+		}
+		return newDesc == null ? STATUS_NEED_JAD : STATUS_NEW;
 	}
 
 	private void resolveArchive(File archive, String entryName) throws IOException {
@@ -376,9 +406,6 @@ public class AppInstaller {
 		if (!cacheDir.exists() && !cacheDir.mkdirs()) {
 			throw new ConverterException("Can't create cache dir");
 		}
-		tmpDir = new File(targetDir.getParent(), ".tmp");
-		if (!tmpDir.isDirectory() && !tmpDir.mkdirs())
-			throw new ConverterException("Can't create directory: '" + targetDir + "'");
 		if (srcJar == null) {
 			srcJar = new File(cacheDir, "tmp.jar");
 			sourceName = SourceHints.fromUri(context, Uri.parse(newDesc.getJarUrl()));
@@ -394,6 +421,20 @@ public class AppInstaller {
 				return;
 			}
 		}
+		int status = installPrepared();
+		clearCache();
+		deleteTemp();
+		emitter.onSuccess(status);
+	}
+
+	/** Synchronous conversion of a resolved local JAR. No picker or network fallback. */
+	int installPrepared() throws IOException, ConverterException {
+		if (srcJar == null || targetDir == null || (!existingChoices.isEmpty() && !separateCopy))
+			throw new IOException("Unresolved installation");
+		// Startup reconciles everything in converted/. Keep in-flight output beside that directory.
+		File apps = targetDir.getParentFile();
+		Files.createDirectories(apps.toPath());
+		tmpDir = Files.createTempDirectory(apps.getParentFile().toPath(), ".install-").toFile();
 		try {
 			Main.main(new String[]{"--no-optimize", "--core-library",
 					"--output=" + tmpDir + Config.MIDLET_DEX_FILE,
@@ -401,18 +442,19 @@ public class AppInstaller {
 		} catch (Throwable e) {
 			throw new ConverterException("Dexing error", e);
 		}
+		if (new File(tmpDir, Config.MIDLET_DEX_FILE).length() == 0)
+			throw new ConverterException("No converted classes");
 		if (manifest != null) {
 			manifest.merge(newDesc);
 			newDesc = manifest;
 		}
 		File resJar = new File(tmpDir, Config.MIDLET_RES_FILE);
-		FileUtils.copyFileUsingChannel(srcJar, resJar);
+		Files.copy(srcJar.toPath(), resJar.toPath());
 		try {
 			GameArtwork.refresh(tmpDir, newDesc.getIcon());
-		} catch (IOException e) {
+		} catch (IOException | RuntimeException e) {
 			Log.w(TAG, "Can't extract artwork", e);
 		}
-		if (currentApp != null) GameArtwork.preserveUserArt(new File(currentApp.getPathExt()), tmpDir);
 		File seedTarget = new File(tmpDir,"doja-seed.sp");
         if (dojaSeed != null && dojaSeed.isFile()) FileUtils.copyFileUsingChannel(dojaSeed,seedTarget);
         else java.nio.file.Files.deleteIfExists(seedTarget.toPath());
@@ -421,21 +463,46 @@ public class AppInstaller {
 		ru.playsoftware.j2meloader.catalog.JskyPackages.index(tmpDir, newDesc);
 		newDesc.writeTo(new File(tmpDir, Config.MIDLET_MANIFEST_FILE));
 		SourceHints.write(tmpDir, sourceName);
-		FileUtils.deleteDirectory(targetDir);
-		if (!tmpDir.renameTo(targetDir)) {
-			throw new ConverterException("Can't move '" + tmpDir + "' to '" + targetDir + "'");
+		String hash = SourceIdentity.sha256(resJar);
+		synchronized (LibraryImporter.class) {
+			if (folderInstall) {
+				// A second import, a rescan or removal may have completed while dx was running.
+				if (!hash.equals(incomingHash) || !apps.equals(new File(Config.getAppDir()))) return STATUS_CONFLICT;
+				AppItem before = currentApp;
+				File destination = targetDir;
+				int status = checkFolder(approvedDuplicate);
+				if (status != STATUS_NEW) return status;
+				if (!destination.equals(targetDir) || (before == null ? currentApp != null
+						: currentApp == null || before.getId() != currentApp.getId())) return STATUS_CONFLICT;
+			} else if (currentApp == null ? targetDir.exists()
+					: "indexed".equals(currentApp.getPreparationState()) && hasPreparedFiles(currentApp)) {
+				throw new IOException("The library changed. Open the game file again.");
+			}
+			return publish(hash);
 		}
+	}
+
+	private int publish(String hash) throws IOException, ConverterException {
+		if (currentApp != null) GameArtwork.preserveUserArt(new File(currentApp.getPathExt()), tmpDir);
 		String name = newDesc.getName();
 		AppItem app = new AppItem(appDirName, name, newDesc.getVendor(), newDesc.getVersion());
 		if (uri != null) {
 			app.setSourceUri(uri.toString());
 			app.setSourceKey(sourceKey());
 		}
-		app.setSourceHash(SourceIdentity.sha256(srcJar));
-		GameArtwork.applyPaths(app, targetDir);
+		app.setSourceHash(hash);
+		GameArtwork.applyPaths(app, tmpDir);
+		if (!folderInstall) {
+			FileUtils.deleteDirectory(targetDir);
+			if (!tmpDir.renameTo(targetDir)) {
+				throw new ConverterException("Can't move '" + tmpDir + "' to '" + targetDir + "'");
+			}
+			tmpDir = null;
+		}
 		if (currentApp != null) {
 			app.setId(currentApp.getId());
-			if (!"indexed".equals(currentApp.getPreparationState())) {
+			if (!"indexed".equals(currentApp.getPreparationState())
+					|| folderInstall && appRepository.isFolderTitleCustom(currentApp)) {
 				app.setTitle(currentApp.getTitle());
 			}
 			app.setFavorite(currentApp.isFavorite());
@@ -446,7 +513,7 @@ public class AppInstaller {
 				app.setSourceKey(currentApp.getSourceKey());
 			}
 			String path = currentApp.getPath();
-			if (!path.equals(appDirName)) {
+			if (!folderInstall && !path.equals(appDirName)) {
 				File rms = new File(Config.getDataDir(), path);
 				if (rms.exists()) {
 					File newRms = new File(Config.getDataDir(), appDirName);
@@ -463,41 +530,48 @@ public class AppInstaller {
 				FileUtils.deleteDirectory(appDir);
 			}
 		}
+		if (folderInstall) {
+			FolderInstaller.publish(appRepository, app, tmpDir, targetDir);
+			tmpDir = null;
+		} else {
+			appRepository.saveInstalled(app);
+		}
 		currentApp = app;
-		appRepository.saveInstalled(app);
-		clearCache();
-		deleteTemp();
-		emitter.onSuccess(STATUS_SUCCESS);
+		return STATUS_SUCCESS;
 	}
 
 
 	private Descriptor loadManifest(File jar) throws IOException {
 		if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE && dojaJam != null)
             return ru.playsoftware.j2meloader.catalog.DojaPackages.fromJar(jar, dojaJam);
-        ZipFile zip = new ZipFile(jar);
-		FileHeader manifest = zip.getFileHeader(JarFile.MANIFEST_NAME);
-		if (manifest == null) {
-            if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE) {
-                Descriptor carrier = ru.playsoftware.j2meloader.catalog.DojaPackages.fromJar(jar, null);
-                if (carrier != null) return carrier;
-            }
-            throw new IOException("JAR lacks " + JarFile.MANIFEST_NAME);
-        }
-		try (ZipInputStream is = zip.getInputStream(manifest)) {
-			ByteArrayOutputStream baos = new ByteArrayOutputStream(20480);
-			byte[] buf = new byte[4096];
-			int read;
-			while ((read = is.read(buf)) != -1) {
-				baos.write(buf, 0, read);
+		try (ZipFile zip = new ZipFile(jar)) {
+			FileHeader manifest = zip.getFileHeader(JarFile.MANIFEST_NAME);
+			if (manifest == null) {
+				if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE) {
+					Descriptor carrier = ru.playsoftware.j2meloader.catalog.DojaPackages.fromJar(jar, null);
+					if (carrier != null) return carrier;
+				}
+				throw new IOException("JAR lacks " + JarFile.MANIFEST_NAME);
 			}
-			try { return new Descriptor(baos.toString(), false); }
-            catch (IOException invalid) {
-                if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE) {
-                    Descriptor carrier = ru.playsoftware.j2meloader.catalog.DojaPackages.fromJar(jar, null);
-                    if (carrier != null) return carrier;
-                }
-                throw invalid;
-            }
+			try (ZipInputStream is = zip.getInputStream(manifest)) {
+				ByteArrayOutputStream baos = new ByteArrayOutputStream(20480);
+				byte[] buf = new byte[4096];
+				int read;
+				while ((read = is.read(buf)) != -1) {
+					if (folderInstall && baos.size() + read > 1024 * 1024)
+						throw new IOException("JAR manifest exceeds 1 MiB");
+					baos.write(buf, 0, read);
+				}
+				try {
+					return new Descriptor(baos.toString(), false);
+				} catch (IOException invalid) {
+					if (ru.playsoftware.j2meloader.BuildConfig.DOJA_PROBE) {
+						Descriptor carrier = ru.playsoftware.j2meloader.catalog.DojaPackages.fromJar(jar, null);
+						if (carrier != null) return carrier;
+					}
+					throw invalid;
+				}
+			}
 		}
 	}
 
@@ -519,35 +593,65 @@ public class AppInstaller {
 		return manifest.equals(newDesc);
 	}
 
-	private int checkDescriptor() throws IOException {
-		// Remove invalid characters from app path
+	int checkDescriptor() throws IOException {
 		String name = newDesc.getName();
 		String sourceKey = sourceKey();
 		currentApp = sourceKey == null ? null : appRepository.getBySourceKey(sourceKey);
+		if (folderInstall && selectedArchiveEntry != null) {
+			// The scanner knows only the outer document. Installed archives also identify the entry.
+			AppItem outer = appRepository.getBySourceKey(SourceIdentity.key(uri));
+			if (outer != null && currentApp != null && outer.getId() != currentApp.getId())
+				return STATUS_CONFLICT;
+			if (currentApp == null) currentApp = outer;
+		}
 		existingChoices = java.util.Collections.emptyList();
 		separateCopy = false;
-		if (currentApp == null && srcJar != null && sourceKey != null) {
-			incomingHash = SourceIdentity.sha256(srcJar);
+		if ((currentApp == null || folderInstall) && srcJar != null && sourceKey != null) {
+			if (!folderInstall || incomingHash == null) incomingHash = SourceIdentity.sha256(srcJar);
 			incomingFingerprint = ImportFingerprint.of(incomingHash, manifest, newDesc);
+			if (currentApp != null && !"indexed".equals(currentApp.getPreparationState())) {
+				// Interactive repair may return STATUS_NEW. A folder must never replace an installation.
+				if (!"ready".equals(currentApp.getPreparationState()) || !matchesInstalled(currentApp))
+					return STATUS_CONFLICT;
+				return sameDescriptor(currentApp) ? STATUS_EQUAL : STATUS_CONFLICT;
+			}
 			AppItem remembered = appRepository.getSourceAlias(sourceKey, incomingFingerprint);
+			if (folderInstall && remembered != null && !"ready".equals(remembered.getPreparationState()))
+				return STATUS_CONFLICT;
 			if (matchesInstalled(remembered)) {
+				if (currentApp != null) return STATUS_EXISTING_CHOICES;
 				currentApp = remembered;
-				clearCache();
-				deleteTemp();
+				if (!folderInstall) {
+					clearCache();
+					deleteTemp();
+				}
 				return STATUS_REUSED;
 			}
+			if (folderInstall && remembered != null) return STATUS_CONFLICT;
 			existingChoices = new ArrayList<>();
 			for (AppItem item : appRepository.getBySourceHash(incomingHash)) {
+				if (folderInstall && "detached".equals(item.getPreparationState())) continue;
 				if (matchesInstalled(item)) existingChoices.add(item);
+				else if (folderInstall && !"indexed".equals(item.getPreparationState())) return STATUS_CONFLICT;
 			}
 			if (!existingChoices.isEmpty()) return STATUS_EXISTING_CHOICES;
+			if (folderInstall) {
+				AppItem named = appRepository.get(name, newDesc.getVendor());
+				if (named != null && "ready".equals(named.getPreparationState())) return STATUS_CONFLICT;
+			}
 		}
 		if (currentApp == null) {
 			generatePathName(name.replaceAll(FileUtils.ILLEGAL_FILENAME_CHARS, "").trim());
+			if (folderInstall && (appRepository.getByPath(appDirName) != null
+					|| new File(Config.getDataDir(), appDirName).exists()
+					|| new File(Config.getConfigsDir(), appDirName).exists())) return STATUS_CONFLICT;
 			return STATUS_NEW;
 		}
 		appDirName = currentApp.getPath();
 		targetDir = new File(Config.getAppDir(), appDirName);
+		if (folderInstall) {
+			return FolderInstaller.canPromote(targetDir) ? STATUS_NEW : STATUS_CONFLICT;
+		}
 		int versionStatus = newDesc.compareVersion(currentApp.getVersion());
 		// A completed catalog row can survive an interrupted write of its prepared files.
 		// Reimport the supplied source in place; conversion preserves RMS and settings.
@@ -572,6 +676,47 @@ public class AppInstaller {
 	}
 
 	List<AppItem> getExistingChoices() { return existingChoices; }
+
+	String folderFingerprint() { return incomingFingerprint; }
+
+	private boolean sameDescriptor(AppItem item) throws IOException {
+		if (!newDesc.getVersion().equals(item.getVersion())) return false;
+		Descriptor stored = new Descriptor(new File(item.getPathExt(), Config.MIDLET_MANIFEST_FILE), false);
+		return incomingFingerprint.equals(ImportFingerprint.of(incomingHash, null, stored));
+	}
+
+	/** checkDescriptor already verified the installed JARs. An alias alone cannot authorize a copy. */
+	boolean canSeparateFolderCopy() throws IOException {
+		if (!folderInstall || currentApp == null || currentApp.getId() <= 0 || existingChoices.isEmpty()
+				|| !"indexed".equals(currentApp.getPreparationState())
+				|| !uri.toString().equals(currentApp.getSourceUri())
+				|| !SourceIdentity.key(uri).equals(currentApp.getSourceKey())) return false;
+		for (AppItem item : existingChoices) {
+			if (!"ready".equals(item.getPreparationState()) || !sameDescriptor(item)) return false;
+		}
+		AppItem named = appRepository.get(newDesc.getName(), newDesc.getVendor());
+		if (named != null && "ready".equals(named.getPreparationState())
+				&& !incomingHash.equals(named.getSourceHash())) return false;
+		return FolderInstaller.canPromote(new File(currentApp.getPathExt()));
+	}
+
+	/** Resolve again under the indexing lock after conversion, with the same one-item decision. */
+	int checkFolder(FolderInstaller.Duplicate approved) throws IOException {
+		int status = checkDescriptor();
+		if (approved == null) return status;
+		if (status != STATUS_EXISTING_CHOICES || !canSeparateFolderCopy()
+				|| approved.id != currentApp.getId() || !approved.path.equals(currentApp.getPathExt())
+				|| !approved.key.equals(currentApp.getSourceKey())
+				|| !approved.fingerprint.equals(incomingFingerprint)) return STATUS_CONFLICT;
+		// Another pending copy with a lower ID may have been approved first.
+		if (existingChoices.stream().noneMatch(item -> approved.installedId == item.getId()
+				&& approved.installedPath.equals(item.getPathExt()))) return STATUS_CONFLICT;
+		approvedDuplicate = approved;
+		separateCopy = true;
+		appDirName = currentApp.getPath();
+		targetDir = new File(Config.getAppDir(), appDirName);
+		return STATUS_NEW;
+	}
 
 	private boolean hasPreparedFiles(AppItem item) {
 		File directory = new File(item.getPathExt());
