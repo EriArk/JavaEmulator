@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Export of inherited button combinations (2026-12-30)
+
+Fixed #190 and #194 cases where a game inherited combinations after clearing its own mapping table. Layout export now preserves the active combinations and leaves the game and catalog untouched. Seven [host tests and a storage check](checks/2026-12-30-layout-storage.md) passed. The input was generated, with no Android device interaction.
+
 ## Samsung bada OSP drawing overhead (2026-12-30)
 
 The local OSP renderer caches shader locations and uploads changed values. Eight BadaDoom title and menu frame checks matched, with 4 location queries instead of 448 and 106 parameter uploads instead of 448 over the same 112 draws. [Host evidence](checks/2026-12-30-osp-playback.md) covers call counts only. Audio, device performance and gameplay beyond the menu remain open.

@@ -28,6 +28,7 @@ public final class TouchLayoutFile {
         JsonObject bindings = new JsonObject();
         for (String key : new String[]{"touchGamepadMappings","platformTouchMappings","touchChords"})
             bindings.add(key, layout.remove(key));
+        exportImplicitBindings(template.source, bindings);
         JsonObject extras = new JsonObject();
         if (layout.get("extraTouchButtons").isJsonArray()) {
             for (JsonElement item : layout.getAsJsonArray("extraTouchButtons")) {
@@ -41,6 +42,34 @@ public final class TouchLayoutFile {
         byte[] bytes = file.toString().getBytes(StandardCharsets.UTF_8);
         decode(new ByteArrayInputStream(bytes));
         return bytes;
+    }
+
+    // A game can override the mapping table but inherit a later chord. TouchDeck
+    // uses the button's default action in that case. The file needs an explicit
+    // first key for every chord, even when that key is the default.
+    private static void exportImplicitBindings(ProfileModel p, JsonObject bindings) {
+        if (p.touchChords == null || p.touchChords.isEmpty()) return;
+        boolean nativeKeys = TouchTemplate.nativeKeys(p);
+        String field = nativeKeys ? "platformTouchMappings" : "touchGamepadMappings";
+        JsonObject mappings = bindings.get(field).isJsonNull() ? new JsonObject() : bindings.getAsJsonObject(field);
+        JsonObject chords = bindings.getAsJsonObject("touchChords");
+        for (Map.Entry<String, int[]> entry : p.touchChords.entrySet()) {
+            String slot = entry.getKey();
+            if (slot.startsWith("extra:") || mappings.has(slot)) continue;
+            int first = entry.getValue()[0];
+            boolean matches;
+            if (nativeKeys) matches = slot.equals(p.platformControls.slotPrefix() + first);
+            else if (literal(slot)) matches = slot.equals("literal:" + first) || slot.startsWith("literal:" + first + ":");
+            else if (TouchMappings.index(slot) >= 0) {
+                // Use the deck's resolver for diagonal axes, unbound keys and platform actions.
+                int[] keys = TouchMappings.resolve(p.touchGamepadMappings, slot,
+                        code -> TouchMappings.validCode(code) || p.platformControls != null && p.platformControls.hasKey(code));
+                matches = keys.length != 0 && keys[0] == first;
+            } else continue;
+            if (matches) mappings.addProperty(slot, first);
+            else chords.remove(slot);
+        }
+        if (mappings.size() > 0) bindings.add(field, mappings);
     }
 
     public static TouchTemplate decode(InputStream stream) throws IOException {

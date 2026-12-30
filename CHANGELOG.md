@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Export of inherited button combinations
+
+Improved .abysslayout export for implicitly assigned first keys, including platform-specific diagonals. [Reimport and storage probes](docs/checks/2026-12-30-layout-storage.md) checked the active actions and existing overrides. Incoming file validation and format versions are unchanged.
+
 ## 2026-12-30 — Samsung bada OSP drawing overhead
 
 Reduced repeated OSP shader calls and allocation of unused diagnostic strings. [A generated ARM program](docs/checks/2026-12-30-osp-playback.md) matched 1,920,000 pixels, and the BadaDoom title and menu checks retained their frame CRCs. No measured FPS claim, audio implementation, Marmalade or release change.

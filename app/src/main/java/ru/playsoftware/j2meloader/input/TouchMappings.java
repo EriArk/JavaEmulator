@@ -26,7 +26,7 @@ public final class TouchMappings {
     public static int[] resolve(Map<String, Integer> mappings, String id) {
         return resolve(mappings, id, TouchMappings::validCode);
     }
-    static int[] resolve(Map<String, Integer> mappings, String id, java.util.function.IntPredicate allowed) {
+    public static int[] resolve(Map<String, Integer> mappings, String id, java.util.function.IntPredicate allowed) {
         int index = index(id);
         if (index < 0) throw new IllegalArgumentException("Unknown touch button: " + id);
         Integer value = mappings == null ? null : mappings.get(id);
