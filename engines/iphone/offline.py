@@ -95,7 +95,8 @@ def restore(archive, upstream, dest, boost=None):
         # treat patch paths as relative to the outer project.
         env = dict(os.environ, GIT_CEILING_DIRECTORIES=str(root.parent))
         for folder, patch in [(".", "arguments"), (".", "compatibility"),
-                              ("vendor/SDL", "sdl-host"), ("vendor/dynarmic", "dynarmic")]:
+                              ("vendor/SDL", "sdl-host"), ("vendor/dynarmic", "dynarmic"),
+                              ("vendor/openal-soft", "openal-archive")]:
             subprocess.run(["git", "apply", "--no-index", FRONTEND / (patch + ".patch")],
                            cwd=root / folder, env=env, check=True)
         with (root / "src/abyss_android.rs").open("xb") as out:

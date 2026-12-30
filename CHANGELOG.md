@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — iPhone source build and page alignment
+
+Repaired OpenAL configuration for the retained touchHLE source archive. Wired the offline Cargo home into the builder instructions and requested 16 KiB alignment at the Rust link. [Host plan and limits](docs/checks/2026-12-30-iphone-audio-build.md)
+
 ## 2026-12-30 — R-Zone HeadGear backlight
 
 Applied the R-Zone backlight to fixed marks when caching the LCD image. Verified 256 Sharp outputs, 320 Brick Game outputs and four generated input and restore sequences. [Evidence](docs/checks/2026-12-30-lcd-controls.md)

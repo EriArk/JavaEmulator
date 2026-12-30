@@ -47,30 +47,43 @@ text files used by Rust at compile time. Obtain
 [touchHLE_apps/README.txt](https://github.com/touchHLE/touchHLE/blob/8eb3418b3343bc1e3d1a330b55cb1d708a015721/touchHLE_apps/README.txt)
 and [touchHLE_options.txt](https://github.com/touchHLE/touchHLE/blob/8eb3418b3343bc1e3d1a330b55cb1d708a015721/touchHLE_options.txt)
 from that revision in a separate directory `templates` with both relative
-paths intact. The restorer checks their hashes, applies the four patches
-and copies the Android host. The optional Boost archive comes from the
+paths intact. The restorer checks their hashes, applies the four engine
+patches and copies the Android host. For this archive it also
+[guards the OpenAL example helper](openal-archive.patch) with the existing
+examples option. The archive omits those example sources. The optional Boost archive comes from the
 [locked Symbian bundle](../symbian/source-lock.json). Without it, provide
 the headers separately as above.
 
-Use absolute paths. Choose an unused checkout and a new candidate
-directory. Run the build steps only on the builder with the required NDK,
-CMake, Rust targets and matching locked Cargo source cache available.
+Use absolute paths. Choose an unused checkout, a fresh Cargo work directory
+and a new candidate directory. Run the build steps on the builder with the
+required NDK, CMake, Rust targets and the [locked Cargo archives](../../docs/checks/2026-12-30-iphone-cargo.md).
+Prepare the Cargo home at its final location inside the builder. Its directory
+sources contain absolute paths. The unfiltered metadata query also checks
+the dependencies seen by the upstream license generator.
 
 ```sh
 set -eu
 frontend="$PWD/engines/iphone"
+probe="$PWD/tools/iphone-probe"
 python3 -B "$frontend/offline.py" restore "$beta1_sources" "$templates" "$checkout" --boost "$boost_zip"
 python3 -B "$frontend/offline.py" check "$inputs" "$inputs_sha256" "$checkout"
+python3 -B "$probe/cargo_graph.py" "$checkout" "$cargo_archives" "$cargo_work"
 (
     cd "$checkout" || exit 1
     set -eu
     unset CARGO_TARGET_DIR
+    export CARGO_HOME="$cargo_work/cargo-home"
     export JOBS=1 CMAKE_BUILD_PARALLEL_LEVEL=1 CARGO_BUILD_JOBS=1 CARGO_NET_OFFLINE=true
+    cargo metadata --frozen --format-version 1 > "$cargo_work/notice-metadata.json"
     sh "$frontend/build-sdl.sh" "$beta1_sources"
     sh "$frontend/build-core.sh"
 )
 python3 -B "$frontend/offline.py" stage "$inputs" "$inputs_sha256" "$checkout" "$candidate/build/iphone"
 ```
+
+The [Linux link probe](tests/check_link.py) exercises the final Rust linker
+options with a small host library. Check both Android libraries in the stage
+and verify the final APK separately. See the [OpenAL and link checks](../../docs/checks/2026-12-30-iphone-audio-build.md).
 
 The check compares the reviewed resources, Java files, notices and
 default options before native compilation. The stage command verifies

@@ -19,6 +19,11 @@ cat > "$CMAKE_TOOLCHAIN_FILE_aarch64_linux_android" <<'EOF'
 set(ANDROID_ABI arm64-v8a CACHE STRING "")
 set(ANDROID_PLATFORM android-29 CACHE STRING "")
 set(ANDROID_STL c++_shared CACHE STRING "")
+set(ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES ON CACHE BOOL "")
 include("$ENV{ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake")
 EOF
-cargo build --locked --release --target aarch64-linux-android --lib --no-default-features --features touchHLE_openal_soft_wrapper/static
+# The final cdylib link is performed by Rust outside CMake. Keep the page
+# size request on the target library, without changing host build scripts.
+cargo rustc --locked --release --target aarch64-linux-android --lib \
+    --no-default-features --features touchHLE_openal_soft_wrapper/static \
+    -- -C link-arg=-Wl,-z,max-page-size=16384

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPhone source build and page alignment (2026-12-30)
+
+The isolated archive now configures OpenAL without omitted examples. Its generated HRTF data matched every source byte. The Rust linker option yielded four 16 KiB LOAD segments in a Linux sample. Android native rebuild and playback remain open. The joint inputs still contain the original 4 KiB SDL library. [Evidence](checks/2026-12-30-iphone-audio-build.md)
+
 ## R-Zone HeadGear backlight (2026-12-30)
 
 Fixed marks now receive the red HeadGear tint alongside the switched LCD segments. Three R-Zone configurations and a Tiger control loaded older 460-byte checkpoints and retained byte-identical audio and states in generated Linux fixtures. [Before and after](checks/2026-12-30-lcd-controls.md)
