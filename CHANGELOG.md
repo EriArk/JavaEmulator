@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Original Thumby inputs for Donut Clicker (#113, #161)
+
+Recorded [local Thumby evidence](docs/checks/2026-12-30-thumby-inputs.md) for 846 selected source files, the boot archive contents and rejection of a stale same-size UF2. No new firmware download, guest execution or release.
+
 ## 2026-12-30 — Editing one button on a shared touch layout
 
 Fixed the empty number layer returning after an individual binding, kept old custom tables intact and corrected directional focus in text confirmations. [Waydroid evidence](docs/checks/2026-12-30-touch-visibility.md#partial-game-edits-and-controller-confirmation) includes a saved LB + RB chord on Thumby Color and an unaffected ESPboy default. Local control test only.
