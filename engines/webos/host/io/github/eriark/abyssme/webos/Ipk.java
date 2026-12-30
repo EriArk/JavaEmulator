@@ -35,11 +35,29 @@ final class Ipk {
         return new JSONObject(new String(Files.readAllBytes(new File(app, "appinfo.json").toPath()), StandardCharsets.UTF_8));
     }
 
+    private static boolean supportedEntry(File dir, JSONObject meta) throws IOException {
+        boolean nativeGame = nativeApp(meta);
+        if (!nativeGame && !"web".equalsIgnoreCase(meta.optString("type", "web"))) return false;
+        File main = resource(dir, meta.optString("main", "index.html"));
+        if (!main.isFile()) throw new IOException("Missing webOS application entry");
+        if (nativeGame && !armExecutable(main)) throw new IOException("This PDK entry requires a different executable format");
+        return true;
+    }
+    private static boolean cached(File app) {
+        if (!new File(app, "appinfo.json").isFile()) return false;
+        try {
+            JSONObject meta = manifest(app);
+            return !meta.getString("id").isEmpty() && supportedEntry(app, meta);
+        } catch (IOException | JSONException incomplete) {
+            return false;
+        }
+    }
+
     static File application(Context c, File ipk, String hash) throws IOException {
         File cache = new File(c.getCacheDir(), "webos-apps");
         Files.createDirectories(cache.toPath());
         File ready = new File(cache, hash);
-        if (ready.isDirectory()) return ready;
+        if (cached(ready)) return ready;
         File staging = Files.createTempDirectory(cache.toPath(), "unpack-").toFile();
         try {
             unpack(ipk, staging);
@@ -48,16 +66,18 @@ final class Ipk {
                 if (!new File(dir, "appinfo.json").isFile()) continue;
                 JSONObject meta = manifest(dir);
                 if (!dir.getName().equals(meta.getString("id"))) throw new IOException("IPK application ID mismatch");
-                boolean nativeGame = nativeApp(meta);
-                if (!nativeGame && !"web".equalsIgnoreCase(meta.optString("type", "web"))) continue;
-                File main = resource(dir, meta.optString("main", "index.html"));
-                if (!main.isFile()) throw new IOException("Missing webOS application entry");
-                if (nativeGame && !armExecutable(main)) throw new IOException("This PDK entry requires a different executable format");
+                if (!supportedEntry(dir, meta)) continue;
                 if (selected != null) throw new IOException("IPK contains multiple applications");
                 selected = dir;
             }
             if (selected == null) throw new IOException("No supported webOS application in this IPK");
-            if (!selected.renameTo(ready) && !ready.isDirectory()) throw new IOException("Cannot prepare webOS application");
+            // A partial cache can survive eviction. Retire it only after validating its replacement.
+            if (ready.exists() && !cached(ready)) {
+                File old = Files.createTempDirectory(staging.toPath(), "old-").resolve("app").toFile();
+                if (!ready.renameTo(old) && ready.exists() && !cached(ready))
+                    throw new IOException("Cannot replace incomplete webOS application");
+            }
+            if (!selected.renameTo(ready) && !cached(ready)) throw new IOException("Cannot prepare webOS application");
             return ready;
         } catch (JSONException e) { throw new IOException("Invalid webOS app manifest", e); }
         finally { discard(staging); }

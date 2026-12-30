@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Restore missing webOS launch files
+
+**Local source** — Rebuild a partial webOS application cache from the installed IPK when its manifest or start file goes missing. [Cold launch and ZIP reimport checks](docs/checks/2026-12-30-webos-life.md) used generated data on Linux.
+
 ## 2026-12-30 — Private ARM64 previews on a shared builder
 
 **Local build tooling** — Reduced CPU use for private joint compilations, applied restrictive file creation permissions and rejected redirected working and output paths. [The transport checks](docs/checks/2026-12-30-joint-transfer.md#private-preview-on-a-shared-builder) used local fixtures. The shared builder and merged APK remain unverified.

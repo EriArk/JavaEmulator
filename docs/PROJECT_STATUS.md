@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Restore missing webOS launch files (2026-12-30)
+
+The webOS host now validates the cached manifest and main entry before launch. [An IPK fixture](checks/2026-12-30-webos-life.md) reproduced the launch failure across JVMs, then verified recovery, retry and preservation of the installed file and saved data. This covers the entry and manifest only. WebView and PDK execution are open.
+
 ## Private ARM64 previews on a shared builder (2026-12-30)
 
 The Linux client disables SSH forwarding. The private joint compilation now uses one CPU, lower scheduling weight and private file permissions. [Four local checks](checks/2026-12-30-joint-transfer.md#private-preview-on-a-shared-builder) passed with shell fixtures and no Docker run. Batch SSH from the workstation did not authenticate. No sources were transferred and the joint APK is still pending.
