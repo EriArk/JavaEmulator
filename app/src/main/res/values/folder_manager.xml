@@ -3,6 +3,8 @@
     <string name="folders_available">Available</string>
     <string name="folders_offline">Unavailable</string>
     <string name="folders_offline_help">Reconnect the drive or select the folder again to restore access.</string>
+    <string name="folders_restore">Restore access</string>
+    <string name="folders_wrong_source">You chose a different folder. Select the folder shown above or go back to add a new one.</string>
     <string name="folders_rescan">Rescan</string>
     <string name="folders_install">Install games</string>
     <string name="folders_install_all">Install all compatible games</string>

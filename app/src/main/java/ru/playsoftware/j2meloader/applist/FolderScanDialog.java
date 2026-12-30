@@ -38,6 +38,8 @@ public final class FolderScanDialog extends DialogFragment {
     private Work progressPage;
     private TextView progress;
     private boolean pickingFirst;
+    private boolean pickerOpen;
+    private Uri restoring;
 
     static int libraryLabel(Context context) {
         return FolderCatalog.hasFolders(context) ? R.string.settings_game_folders : R.string.library_add_folder;
@@ -65,24 +67,42 @@ public final class FolderScanDialog extends DialogFragment {
         setCancelable(false);
         job = new ViewModelProvider(this).get(FolderJob.class);
         pickingFirst = state == null ? requireArguments().getBoolean("add") : state.getBoolean("picking");
+        pickerOpen = state != null && state.getBoolean("pickerOpen");
+        String expected = state == null ? null : state.getString("restoring");
+        restoring = expected == null ? null : Uri.parse(expected);
         AppListModel model = new ViewModelProvider(requireActivity()).get(AppListModel.class);
+        // A new process must wait for the pending picker result. Listing the sources
+        // here would race the callback and could make the job ignore the scan.
         job.start(requireActivity().getApplication(), model.getAppRepository(),
-                state != null && state.getBoolean("interrupted"), pickingFirst);
+                state != null && state.getBoolean("interrupted"), pickingFirst || pickerOpen);
         job.display.observe(this, page -> { if (isResumed()) render(); });
-        if (pickingFirst && state == null) picker.launch(null);
+        if (pickingFirst && state == null) choose(null);
     }
 
     @Override public void onSaveInstanceState(Bundle out) {
         out.putBoolean("interrupted", job.work != null || job.batch != null);
         out.putBoolean("picking", pickingFirst);
+        out.putBoolean("pickerOpen", pickerOpen);
+        if (restoring != null) out.putString("restoring", restoring.toString());
         super.onSaveInstanceState(out);
+    }
+
+    private void choose(Uri source) {
+        pickerOpen = true;
+        restoring = source;
+        picker.launch(source);
     }
 
     private void picked(Uri folder) {
         boolean first = pickingFirst;
+        Uri expected = restoring;
+        restoring = null;
+        pickerOpen = false;
         pickingFirst = false;
-        if (folder == null) {
+        if (folder == null || (expected != null && !expected.equals(folder))) {
+            // Only Add folder may persist a grant for a different tree.
             if (first) dismiss();
+            else job.list(expected, folder != null);
             return;
         }
         try {
@@ -172,7 +192,7 @@ public final class FolderScanDialog extends DialogFragment {
     }
 
     private void add(GameMenuDialog menu) {
-        menu.action(getString(R.string.library_add_folder), R.drawable.ic_library_plus, () -> picker.launch(null));
+        menu.action(getString(R.string.library_add_folder), R.drawable.ic_library_plus, () -> choose(null));
     }
 
     private void list(GameMenuDialog menu) {
@@ -185,6 +205,7 @@ public final class FolderScanDialog extends DialogFragment {
             String label = source.name + " · " + availability;
             if (!source.path.isEmpty()) label += "\n" + source.path;
             menu.action(label, R.drawable.ic_setting_folder, () -> {
+                job.wrongFolder = false;
                 job.source = source;
                 job.show(Page.SOURCE);
             });
@@ -200,9 +221,9 @@ public final class FolderScanDialog extends DialogFragment {
             menu.primaryAction(getString(R.string.folders_install), R.drawable.ic_theme_download,
                     () -> job.scan(source.uri, true));
         } else {
-            menu.message(getString(R.string.folders_offline_help));
-            menu.action(getString(R.string.library_add_folder), R.drawable.ic_setting_folder,
-                    () -> picker.launch(source.uri));
+            menu.message(getString(job.wrongFolder ? R.string.folders_wrong_source : R.string.folders_offline_help));
+            menu.action(getString(R.string.folders_restore), R.drawable.ic_setting_folder,
+                    () -> choose(source.uri));
         }
         menu.action(getString(R.string.folders_rescan), R.drawable.ic_theme_update,
                 () -> job.scan(source.uri, false));

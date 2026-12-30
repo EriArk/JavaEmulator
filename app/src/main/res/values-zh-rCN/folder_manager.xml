@@ -3,6 +3,8 @@
     <string name="folders_available">可用</string>
     <string name="folders_offline">不可用</string>
     <string name="folders_offline_help">请重新连接存储设备或重新选择文件夹以恢复访问。</string>
+    <string name="folders_restore">恢复访问权限</string>
+    <string name="folders_wrong_source">你选择了其他文件夹。请选择上方显示的文件夹，或返回上一页添加新文件夹。</string>
     <string name="folders_rescan">重新扫描</string>
     <string name="folders_install">安装游戏</string>
     <string name="folders_install_all">安装所有兼容的游戏</string>

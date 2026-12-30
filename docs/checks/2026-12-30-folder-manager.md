@@ -190,7 +190,8 @@ GP32 work.
 
 ## Open checks
 
-Check removable media, larger collections and
-manual recovery decisions. Test the remaining optional engine providers,
-the ARM64 app, an in-place Retroid upgrade, physical controller input and
-a real game save. No GitHub issue was closed or build distributed.
+The [same-folder follow-up](2026-12-30-folder-recovery.md) covers lost
+access, picker process recreation, GP32 and a save created by Sudoku itself.
+Check removable media, larger collections, the remaining engine providers,
+an interactive MIDlet move and resume, the ARM64 app, an in-place Retroid
+upgrade and physical controls. No issue was closed or build distributed.

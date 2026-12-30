@@ -3,6 +3,8 @@
     <string name="folders_available">Disponível</string>
     <string name="folders_offline">Indisponível</string>
     <string name="folders_offline_help">Reconecte a unidade ou selecione a pasta de novo para recuperar o acesso.</string>
+    <string name="folders_restore">Restaurar acesso</string>
+    <string name="folders_wrong_source">Você escolheu outra pasta. Selecione a pasta indicada acima ou volte para adicionar uma nova.</string>
     <string name="folders_rescan">Verificar novamente</string>
     <string name="folders_install">Instalar jogos</string>
     <string name="folders_install_all">Instalar todos os jogos compatíveis</string>

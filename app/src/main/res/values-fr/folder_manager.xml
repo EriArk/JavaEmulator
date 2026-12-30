@@ -3,6 +3,8 @@
     <string name="folders_available">Disponible</string>
     <string name="folders_offline">Indisponible</string>
     <string name="folders_offline_help">Reconnectez le lecteur ou sélectionnez à nouveau le dossier pour rétablir l\'accès.</string>
+    <string name="folders_restore">Rétablir l’accès</string>
+    <string name="folders_wrong_source">Vous avez choisi un autre dossier. Sélectionnez le dossier indiqué ci-dessus ou revenez en arrière pour en ajouter un autre.</string>
     <string name="folders_rescan">Relancer l\'analyse</string>
     <string name="folders_install">Installer des jeux</string>
     <string name="folders_install_all">Installer tous les jeux compatibles</string>

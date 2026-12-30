@@ -3,6 +3,8 @@
     <string name="folders_available">利用可能</string>
     <string name="folders_offline">利用不可</string>
     <string name="folders_offline_help">再びアクセスするには、ドライブを接続し直すか、フォルダーを選び直してください。</string>
+    <string name="folders_restore">アクセスを復元</string>
+    <string name="folders_wrong_source">別のフォルダーが選択されました。上に表示されたフォルダーを選ぶか、前の画面に戻って新しいフォルダーを追加してください。</string>
     <string name="folders_rescan">再スキャン</string>
     <string name="folders_install">ゲームをインストール</string>
     <string name="folders_install_all">対応ゲームをすべてインストール</string>

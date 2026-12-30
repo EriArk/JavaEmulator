@@ -3,6 +3,8 @@
     <string name="folders_available">Verfügbar</string>
     <string name="folders_offline">Nicht verfügbar</string>
     <string name="folders_offline_help">Schließe das Laufwerk wieder an oder wähle den Ordner erneut aus, um Zugriff zu erhalten.</string>
+    <string name="folders_restore">Zugriff wiederherstellen</string>
+    <string name="folders_wrong_source">Du hast einen anderen Ordner ausgewählt. Wähle den oben genannten Ordner oder gehe zurück, um einen neuen hinzuzufügen.</string>
     <string name="folders_rescan">Erneut durchsuchen</string>
     <string name="folders_install">Spiele installieren</string>
     <string name="folders_install_all">Alle kompatiblen Spiele installieren</string>

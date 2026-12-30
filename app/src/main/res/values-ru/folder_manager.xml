@@ -3,6 +3,8 @@
     <string name="folders_available">Доступна</string>
     <string name="folders_offline">Недоступна</string>
     <string name="folders_offline_help">Чтобы восстановить доступ, переподключите накопитель или выберите папку заново.</string>
+    <string name="folders_restore">Восстановить доступ</string>
+    <string name="folders_wrong_source">Вы выбрали другую папку. Укажите папку выше или вернитесь назад, чтобы добавить новую.</string>
     <string name="folders_rescan">Сканировать снова</string>
     <string name="folders_install">Установить игры</string>
     <string name="folders_install_all">Установить все совместимые игры</string>

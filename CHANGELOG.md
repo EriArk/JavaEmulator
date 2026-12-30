@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Restore access to remembered folders (#196)
+
+**Unreleased.** Restore a remembered folder without accidentally adding another one. Keep the original path through the Android picker after process loss. Reviewed [phone, landscape and Classic screens](docs/checks/2026-12-30-folder-recovery.md) and verified a Sudoku-created save across removal and reconnection.
+
 ## 2026-12-30 — GP32 folder installs and concurrent reimports (#196, #161)
 
 **Unreleased.** Allow validated standalone GXB packages in portable GP32 folder installs. Preserve interactive FXE cards, metadata and saves during a competing import. Verified [host interleavings and a separate Android installation](docs/checks/2026-12-30-folder-gp32.md) with generated files.

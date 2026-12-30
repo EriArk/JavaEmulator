@@ -47,6 +47,7 @@ public final class FolderJob extends ViewModel {
     boolean notifyLibrary;
     boolean notifySettings;
     boolean countsChanged;
+    boolean wrongFolder;
     boolean requestedInstall;
     boolean results;
 
@@ -69,7 +70,16 @@ public final class FolderJob extends ViewModel {
     }
 
     void list() {
+        list(null, false);
+    }
+
+    void list(Uri reopen, boolean mismatch) {
         if (work != null) return;
+        wrongFolder = mismatch;
+        if (reopen != null && source != null && source.uri.equals(reopen)) {
+            show(Page.SOURCE);
+            return;
+        }
         source = null;
         batch = null;
         item = null;
@@ -77,6 +87,15 @@ public final class FolderJob extends ViewModel {
         results = false;
         run(Work.LIST, () -> {
             sources = FolderSource.readAll(app, repository.folders());
+            if (reopen == null) return Page.LIST;
+            // The process may have been recreated while DocumentsUI was open.
+            for (FolderSource entry : sources) {
+                if (entry.uri.equals(reopen)) {
+                    source = entry;
+                    return Page.SOURCE;
+                }
+            }
+            wrongFolder = false;
             return Page.LIST;
         });
     }

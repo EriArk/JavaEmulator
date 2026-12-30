@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Restore access to remembered folders (#196) (2026-12-30)
+
+**Local source and private Waydroid check.** Restore access reopens the original source after cancellation or a different selection. Three system picker results survived process recreation. Two installations, Sudoku’s own RMS record and GP32 package survived detaching and re-adding the source. [Checks, scope and evidence](checks/2026-12-30-folder-recovery.md). No interactive MIDlet play, physical SD or Retroid result.
+
 ## GP32 folder installs and concurrent reimports (#196, #161) (2026-12-30)
 
 **Local source, portable option only.** Loose GXB becomes the 24th supported engine shelf for folder installation with both GP32 flags. A competing FXE cannot lend its name to a new GXB. The [GP32 report](checks/2026-12-30-folder-gp32.md) covers four flag pairs, 13 host tests, controlled concurrent imports and a separate Waydroid package check. Public flags are unchanged.
