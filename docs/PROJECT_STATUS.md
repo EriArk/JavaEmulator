@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## ESPboy generated display check (2026-12-30)
+
+Local review for #113 and #161. The pinned ESPboy core refused missing system input and wrote all 16,384 expected pixels from an original diagnostic in Node. The generated ELF and E9 image use no ROM services. The Android ROM requirement and public build are unchanged. See [reproduction and limits](checks/2026-12-30-esp-display.md).
+
 ## Switch Game.com audio clips at the requested cycle (2026-12-30)
 
 The [Game.com clip check](checks/2026-12-30-gamecom-compat.md) covered a mid-frame start and replacement. All 1,600 stereo pairs matched. A 66,212-byte earlier checkpoint loaded and resaved unchanged. Linux host with generated guests and no physical playback.

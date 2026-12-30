@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — ESPboy generated display check
+
+Added a [standalone ESPboy display diagnostic](docs/checks/2026-12-30-esp-display.md). The guest drove GPIO16 and HSPI, completing four bands after 33 slices. No game, silicon firmware, Android or physical device was tested in this check.
+
 ## 2026-12-30 — Switch Game.com audio clips at the requested cycle
 
 Game.com now mixes the elapsed portion of a frame before starting or replacing a clip. [Audio timing and checkpoint results for #93 and #161](docs/checks/2026-12-30-gamecom-compat.md).
