@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Restore the locked Symbian tree for the joint preview (2026-12-30)
+
+The [separate Symbian check](checks/2026-12-30-joint-sources.md#separate-symbian-source-check) matched the RC 11 digest, all 49 component archives, the source lock and the 19 public patch files after a clean Linux restore. No native compilation or release acceptance.
+
 ## Keep Zodiac audio in sync across buffer boundaries (2026-12-30)
 
 The [portable Zodiac resampling check](checks/2026-12-30-zodiac-gameplay.md) reproduced four failures with 48 kHz input. All 4,410 stereo pairs matched after the change, including a slower input control and recovery from empty or failed callbacks. Five generated ARM guests on Linux, no Android or device run.

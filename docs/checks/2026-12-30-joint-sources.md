@@ -126,6 +126,26 @@ the sorted member list, sizes and SHA-256 values on readback and installs
 the file only at an unused path. Verification reconstructs the expected
 inventory from the two inputs. Both modes print counts and the ZIP SHA-256.
 
-No complete corresponding source assessment,
-Symbian bundle verification, redistribution approval, publication, Android
-build or device test is claimed here.
+## Separate Symbian source check
+
+The cached RC 11 `symbian.zip` (194,844,270 bytes) matched the
+[published digest](../releases/v1.0.0-rc.11/SHA256SUMS) and the
+[builder](../../tools/remote-build/run.sh) at
+`37fc5b31f03739cb0b82764b69387e6bc52d150e74114f110c3062cd9a9731b8`.
+All 49 unique component ZIPs matched their SHA-256 values. The only other
+file was `sources.json`, matching the [checked-in lock](../../engines/symbian/source-lock.json).
+On a fresh Linux destination I ran the [restorer](../../tools/restore-symbian-sources.py)
+with that lock. The resulting revision was
+`11f5b6cd141c0884a130ee45743f1f5e17bb1783`. The two unused sound bank
+placeholders were empty. The [joint patch check](../../tools/remote-build/joint.py)
+compared all 19 RC 11 patch DLLs against the restored tree and the two
+checked-in scdv files. They all matched. No system ROM was involved.
+
+The ignored local logs are under `build/continuation-1229/locked-symbian-2JHanb/`,
+in `verify.log` and `tree-tdV8lu/restore.log`. The local commands are
+`replay/symbian-check.sh` and `replay/symbian-restore.sh` under
+`build/continuation-1229/`. No compilation or separate in-place preparation
+was needed for this source check. Keep this bundle separate from the joint ZIP.
+
+No complete corresponding source assessment, redistribution approval,
+publication, Android build or device test is claimed here.

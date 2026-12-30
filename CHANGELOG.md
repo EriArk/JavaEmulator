@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Restore the locked Symbian tree for the joint preview
+
+Verified all 49 component archives and the restored Symbian patch inputs against RC 11. [Local Linux source evidence](docs/checks/2026-12-30-joint-sources.md#separate-symbian-source-check).
+
 ## 2026-12-30 — Keep Zodiac audio in sync across buffer boundaries
 
 Fixed a one-sample timing loss when converting Zodiac audio from 48 to 44.1 kHz across refills. [Generated guest regressions for #85 and #161](docs/checks/2026-12-30-zodiac-gameplay.md).
