@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Sharing adapted touch layouts
+
+Fixed the return of a blank number layer after copying or sharing a Gamepad layout adapted to another system. Existing layouts keep their explicit empty buttons. [Version compatibility](docs/SHARED_PROFILES.md#touch-layout-templates) and [Android checks](docs/checks/2026-12-30-touch-visibility.md#saving-and-sharing-an-adapted-gamepad).
+
 ## 2026-12-30 — Game folders in Settings and Mophun on Android
 
 Verified Settings entry, remembered-folder counts and removal by controller in a private Android harness. All ten focused Mophun store checks passed. The picker was simulated. [Local evidence](docs/checks/2026-12-30-folder-manager.md#entering-from-settings-and-reopening-a-source).

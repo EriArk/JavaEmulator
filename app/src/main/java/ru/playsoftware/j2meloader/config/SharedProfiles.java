@@ -100,6 +100,33 @@ public final class SharedProfiles {
             for (String key : FIELDS) result.add(key, all.has(key) ? all.get(key).deepCopy() : JsonNull.INSTANCE);
             return result;
         }
+        // This belongs to a mapping table, never to the list of separately overridable settings.
+        private static final String AUTO = "touchInheritedUnbound";
+
+        JsonObject profileValues(ProfileModel p) {
+            JsonObject fields = values(p);
+            return this == CONTROLS ? withSlots(fields, TouchTemplate.automaticSlots(p)) : fields;
+        }
+
+        JsonObject layoutValues(ProfileModel p) {
+            return withSlots(TouchTemplate.values(p), TouchTemplate.automaticSlots(p));
+        }
+
+        private static JsonObject withSlots(JsonObject fields, Set<String> slots) {
+            if (slots != null && !slots.isEmpty()) fields.add(AUTO, JSON.toJsonTree(slots));
+            return fields;
+        }
+
+        private static Set<String> savedSlots(JsonObject fields) {
+            if (!fields.has(AUTO)) return null;
+            Set<String> slots = new TreeSet<>();
+            for (JsonElement slot : fields.getAsJsonArray(AUTO)) {
+                if (slot.isJsonPrimitive() && slot.getAsJsonPrimitive().isString()
+                        && TouchTemplate.automaticSlot(slot.getAsString())) slots.add(slot.getAsString());
+            }
+            return slots.isEmpty() ? null : slots;
+        }
+
         private JsonObject builtIn() {
             ProfileModel p = new ProfileModel(); p.touchLayout=0; p.touchVisibility=0;
             p.screenScaleType=1; p.screenScaleRatio=100;
@@ -110,9 +137,12 @@ public final class SharedProfiles {
         private JsonObject filtered(JsonObject values) {
             JsonObject result = new JsonObject();
             if (values != null) for (String key : FIELDS) if (values.has(key)) result.add(key,values.get(key).deepCopy());
+            if (this == CONTROLS && result.has("touchGamepadMappings") && values.has(AUTO))
+                result.add(AUTO, values.get(AUTO).deepCopy());
             return result;
         }
         private void overlay(JsonObject into, JsonObject from) {
+            if (this == CONTROLS && from != null && from.has("touchGamepadMappings")) into.remove(AUTO);
             for (Map.Entry<String,JsonElement> e : filtered(from).entrySet()) into.add(e.getKey(),e.getValue().deepCopy());
         }
         public synchronized Catalog read(File root) throws IOException {
@@ -141,6 +171,11 @@ public final class SharedProfiles {
         private void validateValues(JsonObject v) throws IOException {
             try {
                 ProfileModel p=JSON.fromJson(v,ProfileModel.class);
+                if (this == CONTROLS && v.has(AUTO)) {
+                    Set<String> slots = TouchTemplate.automaticSlots(p);
+                    if (slots == null || slots.size() != v.getAsJsonArray(AUTO).size()
+                            || !slots.equals(savedSlots(v))) throw new IOException("Invalid automatic touch buttons");
+                }
                 if (physical) {
                     if (p.keyMappings != null && p.keyMappings.size() > 512) throw new IOException("Too many physical bindings");
                     if (p.keyMappingProfiles != null) {
@@ -205,10 +240,6 @@ public final class SharedProfiles {
         // Resolve before applying game overrides. The profile editor always uses the raw
         // base, so editing a partial definition cannot feed its own inherited values back.
         private JsonObject effective(Catalog c, ProfileModel game) {
-            return effective(c, game, null);
-        }
-
-        private JsonObject effective(Catalog c, ProfileModel game, Set<String> automaticUnbound) {
             String id = profileId(game);
             JsonObject settings = base(c,id);
             // A missing assignment falls back like an unassigned game. Keep its ID
@@ -216,12 +247,11 @@ public final class SharedProfiles {
             Entry entry = touchDefault(c);
             if (entry != null && id != null && find(c,id) != null) entry = null;
             if (this == CONTROLS) game.usesTouchDefault = entry != null;
-            if (entry != null) overlay(settings,projected(c,entry,game,settings,automaticUnbound));
+            if (entry != null) overlay(settings,projected(c,entry,game,settings));
             return settings;
         }
 
-        private JsonObject projected(Catalog c, Entry entry, ProfileModel game, JsonObject settings,
-                                     Set<String> automaticUnbound) {
+        private JsonObject projected(Catalog c, Entry entry, ProfileModel game, JsonObject settings) {
             if (TouchTemplate.knownSource(entry.controlSet) == null) return new JsonObject();
             ProfileModel target = new ProfileModel();
             // Backups and bulk operations have no live host to bind the target.
@@ -230,7 +260,9 @@ public final class SharedProfiles {
             applyValues(target,settings);
             ProfileModel source = editor(c,entry.id);
             source.platformControls = PlatformControls.forEngine(entry.controlSet);
-            return new TouchTemplate(entry.name,source).defaultsFor(target,automaticUnbound);
+            Set<String> slots = new TreeSet<>();
+            JsonObject layout = new TouchTemplate(entry.name, source).defaultsFor(target, slots);
+            return withSlots(layout, slots);
         }
 
         // The per-field UI must use the same compatibility decision as the game.
@@ -239,7 +271,7 @@ public final class SharedProfiles {
             if (selected == null) return Collections.emptySet();
             if (selected != touchDefault(c) || selected.id.equals(profileId(game))) return selected.values.keySet();
             Set<String> fields = new HashSet<>(selected.values.keySet());
-            fields.retainAll(projected(c,selected,game,base(c,null),null).keySet());
+            fields.retainAll(projected(c,selected,game,base(c,null)).keySet());
             return fields;
         }
 
@@ -307,15 +339,21 @@ public final class SharedProfiles {
             refresh(p,c);
         }
         private void applyEffective(ProfileModel p, Catalog c) {
-            // Only applying a live default changes which buttons belong on the game surface.
-            Set<String> automaticUnbound = touchDefault(c) == null ? null : new HashSet<>();
-            JsonObject b = effective(c,p,automaticUnbound);
+            JsonObject b = effective(c,p);
+            // Keep inherited provenance separate from explicit per-game edits, including on reset.
+            Set<String> automaticUnbound = this == CONTROLS ? savedSlots(b) : null;
             overlay(b,overrides(p));
             applyValues(p,b);
             if (this == CONTROLS) p.setAutomaticUnbound(automaticUnbound);
         }
         private void refresh(ProfileModel p,Catalog c){applyEffective(p,c);setSnapshot(p,values(p));}
-        public ProfileModel editor(Catalog c,String id){ProfileModel p=new ProfileModel();applyValues(p,base(c,id));return p;}
+        public ProfileModel editor(Catalog c, String id) {
+            ProfileModel p = new ProfileModel();
+            JsonObject values = base(c, id);
+            applyValues(p, values);
+            if (this == CONTROLS) p.touchInheritedUnbound = savedSlots(values);
+            return p;
+        }
         public String source(ProfileModel p,String key,Catalog c){
             if(overrides(p)!=null && overrides(p).has(key))return "Game override";
             Entry e=find(c,profileId(p));

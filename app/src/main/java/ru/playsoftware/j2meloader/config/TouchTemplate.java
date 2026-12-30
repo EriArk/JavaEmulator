@@ -77,6 +77,25 @@ public final class TouchTemplate {
         if (end > 0) prefixes.add(slot.substring(0,end+1));
     }
 
+    // Only slots the non-keypad adapter itself can suppress are transferable.
+    private static final Set<String> AUTOMATIC_SLOTS = new HashSet<>(Arrays.asList(
+            "action_bottom", "action_right", "action_left", "action_top", "fire", "soft_left", "soft_right"));
+    static {
+        for (char digit : "0123456789*#".toCharArray()) AUTOMATIC_SLOTS.add("literal:" + (int) digit);
+    }
+
+    static boolean automaticSlot(String slot) {
+        return AUTOMATIC_SLOTS.contains(slot);
+    }
+
+    static Set<String> automaticSlots(ProfileModel p) {
+        if (!Objects.equals(p.touchLayout, GAMEPAD) || p.touchGamepadMappings == null) return null;
+        Set<String> slots = new TreeSet<>();
+        for (String slot : AUTOMATIC_SLOTS)
+            if (p.isAutomaticallyUnbound(slot)) slots.add(slot);
+        return slots.isEmpty() ? null : slots;
+    }
+
     static JsonObject values(ProfileModel model) {
         JsonObject all = CONTROLS.values(model), filtered = new JsonObject();
         for (String key : FIELDS) filtered.add(key, all.get(key));
@@ -108,6 +127,7 @@ public final class TouchTemplate {
         source = new ProfileModel();
         CONTROLS.applyValues(source, values(resolved));
         source.platformControls = resolved.platformControls;
+        source.touchInheritedUnbound = automaticSlots(resolved);
         source.touchVisibility = resolved.getTouchVisibility();
         if (Objects.equals(source.touchLayout, LEGACY) || source.touchLayout == null &&
                 resolved.dir != null && new File(resolved.dir,Config.MIDLET_KEY_LAYOUT_FILE).isFile()) {
@@ -161,7 +181,11 @@ public final class TouchTemplate {
     }
 
     JsonObject defaultsFor(ProfileModel target, Set<String> automaticUnbound) {
-        if (compatible(target)) return values(draft(target));
+        if (compatible(target)) {
+            if (automaticUnbound != null && source.touchInheritedUnbound != null)
+                automaticUnbound.addAll(source.touchInheritedUnbound);
+            return values(draft(target));
+        }
         PlatformControls controls = target.platformControls;
         // Only the native Playdate layout has the rotary control.
         if (!supports(target) || source.touchLayout == GAMEPAD && !keypad(target)
@@ -192,7 +216,8 @@ public final class TouchTemplate {
                 // A deliberately unbound source slot is still a user choice on the target.
                 if (automaticUnbound != null) result.touchGamepadMappings.forEach((slot, code) -> {
                     if (code == ControllerInput.UNBOUND && (source.touchGamepadMappings == null
-                            || !code.equals(source.touchGamepadMappings.get(slot)))) automaticUnbound.add(slot);
+                            || !code.equals(source.touchGamepadMappings.get(slot))
+                            || source.isAutomaticallyUnbound(slot))) automaticUnbound.add(slot);
                 });
             }
         }
@@ -241,6 +266,9 @@ public final class TouchTemplate {
         boolean same = compatible(target);
         if (!supports(target)) throw new IllegalArgumentException("Incompatible keypad");
         CONTROLS.applyValues(result, values(source));
+        // The draft owns a new mapping table. Do not borrow suppression from its destination.
+        result.setAutomaticUnbound(null);
+        result.touchInheritedUnbound = automaticSlots(source);
         if (!same) {
             result.forcePhoneKeypad = automatic && !nativeKeys(source) && source.touchLayout == PHONE
                     && target.platformControls != null;
@@ -405,7 +433,7 @@ public final class TouchTemplate {
                     || field.equals("platformTouchMappings") && !nativeKeys(draft)
                     || field.equals("extraTouchButtons") && draft.usesSharedKeypad()
                     || field.equals("touchGamepadMappings") && nativeKeys(draft)) continue;
-            if (field.equals("touchGamepadMappings")) target.touchInheritedUnbound = null;
+            if (field.equals("touchGamepadMappings")) target.touchInheritedUnbound = automaticSlots(draft);
             target.sharedOverrides.add(field,copy.get(field).deepCopy());
         }
         CONTROLS.capture(target);

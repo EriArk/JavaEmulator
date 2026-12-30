@@ -163,8 +163,9 @@ records the remaining automatic slots in the game's optional
 `touchInheritedUnbound`. Choosing **Unbound** explicitly removes that
 slot from the list even when its numeric code does not change.
 Resetting the mapping override drops the list. A full preset or a full
-gamepad template also replaces it. The shared catalog and the
-`.abysslayout` schema stay unchanged. There is no inference or
+gamepad template also replaces it. The initial game-only fix did not
+change the shared catalog or the `.abysslayout` schema. See the later
+transfer fix below. There is no inference or
 migration for existing full tables. The original host byte comparison
 above predates this per-game addition.
 
@@ -197,3 +198,40 @@ override, a single digit and a chord on a fresh read. See
 
 The editor and buttons ran in a control harness with Android input
 events. This does not verify hardware keys, an upgrade or game execution.
+
+## Saving and sharing an adapted gamepad
+
+With the preceding fix alone, saving a Thumby Color adaptation as a new
+profile or exporting it could bring back twelve blank digits. A deliberately
+empty # and twelve automatic gaps produced identical version 2 files.
+Reproduction on the host is under
+`build/continuation-1229/touch-export-visibility/observed.txt`.
+
+Named profiles and portable backups now keep the classification alongside
+the corresponding Gamepad mappings. A local edit to one slot keeps the
+others. Previews copy the resolved classification when replacing the
+editor model. A new target resolves actions for its own control set. No
+classification is inferred from a full table of old unbound mappings.
+
+The writer adds `bindings.automaticUnbound` only when necessary and uses
+file version 3 in that case. The list must contain 1 to 19 sorted, unique
+IDs of unbound Gamepad slots without chords. Older readers reject version 3.
+Ordinary exports remain version 2. Versions 1 and 2 still load. The 128 KiB
+limit and the restriction to one touch layout still apply.
+
+* 12 ordinary version 2 files matched the old writer byte for byte in a
+  host comparison using Gson. All 18 visibility and codec tests passed
+  with the host UI doubles in `build/continuation-1229/v3-current/suite.log`.
+* The first Android compilation lacked the legacy keyboard arrays in the
+  test double. The incremental build `20261230-105935-e5sgmdmg` used the
+  real `LegacyLayout` and recompiled 11 of 90 inputs. Source hashes matched.
+  In `20261230-110700-nfj8kcp6/evidence/results.log` all 42 tests passed
+  on Waydroid Android 13 x86_64 with no skips. These covered 12 visibility
+  cases, 6 file metadata cases, 4 round trips, 11 inheritance cases,
+  5 template cases and 4 fallback exports. They included a named copy,
+  a portable restore, selecting a global default, local exceptions, undo,
+  individual empty slots and adapting a restored Color profile to ESPboy.
+  Both temporary packages were removed.
+* The Android suite used real layout code and file reads with a reduced
+  app host. It did not include a manual exchange of a version 3 attachment
+  between phones, physical hardware, or a combined build.

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Sharing adapted touch layouts (2026-12-30)
+
+Local #190 and #194 changes preserve automatically hidden Gamepad buttons across named profiles, backups and layout files while retaining deliberate empty slots. Files with this information need a version 3 reader. Ordinary exports remain version 2. All 42 targeted Android tests passed in a private Waydroid app. [Checks and limits](checks/2026-12-30-touch-visibility.md#saving-and-sharing-an-adapted-gamepad).
+
 ## Game folders in Settings and Mophun on Android (2026-12-30)
 
 Local #196 checks covered two Settings sessions and ten Mophun installer cases on Android 13 x86_64. The saved source survived a restart into Classic. Removing it updated the Settings summary and kept all nine test documents intact. [Screens, checks and test limits](checks/2026-12-30-folder-manager.md#entering-from-settings-and-reopening-a-source).

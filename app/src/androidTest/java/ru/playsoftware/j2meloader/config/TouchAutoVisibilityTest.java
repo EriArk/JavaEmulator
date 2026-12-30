@@ -235,6 +235,109 @@ public final class TouchAutoVisibilityTest implements TouchDeck.Sink {
         assertArrayEquals(catalog, Files.readAllBytes(new File(root, CONTROLS.FILE).toPath()));
     }
 
+    private static TouchTemplate exchange(ProfileModel p) throws Exception {
+        byte[] file = TouchLayoutFile.encode(new TouchTemplate("Board", p));
+        return TouchLayoutFile.decode(new java.io.ByteArrayInputStream(file));
+    }
+
+    private void checkLayer(ProfileModel p, boolean restored) {
+        TouchDeck deck = play(p);
+        if (!restored) {
+            assertNull(find(deck, SWITCH));
+            return;
+        }
+        tap(deck, SWITCH);
+        tap(deck, HASH);
+        assertNull(find(deck, "literal:48"));
+    }
+
+    @Test public void transferAdaptedLayoutsThroughFileNamedAndGlobalProfiles() throws Exception {
+        for (boolean restore : new boolean[]{false, true}) {
+            ProfileModel color = inherit(catalog(new ProfileModel(), "phone"), "thumby_color");
+            if (restore) color.setGamepadBinding(HASH, UNBOUND);
+            color.setGamepadBinding("soft_left", (int)'#');
+            color.touchChords = new HashMap<>();
+            color.touchChords.put("soft_left", new int[]{'#', '*'});
+            checkLayer(color, restore);
+            TouchTemplate imported = exchange(color);
+            ProfileModel target = inherit(catalog(new ProfileModel(), "phone"), "thumby_color");
+            if (!restore) target.setGamepadBinding(HASH, UNBOUND);
+            ProfileModel draft = imported.draft(target);
+            checkLayer(draft, restore);
+            TouchTemplate.apply(draft, target);
+            checkLayer(target, restore);
+            assertArrayEquals(new int[]{35, 42}, find(play(target), "soft_left").codes);
+
+            for (boolean fromGame : new boolean[]{true, false}) {
+                File root = temp.newFolder();
+                SharedProfiles.Catalog profiles = new SharedProfiles.Catalog();
+                JsonObject values = fromGame ? CONTROLS.profileValues(ProfilesManager.copy(color))
+                        : CONTROLS.layoutValues(imported.source);
+                SharedProfiles.Entry entry = CONTROLS.create(profiles, "Board", values);
+                CONTROLS.selectTouchDefault(profiles, entry, "thumby_color");
+                CONTROLS.write(root, profiles);
+                profiles = CONTROLS.read(root);
+                ProfileModel linked = inherit(profiles, "thumby_color");
+                checkLayer(linked, restore);
+                assertEquals(0, linked.sharedOverrides.size());
+                CONTROLS.assign(linked, entry.id, profiles);
+                checkLayer(linked, restore);
+                assertArrayEquals(new int[]{35, 42}, find(play(linked), "soft_left").codes);
+                ProfileModel esp = inherit(profiles, "espboy");
+                checkLayer(esp, restore);
+                tap(play(esp), "soft_left", '7');
+                assertNull(find(play(esp), "action_top"));
+                assertNull(esp.touchChords);
+            }
+        }
+    }
+
+    @Test public void unmarkedLegacyTemplateReplacesAHiddenTargetAndPreviewCanUndo() throws Exception {
+        SharedProfiles.Catalog c = catalog(new ProfileModel(), "phone");
+        ProfileModel game = inherit(c, "thumby_color");
+        ProfileModel old = new ProfileModel();
+        old.platformControls = game.platformControls;
+        CONTROLS.applyValues(old, CONTROLS.values(game));
+        TouchTemplate explicit = exchange(old);
+        ProfileModel draft = explicit.draft(game);
+        assertNotNull(find(play(draft), SWITCH));
+        TouchTemplate.apply(draft, game);
+        assertNotNull(find(play(game), SWITCH));
+        CONTROLS.clear(game, null, c);
+        assertNull(find(play(game), SWITCH));
+
+        SharedProfiles.Entry saved = CONTROLS.create(c, "Sparse", CONTROLS.profileValues(game));
+        ProfileModel full = inherit(new SharedProfiles.Catalog(), "thumby_color");
+        CONTROLS.applyValues(full, CONTROLS.values(old));
+        ProfilesManager.beginPreview(full);
+        CONTROLS.assign(game, saved.id, c);
+        ProfilesManager.copyInto(game, full);
+        checkLayer(full, false);
+        ProfilesManager.undoPreview(full);
+        assertNotNull(find(play(full), SWITCH));
+    }
+
+    @Test public void portableDefinitionAndCatalogRestoreTheSameAutomaticSlots() throws Exception {
+        File root = temp.newFolder();
+        SharedProfiles.Catalog c = catalog(new ProfileModel(), "phone");
+        CONTROLS.write(root, c);
+        ProfileModel p = openColor(new File(root, "configs/portable"));
+        assertTrue(ProfilesManager.saveConfig(p));
+        assertEquals(0, p.sharedOverrides.size());
+        File copied = temp.newFolder();
+        CONTROLS.importPortable(p, copied);
+        SharedProfiles.Catalog restored = CONTROLS.read(copied);
+        assertEquals(1, restored.profiles.size());
+        CONTROLS.assign(p, p.sharedProfileId, restored);
+        checkLayer(p, false);
+        assertNull(find(play(p), "soft_left"));
+        File other = temp.newFolder();
+        CONTROLS.importCatalog(restored, other);
+        SharedProfiles.Catalog reread = CONTROLS.read(other);
+        CONTROLS.assign(p, reread.profiles.get(0).id, reread);
+        checkLayer(p, false);
+    }
+
     private ProfileModel openColor(File dir) throws Exception {
         ProfileModel game = ProfilesManager.loadGameConfig(dir);
         SharedProfiles.bindControls(game, PlatformControls.forEngine("thumby_color"));

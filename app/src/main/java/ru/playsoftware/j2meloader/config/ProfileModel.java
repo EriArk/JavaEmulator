@@ -261,6 +261,7 @@ public class ProfileModel {
         // Derived once during resolution. Edits only mutate the per-game copy below.
         automaticUnbound = source.automaticUnbound;
         automaticProfileId = source.automaticProfileId;
+        usesTouchDefault = source.usesTouchDefault;
     }
 
     // Only a partial edit of an adapted pad needs this information. Old mapping

@@ -9,7 +9,7 @@ build; install Beta 7 over the official app.
 
 ## One default layout for all platforms
 
-**Local development only, 28 December 2026.** In the touch layout editor open **Layouts → Save as new profile**. Give the layout a name. To import an existing file, open **Settings → Global profiles → Touch controls → Import layout**, review it and choose **Save as…**. For a new set from scratch, add a profile in Touch controls, select the original platform, edit the buttons and save the profile.
+**Local development only, 30 December 2026.** In the touch layout editor open **Layouts → Save as new profile**. Give the layout a name. To import an existing file, open **Settings → Global profiles → Touch controls → Import layout**, review it and choose **Save as…**. For a new set from scratch, add a profile in Touch controls, select the original platform, edit the buttons and save the profile.
 
 Choose **Use as default for all platforms** after saving or open the profile later in Touch controls. Confirm the choice. If an older profile has several possible sources, choose the system it was designed for. Use **Default for all platforms → Restore previous defaults** to remove the selection without deleting the profile.
 
@@ -72,8 +72,19 @@ the game. Use the keypad action for the compact toolbar or **123** on the regula
 Gamepad to compare the same button layer. The editor scales the entire playing
 area to fit. No conversion of existing layout files is required.
 
-The editor exports version 2 `.abysslayout` files and can import version 1.
-The size limit is 128 KiB. It carries one touch
+In local development builds, the game hides Gamepad buttons with no matching
+action when adapting the default to another system. If the whole digit layer
+is empty, **123** is hidden too. Open the editor to see all the buttons.
+You can bind a missing button or explicitly leave it unbound to keep a
+placeholder. Existing layouts with intentionally empty buttons keep them.
+
+The editor reads versions 1, 2 and 3 of `.abysslayout`. It still writes version
+2 for ordinary layouts. An adapted layout with automatically hidden buttons
+uses version 3 to preserve that distinction when shared. A recipient with an
+older build will need an update to open that file. You can still share the
+original layout that you used as the default.
+
+The size limit is 128 KiB. A file carries one touch
 configuration, its source control set and bindings. It excludes games, paths, saves,
 physical controllers, vibration, video settings and other profiles. Sharing grants
 read access to a temporary copy. Import only files from sources you trust.

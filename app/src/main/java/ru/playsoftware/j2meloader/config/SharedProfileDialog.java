@@ -148,7 +148,7 @@ public final class SharedProfileDialog {
                 for (SharedProfiles.Entry item:current.profiles)
                     if (item.name.equalsIgnoreCase(n.trim())) throw new IllegalArgumentException(menu.text(R.string.manage_taken));
                 if (n.trim().isEmpty() || n.trim().length()>64) throw new IllegalArgumentException(menu.text(R.string.manage_length));
-                added=store.create(current,n,TouchTemplate.values(draft));
+                added=store.create(current,n,store.layoutValues(draft));
                 added.controlSet=TouchTemplate.engine(draft.platformControls);
                 try { store.write(root,current); }
                 catch (java.io.IOException e) { throw new java.io.IOException(menu.text(R.string.template_storage),e); }
@@ -372,7 +372,7 @@ public final class SharedProfileDialog {
                 source.legacyKeypad = LegacyKeypadEditor.capture(source);
                 source.touchLayout = TouchDeck.SHARED_LEGACY;
             }
-            SharedProfiles.Entry entry = store.create(catalog, n, store.values(source));
+            SharedProfiles.Entry entry = store.create(catalog, n, store.profileValues(source));
             if (store==SharedProfiles.CONTROLS) entry.controlSet=TouchTemplate.engine(source.platformControls);
             try { store.write(root, catalog); } catch (Exception error) { catalog.profiles.remove(entry); throw error; }
             if (store == SharedProfiles.CONTROLS) savedLayout(entry,back); else back.run();
@@ -536,7 +536,7 @@ public final class SharedProfileDialog {
             platformChoice = variant(choices.get(0));
             draft.platformControls = PlatformControls.forEngine(ENGINES[platformChoice]);
         }
-        editorEntry = store.values(draft);
+        editorEntry = store.profileValues(draft);
         sourceEntry = TouchTemplate.engine(draft.platformControls);
         edit(e,draft);
     }
@@ -604,7 +604,7 @@ public final class SharedProfileDialog {
         }
         if (!creating) menu.primaryAction(menu.text(R.string.edit_save), R.drawable.ic_check, writeProfile);
         String name = e == null ? menu.text(R.string.shared_profiles_default) : e.name;
-        menu.protectProfile(name, () -> creating || !store.values(draft).equals(editorEntry)
+        menu.protectProfile(name, () -> creating || !store.profileValues(draft).equals(editorEntry)
                 || e != null && store == SharedProfiles.CONTROLS && sourceSelected
                 && !Objects.equals(sourceEntry, TouchTemplate.engine(draft.platformControls)), writeProfile, () -> {
             // A nested layout editor can save a separate profile or change the default
@@ -623,12 +623,12 @@ public final class SharedProfileDialog {
             synchronized (store) {
                 SharedProfiles.Catalog current = store.read(root);
                 saved = e == null ? null : store.find(current,e.id);
-                if (creating) saved = store.create(current,e.name,store.values(draft));
-                else if (e == null) current.defaults = store.values(draft);
+                if (creating) saved = store.create(current,e.name,store.profileValues(draft));
+                else if (e == null) current.defaults = store.profileValues(draft);
                 else {
                     if (!e.sameDefinition(saved))
                         throw new java.io.IOException(menu.text(R.string.layout_default_changed));
-                    saved.values = store.values(draft);
+                    saved.values = store.profileValues(draft);
                 }
                 if (saved != null && store == SharedProfiles.CONTROLS && sourceSelected)
                     saved.controlSet = TouchTemplate.engine(draft.platformControls);

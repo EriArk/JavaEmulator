@@ -249,7 +249,6 @@ public class ProfilesManager {
 		ProfileModel result = gson.fromJson(gson.toJson(source), ProfileModel.class);
 		result.dir = source.dir;
         result.platformControls = source.platformControls;
-        result.usesTouchDefault = source.usesTouchDefault;
         result.copyAutomaticUnbound(source);
         result.sharedRoot = source.sharedRoot;
         result.sharedSnapshot = source.sharedSnapshot == null ? null : source.sharedSnapshot.deepCopy();
@@ -261,6 +260,7 @@ public class ProfilesManager {
 		ProfileModel detached = copy(source);
         destination.sharedSnapshot = detached.sharedSnapshot;
         destination.sharedRoot = detached.sharedRoot;
+        destination.copyAutomaticUnbound(source);
 		try {
 			for (java.lang.reflect.Field field : ProfileModel.class.getFields()) {
 				int modifiers = field.getModifiers();

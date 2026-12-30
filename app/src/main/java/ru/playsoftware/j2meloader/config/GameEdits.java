@@ -42,6 +42,8 @@ public final class GameEdits {
         }
         ProfileModel updated = JSON.fromJson(merged, ProfileModel.class);
         updated.sharedRoot = target.sharedRoot;
+        // JSON patches omit the resolved profile's transient button classification.
+        updated.copyAutomaticUnbound(target);
         ProfilesManager.copyInto(updated, target);
     }
 

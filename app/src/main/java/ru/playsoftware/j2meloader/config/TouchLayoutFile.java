@@ -13,12 +13,13 @@ import ru.playsoftware.j2meloader.input.*;
 public final class TouchLayoutFile {
     private static final String FORMAT = "abyssme.touch-layout";
     private static final int LIMIT = 128 * 1024;
+    private static final int MAX_AUTOMATIC = 19;
     static final class Unsupported extends IOException {}
     private static void require(boolean condition) throws IOException {
         if (!condition) throw new IOException("Invalid layout");
     }
 
-    // Versions 1 and 2 compare the complete layout, including each button's
+    // All versions compare the complete layout, including each button's
     // fields. The source screen hint belongs to local profiles only. Use the
     // same projection on input to keep rejecting unexpected fields.
     private static JsonObject fileValues(ProfileModel source) {
@@ -31,9 +32,11 @@ public final class TouchLayoutFile {
     }
 
     public static byte[] encode(TouchTemplate template) throws IOException {
+        Set<String> automatic = template.source.touchInheritedUnbound;
+        boolean v3 = automatic != null && !automatic.isEmpty();
         JsonObject file = new JsonObject();
         file.addProperty("format", FORMAT);
-        file.addProperty("version", 2);
+        file.addProperty("version", v3 ? 3 : 2);
         file.addProperty("name", template.name);
         file.addProperty("controls", template.controlSet);
         JsonObject layout = fileValues(template.source);
@@ -49,6 +52,15 @@ public final class TouchLayoutFile {
             }
         }
         bindings.add("extras",extras);
+        if (v3) {
+            require(automatic.size() <= MAX_AUTOMATIC);
+            List<String> sorted = new ArrayList<>(automatic);
+            require(!sorted.contains(null));
+            Collections.sort(sorted);
+            JsonArray slots = new JsonArray();
+            for (String slot : sorted) slots.add(slot);
+            bindings.add("automaticUnbound", slots);
+        }
         file.add("layout",layout);
         file.add("bindings",bindings);
         byte[] bytes = file.toString().getBytes(StandardCharsets.UTF_8);
@@ -96,14 +108,16 @@ public final class TouchLayoutFile {
             JsonObject file = parse(reader,0).getAsJsonObject();
             require(reader.peek()==JsonToken.END_DOCUMENT && FORMAT.equals(file.get("format").getAsString()));
             require(file.get("version").getAsJsonPrimitive().isNumber());
-            boolean v1=file.get("version").toString().equals("1");
-            if (!v1 && !file.get("version").toString().equals("2")) throw new Unsupported();
+            String version = file.get("version").toString();
+            boolean v1 = version.equals("1"), v3 = version.equals("3");
+            if (!v1 && !v3 && !version.equals("2")) throw new Unsupported();
             require(file.size()==6 && file.get("name").getAsJsonPrimitive().isString());
             String name=file.get("name").getAsString().trim(), engine=file.get("controls").getAsString();
             require(!name.isEmpty() && name.length()<=64 && !name.matches("(?s).*\\p{Cntrl}.*"));
             PlatformControls platform=PlatformControls.forEngine(engine);
             require(TouchTemplate.engine(platform).equals(engine));
             JsonObject layout=file.getAsJsonObject("layout"), bindings=file.getAsJsonObject("bindings");
+            JsonElement automatic = v3 ? bindings.remove("automaticUnbound") : null;
             require(bindings.size()==(v1 ? 3 : 4) && layout.size()==TouchTemplate.FIELDS.length-3);
             if (v1) {
                 require(!bindings.has("touchChords"));
@@ -142,10 +156,31 @@ public final class TouchLayoutFile {
             p.platformControls=platform;
             require(JsonParser.parseString(fileValues(p).toString()).equals(layout));
             validate(p);
+            // Older files own every unbound slot, even in a full gamepad table.
+            if (v3) p.touchInheritedUnbound = readAutomatic(p, automatic);
             TouchTemplate result = new TouchTemplate(name,p);
             require(JsonParser.parseString(fileValues(result.source).toString()).equals(layout));
+            if (v3) require(p.touchInheritedUnbound.equals(result.source.touchInheritedUnbound));
             return result;
         } catch (RuntimeException e) { throw new IOException("Invalid layout",e); }
+    }
+
+    private static Set<String> readAutomatic(ProfileModel p, JsonElement value) throws IOException {
+        require(p.touchLayout == TouchDeck.GAMEPAD && p.touchGamepadMappings != null);
+        require(value != null && value.isJsonArray());
+        JsonArray slots = value.getAsJsonArray();
+        require(slots.size() > 0 && slots.size() <= MAX_AUTOMATIC);
+        TreeSet<String> automatic = new TreeSet<>();
+        for (JsonElement item : slots) {
+            require(item.isJsonPrimitive() && item.getAsJsonPrimitive().isString());
+            String slot = item.getAsString();
+            require(automatic.isEmpty() || automatic.last().compareTo(slot) < 0);
+            require(TouchTemplate.automaticSlot(slot));
+            require(Objects.equals(p.touchGamepadMappings.get(slot), ControllerInput.UNBOUND));
+            require(p.touchChords == null || !p.touchChords.containsKey(slot));
+            automatic.add(slot);
+        }
+        return automatic;
     }
 
     // Reject duplicate object names before any JSON library can collapse them.
