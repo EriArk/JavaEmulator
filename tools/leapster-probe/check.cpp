@@ -187,18 +187,99 @@ void session(bool second, bool cold) {
     }
     assert(leapster_flush());
 }
+
+void dma(bool second, bool cold) {
+    const string name = second ? "dma-second" : "dma-original";
+    const string system = name + ".bin", game = name + ".leapster";
+    constexpr unsigned stripe = 32 * panel + 36;
+    if (!cold) {
+        Bytes code((second ? 8 : 2) * MiB), cart(0x9000);
+        boot(code);
+        cartridge(cart, second);
+        // Extend the cursor timer handler. A slides an eight-pixel strip
+        // over a RAM mirror boundary. B selects the end of the RAM window.
+        const Word mirror = ramBase + (second ? 16 : 2) * MiB;
+        Program p{code, 26 * 8};
+        p.jump(resetVector + 0x300);
+        p.pos = 0x300;
+        p.mov(1, 0xe0e0e0e0);
+        p.store(1, mirror - 8);
+        p.mov(1, 0x1c1c1c1c);
+        p.store(1, mirror - 4);
+        p.read(2, ioBase + 0x4c);
+        p.store(2, ramBase);
+        p.read(1, mirror);
+        p.store(1, videoBase + stripe + 8); // CPU reference just after the strip
+        p.mov(0, mirror - 8);
+        p.word(0x22518380); // BTST r2,14 (A)
+        p.word(0x20ca0f81); p.word(mirror - 4); // MOV.EQ r0,limm
+        p.word(0x22518340); // BTST r2,13 (B)
+        p.word(0x20ca0f81); p.word(0x3ffffffc);
+        p.store(0, ioBase + 0x8804);
+        p.io(0x8808, 2);
+        p.io(0x880c, 1);
+        p.io(0x8810, stripe);
+        p.io(0x8800, 0x1b);
+        p.jump(cartBase + 0x400);
+        create(system, code);
+        create(game, cart);
+    }
+    LeapsterMedia id{};
+    Model model = second ? Model::Second : Model::Original;
+    Board b = leapster(system.c_str(), game.c_str(), model, nullptr, nullptr, id);
+    assert(b.frame && id.model == model);
+    Output out;
+    auto check = [&](unsigned held) {
+        out.play(b, held, -1);
+        out.checkButtons(held, second);
+        for (unsigned i = 0; i < 4; ++i) {
+            assert(out.pixels[stripe + i] == color(held ? 0x1c : 0xe0));
+            assert(out.pixels[stripe + 4 + i] == (held ? out.pixels[i] : color(0x1c)));
+            assert(out.pixels[stripe + 8 + i] == out.pixels[i]);
+        }
+        assert(*std::max_element(std::begin(out.sound), std::end(out.sound)) == 2016);
+    };
+    if (cold) {
+        auto state = readFile(name + ".state", b.bytes);
+        assert(b.load(state.data()) && capture(b) == state);
+    } else {
+        check(0);
+        create(name + ".state", capture(b));
+    }
+    check(0x110); // Up + A
+    assert(out.pixels[77 * panel + 75] == color(3) && out.pixels[80 * panel + 75] == color(0));
+    Word pressed = out.video(), audio = out.audio();
+    check(0);
+    assert(out.pixels[77 * panel + 75] == color(255) && leapster_status().frames == 3);
+    Word released = out.video(), releasedAudio = out.audio();
+    b.frame(1, out.pixels, out.sound);
+    assert(leapster_status().fault == LeapsterFault::Transfer && leapster_status().frames == 3);
+    for (unsigned i = 0; i < 8; ++i)
+        assert(out.pixels[stripe + i] == color(i < 4 ? 0xe0 : 0x1c));
+    std::printf("%s bytes=%zu pressed=%08x/%08x released=%08x/%08x\n",
+                name.c_str(), b.bytes, pressed, audio, released, releasedAudio);
+    leapster_close();
+}
 } // namespace
 
 int main(int argc, char **argv) {
-    assert(argc == 2);
+    assert(argc == 2 || argc == 3);
     bool cold = !std::strcmp(argv[1], "replay");
+    assert(cold || !std::strcmp(argv[1], "create"));
+    if (argc == 3) {
+        bool second = !std::strcmp(argv[2], "dma-second");
+        assert(second || !std::strcmp(argv[2], "dma-original"));
+        dma(second, cold);
+        return 0;
+    }
     if (!cold) {
-        assert(!std::strcmp(argv[1], "create"));
         componentTests();
         makeFiles();
         testSystem();
     }
     session(false, cold);
     session(true, cold);
+    dma(false, cold);
+    dma(true, cold);
     std::puts(cold ? "Cold replay and persistent storage passed" : "Board checks passed");
 }

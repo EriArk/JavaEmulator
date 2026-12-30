@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Keep Leapster video transfers working across mirrored RAM (2026-12-30)
+
+The independent Leapster and Leapster 2 players now finish a VRAM transfer that spans a RAM mirror. Generated programs recovered cursor movement, button transitions, video and audio and replayed prior checkpoints. Invalid transfers outside the window stayed blocked. Linux only. [Evidence](checks/2026-12-30-leapster-play.md)
+
 ## Keep FPS timings aligned with delayed frame reads (2026-12-30)
 
 Show FPS timestamps the count after each read, including the first sampling interval after a pause. The Linux JVM model measured 20 and 20 FPS across a simulated 50 ms delay and checked timer cleanup. Android frame times remain unverified. [Shared HUD probe](checks/2026-12-30-fps-review.md)

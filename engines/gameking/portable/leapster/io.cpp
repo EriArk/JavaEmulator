@@ -7,6 +7,9 @@ namespace {
 constexpr unsigned vectors[]{25, 26, 30};
 constexpr Word timerBase[]{0xd084, 0xd400, 0xd800};
 constexpr uint64_t off = UINT64_MAX;
+constexpr Word ramWindow = 64 * MiB;
+
+Word ramOffset(const Machine &m, Word addr) { return (addr - ramBase) & (m.ram.size() - 1); }
 
 uint64_t period(const Timer &t) { return t.limit ? t.limit : uint64_t(1) << 32; }
 uint64_t ticks(const Timer &t, uint64_t cycles) { return cycles / 3 - t.since + t.value; }
@@ -34,8 +37,8 @@ const Byte *Machine::memory(Word addr, unsigned bytes) const {
     if (offset < bios.size() && bytes <= bios.size() - offset) return bios.data() + offset;
     offset = addr - cartBase;
     if (offset < cart.size() && bytes <= cart.size() - offset) return cart.data() + offset;
-    if (addr - ramBase < 64 * MiB) {
-        offset = (addr - ramBase) & (ram.size() - 1);
+    if (addr - ramBase < ramWindow) {
+        offset = ramOffset(*this, addr);
         if (bytes <= ram.size() - offset) return ram.data() + offset;
     }
     offset = addr - videoBase;
@@ -46,7 +49,7 @@ const Byte *Machine::memory(Word addr, unsigned bytes) const {
 }
 
 Byte *Machine::writable(Word addr) {
-    if (addr - ramBase < 64 * MiB) return ram.data() + ((addr - ramBase) & (ram.size() - 1));
+    if (addr - ramBase < ramWindow) return ram.data() + ramOffset(*this, addr);
     if (addr - videoBase < sizeof(s.vram)) return s.vram + (addr - videoBase);
     if (second() && addr - 0x04000000 < sizeof(s.sram)) return s.sram + (addr - 0x04000000);
     return nullptr;
@@ -281,13 +284,24 @@ void Machine::ioWrite(Word reg, Word value, Word mask) {
             uint64_t dest = uint64_t(s.base) + s.dma[3];
             uint64_t words = uint64_t(s.dma[1]) * s.dma[2];
             Word source = s.dma[0] & ~3u;
+            bool fromRam = source - ramBase < ramWindow;
             if (dest > sizeof(s.vram) || words > (sizeof(s.vram) - dest) / 4 ||
-                (words && !memory(source, Word(words * 4)))) {
+                (fromRam && words > (ramWindow - (source - ramBase)) / 4)) {
                 s.fault = LeapsterFault::Transfer;
                 break;
             }
-            if (!transfer(Word(words * 4))) break;
-            if (words) std::memmove(s.vram + dest, memory(source, Word(words * 4)), words * 4);
+            // A VRAM transfer is at most 64 KiB, so it can cross only one
+            // mirror of the 2 or 16 MiB RAM. Charge both parts before copying.
+            Word bytes = Word(words * 4);
+            Word first = fromRam ? std::min(bytes, Word(ram.size()) - ramOffset(*this, source)) : bytes;
+            const Byte *data = memory(source, first);
+            if (bytes && !data) {
+                s.fault = LeapsterFault::Transfer;
+                break;
+            }
+            if (!transfer(bytes)) break;
+            if (first) std::memmove(s.vram + dest, data, first);
+            if (first < bytes) std::memcpy(s.vram + dest + first, ram.data(), bytes - first);
             irq(18);
         }
         break;
