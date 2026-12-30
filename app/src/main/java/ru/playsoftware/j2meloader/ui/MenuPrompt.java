@@ -56,8 +56,20 @@ public final class MenuPrompt {
         window.setDimAmount(.60f);
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
 
+        TextView heading = new TextView(context);
+        LinearLayout actions = new LinearLayout(context);
         LinearLayout root = new LinearLayout(context) {
             @Override protected void onMeasure(int w, int h) {
+                if (body instanceof EditText && MeasureSpec.getMode(h) != MeasureSpec.UNSPECIFIED) {
+                    // A square handheld can leave only 108 dp above the keyboard.
+                    // Keep the field and both actions visible, then restore the title on dismissal.
+                    int available = MeasureSpec.getSize(h);
+                    boolean compact = available < dp(context, 170);
+                    int gap = Math.min(dp(context, 8), Math.max(0, available - dp(context, 100)) / 3);
+                    heading.setVisibility(compact ? GONE : VISIBLE);
+                    setPadding(pad, compact ? gap : pad, pad, compact ? gap : dp(context, 10));
+                    actions.setPadding(0, compact ? gap : dp(context, 12), 0, 0);
+                }
                 boolean widePicker = body instanceof ColorChooser && MeasureSpec.getSize(h) < dp(context, 380);
                 int width = MeasureSpec.getMode(w) == MeasureSpec.EXACTLY ? MeasureSpec.getSize(w)
                         : Math.min(dp(context, widePicker ? 532 : 400), MeasureSpec.getSize(w) - pad * 2);
@@ -70,7 +82,6 @@ public final class MenuPrompt {
         root.setPadding(pad, pad, pad, dp(context, 10));
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
-        TextView heading = new TextView(context);
         heading.setAccessibilityHeading(true);
         heading.setText(title);
         heading.setTextSize(19);
@@ -80,7 +91,9 @@ public final class MenuPrompt {
         content.addView(heading, -1, -2);
         if (body instanceof EditText) {
             if (popup != null) popup.field((EditText) body);
-            ((EditText) body).setTextColor(text);
+            EditText input = (EditText) body;
+            input.setTextColor(text);
+            if (input.getHint() == null) input.setHint(title);
             body.setMinimumHeight(dp(context, 48));
         }
         content.addView(body, -1, -2);
@@ -89,7 +102,6 @@ public final class MenuPrompt {
         scroll.addView(content);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, -2, 1));
 
-        LinearLayout actions = new LinearLayout(context);
         actions.setBaselineAligned(false);
         actions.setPadding(0, dp(context, 12), 0, 0);
         root.addView(actions, -1, -2);

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep the profile name visible above the keyboard
+
+**Local source** — Fixed a clipped name field on square screens when saving touch profiles. Verified [square, portrait and landscape prompts](docs/checks/2026-12-30-touch-android.md#naming-a-profile-with-the-keyboard-visible) in isolated Android tests including save and cancel. Physical hardware remains untested.
+
 ## 2026-12-30 — Keep BBK game data with its firmware model
 
 **Local source** — BBK rejects ZIPs mixing model folders and retains the previous model during incomplete installs. The [host check](docs/checks/2026-12-30-bbk-setup.md) also repaired two damaged cartridge copies without losing the card or either model's saves. No firmware, Android boot or physical device was tested.

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Keep the profile name visible above the keyboard (2026-12-30)
+
+The name field is now 48 dp tall with the square keyboard open. Both actions fit, and dismissing the keyboard restores the heading. [Waydroid checks](checks/2026-12-30-touch-android.md#naming-a-profile-with-the-keyboard-visible) cover touch, controller key events and three screen shapes. This corrects the clipping in the earlier import test.
+
 ## Keep BBK game data with its firmware model (2026-12-30)
 
 A partial BBK firmware import no longer selects an incomplete model. A damaged selected pair stops startup before entering another model's saves. Reimporting the same GAM repairs missing or truncated game content. [Generated file checks](checks/2026-12-30-bbk-setup.md) covered both save directories, the profile and library metadata. The shared Play setup still needed a model choice in this check.

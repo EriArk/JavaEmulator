@@ -80,3 +80,39 @@ for packaging, alignment, temporary signing, installation and evidence.
   `python3 -B build/continuation-1229/replay/check-profile-sandbox.py`.
 * `build/continuation-1229/fresh-default-ccim` contains the focused JVM
   failure and success. It uses a host JSON reader and filesystem stand-ins.
+
+## Naming a profile with the keyboard visible
+
+The earlier square capture `square-copy-later.png` and UI dump showed a
+22 px field. With the AOSP keyboard raised, Android left only 135 px above
+it. [MenuPrompt](../../app/src/main/java/ru/playsoftware/j2meloader/ui/MenuPrompt.java)
+now measures the available height of single-field prompts. Below 170 dp
+it keeps the dialog title for accessibility, hides the repeated visual
+heading and reduces the vertical gaps. An empty field without a hint uses
+the title. With space again the heading and normal padding return.
+
+Recompiled the affected class and repackaged the same Android test
+using `replay/android-prompt.sh`. Verified the source digests against
+`20261230-073035-penkdj8b/evidence/java-inputs.sha256`. The recipient
+SHA-256 was `45e2a18d0aec782bf297d2665d83dabfa2ffbeee691a4c84e45cdaa83516ae53`.
+The following files are in `20261230-073455-j9eppowg/evidence/ui`. Screen
+inspection used the earlier failing view and the app's other prompts.
+There was no separate approved drawing for this dialog.
+
+* **Square, 640 × 640 at 200 dpi**. `compact-field` shows a 60 px
+  (48 dp) edit field and two 65 px actions fully above the keyboard.
+  Typed `SquarePad`. Back restored the full heading and kept the name
+  (`full-title`). Reopened the keyboard, tapped Save, selected the new
+  profile as default and confirmed with controller keys (`applied-square`).
+* **Phone, 540 × 960 at 240 dpi**. A new process reported the same
+  default. `phone-name` shows the normal title, 72 px input and 78 px
+  actions with the keyboard present. D-pad moved through Cancel to Save,
+  A saved another copy, and Done left two profiles with SquarePad active.
+* **Landscape, 960 × 540 at 240 dpi**. The Android keyboard used its own
+  full-screen editor (`wide-keyboard`). Back restored the prompt and
+  `ActionProfile (2)` (`wide-return`). B returned to the import, then
+  home. `back-wide.xml` still lists two profiles and SquarePad.
+
+These were fresh Waydroid processes in the same temporary app with its
+own files. The controls and text used Android input events. No hardware
+keyboard, physical gamepad, guest gameplay or complete APK was tested.
