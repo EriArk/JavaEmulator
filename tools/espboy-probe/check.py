@@ -125,6 +125,23 @@ def assets(work, inputs):
             (folder / name).write_bytes(data)
 
 
+def reimport(work, classes):
+    # Compile the two library providers against the same JVM services. The
+    # current ESPboy source must take priority over any cached probe class.
+    tc = ROOT / 'engines/thumby/host/io/github/eriark/abyssme/thumby'
+    output = work / 'reimport'
+    output.mkdir()
+    stubs = HERE / 'reimport'
+    subprocess.run(['javac', '-J-Xmx160m', '-J-XX:ActiveProcessorCount=1', '-J-XX:+UseSerialGC',
+                    '--release', '11', '-proc:none', '-encoding', 'UTF-8', '-classpath', classes, '-d', output,
+                    stubs / 'MediaMetadataRetriever.java', stubs / 'ThumbyStubs.java',
+                    HOST / 'EspboyLibrary.java', tc / 'ThumbyLibrary.java', tc / 'ThumbyColorLibrary.java',
+                    JAVA / 'catalog/ThumbyPackage.java', HERE / 'BoardReimportProbe.java'], check=True)
+    subprocess.run(['java', '-Xmx160m', '-XX:ActiveProcessorCount=1', '-XX:+UseSerialGC', '-ea',
+                    '-cp', os.pathsep.join([str(output), str(classes)]), ENGINE + '.BoardReimportProbe',
+                    work / 'library-test'], check=True)
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--inputs', type=Path, help='Local reviewed board-inputs.zip')
@@ -132,7 +149,10 @@ if __name__ == '__main__':
     cli.add_argument('--bin', type=Path, help='Optional user-supplied ESPboy firmware game')
     cli.add_argument('--compile', type=Path, help='Compile only, into a fresh directory')
     cli.add_argument('--classes', type=Path, help='Run with a previous compile directory')
+    cli.add_argument('--reimport', action='store_true', help='Check ESPboy and Color reimport only')
     args = cli.parse_args()
+    if args.reimport and (args.compile or args.inputs or args.rom or args.bin):
+        cli.error('--reimport accepts only an optional --classes directory')
     if args.compile:
         args.compile.mkdir()
         compile_probe(args.compile)
@@ -141,6 +161,9 @@ if __name__ == '__main__':
             work = Path(folder)
             if not args.classes:
                 compile_probe(work)
+            if args.reimport:
+                reimport(work, (args.classes or work).resolve() / 'classes')
+                raise SystemExit(0)
             assets(work, args.inputs)
             values = [str(p.resolve()) if p else '' for p in (args.rom, args.bin)]
             subprocess.run(['java', '-Xmx160m', '-XX:ActiveProcessorCount=1', '-XX:+UseSerialGC', '-ea',

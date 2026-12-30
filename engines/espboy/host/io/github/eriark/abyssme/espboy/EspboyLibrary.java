@@ -80,8 +80,14 @@ public final class EspboyLibrary extends ManagedGameLibrary {
         }
         return identity;
     }
+    @Override protected boolean refreshContentOnImport(Properties info) {
+        // Native cards keep the exact BIN. Let the library replace it and record
+        // the incoming BIN or ZIP digest even if only the card metadata survived.
+        return "esp8266".equals(info.getProperty("board"));
+    }
     @Override protected void mergePackage(File stage, File target) throws IOException {
         File packed=new File(stage,"import"), current=new File(target,"program.bin");
+        if (!packed.exists()) return; // The native refresh already moved the image.
         // Preserve the embedded icon/author from the richer copy on reimport.
         try (DataInputStream old=new DataInputStream(new FileInputStream(current));
              DataInputStream fresh=new DataInputStream(new FileInputStream(packed))) {

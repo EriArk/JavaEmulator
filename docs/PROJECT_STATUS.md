@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Recover missing native ESPboy and Thumby Color images (2026-12-30)
+
+Local #185 and #113 follow-up. Reimporting a matching BIN or UF2 repairs a card whose metadata survived. ESPboy now records the correct source hash when switching between ZIP and direct imports. [Generated host cases](checks/2026-12-30-board-life.md) retained titles, favorites, flash and the richer LGE header. An installed APK missing board modules still requires an update.
+
 ## Export a clean sample of the integration sources (2026-12-30)
 
 The local #161 review can now extract selected tracked files into an empty directory. The [expanded sample](checks/2026-12-30-distribution-review.md#clean-sample-follow-up) matched 586 files and 32 images. The older GameKing attribution is included for the art comparison. No complete source or redistribution approval.

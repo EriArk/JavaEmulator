@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Recover missing native ESPboy and Thumby Color images
+
+Fixed native board reimport for incomplete ESPboy and Thumby Color cards. [Host checks](docs/checks/2026-12-30-board-life.md) covered direct and ZIP recovery with saved data intact.
+
 ## 2026-12-30 — Export a clean sample of the integration sources
 
 Added an isolated sample export for portable build checks and confirmed the Android checker and Linux transfer client load from it. [Selections and limitations](docs/checks/2026-12-30-distribution-review.md).
