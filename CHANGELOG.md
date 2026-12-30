@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Handheld audio through rapid pause and resume
+
+Fixed dropped PCM samples after short writes and stale audio after a quick resume on the shared Palm, Zodiac, Didj and Zaurus process path. [Host checks](docs/checks/2026-12-30-handheld-process.md) covered both audio modes, duplicate pause requests, save replies and exit.
+
 ## 2026-12-30 — Check the Thumby and PicoSystem resource paths
 
 The system resource audit now checks both the composed RP2040 guest paths and the directly included Thumby firmware against their providers and archive records. [Source checks](docs/checks/2026-12-30-board-resources.md) include missing notices and wrong sizes, names and digests.

@@ -35,7 +35,9 @@ public class NativeHandheldProcess implements AutoCloseable {
     private final Listener listener;
     private final AtomicFile checkpoint;
     private final boolean realtimeAudio;
-    private volatile boolean closed, pauseRequested;
+    private volatile boolean closed;
+    private boolean pauseRequested;
+    private int pendingPauses;
     private volatile Process process;
     private int[] latest;
     private boolean dirty;
@@ -103,7 +105,7 @@ public class NativeHandheldProcess implements AutoCloseable {
     private void receive(DataInputStream in) throws IOException {
         byte[] frame = null, pcm = new byte[7350 * 4];
         IntBuffer words = null;
-        try (Playback audio = new Playback(realtimeAudio)) {
+        try (Playback audio = new Playback()) {
             while (!closed) {
                 int type = in.read();
                 if (type == -1) throw new EOFException("Native machine stopped");
@@ -137,12 +139,14 @@ public class NativeHandheldProcess implements AutoCloseable {
                     case 'A':
                         if (size > pcm.length || (size & 3) != 0) throw new IOException("Invalid PCM block");
                         in.readFully(pcm, 0, size);
-                        // Keep draining the pipe until the guest acknowledges the pause.
-                        if (!pauseRequested && !closed && size > 0) audio.play(pcm, size);
+                        if (size > 0) audio.play(pcm, size);
                         break;
                     case 'P':
                         if (size != 0) throw new IOException("Invalid pause acknowledgement");
                         audio.pause();
+                        synchronized (this) {
+                            if (pendingPauses > 0) pendingPauses--;
+                        }
                         break;
                     case 'N': {
                         byte[] message = new byte[size];
@@ -169,25 +173,33 @@ public class NativeHandheldProcess implements AutoCloseable {
         }
     }
 
+    // Resume can arrive while old PCM and one or more pause replies are still in the pipe.
+    private synchronized boolean canPlayAudio() {
+        return !closed && !pauseRequested && pendingPauses == 0;
+    }
+
     /** An unavailable output device must not interrupt video, save or exit packets. */
-    private static final class Playback implements AutoCloseable {
-        private final PendingAudio pending;
+    private final class Playback implements AutoCloseable {
+        private final PendingAudio pending = realtimeAudio ? new PendingAudio() : null;
         private AudioTrack track;
         private boolean unavailable;
 
-        Playback(boolean realtime) { pending = realtime ? new PendingAudio() : null; }
-
         void play(byte[] pcm, int size) {
-            if (unavailable) return;
+            if (unavailable || !canPlayAudio()) return;
             try {
                 if (track == null) {
                     track = audioTrack();
                     track.setVolume(0.25f);
                 }
                 if (track.getPlayState() != AudioTrack.PLAYSTATE_PLAYING) track.play();
-                int written = pending == null ? track.write(pcm, 0, size, AudioTrack.WRITE_BLOCKING)
-                        : pending.write(track, pcm, size);
-                if (written < 0) throw new IllegalStateException("AudioTrack error " + written);
+                for (int offset = 0; offset < size && canPlayAudio();) {
+                    int written = pending == null ? track.write(pcm, offset, size - offset, AudioTrack.WRITE_BLOCKING)
+                            : pending.write(track, pcm, size);
+                    if (written < 0) throw new IllegalStateException("AudioTrack error " + written);
+                    // Realtime playback already queues the tail. Never spin on a stalled output.
+                    if (pending != null || written == 0) break;
+                    offset += written;
+                }
             } catch (RuntimeException e) { disable(e); }
         }
 
@@ -282,7 +294,13 @@ public class NativeHandheldProcess implements AutoCloseable {
     public synchronized void command(char type, int a, int b) {
         Process child = process;
         if (closed || child == null) return;
-        if (type == 'P') pauseRequested = a != 0;
+        if (type == 'P') {
+            // Some runners acknowledge every pause packet, others only a transition.
+            // Send one request per transition so a duplicate cannot consume the next reply.
+            if (a != 0 && pauseRequested) return;
+            if (a != 0) pendingPauses++;
+            pauseRequested = a != 0;
+        }
         byte[] packet = ByteBuffer.allocate(12).order(ByteOrder.LITTLE_ENDIAN)
                 .putInt(type).putInt(a).putInt(b).array();
         commands.execute(() -> {

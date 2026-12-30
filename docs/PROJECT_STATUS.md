@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Handheld audio through rapid pause and resume (2026-12-30)
+
+Local changes in the native process reader keep the unwritten part of a short blocking PCM write and wait for all requested pauses before playing new sound. Duplicate pause commands are suppressed. [12 generated packet checks](checks/2026-12-30-handheld-process.md) passed with stand-ins for AudioTrack and the process pipe. Hardware playback and guest timing are still open.
+
 ## Check the Thumby and PicoSystem resource paths (2026-12-30)
 
 The [#185 source audit](checks/2026-12-30-board-resources.md) now follows Gradle’s actual asset selection for the original Thumby and the joint PicoSystem preview. All 17 tests passed and 47 invalid changes were rejected. Both reports covered 126 routes on 90 shelves, including the TI-Nspire setup check. These are source counts, separate from APK availability.
