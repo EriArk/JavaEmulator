@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Indexed draws in Samsung bada OSP (2026-12-30)
+
+Local #75 and #161 source now handles byte and short indices for OSP sprite draws. [Generated ARM guest on Linux](checks/2026-12-30-osp-guest.md) matched four frames (1,536,000 pixels) and the earlier five-frame control. BadaDoom does not exercise this call. No hardware, game or Android acceptance.
+
 ## GP32 music editor replay (2026-12-30)
 
 Private Linux evidence for #87 and #161. In [yAnl](checks/2026-12-30-gp32-play.md), copying a note, changing its pitch, pausing and returning to Gtris matched 49 frames, 49 PCM blocks and the final state across replay. No engine change, Android, speaker or device acceptance.

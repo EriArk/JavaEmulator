@@ -19,3 +19,4 @@ build_fixture keyboard hard fixture.c -DPROBE_KEYBOARD
 build_fixture input hard fixture.c -DPROBE_INPUT
 build_fixture draw hard draw.c
 build_fixture storage hard storage.c
+build_fixture indexed hard indexed.c

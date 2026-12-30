@@ -40,6 +40,18 @@ bool attach(u32 program, u32 type, const char* text) {
     glDeleteShader(shader);
     return ok != 0;
 }
+
+// The number of indices does not bound accesses to the vertex and UV arrays.
+u32 last_index(const u8* indices, u32 count, bool wide) {
+    if (!wide) return *std::max_element(indices, indices + count);
+    u16 last = 0;
+    for (u32 i = 0; i < count; ++i) {
+        u16 index;
+        memcpy(&index, indices + i * sizeof(index), sizeof(index));
+        last = std::max(last, index);
+    }
+    return last;
+}
 } // namespace
 Surface::Surface() : rgba(width * height) {
     const EGLint attrs[] = {EGL_SURFACE_TYPE, EGL_PBUFFER_BIT, EGL_RENDERABLE_TYPE, EGL_OPENGL_ES2_BIT,
@@ -185,11 +197,24 @@ u32 Surface::call(Phone& p, std::string_view name, const Args& a) {
                 "Unsupported OSP array layout");
         auto& arr = name == "glVertexPointer" ? position : uv;
         arr = {a[0], a[1], a[2], a[3], arr.enabled};
-    } else if (name == "glDrawArrays") {
-        require(position.enabled && a[1] < 65536 && a[2] && a[2] <= 65536, "Invalid OSP draw range");
+    } else if (name == "glDrawArrays" || name == "glDrawElements") {
+        const u8* indices = nullptr;
+        u32 last;
+        if (name == "glDrawElements") {
+            bool wide = a[2] == GL_UNSIGNED_SHORT;
+            require(wide || a[2] == GL_UNSIGNED_BYTE, "Unsupported OSP index type");
+            if (!a[1]) return 0;
+            require(position.enabled && a[1] <= 65536, "Invalid OSP draw range");
+            require(!wide || !(a[3] & 1), "Misaligned OSP indices");
+            indices = p.memory(a[3], a[1] * (wide ? 2 : 1));
+            last = last_index(indices, a[1], wide);
+        } else {
+            require(position.enabled && a[1] < 65536 && a[2] && a[2] <= 65536, "Invalid OSP draw range");
+            last = a[1] + a[2] - 1;
+        }
         auto pointer = [&](Array arr){
             size_t step = arr.stride ? arr.stride : arr.count * 4;
-            return p.memory(arr.address, (a[1] + a[2] - 1) * step + arr.count * 4);
+            return p.memory(arr.address, last * step + arr.count * 4);
         };
         if (projection_dirty) {
             glUniform3fv(uniforms.scale, 1, scale);
@@ -206,7 +231,8 @@ u32 Surface::call(Phone& p, std::string_view name, const Args& a) {
         }
         glVertexAttribPointer(0, position.count, position.type, GL_FALSE, position.stride, pointer(position));
         if (uv.enabled) glVertexAttribPointer(1, uv.count, uv.type, GL_FALSE, uv.stride, pointer(uv));
-        glDrawArrays(a[0], a[1], a[2]);
+        if (indices) glDrawElements(a[0], a[1], a[2], indices);
+        else glDrawArrays(a[0], a[1], a[2]);
     } else throw std::runtime_error("Unsupported OSP graphics call " + std::string(name));
     if (glGetError()) throw std::runtime_error("OpenGL ES rejected " + std::string(name));
     return 0;

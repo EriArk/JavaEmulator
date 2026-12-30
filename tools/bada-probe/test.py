@@ -133,6 +133,27 @@ class OspTests(unittest.TestCase):
             line = struct.pack('<I', left) * 400 + struct.pack('<I', right) * 400
             self.assertTrue((captures / f'{i}.xrgb').read_bytes() == line * 480, f'Wrong draw state at {i}')
 
+    def test_indexed_sprite(self):
+        home = self.root / 'home'
+        home.mkdir()
+        captures = self.root / 'sprite'
+        taps = [(1, 1, 600, 240), (3, 1, 600, 240)]
+        frames, log = play(fixtures / 'indexed.exe', self.res, home, 5, taps, captures, range(4))
+        self.assertEqual(len(frames), 4)
+        self.assertIn('exit 4', log)
+        black = struct.pack('<I', 0xff000000)
+        border = black * (800 * 120)
+        for side, x in enumerate((100, 500)):
+            def band(left, right):
+                sprite = struct.pack('<I', left) * 100 + struct.pack('<I', right) * 100
+                return (black * x + sprite + black * (600 - x)) * 120
+
+            expected = border + band(0xffff0000, 0xff00ff00) + band(0xff0000ff, 0xffffff00) + border
+            strip = (captures / f'{side}.xrgb').read_bytes()
+            indexed = (captures / f'{side + 2}.xrgb').read_bytes()
+            self.assertTrue(strip == expected, f'Wrong reference sprite at x={x}')
+            self.assertTrue(indexed == strip, f'Indexed sprite differs at x={x}')
+
     def test_keyboard_keycodes(self):
         home = self.root / 'home'
         home.mkdir()
