@@ -89,8 +89,21 @@ remaining checks before proceeding. The [source matrix](../tools/portable_matrix
 counts candidates. The [joint Android preview](REMOTE_BUILDS.md#joint-arm64-integration-preview)
 is a separate debug package. Neither establishes public availability.
 
-Record each delivery separately, including skipped channels. For an approved
-private tester update, follow the [RC 10](checks/2026-12-19-rc10.md) and
+### In-app delivery
+
+Record each delivery separately, including skipped channels. A release page
+and website links alone do not update **Archive → App updates**.
+Follow the [catalogue procedure](../archive/packages/README.md#serving-a-catalogue).
+Fetch the current signed catalogue from the app's HTTPS endpoint. Verify
+its signature against the key in the previous APK before preparing a newer
+revision. Keep the last RC 11 offers for both original ABIs when adding an
+ARM64 offer for `io.github.eriark.abyssme.app`. Use the APK downloaded from
+the final release URL for size, checksum, ABI, version, SDK and certificate.
+Verify the served bytes after deployment. Check the offer, verification and
+in-place installation from RC 12 or its successor. Confirm the original
+package has no cross-signer offer.
+
+For an approved private tester update, follow the [RC 10](checks/2026-12-19-rc10.md) and
 [RC 11](checks/2026-12-20-rc11.md) distribution records. Verify the existing
 tester package ID, signer and in-place upgrade first. Preserve the private
 Nextcloud APK and feed file IDs. Compare the original download with the

@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2026-12-30**. This is not a claim that all
+local/private build records through **2026-12-31**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -10,6 +10,13 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+
+## 2026-12-31 — App update channels
+
+**Local release tooling.** [Signing checks](docs/checks/2026-12-31-app-updates.md)
+reject mixed channels, wrong APK certificates and a catalogue key that
+installed clients would reject. The public endpoint still serves revision 26.
+No update was offered to RC 12 and no tester feed was published.
 
 ## 2026-12-30 — Combined tester checks and ARM64 compilation
 

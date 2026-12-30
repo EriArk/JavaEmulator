@@ -12,18 +12,32 @@ import subprocess
 import tempfile
 from urllib.parse import urlparse
 
+ROOT = Path(__file__).resolve().parents[2]
+PINNED_KEY = ROOT / 'archive/packages/catalogue-key.der'
+# Android checks both the package and APK certificate before displaying an offer.
+PUBLIC_APKS = {
+    'io.github.eriark.abyssme': '722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f',
+    'io.github.eriark.abyssme.app': 'a4db12b2733b127ce29b935de77a644f3a471dc861dcdac358082662f91e11f3',
+}
+TESTER_APKS = {
+    'io.github.eriark.abyssme.dingoocheck.debug': 'b66b26fbdf717e14106fec613c63feaa2042d711234daf9e01b6d4b0f0ab84a8',
+}
+
 
 def encode(data):
     return base64.b64encode(data).decode('ascii')
 
 
-def check_catalogue(catalogue):
-    taxonomy = Path(__file__).resolve().parents[2] / "design-concepts/game-genre-taxonomy.json"
+def check_catalogue(catalogue, *, tester=False):
+    taxonomy = ROOT / "design-concepts/game-genre-taxonomy.json"
     ids = [tag["id"] for group in json.loads(taxonomy.read_bytes())["groups"] for tag in [group, *group["genres"]]]
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate genre ID")
     if catalogue.get("schemaVersion") != 1 or type(catalogue.get("version")) is not int or catalogue["version"] < 1:
         raise ValueError("Unsupported catalogue schema or revision")
+    if tester and (catalogue.get('games') != [] or catalogue.get('museum')
+                   or catalogue.get('systemResources') or not isinstance(catalogue.get('updates'), list)):
+        raise ValueError('A tester feed requires an updates list and no archive content')
     seen = set()
     for game in catalogue['games']:
         package = game['id']
@@ -88,9 +102,13 @@ def check_catalogue(catalogue):
                 raise ValueError(f'Invalid {field} in {name}')
         check_https(system['source'])
     variants = set()
+    channel = 'tester' if tester else 'public'
+    certificates = TESTER_APKS if tester else PUBLIC_APKS
     for update in catalogue.get('updates', []):
         variant = tuple(update[k] for k in ('channel', 'package', 'abi', 'versionCode'))
-        if (variant in variants or update['channel'] not in ('public', 'tester')
+        if update['channel'] != channel or certificates.get(update['package']) != update['certificate']:
+            raise ValueError(f'Unexpected update channel, package or APK signer for {channel} feed')
+        if (variant in variants
                 or update['abi'] not in ('arm64-v8a', 'armeabi-v7a')
                 or not re.fullmatch(r'[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+', update['package'])
                 or not all(re.fullmatch(r'[0-9a-f]{64}', update[k]) for k in ('sha256', 'certificate'))
@@ -113,10 +131,13 @@ def main():
     parser.add_argument('catalogue', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--key', type=Path, required=True)
+    parser.add_argument('--tester', action='store_true', help='Sign the independent private tester feed')
     args = parser.parse_args()
     raw = args.catalogue.read_bytes()
-    check_catalogue(json.loads(raw))
+    check_catalogue(json.loads(raw), tester=args.tester)
     public = subprocess.check_output(['openssl', 'pkey', '-in', args.key, '-pubout', '-outform', 'DER'])
+    if public != PINNED_KEY.read_bytes():
+        parser.error('The catalogue signing key does not match the public key trusted by the app')
     signature = subprocess.check_output(['openssl', 'dgst', '-sha256', '-sign', args.key], input=raw)
     envelope = dict(key=hashlib.sha256(public).hexdigest(), payload=encode(raw), signature=encode(signature))
     tmp = None

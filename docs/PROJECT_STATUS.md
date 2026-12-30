@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-30.** Verification dates are recorded per section.
+**Last updated: 2026-12-31.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -15,6 +15,14 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
+
+## In-app updates (2026-12-31)
+
+The [live catalogue check](checks/2026-12-31-app-updates.md) verified
+revision 26 with both RC 11 offers. RC 12 has a new package and APK
+certificate. Its updater needs an offer for that identity in a higher
+revision. The local signing tool now checks feed separation and key
+continuity. Neither channel was updated.
 
 ## Private tester inventory (2026-12-30)
 

@@ -83,6 +83,13 @@ The existing archive service serves GET /v1/packages/catalogue when ARCHIVE_SIGN
 
 ## Private updates and scheduled checks
 
+Use `tools/archive/sign-catalogue.py --tester` for the private feed. Omit
+`--tester` for the public catalogue. The signing tool checks the selected
+channel, package and APK certificate and compares the catalogue key with
+`catalogue-key.der`. The two independent revision sequences share this
+trust anchor. A replacement APK signer cannot sign catalogues for existing
+installations. Keep tester inputs and outputs outside the public tree.
+
 A combined tester can enter the HTTPS address of a separately signed tester catalogue under App updates. Use the same signature format and pinned key, an independent increasing version, an empty games list, and update entries with the tester channel, its actual package ID and certificate. The public catalogue contains no private distribution addresses. The client verifies the selected APK again before opening Android's update confirmation.
 
 Check daily opts in to Android's periodic scheduler. It refreshes signed metadata using the download network preference. Private installations also check their configured tester channel when selected. Installing an offered app update still requires an explicit action.
