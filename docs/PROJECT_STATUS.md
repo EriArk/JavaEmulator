@@ -16,6 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## A scored Gtris line and cold continuation (2026-12-30)
+
+Local #87 and #161. [The yAnl homebrew on Linux](checks/2026-12-30-gp32-gameplay.md)
+cleared one line and kept 75 points after a cold slot restore. Two processes
+kept separate states for the same plaintext GXB under two extensions.
+This does not establish packaged FXE support or shared-card concurrency.
+
 ## Background MRE startup and session handoff (2026-12-30)
 
 Local #58 and #161. Opening an MRE game and its drives no longer blocks

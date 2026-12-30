@@ -11,6 +11,11 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — A scored Gtris line and cold continuation
+
+Recorded a [GP32 line clear, near miss and cold continuation](docs/checks/2026-12-30-gp32-gameplay.md).
+The Linux runs used one homebrew with separate save roots. No firmware or device checks.
+
 ## 2026-12-30 — Background MRE startup and session handoff
 
 MRE now serializes startup, checkpoints and shutdown on a worker.
