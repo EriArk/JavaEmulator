@@ -192,6 +192,65 @@ fn thumb(cpu: &mut dyn Cpu) {
     assert_eq!(cpu.read_return().unwrap(), 42);
 }
 
+fn thumb_load_multiple(cpu: &mut dyn Cpu) {
+    // Load an ARM import address and a value to keep across the call.
+    let code = ENTRY + 0x600;
+    let table = DATA + 0x3c0;
+    let sp = cpu.read_reg(Sp).unwrap();
+    cpu.write_mem(code, &[
+        0x10, 0xb5, // push {r4,lr}
+        0x11, 0xc8, // ldmia r0,{r0,r4}
+        0x80, 0x47, // blx r0
+        0x00, 0x19, // adds r0,r0,r4
+        0x10, 0xbd, // pop {r4,pc}
+    ]).unwrap();
+    cpu.write_mem(table, &POOL.to_le_bytes()).unwrap();
+    cpu.write_mem(table + 4, &2u32.to_le_bytes()).unwrap();
+    cpu.write_reg(R0, table).unwrap();
+    cpu.write_reg(R4, 99).unwrap();
+    cpu.write_reg(Lr, EXIT).unwrap();
+    assert_eq!(cpu.run_until_hook(code | 1, 4).unwrap(), StopReason::Hook(POOL));
+    assert_eq!(cpu.read_reg(R0).unwrap(), POOL);
+    assert_eq!(cpu.read_reg(R4).unwrap(), 2);
+    let lr = cpu.read_reg(Lr).unwrap();
+    assert_eq!(lr, code + 7);
+    cpu.write_return(40).unwrap();
+    assert_eq!(cpu.run_until_hook(lr, 3).unwrap(), StopReason::Hook(EXIT));
+    assert_eq!(cpu.read_return().unwrap(), 42);
+    assert_eq!(cpu.read_reg(R4).unwrap(), 99);
+    assert_eq!(cpu.read_reg(Sp).unwrap(), sp);
+
+    // The second word still needs read access, even after R0 was loaded.
+    cpu.write_reg(R0, DATA + 4092).unwrap();
+    assert!(matches!(cpu.run_until_hook((code + 2) | 1, 1),
+                     Err(CpuError::BadMemory { va, size: 4 }) if va == DATA + 4096));
+    assert_eq!(cpu.read_reg(Pc).unwrap(), code + 2);
+
+    // Every nonempty Thumb-1 register list, including the base alone.
+    let regs = [R0, R1, R2, R3, R4, R5, R6, R7];
+    cpu.write_reg(Cpsr, 0xa0000030).unwrap();
+    for i in 0..8u32 {
+        cpu.write_mem(table + 4 * i, &(100 + i).to_le_bytes()).unwrap();
+    }
+    for (n, base) in regs.into_iter().enumerate() {
+        for list in 1..=255u8 {
+            cpu.write_mem(code, &[list, 0xc8 | n as u8]).unwrap();
+            cpu.write_reg(base, table).unwrap();
+            let bit = 1 << n;
+            let expected = if list & bit != 0 {
+                100 + (list & (bit - 1)).count_ones()
+            } else {
+                table + 4 * list.count_ones()
+            };
+            assert_eq!(cpu.run_until_hook(code | 1, 1).unwrap(), StopReason::InstructionLimit);
+            assert_eq!(cpu.read_reg(base).unwrap(), expected, "{base:?} list {list:#04x}");
+            assert_eq!(cpu.read_reg(Pc).unwrap(), code + 2);
+            assert_eq!(cpu.read_reg(Cpsr).unwrap(), 0xa0000030);
+        }
+    }
+    println!("Thumb LDMIA passed the import return and all 2040 base and register list combinations");
+}
+
 fn memory(cpu: &mut dyn Cpu) {
     // Host copies cover adjacent pages, fail before writing into holes,
     // and must never wrap through the top page into an unrelated mapping.
@@ -314,6 +373,7 @@ fn main() {
     coredll(cpu);
     thunks(cpu);
     thumb(cpu);
+    thumb_load_multiple(cpu);
     memory(cpu);
     preload(cpu);
     profile(cpu);

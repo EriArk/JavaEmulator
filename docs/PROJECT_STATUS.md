@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Preserve Thumb function pointers on Pocket PC and Gizmondo (2026-12-30)
+
+The portable WinCE CPU now keeps the loaded register when Thumb LDMIA includes its base in the register list. Both Linux profiles previously jumped into data. [The generated tests](checks/2026-12-30-wince-runtime.md) passed all 2,040 register combinations per profile, a call and return, and page-boundary checks. APK and games remain untested.
+
 ## Restore missing webOS launch files (2026-12-30)
 
 The webOS host now validates the cached manifest and main entry before launch. [An IPK fixture](checks/2026-12-30-webos-life.md) reproduced the launch failure across JVMs, then verified recovery, retry and preservation of the installed file and saved data. This covers the entry and manifest only. WebView and PDK execution are open.

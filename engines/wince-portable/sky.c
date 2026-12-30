@@ -273,6 +273,16 @@ static void execute(WceCpu *cpu, uint32_t opcode, bool thumb) {
         handler = arm9t_lookup_table[opcode >> 8];
         if (!handler || handler == arm7t_unknown || handler == arm7t_soft_interrupt ||
             (opcode >> 8) == 0xde) unsupported(cpu);
+        /* Thumb LDMIA loads the base from memory when it is in the list.
+         * arm9t_mult_ldst always requests writeback. Use the same block
+         * transfer with W clear so the end address cannot replace that load. */
+        if ((opcode & 0xf800u) == 0xc800u) {
+            unsigned base = (opcode >> 8) & 7u;
+            if (opcode & (1u << base)) {
+                opcode = 0xe8900000u | (base << 16) | (opcode & 0xffu);
+                handler = arm9_block_transfer;
+            }
+        }
     } else {
         if (!arm7_check_cond_code(arm, opcode)) return;
         /* ARMv5TE PLD is a non-faulting cache hint. The ARM9 table otherwise
