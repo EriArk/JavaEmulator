@@ -290,6 +290,7 @@ public final class ResourceProbe {
 
     private static void checkBbk(Path dir) throws IOException {
         Activity host = new Activity();
+        String hint = "8.BIN + E.BIN";
         Path root = dir.resolve("bbk.library");
         host.root = root.toFile();
         PackageProvider provider = ExternalLibrary.packageProvider(76);
@@ -318,6 +319,7 @@ public final class ResourceProbe {
         Path pair = bbkZip(dir.resolve("pair.zip"), "dir/8.bin", "dir/E.BIN");
         rejectBbk(host, pair, null);
         noBbkPair(host);
+        blocked(host, card, hint, "No BBK firmware");
         assert Files.notExists(system);
         provider.installSystemFile(host, Uri.fromFile(pair.toFile()), "a4980");
         assert bbkModel(host).equals("a4980") && card.missingSystemFile(host) == null;
@@ -350,8 +352,17 @@ public final class ResourceProbe {
         Path installedOs = second.resolve("E.BIN");
         Path backup = Files.move(installedOs, dir.resolve("saved-os"));
         noBbkPair(host);
+        blocked(host, card, "A4988\nE.BIN", "Selected OS missing with A4980 available");
+        Path installedFont = second.resolve("8.BIN");
+        Path savedFont = Files.move(installedFont, dir.resolve("saved-font"));
+        blocked(host, card, "A4988\n8.BIN + E.BIN", "Both selected images missing");
+        Files.copy(backup, installedOs);
+        blocked(host, card, "A4988\n8.BIN", "Selected font missing");
+        Files.delete(installedOs);
+        Files.move(savedFont, installedFont);
         Files.createSymbolicLink(installedOs, first.resolve("E.BIN"));
         noBbkPair(host);
+        blocked(host, card, "A4988\nE.BIN", "Selected OS points at A4980");
         rejectBbk(host, pair, "a4988");
         assert Files.isSymbolicLink(installedOs);
         Files.delete(installedOs);
@@ -375,6 +386,10 @@ public final class ResourceProbe {
             assert Files.readString(otherSlot).equals("second save") && bbkModel(host).equals("a4988");
             assert Files.readString(writable).equals("user data");
         }
+        Files.writeString(selected, "a498");
+        blocked(host, card, hint, "Damaged BBK selection with both models installed");
+        provider.installSystemFile(host, Uri.fromFile(font.toFile()), "a4988");
+        assert bbkModel(host).equals("a4988") && card.missingSystemFile(host) == null;
         // Reuse a complete model directory from an older library without writing a selection.
         Files.delete(selected);
         Files.delete(first.resolve("8.BIN"));
@@ -383,7 +398,9 @@ public final class ResourceProbe {
         assert host.starts == 3 && reload(host, card).getPlayCount() == 2;
         Files.delete(installedOs);
         noBbkPair(host);
-        System.out.println("PASS 76 GAM repair, BBK model selection, settings, history and both checkpoints");
+        blocked(host, card, hint, "Incomplete legacy BBK pairs");
+        assert Files.notExists(selected);
+        System.out.println("PASS 76 BBK Play and trial setup, GAM repair, model selection, settings and both checkpoints");
     }
 
     // The preparation worker is package-private. Other probe modes can omit the entire provider.

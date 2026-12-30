@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — BBK setup at Play
+
+**Local only.** BBK Play and Try changes offer a model choice when the required files are missing. A cancelled picker leaves the prior retry intact. [Checks](docs/checks/2026-12-30-bbk-setup.md#play-and-trial-follow-up) used generated files and intercepted the final Android launches. No firmware or games were included.
+
 ## 2026-12-30 — Separate iPhone build inputs
 
 **Local tooling.** Added an opt-in iPhone stage and source inventory for a future private platform pair. [Ten host tests](docs/checks/2026-12-30-sdl-candidate.md) passed, including rejection of mixed outputs and missing sources. No production pair or APK changed.

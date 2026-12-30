@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## BBK setup at Play (2026-12-30)
+
+Local #185 and #190 work now checks the selected BBK pair before recording play. Play and trial can repair a missing file through the model picker. [Host checks and three Waydroid screens](checks/2026-12-30-bbk-setup.md#play-and-trial-follow-up) covered cancellation, retry, activity recreation and the final launch requests using generated data. No firmware boot, Retroid or release check.
+
 ## Separate iPhone build inputs (2026-12-30)
 
 Local #161 tooling can select an entire rebuilt iPhone directory after the archive merge, verify its source and resource inventory and recheck both written archives. [Ten host tests and the restored checkout](checks/2026-12-30-sdl-candidate.md) passed. The existing pair still uses a 4 KiB SDL library. Replacement binaries, link evidence, Android page-size tests and redistribution review remain open.

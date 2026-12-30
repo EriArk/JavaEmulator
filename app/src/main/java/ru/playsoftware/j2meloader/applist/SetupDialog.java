@@ -39,9 +39,14 @@ public final class SetupDialog extends DialogFragment {
     private List<Uri> initialFiles;
     private ProfileModel initialTrial;
     private final ActivityResultLauncher<String[]> picker = registerForActivityResult(
-            new ActivityResultContracts.OpenMultipleDocuments(), uris -> {
-                if (!uris.isEmpty()) job.start(uris);
-            });
+            new ActivityResultContracts.OpenMultipleDocuments(), uris -> job.picked(uris));
+
+    static void bbkModels(GameMenuDialog menu, java.util.function.Consumer<String> pick) {
+        for (String model : new String[]{"a4980", "a4988"}) {
+            menu.action(model.toUpperCase(java.util.Locale.ROOT), R.drawable.ic_setting_folder,
+                    () -> pick.accept(model));
+        }
+    }
 
     static int playLabel(Context c, AppItem game, int fallback) {
         return game instanceof ExternalLibrary.Item && ((ExternalLibrary.Item) game).missingSystemFile(c) != null
@@ -169,6 +174,12 @@ public final class SetupDialog extends DialogFragment {
             if (job.ready != null) {
                 menu.action(getString(job.trial == null ? R.string.library_play : R.string.game_try_in_game),
                         android.R.drawable.ic_media_play, this::resumeGame);
+            } else if (job.path != null && job.shelf == 76) {
+                // Keep both model actions in view even on a short landscape screen.
+                int next = job.trial == null ? R.string.library_play : R.string.game_try_in_game;
+                menu.message(requireArguments().getString("title") + "\n"
+                        + getString(R.string.platform_install_system) + " → " + getString(next) + "\n"
+                        + job.missing.replace("\n", " · "));
             } else if (job.path != null) {
                 menu.message(requireArguments().getString("title"));
                 menu.message(job.trial == null ? getString(R.string.setup_need, job.missing)
@@ -180,8 +191,22 @@ public final class SetupDialog extends DialogFragment {
             }
             if (job.system && job.ready == null) {
                 if (job.path == null) menu.message(getString(AppsListFragment.systemFilesHint(job.shelf)));
-                menu.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
-                        () -> picker.launch(new String[]{"*/*"}));
+                if (job.shelf == 76 && job.path != null) {
+                    // A BBK repair hint starts with the affected model. This
+                    // only moves focus. Installation still requires a choice.
+                    if (job.retry.isEmpty()) {
+                        int end = job.missing.indexOf('\n');
+                        if (end > 0) menu.focusSetting(job.missing.substring(0, end));
+                        else if (job.model != null) menu.focusSetting(job.model.toUpperCase(java.util.Locale.ROOT));
+                    }
+                    bbkModels(menu, model -> {
+                        job.pickerModel = model;
+                        picker.launch(new String[]{"*/*"});
+                    });
+                } else {
+                    menu.action(getString(R.string.platform_install_system), R.drawable.ic_setting_folder,
+                            () -> picker.launch(new String[]{"*/*"}));
+                }
             }
             if (!job.errors.isEmpty()) menu.message(android.text.TextUtils.join("\n\n", job.errors));
             if (job.failure != null) SetupReport.add(menu, job.shelf, job.failure);
@@ -222,6 +247,8 @@ public final class SetupDialog extends DialogFragment {
         private final List<String> errors = new ArrayList<>();
         private Context context;
         private String root, model, path, missing, source;
+        // Keep the outstanding picker separate from the model of the last retry queue.
+        private String pickerModel;
         private ProfileModel trial;
         private int shelf;
         private boolean system, finished;
@@ -233,6 +260,17 @@ public final class SetupDialog extends DialogFragment {
         private Throwable failure;
         private ExternalLibrary.EntrySelection selection;
         private String entry;
+
+        void picked(List<Uri> input) {
+            String selected = pickerModel;
+            pickerModel = null;
+            if (input.isEmpty() || interrupted || running || finished) return;
+            if (shelf == 76 && path != null) {
+                if (selected == null) return;
+                model = selected;
+            }
+            start(input);
+        }
 
         void start(List<Uri> input) {
             if (running) return;

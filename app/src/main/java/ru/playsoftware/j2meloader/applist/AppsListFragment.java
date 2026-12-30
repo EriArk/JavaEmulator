@@ -930,12 +930,10 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 
     private void pickBbkFirmware() {
         GameMenuDialog models = libraryDialog(getString(R.string.system_files_title) + " · BBK");
-        for (String model : new String[]{"a4980", "a4988"}) {
-            models.action(model.toUpperCase(java.util.Locale.ROOT), 0, () -> {
-                models.dismiss();
-                pickHandheldFiles(76, true, model);
-            });
-        }
+        SetupDialog.bbkModels(models, model -> {
+            models.dismiss();
+            pickHandheldFiles(76, true, model);
+        });
     }
 
     private void openPlaydateCompanion() {

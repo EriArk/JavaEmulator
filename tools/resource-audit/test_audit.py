@@ -49,7 +49,7 @@ class ResourceChecks(unittest.TestCase):
 
     def test_shared_setup_and_backup_review(self):
         lifecycle = self.report['lifecycle']
-        self.assertEqual(lifecycle['setup'], [15, 28, 29, 32, 43, 48, 52, 53, 59, 62, 68, 73, 77, 78, 79, 89])
+        self.assertEqual(lifecycle['setup'], [15, 28, 29, 32, 43, 48, 52, 53, 59, 62, 68, 73, 76, 77, 78, 79, 89])
         esp, = self.shelves[32]['routes']
         self.assertEqual((esp['player'], esp['entry']), ('conditional', 'setup'))
         self.assertEqual(set(lifecycle['firmwareDirectories']), {47, 48, 49})
@@ -58,12 +58,13 @@ class ResourceChecks(unittest.TestCase):
     def test_bbk_model_picker(self):
         route, = self.shelves[76]['routes']
         self.assertEqual((route['player'], route['entry'], route['hint']),
-                         ('required', 'shelf', 'R.string.platform_files_bbk'))
+                         ('required', 'setup', 'R.string.platform_files_bbk'))
         refs = audit.rules(self.tsv, set(self.shelves))[76, 'base']['evidence']
         for name, call in [('AppsListFragment', 'pickHandheldFiles(76, true, model)'),
-                           ('SetupDialog', 'provider.installSystemFile(context, file, model)')]:
+                           ('SetupDialog', 'provider.installSystemFile(context, file, model)'),
+                           ('SetupDialog', 'job.pickerModel = model;')]:
             path = audit.APP / (name + '.java')
-            broken = self.src.read(path).replace(call, call.replace('model)', 'null)'))
+            broken = self.src.read(path).replace(call, call.replace('model', 'null'))
             with self.subTest(name=name), patch.dict(self.src.text, {path: broken}):
                 with self.assertRaisesRegex(ValueError, 'Review source locator'):
                     self.src.evidence(refs, Path('engines/bbk/host/BbkLibrary.java'))

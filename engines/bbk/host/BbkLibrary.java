@@ -13,6 +13,7 @@ import ru.playsoftware.j2meloader.handheld.CartridgeLibrary;
 
 public final class BbkLibrary extends CartridgeLibrary {
     private static final int ROM_SIZE = 2 * 1024 * 1024;
+    private static final String PAIR = "8.BIN + E.BIN";
 
     public BbkLibrary() { super("bbk", BbkGameActivity.class); }
     @Override protected int firstCardId() { return -468000000; }
@@ -35,26 +36,50 @@ public final class BbkLibrary extends CartridgeLibrary {
                 && image.toFile().length() == ROM_SIZE;
     }
 
+    private static String missingImages(Path dir) {
+        if (!Files.isDirectory(dir, LinkOption.NOFOLLOW_LINKS)) return PAIR;
+        boolean font = validImage(dir.resolve("8.BIN")), os = validImage(dir.resolve("E.BIN"));
+        if (font && os) return null;
+        return font ? "E.BIN" : os ? "8.BIN" : PAIR;
+    }
+
     private static boolean completePair(Path dir) {
-        return Files.isDirectory(dir, LinkOption.NOFOLLOW_LINKS)
-                && validImage(dir.resolve("8.BIN")) && validImage(dir.resolve("E.BIN"));
+        return missingImages(dir) == null;
+    }
+
+    private static String selection(Path root) {
+        Path selected = root.resolve("selected");
+        if (Files.notExists(selected, LinkOption.NOFOLLOW_LINKS)) {
+            // Only legacy libraries without a selection can infer it from the installed pair.
+            for (String model : Arrays.asList("a4980", "a4988"))
+                if (completePair(root.resolve(model))) return model;
+        } else if (Files.isRegularFile(selected, LinkOption.NOFOLLOW_LINKS) && selected.toFile().length() == 5) {
+            try {
+                String model = new String(Files.readAllBytes(selected), "US-ASCII");
+                if (validModel(model)) return model;
+            } catch (IOException ignored) {
+                // An unreadable selection must not redirect this game to another model's saves.
+            }
+        }
+        return null;
     }
 
     static synchronized String selectedModel(Context context) throws IOException {
         Path root = firmwareRoot(context);
-        Path selection = root.resolve("selected");
-        if (Files.isRegularFile(selection, LinkOption.NOFOLLOW_LINKS) && Files.size(selection) == 5) {
-            String model = new String(Files.readAllBytes(selection), "US-ASCII");
-            if (validModel(model)) {
-                // Switching models would open a different save directory for the same game.
-                if (completePair(root.resolve(model))) return model;
-                throw new IOException("Restore the 8.BIN and E.BIN pair for " + model.toUpperCase(Locale.ROOT));
-            }
+        String model = selection(root);
+        if (model == null) throw new IOException(PAIR);
+        String needed = missingImages(root.resolve(model));
+        if (needed == null) return model;
+        throw new IOException(model.toUpperCase(Locale.ROOT) + "\n" + needed);
+    }
+
+    @Override protected String missingSystemFile(Context context, String id, String format) {
+        try {
+            selectedModel(context);
+            return null;
+        } catch (IOException missing) {
+            return missing.getMessage();
         }
-        // Older libraries may have model directories without a selection file.
-        for (String model : Arrays.asList("a4980", "a4988"))
-            if (completePair(root.resolve(model))) return model;
-        throw new IOException("Install the 8.BIN font and E.BIN operating system for the same BBK model");
     }
 
     private static Path firmwareRoot(Context c) { return new File(StoragePaths.library(c), "bbk/system/bbkemu").toPath(); }
