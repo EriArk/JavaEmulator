@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Board workers in a Linux browser
+
+Added a [loopback browser check](docs/checks/2026-12-30-boards-browser.md) for the production board page, workers and canvas using generated inputs. Three modes passed on Linux. Android ROM checks, installed data and distribution remain unchanged.
+
 ## 2026-12-30 — ESPboy generated display check
 
 Added a [standalone ESPboy display diagnostic](docs/checks/2026-12-30-esp-display.md). The guest drove GPIO16 and HSPI, completing four bands after 33 slices. No game, silicon firmware, Android or physical device was tested in this check.

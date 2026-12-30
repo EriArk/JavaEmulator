@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Board workers in a Linux browser (2026-12-30)
+
+Thumby Color migrated and reopened a generated flash sector and responded to A press and release on both loads. ESPboy retained the old sector on a failed open and drew an exact 128 × 128 diagnostic in a separate run. The [browser checks](checks/2026-12-30-boards-browser.md) used staged payloads and simulated the Android bridge. No public APK or device result changed.
+
 ## ESPboy generated display check (2026-12-30)
 
 Local review for #113 and #161. The pinned ESPboy core refused missing system input and wrote all 16,384 expected pixels from an original diagnostic in Node. The generated ELF and E9 image use no ROM services. The Android ROM requirement and public build are unchanged. See [reproduction and limits](checks/2026-12-30-esp-display.md).
