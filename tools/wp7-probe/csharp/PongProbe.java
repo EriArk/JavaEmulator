@@ -22,7 +22,7 @@ public final class PongProbe implements PlayerSession.Output {
     private Screen screen;
     private int posts, live, ticks, peak;
     private long now = Long.MAX_VALUE - 5 * STEP;
-    private boolean drop;
+    private boolean drop, original;
 
     private PongProbe(Path root) { this.root = root; }
 
@@ -88,15 +88,27 @@ public final class PongProbe implements PlayerSession.Output {
     private void capture(String name) throws IOException {
         BufferedImage image = new BufferedImage(800, 480, BufferedImage.TYPE_INT_RGB);
         image.setRGB(0, 0, 800, 480, screen.pixels, 0, 800);
-        check(ImageIO.write(image, "png", root.resolve(name + ".png").toFile()), "capture");
+        String suffix = (original ? "original-" : "") + name + ".png";
+        check(ImageIO.write(image, "png", root.resolve(suffix).toFile()), "capture");
+    }
+
+    private void menu() {
+        if (original) {
+            pixel(140, 90, 0xfffaebd7); // Centered title
+            pixel(154, 284, 0xfffaebd7);
+            pixel(150, 320, 0xfffaebd7); // Second line of the left label
+            pixel(420, 302, 0xfffaebd7);
+        } else pixel(120, 325, 0xfffaebd7);
     }
 
     private void rally(boolean late) throws IOException {
         String suffix = late ? "-late" : "-regular";
         touch(Touches.PRESSED, 590, 270);
         advance(1);
+        if (original) pixel(420, 302, 0xff8b0000);
         touch(Touches.RELEASED, 590, 270);
         advance(1);
+        menu();
         check(lengths.isEmpty(), "one tap stays on menu");
         touch(Touches.PRESSED, 590, 270);
         advance(1);
@@ -113,8 +125,8 @@ public final class PongProbe implements PlayerSession.Output {
             paddle(650, 240 - 5 * move, ORANGE);
             pixel(401 - 4 * move, 261 + 4 * move, -1);
         }
-        pixel(62, 434, ACTIVE);
-        pixel(767, 56, ACTIVE);
+        pixel(original ? 61 : 62, 434, ACTIVE);
+        pixel(original ? 766 : 767, 56, ACTIVE);
         capture("controls" + suffix);
         controller.clear();
         session.game.touches.cancel(4);
@@ -127,7 +139,11 @@ public final class PongProbe implements PlayerSession.Output {
         check(lengths.size() == 2 && lengths.get(1) == 1600 && live == 2, "overlapping hit");
         capture("collision" + suffix);
         advance(1);
-        pixel(160, 379, -1);
+        // The original chooses a random vertical direction and a horizontal speed of 7 to 12.
+        if (original) {
+            pixel(120, 373, 0xff000000);
+            pixel(146, 373, -1);
+        } else pixel(160, 379, -1);
         check(live == 2, "both voices still active");
         for (int i = 0; i < 3; i++) advance(1);
         check(live == 0, "both effects have finished");
@@ -163,16 +179,30 @@ public final class PongProbe implements PlayerSession.Output {
         paddle(650, 248, ORANGE);
         for (int i = 3; i <= 71; i++) advance(1);
         check(lengths.size() == 2 && lengths.get(1) == 4800, "miss effect");
-        pixel(615, 32, 0xffffff00);
+        if (original) pixel(562, 125, 0xffffff00);
+        else pixel(615, 32, 0xffffff00);
         pixel(401, 261, -1);
         capture("solo-score");
         int moves = 71;
-        while (moves < 1500 && screen.pixels[0] == 0xff000000) {
+        while (moves < 2000 && (original ? screen.pixels[222 * 800 + 272] != 0xfffaebd7 :
+                screen.pixels[0] == 0xff000000)) {
             advance(1);
             moves++;
         }
-        pixel(0, 0, 0xff0c1828);
-        pixel(120, 325, 0xff0c1828);
+        if (original) {
+            pixel(272, 222, 0xfffaebd7);
+            int last = lengths.get(lengths.size() - 1);
+            check(last == 6400 || last == 8000, "winner effect");
+            check(lengths.get(lengths.size() - 2) == (last == 6400 ? 4800 : 3200), "last point");
+            int points = 0;
+            for (int length : lengths) if (length == (last == 6400 ? 4800 : 3200)) points++;
+            check(points == 10, "winner score");
+            // The game subtracts 20 along with half the winner label's measured width.
+            pixel(last == 6400 ? 212 : 296, 272, 0xfffaebd7);
+        } else {
+            pixel(0, 0, 0xff0c1828);
+            pixel(120, 325, 0xff0c1828);
+        }
         capture("solo-end");
         touch(Touches.PRESSED, 400, 240);
         advance(1);
@@ -182,13 +212,54 @@ public final class PongProbe implements PlayerSession.Output {
         advance(1);
         touch(Touches.RELEASED, 400, 240);
         advance(1);
-        pixel(120, 325, 0xfffaebd7);
+        menu();
         capture("solo-menu");
         System.out.println("Solo round ended after " + moves + " play ticks and returned to the menu");
     }
 
+    private boolean highlighted(int left) {
+        for (int y = 125; y < 167; y += 6)
+            for (int x = left; x < left + 30; x += 6)
+                if (screen.pixels[y * 800 + x] == 0xffffff00) return true;
+        return false;
+    }
+
+    /** Continue the two-player rally after resume. Each point highlights the scoring side except the last. */
+    private void finishDuel() throws IOException {
+        int red = 0, orange = 0;
+        while (ticks < 2000) {
+            int before = lengths.size();
+            advance(1);
+            if (before == lengths.size() || lengths.get(before) == 1600) continue;
+            check(lengths.get(before) == 3200 || lengths.get(before) == 4800, "duel point effect");
+            if (screen.pixels[222 * 800 + 272] == 0xfffaebd7) {
+                boolean redWon = screen.pixels[272 * 800 + 296] == 0xfffaebd7 &&
+                        screen.pixels[272 * 800 + 264] == 0xff000000;
+                pixel(redWon ? 296 : 264, 272, 0xfffaebd7);
+                if (redWon) red++;
+                else orange++;
+                break;
+            }
+            boolean left = highlighted(200);
+            check(left != highlighted(550), "one highlighted score");
+            if (left) red++;
+            else orange++;
+            check(red < 10 && orange < 10, "missed duel ending");
+        }
+        check(Math.max(red, orange) == 10, "duel winner");
+        capture("duel-end");
+        touch(Touches.PRESSED, 400, 240);
+        for (int i = 0; i < 36; i++) advance(1);
+        touch(Touches.RELEASED, 400, 240);
+        advance(1);
+        menu();
+        capture("duel-menu");
+        System.out.println("Two players finished " + red + " to " + orange + " and returned to the menu");
+    }
+
     private void run(String mode) throws IOException {
-        Path file = root.resolve("adapted/game.xap");
+        original = mode.startsWith("original");
+        Path file = root.resolve(original ? "original/game.xap" : "adapted/game.xap");
         try (PlayerSession player = new PlayerSession(file.toFile(), this)) {
             session = player;
             check(player.game.interval * 100 == STEP, "custom period");
@@ -198,9 +269,11 @@ public final class PongProbe implements PlayerSession.Output {
             advance(0);
             player.advance(now + STEP - 1);
             check(posts == 1 && player.delayMillis(now + STEP - 1) == 1, "early wake");
-            pixel(120, 325, 0xfffaebd7);
-            if ("solo".equals(mode)) solo();
-            else rally("late".equals(mode));
+            menu();
+            if (original) capture("menu");
+            if (mode.endsWith("solo")) solo();
+            else rally(mode.endsWith("late"));
+            if (mode.equals("original-duel")) finishDuel();
         }
         check(live == 0 && !Files.exists(file.resolveSibling("portable-settings.bin")), "clean shutdown");
         System.out.println(mode + " ticks=" + ticks + " posted=" + posts + " effects=" + lengths +
@@ -210,17 +283,7 @@ public final class PongProbe implements PlayerSession.Output {
     public static void main(String[] args) throws IOException {
         Path root = Paths.get(args[0]);
         PongProbe probe = new PongProbe(root);
-        if ("original".equals(args[1])) {
-            try (PlayerSession original = new PlayerSession(root.resolve("original/game.xap").toFile(), probe)) {
-                throw new AssertionError("Recheck unmodified source support " + original.game.interval);
-            } catch (IllegalArgumentException error) {
-                check("Unsupported method header or exception handlers".equals(error.getMessage()), "wrong rejection");
-                check(probe.posts == 0 && probe.lengths.isEmpty(), "output before failure");
-                System.out.println("Original source blocked before first frame by " + error.getMessage());
-            }
-        } else {
-            check("solo".equals(args[1]) || "late".equals(args[1]) || "regular".equals(args[1]), "mode");
-            probe.run(args[1]);
-        }
+        check(args[1].matches("original(-late|-solo|-duel)?|solo|late|regular"), "mode");
+        probe.run(args[1]);
     }
 }

@@ -507,6 +507,17 @@ class PortablePackaging(unittest.TestCase):
         self.assertEqual(player.get(android + 'exported'), 'false')
         self.assertFalse(any(n.endswith('.Open') for n in activities))
 
+    def test_wp7_requires_all_portable_runtime_classes(self):
+        runtime = cores.ROOT / 'engines/winphone/portable'
+        names = {'wp7/runtime/' + path.stem for path in runtime.glob('*.java')}
+        required = portable_dex.REQUIRED['wp7']
+        self.assertEqual(names | {'wp7/runtime/Player'}, {n for n in required if n.startswith('wp7/runtime/')})
+        for name in sorted(names):
+            # A reference to an unloaded helper cannot satisfy a class definition.
+            self.merged({'classes.dex': dex(sorted(required - {name}), [name])})
+            with self.subTest(missing=name), ZipFile(self.app) as archive, self.assertRaisesRegex(ValueError, name):
+                portable_dex.verify(archive, ['wp7'])
+
     def test_debug_dex_requires_selected_definitions_even_with_references(self):
         names = sorted(set().union(*portable_dex.REQUIRED.values()))
         extra = ['unrelated/' + 'LongName' * 20]

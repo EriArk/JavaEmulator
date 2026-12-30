@@ -79,7 +79,7 @@ def adapt(source):
           }'''
     for i in (98, 100, 128, 129, 211, 233, 270):
         lines[i - 1] = ''
-    # The VM initializes unknown value types to null. Roslyn elides an enum field's zero initializer.
+    # Preserve the old adaptation for comparison. It explicitly sets the zero-valued enum.
     lines[114] += ' currentGS = GameState.Start;'
     for i in (200, 262, 359, 507):
         lines[i - 1] = 'for (int i = 0; i < touchCollection.Count; i++)'
@@ -147,6 +147,51 @@ def tone(frequency, size):
                pack('<%dh' % size, *pcm) + pack('<III', 0, 0, size // 16))
 
 
+def font(scale):
+    """Generate an uncompressed XNA 4 SpriteFont, including a transparent RGBA atlas."""
+    GLYPHS.update({
+        '!': (4, 4, 4, 4, 4, 0, 4), 'J': (7, 2, 2, 2, 2, 18, 12),
+        'Q': (14, 17, 17, 17, 21, 18, 13), 'W': (17, 17, 17, 21, 21, 21, 10),
+        'X': (17, 17, 10, 4, 10, 17, 17), 'Z': (31, 1, 2, 4, 8, 16, 31),
+        '0': (14, 17, 19, 21, 25, 17, 14), '1': (4, 12, 4, 4, 4, 4, 14),
+        '2': (14, 17, 1, 2, 4, 8, 31), '3': (30, 1, 1, 14, 1, 1, 30),
+        '4': (2, 6, 10, 18, 31, 2, 2), '5': (31, 16, 16, 30, 1, 1, 30),
+        '6': (14, 16, 16, 30, 17, 17, 14), '7': (31, 1, 2, 4, 8, 8, 8),
+        '8': (14, 17, 17, 14, 17, 17, 14), '9': (14, 17, 17, 15, 1, 1, 14),
+    })
+    letters = ' !0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+    w, h = scale * 5, scale * 7
+    atlas = Art(16*w, 4*h, '000000')
+    atlas.rgba[:] = bytes(len(atlas.rgba))
+    bounds = bytearray()
+    for i, letter in enumerate(letters):
+        x, y = (i % 16) * w, (i // 16) * h
+        atlas.text(x, y, scale, letter.upper(), 'ffffff')
+        bounds += pack('<iiii', x, y, w, h)
+
+    framework = 'Microsoft.Xna.Framework'
+    names = ['SpriteFontReader', 'Texture2DReader', 'ListReader`1[[Microsoft.Xna.Framework.Rectangle, ' +
+             framework + ']]', 'ListReader`1[[System.Char, mscorlib]]',
+             'ListReader`1[[Microsoft.Xna.Framework.Vector3, ' + framework + ']]',
+             'RectangleReader', 'CharReader', 'Vector3Reader']
+    body = bytearray([len(names)])
+    for name in names:
+        reader = (framework + '.Content.' + name + ', ' + framework).encode()
+        size = len(reader)
+        if size >= 128:
+            body.append(128 | (size & 127))
+            size >>= 7
+        body += bytes([size]) + reader + pack('<I', 0)
+    body += pack('<BBBiiiii', 0, 1, 2, 0, atlas.w, atlas.h, 1, len(atlas.rgba)) + atlas.rgba
+    n = len(letters)
+    body += pack('<Bi', 3, n) + bounds
+    body += pack('<Bi', 3, n) + pack('<iiii', 0, 0, w, h) * n
+    body += pack('<Bi', 4, n) + letters.encode('utf-8')
+    body += pack('<ifBi', scale*9, 0.0, 5, n) + pack('<fff', 0, w, scale) * n
+    body.append(0)
+    return b'XNBm\x05\x00' + pack('<I', len(body) + 10) + body
+
+
 def assets():
     GLYPHS['W'] = (17, 17, 17, 21, 21, 21, 10)
     data = {}
@@ -206,14 +251,25 @@ def meter(out):
     })
 
 
+def control(out):
+    for name in ('finally', 'finally-unoptimized'):
+        write_card(out / name, 'Finally.dll', {
+            'WMAppManifest.xml': b'<Deployment><App Title="Control" RuntimeType="XNA"/></Deployment>',
+            'AppManifest.xaml': b'<Deployment EntryPointAssembly="Finally" EntryPointType="Finally.Control"/>',
+        })
+
+
 def package(out, files):
     manifest = files['AppManifest.xml'].replace(
         b'<Deployment ', b'<Deployment EntryPointAssembly="PongTwo" EntryPointType="PongTwo.Game1" '
     ).replace(b'<Deployment.Parts>', b'<Deployment.Parts><AssemblyPart Source="PongTwo.dll"/>')
     resources = {**assets(), 'LICENSE': files['LICENSE'], 'AppManifest.xaml': manifest,
                  'WMAppManifest.xml': files['WMAppManifest.xml']}
-    for name in ('original', 'adapted'):
-        write_card(out / name, 'PongTwo.dll', resources)
+    original = {k: v for k, v in resources.items() if k not in
+                ('Content/Menu.xnb', 'Content/End.xnb', 'Content/Mark.xnb')}
+    original.update({'Content/fonts/score.xnb': font(4), 'Content/fonts/InGame.xnb': font(6)})
+    write_card(out / 'original', 'PongTwo.dll', original)
+    write_card(out / 'adapted', 'PongTwo.dll', resources)
 
 
 if __name__ == '__main__':
@@ -222,5 +278,7 @@ if __name__ == '__main__':
         raise ValueError('Use a new subdirectory of build/continuation-wp7-compat')
     if sys.argv[2] == 'meter':
         meter(target)
+    elif sys.argv[2] == 'control':
+        control(target)
     else:
         {'prepare': prepare, 'package': package}[sys.argv[2]](target, inputs())

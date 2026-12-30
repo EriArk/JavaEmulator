@@ -3,7 +3,10 @@ package io.github.eriark.abyssme.wp7.runtime;
 
 import static io.github.eriark.abyssme.wp7.runtime.Bytes.require;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 /** Nearest-neighbour SpriteBatch drawing into an opaque ARGB back buffer. */
 final class Screen {
@@ -15,12 +18,33 @@ final class Screen {
             this.width = width;
             this.height = height;
         }
+
+        boolean inside(Xap.Texture texture) {
+            return x >= 0 && y >= 0 && width > 0 && height > 0 &&
+                    x <= texture.width - width && y <= texture.height - height;
+        }
+    }
+
+    private static final class Sprite {
+        final Xap.Texture texture;
+        final Rect source, destination;
+        final int tint, effects;
+        final float depth;
+
+        Sprite(Xap.Texture texture, Rect source, Rect destination, int tint, int effects, float depth) {
+            this.texture = texture;
+            this.source = source;
+            this.destination = destination;
+            this.tint = tint;
+            this.effects = effects;
+            this.depth = depth;
+        }
     }
 
     int width = 800, height = 480;
     int[] pixels;
-    private int budget;
-    private boolean batch;
+    private int budget, sprites, order = -1;
+    private final List<Sprite> pending = new ArrayList<>();
 
     void allocate() {
         require(width > 0 && height > 0 && width <= 1600 && height <= 1600 && width * height <= 1048576,
@@ -40,10 +64,29 @@ final class Screen {
         return Math.max(0, Math.min(gameSize - 1, point * gameSize / Math.max(1, viewSize)));
     }
 
-    void start() { budget = 4 * 1024 * 1024; }
-    void finish() { require(!batch, "Missing SpriteBatch.End"); }
-    void begin() { require(!batch, "Nested SpriteBatch.Begin"); batch = true; }
-    void end() { require(batch, "Missing SpriteBatch.Begin"); batch = false; }
+    void start() {
+        budget = 4 * 1024 * 1024;
+        sprites = 4096;
+    }
+
+    void finish() { require(order == -1, "Missing SpriteBatch.End"); }
+
+    void begin(int sort) {
+        require(order == -1, "Nested SpriteBatch.Begin");
+        require(sort == 0 || sort == 1 || sort == 3 || sort == 4, "Unsupported sprite sort mode");
+        order = sort;
+    }
+
+    void end() {
+        require(order >= 0, "Missing SpriteBatch.Begin");
+        if (order == 3 || order == 4) {
+            Collections.sort(pending, (a, b) -> order == 4 ?
+                    Float.compare(a.depth, b.depth) : Float.compare(b.depth, a.depth));
+        }
+        for (Sprite sprite : pending) render(sprite);
+        pending.clear();
+        order = -1;
+    }
 
     void clear(int color) {
         charge(pixels.length);
@@ -61,7 +104,6 @@ final class Screen {
     }
 
     void draw(Xap.Texture texture, Object destination, int tint) {
-        require(batch, "Draw outside SpriteBatch");
         Rect rect;
         if (destination instanceof Touches.Point) {
             Touches.Point p = (Touches.Point) destination;
@@ -69,16 +111,49 @@ final class Screen {
         } else {
             rect = (Rect) destination;
         }
+        submit(texture, new Rect(0, 0, texture.width, texture.height), rect, tint, 0, 0);
+    }
+
+    void draw(Xap.Texture texture, Touches.Point position, Rect source, int tint, float rotation,
+              Touches.Point origin, float scale, int effects, float depth) {
+        if (source == null) source = new Rect(0, 0, texture.width, texture.height);
+        require(rotation == 0 && scale >= 0 && scale <= 1024 && (effects & ~3) == 0 &&
+                depth >= 0 && depth <= 1 && Float.isFinite(position.x - origin.x * scale) &&
+                Float.isFinite(position.y - origin.y * scale), "Unsupported sprite transform");
+        Rect rect = new Rect((int) (position.x - origin.x * scale), (int) (position.y - origin.y * scale),
+                Math.round(source.width * scale), Math.round(source.height * scale));
+        submit(texture, source, rect, tint, effects, depth);
+    }
+
+    void requireBatch() { require(order >= 0, "Draw outside SpriteBatch"); }
+
+    void submit(Xap.Texture texture, Rect source, Rect rect, int tint, int effects, float depth) {
+        requireBatch();
+        require(source.inside(texture), "Invalid sprite source");
+        require(--sprites >= 0, "XNA sprite limit reached");
         if (rect.width <= 0 || rect.height <= 0) return;
+        Sprite sprite = new Sprite(texture, source, rect, tint, effects, depth);
+        if (order == 1) render(sprite);
+        else pending.add(sprite);
+    }
+
+    private void render(Sprite sprite) {
+        Rect rect = sprite.destination, source = sprite.source;
+        Xap.Texture texture = sprite.texture;
+        int tint = sprite.tint;
         int left = Math.max(0, rect.x), top = Math.max(0, rect.y);
         int right = (int) Math.min(width, (long) rect.x + rect.width);
         int bottom = (int) Math.min(height, (long) rect.y + rect.height);
         if (left >= right || top >= bottom) return;
         charge((right - left) * (bottom - top));
         for (int y = top; y < bottom; y++) {
-            int row = (int) (((long) y - rect.y) * texture.height / rect.height) * texture.width;
+            int sy = (int) (((long) y - rect.y) * source.height / rect.height);
+            if ((sprite.effects & 2) != 0) sy = source.height - sy - 1;
+            int row = (source.y + sy) * texture.width + source.x;
             for (int x = left; x < right; x++) {
-                int src = texture.pixels[row + (int) (((long) x - rect.x) * texture.width / rect.width)];
+                int sx = (int) (((long) x - rect.x) * source.width / rect.width);
+                if ((sprite.effects & 1) != 0) sx = source.width - sx - 1;
+                int src = texture.pixels[row + sx];
                 int index = y * width + x;
                 if (tint == -1 && src >>> 24 == 255) {
                     pixels[index] = src;

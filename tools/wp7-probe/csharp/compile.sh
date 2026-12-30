@@ -26,6 +26,10 @@ case "${2:-}" in
     meter)
         set -- -out:"$out/Meter.dll" -r:"$out/Microsoft.Xna.Framework.dll" \
             -r:"$out/System.Windows.dll" "$src/Meter.cs" ;;
+    finally|finally-unoptimized)
+        if [[ $2 == finally-unoptimized ]]; then optimization=-optimize-; fi
+        mkdir -p "$out/$2"
+        set -- -out:"$out/$2/Finally.dll" -r:"$out/Microsoft.Xna.Framework.dll" "$src/Finally.cs" ;;
     original|adapted)
         # Only compile the checked source copies prepared by compat.py. Never execute a project file.
         [[ $out == build/continuation-wp7-compat/* && $out != build/continuation-wp7-compat/upstream* ]] || exit 2
@@ -33,7 +37,7 @@ case "${2:-}" in
         set -- -out:"$dir/PongTwo.dll" -r:"$out/Microsoft.Xna.Framework.dll" \
             -r:"${core%/*}/System.Linq.dll" -define:TRACE,WINDOWS_PHONE -nowarn:0414 \
             "$dir/AssemblyInfo.cs" "$dir/Program.cs" "$dir/Game1.cs" ;;
-    *) echo 'Select framework, storage, game, game-unoptimized, meter, original or adapted' >&2; exit 2 ;;
+    *) echo 'Select framework, storage, game, game-unoptimized, meter, finally, finally-unoptimized, original or adapted' >&2; exit 2 ;;
 esac
 export DOTNET_PROCESSOR_COUNT=1 DOTNET_EnableDiagnostics=0 DOTNET_CLI_TELEMETRY_OPTOUT=1
 exec "$DOTNET_ROOT/dotnet" "$CSC_DLL" -nologo -parallel- -noconfig -nostdlib+ \

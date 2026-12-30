@@ -44,13 +44,15 @@ INPUTS = {
                 'arm/sky/prepare.py boards/runtime.py boards/pico.sources boards/kit.py boards/support.py '
                 'thumby/prepare.py picopad/runtime-files.sha256 picosystem/native/frontend.c gamebuinometa/native/frontend.c '
                 'gp2x/mobile/stb.sha256 gp2x/mobile/exports.map gp2x/portable/prepare.py gp2x/motorola-portable/prepare.py '
-                'mre/portable/prepare.py winphone/bridge/src/portable/AndroidManifest.xml winphone/portable/Interpreter.java '
+                'mre/portable/prepare.py winphone/bridge/src/portable/AndroidManifest.xml '
                 'picosystem/portable/pico.patch didj/native/android.patch didj/portable/sky.patch '
                 'didj/portable/sources.sha256 zaurus/portable/spitz.patch zaurus/portable/sources.sha256 '
                 'pocketpc/session-clock.patch pocketpc/fmod.rs gizmondo/host.patch mre/native/pack-font.py '
                 'bada/osp/sources.py bada/osp/prepare.py bada/osp/CMakeLists.txt exen/portable/notice.txt '
                 'exen/portable/build-android.sh gp2x/motorola-portable/portable.patch '
                 'winphone/bridge/src/portable/assets/licenses/wp7-portable.txt',
+    'engines/winphone/portable/': 'Assembly.java Bytes.java FinallyClause.java Interpreter.java LegacyRandom.java '
+                                   'Screen.java Settings.java SpriteFont.java Touches.java Xap.java Xna.java',
     'engines/gameking/portable/': 'prepare.py inputs.sha256 MICROVISION.txt BRICK.txt SEGMENTS.txt '
                                   'SHARP.txt GAMECOM.txt leapster/NOTICE.txt vsmile/NOTICE.txt',
     'engines/gameking/bridge/src/': 'portable/assets/licenses/gameking-art.txt main/assets/microvision/catalog.xml '

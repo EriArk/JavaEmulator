@@ -144,7 +144,13 @@ final class Xap implements Closeable {
         throw new IllegalArgumentException("Invalid XNB length");
     }
 
-    private static Object decode(Bytes in) {
+    static String reader(Bytes in, String[] names) {
+        int index = length(in);
+        require(index > 0 && index <= names.length, "Missing XNB reader");
+        return names[index - 1];
+    }
+
+    static Object decode(Bytes in) {
         require(in.utf8(4).equals("XNBm") && in.u8() == 5 && (in.u8() & ~1) == 0 && in.i32() == in.size,
                 "Expected uncompressed XNA 4 phone content");
         int count = length(in);
@@ -153,16 +159,20 @@ final class Xap implements Closeable {
         for (int i = 0; i < count; i++) {
             int size = length(in);
             require(size <= 1024, "Invalid XNB reader");
-            names[i] = in.utf8(size).split(",", 2)[0];
-            in.skip(4);
+            String name = in.utf8(size);
+            int comma = name.indexOf(',', name.lastIndexOf(']') + 1);
+            names[i] = comma < 0 ? name : name.substring(0, comma);
+            require(in.i32() == 0, "Unsupported XNB reader version");
         }
         require(length(in) == 0, "Shared XNB resources are not supported");
-        int main = length(in);
-        require(main > 0 && main <= count, "Missing XNB root object");
-        String name = names[main - 1];
-        if (name.equals(Assembly.XNA + "Content.Texture2DReader")) return new Texture(in);
-        if (name.equals(Assembly.XNA + "Content.SoundEffectReader")) return new Sound(in);
-        throw new IllegalArgumentException("Unsupported XNB reader " + name);
+        String name = reader(in, names);
+        Object result;
+        if (name.equals(Assembly.XNA + "Content.Texture2DReader")) result = new Texture(in);
+        else if (name.equals(Assembly.XNA + "Content.SoundEffectReader")) result = new Sound(in);
+        else if (name.equals(Assembly.XNA + "Content.SpriteFontReader")) result = new SpriteFont(in, names);
+        else throw new IllegalArgumentException("Unsupported XNB reader " + name);
+        require(in.position() == in.size, "Unexpected trailing XNB data");
+        return result;
     }
 
     static final class Texture {
@@ -178,14 +188,24 @@ final class Xap implements Closeable {
             require(in.i32() == 0, "Only Color textures are supported");
             width = in.i32();
             height = in.i32();
+            int levels = in.i32();
             require(width > 0 && height > 0 && width <= 2048 && height <= 2048 &&
-                    width * height <= 1048576 && in.i32() >= 1 && in.i32() == 4 * width * height,
+                    width * height <= 1048576 && levels >= 1 && levels <= 12 && in.i32() == 4 * width * height,
                     "Invalid XNB texture");
             in.slice(in.position(), 4 * width * height);
             pixels = new int[width * height];
             for (int i = 0; i < pixels.length; i++) {
                 int r = in.u8(), g = in.u8(), b = in.u8(), a = in.u8();
                 pixels[i] = a << 24 | r << 16 | g << 8 | b;
+            }
+            // A font can have more objects after the atlas. Validate and consume lower mip levels.
+            int w = width, h = height;
+            for (int mip = 1; mip < levels; mip++) {
+                require(w > 1 || h > 1, "Too many texture mip levels");
+                w = Math.max(1, w / 2);
+                h = Math.max(1, h / 2);
+                require(in.i32() == w * h * 4, "Invalid texture mip level");
+                in.skip(w * h * 4);
             }
         }
     }

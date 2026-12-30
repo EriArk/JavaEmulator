@@ -18,7 +18,10 @@ REQUIRED = {
     'nokia': {'gp2x/NokiaPlayer', 'gp2x/NokiaCore', 'gp2x/Gp2xPhones'},
     'moto': {'gp2x/MotoPortable', 'gp2x/MotoProgram', 'moto/MotoCore', 'gp2x/Gp2xPhones'},
     'wp7': {'wp7/EngineFactory', 'wp7/EngineLoader', 'wp7/Wp7Launch', 'wp7/Wp7Controls',
-            'wp7/Wp7Library', 'wp7/runtime/Player', 'wp7/runtime/Interpreter', 'wp7/runtime/Xna'},
+            'wp7/Wp7Library', 'wp7/runtime/Player', 'wp7/runtime/Assembly', 'wp7/runtime/Bytes',
+            'wp7/runtime/FinallyClause', 'wp7/runtime/Interpreter', 'wp7/runtime/LegacyRandom',
+            'wp7/runtime/Screen', 'wp7/runtime/Settings', 'wp7/runtime/SpriteFont',
+            'wp7/runtime/Touches', 'wp7/runtime/Xap', 'wp7/runtime/Xna'},
 }
 # The private loader defines this nested class. It never belongs to the Java player.
 FORBIDDEN = {'wp7': {'wp7/EngineLoader$RuntimeApplication', 'wp7/runtime/Open'}}

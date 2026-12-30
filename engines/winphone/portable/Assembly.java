@@ -10,12 +10,15 @@ import java.util.Map;
 final class Assembly {
     static final String XNA = "Microsoft.Xna.Framework.";
     static final String GAME = XNA + "Game";
+    static final String ENUMERATOR = XNA + "Input.Touch.TouchCollection+Enumerator";
+    static final String NULLABLE_RECT = "System.Nullable`1<" + XNA + "Rectangle>";
     private final Bytes image, sections, strings, blobs, users, tables;
     private final int[] rows = new int[45], offsets = new int[45], widths;
     private final int str, blob;
     private final int firstMethod, lastMethod, firstField, lastField;
     private final Map<Integer, Method> methods = new HashMap<>();
     private final Map<Integer, String> literals = new HashMap<>();
+    private int codeBytes = 1048576;
     final Object[] fields;
 
     static final class Method {
@@ -24,6 +27,7 @@ final class Assembly {
         final int args;
         final boolean instance, result;
         Bytes body;
+        FinallyClause[] clauses = FinallyClause.NONE;
         int stack;
         Object[] locals = new Object[0];
 
@@ -165,9 +169,18 @@ final class Assembly {
     }
 
     private String reference(int id) {
+        return reference(id, true);
+    }
+
+    private String reference(int id, boolean nested) {
         Bytes type = row(1, id);
         int scope = type.u16();
         String name = typeName(type);
+        if (nested && (scope & 3) == 3) {
+            String full = reference(scope >>> 2, false) + "+" + name;
+            require(ENUMERATOR.equals(full), "Unsupported nested type");
+            return full;
+        }
         require((scope & 3) == 2, "Expected an external type reference");
         String lib = text(row(35, scope >>> 2).from(12 + blob));
         if (name.startsWith(XNA)) {
@@ -179,6 +192,32 @@ final class Assembly {
                     "Unsupported assembly " + lib);
         }
         return name;
+    }
+
+    private String externalType(int index) {
+        require((index & 3) == 1, "Expected an external value type");
+        return reference(index >>> 2);
+    }
+
+    private String nullableRectangle(Bytes sig) {
+        require(sig.u8() == 17 && externalType(sig.compressed()).equals("System.Nullable`1") &&
+                sig.compressed() == 1 && sig.u8() == 17 && externalType(sig.compressed()).equals(XNA + "Rectangle"),
+                "Unsupported CLI generic value type");
+        return NULLABLE_RECT;
+    }
+
+    private String specification(int id) {
+        Bytes sig = signature(row(27, id));
+        require(sig.u8() == 21, "Expected a CLI generic instance");
+        String type = nullableRectangle(sig);
+        require(sig.position() == sig.size, "Invalid CLI generic instance");
+        return type;
+    }
+
+    String valueType(int token) {
+        if (token >>> 24 == 27) return specification(token & 0xffffff);
+        require(token >>> 24 == 1, "Expected a framework type");
+        return reference(token & 0xffffff);
     }
 
     private Bytes signature(Bytes row) {
@@ -197,7 +236,22 @@ final class Assembly {
             case 12: return array ? null : 0f;
             case 13: return array ? null : 0d;
             case 14: case 28: return null;
-            case 17: case 18: sig.compressed(); return null;
+            case 18: sig.compressed(); return null;
+            case 17: {
+                int index = sig.compressed();
+                if (array) return null;
+                if ((index & 3) == 0) {
+                    Bytes type = row(2, index >>> 2).from(4 + 2 * str);
+                    require(externalType(type.u16()).equals("System.Enum"), "Unsupported local value type");
+                    Bytes field = row(4, type.u16()).from(2);
+                    require(text(field).equals("value__"), "Missing enum backing field");
+                    Bytes value = signature(field);
+                    require(value.u8() == 6 && value.u8() == 8, "Expected an Int32 enum");
+                    return 0;
+                }
+                return Xna.zero(externalType(index));
+            }
+            case 21: nullableRectangle(sig); return null;
             default: throw new IllegalArgumentException("Unsupported CLI field or local type " + kind);
         }
     }
@@ -291,12 +345,16 @@ final class Assembly {
                 def.skip(2);
                 method = new Method("", text(def), signature(def));
                 decodeBody(method, address(rva));
+                codeBytes -= method.body.size;
+                require(codeBytes >= 0, "CLI code limit reached");
+                FinallyClause.verify(method.body, method.clauses);
                 break;
             case 10:
                 Bytes ref = row(10, id);
                 int parent = ref.u16();
-                require((parent & 7) == 1, "Expected an external method");
-                method = new Method(reference(parent >>> 3), text(ref), signature(ref));
+                require((parent & 7) == 1 || (parent & 7) == 4, "Expected an external method");
+                String owner = (parent & 7) == 4 ? specification(parent >>> 3) : reference(parent >>> 3);
+                method = new Method(owner, text(ref), signature(ref));
                 break;
             case 43:
                 Bytes spec = row(43, id);
@@ -325,11 +383,11 @@ final class Assembly {
             method.body = reader.slice(1, format >>> 2);
             return;
         }
-        require((format & 11) == 3, "Unsupported method header or exception handlers");
-        int header = (reader.u8() >>> 4) * 4;
+        require((format & ~0x18) == 3 && reader.u8() == 0x30, "Unsupported method header");
+        int header = 12;
         method.stack = reader.u16();
         int size = reader.i32(), localToken = reader.i32();
-        require(header >= 12 && method.stack <= 128 && size <= 65536, "Unsupported CLI method size");
+        require(method.stack <= 128 && size > 0 && size <= 65536, "Unsupported CLI method size");
         if (localToken != 0) {
             require((localToken >>> 24) == 17, "Invalid local signature");
             Bytes sig = signature(row(17, localToken & 0xffffff));
@@ -340,5 +398,7 @@ final class Assembly {
             for (int i = 0; i < count; i++) method.locals[i] = defaultValue(sig);
         }
         method.body = reader.slice(header, size);
+        if ((format & 8) != 0)
+            method.clauses = FinallyClause.read(reader.from((header + size + 3) & ~3), size);
     }
 }

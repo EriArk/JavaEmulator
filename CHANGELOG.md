@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Run original PongTwo game code in the Windows Phone player
+
+The local Windows Phone player can now run the original PongTwo code with generated test content. It handles bounded finally clauses, touch gestures, SpriteFont and more SpriteBatch operations. [Linux replay and limitations](docs/checks/2026-12-30-wp7-original.md).
+
 ## 2026-12-30 — Respect short GP32 LCD buffers
 
 Corrected repeated short GP32 LCD buffers in the local portable core. The game’s own note display in Gtris is preserved. [Host checks](docs/checks/2026-12-30-gp32-glyphs.md).
