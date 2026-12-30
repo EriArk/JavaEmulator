@@ -74,3 +74,43 @@ method names including multiplicity with source declarations. The sorted
 `class#method` list has SHA-256
 `610742e88a398523f437ef2971c0d437457a1c4ecbcdca5c65e5086b6b8002cb`.
 Neither the large backup fixtures nor a personal library were opened.
+
+## Expanded selection after folder, touch and GP32 work
+
+At `0d040d46` the same selection rule gave **27 suites and 213 methods**.
+All 27 source hashes still matched the working files at `11eb735d`.
+The 21 app suites account for 185 tests and the six preview suites for
+28. The earlier 18-suite result above remains tied to its own revision.
+
+- Fifteen unchanged suites (129 methods) reused the previous compiled
+  input. Twelve changed suites produced 84 methods in four short javac
+  groups covering layout, folders, catalog and visibility. Java 8 target,
+  platform 34, JDK 17, cached AndroidX test libraries pinned above.
+  One reporting step failed after the folder compiler finished. The
+  complete log and all six generated folder classes were checked.
+- Verified 50 input class hashes against the JAR and compared all
+  current test sources against the saved digest manifest. The filtered
+  classpath included 342 cached support classes plus earlier host
+  projections. Compiled support and generated resource IDs in these
+  isolated checks can differ from the complete app. No support classes
+  were included in the test JAR.
+- One debug D8 conversion, minimum API 29, one worker, yielded one
+  287,556-byte DEX containing those 50 definitions and 128 generated
+  synthetic classes. Compared runtime-visible `org.junit.Test` annotations
+  by owner and method against the full list from the class files.
+  All 213 appeared exactly once with the expected per-suite counts.
+  The comparison uses declared owners, including
+  `ru.woesss.j2me.installer.FolderInstallerTest`, with no fixed package prefix.
+
+| Input or output | SHA-256 |
+| --- | --- |
+| joint-tests.jar | `18245ea27aa0898efa1bef3750004f86ec3db1e9ff86d2790a753ea70dae9c2e` |
+| joint-methods | `ae4a1d57c174a1e6e46fa9a10d53a18d2857c95a53c4106085a4a47d853d8392` |
+| d8.jar | `d43c8a94c9b1f1da1a7cc49c32b81e8cee1708b37ee8b530a81a0688222b42c0` |
+| classes.dex | `5acd47c1eac8204e8c5010cea2774e15efd70f727a290312d8970b9bbaa3220a` |
+
+Private replay files under `build/continuation-1229/` are
+`test-delta/status.md`, `test-delta/{sources,classes,support}.tsv`,
+`test-dex/run.sh`, `test-dex/methods.py` and `test-dex/check-Dhv7Ae/`.
+This verifies test inputs and DEX annotations only. It does not
+execute instrumentation or confirm the full APK. Mophun stays separate.

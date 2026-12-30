@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Combined instrumentation inventory (#161)
+
+**Local integration.** Verified the expanded [Android test DEX](docs/checks/2026-12-30-joint-test-classes.md#expanded-selection-after-folder-touch-and-gp32-work) after folder, GP32 and touch edits. All 50 class inputs and 213 JUnit methods were retained. The app and generated bindings still need a complete build.
+
 ## 2026-12-30 — Restore access to remembered folders (#196)
 
 **Unreleased.** Restore a remembered folder without accidentally adding another one. Keep the original path through the Android picker after process loss. Reviewed [phone, landscape and Classic screens](docs/checks/2026-12-30-folder-recovery.md) and verified a Sudoku-created save across removal and reconnection.

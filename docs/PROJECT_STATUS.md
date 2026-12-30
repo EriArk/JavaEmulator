@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Combined instrumentation inventory (#161) (2026-12-30)
+
+**Local Linux inputs only.** The [updated selection](checks/2026-12-30-joint-test-classes.md#expanded-selection-after-folder-touch-and-gp32-work) gave 213 distinct runtime-visible JUnit methods in 27 suites in one DEX. No test execution is implied. A [separate Symbian import check](checks/2026-12-30-joint-transfer-java.md#remaining-symbian-dialog) used an XML-derived binding substitute.
+
 ## Restore access to remembered folders (#196) (2026-12-30)
 
 **Local source and private Waydroid check.** Restore access reopens the original source after cancellation or a different selection. Three system picker results survived process recreation. Two installations, Sudoku’s own RMS record and GP32 package survived detaching and re-adding the source. [Checks, scope and evidence](checks/2026-12-30-folder-recovery.md). No interactive MIDlet play, physical SD or Retroid result.

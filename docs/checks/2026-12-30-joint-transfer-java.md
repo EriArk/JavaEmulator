@@ -34,3 +34,17 @@ format, destination and cancellation logic remain in place.
 
 No end-to-end backup exercise, clean Gradle build, native link, APK or device
 acceptance in this check. No change to platform availability.
+
+## Remaining Symbian dialog
+
+A separate narrow check produced four Java 8 class files from the exact
+[SymbianImportDialog](../../engines/symbian/app/io/github/eriark/abyssme/symbian/SymbianImportDialog.java)
+source. A search in the available local caches found no generated
+`DialogInstallerBinding`. The check mapped all 12 layout IDs, used a stand-in
+based on the seven fields and root in
+[dialog_installer.xml](../../app/src/main/res/layout/dialog_installer.xml)
+and checked 11 referenced declarations. Two `getParcelable` deprecation
+warnings remained. See `build/continuation-1229/symbian-binding/status.md`
+for hashes, classpath and the XML map. Count this as one conditional
+compile beside the earlier 317 paths. Real binding generation and binary
+compatibility still need the authorized builder.
