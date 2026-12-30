@@ -127,6 +127,13 @@ def compare(inputs, apk, strict_16k=False):
         raise ValueError('\n'.join(errors))
 
 
+def check_genres(package):
+    genres = 'assets/archive/game-genre-taxonomy.json'
+    source = platform.ROOT / 'design-concepts/game-genre-taxonomy.json'
+    if genres not in package.namelist() or package.read(genres) != source.read_bytes():
+        raise ValueError(f'Missing or changed {genres}')
+
+
 def verify(inputs, inputs_sha256, apk, strict_16k=False):
     platform.check_pin(inputs, inputs_sha256)
     kit.check_paths(inputs, ('',))
@@ -135,10 +142,7 @@ def verify(inputs, inputs_sha256, apk, strict_16k=False):
     with ZipFile(inputs) as stage, ZipFile(apk) as package:
         platform.check_inputs(stage)
         compare(stage, package, strict_16k)
-        genres = 'assets/archive/game-genre-taxonomy.json'
-        source = platform.ROOT / 'design-concepts/game-genre-taxonomy.json'
-        if genres not in package.namelist() or package.read(genres) != source.read_bytes():
-            raise ValueError(f'Missing or changed {genres}')
+        check_genres(package)
     # Check host scripts and board-specific invariants after reporting all staged differences.
     kit.check_apk(apk)
 

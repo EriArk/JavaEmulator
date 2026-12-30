@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Exercise both distribution roots and APK paths without compilers or firmware."""
 from contextlib import ExitStack, redirect_stdout
+from hashlib import sha256
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -86,6 +87,21 @@ class BoardKit(unittest.TestCase):
                 self.apk.unlink()
                 kit.write_zip(self.apk, {**self.app, name: b'stale'})
                 kit.check_apk(self.apk)
+
+    def test_joint_picosystem_guest_is_explicit_and_exact(self):
+        guest = 'assets/rp2040/guest.rom'
+        sample = bytes(range(256)) * 64
+        with patch.object(kit, 'PICOSYSTEM', sha256(sample).hexdigest()):
+            kit.write_zip(self.apk, {**self.app, guest: sample})
+            kit.check_apk(self.apk, picosystem=True)
+            with self.assertRaises(ValueError):
+                kit.check_apk(self.apk)
+            for extra in ({}, {guest: b'wrong'}, {guest: sample, 'assets/rp2040/unknown': sample},
+                          {guest: sample, 'assets/rp2040/thumby.rom': sample}):
+                self.apk.unlink()
+                kit.write_zip(self.apk, {**self.app, **extra})
+                with self.assertRaises(ValueError):
+                    kit.check_apk(self.apk, picosystem=True)
 
     def test_host_and_archive_cannot_share_a_stale_editor_cache_or_missing_notice(self):
         # A comparison against the whole checkout alone accepts matching mistakes.

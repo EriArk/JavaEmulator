@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Check the shared RP2040 guest explicitly
+
+Local verification tools can check a shared [PicoSystem and Thumby archive](engines/boards/test_kit.py) while keeping the public checks strict. Seven focused fixture tests passed. No release change.
+
 ## 2026-12-30 — Preserve per-card ExEn progress
 
 The optional ExEn player can start from an existing compatible plain handset image without overwriting the old card or importing it twice. [Host storage tests](docs/checks/2026-12-30-exen-progress.md) passed. Unreleased.

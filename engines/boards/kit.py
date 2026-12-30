@@ -124,7 +124,7 @@ def host_assets():
     return result
 
 
-def check_apk(path):
+def check_apk(path, *, picosystem=False):
     hosts = host_assets()
     check_paths(path, tuple('assets/' + root for group in PACKAGED.values() for root in group)
                 + ('assets/boards/', 'assets/webgames/', 'assets/licenses/'))
@@ -142,6 +142,11 @@ def check_apk(path):
         for name, data in host.items():
             if groups[module].pop(name, None) != data:
                 raise ValueError(f'{path}: missing or stale {name}')
+    if picosystem:
+        # Only an explicitly combined debug package may add this third RP2040 file.
+        guest = groups['rp2040-boot'].pop('rp2040/guest.rom', None)
+        if not guest or sha256(guest).hexdigest() != PICOSYSTEM:
+            raise ValueError('Missing or changed PicoSystem guest in joint package')
     for module, files in groups.items():
         check_module(module, files, apk=True)
 

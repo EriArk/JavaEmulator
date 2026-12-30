@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Check the shared RP2040 guest explicitly (2026-12-30)
+
+For #112, #113 and #161 the board verifier can check an extra PicoSystem guest in an opt-in test package. The ordinary public verifier continues to exclude it. [One synthetic board check](../engines/boards/test_kit.py) exercised absence, changed bytes, an unknown file and a changed Thumby guest. Six [platform verifier tests](../tools/remote-build/test_verify_platform.py) passed after extracting a reusable genre comparison. No APK or device change.
+
 ## Preserve per-card ExEn progress (2026-12-30)
 
 Local #60 and #161 follow-up. A missing portable EEPROM can inherit a compatible plain per-game image once. Earlier files and slots stay intact. The [Linux storage probe](checks/2026-12-30-exen-progress.md) passed with generated game data, including interrupted writes, isolation and restart. Historical slot conversion and device behavior remain unverified.
