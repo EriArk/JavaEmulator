@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep explicit empty touch overrides across default changes
+
+Added a regression test for disabling and restoring an imported touch default with a linked exception. [Host evidence](docs/checks/2026-12-30-touch-lifecycle.md).
+
 ## 2026-12-30 — Gamebuino Classic controller defaults
 
 Kept Gamebuino Classic Start and Select mapped to B and C in the pre-launch editor. [Four baseline failures and six passing checks](docs/checks/2026-12-30-gamebuino-controls.md).

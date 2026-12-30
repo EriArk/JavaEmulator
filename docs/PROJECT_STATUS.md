@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Keep explicit empty touch overrides across default changes (2026-12-30)
+
+Local #190 and #194 validation. After disabling and reselecting a global touch profile, Gamebuino followed the new default and a linked phone kept its empty button list, mappings and own opacity. The selection did not rewrite either game file. [Three JVMs and a separate generated import](checks/2026-12-30-touch-lifecycle.md) passed without Android or a device.
+
 ## Gamebuino Classic controller defaults (2026-12-30)
 
 Local #190 and #194 work. Before first launch the Classic game card now shows the same Start and Select actions as the web player. Remapping A keeps those defaults. [Six host cases](checks/2026-12-30-gamebuino-controls.md) passed, including the web key handler. Explicit older 9 and 7 assignments need manual remapping. No change to META.

@@ -181,4 +181,93 @@ public class TouchDefaultTest {
         assertEquals("phone",CONTROLS.touchDefault(CONTROLS.read(other)).controlSet);
         assertEquals((Integer)TouchDeck.SPLIT,open("java").touchLayout);
     }
+
+    private static ProfileModel pad(int opacity) {
+        ProfileModel model = new ProfileModel();
+        model.touchLayout = TouchDeck.GAMEPAD;
+        model.touchVisibility = 0;
+        model.touchOpacity = opacity;
+        return model;
+    }
+
+    @Test public void clearingAndReselectingAnImportPreservesExplicitEmptyOverrides() throws Exception {
+        SharedProfiles.Catalog catalog = CONTROLS.read(root);
+        catalog.defaults.addProperty("touchOpacity", 68);
+        catalog.defaults.addProperty("touchLayout", TouchDeck.PHONE);
+        byte[] layout = TouchLayoutFile.encode(new TouchTemplate("ActionProfile", pad(83)));
+        SharedProfiles.Entry action = choose(catalog, TouchLayoutFile.decode(new ByteArrayInputStream(layout)));
+
+        ProfileModel base = pad(59);
+        base.touchGamepadMappings = new HashMap<>();
+        base.touchGamepadMappings.put("action_bottom", (int)'3');
+        base.extraTouchButtons = new ArrayList<>(Collections.singletonList(new ExtraTouchButton()));
+        SharedProfiles.Entry personal = CONTROLS.create(catalog, "Personal", CONTROLS.values(base));
+        personal.controlSet = "phone";
+        CONTROLS.write(root, catalog);
+
+        ProfileModel follower = open("gamebuino");
+        assertTrue(follower.usesTouchDefault);
+        assertEquals(83, follower.touchOpacity);
+        follower.screenWidth = 176;
+        follower.screenHeight = 208;
+        assertTrue(ProfilesManager.saveConfig(follower));
+
+        ProfileModel phone = open("java");
+        CONTROLS.assign(phone, personal.id, catalog);
+        phone.screenScaleRatio = 85;
+        assertTrue(ProfilesManager.saveConfig(phone));
+        assertEquals(1, phone.extraTouchButtons.size());
+        assertEquals(Integer.valueOf('3'), phone.touchGamepadMappings.get("action_bottom"));
+
+        // Copying an empty layout deliberately clears buttons, even if
+        // its opacity initially happens to match the linked profile.
+        GameEdits edit = new GameEdits(phone, ProfilesManager.copy(phone), () -> {});
+        ProfileModel empty = pad(59);
+        empty.touchGamepadMappings = new HashMap<>();
+        TouchTemplate copy = new TouchTemplate("No extra keys", empty);
+        TouchTemplate.apply(copy.draft(edit.draft), edit.draft);
+        assertTrue(edit.save(GameEdits.Scope.PAGE, edit.draft));
+
+        for (boolean reselect : new boolean[]{false, true}) {
+            byte[] first = Files.readAllBytes(new File(follower.dir, "config.json").toPath());
+            byte[] second = Files.readAllBytes(new File(phone.dir, "config.json").toPath());
+            catalog = CONTROLS.read(root);
+            action = CONTROLS.find(catalog, action.id);
+            personal = CONTROLS.find(catalog, personal.id);
+            if (reselect) {
+                action.values.addProperty("touchOpacity", 91);
+                personal.values.addProperty("touchOpacity", 77);
+                personal.values.addProperty("VirtualKeyboardFeedback", true);
+                personal.values.getAsJsonObject("touchGamepadMappings").addProperty("action_bottom", (int)'4');
+            }
+            CONTROLS.selectTouchDefault(catalog, reselect ? action : null, reselect ? "phone" : null);
+            CONTROLS.write(root, catalog);
+            assertArrayEquals(first, Files.readAllBytes(new File(follower.dir, "config.json").toPath()));
+            assertArrayEquals(second, Files.readAllBytes(new File(phone.dir, "config.json").toPath()));
+
+            follower = open("gamebuino");
+            phone = open("java");
+            assertEquals(reselect, follower.usesTouchDefault);
+            assertEquals(Integer.valueOf(reselect ? TouchDeck.GAMEPAD : TouchDeck.PHONE), follower.touchLayout);
+            assertEquals(reselect ? 91 : 68, follower.touchOpacity);
+            assertEquals(176, follower.screenWidth);
+            assertEquals(208, follower.screenHeight);
+            assertEquals(reselect, follower.showFps);
+            assertEquals(0, follower.sharedOverrides.size());
+            assertEquals(personal.id, phone.sharedProfileId);
+            assertFalse(phone.usesTouchDefault);
+            assertEquals(59, phone.touchOpacity);
+            assertEquals(85, phone.screenScaleRatio);
+            assertNull(phone.extraTouchButtons);
+            assertTrue(phone.sharedOverrides.get("extraTouchButtons").isJsonNull());
+            assertTrue(phone.touchGamepadMappings.isEmpty());
+            assertEquals(0, phone.sharedOverrides.getAsJsonObject("touchGamepadMappings").size());
+            assertEquals(reselect, phone.vkFeedback);
+            if (!reselect) {
+                follower.showFps = true;
+                assertTrue(ProfilesManager.saveConfig(follower));
+                assertTrue(ProfilesManager.saveConfig(phone));
+            }
+        }
+    }
 }
