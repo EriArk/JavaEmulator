@@ -30,6 +30,12 @@ requires the original engine. See the [transfer limits and recovery
 procedure](../../docs/checks/2026-12-30-gamepark-saves.md) for unsupported
 cards and journal recovery on a separate copy.
 
+For **Xump v1.00 on Wiz**, confirm **EXIT** in the game's own menu after
+entering a high score or changing options. The game writes its files at
+that point. **CONTINUE** starts the saved level with a fresh score and lives.
+Use a manual checkpoint to resume a move. See the [Wiz progress check](../../docs/checks/2026-12-30-gamepark-progress.md)
+and the [Caanoo comparison](../../docs/checks/2026-12-30-caanoo-level.md).
+
 ## Standalone phone players
 
 Use `-Pgp2xProbe=true -Pgp2xCore=portable` on ARM64 debug builds.

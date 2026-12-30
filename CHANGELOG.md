@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Xump progress and settings on GP2X Wiz (#88, #161)
+
+Added a [Wiz check](docs/checks/2026-12-30-gamepark-progress.md) comparing a previously empty configuration with the corrected 344-byte file and a shorter rewrite. All 31 occupied cells matched when Continue opened level 03 without a checkpoint. The portable engine was unchanged.
+
 ## 2026-12-30 — iPhone notices in About → Licenses (#161)
 
 Added the optional SDL, OpenAL Soft, Khronos and gl-rs notices to the existing Licenses dialog when present. A [private Android check](docs/checks/2026-12-30-iphone-dialog.md) verified the exact text, the unchanged base when optional assets are missing, and controller navigation. Release and device checks remain open.
