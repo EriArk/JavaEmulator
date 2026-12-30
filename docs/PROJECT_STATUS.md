@@ -16,6 +16,12 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## ExEn in-game exit prompt and restore (2026-12-30)
+
+Local #60 and #161. [Crazy Cobra V2 on Linux](checks/2026-12-30-exen-session.md)
+restored its opening quit dialog in a new process. Cancelling resumed play
+with matching video, PCM and VM state. One edition only. No VM changes.
+
 ## First world generation and cold play in MRE (2026-12-30)
 
 Local #58 and #161. A new mtmine64 world now completes within a bounded

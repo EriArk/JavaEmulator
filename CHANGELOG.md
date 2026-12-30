@@ -11,6 +11,11 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — ExEn in-game exit prompt and restore
+
+Recorded [an ExEn guest exit prompt and cold restore](docs/checks/2026-12-30-exen-session.md).
+Sixteen frames and 384,000 bytes of PCM matched on Linux. No Android or hardware check.
+
 ## 2026-12-30 — First world generation and cold play in MRE
 
 The portable MRE entry point can continue while it writes new data.
