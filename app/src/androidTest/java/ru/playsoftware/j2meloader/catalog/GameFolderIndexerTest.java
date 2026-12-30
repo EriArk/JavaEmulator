@@ -8,9 +8,11 @@ import android.content.ContextWrapper;
 import android.database.Cursor;
 import android.database.MatrixCursor;
 import android.net.Uri;
+import android.os.ParcelFileDescriptor;
 import android.provider.DocumentsContract;
 import androidx.test.platform.app.InstrumentationRegistry;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.*;
@@ -21,7 +23,13 @@ import ru.playsoftware.j2meloader.applist.AppItem;
 import ru.playsoftware.j2meloader.appsdb.AppDatabase;
 import ru.playsoftware.j2meloader.appsdb.AppRepository;
 import ru.playsoftware.j2meloader.appsdb.SourceAlias;
+import ru.playsoftware.j2meloader.catalog.FolderPreview.Kind;
+import ru.playsoftware.j2meloader.catalog.FolderPreview.Reason;
+import ru.playsoftware.j2meloader.config.Config;
 import static org.junit.Assert.*;
+import static ru.playsoftware.j2meloader.catalog.FolderPreviewTest.jad;
+import static ru.playsoftware.j2meloader.catalog.FolderPreviewTest.jar;
+import static ru.playsoftware.j2meloader.catalog.FolderPreviewTest.png;
 
 public class GameFolderIndexerTest {
     private static final Uri TREE = Uri.parse("content://fixture.folders/tree/root");
@@ -29,6 +37,7 @@ public class GameFolderIndexerTest {
     private File root;
     private AppDatabase db;
     private final Map<String, List<Object[]>> folders = new HashMap<>();
+    private final Map<String, File> sources = new HashMap<>();
     private final Set<String> blocked = new HashSet<>();
     private boolean loading;
 
@@ -38,6 +47,12 @@ public class GameFolderIndexerTest {
         db = AppDatabase.open(target, root.getPath());
         ContentProvider provider = new ContentProvider() {
             @Override public boolean onCreate() { return true; }
+            @Override public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
+                assertEquals("r", mode);
+                File file = sources.get(DocumentsContract.getDocumentId(uri));
+                if (file == null) throw new FileNotFoundException();
+                return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
+            }
             @Override public Cursor query(Uri uri, String[] columns, String selection, String[] args, String sort) {
                 String id = DocumentsContract.getDocumentId(uri);
                 if (blocked.contains(id)) throw new SecurityException("No nested access");
@@ -75,6 +90,116 @@ public class GameFolderIndexerTest {
     }
     private void dir(String parent, String id) {
         folders.computeIfAbsent(parent, ignored -> new ArrayList<>()).add(new Object[]{id, id, DocumentsContract.Document.MIME_TYPE_DIR});
+    }
+
+    private void source(String id, String name, byte[] bytes) throws IOException {
+        File file = File.createTempFile("document-", ".bin", root);
+        Files.write(file.toPath(), bytes);
+        sources.put(id, file);
+        file("root", id, name);
+    }
+
+    private FolderPreview preview(GameFolderIndexer.Result result, int index) {
+        FolderPreview info = result.previews.get(result.games.get(index).getSourceKey());
+        assertNotNull(info);
+        return info;
+    }
+
+    @Test public void localJadIconAndMetadataUseOneStableJarSourceBeforeInstallation() throws Exception {
+        byte[] game = jar("", png(32, 32));
+        byte[] descriptor = jad("game.jar", game.length, "MIDlet-Icon: /images/green.png");
+        source("a1", "Game.JAD", descriptor);
+        source("b2", "GAME.Jar", game);
+        List<String> events = new ArrayList<>();
+        GameFolderIndexer.Result result = GameFolderIndexer.scan(context, TREE,
+                (visited, found, name) -> events.add(visited + "/" + found + "/" + name), root);
+        assertEquals(Collections.singletonList("2/1/GAME.Jar"), events);
+        assertEquals(1, result.games.size());
+        assertEquals(1, result.previews.size());
+        FolderPreview info = preview(result, 0);
+        assertEquals(Kind.JAR, info.kind);
+        assertFalse(info.needsReview());
+        assertEquals("GAME.Jar", info.displayName);
+        assertEquals(DocumentsContract.buildDocumentUriUsingTree(TREE, "b2"), info.uri);
+        assertEquals(info.uri, info.jarUri);
+        assertEquals(DocumentsContract.buildDocumentUriUsingTree(TREE, "a1"), info.jadUri);
+        AppItem item = result.games.get(0);
+        assertEquals(info.uri.toString(), item.getSourceUri());
+        assertEquals("pending_" + SourceIdentity.shortId(SourceIdentity.key(info.jarUri)), item.getPath());
+        assertEquals("Cedar", item.getTitle());
+        assertEquals("Fixture", item.getAuthor());
+        assertEquals("1.2", item.getVersion());
+        assertEquals("indexed", item.getPreparationState());
+        assertEquals(0, item.getPlayCount());
+        assertTrue(new File(root, item.getImagePath()).isFile());
+        assertEquals(new File(Config.getAppDir(), item.getImagePath()).getPath(), item.getImagePathExt());
+        assertNull(item.getCoverPath());
+        Collections.reverse(folders.get("root"));
+        AppItem again = GameFolderIndexer.scan(context, TREE, null, root).games.get(0);
+        assertEquals(item.getPath(), again.getPath());
+        assertEquals(item.getImagePath(), again.getImagePath());
+        assertArrayEquals(game, Files.readAllBytes(sources.get("b2").toPath()));
+        assertArrayEquals(descriptor, Files.readAllBytes(sources.get("a1").toPath()));
+    }
+
+    @Test public void onlyLocalSiblingNamesCanPairDifferentStems() throws Exception {
+        byte[] game = jar("", new byte[0]);
+        source("one", "First Game.jar", game);
+        source("two", "local.jad", jad("First%20Game.jar", game.length, ""));
+        source("three", "remote.jad", jad("https://example.invalid/First%20Game.jar", game.length, ""));
+        source("four", "outside.jad", jad("../First%20Game.jar", game.length, ""));
+        GameFolderIndexer.Result result = GameFolderIndexer.scan(context, TREE, null, root);
+        assertEquals(3, result.games.size());
+        assertEquals(Reason.NONE, preview(result, 0).reason);
+        assertEquals("two", DocumentsContract.getDocumentId(preview(result, 0).jadUri));
+        for (int i = 1; i <= 2; i++) {
+            FolderPreview missing = preview(result, i);
+            assertEquals(Kind.JAD, missing.kind);
+            assertEquals(Reason.MISSING_JAR, missing.reason);
+            assertEquals("Cedar", result.games.get(i).getTitle());
+            assertNull(missing.jarUri);
+            assertEquals(missing.uri, missing.jadUri);
+        }
+    }
+
+    @Test public void conflictingAndDuplicateDescriptorsAreNeverSilentlyChosen() throws Exception {
+        byte[] game = jar("", new byte[0]);
+        source("one", "One.jar", game);
+        source("two", "One.jad", jad("One.jar", game.length + 1, ""));
+        source("three", "Two.jar", game);
+        source("four", "Two.jad", jad("Two.jar", game.length, ""));
+        source("five", "TWO.JAD", jad("Two.jar", game.length, ""));
+        GameFolderIndexer.Result result = GameFolderIndexer.scan(context, TREE, null, root);
+        assertEquals(2, result.games.size());
+        assertEquals(Reason.CONFLICT, preview(result, 0).reason);
+        assertEquals(Reason.AMBIGUOUS, preview(result, 1).reason);
+        assertNull(preview(result, 1).jadUri);
+    }
+
+    @Test public void unreadableAndCorruptDocumentsDoNotHideIndependentGames() throws Exception {
+        file("root", "blocked", "Not_Here.jar");
+        source("broken", "Broken_Game.jar", new byte[]{1, 2, 3});
+        source("ok", "Readable.jar", jar("MIDlet-Icon: no-such.png", new byte[0]));
+        GameFolderIndexer.Result result = GameFolderIndexer.scan(context, TREE, null, root);
+        assertEquals(3, result.games.size());
+        assertEquals(Reason.UNREADABLE, preview(result, 0).reason);
+        assertEquals(Reason.CORRUPT, preview(result, 1).reason);
+        assertEquals("Broken Game", result.games.get(1).getTitle());
+        assertEquals(Reason.NONE, preview(result, 2).reason);
+        assertEquals("Cedar", result.games.get(2).getTitle());
+        assertNull(result.games.get(2).getImagePath());
+    }
+
+    @Test public void interruptionOnLastProgressEventCannotReturnPartialSuccess() throws Exception {
+        file("root", "one", "One.mpn");
+        try {
+            GameFolderIndexer.scan(context, TREE, (visited, found, name) -> Thread.currentThread().interrupt());
+            fail();
+        } catch (java.io.InterruptedIOException expected) {
+            assertTrue(Thread.currentThread().isInterrupted());
+        } finally {
+            Thread.interrupted();
+        }
     }
 
     @Test public void mixedFolderIncludesMophunKjxAndSingleJadButNotPairedDuplicates() throws Exception {

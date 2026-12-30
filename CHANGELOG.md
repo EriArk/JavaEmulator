@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Game folder metadata before first play (#196)
+
+Added scan-time titles and cached thumbnails for supported Java packages. Keep indexed artwork during startup and preserve installed rows when storage cannot be listed. [Baseline reproduction, host checks and limits](docs/checks/2026-12-30-folder-preview.md).
+
 ## 2026-12-30 — Indexed draws in Samsung bada OSP
 
 **Local only.** The standalone OSP renderer accepts indexed vertices and validates their source ranges. [Generated guest checks](docs/checks/2026-12-30-osp-guest.md) passed on Linux.

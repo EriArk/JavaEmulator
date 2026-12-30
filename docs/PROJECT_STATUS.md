@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Game folder metadata before first play (#196) (2026-12-30)
+
+Local source. The old Android indexer reproduced six empty icons and duplicate tree identities on Waydroid. The new reader pairs local JAD and JAR files, extracts bounded artwork and identifies cases for review. Startup cleanup retains the preview cache and pending card art. The new reader passed 21 host tests. Android restart, merge and installation remain separate checks. [Evidence](checks/2026-12-30-folder-preview.md).
+
 ## Indexed draws in Samsung bada OSP (2026-12-30)
 
 Local #75 and #161 source now handles byte and short indices for OSP sprite draws. [Generated ARM guest on Linux](checks/2026-12-30-osp-guest.md) matched four frames (1,536,000 pixels) and the earlier five-frame control. BadaDoom does not exercise this call. No hardware, game or Android acceptance.

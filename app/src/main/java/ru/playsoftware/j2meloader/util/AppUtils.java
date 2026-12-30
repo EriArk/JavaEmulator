@@ -39,6 +39,11 @@ import ru.woesss.j2me.jar.Descriptor;
 public class AppUtils {
 	private static final String TAG = AppUtils.class.getSimpleName();
 
+	/** Preview images and per-card art are valid even before the first conversion. */
+	private static boolean isFolderArtwork(String name) {
+		return ".folder-previews".equals(name) || name.startsWith("pending_");
+	}
+
 	private static ArrayList<AppItem> getAppsList(@NonNull List<String> appFolders) {
 		ArrayList<AppItem> apps = new ArrayList<>();
 		File appsDir = new File(Config.getAppDir());
@@ -60,7 +65,7 @@ public class AppUtils {
 				continue;
 			}
 			if (!dex.isFile()) {
-				FileUtils.deleteDirectory(appFolder);
+				if (!isFolderArtwork(appFolderName)) FileUtils.deleteDirectory(appFolder);
 				continue;
 			}
 			try {
@@ -111,7 +116,7 @@ public class AppUtils {
 			File dex = new File(appDir, Config.MIDLET_DEX_FILE);
 			if (AdditionalGames.isManaged(appDir)) continue;
 			if (!dex.isFile()) {
-				FileUtils.deleteDirectory(appDir);
+				if (!isFolderArtwork(appFolderName)) FileUtils.deleteDirectory(appDir);
 				continue;
 			}
 			try {
@@ -148,7 +153,9 @@ public class AppUtils {
 			FileUtils.deleteDirectory(tmp);
 		}
 		String[] appFolders = new File(Config.getAppDir()).list();
-		if (appFolders == null || appFolders.length == 0) {
+		// An unreadable volume is not evidence that the installed games were removed.
+		if (appFolders == null) return;
+		if (appFolders.length == 0) {
 			ArrayList<AppItem> missingPreparedApps = new ArrayList<>();
 			for (AppItem item : items) {
 				if ("ready".equals(item.getPreparationState())) {
