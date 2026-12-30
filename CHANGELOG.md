@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep Classic BlackBerry RAR import available beside bada OSP
+
+Corrected the Classic BlackBerry RAR decoder and notice selection for builds with only the OSP variant of Samsung bada. [Local selection tests](docs/checks/2026-12-30-blackberry-rar.md).
+
 ## 2026-12-30 — Run original PongTwo game code in the Windows Phone player
 
 The local Windows Phone player can now run the original PongTwo code with generated test content. It handles bounded finally clauses, touch gestures, SpriteFont and more SpriteBatch operations. [Linux replay and limitations](docs/checks/2026-12-30-wp7-original.md).

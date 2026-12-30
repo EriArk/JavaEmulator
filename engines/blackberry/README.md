@@ -28,3 +28,16 @@ The shared game menu offers display and controller profiles, touch zones, Show F
 The importer also accepts sibling bundles whose directory offsets still point into a larger parent ZIP when all local module names, sizes and CRCs agree with the directory. A COD with its own declared main method can now enter the original application code. Games that create a native RIM UiApplication still require an implementation of that UI framework.
 
 The ARM64 runtime can render JSR-239 fixed-function OpenGL ES games through EGL. It retains the game’s original texture coordinates and expands ATI/ATC textures when the device lacks the matching driver extension. For the OS7 RAR distribution, the importer uses the archive decoder staged under `build/bada/jni`; an equivalent ZIP containing all original COD siblings also works. [Need for Speed SHIFT checks](../../docs/checks/2026-12-04-shift-palm.md)
+
+## RAR import in the Android bridge
+
+Classic BlackBerry and the Marmalade player share the ARM64 archive helper.
+The OSP-only player contributes a different native library. When Marmalade is
+absent the BlackBerry bridge selects only `arm64-v8a/libabyssbadarar.so`
+from `build/bada/jni`. The public platform target requires this file. A local
+COD-only probe can run without RAR if the helper is absent.
+
+With the helper staged, include BREW or stage `libarchive-COPYING`,
+`unarr-AUTHORS` and `unarr-COPYING` together under
+`build/brew/assets/licenses/brew` or `build/bada/assets/licenses/bada`.
+See [source selection and host checks](../../docs/checks/2026-12-30-blackberry-rar.md).

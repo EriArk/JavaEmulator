@@ -14,4 +14,5 @@ https://github.com/python-pillow/Pillow/tree/11.0.0
 
 RAR import uses the AbyssME archive helper in engines/bada/rar_index.c and
 the same libarchive and unarr builds as the BREW importer. Their license
-texts are included in assets/licenses/brew.
+texts are in assets/licenses/brew or in assets/licenses/bada when supplied
+by the Marmalade runtime.

@@ -32,16 +32,35 @@ def sticker = tasks.register('prepareBlackBerrySticker', Copy) {
 android.sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/sticker/res')
 tasks.named('preBuild').configure { dependsOn sticker, scripts }
 
-// The combined build already packages the same RAR decoder through Bada.
-if (rootProject.findProject(':bada-probe') == null) {
+// Only the Marmalade source set contributes the shared RAR helper. OSP has its own JNI root.
+def badaProvidesRar = rootProject.findProject(':bada-probe') != null &&
+        providers.gradleProperty('badaCore').getOrElse('marmalade') != 'osp'
+if (!badaProvidesRar) {
     def rarLibrary = rootProject.file('build/bada/jni/arm64-v8a/libabyssbadarar.so')
     if (providers.gradleProperty('platformRelease').orNull == 'true' && !rarLibrary.isFile()) {
         throw new GradleException('Stage the ARM64 BlackBerry RAR decoder from the platform input bundle')
     }
-    def decoder = tasks.register('prepareCodRarDecoder', Sync) {
-        from(rootProject.file('build/bada/jni')) { include '*/libabyssbadarar.so' }
-        into layout.buildDirectory.dir('generated/rar/jni')
+    // An optional COD-only probe can run without RAR. Do not reuse a stale Sync directory.
+    if (rarLibrary.isFile()) {
+        def decoder = tasks.register('prepareCodRarDecoder', Sync) {
+            from(rootProject.file('build/bada/jni')) { include 'arm64-v8a/libabyssbadarar.so' }
+            into layout.buildDirectory.dir('generated/rar/jni')
+        }
+        android.sourceSets.main.jniLibs.srcDir layout.buildDirectory.dir('generated/rar/jni')
+        tasks.named('preBuild').configure { dependsOn decoder }
+
+        if (rootProject.findProject(':brew-probe') == null) {
+            // Standalone COD and COD + OSP need their own copy of these three notices.
+            def names = ['libarchive-COPYING', 'unarr-AUTHORS', 'unarr-COPYING']
+            def notices = ['brew', 'bada'].collect { rootProject.file("build/$it/assets/licenses/$it") }
+                    .find { dir -> names.every { new File(dir, it).length() > 0 } }
+            if (!notices) throw new GradleException('Stage the BlackBerry RAR notices from BREW or bada')
+            def licenses = tasks.register('prepareCodRarNotices', Sync) {
+                from(notices) { include names }
+                into layout.buildDirectory.dir('generated/rar/assets/licenses/brew')
+            }
+            android.sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/rar/assets')
+            tasks.named('preBuild').configure { dependsOn licenses }
+        }
     }
-    android.sourceSets.main.jniLibs.srcDir layout.buildDirectory.dir('generated/rar/jni')
-    tasks.named('preBuild').configure { dependsOn decoder }
 }
