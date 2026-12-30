@@ -512,7 +512,9 @@ public final class ControllerMapperView extends LinearLayout {
     private String keyName(int key) {
         PlatformControls.Button button = platform == null ? null : platform.binding(key);
         if (button != null) return button.name;
-        if (key == ControllerInput.UNBOUND) return getContext().getString(R.string.mapper_unbound);
+        // A saved phone binding may still be valid elsewhere. Only change the label here.
+        if (key == ControllerInput.UNBOUND || (platform != null && platform.touchOnly()))
+            return getContext().getString(R.string.mapper_unbound);
         switch (key) {
             case Canvas.KEY_SOFT_LEFT: return getContext().getString(R.string.controls_soft_left);
             case Canvas.KEY_SOFT_RIGHT: return getContext().getString(R.string.controls_soft_right);
@@ -600,7 +602,9 @@ public final class ControllerMapperView extends LinearLayout {
         if (platform != null) {
             keypadTab.setText(getContext().getString(R.string.controls_keypad));
             navigationTab.setText(getContext().getString(R.string.edit_platform));
-            phoneTabs.setVisibility(VISIBLE);
+            // A single Touch target must not scroll like a full phone keypad.
+            if (platform.touchOnly()) phone.setMinimumHeight(0);
+            phoneTabs.setVisibility(platform.touchOnly() ? GONE : VISIBLE);
         }
         if (platform != null && navigationPage) {
             addPlatformRow(PlatformControls.DIRECTIONS);
@@ -640,6 +644,7 @@ public final class ControllerMapperView extends LinearLayout {
     private void addPlatformRow(PlatformControls.Button[] buttons) {
         java.util.ArrayList<PlatformControls.Button> targets = new java.util.ArrayList<>();
         for (PlatformControls.Button button : buttons) if (button != null && (buttons != PlatformControls.DIRECTIONS || platform.supportsDirection(button.code))) targets.add(button);
+        if (targets.isEmpty()) return;
         int[] codes = new int[targets.size()];
         String[] labels = new String[codes.length];
         for (int i = 0; i < codes.length; i++) {

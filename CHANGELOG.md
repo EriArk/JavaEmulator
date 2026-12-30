@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — WP7 game menu, controller input and cold restore (#77, #161, #190)
+
+WP7 uses the shared game menu and its palette. Fixed unmapped direction pairs and joystick moves, removed ineffective keypad targets from the WP7 mapper and preserved saved profiles. [XAP and controller workflows in Waydroid](docs/checks/2026-12-30-wp7-card.md).
+
 ## 2026-12-30 — MRE companion files and signed offsets (#58, #161)
 
 Fixed case matching for reads of MRE companion files and formatting of signed timing values. Existing writes keep their exact paths. [ABookPlayer host playback and cold restore](docs/checks/2026-12-30-mre-mobile.md).

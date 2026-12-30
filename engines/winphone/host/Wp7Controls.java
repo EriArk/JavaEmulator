@@ -2,8 +2,9 @@
 package io.github.eriark.abyssme.wp7;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.Application;
+import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.Handler;
@@ -21,6 +22,7 @@ import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.config.*;
 import ru.playsoftware.j2meloader.handheld.GuestTouchEvents;
 import ru.playsoftware.j2meloader.input.*;
+import ru.playsoftware.j2meloader.ui.AppPalette;
 
 import static javax.microedition.lcdui.Canvas.KEY_FIRE;
 
@@ -60,7 +62,7 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
     @Override public void onActivityDestroyed(Activity a) {
         if (active == a) active = null;
         if (current != null && current.a == a) {
-            current.pad.clear();
+            current.close();
             current = null;
             if (a.isFinishing()) android.os.Process.killProcess(android.os.Process.myPid());
         }
@@ -89,6 +91,8 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
         final SurfaceView surface;
         final GuestTouchEvents contacts = new GuestTouchEvents();
         private SparseIntArray mappings;
+        private final ImageButton menu;
+        private GameMenuDialog dialog;
 
         Session(Activity activity, String id) throws IOException {
             a = activity;
@@ -115,11 +119,11 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
             }
             fps = new FpsCounter(root, () -> Long.getLong("abyssme.wp7.frames", 0L));
             fps.active(profile.showFps);
-            ImageButton menu = new ImageButton(a);
-            menu.setContentDescription(a.getString(R.string.game_menu_title));
+            menu = new ImageButton(a);
+            menu.setId(R.id.game_menu_button);
             menu.setImageResource(R.drawable.ic_baseline_tune_24);
-            menu.setBackgroundResource(R.drawable.bg_quick_setting_button);
-            int size = Math.round(44 * a.getResources().getDisplayMetrics().density);
+            styleMenu();
+            int size = Math.round(48 * a.getResources().getDisplayMetrics().density);
             root.addView(menu, new FrameLayout.LayoutParams(size,size,Gravity.TOP | Gravity.END));
             menu.setOnClickListener(v -> settings());
             a.getWindow().setCallback(new WindowCallbackWrapper(a.getWindow().getCallback()) {
@@ -129,7 +133,8 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
                         if (e.getAction() == KeyEvent.ACTION_UP && !e.isCanceled()) settings();
                         return true;
                     }
-                    if (pad.hasTouchButton(key) || touchMapping(key) != 0) {
+                    // An otherwise unused pair of directions can have a diagonal binding.
+                    if (ControllerInput.direction(key) != 0 || pad.hasTouchButton(key) || touchMapping(key) != 0) {
                         boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
                         if (down || e.getAction() == KeyEvent.ACTION_UP)
                             pad.key(e.getDeviceId(), key, down, down && e.getRepeatCount() > 0);
@@ -138,8 +143,11 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
                     return super.dispatchKeyEvent(e);
                 }
                 @Override public boolean dispatchGenericMotionEvent(MotionEvent event) {
-                    if (event.isFromSource(InputDevice.SOURCE_JOYSTICK) && profile.controllerTouchZones != null) {
-                        ControllerMotion.update(pad,event);
+                    // Sticks and analog triggers can map to Touch without any zones.
+                    if (event.isFromSource(InputDevice.SOURCE_JOYSTICK)
+                            && event.getActionMasked() == MotionEvent.ACTION_MOVE) {
+                        ControllerMotion.update(pad, event);
+                        return true;
                     }
                     return super.dispatchGenericMotionEvent(event);
                 }
@@ -160,35 +168,64 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
             SharedProfiles.bindControls(saved, profile.platformControls);
             ProfilesManager.copyInto(saved, profile);
             refreshMappings();
+            styleMenu();
             fps.active(profile.showFps);
+        }
+        private void styleMenu() {
+            // Player uses a framework theme. Resolve the shortcut through the app palette.
+            AppPalette.apply(a);
+            Context palette = TouchAppearance.palette(a, profile);
+            menu.setContentDescription(a.getString(R.string.game_menu_title));
+            menu.setTooltipText(menu.getContentDescription());
+            menu.setAlpha(TouchAppearance.opacity(a, profile.gameShortcutOpacity) / 100f);
+            menu.setBackgroundTintList(null);
+            menu.setBackground(palette.getDrawable(R.drawable.bg_touch_shortcut));
+            menu.setImageTintList(ColorStateList.valueOf(AppPalette.color(palette, R.color.text_primary)));
         }
         void center(int action) {
             if (surface != null) contacts.send(surface, 32, action, surface.getWidth()/2f, surface.getHeight()/2f);
         }
         void save() {
-            if (!ProfilesManager.saveConfig(profile)) Toast.makeText(a, "Could not save controls", Toast.LENGTH_SHORT).show();
+            if (!ProfilesManager.saveConfig(profile))
+                Toast.makeText(a, R.string.game_controls_save_failed, Toast.LENGTH_SHORT).show();
         }
         void settings() {
+            if (dialog != null || a.isFinishing() || a.isDestroyed()) return;
             pad.clear();
-            String[] actions = {profile.showFps ? "Hide FPS" : "Show FPS", a.getString(R.string.controller_touch_zones),
-                    "Physical button mapping", "Return to library"};
-            new AlertDialog.Builder(a).setTitle(R.string.game_menu_title).setItems(actions, (d,i) -> {
-                if (i == 0) { profile.showFps = !profile.showFps; fps.active(profile.showFps); save(); }
-                else if (i == 1) editZones();
-                else if (i == 2) {
-                    GameMenuDialog editor = new GameMenuDialog(a, "Windows Phone 7");
-                    editor.editPhysicalMapping(profile, () -> {
+            GameMenuDialog popup = new GameMenuDialog(a, "Windows Phone 7");
+            dialog = popup;
+            popup.useEdgePanel();
+            popup.setOnDismissListener(d -> { if (dialog == popup) dialog = null; });
+            popup.show();
+            popup.page(popup.text(R.string.game_menu_title));
+            popup.toggle(popup.text(R.string.PREF_SHOW_FPS), profile.showFps, enabled -> {
+                profile.showFps = enabled;
+                fps.active(enabled);
+                save();
+                popup.dismiss();
+            });
+            popup.action(popup.text(R.string.controller_touch_zones), R.drawable.ic_baseline_tune_24,
+                    () -> editZones(popup));
+            popup.action(popup.text(R.string.game_controller_mapping), R.drawable.ic_action_keyboard,
+                    () -> popup.editPhysicalMapping(profile, () -> {
                         refreshMappings();
                         save();
-                    });
-                } else a.finish();
-            }).show();
+                    }));
+            popup.action(popup.text(R.string.system_back_library), android.R.drawable.ic_menu_close_clear_cancel, a::finish);
         }
-        void editZones() {
-            if (surface == null || surface.getWidth() == 0 || surface.getHeight() == 0) return;
+        void editZones(GameMenuDialog popup) {
+            if (surface == null || surface.getWidth() == 0 || surface.getHeight() == 0
+                    || !surface.getHolder().getSurface().isValid()) return;
             Bitmap image = Bitmap.createBitmap(surface.getWidth(), surface.getHeight(), Bitmap.Config.ARGB_8888);
-            PixelCopy.request(surface, image, result -> TouchZoneEditor.show(a, profile,
-                    result == PixelCopy.SUCCESS ? image : null, this::save), new Handler(Looper.getMainLooper()));
+            PixelCopy.request(surface, image, result -> {
+                if (dialog != popup || !popup.isShowing() || a.isFinishing() || a.isDestroyed()) return;
+                popup.editZones(profile, result == PixelCopy.SUCCESS ? image : null, this::save);
+            }, new Handler(Looper.getMainLooper()));
+        }
+        void close() {
+            pad.clear();
+            fps.active(false);
+            if (dialog != null) dialog.dismiss();
         }
     }
 }

@@ -353,7 +353,10 @@ public final class PlatformControls {
         for (Button[] row : rows) for (Button button : row) if (button != null) result.add(button);
         return result;
     }
-    boolean supportsDirection(int code) { if (this == TAMA || this == TIGER) return false;
+    /** This player accepts only a center tap and controller touch zones. */
+    boolean touchOnly() { return this == WP7; }
+
+    boolean supportsDirection(int code) { if (touchOnly() || this == TAMA || this == TIGER) return false;
         if (this == BALL || this == MICROVISION || this == SUPER_BLOCKBUSTER) return code == KEY_LEFT || code == KEY_RIGHT;
         return this != PALM_CLASSIC || code == KEY_UP || code == KEY_DOWN; }
     public static boolean extraCode(int code) {

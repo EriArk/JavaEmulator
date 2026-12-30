@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## WP7 game menu, controller input and cold restore (#77, #161, #190) (2026-12-30)
+
+PongTwo reached a match through the XAP installer. Signal Dock completed six catches, then restored progress, zones and Show FPS. The WP7 editor offers the supported Touch action. D-pad diagonals and stick input work without controller zones. [Isolated Android 13 runs and screenshots](checks/2026-12-30-wp7-card.md) and [11 JVM checks](checks/2026-12-30-wp7-window.md). No ARM64 device or release result.
+
 ## MRE companion files and signed offsets (#58, #161) (2026-12-30)
 
 ABookPlayer 1.3 now reads `Pilot.LRC` when it asks for `Pilot.lrc`. The adjustment shows the correct sign and tenths. Six host frames below the clock and 8,820 stereo sample frames matched the control, including from a version 1 save. [Local evidence and scope](checks/2026-12-30-mre-mobile.md). Android and physical audio remain open.
