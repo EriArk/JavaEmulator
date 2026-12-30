@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Sample scaled Windows Phone sprites at pixel centers
+
+Fixed shifted texels and edges when scaling, mirroring and clipping XNA sprites. The Linux PongTwo comparison went from 150 differing pixels per frame to zero in two sampled frames. [Reference and limits](docs/checks/2026-12-30-wp7-rendering.md)
+
 ## 2026-12-30 — Recover interrupted board saves before play
 
 Fixed missing board saves after interrupted writes and stopped acknowledging failed flash changes. Existing paths and sector numbers are preserved. [Linux tests and limitations](docs/checks/2026-12-30-board-storage.md)

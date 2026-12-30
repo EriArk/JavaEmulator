@@ -115,6 +115,22 @@ public final class RuntimeProbe {
                 new Touches.Point(1, 0), 2, 1, 0);
         s.end();
         check(s.pixels[0] == BLUE && s.pixels[1] == GREEN && s.pixels[18] == GREEN, "clip, scale and flip");
+        s.clear(0);
+        s.begin(0);
+        s.draw(texture, new Screen.Rect(0, 0, 2, 1), -1);
+        s.draw(texture, new Touches.Point(-.75f, 1.75f), -1);
+        s.draw(texture, new Touches.Point(.5f, 4), null, -1, 0,
+                new Touches.Point(.75f, 0), 1.5f, 1, 0);
+        s.draw(texture, new Screen.Rect(2 - Integer.MAX_VALUE, 6, Integer.MAX_VALUE, 1), -1);
+        s.end();
+        check(s.pixels[0] == RED && s.pixels[1] == BLUE, "three texels down to two pixel centers");
+        check(s.pixels[16] == 0xff000000 && s.pixels[32] == GREEN && s.pixels[33] == BLUE &&
+                s.pixels[34] == 0xff000000, "fractional position clipped at left");
+        check(s.pixels[64] == BLUE && s.pixels[65] == GREEN && s.pixels[66] == RED &&
+                s.pixels[67] == RED && s.pixels[68] == 0xff000000 && s.pixels[80] == 0xff000000,
+                "fractional origin, flip and exclusive bottom edge");
+        check(s.pixels[96] == BLUE && s.pixels[97] == BLUE && s.pixels[98] == 0xff000000,
+                "large clipped destination");
         reject("sort mode", () -> s.begin(2));
         s.begin(0);
         reject("sprite source", () -> s.draw(texture, ZERO, new Screen.Rect(2, 0, 2, 1), -1, 0, ZERO, 1, 0, 0));

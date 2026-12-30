@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Sample scaled Windows Phone sprites at pixel centers (2026-12-30)
+
+The independent WP7 player keeps fractional positions and scale during XNA drawing. Two PongTwo frames now match the nearest-neighbour reference with generated textures. RuntimeProbe, StepChange and both Meter runs also passed on the Linux JVM. No device or release validation. [Checks](checks/2026-12-30-wp7-rendering.md)
+
 ## Recover interrupted board saves before play (2026-12-30)
 
 The local Thumby, Thumby Color and ESPboy players preserve a committed 4 KiB flash sector when a legacy backup is its only surviving copy. The Linux callback probe passed 30 checks. Two short writes retained the previous ESPboy sectors. Android storage and an in-place upgrade are pending. [Results](checks/2026-12-30-board-storage.md)

@@ -14,7 +14,7 @@ import ru.playsoftware.j2meloader.input.ControllerInput;
 /** Read the prepared, local-only game's pixels and effect buffers through the real player scheduler. */
 public final class PongProbe implements PlayerSession.Output {
     private static final long STEP = 28877700;
-    private static final int RED = 0xffff5060, ORANGE = 0xffffac44, ACTIVE = 0xff64fedd;
+    private static final int RED = 0xffff5060, ORANGE = 0xffffac44, ACTIVE = 0xff64fedd, IDLE = 0xff63839d;
     private final List<Integer> lengths = new ArrayList<>();
     private final Path root;
     private final long initial = Long.getLong("abyssme.wp7.frames", 0);
@@ -85,6 +85,27 @@ public final class PongProbe implements PlayerSession.Output {
         pixel(x, y + 100, 0xff000000);
     }
 
+    private void arrow(int x, int y, boolean down, int color) {
+        // The generated 36 x 24 triangles in compat.py at PongTwo's 9/10 scale.
+        // Map pixel centers with integer arithmetic, including a transparent margin.
+        for (int dy = -1; dy <= 22; dy++) {
+            int row = Math.floorDiv(10 * dy + 5, 9);
+            int i = down ? 19 - row : row - 4;
+            for (int dx = -1; dx <= 34; dx++) {
+                int column = Math.floorDiv(10 * dx + 5, 9);
+                boolean covered = i >= 0 && i < 16 && column >= 17 - i && column <= 18 + i;
+                pixel(x + dx, y + dy, covered ? color : 0xff000000);
+            }
+        }
+    }
+
+    private void arrows(boolean pressed) {
+        arrow(45, 50, false, IDLE);
+        arrow(45, 420, true, pressed ? ACTIVE : IDLE);
+        arrow(750, 45, false, pressed ? ACTIVE : IDLE);
+        arrow(750, 420, true, IDLE);
+    }
+
     private void capture(String name) throws IOException {
         BufferedImage image = new BufferedImage(800, 480, BufferedImage.TYPE_INT_RGB);
         image.setRGB(0, 0, 800, 480, screen.pixels, 0, 800);
@@ -125,8 +146,11 @@ public final class PongProbe implements PlayerSession.Output {
             paddle(650, 240 - 5 * move, ORANGE);
             pixel(401 - 4 * move, 261 + 4 * move, -1);
         }
-        pixel(original ? 61 : 62, 434, ACTIVE);
-        pixel(original ? 766 : 767, 56, ACTIVE);
+        if (original) arrows(true);
+        else {
+            pixel(62, 434, ACTIVE);
+            pixel(767, 56, ACTIVE);
+        }
         capture("controls" + suffix);
         controller.clear();
         session.game.touches.cancel(4);
@@ -136,6 +160,7 @@ public final class PongProbe implements PlayerSession.Output {
         check(lengths.size() == 1 && live == 1, "no early collision");
         advance(1);
         pixel(137, 381, -1);
+        if (original) arrows(false);
         check(lengths.size() == 2 && lengths.get(1) == 1600 && live == 2, "overlapping hit");
         capture("collision" + suffix);
         advance(1);

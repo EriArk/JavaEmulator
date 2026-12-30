@@ -27,14 +27,19 @@ final class Screen {
 
     private static final class Sprite {
         final Xap.Texture texture;
-        final Rect source, destination;
+        final Rect source;
+        final double x, y, width, height;
         final int tint, effects;
         final float depth;
 
-        Sprite(Xap.Texture texture, Rect source, Rect destination, int tint, int effects, float depth) {
+        Sprite(Xap.Texture texture, Rect source, double x, double y, double width, double height,
+               int tint, int effects, float depth) {
             this.texture = texture;
             this.source = source;
-            this.destination = destination;
+            this.x = x;
+            this.y = y;
+            this.width = width;
+            this.height = height;
             this.tint = tint;
             this.effects = effects;
             this.depth = depth;
@@ -43,6 +48,7 @@ final class Screen {
 
     int width = 800, height = 480;
     int[] pixels;
+    private int[] columns;
     private int budget, sprites, order = -1;
     private final List<Sprite> pending = new ArrayList<>();
 
@@ -50,6 +56,7 @@ final class Screen {
         require(width > 0 && height > 0 && width <= 1600 && height <= 1600 && width * height <= 1048576,
                 "Unsupported XNA back buffer size");
         pixels = new int[width * height];
+        columns = new int[width];
         Arrays.fill(pixels, 0xff000000);
     }
 
@@ -104,14 +111,14 @@ final class Screen {
     }
 
     void draw(Xap.Texture texture, Object destination, int tint) {
-        Rect rect;
+        Rect source = new Rect(0, 0, texture.width, texture.height);
         if (destination instanceof Touches.Point) {
             Touches.Point p = (Touches.Point) destination;
-            rect = new Rect((int) p.x, (int) p.y, texture.width, texture.height);
+            require(Float.isFinite(p.x) && Float.isFinite(p.y), "Unsupported sprite transform");
+            submit(texture, source, p.x, p.y, texture.width, texture.height, tint, 0, 0);
         } else {
-            rect = (Rect) destination;
+            submit(texture, source, (Rect) destination, tint, 0, 0);
         }
-        submit(texture, new Rect(0, 0, texture.width, texture.height), rect, tint, 0, 0);
     }
 
     void draw(Xap.Texture texture, Touches.Point position, Rect source, int tint, float rotation,
@@ -120,40 +127,57 @@ final class Screen {
         require(rotation == 0 && scale >= 0 && scale <= 1024 && (effects & ~3) == 0 &&
                 depth >= 0 && depth <= 1 && Float.isFinite(position.x - origin.x * scale) &&
                 Float.isFinite(position.y - origin.y * scale), "Unsupported sprite transform");
-        Rect rect = new Rect((int) (position.x - origin.x * scale), (int) (position.y - origin.y * scale),
-                Math.round(source.width * scale), Math.round(source.height * scale));
-        submit(texture, source, rect, tint, effects, depth);
+        double factor = scale;
+        submit(texture, source, position.x - origin.x * factor, position.y - origin.y * factor,
+                source.width * factor, source.height * factor, tint, effects, depth);
     }
 
     void requireBatch() { require(order >= 0, "Draw outside SpriteBatch"); }
 
     void submit(Xap.Texture texture, Rect source, Rect rect, int tint, int effects, float depth) {
+        submit(texture, source, rect.x, rect.y, rect.width, rect.height, tint, effects, depth);
+    }
+
+    private void submit(Xap.Texture texture, Rect source, double x, double y, double w, double h,
+                        int tint, int effects, float depth) {
         requireBatch();
         require(source.inside(texture), "Invalid sprite source");
         require(--sprites >= 0, "XNA sprite limit reached");
-        if (rect.width <= 0 || rect.height <= 0) return;
-        Sprite sprite = new Sprite(texture, source, rect, tint, effects, depth);
+        if (w <= 0 || h <= 0) return;
+        Sprite sprite = new Sprite(texture, source, x, y, w, h, tint, effects, depth);
         if (order == 1) render(sprite);
         else pending.add(sprite);
     }
 
+    // Cover pixel centers in [start, end). Clipping must leave the texture mapping intact.
+    private static int firstPixel(double edge) {
+        return (int) Math.ceil(edge - 0.5);
+    }
+
+    private static int texel(int pixel, double start, double extent, int size) {
+        return Math.min(size - 1, (int) ((pixel + 0.5 - start) * size / extent));
+    }
+
     private void render(Sprite sprite) {
-        Rect rect = sprite.destination, source = sprite.source;
+        Rect source = sprite.source;
         Xap.Texture texture = sprite.texture;
         int tint = sprite.tint;
-        int left = Math.max(0, rect.x), top = Math.max(0, rect.y);
-        int right = (int) Math.min(width, (long) rect.x + rect.width);
-        int bottom = (int) Math.min(height, (long) rect.y + rect.height);
+        int left = Math.max(0, firstPixel(sprite.x)), top = Math.max(0, firstPixel(sprite.y));
+        int right = Math.min(width, firstPixel(sprite.x + sprite.width));
+        int bottom = Math.min(height, firstPixel(sprite.y + sprite.height));
         if (left >= right || top >= bottom) return;
         charge((right - left) * (bottom - top));
+        // All rows use the same source columns for the supported axis-aligned draws.
+        for (int x = left; x < right; x++) {
+            int sx = texel(x, sprite.x, sprite.width, source.width);
+            columns[x] = (sprite.effects & 1) != 0 ? source.width - sx - 1 : sx;
+        }
         for (int y = top; y < bottom; y++) {
-            int sy = (int) (((long) y - rect.y) * source.height / rect.height);
+            int sy = texel(y, sprite.y, sprite.height, source.height);
             if ((sprite.effects & 2) != 0) sy = source.height - sy - 1;
             int row = (source.y + sy) * texture.width + source.x;
             for (int x = left; x < right; x++) {
-                int sx = (int) (((long) x - rect.x) * source.width / rect.width);
-                if ((sprite.effects & 1) != 0) sx = source.width - sx - 1;
-                int src = texture.pixels[row + sx];
+                int src = texture.pixels[row + columns[x]];
                 int index = y * width + x;
                 if (tint == -1 && src >>> 24 == 255) {
                     pixels[index] = src;
