@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Background MRE startup and session handoff
+
+MRE now serializes startup, checkpoints and shutdown on a worker.
+A replaced activity discards late results. [JVM lifecycle checks](docs/checks/2026-12-30-mre-startup.md)
+passed with simulated native calls. No interface or save format change.
+
 ## 2026-12-30 — ExEn in-game exit prompt and restore
 
 Recorded [an ExEn guest exit prompt and cold restore](docs/checks/2026-12-30-exen-session.md).

@@ -16,6 +16,14 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Background MRE startup and session handoff (2026-12-30)
+
+Local #58 and #161. Opening an MRE game and its drives no longer blocks
+the Android UI thread during guest startup. [Two JVM checks](checks/2026-12-30-mre-startup.md)
+covered cancellation, replacement, save, failure and late callbacks with
+stand-in native calls. A pending native open can finish before the next
+game starts. Android timing and native device acceptance remain open.
+
 ## ExEn in-game exit prompt and restore (2026-12-30)
 
 Local #60 and #161. [Crazy Cobra V2 on Linux](checks/2026-12-30-exen-session.md)
