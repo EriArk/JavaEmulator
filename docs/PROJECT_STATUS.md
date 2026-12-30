@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## ARM64 RC 12 reached the server build (2026-12-30)
+
+The [corrected checkout](checks/2026-12-30-rc12-builder.md) at `3eb4c37c` restored the Tiger LCD Museum attribution while keeping the player vector. All 102 offline Museum files matched RC 11. The generated release configuration kept all 59 ARM64 shelf identities. The builder accepted the approved SSH connection, the public stage and three negative guards. No approved release or upgrade test at this point.
+
 ## RC 12 source candidate, local only (2026-12-30)
 
 The [candidate record](checks/2026-12-30-rc12.md) pins `bfd2519e` (355). Static checks matched all 59 RC 11 ARM64 shelf IDs and names. The [draft notes](releases/v1.0.0-rc.12.md) cover touch defaults, game folders and board diagnostics. The builder rejected non-interactive SSH and no password was available through a protected client. No RC 12 APK, signed upgrade or publication. The [RC 11 release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.11) was still available on 30 December.

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — ARM64 RC 12 reached the server build
+
+**Unreleased.** Fixed the missing Tiger LCD credit that blocked Museum generation. The [isolated ARM64 run](docs/checks/2026-12-30-rc12-builder.md) verified the release configuration and passed Java compilation. Kept the same version code 355 and the same public platform selection.
+
 ## 2026-12-30 — RC 12 source candidate, local only
 
 **Local source only.** Prepared [1.0.0 RC 12](docs/releases/v1.0.0-rc.12.md) with the existing Android package ID and version code 355. Preserved the RC 11 public platform selection, verified the incremental source backup and checked the two staging archive hashes. [Release checks and pending steps](docs/checks/2026-12-30-rc12.md) distinguish the component tests from a signed in-place update. No new APK or tag.
