@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — iPhone notices in About → Licenses (#161)
+
+Added the optional SDL, OpenAL Soft, Khronos and gl-rs notices to the existing Licenses dialog when present. A [private Android check](docs/checks/2026-12-30-iphone-dialog.md) verified the exact text, the unchanged base when optional assets are missing, and controller navigation. Release and device checks remain open.
+
 ## 2026-12-30 — AntiAir scoring during a GameKing effect (#94, #161)
 
 Added an [AntiAir replay and control](docs/checks/2026-12-30-gameking-effect.md) covering a second fire command while the previous effect is busy. The test records requests and scores. PCM is still silent with the local launcher. No firmware or game was added.

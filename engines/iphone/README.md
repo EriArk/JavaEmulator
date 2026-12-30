@@ -139,7 +139,10 @@ under `supplements/iphone-16k/tools/iphone-probe/` alongside the existing
 recipe. The assembler verifies both ZIPs against the recorded paths and hashes.
 Omitting `--iphone-credits` preserves the original candidate inventory.
 The [five-credit fixture check](../../docs/checks/2026-12-30-iphone-five.md)
-covers archive contents. In-app visibility and distribution review remain separate.
+covers archive contents. In **About → Licenses**, scroll past the app icon credit
+to see the additional texts when packaged. A [private Android check](../../docs/checks/2026-12-30-iphone-dialog.md)
+used the real dialogs and these five files. Verify the final assembled APK
+and its corresponding sources separately before distribution.
 
 ### Source and compatibility checks
 

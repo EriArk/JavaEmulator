@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPhone notices in About → Licenses (#161) (2026-12-30)
+
+The app can display the five optional component texts after the standard credits. [Four Android 13 dialog checks](checks/2026-12-30-iphone-dialog.md) covered touch, controller input, three shapes and Classic. All five original texts appeared once per launch. The isolated x86-64 host had no iPhone engine. No public packaging change.
+
 ## AntiAir scoring during a GameKing effect (#94, #161) (2026-12-30)
 
 The [GM-218 homebrew check](checks/2026-12-30-gameking-effect.md) restored mid-effect and scored 200 with Right and A. The same path with Right alone kept 100. All 49 restored frames and states matched uninterrupted play. This Linux check used a timed substitute for firmware services. Real game audio remains unverified.
