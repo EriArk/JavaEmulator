@@ -38,7 +38,8 @@ standalone checks do not supply these public components.
 The public helper, Tamagotchi library and five notices matched the APK.
 The local previous platform input ZIP had 2,484 files. Its filtered view
 removed just two matching ExEn entries. This is a read-only comparison.
-The new 59-platform board inputs still require a separate restore check.
+The [subsequent fresh restore](2026-12-30-joint-stage.md) checked the
+new public pair and the joint stage with all three real input digests.
 
 The existing isolated package exclusions also flagged Palm, Symbian and
 the Tiger LCD exhibit in RC 11. The Palm player combines five supplied

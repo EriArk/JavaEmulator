@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import shlex
 import subprocess
-from zipfile import is_zipfile
+from zipfile import BadZipFile, ZipFile, is_zipfile
 
 from joint_apk import APP_ID, validate as validate_android
 
@@ -106,6 +106,51 @@ def fetch(host, run, name, dest):
                run, name, stdin=subprocess.DEVNULL, stdout=data, check=True)
 
 
+def native_contract():
+    from portable_kit import cores
+    from importlib import import_module
+    recipe = import_module('portable-distribution.ndk')
+    direct = set(cores.selections()) - cores.JAVA_ONLY - recipe.OTHER_LINKS
+    libraries = {cores.library(core) for core in direct}
+    pins = cores.geos_inputs.manifest()
+    grants = {n: pins[f'llvm/{n}/LICENSE.TXT'] for n in set(recipe.RUNTIMES.values())}
+    require(len(libraries) == 14 and len(grants) == 4, 'Review the joint link inventory')
+    return libraries, grants, recipe
+
+
+def verify_native_receipt(ndk):
+    libraries, grants, recipe = native_contract()
+    require(ndk['separate'] == sorted(recipe.OTHER_LINKS) and
+            ndk['notice'] == 'assets/licenses/nokiageos-portable.txt' and ndk['grants'] == grants,
+            'Unexpected native component selection or LLVM grants')
+    require(set(ndk['tools']) == {'clang', 'ld.lld', 'llvm-strip'} and
+            all(re.fullmatch('[0-9a-f]{64}', v) for v in ndk['tools'].values()),
+            'Incomplete native toolchain receipt')
+    require(set(ndk['products']) == libraries, 'Unexpected direct link products')
+    for name, record in ndk['products'].items():
+        require(record['driver'] in recipe.DRIVERS and record['objects'] and record['ndkInputs']
+                and re.fullmatch('[0-9a-f]{64}', record['sha256']), f'Incomplete link report for {name}')
+
+
+def verify_download(path, info, evidence):
+    require(path.stat().st_size == info['size'] and digest(path) == info['sha256'],
+            'Downloaded APK does not match the build report')
+    raw = (evidence / 'NDK-LINKS.json').read_bytes()
+    require(sha256(raw).hexdigest() == info['ndkLinksSha256'], 'Changed native receipt during transfer')
+    report = json.loads(raw)
+    with ZipFile(path) as apk:
+        names = apk.namelist()
+        require(names.count(report['notice']) == 1, 'Missing or duplicate native runtime notices')
+        for name, record in report['products'].items():
+            entry = 'lib/arm64-v8a/' + name
+            require(names.count(entry) == 1, f'Missing or duplicate native library {name}')
+            value = sha256()
+            with apk.open(entry) as stream:
+                for block in iter(lambda: stream.read(1 << 20), b''):
+                    value.update(block)
+            require(value.hexdigest() == record['sha256'], f'Downloaded library differs from link report: {name}')
+
+
 def verify_receipts(evidence, base, revision, pins):
     checkout = (evidence / 'JOINT-CHECKOUT.txt').read_text().split()
     require(checkout == [base, revision, pins[-1]], 'Unexpected builder checkout')
@@ -123,6 +168,7 @@ def verify_receipts(evidence, base, revision, pins):
     require(digest(links) == info['ndkLinksSha256'] and ndk['portableKitSha256'] == pins[2] and
             ndk['apkSha256'] == info['sha256'] and ndk['ndk'] == '28.2.13676358',
             'Unexpected NDK link receipt')
+    verify_native_receipt(ndk)
     require(re.fullmatch(r'[A-Za-z0-9_.-]+\.apk', info['apk']) and re.fullmatch('[0-9a-f]{64}', info['sha256']),
             'Invalid APK descriptor')
     require((evidence / 'SHA256SUMS.txt').read_text().splitlines() == [info['sha256'] + '  ' + info['apk']],
@@ -157,8 +203,7 @@ def build(args, repo, evidence, artifacts):
     info = verify_receipts(evidence, base, revision, pins)
     candidate = Path.cwd() / 'candidate.apk'
     fetch(args.host, run, info['apk'], candidate)
-    require(candidate.stat().st_size == info['size'] and digest(candidate) == info['sha256'],
-            'Downloaded APK does not match the build report')
+    verify_download(candidate, info, evidence)
     candidate.rename(artifacts / info['apk'])
     print('Verified remote debug APK', info['apk'], info['sha256'])
 
@@ -176,7 +221,7 @@ def main():
         parser.error('Invoke through tools/remote-build/test-build.py')
     try:
         build(args, *(Path(os.environ[key]) for key in ('ABYSSME_REPO', 'ABYSSME_EVIDENCE', 'ABYSSME_ARTIFACTS')))
-    except (OSError, ValueError, KeyError, IndexError, subprocess.CalledProcessError) as exc:
+    except (OSError, BadZipFile, ValueError, TypeError, KeyError, IndexError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
 
 

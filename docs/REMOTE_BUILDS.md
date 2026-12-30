@@ -333,7 +333,10 @@ Android verification and NDK report. Android Build Tools must confirm
 the debug package name and flag, version, SDK levels and ARM64 ABI from
 the APK, verify its signature and check regular ZIP alignment. The recorded
 certificate digest identifies this debug build only. The ZIP check cannot
-certify 16 KiB ELF alignment. An unsuccessful run has no promoted APK.
+certify 16 KiB ELF alignment. The Linux client also checks the exact
+set of direct links and compares their downloaded bytes with the NDK
+report before promoting the APK. See the [input and client checks](checks/2026-12-30-joint-stage.md).
+An unsuccessful run has no promoted APK.
 
 ## Isolated Siemens debug build
 

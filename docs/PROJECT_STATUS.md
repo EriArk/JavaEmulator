@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Verify the joint ARM64 inputs and downloaded libraries (2026-12-30)
+
+The [clean joint stage](checks/2026-12-30-joint-stage.md) matched 4,118 files. The recorded RC 11 APK still lacks the ESPboy and Color core scripts and WebAssembly. All 119 staged board assets matched a local layout ZIP. SDL2 remains at 4 KiB alignment. The revised download check compares 14 libraries with the link report. No new APK, server run or device result.
+
 ## Keep diagnostic evidence for rejected NDK links (2026-12-30)
 
 For #161 the portable link helper prints a bounded failure record before discarding temporary LLD statistics. It retains the first identifiable filename and counts, without printing full paths. Unknown link inputs still fail. [Nine selected host tests](checks/2026-12-30-ndk-diagnostics.md) passed. No NDK or APK run.

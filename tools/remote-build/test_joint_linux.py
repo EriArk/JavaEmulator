@@ -2,6 +2,7 @@
 """No SSH, Android or credentials. Use a local Git prerequisite and a local shell transfer."""
 from hashlib import sha256
 import json
+from zipfile import ZipFile
 import os
 from pathlib import Path
 import subprocess
@@ -17,6 +18,16 @@ from test_joint_apk import BADGING, CERTS
 def local_shell(host, script, *args, **options):
     assert host == 'fixture'
     return subprocess.run(['bash', '-ec', script, 'test', *args], **options)
+
+
+def link_receipt(apk, kit):
+    names, grants, _ = client.native_contract()
+    products = {name: dict(sha256=sha256(name.encode()).hexdigest(), driver='aarch64-linux-android29-clang',
+                           objects=['main.o'], ndkInputs={'crtbegin_so.o': 'a' * 64}) for name in names}
+    return dict(ndk='28.2.13676358', apkSha256=apk, portableKitSha256=kit, products=products,
+                tools=dict.fromkeys(('clang', 'ld.lld', 'llvm-strip'), 'a' * 64),
+                grants=grants, notice='assets/licenses/nokiageos-portable.txt',
+                separate=['bada', 'gizmondo', 'pocketpc'])
 
 
 class Transport(unittest.TestCase):
@@ -107,6 +118,38 @@ class Transport(unittest.TestCase):
                 client.stage('fixture', revision, 'app.bundle', source, client.digest(source))
             self.assertFalse((self.work / 'sources').exists())
 
+    def test_native_report_must_cover_current_selection(self):
+        report = link_receipt('a' * 64, 'b' * 64)
+        self.assertEqual(len(report['products']), 14)
+        self.assertIn('libabyssexen_portable.so', report['products'])
+        for field in ('products', 'tools', 'grants', 'separate', 'notice'):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                client.verify_native_receipt({**report, field: {}})
+        first = next(iter(report['products'].values()))
+        for field in ('driver', 'sha256', 'objects', 'ndkInputs'):
+            with patch.dict(first, {field: ''}), self.subTest(field=field), self.assertRaises(ValueError):
+                client.verify_native_receipt(report)
+
+    def test_downloaded_archive_cross_checks_linked_libraries(self):
+        report = link_receipt('a' * 64, 'b' * 64)
+        receipt = self.work / 'NDK-LINKS.json'
+        archive = self.work / 'layout.zip'
+        with ZipFile(archive, 'x') as package:
+            package.writestr(report['notice'], b'fixture')
+            for name in report['products']:
+                package.writestr('lib/arm64-v8a/' + name, name.encode())
+        report['apkSha256'] = client.digest(archive)
+        receipt.write_text(json.dumps(report))
+        info = dict(size=archive.stat().st_size, sha256=report['apkSha256'], ndkLinksSha256=client.digest(receipt))
+        client.verify_download(archive, info, self.work)
+        report['products']['libdidj_run.so']['sha256'] = '0' * 64
+        receipt.write_text(json.dumps(report))
+        with self.assertRaisesRegex(ValueError, 'Changed native receipt'):
+            client.verify_download(archive, info, self.work)
+        info['ndkLinksSha256'] = client.digest(receipt)
+        with self.assertRaisesRegex(ValueError, 'libdidj_run.so'):
+            client.verify_download(archive, info, self.work)
+
     def test_receipt_pins_and_boundaries(self):
         base, tip = 'a' * 40, 'b' * 40
         pins = [c * 64 for c in '1234']
@@ -114,7 +157,7 @@ class Transport(unittest.TestCase):
         links = self.work / 'NDK-LINKS.json'
         apk = 'AbyssME-debug.apk'
         value = sha256(b'test output').hexdigest()
-        links.write_text(json.dumps(dict(ndk='28.2.13676358', apkSha256=value, portableKitSha256=pins[2])))
+        links.write_text(json.dumps(link_receipt(value, pins[2])))
         (self.work / 'SHA256SUMS.txt').write_text(f'{value}  {apk}\n')
         info = dict(revision=tip, mode='debug', target='joint', production_signed=False, device_tested=False,
                     applicationId=client.APP_ID, platformInputsSha256=pins[0], platformSourcesSha256=pins[1],
