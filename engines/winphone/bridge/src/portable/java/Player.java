@@ -152,10 +152,14 @@ public final class Player extends Activity implements PlayerSession.Output, Surf
         }
     };
 
+    @Override public boolean isPlaying() { return playing; }
+
     @Override public boolean present(Screen screen) {
         if (!playing) return false;
         if (bitmap == null) bitmap = Bitmap.createBitmap(screen.width, screen.height, Bitmap.Config.ARGB_8888);
         bitmap.setPixels(screen.pixels, 0, screen.width, 0, 0, screen.width, screen.height);
+        // A pause can arrive during the copy. Once locked, the canvas must be posted.
+        if (!playing) return false;
         SurfaceHolder holder = display.getHolder();
         Canvas canvas = holder.lockCanvas();
         if (canvas == null) return false;
@@ -177,7 +181,7 @@ public final class Player extends Activity implements PlayerSession.Output, Surf
                             .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
                     .setBufferSizeInBytes(effect.samples.length * 2)
                     .setTransferMode(AudioTrack.MODE_STATIC).build();
-            if (sound.write(effect.samples, 0, effect.samples.length) == effect.samples.length) {
+            if (sound.write(effect.samples, 0, effect.samples.length) == effect.samples.length && playing) {
                 sound.play();
                 return new Track(sound, effect.samples.length / effect.channels);
             }

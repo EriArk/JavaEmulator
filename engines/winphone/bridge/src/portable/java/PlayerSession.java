@@ -8,6 +8,7 @@ import java.io.IOException;
 /** Timing and output for a single portable game. All times here are monotonic nanoseconds. */
 final class PlayerSession implements Xna.Host, Closeable {
     interface Output {
+        default boolean isPlaying() { return true; }
         boolean present(Screen screen);
         Voice start(Xap.Sound effect);
     }
@@ -46,7 +47,9 @@ final class PlayerSession implements Xna.Host, Closeable {
         long period = interval * 100L;
         int steps = 1 + (int) Math.min(MAX_STEPS - 1, late / period);
         next = now - late % period + period;
-        for (int i = 1; i <= steps; i++) {
+        // The UI can request a pause while waiting for this lock. Finish the
+        // current Update and Draw together, then skip any remaining steps.
+        for (int i = 1; i <= steps && output.isPlaying(); i++) {
             lastStep = i == steps;
             game.frame();
             if (game.exited) break;

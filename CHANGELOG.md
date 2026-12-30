@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Stop Windows Phone catch-up steps on pause
+
+**Local source** — Avoided extra simulation steps, a second sound and an extra frame on pause in the portable WP7 player. [The timing tests](docs/checks/2026-12-30-wp7-lifecycle.md) used generated Meter code and controlled Android stand-ins on the host.
+
 ## 2026-12-30 — Preserve Thumb function pointers on Pocket PC and Gizmondo
 
 **Local source** — Fixed a Thumb table load that could stop portable Pocket PC and Gizmondo execution. The [regression](docs/checks/2026-12-30-wince-runtime.md) now returns through the loaded function pointer on both host profiles.
