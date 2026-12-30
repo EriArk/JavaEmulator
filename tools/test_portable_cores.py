@@ -55,8 +55,60 @@ def dex(names, references=()):
     return bytes(data)
 
 
+def osp_dex(*, finger='finger', args='IIII', result='V', flags=0x108, code=0, owner=0,
+            reference_only=False, virtual=False):
+    """One bridge declaration. The test table has no executable method bodies."""
+    names = ['Lio/github/eriark/abyssme/bada/OspCore;', 'I', 'V', 'Z', '[I', 'Ljava/lang/String;']
+    methods = [(finger, args, result), ('frame', ['[I'], 'Z'), ('inspect', [names[5]], 'Z'),
+               ('key', 'IZ', 'V'), ('start', [names[5]] * 3, 'Z'), ('stop', [], 'V')]
+    strings = names + [method for method, _, _ in methods]
+    data = bytearray(112)
+    data[:8] = b'dex\n039\0'
+
+    def table(offset, count, stride):
+        start = len(data)
+        struct.pack_into('<II', data, offset, count, start)
+        data.extend(bytes(count * stride))
+        return start
+
+    s = table(56, len(strings), 4)
+    t = table(64, len(names), 4)
+    p = table(72, len(methods), 12)
+    m = table(88, len(methods), 8)
+    c = table(96, 1, 32)
+    for i, (_, params, result) in enumerate(methods):
+        struct.pack_into('<III', data, p + 12*i, 0, names.index(result), len(data) if params else 0)
+        if params:
+            data.extend(struct.pack('<I', len(params)))
+            for arg in params:
+                data.extend(struct.pack('<H', names.index(arg)))
+            data.extend(bytes(-len(data) % 4))
+        struct.pack_into('<HHI', data, m + i*8, 0 if i else owner, i, len(names) + i)
+    for i, name in enumerate(strings):
+        struct.pack_into('<I', data, s + 4*i, len(data))
+        data.extend(bytes([len(name)]) + name.encode() + b'\0')
+        if i < len(names):
+            struct.pack_into('<I', data, t + 4*i, i)
+    struct.pack_into('<I', data, c + 24, len(data))
+    count = len(methods) - int(reference_only)
+    data.extend([0, 0, 0, count] if virtual else [0, 0, count, 0])
+    for i in range(int(reference_only), len(methods)):
+        for value in ((1 if i else 0), 0x108 if i else flags, 0 if i else code):
+            while value >= 128:
+                data.append(128 | (value & 127))
+                value >>= 7
+            data.append(value)
+    struct.pack_into('<III', data, 32, len(data), 112, 0x12345678)
+    return bytes(data)
+
+
 def debug_classes(selected):
-    return {'classes.dex': dex(sorted(set().union(*(portable_dex.REQUIRED[name] for name in selected))))}
+    names = set().union(*(portable_dex.REQUIRED[name] for name in selected))
+    extra = {}
+    if 'bada/OspCore' in names:
+        names.remove('bada/OspCore')
+        extra['classes2.dex'] = osp_dex()
+    return {'classes.dex': dex(sorted(names)), **extra}
 
 
 def report(core):
@@ -572,10 +624,41 @@ class PortablePackaging(unittest.TestCase):
             with self.subTest(missing=name), ZipFile(self.app) as archive, self.assertRaisesRegex(ValueError, name):
                 portable_dex.verify(archive, ['wp7'])
 
+    def test_osp_package_requires_the_current_finger_declaration(self):
+        self.assertEqual({key.decode() for key in portable_dex.OSP_BRIDGE},
+                         set(cores.JNI['bada'][1].split()))
+        files = cores.staged(['bada'], 'test-readelf')
+        hosts = ['bada/BadaLibrary', 'bada/BadaActivity', 'bada/OspActivity', 'bada/OspPlayer', 'bada/OspArchive']
+        package = {**files, 'classes.dex': dex(hosts, ['bada/OspCore']), 'classes2.dex': osp_dex()}
+        self.merged(package)
+        cores.check_apk(self.app, files, False)
+        for change in ({'finger': 'touch', 'args': 'III'}, {'args': 'III'}, {'args': 'IIIZ'},
+                       {'args': 'IIIII'}, {'result': 'Z'}, {'virtual': True}, {'finger': 'frame'},
+                       {'flags': 0x100}, {'flags': 8}, {'code': 1}, {'owner': 1}, {'reference_only': True}):
+            self.merged({**package, 'classes2.dex': osp_dex(**change)})
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'DEX'):
+                cores.check_apk(self.app, files, False)
+        for name in hosts:
+            self.merged({**package, 'classes.dex': dex(sorted(set(hosts) - {name}), [name])})
+            with self.subTest(missing=name), self.assertRaisesRegex(ValueError, 'DEX'):
+                cores.check_apk(self.app, files, False)
+
+    def test_osp_rejects_invalid_class_data_and_prototype_offsets(self):
+        data = osp_dex()
+        classes, = struct.unpack_from('<I', data, 100)
+        prototypes, = struct.unpack_from('<I', data, 76)
+        encoded, = struct.unpack_from('<I', data, classes + 24)
+        for offset, bad in ((encoded, b'\x80' * 4 + b'\x10'), (encoded + 4, b'\x7f'),
+                            (encoded + 8, b'\0'), (classes + 24, struct.pack('<I', len(data) - 1)),
+                            (prototypes + 8, struct.pack('<I', len(data) + 4))):
+            broken = data[:offset] + bad + data[offset + len(bad):]
+            with self.subTest(offset=offset), self.assertRaisesRegex(ValueError, 'DEX'):
+                list(portable_dex.definitions(broken, osp=True))
+
     def test_debug_dex_requires_selected_definitions_even_with_references(self):
-        names = sorted(set().union(*portable_dex.REQUIRED.values()))
+        names = sorted(set().union(*portable_dex.REQUIRED.values()) - {'bada/OspCore'})
         extra = ['unrelated/' + 'LongName' * 20]
-        package = {'classes.dex': dex(names[1:] + extra, [names[0]]), 'classes2.dex': dex(names[:1])}
+        package = {'classes.dex': dex(names[1:] + extra, [names[0]]), 'classes2.dex': dex(names[:1]), 'classes3.dex': osp_dex()}
         self.merged(package)
         with ZipFile(self.app) as z:
             portable_dex.verify(z, portable_dex.REQUIRED)
@@ -658,7 +741,7 @@ class PortablePackaging(unittest.TestCase):
         for profile in ('main', 'portable'):
             credit = (cores.ROOT / 'engines/gameking/bridge/src' / profile / art).read_bytes()
             self.merged({**files, art: credit, **self.handheld_resources(), **self.samd_resources(),
-                         **self.exen_resources(), **self.gamepark_resources(cores.PHONES), **debug_classes(cores.PHONES)})
+                         **self.exen_resources(), **self.gamepark_resources(cores.PHONES), **debug_classes([*cores.PHONES, 'bada'])})
             cores.check_apk(self.app, files, True)
             if profile == 'main':
                 with self.assertRaisesRegex(ValueError, 'gameking-art'):

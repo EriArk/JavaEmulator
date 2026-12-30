@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Samsung bada OSP package consistency (2026-12-30)
+
+The [standalone debug check](checks/2026-12-30-osp-package.md) now rejects a stale one-contact Java bridge and missing OSP player classes. Real D8 output for both bridge revisions and focused package fixtures were checked locally. The joint ARM64 artifact and device trial remain pending.
+
 ## MRE karaoke timestamp overlap (2026-12-30)
 
 The [local text trace](checks/2026-12-30-mre-type.md) isolates the overlap in ABookPlayer 1.3 Classic Karaoke. The time and first transport bar share one eight-pixel cell. The bar overwrites three pixels of the last digit. All 237 width comparisons agreed. The phone's small-font metrics remain unverified, so the renderer and profiles are unchanged. Linux only.

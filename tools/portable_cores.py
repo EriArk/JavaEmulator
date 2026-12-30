@@ -618,6 +618,8 @@ def check_apk(path, files, mixed, *, providers=()):
             check_linux_resources(z, [c for c in RUNNERS if f'lib/{ABI}/{library(c)}' in files])
             check_wince_resources(z, [c for c in WINCE if f'lib/{ABI}/{library(c)}' in files])
             java_players = [c for c in PHONES if c in handhelds]
+            if f'lib/{ABI}/{library("bada")}' in files:
+                java_players.append('bada')
             pmb_stage.check_apk(z, files)
             if f'lib/{ABI}/{library(PMB)}' in files:
                 java_players.append(PMB)

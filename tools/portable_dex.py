@@ -11,6 +11,8 @@ from struct import unpack_from
 
 PREFIX = b'Lio/github/eriark/abyssme/'
 REQUIRED = {
+    'bada': {'bada/BadaLibrary', 'bada/BadaActivity', 'bada/OspArchive',
+             'bada/OspActivity', 'bada/OspCore', 'bada/OspPlayer'},
     'pmb887x': {'pmb887x/PhoneDisplay', 'pmb887x/PmbActivity', 'pmb887x/PmbSession',
                 'pmb887x/PmbImages', 'pmb887x/PmbLibrary'},
     'nokiageos': {'nokiageos/GeosActivity', 'nokiageos/GeosSession', 'nokiageos/GeosLibrary',
@@ -28,7 +30,99 @@ REQUIRED = {
 FORBIDDEN = {'wp7': {'wp7/EngineLoader$RuntimeApplication', 'wp7/runtime/Open'}}
 
 
-def definitions(data):
+# An obsolete OspCore can load a current library and still fail on first touch.
+# Short JNI export names do not encode the Java argument or result types.
+OSP_BRIDGE = {
+    b'inspect': b'(Ljava/lang/String;)Z',
+    b'start': b'(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z',
+    b'frame': b'([I)Z', b'finger': b'(IIII)V', b'key': b'(IZ)V', b'stop': b'()V',
+}
+
+
+def _uleb(data, at):
+    result = 0
+    for shift in range(0, 35, 7):
+        if at < 112 or at >= len(data) or (shift == 28 and data[at] > 15):
+            raise ValueError('Invalid DEX encoded integer')
+        byte = data[at]
+        at += 1
+        result |= (byte & 127) << shift
+        if byte < 128:
+            return result, at
+    raise ValueError('Invalid DEX encoded integer')
+
+
+def _check_osp(data, table, owner, pos):
+    """Check the declared static natives, ignoring method references from other code."""
+    strings, s = table(56, 4)
+    types, t = table(64, 4)
+    prototypes, p = table(72, 12)
+    fields, _ = table(80, 8)
+    methods, m = table(88, 8)
+
+    def string(idx):
+        if idx >= strings:
+            raise ValueError('Invalid DEX native string index')
+        size, start = _uleb(data, unpack_from('<I', data, s + 4 * idx)[0])
+        # Only short ASCII identifiers and type descriptors occur in this bridge.
+        if size > 128 or start + size >= len(data) or data[start + size] != 0:
+            raise ValueError('Invalid DEX native string')
+        return data[start:start + size]
+
+    def descriptor(idx):
+        if idx >= types:
+            raise ValueError('Invalid DEX native type')
+        return string(unpack_from('<I', data, t + 4 * idx)[0])
+
+    def signature(proto):
+        if proto >= prototypes:
+            raise ValueError('Invalid DEX native prototype')
+        result, params = unpack_from('<II', data, p + 12 * proto + 4)
+        args = []
+        if params:
+            if params < 112 or params & 3 or params + 4 > len(data):
+                raise ValueError('Invalid DEX native parameters')
+            count, = unpack_from('<I', data, params)
+            if count > 4 or params + 4 + 2 * count > len(data):
+                raise ValueError('Invalid DEX OSP argument list')
+            args = [descriptor(idx) for idx in unpack_from(f'<{count}H', data, params + 4)]
+        return b'(' + b''.join(args) + b')' + descriptor(result)
+
+    cursor, = unpack_from('<I', data, pos + 24)
+
+    def read():
+        nonlocal cursor
+        value, cursor = _uleb(data, cursor)
+        return value
+
+    static, instance, direct, virtual = read(), read(), read(), read()
+    if static + instance > min(fields, 65536) or direct + virtual > min(methods, 65536):
+        raise ValueError('Invalid DEX class data counts')
+    for _ in range(static + instance):
+        read()  # field_idx_diff
+        read()  # access_flags
+    actual = {}
+    for is_direct, count in ((True, direct), (False, virtual)):
+        index = 0
+        for number in range(count):
+            delta, flags, code = read(), read(), read()
+            index += delta
+            if index >= methods or (number and not delta):
+                raise ValueError('Invalid DEX encoded method index')
+            if not flags & 0x100:  # ACC_NATIVE
+                continue
+            cls, proto, name = unpack_from('<HHI', data, m + 8 * index)
+            if cls != owner or code or not is_direct or not flags & 0x8:  # ACC_STATIC
+                raise ValueError('Invalid DEX OSP native declaration')
+            key = string(name)
+            if key in actual:
+                raise ValueError('Overloaded DEX OSP native method')
+            actual[key] = signature(proto)
+    if actual != OSP_BRIDGE:
+        raise ValueError('DEX OspCore native signature mismatch. Rebuild Java and the OSP library together.')
+
+
+def definitions(data, *, osp=False):
     if (len(data) < 112 or data[:8] not in (b'dex\n035\0', b'dex\n037\0', b'dex\n038\0',
                                           b'dex\n039\0', b'dex\n040\0') or
             unpack_from('<III', data, 32) != (len(data), 112, 0x12345678)):
@@ -54,20 +148,16 @@ def definitions(data):
             raise ValueError('Invalid DEX descriptor index')
         offset, = unpack_from('<I', data, s + 4 * idx)
         # Descriptors are MUTF-8 strings prefixed with a ULEB128 UTF-16 length.
-        for _ in range(5):
-            if offset < 112 or offset >= len(data):
-                raise ValueError('Invalid DEX descriptor offset')
-            offset += 1
-            if data[offset - 1] < 128:
-                break
-        else:
-            raise ValueError('Invalid DEX string length')
+        _, offset = _uleb(data, offset)
         if data.startswith(PREFIX, offset):
             start = offset + len(PREFIX)
             end = data.find(b'\0', start, start + 65536)
             if end <= start or data[end-1] != ord(';'):
                 raise ValueError('Invalid AbyssME DEX class descriptor')
-            yield data[start:end-1].decode('ascii', errors='replace')
+            name = data[start:end-1].decode('ascii', errors='replace')
+            if osp and name == 'bada/OspCore':
+                _check_osp(data, table, cls, pos)
+            yield name
 
 
 def verify(archive, selected, *, providers=()):
@@ -84,7 +174,7 @@ def verify(archive, selected, *, providers=()):
         if name in names:
             raise ValueError(f'Duplicate DEX file {name}')
         names.add(name)
-        found.update(definitions(archive.read(item)))
+        found.update(definitions(archive.read(item), osp='bada' in selected))
     if 'classes.dex' not in names:
         raise ValueError('Missing primary DEX in standalone APK')
     required = set(providers).union(*(REQUIRED.get(module, ()) for module in selected))

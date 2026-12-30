@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Samsung bada OSP package consistency
+
+Checked all six OSP native declarations and six required host classes in [standalone debug packages](docs/checks/2026-12-30-osp-package.md). Reproduced 13 previously missed cases. No release build or device test.
+
 ## 2026-12-30 — MRE karaoke timestamp overlap
 
 Added [MRE host probes](docs/checks/2026-12-30-mre-type.md) that compare requested widths against live glyph advances and inspect the player layer before and after each draw. One overlap remains on the current font. No device or packaging change.
