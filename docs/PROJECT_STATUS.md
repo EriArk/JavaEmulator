@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Check Didj components before Play (2026-12-30)
+
+Local source for both Didj players. Shared setup identifies missing rootfs, Brio and Base_lib components. Reimport can repair a damaged copy while preserving other versions and game data. [Generated inputs and route checks](checks/2026-12-30-didj-setup.md) cover 32 blocked and 16 ready selections plus 11 source audit tests. No firmware boot or Android test.
+
 ## Keep restored Zaurus disks and checkpoints together (2026-12-30)
 
 Local source only. The transfer tool restores a complete machine into a new or empty location and preserves any existing local session. Compact Microdrives survive another export before Play. [JVM and Linux checks](checks/2026-12-30-zaurus-backup.md) cover 16 transfer cases, first and repeated disk opening without HDD1, and 24 related regressions. No firmware boot or device acceptance.

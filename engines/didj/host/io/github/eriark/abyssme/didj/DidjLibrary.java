@@ -7,7 +7,6 @@ import io.github.eriark.abyssme.storage.StoragePaths;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 import ru.playsoftware.j2meloader.handheld.CartridgeLibrary;
 import java.io.*;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 
@@ -32,40 +31,102 @@ public final class DidjLibrary extends CartridgeLibrary {
         return SourceIdentity.sha256(file);
     }
     private static Path system(Context c) { return new File(StoragePaths.library(c),"didj/system").toPath(); }
+
+    private enum Part {
+        ROOT("rootfs", "rootfs", "rootfs/lib/libc.so.0", "Didj LF1000 root filesystem LFP (erootfs.jffs2)"),
+        BRIO("base-Brio", "os/Base/Brio", "os/Base/Brio/lib/libDisplayMPI.so", "Didj Brio LFP (libDisplayMPI.so)"),
+        BASE("base-lib", "os/Base/lib", null, "Didj Base_lib LFP (shared libraries)");
+
+        final String key, hint;
+        final Path directory, marker;
+        Part(String key, String directory, String marker, String hint) {
+            this.key = key;
+            this.directory = Paths.get(directory);
+            this.marker = marker == null ? null : Paths.get(marker);
+            this.hint = hint;
+        }
+
+        boolean suppliedBy(String name) {
+            return key.equals(name) || "firmware".equals(name) || (this != ROOT && "os".equals(name));
+        }
+
+        boolean present(Path tree) {
+            if (tree == null) return false;
+            if (marker != null)
+                return DidjFiles.directory(tree, marker.getParent()) != null && DidjFiles.nonempty(tree.resolve(marker));
+            Path lib = DidjFiles.directory(tree, directory);
+            if (lib == null) return false;
+            // Base_lib also contains meta.inf. Look for a payload, without walking the tree on Play.
+            try (DirectoryStream<Path> files = Files.newDirectoryStream(lib)) {
+                int remaining = 256;
+                for (Path file : files) {
+                    if (--remaining < 0) break;
+                    String name = file.getFileName().toString();
+                    if ((name.endsWith(".so") || name.contains(".so.")) && DidjFiles.nonempty(file)) return true;
+                }
+            } catch (IOException | DirectoryIteratorException unreadable) { return false; }
+            return false;
+        }
+    }
+
+    // A broken higher-priority reference still selects that component. Never silently use an older copy.
+    private static final class Selection {
+        final Map<Part, Path> selected = new EnumMap<>(Part.class);
+        final Map<String, Path> trees = new HashMap<>();
+
+        Selection(Path system) {
+            if (!DidjFiles.storeReady(system)) return;
+            select(system, "firmware");
+            select(system, "os");
+            for (Part part : Part.values()) select(system, part.key);
+        }
+
+        private void select(Path system, String key) {
+            Path ref = system.resolve(key + ".ref");
+            if (Files.notExists(ref, LinkOption.NOFOLLOW_LINKS)) return;
+            Path tree = DidjFiles.component(ref);
+            if (tree != null) trees.put(key, tree);
+            for (Part part : Part.values()) if (part.suppliedBy(key)) selected.put(part, tree);
+        }
+
+        String missing() {
+            List<String> needed = new ArrayList<>();
+            for (Part part : Part.values()) if (!part.present(selected.get(part))) needed.add(part.hint);
+            return needed.isEmpty() ? null : String.join("\n", needed);
+        }
+    }
+
+    @Override protected String missingSystemFile(Context c, String id, String format) {
+        return new Selection(system(c)).missing();
+    }
+
     @Override public synchronized void installSystemFile(Context c,Uri uri,String model) throws IOException {
         Path system=system(c), components=system.resolve("components");
-        Files.createDirectories(components);
+        DidjFiles.createStore(system);
         Path stage=Files.createTempDirectory(components,".import-");
         try {
             Path source=stage.resolve("source");
+            String digest;
             try (InputStream in=c.getContentResolver().openInputStream(uri)) {
                 if (in==null) throw new IOException("Cannot open Didj system file");
-                Files.copy(in,source);
+                digest=SourceIdentity.copyAndHash(in,source.toFile());
             }
-            String digest=SourceIdentity.sha256(source.toFile());
-            String key=DidjFiles.system(source.toFile(),stage);
+            Path fresh=Files.createDirectory(stage.resolve("fresh"));
+            String key=DidjFiles.system(source.toFile(),fresh);
             Files.delete(source);
-            Path version=components.resolve(digest);
-            if (!Files.isDirectory(version)) Files.move(stage,version,StandardCopyOption.ATOMIC_MOVE);
-            Path temp=Files.createTempFile(system,".active-",null);
-            try {
-                Files.write(temp,Collections.singleton(digest),StandardCharsets.US_ASCII);
-                Files.move(temp,system.resolve(key+".ref"),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
-            } finally { Files.deleteIfExists(temp); }
+            for (Part part : Part.values()) {
+                if (part.suppliedBy(key) && !part.present(fresh.resolve("firmware")))
+                    throw new IOException("Incomplete Didj package. Choose the " + part.hint + ".");
+            }
+            DidjFiles.activate(system, key, digest, fresh);
         } finally { DidjFiles.remove(stage); }
     }
     // Build links in internal cache. Imported media and saves can live on removable storage.
     static Path runtime(Context c) throws IOException {
         Path system=system(c);
-        TreeMap<String,Path> parts=new TreeMap<>();
-        if (Files.isDirectory(system)) try (DirectoryStream<Path> refs=Files.newDirectoryStream(system,"*.ref")) {
-            for (Path ref:refs) {
-                String version=new String(Files.readAllBytes(ref),StandardCharsets.US_ASCII).trim();
-                if (!version.matches("[0-9a-f]{64}")) throw new IOException("Invalid Didj system reference");
-                String key=ref.getFileName().toString().replaceFirst("\\.ref$","");
-                parts.put(key,system.resolve("components").resolve(version).resolve("firmware"));
-            }
-        }
+        Selection parts=new Selection(system);
+        String missing=parts.missing();
+        if (missing!=null) throw new IOException(missing);
         Path out=Files.createTempDirectory(c.getCacheDir().toPath(),"didj-session-");
         try {
             Path firmware=out.resolve("firmware"), base=firmware.resolve("os/Base");
@@ -73,32 +134,43 @@ public final class DidjLibrary extends CartridgeLibrary {
             Path avatars=data.resolve("Avatars");
             Files.createDirectories(base);
             Files.createDirectories(avatars);
-            for (String key:new String[]{"firmware","os","rootfs"}) {
-                Path tree=parts.get(key);
+            for (Part part : Part.values()) {
+                link(parts.selected.get(part).resolve(part.directory),firmware.resolve(part.directory));
+            }
+            for (String key:new String[]{"firmware","os"}) {
+                Path tree=parts.trees.get(key);
                 if (tree==null) continue;
-                link(tree.resolve("rootfs"),firmware.resolve("rootfs"));
-                children(tree.resolve("os"),firmware.resolve("os"),"Base","Data");
-                children(tree.resolve("os/Data"),data,"Avatars");
-                children(tree.resolve("os/Data/Avatars"),avatars);
-                children(tree.resolve("os/Base"),base);
+                children(tree,"os",firmware.resolve("os"),"Base","Data");
+                children(tree,"os/Data",data,"Avatars");
+                children(tree,"os/Data/Avatars",avatars);
+                children(tree,"os/Base",base,"Brio","lib");
             }
-            for (Map.Entry<String,Path> e:parts.entrySet()) {
-                if (e.getKey().startsWith("base-")) children(e.getValue().resolve("os/Base"),base);
-                if (e.getKey().startsWith("avatar-")) children(e.getValue().resolve("os/Data/Avatars"),avatars);
+            // Optional packages may add fonts and avatars, never replace the three checked paths.
+            try (DirectoryStream<Path> refs=Files.newDirectoryStream(system,"*.ref")) {
+                for (Path ref:refs) {
+                    String name=ref.getFileName().toString();
+                    boolean avatar=name.startsWith("avatar-");
+                    if (!avatar && !name.startsWith("base-")) continue;
+                    String leaf=name.substring(avatar?7:5,name.length()-4);
+                    if (leaf.isEmpty() || leaf.equals(".") || leaf.equals("..") ||
+                            (!avatar && (leaf.equals("Brio") || leaf.equals("lib")))) continue;
+                    Path tree=DidjFiles.component(ref);
+                    if (tree==null) continue;
+                    Path source=DidjFiles.directory(tree,Paths.get(avatar?"os/Data/Avatars":"os/Base",leaf));
+                    if (source!=null) link(source,(avatar?avatars:base).resolve(leaf));
+                }
             }
-            if (!Files.isRegularFile(firmware.resolve("rootfs/lib/libc.so.0")) ||
-                    !Files.isRegularFile(base.resolve("Brio/lib/libDisplayMPI.so")) ||
-                    !Files.isDirectory(base.resolve("lib"))) throw new IOException("Add the Didj root filesystem, Brio and Base_lib in the platform library.");
             return out;
-        } catch (IOException ex) { DidjFiles.remove(out); throw ex; }
+        } catch (IOException | RuntimeException ex) { DidjFiles.remove(out); throw ex; }
     }
-    private static void children(Path src,Path dst,String... skip) throws IOException {
-        if (Files.isDirectory(src)) try (DirectoryStream<Path> items=Files.newDirectoryStream(src)) {
-            for (Path p:items) if (!Arrays.asList(skip).contains(p.getFileName().toString())) link(p,dst.resolve(p.getFileName()));
+    private static void children(Path tree,String path,Path dst,String... skip) throws IOException {
+        Path src=DidjFiles.directory(tree,Paths.get(path));
+        if (src!=null) try (DirectoryStream<Path> items=Files.newDirectoryStream(src)) {
+            for (Path p:items) if (!Files.isSymbolicLink(p) && !Arrays.asList(skip).contains(p.getFileName().toString()))
+                link(p,dst.resolve(p.getFileName()));
         }
     }
     private static void link(Path src,Path dest) throws IOException {
-        if (!Files.exists(src)) return;
         Files.deleteIfExists(dest);
         Files.createSymbolicLink(dest,src.toAbsolutePath());
     }

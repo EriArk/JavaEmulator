@@ -43,13 +43,13 @@ class ResourceChecks(unittest.TestCase):
         self.assertEqual([i for i, name in targets.items() if name == 'pmb'], [61])
         self.assertEqual(targets[62], 'portable')
         self.assertEqual(targets[73], 'portable')
-        for i in (59, 62, 68, 73, 77, 78):
+        for i in (59, 62, 68, 73, 77, 78, 79):
             for route in self.shelves[i]['routes']:
                 self.assertEqual((route['player'], route['entry']), ('required', 'setup'))
 
     def test_shared_setup_and_backup_review(self):
         lifecycle = self.report['lifecycle']
-        self.assertEqual(lifecycle['setup'], [15, 28, 29, 43, 52, 53, 59, 62, 68, 73, 77, 78])
+        self.assertEqual(lifecycle['setup'], [15, 28, 29, 43, 52, 53, 59, 62, 68, 73, 77, 78, 79])
         self.assertEqual(set(lifecycle['firmwareDirectories']), {47, 48, 49})
         self.assertEqual(len(lifecycle['firmwareBackup']), 5)
 

@@ -72,7 +72,7 @@ ids	route	player	entry	evidence	scope
 76	base	required	shelf	BbkLibrary#selectedModel(|BbkLibrary#8.BIN	Model-specific pair of 2 MiB files. Do not mix A4980 and A4988.
 77	base	required	setup	WqxLibrary#obj_lu.bin|WqxLibrary#game.fls	The 24 MiB ROM is shared. The 1 MiB writable flash is game input.
 78	base	required	setup	ZaurusLibrary#checkSystem(|ZaurusDisk#nandImage(|ZaurusDisk#ZaurusDiskBackup.decode(|ZaurusActivity#ZaurusDisk.open(	NAND is required even to resume. Only a new disk needs the complete HDD1 seed. Keep the Microdrive and checkpoints together.
-79	base	required	shelf	DidjLibrary#rootfs/lib/libc.so.0|DidjLibrary#installSystemFile(	The library builds a rootfs from firmware components. Character resources depend on game use.
+79	base	required	setup	DidjLibrary#missingSystemFile(|DidjLibrary#installSystemFile(	Play requires the LF1000 root filesystem, Brio and Base_lib. Character resources depend on game use.
 80	base	conditional	shelf	ExplorerActivity#systemResource(|ExplorerLibrary#Firmware-Base/meta.inf	AVM1 bootstrap is bundled. Titles using shared LF/Base resources need the external pack.
 81	base	none	-	Bb10GameActivity#WebWorksBar.read(	The WebWorks BAR supplies page resources. Native Cascades remains outside this route.
 82	base	none	-	MetaCore#BuildConfig.PORTABLE	Legacy gm0 distribution is a separate issue from the program and SD files.

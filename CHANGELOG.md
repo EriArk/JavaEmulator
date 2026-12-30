@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Check Didj components before Play
+
+Didj now offers system setup before launch and checks the selected files again before resuming. Importing the same file can repair a damaged extraction. [Local checks](docs/checks/2026-12-30-didj-setup.md).
+
 ## 2026-12-30 — Keep restored Zaurus disks and checkpoints together
 
 Local builds can transfer a Sharp Zaurus disk and its session without mixing in files from a different save. Restoring over an existing machine leaves the local state intact. [Checks and limits](docs/checks/2026-12-30-zaurus-backup.md).
