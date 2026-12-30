@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Joint preview minimum API review (2026-12-30)
+
+Local source review covered 106 host files and 57 application files for the Android 10 floor. All 146 distinct Java and Android member references checked in two selected API 34 compilations were present in the API 29 baseline. The [coverage and exclusions](checks/2026-12-30-joint-android-api.md) do not establish device compatibility.
+
 ## Board workers in a Linux browser (2026-12-30)
 
 Thumby Color migrated and reopened a generated flash sector and responded to A press and release on both loads. ESPboy retained the old sector on a failed open and drew an exact 128 × 128 diagnostic in a separate run. The [browser checks](checks/2026-12-30-boards-browser.md) used staged payloads and simulated the Android bridge. No public APK or device result changed.

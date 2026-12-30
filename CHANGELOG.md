@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Joint preview minimum API review
+
+Checked selected launch and importer overloads against [Android 10 public signatures](docs/checks/2026-12-30-joint-android-api.md). All 19 controls passed on Linux. No app, packaging or release change.
+
 ## 2026-12-30 — Board workers in a Linux browser
 
 Added a [loopback browser check](docs/checks/2026-12-30-boards-browser.md) for the production board page, workers and canvas using generated inputs. Three modes passed on Linux. Android ROM checks, installed data and distribution remain unchanged.
