@@ -214,7 +214,8 @@ editor model. A new target resolves actions for its own control set. No
 classification is inferred from a full table of old unbound mappings.
 
 The writer adds `bindings.automaticUnbound` only when necessary and uses
-file version 3 in that case. The list must contain 1 to 19 sorted, unique
+file version 3 in that case. A [placement hint](2026-12-30-touch-gaps.md#file-transfer-to-a-narrower-board)
+can also require version 3 without a list of hidden slots. The list must contain 1 to 19 sorted, unique
 IDs of unbound Gamepad slots without chords. Older readers reject version 3.
 Ordinary exports remain version 2. Versions 1 and 2 still load. The 128 KiB
 limit and the restriction to one touch layout still apply.

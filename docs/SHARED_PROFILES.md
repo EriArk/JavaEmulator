@@ -79,10 +79,12 @@ You can bind a missing button or explicitly leave it unbound to keep a
 placeholder. Existing layouts with intentionally empty buttons keep them.
 
 The editor reads versions 1, 2 and 3 of `.abysslayout`. It still writes version
-2 for ordinary layouts. An adapted layout with automatically hidden buttons
-uses version 3 to preserve that distinction when shared. A recipient with an
-older build will need an update to open that file. You can still share the
-original layout that you used as the default.
+2 for ordinary layouts. Version 3 preserves automatically hidden buttons and
+the original screen proportions when you move a soft key into a clear gap.
+This allows the key to fit beside its neighbour on a narrower screen.
+Only layouts needing either hint use version 3. A recipient with an older
+build will need an update to open those files. Old files keep their original
+offsets. To opt in, move the key into a clear gap and save the layout again.
 
 The size limit is 128 KiB. A file carries one touch
 configuration, its source control set and bindings. It excludes games, paths, saves,

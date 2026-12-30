@@ -19,27 +19,33 @@ public final class TouchLayoutFile {
         if (!condition) throw new IOException("Invalid layout");
     }
 
-    // All versions compare the complete layout, including each button's
-    // fields. The source screen hint belongs to local profiles only. Use the
-    // same projection on input to keep rejecting unexpected fields.
-    private static JsonObject fileValues(ProfileModel source) {
-        JsonObject layout = TouchTemplate.values(source);
+    // A saved gap distinguishes a soft key deliberately placed between its
+    // neighbours from a free overlap. Only the portrait Gamepad can record one.
+    private static boolean hasGapHint(JsonObject layout) throws IOException {
         JsonElement buttons = layout.get("buttonGeometry");
-        if (buttons.isJsonObject())
-            for (Map.Entry<String, JsonElement> item : buttons.getAsJsonObject().entrySet())
-                item.getValue().getAsJsonObject().remove("gapAspect");
-        return layout;
+        if (buttons == null || !buttons.isJsonObject()) return false;
+        boolean found = false;
+        for (Map.Entry<String, JsonElement> item : buttons.getAsJsonObject().entrySet()) {
+            JsonElement hint = item.getValue().getAsJsonObject().get("gapAspect");
+            if (hint == null) continue;
+            String prefix = "tall:" + TouchDeck.GAMEPAD + ":";
+            require(item.getKey().equals(prefix + "soft_left") || item.getKey().equals(prefix + "soft_right"));
+            require(hint.isJsonPrimitive() && hint.getAsJsonPrimitive().isNumber());
+            found = true;
+        }
+        return found;
     }
 
     public static byte[] encode(TouchTemplate template) throws IOException {
+        JsonObject layout = TouchTemplate.values(template.source);
         Set<String> automatic = template.source.touchInheritedUnbound;
-        boolean v3 = automatic != null && !automatic.isEmpty();
+        boolean masked = automatic != null && !automatic.isEmpty();
+        boolean v3 = hasGapHint(layout) || masked;
         JsonObject file = new JsonObject();
         file.addProperty("format", FORMAT);
         file.addProperty("version", v3 ? 3 : 2);
         file.addProperty("name", template.name);
         file.addProperty("controls", template.controlSet);
-        JsonObject layout = fileValues(template.source);
         JsonObject bindings = new JsonObject();
         for (String key : new String[]{"touchGamepadMappings","platformTouchMappings","touchChords"})
             bindings.add(key, layout.remove(key));
@@ -52,7 +58,7 @@ public final class TouchLayoutFile {
             }
         }
         bindings.add("extras",extras);
-        if (v3) {
+        if (masked) {
             require(automatic.size() <= MAX_AUTOMATIC);
             List<String> sorted = new ArrayList<>(automatic);
             require(!sorted.contains(null));
@@ -118,6 +124,7 @@ public final class TouchLayoutFile {
             require(TouchTemplate.engine(platform).equals(engine));
             JsonObject layout=file.getAsJsonObject("layout"), bindings=file.getAsJsonObject("bindings");
             JsonElement automatic = v3 ? bindings.remove("automaticUnbound") : null;
+            require(v3 == (hasGapHint(layout) || automatic != null));
             require(bindings.size()==(v1 ? 3 : 4) && layout.size()==TouchTemplate.FIELDS.length-3);
             if (v1) {
                 require(!bindings.has("touchChords"));
@@ -154,13 +161,13 @@ public final class TouchLayoutFile {
             ProfileModel p = new ProfileModel();
             SharedProfiles.CONTROLS.applyValues(p,layout);
             p.platformControls=platform;
-            require(JsonParser.parseString(fileValues(p).toString()).equals(layout));
+            require(JsonParser.parseString(TouchTemplate.values(p).toString()).equals(layout));
             validate(p);
             // Older files own every unbound slot, even in a full gamepad table.
-            if (v3) p.touchInheritedUnbound = readAutomatic(p, automatic);
+            if (automatic != null) p.touchInheritedUnbound = readAutomatic(p, automatic);
             TouchTemplate result = new TouchTemplate(name,p);
-            require(JsonParser.parseString(fileValues(result.source).toString()).equals(layout));
-            if (v3) require(p.touchInheritedUnbound.equals(result.source.touchInheritedUnbound));
+            require(JsonParser.parseString(TouchTemplate.values(result.source).toString()).equals(layout));
+            if (automatic != null) require(p.touchInheritedUnbound.equals(result.source.touchInheritedUnbound));
             return result;
         } catch (RuntimeException e) { throw new IOException("Invalid layout",e); }
     }

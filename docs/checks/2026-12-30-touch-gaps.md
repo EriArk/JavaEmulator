@@ -99,7 +99,7 @@ intentionally return a failing JUnit status.
 ## File exchange and Android follow-up
 
 The [file codec](../../app/src/main/java/ru/playsoftware/j2meloader/config/TouchLayoutFile.java)
-now omits the optional source aspect from both the writer's copy and the
+initially omitted the optional source aspect from both the writer's copy and the
 reader's expected shape. Local profiles retain the hint. Neither v1 nor
 v2 defines that field. Existing files still use their original offsets.
 A receiving device cannot infer a deliberate gap from a v2 file alone.
@@ -141,3 +141,30 @@ and package removal. The touch APK SHA-256 was
 `54afc88e61d9a9dcfa1190a7adcadc3a454413b73cb697d57f2cdf89a610800d`.
 Both temporary packages were removed. No game engine, physical controller,
 Retroid, new ARM64 build or public release was tested in this follow-up.
+
+## File transfer to a narrower board
+
+A real Android screen exposed a difference between selecting a local
+profile and exchanging a file. After copying an adapted square layout
+through a file, the two soft keys on the ESPboy diagnostic screen overlapped
+by 36 pixels. Its right key ended at x = 222 while the left key started
+at 186. The local version kept its gap. See [board screens and evidence](2026-12-30-board-touch.md).
+
+Version 3 now includes `gapAspect` only where the editor recorded an
+unobstructed portrait Gamepad soft-key gap. This is independent of the list
+of automatically hidden slots. Either piece of information requires a v3
+reader. The normal geometry rules still respect deliberate overlaps,
+manual sizes, obstructions and the opposite orientation. No old positions
+are inferred. The v1 and v2 readers still reject the extra field.
+Unmarked ordinary files still use v2.
+
+[TouchGapsTest](../../app/src/androidTest/java/ru/playsoftware/j2meloader/config/TouchGapsTest.java)
+failed before the change at 185.99998 instead of 222 for the Color source.
+The new case covers both the original phone profile and its Color adaptation,
+the saved named copy, the new default and both hit edges.
+[TouchRoundTripTest](../../app/src/androidTest/java/ru/playsoftware/j2meloader/config/TouchRoundTripTest.java)
+checks version selection, exact re-encoding, invalid values and invalid
+targets. With the host JSON reader, all 20 cases passed (9 gap, 4 round
+trip, 6 metadata, 1 byte-comparison test). The latter covers 12 ordinary
+outputs. See `build/continuation-1229/gap-file/{before.log,fixed/after.log}`.
+The independent Android pass used the platform reader and live input.

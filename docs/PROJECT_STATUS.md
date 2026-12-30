@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Soft key spacing after a layout transfer (2026-12-30)
+
+An actual Color gameplay window and an ESPboy diagnostic exposed a 36-pixel overlap after importing an adapted layout. The local writer now preserves the portrait soft-key gap in v3. Three Android touch edges were verified after a restart. [Board evidence](checks/2026-12-30-board-touch.md) and [version rules](SHARED_PROFILES.md#touch-layout-templates).
+
 ## Loading a Donut Clicker save on the original Thumby (2026-12-30)
 
 On Linux, the current monochrome Thumby worker booted the verified Donut Clicker 2.5 inputs in two fresh processes. One A press changed the counter from 0 to 1. The first restored frame showed 1. [Input provenance and current-worker check](checks/2026-12-30-thumby-donut.md). No Android or release result.

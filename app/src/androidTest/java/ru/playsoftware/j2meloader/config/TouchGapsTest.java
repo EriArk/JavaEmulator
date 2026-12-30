@@ -4,6 +4,7 @@ package ru.playsoftware.j2meloader.config;
 import android.graphics.RectF;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import java.io.ByteArrayInputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -72,6 +73,30 @@ public final class TouchGapsTest implements TouchDeck.Sink {
         assertTrue(deck.up(1));
         if (codes.length == 0) assertTrue(events.isEmpty());
         else assertEquals(Arrays.asList(codes[0], -codes[0]), events);
+    }
+
+    @Test public void squareGapSurvivesSharingBeforeAndAfterBoardAdaptation() throws Exception {
+        ProfileModel phone = moved(DX, DY);
+        ProfileModel color = load(save(phone), "thumby_color");
+        for (ProfileModel source : new ProfileModel[]{color, phone}) {
+            byte[] bytes = TouchLayoutFile.encode(new TouchTemplate("Square", source));
+            TouchTemplate restored = TouchLayoutFile.decode(new ByteArrayInputStream(bytes));
+            SharedProfiles.Catalog catalog = new SharedProfiles.Catalog();
+            SharedProfiles.Entry copy = CONTROLS.create(catalog, restored.name, CONTROLS.layoutValues(restored.source));
+            CONTROLS.selectTouchDefault(catalog, copy, restored.controlSet);
+
+            ProfileModel esp = load(JSON.toJson(catalog), "espboy");
+            TouchDeck narrow = deck(esp, 1.5f, 540, 960);
+            RectF l = bounds(narrow, LEFT), r = bounds(narrow, RIGHT);
+            assertEquals(restored.controlSet, r.right, l.left, 0);
+            assertEquals(318f, l.right, 0);
+            tap(narrow, RIGHT, r.right - 1, '9');
+            tap(narrow, LEFT, l.left, '7');
+            tap(narrow, LEFT, l.right - 1, '7');
+            for (TouchDeck.Key key : narrow.getKeys()) assertNotEquals(SWITCH, key.id);
+            assertTrue(esp.sharedOverrides.keySet().isEmpty());
+            assertArrayEquals(bytes, TouchLayoutFile.encode(restored));
+        }
     }
 
     @Test public void squareToPhone() {

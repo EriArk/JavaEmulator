@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Soft key spacing after a layout transfer
+
+Fixed LFT and RGT colliding when a square layout was shared and used on a narrower screen. Version 3 retains the gap when the editor recorded one. Other unmarked files still use version 2. [Local checks](docs/checks/2026-12-30-board-touch.md).
+
 ## 2026-12-30 — Loading a Donut Clicker save on the original Thumby
 
 Added a local Thumby regression check that reads the counter after a cold restart using generated flash sectors. [Evidence and limitations](docs/checks/2026-12-30-thumby-donut.md).

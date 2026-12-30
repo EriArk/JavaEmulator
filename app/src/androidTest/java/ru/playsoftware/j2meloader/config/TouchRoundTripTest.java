@@ -128,7 +128,7 @@ public class TouchRoundTripTest {
         assertEquals(2, game.touchChords.size());
     }
 
-    @Test public void localPlacementHintKeepsTheVersionTwoFileCompatible() throws Exception {
+    @Test public void onlyAnExplicitGapHintNeedsVersionThreeForPlacement() throws Exception {
         ProfileModel pad = gamepad();
         pad.touchLeftStick = false;
         String id = "tall:1:soft_left";
@@ -144,15 +144,37 @@ public class TouchRoundTripTest {
         CONTROLS.applyValues(pad, values);
         TouchTemplate template = new TouchTemplate("ActionProfile", pad);
         byte[] bytes = TouchLayoutFile.encode(template);
-        assertArrayEquals(previous, bytes);
-        assertEquals(1f, TouchTemplate.values(template.source).getAsJsonObject("buttonGeometry")
+        assertEquals(2, JsonParser.parseString(new String(previous, StandardCharsets.UTF_8))
+                .getAsJsonObject().get("version").getAsInt());
+        assertArrayEquals(previous, TouchLayoutFile.encode(TouchLayoutFile.decode(new ByteArrayInputStream(previous))));
+        assertEquals(1f, TouchTemplate.values(exchange(pad).source).getAsJsonObject("buttonGeometry")
                 .getAsJsonObject(id).get("gapAspect").getAsFloat(), 0f);
         assertEquals(left.x, exchange(pad).source.buttonGeometry.get(id).x, 0f);
 
         JsonObject file = JsonParser.parseString(new String(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
-        assertEquals(2, file.get("version").getAsInt());
-        file.getAsJsonObject("layout").getAsJsonObject("buttonGeometry").getAsJsonObject(id)
-                .addProperty("gapAspect", 1f);
+        assertEquals(3, file.get("version").getAsInt());
+        assertFalse(file.getAsJsonObject("bindings").has("automaticUnbound"));
+        file.addProperty("version", 2);
+        reject(file);
+        file.addProperty("version", 3);
+        JsonObject positions = file.getAsJsonObject("layout").getAsJsonObject("buttonGeometry");
+        JsonObject key = positions.getAsJsonObject(id);
+        for (String invalid : new String[]{"null", "0", "-1", "1.1", "true", "\"1\""}) {
+            key.add("gapAspect", JsonParser.parseString(invalid));
+            reject(file);
+        }
+        key.remove("gapAspect");
+        reject(file);
+        key.addProperty("gapAspect", 1f);
+        positions.remove(id);
+        for (String wrong : new String[]{"wide:1:soft_left", "tall:1:action_bottom"}) {
+            positions.add(wrong, key);
+            reject(file);
+            positions.remove(wrong);
+        }
+    }
+
+    private static void reject(JsonObject file) {
         byte[] invalid = file.toString().getBytes(StandardCharsets.UTF_8);
         assertThrows(IOException.class, () -> TouchLayoutFile.decode(new ByteArrayInputStream(invalid)));
     }
