@@ -8,6 +8,7 @@ import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.SparseIntArray;
 import android.view.*;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
@@ -20,6 +21,8 @@ import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.config.*;
 import ru.playsoftware.j2meloader.handheld.GuestTouchEvents;
 import ru.playsoftware.j2meloader.input.*;
+
+import static javax.microedition.lcdui.Canvas.KEY_FIRE;
 
 public final class Wp7Controls implements Application.ActivityLifecycleCallbacks {
     static Activity active;
@@ -34,21 +37,30 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
             try {
                 current = new Session(a, id);
             } catch (IOException error) {
-                android.util.Log.e("AbyssXNA", "Cannot load game settings", error);
-                Toast.makeText(a, R.string.library_settings_load_failed, Toast.LENGTH_LONG).show();
-                a.finish();
+                settingsError(a, error);
             }
         });
+    }
+    private static void settingsError(Activity a, IOException error) {
+        android.util.Log.e("AbyssXNA", "Cannot load game settings", error);
+        Toast.makeText(a, R.string.library_settings_load_failed, Toast.LENGTH_LONG).show();
+        a.finish();
     }
     @Override public void onActivityPaused(Activity a) {
         if (current != null && current.a == a) { current.pad.clear(); current.fps.active(false); }
     }
     @Override public void onActivityResumed(Activity a) {
-        if (current != null && current.a == a) current.fps.active(current.profile.showFps);
+        if (current == null || current.a != a) return;
+        try {
+            current.resume();
+        } catch (IOException error) {
+            settingsError(a, error);
+        }
     }
     @Override public void onActivityDestroyed(Activity a) {
         if (active == a) active = null;
         if (current != null && current.a == a) {
+            current.pad.clear();
             current = null;
             if (a.isFinishing()) android.os.Process.killProcess(android.os.Process.myPid());
         }
@@ -76,20 +88,21 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
         final FpsCounter fps;
         final SurfaceView surface;
         final GuestTouchEvents contacts = new GuestTouchEvents();
+        private SparseIntArray mappings;
 
         Session(Activity activity, String id) throws IOException {
             a = activity;
             File config = new File(Config.getConfigsDir(), "wp7-" + id);
             profile = ProfilesManager.loadGameConfig(config);
-            ru.playsoftware.j2meloader.config.SharedProfiles.bindControls(profile, PlatformControls.forEngine("wp7"));
-            profile.ensureKeyMappingProfiles();
+            SharedProfiles.bindControls(profile, PlatformControls.forEngine("wp7"));
             FrameLayout root = a.findViewById(android.R.id.content);
             surface = findSurface(root);
-            pad = new ControllerInput(key -> profile.getActiveKeyMappings().get(key, 0), new ControllerInput.Sink() {
+            pad = new ControllerInput(this::touchMapping, new ControllerInput.Sink() {
                 public void press(int key) { center(MotionEvent.ACTION_DOWN); }
                 public void release(int key) { center(MotionEvent.ACTION_UP); }
                 public void repeat(int key) {}
             });
+            refreshMappings();
             if (surface != null) {
                 pad.touchZones(new ControllerZones(() -> profile.controllerTouchZones, new ControllerZones.Surface() {
                     public int width() { return surface.getWidth(); }
@@ -113,11 +126,13 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
                 @Override public boolean dispatchKeyEvent(KeyEvent e) {
                     int key = e.getKeyCode();
                     if (key == KeyEvent.KEYCODE_BACK || key == KeyEvent.KEYCODE_MENU) {
-                        if (e.getAction() == KeyEvent.ACTION_UP) settings();
+                        if (e.getAction() == KeyEvent.ACTION_UP && !e.isCanceled()) settings();
                         return true;
                     }
-                    if (pad.hasTouchButton(key) || profile.getActiveKeyMappings().get(key,0) != 0) {
-                        pad.key(e.getDeviceId(), key, e.getAction() == KeyEvent.ACTION_DOWN, e.getRepeatCount() != 0);
+                    if (pad.hasTouchButton(key) || touchMapping(key) != 0) {
+                        boolean down = e.getAction() == KeyEvent.ACTION_DOWN;
+                        if (down || e.getAction() == KeyEvent.ACTION_UP)
+                            pad.key(e.getDeviceId(), key, down, down && e.getRepeatCount() > 0);
                         return true;
                     }
                     return super.dispatchKeyEvent(e);
@@ -129,6 +144,23 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
                     return super.dispatchGenericMotionEvent(event);
                 }
             });
+        }
+        private int touchMapping(int code) {
+            // Only the WP7 Touch action maps to the screen center. Zones take priority.
+            int key = mappings.get(code, 0);
+            return key == KEY_FIRE || key == ControllerInput.UNBOUND ? key : 0;
+        }
+        private void refreshMappings() {
+            pad.clear();
+            mappings = PlatformControls.resolveMappings(profile.platformControls, profile.getActiveKeyMappings());
+        }
+        void resume() throws IOException {
+            // The library can edit this game or its shared profile while Player is paused.
+            ProfileModel saved = ProfilesManager.loadGameConfig(profile.dir);
+            SharedProfiles.bindControls(saved, profile.platformControls);
+            ProfilesManager.copyInto(saved, profile);
+            refreshMappings();
+            fps.active(profile.showFps);
         }
         void center(int action) {
             if (surface != null) contacts.send(surface, 32, action, surface.getWidth()/2f, surface.getHeight()/2f);
@@ -145,7 +177,10 @@ public final class Wp7Controls implements Application.ActivityLifecycleCallbacks
                 else if (i == 1) editZones();
                 else if (i == 2) {
                     GameMenuDialog editor = new GameMenuDialog(a, "Windows Phone 7");
-                    editor.editPhysicalMapping(profile, this::save);
+                    editor.editPhysicalMapping(profile, () -> {
+                        refreshMappings();
+                        save();
+                    });
                 } else a.finish();
             }).show();
         }

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Windows Phone controls after launch and resume (2026-12-30)
+
+Local #77, #190 and #194 work. A controller A press on WP7 could crash when no custom mappings existed. The host now resolves partial mappings, updates them after a save and resume and releases held contacts. Four failures reproduced before the change. [Seven host cases](checks/2026-12-30-wp7-controls.md) passed afterward. The Android window and physical input remain untested.
+
 ## Reset the GP32 display limit on full mode changes (2026-12-30)
 
 Local #87 and #161 follow-up. The portable GP32 player clears the previous LCD end address when the guest selects a full surface. Four [Linux checks and Gtris comparisons](checks/2026-12-30-gp32-select.md) passed. In the examined game, Select opens the music tracker. The earlier palette correction is separate. No Retroid run.

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Windows Phone controls after launch and resume
+
+Fixed a first-use controller crash and stale WP7 mappings after profile changes. [Seven JVM cases](docs/checks/2026-12-30-wp7-controls.md) passed with generated input.
+
 ## 2026-12-30 — Reset the GP32 display limit on full mode changes
 
 Fixed GP32 screen wrapping after switching display modes. [Tests and Gtris comparison](docs/checks/2026-12-30-gp32-select.md) cover 11 frames, 11 PCM blocks and four end states on Linux.
