@@ -16,13 +16,23 @@ final class OspPlayer {
         Input(int type, int x, int y) { this.type = type; this.x = x; this.y = y; }
     }
     private final ArrayDeque<Input> queue = new ArrayDeque<>();
-    private volatile boolean paused = true, closed, keyboard;
+    private Input activeTouch;
+    private boolean paused = true;
+    private volatile boolean closed, keyboard;
     private volatile int speed = 100;
     private long serial;
     private int[] latest;
 
     boolean canType() { return keyboard && !closed; }
-    void pause(boolean value) { paused = value; }
+    synchronized void pause(boolean value) {
+        if (value && !paused) {
+            // Drop pending gestures on focus loss. Only a press already taken by
+            // the worker needs a release, at its last position before the pause.
+            queue.removeIf(input -> input.type <= UP);
+            if (activeTouch != null) queue.addFirst(new Input(UP, activeTouch.x, activeTouch.y));
+        }
+        paused = value;
+    }
     void speed(int percent) { speed = Math.max(10, Math.min(800, percent)); }
     void close() { closed = true; }
     synchronized long presented() { return serial; }
@@ -53,6 +63,19 @@ final class OspPlayer {
         return true;
     }
 
+    // Called under the same lock as pause, before dispatching outside the lock.
+    private Input nextInput() {
+        while (!queue.isEmpty()) {
+            Input input = queue.removeFirst();
+            if (input.type >= KEY_DOWN) return input;
+            // A late move or lift cannot restart a cancelled gesture.
+            if (activeTouch == null && input.type != DOWN) continue;
+            activeTouch = input.type == UP ? null : input;
+            return input;
+        }
+        return null;
+    }
+
     void play(File program, File resources, File saves) throws IOException {
         synchronized (SESSION) {
             runSession(program, resources, saves);
@@ -67,13 +90,17 @@ final class OspPlayer {
             int[] back = new int[front.length];
             long due = System.nanoTime();
             while (!closed) {
-                if (paused) {
+                boolean suspended;
+                Input input;
+                synchronized (this) {
+                    suspended = paused;
+                    input = suspended || serial == 0 ? null : nextInput();
+                }
+                if (suspended) {
                     LockSupport.parkNanos(10000000L);
                     due = System.nanoTime();
                     continue;
                 }
-                Input input;
-                synchronized (this) { input = serial == 0 ? null : queue.pollFirst(); }
                 if (input != null) {
                     if (input.type >= KEY_DOWN) OspCore.key(input.x, input.type == KEY_DOWN);
                     else OspCore.touch(input.type, input.x, input.y);

@@ -16,3 +16,4 @@ build_fixture() {
 build_fixture softfp softfp
 build_fixture hard hard
 build_fixture keyboard hard -DPROBE_KEYBOARD
+build_fixture input hard -DPROBE_INPUT

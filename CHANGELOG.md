@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — bada OSP touch release across pauses
+
+Fixed repeated presses and stale movements after an OSP pause. Verified callback order, text input and worker shutdown with a [generated ARM guest on Linux](docs/checks/2026-12-30-bada-input.md). Local source only.
+
 ## 2026-12-30 — Keep portable checkout inputs byte-stable
 
 Set LF checkout rules for byte-checked notices, device data, patches and WinCE lock files. [Isolated checkout comparison](docs/checks/2026-12-30-portable-checkout.md).

@@ -23,18 +23,40 @@ static uint control, value;
 static volatile uint initialized;
 __attribute__((constructor)) static void prepare(void) { initialized = 1; control = 42; }
 
-#ifdef PROBE_KEYBOARD
+#ifdef PROBE_INPUT
+// Record callbacks inside the guest, in the order the player delivered them.
+static void record(char kind, uint x, uint y) {
+    char line[32];
+    int n = snprintf(line, sizeof(line), "%c %u %u\n", kind, x, y);
+    File file = fopen("events.txt", "ab");
+    if (!file || n <= 0 || (uint)n >= sizeof(line) ||
+        fwrite(line, 1, n, file) != (uint)n || fclose(file)) control = 0;
+}
+#endif
+
+#if defined(PROBE_KEYBOARD) || defined(PROBE_INPUT)
 // Export the optional keyboard interface and record exactly what the host queues.
 int DG_GetKey(int* down, unsigned char* key) { return 0; }
 int PopKeyEvent(int* down, unsigned char* key) { return 0; }
 void PushKeyEvent(uint down, uint key) {
+#ifdef PROBE_INPUT
+    record(down ? '+' : '-', key, 0);
+#else
     File file = fopen("keys.bin", "ab");
     unsigned char event[] = {down, key};
     if (!file || fwrite(event, 1, 2, file) != 2 || fclose(file)) control = 0;
+#endif
 }
 #endif
 
 void touch(void* self, void* source, int* point, void* event) __asm__("_ZN5Probe14OnTouchPressedERKN3Osp2Ui7ControlERKNS0_8Graphics5PointERKNS1_14TouchEventInfoE");
+#ifdef PROBE_INPUT
+void move(void* self, void* source, int* point, void* event) __asm__("_ZN5Probe12OnTouchMovedERKN3Osp2Ui7ControlERKNS0_8Graphics5PointERKNS1_14TouchEventInfoE");
+void lift(void* self, void* source, int* point, void* event) __asm__("_ZN5Probe15OnTouchReleasedERKN3Osp2Ui7ControlERKNS0_8Graphics5PointERKNS1_14TouchEventInfoE");
+void touch(void* self, void* source, int* point, void* event) { record('D', point[1], point[2]); }
+void move(void* self, void* source, int* point, void* event) { record('M', point[1], point[2]); }
+void lift(void* self, void* source, int* point, void* event) { record('U', point[1], point[2]); }
+#else
 void touch(void* self, void* source, int* point, void* event) {
     if (self != &control || source != self || !point[0] || point[1] != 321 || point[2] != 219 || !event) return;
     ++value;
@@ -50,6 +72,7 @@ void touch(void* self, void* source, int* point, void* event) {
     if (reader) fclose(reader);
     if (fclose(file)) control = 0;
 }
+#endif
 
 int OspMain(int argc, char** argv) {
     char path[13];
