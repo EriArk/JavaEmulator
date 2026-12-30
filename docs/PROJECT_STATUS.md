@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Pin the missing Wine sources and check Gizmondo font selection (2026-12-30)
+
+Local #161 work. Added the Wine license and font generator, refreshed the notice and checked all 14 embedded TTFs. [Offline restoration and Rust selector tests](checks/2026-12-30-wince-fonts.md) verified the 464-file Gizmondo input set and the 18-module kit with 1,636 upstream files plus three companions. Both Linux selector builds passed 16 choices. The full Android library, relinking path and release review remain open.
+
 ## Check Didj components before Play (2026-12-30)
 
 Local source for both Didj players. Shared setup identifies missing rootfs, Brio and Base_lib components. Reimport can repair a damaged copy while preserving other versions and game data. [Generated inputs and route checks](checks/2026-12-30-didj-setup.md) cover 32 blocked and 16 ready selections plus 11 source audit tests. No firmware boot or Android test.

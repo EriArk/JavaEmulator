@@ -13,7 +13,7 @@ else:
     from workspace import SHELF
 
 
-def notices(profile, sources, dest):
+def notice_bytes(profile, sources, dest):
     shelf = SHELF[profile]
     inventory = (dest / 'resolved.txt').read_text()
     parts = [f'AbyssME {shelf} portable ARM backend\nGPL-3.0-only',
@@ -40,6 +40,19 @@ def notices(profile, sources, dest):
     else:
         add('Reborn newtua-nsis', root / 'vendor/newtua-nsis/POCKETHLE-CHANGES.txt')
         add('unshield', root / 'docs/third-party/unshield-LICENSE.txt')
+        repo, revision = SOURCES['wine']
+        parts.append(
+            'Embedded fonts for Gizmondo\n'
+            'Wine Tahoma Regular and Bold, Wine 11.0, LGPL-2.1-or-later\n'
+            'Copyright (c) 2004 Larry Snyder. Based on Bitstream Vera Sans, '
+            'Copyright (c) 2003 Bitstream, Inc. See the Bitstream Vera terms below.\n'
+            f'https://github.com/{repo}/tree/{revision}/fonts\n'
+            'tahoma.ttf and tahomabd.ttf are unmodified. Corresponding sources are '
+            'WineTahoma-Regular.sfd and WineTahoma-Bold.sfd in the Reborn font directory '
+            'and wine/fonts/genttf.ff in the Gizmondo source kit.\n'
+            'Liberation Mono, Sans and Serif 2.1.5, SIL Open Font License 1.1. '
+            'Unmodified Debian fonts-liberation 1:2.1.5-3. See the attributions and full terms below.')
+        add('Wine font generation script and Wine Tahoma', sources / 'wine/LICENSE')
         fonts = root / 'crates/pocket-kernel/assets/fonts'
         for path in sorted(fonts.glob('*.txt')):
             add('Reborn font data ' + path.name, path)
@@ -69,8 +82,12 @@ def notices(profile, sources, dest):
     add('jni-sys-macros 0.4.1', dirs[0] / 'jni-sys-0.4.1/LICENSE-MIT')
     for body, labels in texts.items():
         parts.append('\n'.join(labels) + '\n\n' + body)
-    data = ('\n\n'.join(parts) + '\n').encode()
-    out = dest / (shelf + '-portable.txt')
+    return ('\n\n'.join(parts) + '\n').encode()
+
+
+def notices(profile, sources, dest):
+    data = notice_bytes(profile, sources, dest)
+    out = dest / (SHELF[profile] + '-portable.txt')
     pins = {name: digest for digest, name in
             (line.split() for line in (HERE / 'notices.sha256').read_text().splitlines())}
     if pins[out.name] != sha256(data).hexdigest():

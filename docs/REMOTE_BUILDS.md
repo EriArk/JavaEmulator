@@ -176,7 +176,10 @@ separate from replacements for already public engines.
 
 The [WinCE hosts](checks/2026-12-29-wince-portable.md) add two frozen
 workspaces. Use Python 3.11+ and Cargo 1.91.1. With a fresh cache, run
-the following to collect 268 and 462 files respectively. For offline
+the following to collect 268 and 464 files respectively. The [Gizmondo font review](checks/2026-12-30-wince-fonts.md)
+adds Wine's LICENSE and fonts/genttf.ff under `src/wine` in the cache.
+Check the pinned font selection before building and the complete notice
+after staging, as in `build-portable.sh`. For offline
 reuse omit `--fetch`, retain the registry cache and set
 `ABYSSME_SKYEMU_SOURCES` to the verified SkyEmu directory.
 
@@ -224,8 +227,8 @@ unminified debug variant. It does not certify gameplay.
 
 Select all eighteen modules by default. The [Game.com addition](checks/2026-12-29-gamecom-portable.md)
 requires six more pinned files after the [Tiger LCD and R-Zone work](checks/2026-12-29-tiger-portable.md).
-Export 1,634 upstream files and three RP2040 companions. Earlier 1,468-file
-source archives are incomplete. Rebuild the ten-shelf handheld library including [Leapster](checks/2026-12-29-leapster-portable.md)
+Export 1,636 upstream files and three RP2040 companions. Earlier 1,634-file
+archives lack the Wine files and must be regenerated. Rebuild the ten-shelf handheld library including [Leapster](checks/2026-12-29-leapster-portable.md)
 and its notice together.
 Supply the two locked Symbian ZIPs for OSP in `SYMBIAN_BUNDLE`. The GameKing
 stage also needs the LunaSVG ZIP at preparation time. Retain the verified

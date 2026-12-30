@@ -43,13 +43,17 @@ def packages(profile):
     return result
 
 
+def source_kinds(profile):
+    return {'pc': ('pc', 'xmp', 'newtua'), 'giz': ('giz', 'wine')}[profile]
+
+
 def source_hashes(profile):
     """Paths relative to portable/pocketpc or portable/gizmondo in a source kit."""
     files = {'sky/' + name: digest for name, digest in sky.FILES.items()}
     for line in (HERE / 'sources.sha256').read_text().splitlines():
         digest, name = line.split()
         kind = name.split('/')[0]
-        if kind == profile or (profile == 'pc' and kind in ('xmp', 'newtua')):
+        if kind in source_kinds(profile):
             files[name] = digest
     registry = (HERE / (profile + '.registry')).read_text().splitlines()
     files['registry/index.jsonl'] = registry[0].split()[0]
@@ -97,7 +101,7 @@ def verify(profile, sources):
 
 def collect(profile, cache, sources, fetch):
     sources.mkdir(parents=True, exist_ok=False)
-    for kind in ([profile, 'xmp', 'newtua'] if profile == 'pc' else [profile]):
+    for kind in source_kinds(profile):
         for name, data in inputs(kind, cache / 'src' / kind, fetch, HERE / 'sources.sha256', binary=True).items():
             path = sources / kind / name
             path.parent.mkdir(parents=True, exist_ok=True)

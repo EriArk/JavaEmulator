@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Pin the missing Wine sources and check Gizmondo font selection
+
+The local Gizmondo recipe carries the Wine font generator and attribution, checks the font sources before compiling, and verifies the staged notice. Rebuild older portable kits. [Checks and remaining work](docs/checks/2026-12-30-wince-fonts.md).
+
 ## 2026-12-30 — Check Didj components before Play
 
 Didj now offers system setup before launch and checks the selected files again before resuming. Importing the same file can repair a damaged extraction. [Local checks](docs/checks/2026-12-30-didj-setup.md).

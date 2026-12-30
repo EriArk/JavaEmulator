@@ -10,6 +10,7 @@ export ABYSSME_GP2X_SOURCES="$inputs/gp2x"
 export ABYSSME_MRE_SOURCES="$inputs/mre"
 export OSP_HLE_SOURCES="$inputs/bada/hle"
 export BUILD_JOBS=1
+python3 -B tools/wince-probe/fonts/verify.py "$inputs/gizmondo"
 for core in picosystem gameking gp32 mre gp2x; do
     bash "engines/$core/portable/build.sh" android
 done
@@ -27,4 +28,6 @@ python3 -B engines/wince-portable/build.py android pc \
     "$inputs/pocketpc" build/wince-work-pc build/pocketpc-portable
 python3 -B engines/wince-portable/build.py android giz \
     "$inputs/gizmondo" build/wince-work-giz build/gizmondo-portable
+python3 -B tools/wince-probe/fonts/verify.py "$inputs/gizmondo" \
+    --notice build/gizmondo-portable/assets/licenses/gizmondo-portable.txt
 python3 -B tools/portable_cores.py verify --staged

@@ -36,10 +36,11 @@ INPUTS = {
     'tools/': 'portable_cores.py portable_matrix.py portable_dex.py platform_catalogue.py test_portable_cores.py',
     'tools/remote-build/': 'build-portable.sh container-build.sh portable_kit.py restore_platform.py '
                            'Dockerfile Dockerfile.portable portable-rust.sha256 run.sh',
+    'tools/wince-probe/fonts/': 'verify.py sfnt.py checks.py rebuild.py',
     'tools/linux-guest-probe/': 'build.sh prepare.py check.py',
     'docs/catalogue/': 'published.json tester.properties shelves.tsv',
     'engines/': 'handheld/portable.gradle handheld/native/frontend.h handheld/native/checkpoint.h symbian/source-lock.json '
-                'tinyarcade/native/tiny-board.h didj/native/host.cpp zaurus/runner.cpp '
+                'tinyarcade/native/tiny-board.h didj/native/host.cpp zaurus/runner.cpp zaurus/session-save.h '
                 'arm/sky/prepare.py boards/runtime.py boards/pico.sources boards/kit.py boards/support.py '
                 'thumby/prepare.py picopad/runtime-files.sha256 picosystem/native/frontend.c gamebuinometa/native/frontend.c '
                 'gp2x/mobile/stb.sha256 gp2x/mobile/exports.map gp2x/portable/prepare.py gp2x/motorola-portable/prepare.py '

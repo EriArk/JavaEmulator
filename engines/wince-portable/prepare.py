@@ -14,6 +14,7 @@ PINS = {
 }
 SOURCES = {
     **PINS,
+    'wine': ('wine-mirror/wine', 'db11d0fe6a169c457e23d007e20404643d067aa8'),  # wine-11.0
     'xmp': ('libxmp/libxmp', '5c63c2f7809dc6f17342df738a3dde5ca65221c9'),
     'newtua': ('new-the-unarchiver/newtua-formats', '9b257cf2087cd540f7008ee26a8f40d85ba1b167'),
 }

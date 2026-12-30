@@ -108,7 +108,9 @@ class PortablePackaging(unittest.TestCase):
         self.assertEqual(cores.WINCE, {'pocketpc': 'pc', 'gizmondo': 'giz'})
         for core, profile in cores.WINCE.items():
             hashes = cores.wince_inputs.source_hashes(profile)
-            self.assertEqual(len(hashes), 268 if core == 'pocketpc' else 462)
+            self.assertEqual(len(hashes), 268 if core == 'pocketpc' else 464)
+            self.assertEqual({p for p in hashes if p.startswith('wine/')},
+                             {'wine/LICENSE', 'wine/fonts/genttf.ff'} if core == 'gizmondo' else set())
             self.assertEqual(len(cores.wince.exports(profile)), 12 if core == 'pocketpc' else 10)
             self.assertEqual(cores.wince.library(profile), cores.library(core))
             self.assertFalse(any('unicorn' in p.lower() for p in hashes))
