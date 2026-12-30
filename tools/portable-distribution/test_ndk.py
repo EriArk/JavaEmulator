@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Small offline tests for direct link provenance. No Android SDK, APK or guest inputs."""
 from hashlib import sha256
-from io import BytesIO
+from io import BytesIO, StringIO
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -57,6 +58,120 @@ class LinkTest(unittest.TestCase):
                       self.trace.replace(str(self.crt) + '\n', ''), self.trace.replace('(first.o)', '(../other.o)')):
             with self.subTest(trace=trace), self.assertRaises(ValueError):
                 self.parse(trace=trace)
+
+    def rejected_link(self, stats, trace):
+        """Simulate only the driver. A failed parse must never strip or publish."""
+        stderr = StringIO()
+        flushed = []
+        directory = None
+
+        def driver(command, **kwargs):
+            nonlocal directory
+            self.assertEqual(command[:4], [self.driver, '-Xlinker', '--trace', '-Xlinker'])
+            self.assertTrue(command[4].startswith('--print-archive-stats='))
+            path = Path(command[4].split('=', 1)[1])
+            directory = path.parent
+            if stats is not None:
+                path.write_bytes(stats.encode() if isinstance(stats, str) else stats)
+            if isinstance(trace, Exception):
+                raise trace
+            return subprocess.CompletedProcess(command, 0, trace)
+
+        def flush():
+            flushed.append((directory.is_dir(), stderr.getvalue()))
+
+        with patch.dict(os.environ, ANDROID_NDK_HOME=str(self.ndk), ABYSSME_NDK_REPORTS=str(self.reports),
+                        SAMPLE_SECRET='private-environment'), patch.object(ndk.sys, 'stderr', stderr), \
+                patch.object(stderr, 'flush', flush), patch.object(subprocess, 'run', side_effect=driver) as run:
+            with self.assertRaises(ndk.LinkInventoryError) as caught:
+                ndk.link(self.driver, ['-DKEY=private-command', '-o', str(self.base / self.product)])
+        run.assert_called_once()
+        self.assertFalse(directory.exists())
+        self.assertEqual(list(self.reports.iterdir()), [])
+        message = stderr.getvalue()
+        self.assertEqual(flushed, [(True, message)])
+        self.assertEqual(message, str(caught.exception) + '\n')
+        self.assertRegex(message, r'^[ -~]{1,480}\n\Z')
+        self.assertIn('product=' + self.product, message)
+        for fragment in ('private-', str(self.base), '--print-archive-stats=', 'Traceback'):
+            self.assertNotIn(fragment, message)
+        return message
+
+    def test_diagnostic_first_unexpected_archive(self):
+        other = self.lib / 'libnew.a'
+        other.write_bytes(b'unreviewed')
+        stats = self.stats.replace(str(self.libcxx), str(other), 1)
+        message = self.rejected_link(stats, self.trace)
+        self.assertIn('Unexpected static archive', message)
+        self.assertIn('stats[2]', message)
+        self.assertIn('input=libnew.a members=2 extracted=1', message)
+        self.assertIn('stats_lines=3 trace_lines=3', message)
+        self.assertNotIn(self.libcxx.name, message)
+
+    def test_diagnostic_first_trace_input(self):
+        trace = self.trace + '/private-folder/libextra.so\n/private-folder/second.so\n'
+        message = self.rejected_link(self.stats, trace)
+        self.assertIn('trace[4] input=libextra.so', message)
+        self.assertIn('stats_lines=3 trace_lines=5', message)
+        self.assertNotIn('second.so', message)
+        message = self.rejected_link(self.stats.splitlines()[0], self.trace)
+        self.assertIn('trace[3] input=libc++_static.a member=first.o', message)
+        other = self.base / 'libother.a'
+        other.write_bytes(b'foreign')
+        message = self.rejected_link(self.stats, self.trace + f'{other}(unknown.o)\n')
+        self.assertIn('trace[4] input=libother.a member=unknown.o', message)
+        malformed = self.trace.replace('(first.o)', '(../private-folder/private-name.o)')
+        message = self.rejected_link(self.stats, malformed)
+        self.assertIn('trace[3] input=libc++_static.a malformed_member_chars=', message)
+
+    def test_diagnostic_aggregate_counts(self):
+        message = self.rejected_link(self.stats.replace('2\t0', '2\t1'), self.trace)
+        self.assertIn('input=libc++_static.a extracted=2 traced=1', message)
+        message = self.rejected_link(self.stats, self.trace.replace(str(self.crt) + '\n', ''))
+        self.assertIn('direct=1 startup=0', message)
+        huge = '9' * 600
+        stats = self.stats.splitlines()[0] + '\n' + f'{huge}\t{huge}\t{self.libcxx}\n' * 2
+        self.assertIn('extracted=<large> traced=1', self.rejected_link(stats, self.trace))
+
+    def test_diagnostic_malformed_and_unreadable_data(self):
+        header = self.stats.splitlines()[0] + '\n'
+        cases = [
+            (None, self.trace, 'Cannot read LLD statistics'),
+            (b'\xff', self.trace, 'Cannot read LLD statistics'),
+            (self.stats, UnicodeDecodeError('utf8', b'\xff', 0, 1, 'private-trace'), 'Cannot decode LLD trace'),
+            ('private-header', self.trace, 'stats[1]'),
+            (header + 'private-row\tx', self.trace, 'stats[2] fields=2'),
+            (header + f'2\t1\t{self.libcxx}\tprivate-field', self.trace, 'input=libc++_static.a'),
+            (header + f'2\tprivate-count\t{self.libcxx}', self.trace, 'Invalid archive counts'),
+            (header + f'1\t1\t{self.lib}/missing.a', self.trace, 'input=missing.a'),
+            (self.stats, self.trace + 'private-argument=\x1b[31m' + 'X' * 10000, 'input=<redacted:'),
+            (self.stats, self.trace + '/private-folder/' + 'a' * 81 + '.so', 'input=<redacted:'),
+        ]
+        for stats, trace, expected in cases:
+            with self.subTest(expected=expected):
+                self.assertIn(expected, self.rejected_link(stats, trace))
+
+    def test_diagnostic_silent_on_accepted_link(self):
+        output = self.base / self.product
+        args = ['-shared', '-o', str(output)]
+
+        def tool(command, **kwargs):
+            if command[0] == self.driver:
+                self.assertEqual(command[5:], args)
+                Path(command[4].split('=', 1)[1]).write_text(self.stats)
+                output.write_bytes(b'unstripped')
+                return subprocess.CompletedProcess(command, 0, self.trace)
+            self.assertEqual(command, [self.bin / 'llvm-strip', '--strip-unneeded', output])
+            output.write_bytes(b'stripped')
+
+        with patch.dict(os.environ, ANDROID_NDK_HOME=str(self.ndk), ABYSSME_NDK_REPORTS=str(self.reports)), \
+                patch.object(ndk.sys, 'stderr', StringIO()) as stderr, \
+                patch.object(subprocess, 'run', side_effect=tool):
+            ndk.link(self.driver, args)
+        self.assertEqual(stderr.getvalue(), '')
+        record = json.loads((self.reports / (self.product + '.json')).read_bytes())
+        expected = dict(driver=self.driver.name, sha256=sha256(b'stripped').hexdigest(), **self.parse())
+        self.assertEqual(record, expected)
 
     def test_wrong_ndk_and_external_archive(self):
         self.assertEqual(ndk.check_ndk(self.ndk), self.bin.parent)

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep diagnostic evidence for rejected NDK links
+
+Retained a short diagnostic for rejected native link inventories. [Tests and disclosure limits](docs/checks/2026-12-30-ndk-diagnostics.md).
+
 ## 2026-12-30 — Save an independent copy from the nested layout editor
 
 A copied layout now remains independent when saved from the nested editor. Its explicit overrides survive draft restoration. [Tests and limits](docs/checks/2026-12-30-touch-copy.md).

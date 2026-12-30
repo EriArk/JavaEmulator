@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Keep diagnostic evidence for rejected NDK links (2026-12-30)
+
+For #161 the portable link helper prints a bounded failure record before discarding temporary LLD statistics. It retains the first identifiable filename and counts, without printing full paths. Unknown link inputs still fail. [Nine selected host tests](checks/2026-12-30-ndk-diagnostics.md) passed. No NDK or APK run.
+
 ## Save an independent copy from the nested layout editor (2026-12-30)
 
 Local #190 and #194 fix. Confirming a template now marks the copy for saving even when it matches the selected profile. Copied fields survive the editor draft round trip. A regular resize keeps other fields inherited. [Phone and GP32 comparisons and three tests](checks/2026-12-30-touch-copy.md) passed on Linux. Android rotation remains unverified.

@@ -25,6 +25,38 @@ RUNTIMES = {
 OTHER_LINKS = {'bada', 'pocketpc', 'gizmondo'}  # CMake and rustc
 
 
+class LinkInventoryError(ValueError):
+    """A bounded diagnostic safe to print before the link workspace disappears."""
+
+
+def _input_label(value):
+    # Treat LLD text as untrusted. Never echo a path, command, or arbitrary malformed row.
+    name = value.rsplit('/', 1)[-1]
+    if len(name) <= 80 and re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.+-]*\.(?:a|o|bc|lds?|so(?:\.[0-9]+)*)', name):
+        return name
+    return f'<redacted:{len(value)} chars>'
+
+
+def _rejected_trace_label(line):
+    # An unsupported member spelling can still identify a useful archive.
+    prefix, marker, tail = line.rpartition('.a(')
+    if marker:
+        length = len(tail.removesuffix(')'))
+        return f"{_input_label(prefix + '.a')} malformed_member_chars={length}"
+    return _input_label(line)
+
+
+def _count(value):
+    # Bound even a sum larger than Python's integer-to-string conversion limit.
+    return str(value) if abs(value) < 10**9 else '<large>'
+
+
+def _failure(product, reason, stats_lines='?', trace_lines='?', detail=''):
+    message = (f'NDK link product={_input_label(product)}: {reason} '
+               f'stats_lines={stats_lines} trace_lines={trace_lines} {detail}')
+    return LinkInventoryError(message.rstrip()[:480])
+
+
 def digest(path):
     with path.open('rb') as stream:
         result = sha256()
@@ -54,45 +86,83 @@ def archive_name(file, toolchain, product):
 def inventory(toolchain, product, stats, trace):
     """Join LLD archive counts to member names. Repeated -l options can report the same file twice."""
     rows = stats.splitlines()
+    lines = trace.splitlines()
+
+    def failure(reason, detail):
+        return _failure(product, reason, len(rows), len(lines), detail)
+
+    def archive(name, position, evidence):
+        try:
+            file = Path(name).resolve(strict=True)
+            key, component = archive_name(file, toolchain, product)
+            return file, key, component
+        except (OSError, RuntimeError, ValueError) as exc:
+            reason = 'Unexpected static archive' if isinstance(exc, ValueError) else 'Cannot resolve archive'
+            raise failure(reason, f'{position} input={_input_label(name)} {evidence}') from None
+
     if not rows or rows[0] != 'members\textracted\tarchive':
-        raise ValueError('Missing LLD archive statistics')
+        raise failure('Missing LLD archive statistics', 'stats[1] expected=members/extracted/archive')
     counts = Counter()
     archives = {}
-    for row in rows[1:]:
-        size, used, name = row.split('\t')
-        file = Path(name).resolve(strict=True)
-        key, component = archive_name(file, toolchain, product)
-        if not 0 <= int(used) <= int(size) or not file.is_file():
-            raise ValueError(f'Invalid archive row: {row}')
-        if key not in archives:
-            archives[key] = dict(component=component, sha256=digest(file), members=int(size), extracted=[])
-        if archives[key]['members'] != int(size):
-            raise ValueError(f'Inconsistent archive size: {key}')
-        counts[key] += int(used)
+    for index, row in enumerate(rows[1:], 2):
+        position = f'stats[{index}]'
+        fields = row.split('\t')
+        if len(fields) != 3:
+            detail = f'{position} fields={len(fields)} chars={len(row)}'
+            if len(fields) >= 3:
+                detail += ' input=' + _input_label(fields[2])
+            raise failure('Invalid archive row', detail)
+        size, used, name = fields
+        try:
+            size, used = int(size), int(used)
+        except ValueError:
+            raise failure('Invalid archive counts', f'{position} input={_input_label(name)}') from None
+        evidence = f'members={_count(size)} extracted={_count(used)}'
+        file, key, component = archive(name, position, evidence)
+        try:
+            if not 0 <= used <= size or not file.is_file():
+                raise failure('Invalid archive row', f'{position} input={_input_label(name)} {evidence}')
+            if key not in archives:
+                archives[key] = dict(component=component, sha256=digest(file), members=size, extracted=[])
+        except OSError:
+            raise failure('Cannot read archive', f'{position} input={_input_label(name)} {evidence}') from None
+        if archives[key]['members'] != size:
+            raise failure('Inconsistent archive size', f'{position} input={_input_label(name)} {evidence}')
+        counts[key] += used
 
     ndk_files = {}
     objects = []
-    for line in trace.splitlines():
+    for index, line in enumerate(lines, 1):
+        position = f'trace[{index}]'
         member = re.fullmatch(r'(.+\.a)\(([^()/\\\t]+)\)', line)
         if member:
-            key, _ = archive_name(Path(member[1]).resolve(strict=True), toolchain, product)
+            evidence = 'member=' + _input_label(member[2])
+            _, key, _ = archive(member[1], position, evidence)
             if key not in archives:
-                raise ValueError(f'Archive missing from LLD statistics: {key}')
+                raise failure('Archive missing from LLD statistics',
+                              f'{position} input={_input_label(key)} {evidence}')
             archives[key]['extracted'].append(member[2])
             continue
-        file = Path(line).resolve()
-        if file.is_relative_to(toolchain) and file.suffix in ('.o', '.so'):
-            ndk_files[file.relative_to(toolchain).as_posix()] = digest(file)
-        elif file.suffix == '.o' and not file.name.startswith('crt'):
+        try:
+            file = Path(line).resolve()
+            if file.is_relative_to(toolchain) and file.suffix in ('.o', '.so'):
+                ndk_files[file.relative_to(toolchain).as_posix()] = digest(file)
+                continue
+        except (OSError, RuntimeError, ValueError):
+            raise failure('Cannot read link input', f'{position} input={_rejected_trace_label(line)}') from None
+        if file.suffix == '.o' and not file.name.startswith('crt'):
             # The driver may already have removed temporary objects compiled in this invocation.
             objects.append(file.name)
         else:
-            raise ValueError(f'Unexpected link input: {line}')
+            raise failure('Unexpected link input', f'{position} input={_rejected_trace_label(line)}')
     for key, entry in archives.items():
-        if counts[key] != len(entry['extracted']):
-            raise ValueError(f'Incomplete archive member trace: {key}')
+        traced = len(entry['extracted'])
+        if counts[key] != traced:
+            detail = f'input={_input_label(key)} extracted={_count(counts[key])} traced={traced}'
+            raise failure('Incomplete archive member trace', detail)
     if not objects or not any(name.endswith('.o') for name in ndk_files):
-        raise ValueError('Missing direct or NDK startup objects')
+        startup = sum(name.endswith('.o') for name in ndk_files)
+        raise failure('Missing direct or NDK startup objects', f'direct={len(objects)} startup={startup}')
     return dict(archives=archives, ndkInputs=ndk_files, objects=objects)
 
 
@@ -100,6 +170,25 @@ def write_json(dest, fields):
     with dest.open('x', encoding='utf-8') as stream:
         json.dump(fields, stream, sort_keys=True, indent=2)
         stream.write('\n')
+
+
+def _traced_link(driver, args, toolchain, stats):
+    product = Path(args[-1]).name
+    try:
+        trace = subprocess.run([driver, '-Xlinker', '--trace', '-Xlinker', '--print-archive-stats=' + str(stats),
+                                *args], stdout=subprocess.PIPE, check=True, text=True).stdout
+    except UnicodeDecodeError as exc:
+        try:
+            size = stats.stat().st_size
+        except OSError:
+            size = '?'
+        detail = f'trace_offset={exc.start} stats_bytes={size}'
+        raise _failure(product, 'Cannot decode LLD trace', detail=detail) from None
+    try:
+        rows = stats.read_text()
+    except (OSError, UnicodeDecodeError):
+        raise _failure(product, 'Cannot read LLD statistics', trace_lines=len(trace.splitlines())) from None
+    return inventory(toolchain, product, rows, trace)
 
 
 def link(driver, args):
@@ -117,10 +206,11 @@ def link(driver, args):
         if receipt.exists() or binary.exists() or binary.is_symlink():
             raise ValueError(f'Refusing a repeated Android link for {binary.name}')
         with TemporaryDirectory() as work:
-            stats = Path(work) / 'stats'
-            trace = subprocess.run([driver, '-Xlinker', '--trace', '-Xlinker', '--print-archive-stats=' + str(stats),
-                                    *args], stdout=subprocess.PIPE, check=True, text=True).stdout
-            inputs = inventory(toolchain, binary.name, stats.read_text(), trace)
+            try:
+                inputs = _traced_link(driver, args, toolchain, Path(work) / 'stats')
+            except LinkInventoryError as error:
+                print(error, file=sys.stderr, flush=True)
+                raise
     subprocess.run([driver.parent / 'llvm-strip', '--strip-unneeded', binary], check=True)
     if log:
         write_json(receipt, dict(driver=driver.name, sha256=digest(binary), **inputs))
@@ -175,4 +265,8 @@ if __name__ == '__main__':
     if sys.argv[1] == 'verify':
         verify(Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4])
     else:
-        link(Path(sys.argv[1]), sys.argv[2:])
+        try:
+            link(Path(sys.argv[1]), sys.argv[2:])
+        except LinkInventoryError:
+            # The bounded message was already flushed while the workspace existed.
+            sys.exit(1)
