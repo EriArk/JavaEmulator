@@ -148,12 +148,10 @@ public final class SharedProfiles {
         public synchronized Catalog read(File root) throws IOException {
             Catalog c = new Catalog();
             if (root == null) return c;
-            AtomicFile file = new AtomicFile(new File(root,FILE));
-            if (!file.getBaseFile().exists() && !new File(root,FILE+".bak").exists())
-                return graphics ? legacyGraphics(root) : c;
+            File file = existingCatalog(root, FILE);
+            if (file == null) return graphics ? legacyGraphics(root) : c;
             try {
-                if(file.getBaseFile().length()>1024*1024) throw new IOException("Profiles file is too large");
-                c=JSON.fromJson(new String(file.readFully(),StandardCharsets.UTF_8),Catalog.class);
+                c=JSON.fromJson(new String(new AtomicFile(file).readFully(),StandardCharsets.UTF_8),Catalog.class);
                 validate(c); return c;
             } catch(RuntimeException e){throw new IOException("Invalid shared profiles",e);}
         }
@@ -462,13 +460,19 @@ public final class SharedProfiles {
         if(source.version==1) GRAPHICS.importCatalog(graphicsFromLegacy(source),destination);
         CONTROLS.importCatalog(source,destination);
     }
+    // A library can have no shared profiles. A backup alone still needs AtomicFile recovery.
+    private static File existingCatalog(File root, String name) throws IOException {
+        File file = new File(root, name);
+        if (!file.exists() && !new File(root, name + ".bak").exists()) return null;
+        if (file.length() > 1024 * 1024) throw new IOException("Profiles file is too large");
+        return file;
+    }
     private static Catalog rawLegacy(File root) throws IOException {
         if(root==null)return null;
-        AtomicFile f=new AtomicFile(new File(root,FILE));
-        if(!f.getBaseFile().exists() && !new File(root,FILE+".bak").exists())return null;
-        if(f.getBaseFile().length()>1024*1024)throw new IOException("Profiles file is too large");
+        File file = existingCatalog(root, FILE);
+        if (file == null) return null;
         try {
-            Catalog c=JSON.fromJson(new String(f.readFully(),StandardCharsets.UTF_8),Catalog.class);
+            Catalog c=JSON.fromJson(new String(new AtomicFile(file).readFully(),StandardCharsets.UTF_8),Catalog.class);
             if(c==null)throw new IOException("Invalid profiles file");
             return c.version==1?c:null;
         }catch(RuntimeException e){throw new IOException("Invalid legacy profiles",e);}
