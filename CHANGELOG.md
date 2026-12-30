@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Select the public Tamagotchi bridge variant for the debug preview
+
+The combined debug selection requests the release Tamagotchi library while retaining its RC 11 digest check. [Local configuration test and remaining AGP checks](docs/checks/2026-12-30-joint-preview.md#tamagotchi-variant).
+
 ## 2026-12-30 — Verify the joint ARM64 inputs and downloaded libraries
 
 Verified the fresh public and joint stages for #161. Added independent checks of the native link inventory and the 14 downloaded library hashes. [Real inputs, simulated archive, Git and limitations](docs/checks/2026-12-30-joint-stage.md).

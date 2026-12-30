@@ -470,7 +470,17 @@ if (gradle.ext.has('releaseHandhelds')) {
     android.defaultConfig.buildConfigField 'boolean', 'ASHA_PROBE', 'true'
     android.packagingOptions.jniLibs.useLegacyPackaging = true
     gradle.ext.releaseHandhelds.each { name ->
-        dependencies.add('implementation', project(":$name-probe"))
+        if (preview && name == 'tamagotchi') {
+            // The preview checks the public ndk-build output against its release pin.
+            // Select that bridge variant only. The app and other engines stay debug.
+            def type = com.android.build.api.attributes.BuildTypeAttr
+            def releaseType = objects.named(type, 'release')
+            dependencies.add('implementation', project(":$name-probe")) { bridge ->
+                bridge.attributes { attributes -> attributes.attribute(type.ATTRIBUTE, releaseType) }
+            }
+        } else {
+            dependencies.add('implementation', project(":$name-probe"))
+        }
         android.sourceSets.main.java.srcDir rootProject.file("engines/$name/host")
     }
     android.sourceSets.main.java.srcDirs rootProject.file('engines/asha/java'), rootProject.file('build/iphone/sdl-java')

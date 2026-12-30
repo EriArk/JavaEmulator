@@ -115,6 +115,26 @@ failed as expected. The archived output of a separate touch instrumentation
 APK was also rejected because it had no native library declaration.
 These parser checks do not confirm the signature or layout of a joint APK.
 
+## Tamagotchi variant
+
+The [app](../../app/build.gradle) requests the release variant only for
+the public Tamagotchi bridge in the joint preview. The application itself
+stays debug. The public and separate portable selections are unchanged.
+The bridge and the TamaLIB source trees match [RC 11](2026-12-20-rc11.md)
+at Git tree IDs `e1e55b07a5283668b1c6071fb35c1ccd6bc57d2c` and
+`07380effa0a73a9e247306c0b34c8b7e97329cb7`. Both use NDK 22.1.7171670.
+The dependency request uses [AGP BuildTypeAttr](https://developer.android.com/reference/tools/gradle-api/8.5/com/android/build/api/attributes/BuildTypeAttr)
+and [Gradle dependency attributes](https://github.com/gradle/gradle/blob/v8.7.0/subprojects/core-api/src/main/java/org/gradle/api/artifacts/ModuleDependency.java#L166-L176).
+
+The [Groovy projection](../../tools/portable-distribution/preview.groovy)
+checked the sole variant request with stand-ins, rejected 41 invalid
+selections and produced 59 and 89 IDs validated by the Python catalogue
+checks. The local log is in the directory named by
+`build/continuation-1229/preview-release-path`. This does not verify AGP
+resolution. Confirm the selected variant, ndk-build options and final
+`libabysstama.so` against the unchanged [packaged pin](../../tools/remote-build/joint-public.sha256)
+during the server run.
+
 ## Remaining evidence
 
 A clean checkout on the authorized builder must still compile the full

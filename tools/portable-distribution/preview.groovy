@@ -5,6 +5,8 @@ assert args.size() == 1 : 'Pass a fresh directory for the projected BuildConfig.
 def out = new File(args[0])
 assert out.mkdirs()
 def shell = new GroovyShell()
+shell.classLoader.parseClass("""package com.android.build.api.attributes
+class BuildTypeAttr { static final String ATTRIBUTE = 'BuildType' }""")
 def stub = 'class GradleException extends RuntimeException { GradleException(String s) { super(s) } }\n'
 def text = new File('settings.gradle').text
 def settings = shell.parse(stub + text.substring(text.indexOf('def publicSet'), text.indexOf("if (providers.gradleProperty('wipiProbe')")))
@@ -30,6 +32,7 @@ def run = { props, boolean preview ->
                 if (!v.ignore) variants << flavor + '-' + kind
             }
         }]
+    def types = [:]
     def ext = [:]
     ext.has = { key -> ext.containsKey(key) }
     def inputs = new Binding([
@@ -40,13 +43,25 @@ def run = { props, boolean preview ->
         project:{ k -> assert modules.containsKey(k.toString()); modules[k.toString()] },
         findProject:{ k -> modules[k.toString()] }, file:{ path -> path.toString() },
         rootProject:[file:{ path -> path.toString() }],
-        dependencies:[add:{ scope, module, end = null -> if (module instanceof Map) projects << [scope, module.projectDir] }],
+        objects:[named:{ type, name -> assert type.name == 'com.android.build.api.attributes.BuildTypeAttr'; name }],
+        dependencies:[add:{ scope, module, end = null ->
+            if (module instanceof Map) {
+                projects << [scope, module.projectDir]
+                if (end) end([attributes:{ configure ->
+                    configure([attribute:{ key, value ->
+                        assert key == 'BuildType'
+                        assert types.put(module.projectDir, value) == null
+                    }])
+                }])
+            }
+        }],
         apply:{ entry -> assert entry.from == 'engines/handheld/preview.gradle'; selection.run() }
     ])
     [settings, app, selection].each { it.binding = inputs }
     settings.run()
     app.run()
     assert variants == (preview ? ['fdroid-debug'] : ['fdroid-debug', 'fdroid-release'])
+    assert types == (preview ? ['engines/tamagotchi/bridge':'release'] : [:])
     assert projects.collect { it[1] }.toSet() == modules.values()*.projectDir.toSet()
     assert modules.size() == (preview ? 60 : 45) && modules.size() == projects.size()
     assert projects.count { it[0] == 'debugImplementation' } == (preview ? 15 : 0)
