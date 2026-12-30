@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — MRE karaoke timestamp overlap
+
+Added [MRE host probes](docs/checks/2026-12-30-mre-type.md) that compare requested widths against live glyph advances and inspect the player layer before and after each draw. One overlap remains on the current font. No device or packaging change.
+
 ## 2026-12-30 — GameKing transfer timing and saves (#94, #161)
 
 Fixed missed GameKing button changes and skipped audio values during memory transfers. Kept v1 slot size and marked unfinished transfers so old builds refuse them. [GM-218 and GM-220 host checks](docs/checks/2026-12-30-pocket-io.md).
