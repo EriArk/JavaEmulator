@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Backup export constructor selection (2026-12-30)
+
+**Local source.** The exporter now passes an explicitly typed application to the archive. Three transfer classes compiled against the cached Android dependencies. The [compiler evidence](checks/2026-12-30-joint-transfer-java.md) covers the overload and separate provider inventory. A complete build and backup round trip remain open.
+
 ## Folder installation after a system picker grant (#196) (2026-12-30)
 
 [Six Android processes](checks/2026-12-30-folder-manager.md) confirmed read-only access after restarts, pre-install artwork, selective installation and removal after access loss. One uninstalled card disappeared. The installed game and source file hashes stayed intact. Local Android 13 subset only.

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Backup export constructor selection
+
+**Unreleased.** Fixed an ambiguous archive constructor during backup export. Verified the selected Android context overload and 13 class files from three sources in a [targeted compiler check](docs/checks/2026-12-30-joint-transfer-java.md).
+
 ## 2026-12-30 — Folder installation after a system picker grant (#196)
 
 Verified [the system folder picker and offline removal](docs/checks/2026-12-30-folder-manager.md) across the phone and Classic handheld screens. No installation added play history. The local test package was removed. Real removable media and Retroid remain open.

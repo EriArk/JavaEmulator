@@ -234,27 +234,28 @@ public class LibraryImportModel extends AndroidViewModel {
 		libraryRoot = backupSource = null;
 		singleGame = singleData = singleConfig = null;
 		busy = true; cancelled.set(false); preview = null;
-		state.setValue(new State(true, getApplication().getString(R.string.transfer_saving), 0, 0, null, null));
+		Application app = getApplication();
+		state.setValue(new State(true, app.getString(R.string.transfer_saving), 0, 0, null, null));
 		executor.execute(() -> {
-			try (java.io.Closeable saves = ExternalLibrary.reserveGp32Saves(getApplication())) {
+			try (java.io.Closeable saves = ExternalLibrary.reserveGp32Saves(app)) {
 				cleanBackup();
-				android.app.ActivityManager manager = getApplication().getSystemService(android.app.ActivityManager.class);
+				android.app.ActivityManager manager = app.getSystemService(android.app.ActivityManager.class);
 				List<android.app.ActivityManager.RunningAppProcessInfo> processes = manager.getRunningAppProcesses();
 				if (processes != null) for (android.app.ActivityManager.RunningAppProcessInfo process : processes)
-					if (process.processName.equals(getApplication().getPackageName() + ":midlet"))
-						throw new java.io.IOException(getApplication().getString(R.string.transfer_exit_before_backup));
-				HandheldBackup.migratePieceBase(getApplication(), new File(Config.getEmulatorDir()));
-				int count = new LibraryArchive(cancelled, getApplication()).export(new File(Config.getEmulatorDir()),
-						repository.getAll().firstOrError().blockingGet(), getApplication().getCacheDir(), () -> {
-					java.io.OutputStream out = getApplication().getContentResolver().openOutputStream(uri, "wt");
-					if (out == null) throw new java.io.IOException(getApplication().getString(R.string.transfer_cannot_write_backup));
+					if (process.processName.equals(app.getPackageName() + ":midlet"))
+						throw new java.io.IOException(app.getString(R.string.transfer_exit_before_backup));
+				HandheldBackup.migratePieceBase(app, new File(Config.getEmulatorDir()));
+				int count = new LibraryArchive(cancelled, app).export(new File(Config.getEmulatorDir()),
+						repository.getAll().firstOrError().blockingGet(), app.getCacheDir(), () -> {
+					java.io.OutputStream out = app.getContentResolver().openOutputStream(uri, "wt");
+					if (out == null) throw new java.io.IOException(app.getString(R.string.transfer_cannot_write_backup));
 					return out;
 				});
 				busy = false;
-				state.postValue(new State(false, getApplication().getResources().getQuantityString(R.plurals.transfer_backup_saved, count, count), 0, 0, null, null));
+				state.postValue(new State(false, app.getResources().getQuantityString(R.plurals.transfer_backup_saved, count, count), 0, 0, null, null));
 			} catch (Exception e) {
 				busy = false;
-				state.postValue(new State(false, getApplication().getString(R.string.transfer_backup_failed, LibraryTransferFailure.message(getApplication(),e)), 0, 0, null, null));
+				state.postValue(new State(false, app.getString(R.string.transfer_backup_failed, LibraryTransferFailure.message(app,e)), 0, 0, null, null));
 			}
 		});
 	}
