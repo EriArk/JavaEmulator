@@ -264,12 +264,18 @@ public final class LibraryArchive {
     private static final class Stage extends File implements HandheldBackup.VerifiedStage {
         private static final long serialVersionUID = 1L;
         private final transient Map<String, Firmware> firmware;
+        private final transient Map<String, Map<String, String>> machines;
         private final transient FirmwarePreferences preferences;
 
-        Stage(File path, Map<String, Firmware> firmware, FirmwarePreferences preferences) {
+        Stage(File path, Map<String, Firmware> firmware, Map<String, Map<String, String>> machines,
+              FirmwarePreferences preferences) {
             super(path.getPath());
             this.firmware = firmware;
+            this.machines = machines;
             this.preferences = preferences;
+        }
+        @Override public Map<String, String> zaurusHashes(String id) {
+            return machines.getOrDefault(id, Collections.emptyMap());
         }
         @Override public Map<String, String> firmwareHashes(HandheldBackup card, AtomicBoolean cancelled) throws IOException {
             Firmware set = firmware.get(card.engine);
@@ -290,6 +296,12 @@ public final class LibraryArchive {
         if (depth > 24 || Files.isSymbolicLink(file.toPath())) throw LibraryTransferFailure.of(R.string.library_transfer_unsafe_path,"Unsupported backup path");
         if (!file.exists()) return;
         safeName(file.getName());
+        if (depth == 1 && file.getName().equalsIgnoreCase("machine")
+                && root.toPath().relativize(file.getParentFile().toPath()).toString()
+                        .replace(File.separatorChar, '/').matches("zaurus/packages/[0-9a-f]{64}")) {
+            if (!file.getName().equals("machine")) throw new IOException("Ambiguous Zaurus machine path");
+            HandheldBackup.checkZaurusMachine(file, true);
+        }
         if (file.isDirectory()) {
             File[] children = file.listFiles();
             if (children == null) throw LibraryTransferFailure.of(R.string.library_transfer_source_access,"Cannot read " + file.getName());
@@ -312,14 +324,18 @@ public final class LibraryArchive {
             File compact = File.createTempFile("zaurus-backup-", ".tmp");
             long modified = file.lastModified();
             try {
-                ZaurusDiskBackup.encode(file, compact);
+                ZaurusDiskBackup.encode(file, compact, cancelled, MAX_BYTES - bytes);
                 if (file.lastModified() != modified) throw new IOException("Zaurus disk changed during backup");
                 packFile(compact, path.substring(0,path.lastIndexOf('/') + 1) + ZaurusDiskBackup.PORTABLE, zip, hashes);
             } finally { compact.delete(); }
             return;
         }
-        if (file.getName().equals(ZaurusDiskBackup.PORTABLE) && new File(file.getParentFile(),"microdrive.img").isFile()
-                && path.startsWith("zaurus/packages/")) return;
+        if (file.getName().equals(ZaurusDiskBackup.PORTABLE)
+                && path.matches("zaurus/packages/[0-9a-f]{64}/machine/microdrive\\.extents")) {
+            // A launch may have installed the raw disk before removing the old compact copy.
+            if (new File(file.getParentFile(), "microdrive.img").isFile()) return;
+            ZaurusDiskBackup.validate(file, cancelled);
+        }
         packFile(file, path, zip, hashes);
     }
 
@@ -420,11 +436,26 @@ public final class LibraryArchive {
             JsonObject manifest = readManifest(stage);
             JsonObject expected = manifest.getAsJsonObject("files");
             if (expected.size() != hashes.size()) throw LibraryTransferFailure.of(R.string.library_transfer_source_invalid,"Backup is incomplete");
+            Map<String, Map<String, String>> machines = new HashMap<>();
             for (Map.Entry<String, String> file : hashes.entrySet()) {
                 JsonElement hash = expected.get(file.getKey());
                 if (hash == null || !hash.isJsonPrimitive() || !hash.getAsJsonPrimitive().isString()
                         || !file.getValue().equals(hash.getAsString()))
                     throw LibraryTransferFailure.of(R.string.library_transfer_source_invalid,"Backup checksum mismatch: " + file.getKey());
+                if (file.getKey().startsWith("zaurus/packages/")) {
+                    String[] parts = file.getKey().split("/", 5);
+                    if (parts[3].equalsIgnoreCase("machine")) {
+                        if (!parts[3].equals("machine") || parts.length != 5)
+                            throw new IOException("Invalid Zaurus machine path");
+                        machines.computeIfAbsent(parts[2], id -> new HashMap<>()).put(parts[4], file.getValue());
+                    }
+                }
+            }
+            for (String id : machines.keySet()) {
+                File machine = new File(stage, "zaurus/packages/" + id + "/machine");
+                HandheldBackup.checkZaurusMachine(machine, false);
+                File compact = new File(machine, ZaurusDiskBackup.PORTABLE);
+                if (compact.isFile()) ZaurusDiskBackup.validate(compact, cancelled);
             }
             if (manifest.get("version").getAsInt() == 3) {
                 JsonObject selections = manifest.getAsJsonObject("firmware");
@@ -442,7 +473,7 @@ public final class LibraryArchive {
                 throw new IOException("Unexpected firmware in a legacy backup");
             }
             complete = true;
-            return new Stage(stage, firmware, preferences);
+            return new Stage(stage, firmware, machines, preferences);
         } catch (RuntimeException e) {
             if (e instanceof CancellationException) throw e;
             throw LibraryTransferFailure.caused(R.string.library_transfer_source_invalid,"Invalid AbyssME backup", e);

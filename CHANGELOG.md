@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep restored Zaurus disks and checkpoints together
+
+Local builds can transfer a Sharp Zaurus disk and its session without mixing in files from a different save. Restoring over an existing machine leaves the local state intact. [Checks and limits](docs/checks/2026-12-30-zaurus-backup.md).
+
 ## 2026-12-30 — Zodiac battery polling and OpenQuest saves
 
 Local Zodiac changes keep ScummVM running across periodic power queries. [Host checks](docs/checks/2026-12-30-zodiac-compat.md) exercised OpenQuest input, PCM, a real save and recovery after interrupted writes.

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Keep restored Zaurus disks and checkpoints together (2026-12-30)
+
+Local source only. The transfer tool restores a complete machine into a new or empty location and preserves any existing local session. Compact Microdrives survive another export before Play. [JVM and Linux checks](checks/2026-12-30-zaurus-backup.md) cover 16 transfer cases, first and repeated disk opening without HDD1, and 24 related regressions. No firmware boot or device acceptance.
+
 ## Zodiac battery polling and OpenQuest saves (2026-12-30)
 
 The standalone Zodiac runner now answers the read-only battery query that interrupted ScummVM. [Linux host checks](checks/2026-12-30-zodiac-compat.md) reached the OpenQuest office, saved, interrupted two replacements, recovered the original slot in fresh processes and opened the cabinet. A generated AGI scene and 16 module lists were checked separately. No Kyra, 68k launcher, full-game or device acceptance.

@@ -80,6 +80,7 @@ final class HandheldBackup {
     interface VerifiedStage {
         Map<String, String> firmwareHashes(HandheldBackup card, AtomicBoolean cancelled) throws IOException;
         void restoreSelection(HandheldBackup card, File destination) throws IOException;
+        Map<String, String> zaurusHashes(String id);
     }
 
     static final List<String> FIRMWARE_ENGINES = Collections.unmodifiableList(Arrays.asList("psion", "newton", "zodiac"));
@@ -274,6 +275,10 @@ final class HandheldBackup {
         checkPath(destination, new File(destination, card()));
         checkPath(destination, new File(destination, data()));
         destination = destination.getCanonicalFile();
+        if (engine.equals("zaurus")) {
+            restoreZaurus(destination, cancelled);
+            return;
+        }
         if (firmwarePackage != null) restoreFirmware(destination, cancelled);
         File system = new File(root, engine + "/system");
         if (engine.equals("piece") && !new File(destination, "piece/system/base").exists()) {
@@ -318,6 +323,118 @@ final class HandheldBackup {
                 merge(saves, local, cancelled);
         }
         restoreCard(new File(root, card()), new File(destination, card()), cancelled);
+    }
+
+    // A .frond checkpoint loads its writable NAND from the same folder. The shared
+    // factory NAND in zaurus/system cannot fill in for that file or for this disk.
+    static void checkZaurusMachine(File folder, boolean exporting) throws IOException {
+        if (!Files.isDirectory(folder.toPath(), LinkOption.NOFOLLOW_LINKS))
+            throw new IOException("Invalid Zaurus machine folder");
+        File[] files = folder.listFiles();
+        if (files == null) throw new IOException("Cannot read Zaurus machine");
+        boolean session = false, nand = false, disk = false, needsDisk = false;
+        for (File file : files) {
+            String name = file.getName();
+            if (Files.isSymbolicLink(file.toPath())) throw new IOException("Linked Zaurus machine file");
+            if (!name.equals(".nomedia")) needsDisk = true;
+            if (name.endsWith(".frond")) session = true;
+            else if (name.equals("nand.frondnand")) nand = true;
+            else if (name.equals("microdrive.img")) {
+                if (!exporting) throw new IOException("Expected a compact Zaurus disk in backup");
+                disk = true;
+            } else if (name.equals("microdrive.extents")) {
+                if (exporting && file.isFile() && new File(folder, "microdrive.img").isFile()) continue;
+                disk = true;
+            }
+            else continue;
+            if (!file.isFile() || file.length() == 0)
+                throw new IOException("Invalid Zaurus machine file " + name);
+        }
+        if (needsDisk && !disk) throw new IOException("Missing Zaurus Microdrive");
+        if (session != nand) throw new IOException("Incomplete Zaurus checkpoint and NAND");
+
+        // Frond stores this identity in the PCMCIA state. The first save may have
+        // published its checkpoint before renaming the pending ID.
+        File identity = new File(folder, "microdrive.id");
+        if (!identity.exists()) identity = new File(folder, ".microdrive.id.pending");
+        if (session || identity.exists()) {
+            if (!identity.isFile() || identity.length() != 32
+                    || !new String(Files.readAllBytes(identity.toPath()), StandardCharsets.US_ASCII).matches("[0-9a-f]{32}"))
+                throw new IOException("Missing or invalid Zaurus Microdrive identity");
+        }
+    }
+
+    // Keep the extracted copy reusable on retry. Verify the bytes actually written to
+    // the private directory, including journals and files unknown to this app version.
+    private static void copyMachine(File source, Path pending, String prefix, Map<String, String> hashes,
+                                    AtomicBoolean cancelled) throws IOException {
+        checkCancelled(cancelled);
+        if (!Files.isDirectory(source.toPath(), LinkOption.NOFOLLOW_LINKS))
+            throw new IOException("Invalid Zaurus machine directory");
+        Files.createDirectory(pending);
+        File[] children = source.listFiles();
+        if (children == null) throw new IOException("Cannot read Zaurus machine");
+        if (hashes != null && (children.length == 0 || hashes.containsKey(prefix))) {
+            if (!"directory".equals(hashes.remove(prefix))) throw new IOException("Zaurus machine changed after preview");
+        }
+        for (File file : children) {
+            String name = prefix + file.getName();
+            Path copy = pending.resolve(file.getName());
+            if (Files.isDirectory(file.toPath(), LinkOption.NOFOLLOW_LINKS)) {
+                copyMachine(file, copy, name + "/", hashes, cancelled);
+            } else {
+                String expected = hashes == null ? null : hashes.remove(name);
+                if (hashes != null && expected == null) throw new IOException("Unexpected Zaurus machine file");
+                String hash = fingerprint(file, copy, cancelled);
+                if (expected != null && !hash.equals(expected))
+                    throw new IOException("Zaurus machine changed after preview");
+            }
+        }
+    }
+
+    private void restoreZaurus(File destination, AtomicBoolean cancelled) throws IOException {
+        checkCancelled(cancelled);
+        File source = new File(root, card()), target = new File(destination, card());
+        File machine = new File(source, "machine"), live = new File(target, "machine");
+        checkPath(root, machine);
+        checkPath(destination, live);
+        boolean incoming = !Files.notExists(machine.toPath(), LinkOption.NOFOLLOW_LINKS);
+        if (incoming) checkZaurusMachine(machine, false);
+        if (live.exists() && !live.isDirectory()) throw new IOException("Invalid local Zaurus machine");
+        boolean fresh = !target.exists();
+        boolean install = !live.exists() || emptyDirectory(live);
+        File[] members = source.listFiles();
+        if (members == null || !Files.isRegularFile(new File(source, "card.properties").toPath(), LinkOption.NOFOLLOW_LINKS))
+            throw new IOException("Missing Zaurus card");
+        if (!target.getCanonicalFile().equals(target) || !fresh && !target.isDirectory())
+            throw new IOException("Invalid Zaurus card destination");
+        Files.createDirectories(target.getParentFile().toPath());
+        File staging = Files.createTempDirectory(target.getParentFile().toPath(), ".restore-").toFile();
+        try {
+            File pending = new File(staging, "machine");
+            if (install) {
+                Map<String, String> hashes = root instanceof VerifiedStage
+                        ? new HashMap<>(((VerifiedStage) root).zaurusHashes(id)) : null;
+                if (incoming) copyMachine(machine, pending.toPath(), "", hashes, cancelled);
+                if (hashes != null && !hashes.isEmpty()) throw new IOException("Incomplete Zaurus machine after preview");
+            }
+            merge(new File(root, "zaurus/system"), new File(destination, "zaurus/system"), cancelled);
+            merge(new File(root, data()), new File(destination, data()), cancelled);
+            for (File file : members) {
+                if (file.equals(machine)) continue;
+                if (file.getName().equalsIgnoreCase("machine")) throw new IOException("Ambiguous Zaurus machine path");
+                merge(file, new File(fresh ? staging : target, file.getName()), cancelled);
+            }
+            checkPath(destination, live);
+            checkCancelled(cancelled);
+            // A nonempty local machine wins even when it contains only a disk, a
+            // pending restore or a single sidecar. Never fill holes across histories.
+            if (fresh) {
+                Files.move(staging.toPath(), target.toPath(), StandardCopyOption.ATOMIC_MOVE);
+            } else if (incoming && install && (!live.exists() || emptyDirectory(live))) {
+                Files.move(pending.toPath(), live.toPath(), StandardCopyOption.ATOMIC_MOVE);
+            }
+        } finally { LibraryArchive.remove(staging); }
     }
 
     // The original disk, transfer record and portable files form one save history.

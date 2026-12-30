@@ -4,6 +4,17 @@ Available from **Settings > Library > Library transfer**, including the 0.3
 beta releases. Keep the original installation and a
 backup until you have checked your games and saves in the destination app.
 
+## Sharp Zaurus in local development builds
+
+Close the player before backup or restore. Keep the ZIP private. It can
+contain personal data and system files. Restore keeps an existing local
+machine intact, even when only part of it is present. A fresh machine
+gets its disk, writable NAND and checkpoint together. The compact disk
+can be backed up again before Play. Opening it needs a compatible NAND
+image. The original HDD1 seed is only needed to create a new disk.
+
+See the [transfer checks and limits](checks/2026-12-30-zaurus-backup.md).
+
 ## From J2ME Loader
 
 In J2ME Loader 1.9.1, export a ZIP from **Settings > Backup**. In AbyssME select **Import from J2ME Loader > Backup ZIP**, choose that file and review the games and saves before importing. **Restore backup** also recognizes this format.
