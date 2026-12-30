@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GameKing homebrew startup timing (#94, #161)
+
+**Local test.** The [GM-218 homebrew launcher](docs/checks/2026-12-30-gameking-guest.md) models waiting for the start effect in two author games. No change to production firmware or game audio.
+
 ## 2026-12-30 — Shared ARM audio calculation (#161)
 
 **Unreleased.** Extended the signed halfword accumulator correction to the shared and Motorola ARM players. [Two targeted instruction runs and an older GP32 slot](docs/checks/2026-12-30-arm-mixer.md) matched on Linux.

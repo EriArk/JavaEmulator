@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GameKing homebrew startup timing (#94, #161) (2026-12-30)
+
+**Linux test launcher only.** An optional busy timer separates starting from firing in Aerial Mini and AntiAir Mini. [The two author releases](checks/2026-12-30-gameking-guest.md) resumed with 44 matching frames and states. The running app, audio mixer and firmware requirements are unchanged.
+
 ## Shared ARM audio calculation (#161) (2026-12-30)
 
 **Local source.** The shared and Motorola ARM adapters now match all 32 expected PCM samples and 20 accumulator cases each. [A short GP32 homebrew replay](checks/2026-12-30-arm-mixer.md) preserved the older slot and matched video and audio. That guest’s use of the affected instruction is unknown.

@@ -4,7 +4,35 @@ from pathlib import Path
 import sys
 
 
-def jump_bank(count_effects=False, *, trace_sound=False):
+def _effect_timer(rom, ram):
+    # Test-only GM-218 service for the single-ID, one-shot B scripts in
+    # the two pinned cartridges. Count nibbles without decoding any audio.
+    # The caller has saved registers and masked IRQs. $35 stays zero here.
+    ram(0xe00,
+        'd8 c9 44 d0 0a '                        # CLD, dispatch rate
+        'b2 80 18 69 08 85 13 64 12 60 '         # pitch = (8 + index) * 256
+        'c9 4e d0 03 4c 80 0e '                  # stop
+        'c9 4b f0 01 60 '                        # ignore other calls (including music)
+        'a5 82 48 a5 83 48 a5 34 48 '            # save scratch pointer and data bank
+        'b2 80 85 82 a0 01 b1 80 85 83 '         # script address from ($80)
+        'b2 82 0a 85 82 0a 18 65 82 a8 '         # Y = 6 * ID
+        'a9 80 85 34 ad 50 80 85 82 ad 51 80 85 83 ad 52 80 85 34 '  # table and bank
+        'c8 c8 c8 b1 82 8d 30 0f c8 b1 82 8d 31 0f '  # bytes left at $0f30
+        '9c 32 0f 68 85 34 68 85 83 68 85 82 '   # first half, restore bank and pointer
+        'a9 08 04 9b a9 fd 85 3c a9 02 04 3e '  # set busy, clear pending DAC IRQ, enable
+        'a9 44 85 16 60')                        # CPU clock, 4096 - pitch cycles
+    ram(0xe80, 'a9 02 14 3e 64 16 a9 08 14 9b 60')  # mask DAC IRQ, stop, clear busy
+    # One interrupt per nibble. Decrement after each high half, then
+    # let the low half of the zero pad expire before clearing $9b bit 3.
+    ram(0xe90,
+        '48 ad 30 0f 0d 31 0f f0 17 '           # PHA, branch on zero byte count
+        'ad 32 0f 49 01 8d 32 0f d0 0b '        # toggle half, skip DEC after low
+        'ad 30 0f d0 03 ce 31 0f ce 30 0f '     # decrement 16-bit count
+        '68 40 20 80 0e 68 40')                 # PLA / RTI or stop first
+    rom[0x7ff6:0x7ff8] = bytes.fromhex('90 0e')
+
+
+def jump_bank(count_effects=False, *, trace_sound=False, timed_effects=False):
     # Use the public calling convention of Inufuto's example cartridges.
     # The program window starts at $4000, the data window at $8000. A
     # short trampoline in RAM continues execution while switching banks.
@@ -19,11 +47,15 @@ def jump_bank(count_effects=False, *, trace_sound=False):
     ram(0xf20, 'a9 01 85 33 58 4c 00 40')
     # No firmware mixer. Either log the call arguments or use the older
     # counter for A = $4b at $0ffb. Both return without producing sound.
-    if trace_sound:
+    if trace_sound or timed_effects:
+        timer = ''
+        if timed_effects:
+            _effect_timer(rom, ram)
+            timer = '48 20 00 0e 68 '            # keep command in A for the trace
         # $0f3f counts bytes in a 16-entry log at $0f40. Read the script
         # through the pointer in ($80) before the next call can change it.
         ram(0xf80,
-            '08 78 48 da 5a ae 3f 0f e0 40 b0 43 '  # save flags/A/X/Y, skip if full
+            f'08 78 48 da 5a {timer}ae 3f 0f e0 40 b0 43 '  # save flags/A/X/Y, skip if full
             '9d 40 0f c9 44 f0 30 '                 # command, branch to rate
             'c9 4a f0 04 c9 4b d0 2d '             # only play A/B have scripts
             'a5 82 48 a5 83 48 '                    # save scratch pointer
