@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GP32 tracker controls with a card inserted (#87, #161) (2026-12-30)
+
+In the local Linux player, yAnl retained its muted channel and paused music across a state reload. The [SmartMedia route](checks/2026-12-30-gp32-tracker.md) returns to the browser after resuming and unmuting. The author intentionally turns the tracker sideways. The card and music file were unchanged. No new Android or hardware check.
+
 ## MRE key and pen releases under load (#58, #161) (2026-12-30)
 
 The local portable runtime keeps matching releases in order when the input queue fills. A [Linux frontend test](checks/2026-12-30-mre-queue.md) now passes all nine scenarios, including cancellation and restore, up from four. It uses stand-ins for the guest. Pending input during save needs separate verification.

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GP32 tracker controls with a card inserted (#87, #161)
+
+Documented the GP32 yAnl tracker route with SmartMedia inserted. The [130-frame Linux check](docs/checks/2026-12-30-gp32-tracker.md) covers navigation, channel mute, pause and recovery. The darker FLU− colours and rotation follow the guest drawing code. Actual hardware colours remain unverified.
+
 ## 2026-12-30 — MRE key and pen releases under load (#58, #161)
 
 Fixed lost MRE button and stylus releases at queue capacity. The adapter still coalesces consecutive moves and limits ordinary input to 64 events. [The focused test](docs/checks/2026-12-30-mre-queue.md) checked callback order and queue resets on Linux. No public build change.
