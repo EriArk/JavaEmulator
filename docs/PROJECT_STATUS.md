@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Keep Sailfish RPM routing consistent (2026-12-30)
+
+The new GamePark selection cannot execute native Sailfish games. Import and restored launch now require the Linux guest for terminal or Qt packages. The web route and the private Linux option remain available. [All four flag combinations](checks/2026-12-30-sailfish-preview.md) passed a Linux host probe using synthetic RPMs. No APK, Qt or actual game run.
+
 ## Protect earlier Communicator disks (2026-12-30)
 
 Local #161 work. If a Communicator card contains only the previous phone.img, the portable path gives recovery guidance before creating a second disk. A portable disk keeps priority. The [Linux disk probe](checks/2026-12-30-geos-saves.md) checked a generated private marker, a dangling link, both disks and a separate card. Private selection, damaged portable data, backup and device scenarios remain open.

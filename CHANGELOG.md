@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep Sailfish RPM routing consistent
+
+Sailfish now checks which GamePark engine is available before accepting terminal games and reopening native cards. [Host route checks](docs/checks/2026-12-30-sailfish-preview.md) passed for all four combinations. Unreleased.
+
 ## 2026-12-30 — Protect earlier Communicator disks
 
 The optional GEOS player warns when a game has only a previous private disk. It keeps that disk and does not silently start a new one. [Linux host check](docs/checks/2026-12-30-geos-saves.md) only.

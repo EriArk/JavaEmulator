@@ -15,11 +15,9 @@ public final class SailfishWebActivity extends PackagedWebActivity {
     @Override protected String openGame(String id) throws IOException {
         SailfishLibrary library = new SailfishLibrary();
         File dir = library.installed(this,id);
-        if (!"web".equals(library.metadata(dir).getProperty("runtime"))) {
-            throw new IOException("This game needs the native Sailfish guest.");
-        }
+        String entry = library.webEntry(dir);
         assets = new ZipFile(new File(dir,"web.zip"));
-        return "/" + library.metadata(dir).getProperty("entry");
+        return "/" + entry;
     }
     @Override protected InputStream openResource(String path) throws IOException {
         ZipEntry e = assets.getEntry(path.substring(1));
