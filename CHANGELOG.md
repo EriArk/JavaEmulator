@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — bada OSP progress on game completion
+
+Fixed missed saves when an OSP game finished its worker before the host closed. Existing storage formats and the Marmalade path are unchanged. [Linux and JNI checks](docs/checks/2026-12-30-bada-storage.md)
+
 ## 2026-12-30 — iPhone dependency graph for ARM64
 
 Added an opt-in archive cache and offline Cargo graph check for the retained iPhone source. Verified all 132 locked crates, the rust-sdl2 revision, two clean resolutions and six negative checks. The APK inputs are unchanged. [Evidence](docs/checks/2026-12-30-iphone-cargo.md)

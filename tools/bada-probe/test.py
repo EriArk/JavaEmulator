@@ -76,6 +76,42 @@ class OspTests(unittest.TestCase):
             self.assertIn('exit 3', log)
             self.assertEqual((home / 'test.bin').read_bytes(), struct.pack('<I', 2))
 
+    def test_worker_save_on_return(self):
+        exe = fixtures / 'storage.exe'
+        home = self.root / 'home'
+        home.mkdir()
+        slot = home / 'progress.bin'
+        red, green, blue = 0xffff0000, 0xff00ff00, 0xff0000ff
+        # The two bytes are the level and the number of termination callbacks.
+        frames, _ = play(exe, self.res, home, 3, [(1, 1, 120, 100)])
+        self.assertEqual([red, green, green], [c for c, _ in frames])
+        self.assertEqual(slot.read_bytes(), bytes([1, 1]))
+
+        # Finish in the worker. The probe also calls stop after the last frame.
+        frames, log = play(exe, self.res, home, 5, [(1, 1, 120, 100), (3, 1, 120, 100)])
+        self.assertEqual([green, blue, blue], [c for c, _ in frames])
+        self.assertIn('exit 3', log)
+        self.assertEqual(slot.read_bytes(), bytes([3, 2]))
+
+        # Opening a completed slot returns from Run before the first swap.
+        frames, log = play(exe, self.res, home, 1, [])
+        self.assertEqual(frames, [])
+        self.assertIn('exit 0', log)
+        self.assertEqual(slot.read_bytes(), bytes([3, 3]))
+        self.assertEqual(list(home.iterdir()), [slot])
+
+    def test_explicit_exit_preserves_slot(self):
+        home = self.root / 'home'
+        home.mkdir()
+        slot = home / 'progress.bin'
+        slot.write_bytes(bytes([1, 7]))
+        # The right half calls C exit(0). Do not re-enter that guest.
+        frames, log = play(fixtures / 'storage.exe', self.res, home, 4,
+                           [(1, 1, 120, 100), (2, 1, 600, 100)])
+        self.assertEqual([0xff00ff00, 0xff0000ff], [c for c, _ in frames])
+        self.assertIn('exit 2', log)
+        self.assertEqual(slot.read_bytes(), bytes([1, 7]))
+
     def test_fixed_width_entry(self):
         (self.res / 'entry.bin').write_bytes(b'SLOTNAME')
         home = self.root / 'home'

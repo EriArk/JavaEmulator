@@ -62,8 +62,8 @@ u32 Phone::data_symbol(std::string_view name) {
 bool Phone::frame(u32* pixels) {
     if (exited) return false;
     swapped = false;
-    if (execute(true)) {
-        if (!factory || application || exited) { exited = true; return false; }
+    bool returned = execute(true);
+    if (returned && factory && !application && !exited) {
         application = invoke(factory);
         require(application, "OSP application factory failed");
         u32 init = image.resolve_contains("17OnAppInitializingE");
@@ -72,7 +72,13 @@ bool Phone::frame(u32* pixels) {
         u32 run = image.resolve_contains("3RunEv");
         require(run && worker, "OSP application has no supported worker");
         jump(run, ram_end - 256, worker, 0, 0, 0);
-        if (!swapped && execute(true)) { exited = true; return false; }
+        returned = !swapped && execute(true);
+    }
+    if (returned) {
+        // A normal worker return can still save in OnAppTerminating. An
+        // explicit guest exit has already set exited and skips the callback.
+        stop();
+        return false;
     }
     display->capture(pixels);
     ++frames;
