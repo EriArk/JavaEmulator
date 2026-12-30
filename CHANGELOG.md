@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GameKing timer reloads
+
+**Local only.** GameKing timer 1 keeps the running interval when software updates its next count. [Diagnostics and save checks](docs/checks/2026-12-30-gameking-mix.md) passed. The homebrew audio command trace does not establish playable sound.
+
 ## 2026-12-30 — Portrait controls across screen shapes
 
 **Local only.** Newly placed gamepad soft keys can adapt to a narrower screen without changing their saved position. The placement hint stays local. [Android tests and a comparison with the RC11 reader](docs/checks/2026-12-30-touch-gaps.md#file-exchange-and-android-follow-up) verified inheritance and file compatibility on generated layouts.

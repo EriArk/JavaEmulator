@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 
-def jump_bank(count_effects=False):
+def jump_bank(count_effects=False, *, trace_sound=False):
     # Use the public calling convention of Inufuto's example cartridges.
     # The program window starts at $4000, the data window at $8000. A
     # short trampoline in RAM continues execution while switching banks.
@@ -17,9 +17,25 @@ def jump_bank(count_effects=False):
     ram(0xf00, '48 64 30 20 10 0f a9 02 85 30 68 40')
     ram(0xf10, '6c 92 00')
     ram(0xf20, 'a9 01 85 33 58 4c 00 40')
-    # No firmware mixer. The optional probe counts calls with A = $4b in
-    # test RAM at $0ffb. Preserve A and the flags and return without sound.
-    ram(0xf80, '08 c9 4b d0 03 ee fb 0f 28 60' if count_effects else '60')
+    # No firmware mixer. Either log the call arguments or use the older
+    # counter for A = $4b at $0ffb. Both return without producing sound.
+    if trace_sound:
+        # $0f3f counts bytes in a 16-entry log at $0f40. Read the script
+        # through the pointer in ($80) before the next call can change it.
+        ram(0xf80,
+            '08 78 48 da 5a ae 3f 0f e0 40 b0 43 '  # save flags/A/X/Y, skip if full
+            '9d 40 0f c9 44 f0 30 '                 # command, branch to rate
+            'c9 4a f0 04 c9 4b d0 2d '             # only play A/B have scripts
+            'a5 82 48 a5 83 48 '                    # save scratch pointer
+            'b2 80 85 82 a0 01 b1 80 85 83 '        # $82/$83 = script
+            'b2 82 9d 41 0f b1 82 9d 42 0f '        # ID and terminator
+            'c8 b1 80 9d 43 0f '                    # repeat count
+            '68 85 83 68 85 82 80 05 '              # restore scratch pointer
+            'b2 80 9d 41 0f '                       # $44 rate index
+            'e8 e8 e8 e8 8e 3f 0f '                 # advance by four bytes
+            '7a fa 68 28 60')
+    else:
+        ram(0xf80, '08 c9 4b d0 03 ee fb 0f 28 60' if count_effects else '60')
     init.extend(bytes.fromhex('4c 20 0f'))
     rom[0x4000:0x4000+len(init)] = init
     rom[0x7ff2:0x7ff4] = bytes.fromhex('00 0f')

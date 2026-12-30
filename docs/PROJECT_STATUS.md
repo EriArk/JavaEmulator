@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GameKing timer reloads (2026-12-30)
+
+Local #94 and #161 follow-up. Rewriting timer 1 no longer suppresses a running GameKing DAC interrupt on GM-218 or GM-220. [Host checks](checks/2026-12-30-gameking-mix.md) matched 24,000 stereo pairs, the previous 32,000 pairs and four restored slots. Aerial Mini and AntiAir Mini still need the missing sound service. No real firmware, Android or hardware check.
+
 ## Portrait controls across screen shapes (2026-12-30)
 
 Local #190 and #194 updates keep a deliberately moved soft key clear of its neighbours on narrower phones when there is room. Old layouts, overrides and the v1/v2 exchange format retain their coordinates. [Two-way file checks, 24 Android tests and the editor journey](checks/2026-12-30-touch-gaps.md#file-exchange-and-android-follow-up) passed on host and Waydroid. No gameplay, Retroid or release check.

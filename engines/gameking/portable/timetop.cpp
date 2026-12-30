@@ -78,9 +78,13 @@ void armWake(uint8_t port) {
     s.wake = std::max(1u, 300u * port);
 }
 
+bool tclkRunning() {
+    return (s.io[0x23] & 0x60) == 0x40;
+}
+
 void tick() {
     static constexpr unsigned divisors[] = {65536, 32768, 8192, 2048, 256, 32, 8, 2};
-    if ((s.io[0x23] & 0x60) == 0x40) {
+    if (tclkRunning()) {
         ++s.prescaler;
         for (unsigned timer = 0; timer < 2; ++timer) {
             unsigned reg = 0x24 + 2 * timer;
@@ -272,12 +276,18 @@ void st_write(uint16_t address, uint8_t value) {
             break;
         case 0x21: if (value & 128) s.io[address] = 0; return;
         case 0x23: if (value & 128) s.prescaler = 0; value &= 0x60; break;
-        case 0x25: case 0x27: s.reload[(address-0x25)/2] = value; break;
+        case 0x25: s.reload[0] = value; break;
         case 0x26:
             // Only a change of clock source or divider restarts timer 1.
             // Rewriting the mode or toggling auto-reload keeps its phase.
             value &= 0x1f;
             if ((s.io[address] ^ value) & 0x0f) s.oscillatorTimer = 0;
+            break;
+        case 0x27:
+            // Unlike T0C, a T1C write leaves the current TCLK deadline
+            // intact. The next auto-reload takes the new value.
+            s.reload[1] = value;
+            if (tclkRunning() && !(s.io[0x26] & 8)) return;
             break;
         case 0x2c: dma(((s.io[0x2d] & 15) << 8) | value); return;
         case 0x2d: value &= 31; break;
