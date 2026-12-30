@@ -126,6 +126,9 @@ LEGACY_ASSETS = ('assets/licenses/zodiac/', 'assets/licenses/pocketpc/', 'assets
                  'assets/licenses/mre-art.txt', 'assets/licenses/mre-unifont.txt',
                  'assets/leapster-cart-crcs.txt', 'assets/vsmile-cart-crcs.txt')
 ABI = 'arm64-v8a'
+# All variants compile the same offline exhibit. Keep photographs, loose
+# payloads and unreviewed files with the same stem out of the handheld kit.
+TIGER_HISTORY = '43878323f7980782e0853d295395ba9a550a7f120df3ec85f352f9022fd71e8f'
 RZONE_STICKER = 'eab017d8feeb92a822dd845ee12a18bb3a45f9b06c121bf61459b9a39c9a9ebf'
 GAMECOM_STICKER = 'd88df63e655e69523ccbc298daf58cb864bd782bdada82ac8a1074e346a9ad65'
 GAMEKING_ART = '17aa399cc773d9462be54527a52596267deee3a2222530647dff323644489366'
@@ -401,6 +404,9 @@ def check_tiger_resources(archive):
     for item in archive.infolist():
         name = item.filename.rsplit('/', 1)[-1].casefold()
         stem = name.split('.', 1)[0]
+        if (item.filename == 'assets/platform-history/tigerlcd.json'
+                and sha256(archive.read(item)).hexdigest() == TIGER_HISTORY):
+            continue
         if stem in external or name in regions or stem == 'tigerlcd':
             raise ValueError(f'Unexpected Tiger player input or cabinet art: {item.filename}')
         if (name in {'internal.bin', 'external.bin', 'gamecom.zip', 'gamecom.sram'}
@@ -463,14 +469,15 @@ def check_samd_resources(archive, boards):
             raise ValueError(f'Unexpected SAMD21 save, game or private source: {name}')
 
 
-def check_zodiac_resources(archive):
+def check_zodiac_resources(archive, verified=()):
     artwork = []
     for item in archive.infolist():
         path = item.filename.casefold()
         leaf = path.rsplit('/', 1)[-1]
         if leaf.split('.', 1)[0] == 'sticker_zodiac':
             artwork.append(item)
-        if (path.startswith(('assets/zodiac/', 'assets/palm/', 'assets/ecliptic/')) or
+        if (path.startswith(('assets/zodiac/', 'assets/ecliptic/')) or
+                (path.startswith('assets/palm/') and item.filename not in verified) or
                 leaf.endswith(('.prc', '.pdb', '.armz', '.armc')) or
                 leaf in ('zodiac.rom', 'zodiac.zip', 'scummvm.zip', 'ecliptic', 'zodiac.bin')):
             raise ValueError(f'Unexpected Zodiac player input {item.filename}')
@@ -498,7 +505,7 @@ def check_wince_resources(archive, cores):
             raise ValueError(f'Unexpected or missing {core} sticker')
 
 
-def check_wp7_resources(archive):
+def check_wp7_resources(archive, verified=()):
     art = []
     for info in archive.infolist():
         path = info.filename.casefold()
@@ -507,7 +514,8 @@ def check_wp7_resources(archive):
             art.append(info)
         if (path.startswith(('assets/wp7/', 'assets/wpr/', 'assets/licenses/wp7/')) or
                 leaf in ('engine.apk', 'portable-settings.bin', 'assemblies.blob', 'wp7.txt') or
-                leaf.endswith(('.xap', '.dll', '.ccgame')) or
+                leaf.endswith(('.xap', '.ccgame')) or
+                (leaf.endswith('.dll') and not (path.startswith('assets/patch/') and info.filename in verified)) or
                 leaf.startswith(('libmonodroid', 'libmonosgen', 'libxamarin', 'libwp7', 'libwpr'))):
             raise ValueError(f'Unexpected WP7 runtime or game {info.filename}')
     if (len(art) != 1 or not re.fullmatch(r'res/drawable[^/]*/sticker_wp7\.webp', art[0].filename)
@@ -596,7 +604,8 @@ def check_apk(path, files, mixed):
                 check_tiger_resources(z)
                 check_educational_resources(z)
         if not mixed and f'lib/{ABI}/{library("zodiac")}' in files:
-            check_zodiac_resources(z)
+            # Only joint.py supplies pinned Palm and Symbian peers in this exact-byte map.
+            check_zodiac_resources(z, files)
         handhelds = [c for c in ('gp2x', *PHONES) if f'lib/{ABI}/{library(c)}' in files]
         if not mixed and handhelds:
             check_gamepark_resources(z, handhelds)
@@ -618,7 +627,7 @@ def check_apk(path, files, mixed):
                 if selected:
                     java_players.append(core)
             if WP7_NOTICE in files:
-                check_wp7_resources(z)
+                check_wp7_resources(z, files)
                 java_players.append('wp7')
             elif WP7_NOTICE in entries:
                 raise ValueError('Unexpected WP7 notice')

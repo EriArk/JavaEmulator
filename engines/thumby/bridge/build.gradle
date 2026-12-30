@@ -4,12 +4,15 @@ android {
     compileSdk 34
     defaultConfig { minSdk 29 }
 }
-def publicPlatforms = project.findProperty('platformRelease') == 'true'
+def publicPlatforms = gradle.ext.has('releaseHandhelds')
+def preview = gradle.ext.has('previewHosts')
+def guestFiles = ['thumby.rom', 'guest-source.zip']
+if (preview) guestFiles.add('guest.rom')
 if (publicPlatforms) {
     android.sourceSets.release.manifest.srcFile rootProject.file('engines/pewpew/AndroidManifest.xml')
     android.sourceSets.main.res.srcDir rootProject.file('engines/thumby/color/release-res')
 }
-if (project.findProperty('pewpewProbe') == 'true')
+if (preview || project.findProperty('pewpewProbe') == 'true')
     android.sourceSets.debug.manifest.srcFile rootProject.file('engines/pewpew/AndroidManifest.xml')
 def stickers = tasks.register('prepareThumbyStickers', Sync) {
     from(rootProject.file('design-concepts/platform-stickers')) {
@@ -34,7 +37,7 @@ def runtime = tasks.register('prepareThumbyAssets', Sync) {
                 'thumby/littlefs.js', 'thumby/littlefs.wasm', 'thumby/firmware/micropython.uf2'
     }
     if (publicPlatforms) {
-        from(rootProject.file('build/rp2040-boot/assets')) { include 'rp2040/thumby.rom', 'rp2040/guest-source.zip' }
+        from(rootProject.file('build/rp2040-boot/assets')) { include guestFiles.collect { 'rp2040/' + it } }
     }
     into layout.buildDirectory.dir('generated/offlineRuntime')
 }
@@ -42,7 +45,7 @@ android.sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/offli
 tasks.named('preBuild').configure { dependsOn runtime }
 tasks.named('preBuild').configure {
     doFirst {
-        if (publicPlatforms && ['thumby.rom', 'guest-source.zip'].any {
+        if (publicPlatforms && guestFiles.any {
             !rootProject.file("build/rp2040-boot/assets/rp2040/$it").isFile()
         }) throw new GradleException('Stage the RP2040 guest with engines/rp2040-boot/stage.py first')
         if (['thumby/firmware/micropython.uf2', 'licenses/thumby-firmware.txt'].any {

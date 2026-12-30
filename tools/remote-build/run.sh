@@ -13,6 +13,12 @@ case "$target" in
       echo 'Pass reviewed platform inputs and sources SHA-256 values' >&2; exit 2;
     }
     pins=("$4" "$5") ;;
+  joint)
+    [[ "$mode" == debug && $# == 6 && ${4:-} =~ ^[0-9a-f]{64}$ &&
+       ${5:-} =~ ^[0-9a-f]{64}$ && ${6:-} =~ ^[0-9a-f]{64}$ ]] || {
+      echo 'Use debug joint with the reviewed platform input, source and portable kit digests' >&2; exit 2;
+    }
+    pins=("$4" "$5" "$6") ;;
   portable)
     [[ "$mode" == debug && $# == 4 && ${4:-} =~ ^[0-9a-f]{64}$ ]] || {
       echo 'Use debug portable with the reviewed portable kit SHA-256' >&2; exit 2;
@@ -48,8 +54,9 @@ repo="$root/repo"
 symbian="$root/symbian"
 unpacked="$root/sources/unpacked"
 source_mount=()
-if [[ "$target" == platform || "$target" == portable || "$target" == pmb ]]; then
+if [[ "$target" == platform || "$target" == portable || "$target" == joint || "$target" == pmb ]]; then
   archives=(platform-inputs.zip platform-sources.zip)
+  if [[ "$target" == joint ]]; then archives+=(portable-kit.zip); fi
   if [[ "$target" == portable ]]; then archives=(portable-kit.zip); fi
   if [[ "$target" == pmb ]]; then archives=(pmb-sources.zip); fi
   for name in "${archives[@]}"; do
@@ -75,15 +82,31 @@ fi
 test -z "$(git -C "$repo" status --porcelain --untracked-files=normal)" || {
   echo 'Remote checkout has changes; refusing to overwrite them' >&2; exit 2;
 }
-git -C "$repo" fetch --depth=1 origin "$revision"
+# A private joint test can reuse the public history without publishing local commits.
+# No other target accepts this route. Always work in the fresh scratch checkout.
+if [[ -n ${ABYSSME_JOINT_BASE:-} || -n ${ABYSSME_JOINT_SHA256:-} ]]; then
+  [[ "$target" == joint && "$mode" == debug && ${ABYSSME_JOINT_BASE:-} =~ ^[0-9a-f]{40}$ &&
+     ${ABYSSME_JOINT_SHA256:-} =~ ^[0-9a-f]{64}$ ]] || exit 2
+  delta="$root/sources/joint/$revision/app.bundle"
+  [[ -f "$delta" && ! -L "$delta" && $(sha256sum < "$delta") == "$ABYSSME_JOINT_SHA256  -" ]] || exit 2
+  git -C "$repo" fetch --no-tags --depth=1 origin "$ABYSSME_JOINT_BASE"
+  git -C "$repo" -c advice.detachedHead=false checkout --detach "$ABYSSME_JOINT_BASE"
+  git -C "$repo" bundle verify "$delta"
+  [[ $(git -C "$repo" bundle list-heads "$delta") == "$revision HEAD" ]] || exit 2
+  git -C "$repo" bundle unbundle "$delta"
+  git -C "$repo" merge-base --is-ancestor "$ABYSSME_JOINT_BASE" "$revision"
+else
+  git -C "$repo" fetch --depth=1 origin "$revision"
+fi
 git -C "$repo" -c advice.detachedHead=false checkout --detach "$revision"
+[[ $(git -C "$repo" rev-parse HEAD) == "$revision" ]] || exit 2
 test ! -e "$repo/keystore.properties" || { echo 'Remove signing configuration from builder' >&2; exit 2; }
-if [[ "$target" == combined || "$target" == platform ]]; then
+if [[ "$target" == combined || "$target" == platform || "$target" == joint ]]; then
   version=0.7.0-beta.1
   bundle="$root/sources/symbian.zip"
   digest=2128b3019b5e2c8adbc0c57f4fd71e576b5d2707a18e3715da49aebf258b5c55
   lock=()
-  if [[ "$target" == platform ]]; then
+  if [[ "$target" == platform || "$target" == joint ]]; then
     version=1.0.0-rc.11
     bundle="$root/sources/symbian-rc11.zip"
     digest=37fc5b31f03739cb0b82764b69387e6bc52d150e74114f110c3062cd9a9731b8
@@ -109,7 +132,7 @@ if [[ "$target" == combined || "$target" == platform ]]; then
 fi
 image=abyssme-builder:android34-jdk21-v1
 docker build -t "$image" "$repo/tools/remote-build"
-if [[ "$target" == portable ]]; then
+if [[ "$target" == portable || "$target" == joint ]]; then
   base=$image
   image=abyssme-builder:android34-jdk21-portable-rust1911
   docker build -t "$image" --build-arg "ANDROID_BUILDER=$base" \
@@ -118,6 +141,9 @@ fi
 run="$(date -u +%Y%m%dT%H%M%SZ)-${revision:0:12}-$mode-$target"
 out="$root/out/$run"
 mkdir "$out"
+if [[ "$target" == joint && -n ${ABYSSME_JOINT_BASE:-} ]]; then
+  printf '%s %s %s\n' "$ABYSSME_JOINT_BASE" "$revision" "$ABYSSME_JOINT_SHA256" > "$out/JOINT-CHECKOUT.txt"
+fi
 docker image inspect "$image" --format '{{.Id}}' > "$out/IMAGE-ID.txt"
 if [[ "$target" == pmb ]]; then
   # Keep the Linux process and all of its build evidence separate from the NDK.

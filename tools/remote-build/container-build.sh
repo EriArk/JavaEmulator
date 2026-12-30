@@ -17,9 +17,15 @@ case "$target" in
     pins=("$3")
     engine=(-Ppmb887xProbe=true -PpmbCore=portable)
     build_dir=. ;;
-  portable)
-    [[ "$mode" == debug && $# == 3 && ${3:-} =~ ^[0-9a-f]{64}$ ]] || exit 2
-    pins=("$3")
+  portable|joint)
+    [[ "$mode" == debug && ${3:-} =~ ^[0-9a-f]{64}$ ]] || exit 2
+    if [[ "$target" == joint ]]; then
+      [[ $# == 5 && ${4:-} =~ ^[0-9a-f]{64}$ && ${5:-} =~ ^[0-9a-f]{64}$ ]] || exit 2
+      pins=("$3" "$4" "$5")
+    else
+      [[ $# == 3 ]] || exit 2
+      pins=("$3")
+    fi
     engine=(-PpicosystemProbe=true -PpicosystemCore=portable
             -PgamekingProbe=true -PgamekingCore=portable
             -Pgp32Probe=true -Pgp32Core=portable -PmreProbe=true -PmreCore=portable
@@ -33,8 +39,12 @@ case "$target" in
             -PexenProbe=true -PexenCore=portable
             -PzaurusProbe=true -PzaurusCore=portable -PdidjProbe=true -PdidjCore=portable
             -PbadaProbe=true -PbadaCore=osp)
-    build_dir=. ;;
-  *) echo 'Expected combined, platform, portable, pmb or armv7 target' >&2; exit 2 ;;
+    build_dir=.
+    if [[ "$target" == joint ]]; then
+      engine+=(-PportablePreview=true -PsymbianRelease=true -PsymbianSourceDir=/sources/symbian)
+      build_dir=symbian-release
+    fi ;;
+  *) echo 'Expected combined, platform, portable, joint, pmb or armv7 target' >&2; exit 2 ;;
 esac
 case "$mode" in
   unsigned) variant=Release; extra=(-PunsignedRelease=true); guard=(:app:verifyProductionApks) ;;
@@ -51,9 +61,16 @@ test -z "$(git status --porcelain --untracked-files=normal)" || { echo 'Source c
 if [[ "$target" == platform ]]; then
   python3 -B tools/remote-build/restore_platform.py /sources "${pins[@]}"
 fi
-if [[ "$target" == portable ]]; then
+if [[ "$target" == portable || "$target" == joint ]]; then
   export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
-  python3 -B tools/remote-build/portable_kit.py restore /sources/portable-kit.zip "${pins[0]}"
+  if [[ "$target" == joint ]]; then
+    python3 -B tools/remote-build/joint.py restore /sources "${pins[0]}" "${pins[1]}" /sources/portable-kit.zip "${pins[2]}"
+    python3 -B tools/remote-build/test_joint.py
+    python3 -B tools/test_restore_symbian_sources.py
+    bash tools/remote-build/verify-build-guards.sh
+  else
+    python3 -B tools/remote-build/portable_kit.py restore /sources/portable-kit.zip "${pins[0]}"
+  fi
   python3 -B tools/test_portable_cores.py
   bash tools/remote-build/build-portable.sh
   # Compile the instrumentation code even though this builder has no device.
@@ -91,17 +108,28 @@ if target_name == 'platform':
                     '--inputs', '/sources/platform-inputs.zip', '--inputs-sha256', pins[0],
                     '--apk', source], check=True)
     provenance = dict(platformInputsSha256=pins[0], platformSourcesSha256=pins[1])
-elif target_name in ('portable', 'pmb'):
+elif target_name in ('portable', 'joint', 'pmb'):
     config_dir = base / 'generated/source/buildConfig'
     configs = [path for path in config_dir.glob('**/ru/playsoftware/j2meloader/BuildConfig.java')
                if path.relative_to(config_dir).parts[:-4] in (('fdroid', 'debug'), ('fdroidDebug',))]
     if len(configs) != 1:
         raise ValueError(f'Expected a single F-Droid debug BuildConfig, found {configs}')
     pmb = target_name == 'pmb'
-    flag = '--pmb-config' if pmb else '--config'
-    subprocess.run([sys.executable, '-B', 'tools/portable_matrix.py', flag, configs[0]], check=True)
-    subset = ['--core', 'pmb887x'] if pmb else []
-    subprocess.run([sys.executable, '-B', 'tools/portable_cores.py', 'verify', *subset, '--apk', source], check=True)
+    if target_name == 'joint':
+        sys.path.insert(0, 'tools/remote-build')
+        import joint_apk
+        if meta['applicationId'] != joint_apk.APP_ID:
+            raise ValueError('Unexpected integration preview application ID')
+        provenance['android'] = joint_apk.inspect(source, meta['elements'][0])
+        subprocess.run([sys.executable, '-B', 'tools/remote-build/joint.py', 'verify',
+                        '--inputs', '/sources/platform-inputs.zip', '--inputs-sha256', pins[0],
+                        '--apk', source, '--config', configs[0], '--symbian', '/sources/symbian'], check=True)
+        provenance.update(platformInputsSha256=pins[0], platformSourcesSha256=pins[1])
+    else:
+        flag = '--pmb-config' if pmb else '--config'
+        subprocess.run([sys.executable, '-B', 'tools/portable_matrix.py', flag, configs[0]], check=True)
+        subset = ['--core', 'pmb887x'] if pmb else []
+        subprocess.run([sys.executable, '-B', 'tools/portable_cores.py', 'verify', *subset, '--apk', source], check=True)
     if pmb:
         subprocess.run([sys.executable, '-B', 'tools/pmb887x-probe/receipt.py', 'verify',
                         'build/pmb887x-portable', '/out/PMB-BUILD.json', pins[0]], check=True)
@@ -110,8 +138,8 @@ elif target_name in ('portable', 'pmb'):
     else:
         links = pathlib.Path('/out/NDK-LINKS.json')
         subprocess.run([sys.executable, '-B', 'tools/portable-distribution/ndk.py', 'verify',
-                        source, links, pins[0]], check=True)
-        provenance = dict(portableKitSha256=pins[0], ndkLinksSha256=hashlib.sha256(links.read_bytes()).hexdigest())
+                        source, links, pins[-1]], check=True)
+        provenance.update(portableKitSha256=pins[-1], ndkLinksSha256=hashlib.sha256(links.read_bytes()).hexdigest())
 target = pathlib.Path('/out') / source.name
 shutil.copy2(source, target)
 mapping = base / 'outputs/mapping/fdroidRelease/mapping.txt'

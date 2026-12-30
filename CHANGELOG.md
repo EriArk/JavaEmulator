@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Joint ARM64 debug selection
+
+Added an opt-in joint ARM64 debug target and input and package checks for the public and portable sets. The public selection is unchanged. [Host evidence and limits](docs/checks/2026-12-30-joint-preview.md).
+
 ## 2026-12-30 — Zodiac controls before first launch
 
 Editing a Zodiac controller profile before first launch now keeps the platform defaults for the other buttons. Both [JVM regressions](docs/checks/2026-12-30-zodiac-controls.md) passed. Local source only.

@@ -5,7 +5,7 @@ android {
     defaultConfig { minSdk 29 }
 }
 
-if (project.findProperty('platformRelease') == 'true') {
+if (gradle.ext.has('releaseHandhelds')) {
     android.sourceSets.main.jniLibs.srcDir rootProject.file('build/psion/epoc-jni')
     def sticker = tasks.register('prepareEpocSticker', Copy) {
         from rootProject.file('design-concepts/platform-stickers/psion5.webp')

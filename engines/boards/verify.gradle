@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // A library can compile with empty generated asset directories. Check the
 // actual platforms selected by settings.gradle, including single-engine probes.
-def platforms = providers.gradleProperty('platformRelease').orNull == 'true'
+def platforms = gradle.ext.has('releaseHandhelds')
 def boards = []
 if (findProject(':espboy-probe') != null) boards.add('esp')
 if (platforms || providers.gradleProperty('thumbyColorProbe').orNull == 'true') boards.add('pico')
@@ -30,7 +30,7 @@ def check = tasks.register('verifyBoardRuntimes') {
 }
 tasks.named('preBuild').configure { dependsOn check }
 
-if (platforms) {
+if (platforms && !gradle.ext.has('previewHosts')) {
     tasks.named('verifyProductionApks').configure {
         doLast {
             def dir = layout.buildDirectory.dir('outputs/apk/fdroid/release').get().asFile

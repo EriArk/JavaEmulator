@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Applied only to the ARM64 fdroidDebug integration preview. The public
+// hosts already include ExEn and the shared Sailfish / GamePark classes.
+if (!gradle.ext.has('releaseHandhelds') || !gradle.ext.has('previewHosts'))
+    throw new GradleException('Use the portablePreview settings selection')
+android.buildTypes.debug.applicationIdSuffix = '.jointcheck.debug'
+gradle.ext.previewHosts.each { name, dir ->
+    dependencies.add('debugImplementation', project(":$name-probe"))
+    if (name != 'gp2x') android.sourceSets.debug.java.srcDir rootProject.file("engines/$dir/host")
+}
+android.sourceSets.debug.java.srcDirs rootProject.file('engines/gp2x/mobile/java'),
+        rootProject.file('engines/gp2x/motorola-portable/java')
+android.sourceSets.debug.java.exclude 'io/github/eriark/abyssme/gameking/Ball*.java'
+for (name in ['gp32', 'gameking', 'mre', 'bada'])
+    android.sourceSets.androidTest.java.srcDir rootProject.file("engines/$name/tests")
+
+// GP32, GameKing, MRE and both WinCE players use the default project checks.
+['JOINT_PREVIEW', 'GP2X_PROBE', 'GP2X_PORTABLE', 'WIZ_PROBE', 'CAANOO_PROBE',
+ 'LINUX_PHONE_PROBE', 'MOTOEZX_PROBE', 'MOTOMAGX_PROBE', 'PICOSYSTEM_PROBE',
+ 'GAMEBUINOMETA_PROBE', 'TINYARCADE_PROBE', 'ZODIAC_PROBE', 'ZODIAC_PORTABLE',
+ 'NOKIAGEOS_PROBE', 'NOKIAGEOS_PORTABLE', 'DIDJ_PROBE', 'ZAURUS_PROBE',
+ 'WP7_PROBE', 'WP7_PORTABLE', 'BADA_PROBE', 'BADA_OSP'].each { field ->
+    android.buildTypes.debug.buildConfigField 'boolean', field, 'true'
+}

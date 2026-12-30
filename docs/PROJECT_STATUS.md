@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Joint ARM64 debug selection (2026-12-30)
+
+A local #161 integration target selects 89 shelves, including 30 additions to the 59 public IDs. ExEn keeps ID 73. Siemens remains separate. The [selection and staging checks](checks/2026-12-30-joint-preview.md) passed on the host, including both projected registries, 41 rejected options and 34 retained RC 11 components. No joint APK or device acceptance yet.
+
 ## Zodiac controls before first launch (2026-12-30)
 
 Local #85, #190 and #194 follow-up. The editor and runner share the Zodiac defaults for Start, Select, L2 and R2. Remapping A no longer silently changes Start into B. Explicit bindings, unbound inputs and existing saved tables retain priority. [Two focused JVM regressions](checks/2026-12-30-zodiac-controls.md) failed before the fix and passed after it. No Android screen or device check.

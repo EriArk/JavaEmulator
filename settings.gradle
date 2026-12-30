@@ -27,9 +27,42 @@ if (['symbianExperiment', 'symbianRelease', 'symbianReleaseCheck'].any { provide
 include ':storage-core'
 
 // Public ARM64 selection. The private laboratory switches below are independent.
-if (providers.gradleProperty('platformRelease').orNull == 'true') {
-    if (providers.gradleProperty('symbianRelease').orNull != 'true' ||
-            gradle.startParameter.projectProperties.any { name, value -> name.endsWith('Probe') && value == 'true' }) {
+def publicSet = providers.gradleProperty('platformRelease').orNull == 'true'
+def preview = providers.gradleProperty('portablePreview').orNull == 'true'
+if (preview) {
+    if (publicSet || providers.gradleProperty('symbianRelease').orNull != 'true' ||
+            providers.gradleProperty('m3gExperiment').orNull != null ||
+            providers.gradleProperty('pmbCore').orNull != null ||
+            ['armv7', 'unsignedRelease', 'symbianExperiment', 'symbianReleaseCheck', 'm3gReleaseCheck',
+             'pmb887xProbe', 'psionProbe', 'pewpewProbe', 'picopadProbe', 'thumbyColorProbe'].any {
+                providers.gradleProperty(it).orNull == 'true'
+            }) throw new GradleException('Use portablePreview only with the ARM64 Symbian debug selection')
+
+    // ExEn replaces an existing bridge. Gizmondo shares Pocket PC, and the
+    // Linux phones share the GamePark bridge. Keep Siemens on its own target.
+    def probes = ['gp32', 'gameking', 'mre', 'gizmondo', 'zodiac', 'gp2x', 'nokiageos', 'wp7',
+                  'bada', 'picosystem', 'exen', 'zaurus', 'didj', 'gamebuinometa', 'tinyarcade']
+    def expected = ['nokiaCore': 'portable', 'motoCore': 'portable']
+    probes.each { name ->
+        def selector = [gizmondo: 'wince', nokiageos: 'geos'][name] ?: name
+        expected[name + 'Probe'] = 'true'
+        expected[selector + 'Core'] = name == 'bada' ? 'osp' : 'portable'
+    }
+    expected.each { name, value ->
+        if (providers.gradleProperty(name).orNull != value)
+            throw new GradleException("portablePreview requires $name=$value")
+    }
+    gradle.startParameter.projectProperties.each { name, value ->
+        if ((name.endsWith('Probe') || name.endsWith('Core')) && !expected.containsKey(name))
+            throw new GradleException("Unexpected portablePreview option $name")
+    }
+    gradle.ext.previewHosts = ((probes - 'exen') + 'pocketpc').collectEntries { name ->
+        [(name): name == 'wp7' ? 'winphone' : name]
+    }
+}
+if (publicSet || preview) {
+    if (publicSet && (providers.gradleProperty('symbianRelease').orNull != 'true' ||
+            gradle.startParameter.projectProperties.any { name, value -> name.endsWith('Probe') && value == 'true' })) {
         throw new GradleException('Use platformRelease with symbianRelease and without individual probe flags')
     }
     gradle.ext.releaseHandhelds = ['wipi', 'dingoo', 'piece', 'supervision', 'megaduck',
@@ -41,6 +74,10 @@ if (providers.gradleProperty('platformRelease').orNull == 'true') {
     gradle.ext.releaseHandhelds.each { name ->
         include ":$name-probe"
         project(":$name-probe").projectDir = file("engines/$name/bridge")
+    }
+    if (preview) gradle.ext.previewHosts.each { name, dir ->
+        include ":$name-probe"
+        project(":$name-probe").projectDir = file("engines/$dir/bridge")
     }
     return
 }

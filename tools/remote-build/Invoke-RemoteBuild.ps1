@@ -3,7 +3,7 @@ param(
     [ValidatePattern('^[A-Za-z0-9_][A-Za-z0-9_.-]*\z')][string]$RemoteHost = 'books-server',
     [string]$Revision = 'HEAD',
     [ValidateSet('unsigned', 'debug')][string]$Mode = 'unsigned',
-    [ValidateSet('combined', 'armv7', 'platform', 'portable', 'pmb')][string]$Target = 'combined',
+    [ValidateSet('combined', 'armv7', 'platform', 'portable', 'joint', 'pmb')][string]$Target = 'combined',
     [string]$PlatformInputsSha256,
     [string]$PlatformSourcesSha256,
     [string]$PortableKitSha256,
@@ -14,19 +14,22 @@ $pins = ''
 $Target = $Target.ToLowerInvariant()
 $Mode = $Mode.ToLowerInvariant()
 if ($Target -ne 'pmb' -and $PmbSourcesSha256) { throw 'Siemens input pin requires -Target pmb.' }
-if ($Target -ne 'portable' -and $PortableKitSha256) { throw 'Portable kit pin requires -Target portable.' }
-if ($Target -eq 'platform') {
+$usesPlatform = $Target -in @('platform', 'joint')
+$usesPortable = $Target -in @('portable', 'joint')
+if (!$usesPortable -and $PortableKitSha256) { throw 'Portable kit pin requires -Target portable or joint.' }
+if ($usesPlatform) {
     if ($PlatformInputsSha256 -cnotmatch '^[0-9a-fA-F]{64}\z' -or $PlatformSourcesSha256 -cnotmatch '^[0-9a-fA-F]{64}\z') {
-        throw 'The platform target requires both reviewed SHA-256 values.'
+        throw 'Both reviewed platform SHA-256 values are required.'
     }
     $pins = " $PlatformInputsSha256 $PlatformSourcesSha256".ToLowerInvariant()
 } elseif ($PlatformInputsSha256 -or $PlatformSourcesSha256) {
-    throw 'Platform pins require -Target platform.'
-} elseif ($Target -eq 'portable') {
+    throw 'Platform pins require -Target platform or joint.'
+}
+if ($usesPortable) {
     if ($Mode -ne 'debug' -or $PortableKitSha256 -cnotmatch '^[0-9a-fA-F]{64}\z') {
-        throw 'The portable target requires -Mode debug and -PortableKitSha256.'
+        throw 'Both portable and joint require -Mode debug and -PortableKitSha256.'
     }
-    $pins = " $PortableKitSha256".ToLowerInvariant()
+    $pins += " $PortableKitSha256".ToLowerInvariant()
 } elseif ($Target -eq 'pmb') {
     if ($Mode -ne 'debug' -or $PmbSourcesSha256 -cnotmatch '^[0-9a-fA-F]{64}\z') {
         throw 'The Siemens target requires -Mode debug and -PmbSourcesSha256.'
@@ -57,7 +60,7 @@ try {
     } finally { $ErrorActionPreference = 'Stop' }
     if ($buildExit -ne 0) { throw "Remote build failed; retained log: $log" }
     $line = Get-Content $log | Where-Object { $_ -match '^Artifacts: ' } | Select-Object -Last 1
-    if (!$line -or $line -notmatch '/out/(\d{8}T\d{6}Z-[0-9a-f]{12}-(unsigned|debug)-(combined|armv7|platform|portable|pmb))$') {
+    if (!$line -or $line -notmatch '/out/(\d{8}T\d{6}Z-[0-9a-f]{12}-(unsigned|debug)-(combined|armv7|platform|portable|joint|pmb))$') {
         throw 'Missing/invalid artifact directory in build response'
     }
     $run = $Matches[1]
@@ -73,18 +76,29 @@ try {
     if ($checksums.Count -ne 1) { throw 'Expected exactly one APK checksum' }
     $info = Get-Content (Join-Path $destination 'BUILD-INFO.json') -Raw | ConvertFrom-Json
     $fields = @('revision','mode','target','sha256','apk')
-    if ($Target -eq 'platform') { $fields += @('platformInputsSha256','platformSourcesSha256') }
-    if ($Target -eq 'portable') { $fields += @('portableKitSha256', 'ndkLinksSha256') }
+    if ($usesPlatform) { $fields += @('platformInputsSha256','platformSourcesSha256') }
+    if ($usesPortable) { $fields += @('portableKitSha256', 'ndkLinksSha256') }
     if ($Target -eq 'pmb') { $fields += @('pmbSourcesSha256', 'pmbBuildSha256') }
     foreach ($field in $fields) {
         if ($info.$field -isnot [string]) { throw "Expected a string for $field" }
     }
     if ($info.revision -ne $sha -or $info.mode -ne $Mode -or $info.target -ne $Target) { throw 'Artifact provenance mismatch' }
-    if ($Target -eq 'platform' -and ($info.platformInputsSha256 -ne $PlatformInputsSha256 -or
+    if ($Target -eq 'joint') {
+        $android = $info.android
+        if ($info.applicationId -cne 'io.github.eriark.abyssme.jointcheck.debug' -or
+                $android.applicationId -cne $info.applicationId -or $android.abi -cne 'arm64-v8a' -or
+                $android.debug -isnot [bool] -or !$android.debug -or $android.zipalign -cne '-c -p 4' -or
+                $android.minSdk -cne '29' -or $android.targetSdk -cne '34' -or
+                $android.versionCode -cne [string]$info.versionCode -or $android.versionName -cne $info.version -or
+                $android.certificateSha256 -cnotmatch '^[0-9a-f]{64}$') {
+            throw 'Unexpected joint Android package checks'
+        }
+    }
+    if ($usesPlatform -and ($info.platformInputsSha256 -ne $PlatformInputsSha256 -or
                                     $info.platformSourcesSha256 -ne $PlatformSourcesSha256)) {
         throw 'Platform archive provenance mismatch'
     }
-    if ($Target -eq 'portable') {
+    if ($usesPortable) {
         $record = Join-Path $destination 'NDK-LINKS.json'
         $ndk = Get-Content $record -Raw | ConvertFrom-Json
         if ($info.portableKitSha256 -ne $PortableKitSha256 -or $ndk.portableKitSha256 -ne $PortableKitSha256 -or

@@ -1,0 +1,137 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""No SSH, Android or credentials. Use a local Git prerequisite and a local shell transfer."""
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import joint_linux as client
+import joint_apk
+from test_joint_apk import BADGING, CERTS
+
+
+def local_shell(host, script, *args, **options):
+    assert host == 'fixture'
+    return subprocess.run(['bash', '-ec', script, 'test', *args], **options)
+
+
+class Transport(unittest.TestCase):
+    def setUp(self):
+        root = TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        self.work = Path(root.name)
+        self.storage = self.work / 'abyssme-build'
+        env = patch.dict(os.environ, HOME=root.name, GIT_CONFIG_NOSYSTEM='1', GIT_TERMINAL_PROMPT='0')
+        env.start()
+        self.addCleanup(env.stop)
+        os.environ.pop('ABYSSME_BUILD_ROOT', None)
+
+    def test_fresh_checkout_uses_only_reviewed_git_objects(self):
+        src, dst = self.work / 'source', self.work / 'server'
+        for folder in (src, dst):
+            folder.mkdir()
+            client.git(folder, 'init', '-q')
+
+        def commit(text):
+            (src / 'file').write_text(text)
+            client.git(src, 'add', 'file')
+            client.git(src, '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                       'commit', '-qm', text)
+            return client.git(src, 'rev-parse', 'HEAD').decode().strip()
+
+        base = commit('prerequisite')
+        tip = commit('reviewed')
+        (src / 'file').write_text('later edit')
+        (src / 'local').write_text('untracked')
+        bundle = self.work / 'app.bundle'
+        pin = client.make_delta(src, base, tip, bundle)
+        with self.assertRaises(ValueError):
+            client.make_delta(src, tip, base, self.work / 'wrong')
+        with patch.object(client, 'remote', local_shell):
+            client.stage('fixture', tip, 'app.bundle', bundle, pin)
+            client.stage('fixture', tip, 'app.bundle', bundle, pin)
+        client.git(dst, 'remote', 'add', 'origin', src.as_uri())
+        driver = Path(__file__).with_name('run.sh').read_text()
+        checkout = driver[driver.index('# A private joint test'):driver.index('test ! -e "$repo/keystore.properties"')]
+        env = dict(os.environ, repo=str(dst), revision=tip, root=str(self.storage), target='joint',
+                   mode='debug', ABYSSME_JOINT_BASE=base, ABYSSME_JOINT_SHA256=pin)
+        for bad in ({'target': 'platform'}, {'mode': 'unsigned'}, {'ABYSSME_JOINT_SHA256': '0' * 64}):
+            result = subprocess.run(['bash', '-euc', checkout], env={**env, **bad}, capture_output=True)
+            self.assertEqual(result.returncode, 2, result.stderr)
+        result = subprocess.run(['bash', '-euc', checkout], env=env, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(client.git(dst, 'rev-parse', 'HEAD').decode().strip(), tip)
+        self.assertEqual((dst / 'file').read_text(), 'reviewed')
+        self.assertFalse((dst / 'local').exists())
+        self.assertEqual(client.git(dst, 'status', '--porcelain'), b'')
+
+    def test_failed_upload_never_changes_inputs(self):
+        name, revision = 'portable-kit.zip', 'd' * 40
+        f = self.work / 'kit'
+        f.write_bytes(b'original')
+        dest = self.storage / 'sources/joint' / revision / name
+        with patch.object(client, 'remote', local_shell):
+            with self.assertRaises(subprocess.CalledProcessError):
+                client.stage('fixture', revision, name, f, '0' * 64)
+            self.assertEqual(list(dest.parent.iterdir()), [])
+            client.stage('fixture', revision, name, f, client.digest(f))
+            f.write_bytes(b'changed')
+            with self.assertRaises(subprocess.CalledProcessError):
+                client.stage('fixture', revision, name, f, client.digest(f))
+            self.assertEqual(dest.read_bytes(), b'original')
+        with self.assertRaises(ValueError):
+            client.remote('-BadOption', 'exit 1')
+
+    def test_configured_build_root_for_both_directions(self):
+        root = self.work / 'other builder'
+        revision = 'c' * 40
+        run = '20261230T200054Z-' + revision[:12] + '-debug-joint'
+        source = self.work / 'input'
+        source.write_bytes(b'reviewed')
+        report = root / 'out' / run / 'BUILD-INFO.json'
+        report.parent.mkdir(parents=True)
+        report.write_bytes(b'{}')
+        target = self.work / 'download'
+        with patch.object(client, 'remote', local_shell), patch.dict(os.environ, ABYSSME_BUILD_ROOT=str(root)):
+            client.stage('fixture', revision, 'app.bundle', source, client.digest(source))
+            client.fetch('fixture', run, report.name, target)
+            self.assertEqual(target.read_bytes(), report.read_bytes())
+            self.assertEqual((root / 'sources/joint' / revision / 'app.bundle').read_bytes(), source.read_bytes())
+            self.assertFalse(self.storage.exists())
+            os.environ['ABYSSME_BUILD_ROOT'] = str(self.work)
+            with self.assertRaises(subprocess.CalledProcessError):
+                client.stage('fixture', revision, 'app.bundle', source, client.digest(source))
+            self.assertFalse((self.work / 'sources').exists())
+
+    def test_receipt_pins_and_boundaries(self):
+        base, tip = 'a' * 40, 'b' * 40
+        pins = [c * 64 for c in '1234']
+        (self.work / 'JOINT-CHECKOUT.txt').write_text(' '.join((base, tip, pins[-1])))
+        links = self.work / 'NDK-LINKS.json'
+        apk = 'AbyssME-debug.apk'
+        value = sha256(b'test output').hexdigest()
+        links.write_text(json.dumps(dict(ndk='28.2.13676358', apkSha256=value, portableKitSha256=pins[2])))
+        (self.work / 'SHA256SUMS.txt').write_text(f'{value}  {apk}\n')
+        info = dict(revision=tip, mode='debug', target='joint', production_signed=False, device_tested=False,
+                    applicationId=client.APP_ID, platformInputsSha256=pins[0], platformSourcesSha256=pins[1],
+                    portableKitSha256=pins[2], apk=apk, sha256=value, ndkLinksSha256=client.digest(links),
+                    android=joint_apk.parse(BADGING, CERTS, 354, 'test'), versionCode=354, version='test',
+                    tests=dict(tests=2, errors=0, failures=0))
+        record = self.work / 'BUILD-INFO.json'
+        record.write_text(json.dumps(info))
+        self.assertEqual(client.verify_receipts(self.work, base, tip, pins), info)
+        for key, other in [('applicationId', 'public'), ('revision', base), ('apk', '../other.apk'),
+                           ('device_tested', True), ('portableKitSha256', pins[0]),
+                           ('ndkLinksSha256', pins[2]), ('mode', 'unsigned'), ('versionCode', 355),
+                           ('android', {**info['android'], 'debug': False})]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                record.write_text(json.dumps({**info, key: other}))
+                client.verify_receipts(self.work, base, tip, pins)
+
+
+if __name__ == '__main__':
+    unittest.main()

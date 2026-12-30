@@ -39,7 +39,7 @@ def release_gates(settings, app):
                                settings, 'platformRelease modules')
     # Also account for Java-only and shared project flags such as DoJa,
     # Thumby Color and PewPew. This is a source projection, not Gradle execution.
-    block = catalogue.match(r"if \(providers\.gradleProperty\('platformRelease'\)\.orNull == 'true'\) \{"
+    block = catalogue.match(r"if \(gradle\.ext\.has\('releaseHandhelds'\)\) \{"
                             r"([\s\S]+?)\n}", app, 'platformRelease source selection')
     extra = catalogue.match(r"\[([^]]+)\]\.each\s*\{\s*field\s*->\s*"
                             r"android\.defaultConfig\.buildConfigField 'boolean', field, 'true'",

@@ -289,6 +289,20 @@ class PortablePackaging(unittest.TestCase):
             with self.subTest(item=item), self.assertRaisesRegex(ValueError, 'V.Smile|vsmile'):
                 cores.check_apk(self.app, files, False)
 
+    def test_tiger_history_requires_exact_exhibit(self):
+        path = 'assets/platform-history/tigerlcd.json'
+        sample = b'{"id":"tigerlcd"}'
+        images = self.handheld_resources()
+        with patch.object(cores, 'TIGER_HISTORY', cores.sha256(sample).hexdigest()):
+            for name, data in [(path, sample), (path, b'other'), ('assets/tigerlcd.json', sample)]:
+                self.merged({**images, name: data})
+                with self.subTest(path=name, data=data), ZipFile(self.app) as package:
+                    if name == path and data == sample:
+                        cores.check_tiger_resources(package)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'Tiger'):
+                            cores.check_tiger_resources(package)
+
     def test_tiger_assets_exclude_cabinet_photo_and_player_files(self):
         files = cores.staged(['gameking'], 'test-readelf')
         art = 'assets/licenses/gameking-art.txt'

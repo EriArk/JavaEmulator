@@ -269,6 +269,72 @@ The isolated package is for testing away from the Retroid installation.
 Use the existing combined application ID and signing key for an in-place
 Retroid update. Neither new server path has completed a real remote build.
 
+## Joint ARM64 integration preview
+
+This optional builder target is for an offline integration check. It combines
+the 59 public shelves with 30 additions from the portable target and switches
+the existing ExEn shelf to its independent player. Siemens stays separate.
+The target accepts only F-Droid debug on ARM64. The application ID is
+`io.github.eriark.abyssme.jointcheck.debug`. Do not install this package on
+the Retroid in place of the existing combined tester.
+
+Use a reviewed, remotely available full revision, a builder with its matching
+`run.sh` and a new directory `sources/joint/<revision>/` under the build root.
+Supply `platform-inputs.zip`, `platform-sources.zip` and `portable-kit.zip`
+from the procedures above. Record each SHA-256 independently. The builder
+also uses the locked Symbian bundle and the isolated Rust toolchain.
+
+```powershell
+.\tools\remote-build\Invoke-RemoteBuild.ps1 -Revision $revision -Mode debug -Target joint `
+    -PlatformInputsSha256 $inputs -PlatformSourcesSha256 $sources -PortableKitSha256 $kit
+```
+
+The [stager](../tools/remote-build/joint.py) checks both inputs in separate
+empty trees, compares the shared RP2040 files and removes only the exact two
+prior ExEn outputs from scratch storage. Its package check combines the
+public comparison, the portable exclusions, explicit public component hashes
+and a derived set of 89 IDs. Never use `--mixed` to bypass a conflict. Retain
+the NDK receipt and all three input hashes with the debug report.
+[Local evidence and remaining checks](checks/2026-12-30-joint-preview.md)
+distinguish these guards from a successful remote build. The input archives
+are internal staging material. A public source distribution still needs
+its own review, including the replacement of the earlier ExEn sources.
+
+### Committed preview from Linux
+
+The [Linux client](../tools/remote-build/joint_linux.py) also supports a
+private test before the selected commits are pushed. Review the whole
+commit range first. Start in the checkout root on the existing Linux
+builder account. Supply the full public ancestor and three independently
+reviewed lowercase SHA-256 values. Use absolute paths to the verified
+public pair directory and the portable ZIP.
+
+```bash
+python3 tools/remote-build/test-build.py -- \
+    python3 -B "$PWD/tools/remote-build/joint_linux.py" --host abyssdeck-server \
+    --base "$public_revision" --revision "$(git rev-parse HEAD)" \
+    --pair "$pair_dir" --kit "$portable_zip" \
+    --pins "$inputs_sha" "$sources_sha" "$kit_sha"
+```
+
+The client sends three pinned archives and a Git bundle with one HEAD
+relative to the public ancestor. Untracked files and worktree edits stay
+local. The builder must have a trusted host key and working batch SSH.
+The upload and download respect the build account's `ABYSSME_BUILD_ROOT`.
+Each input becomes visible only after its digest matches. A conflicting
+file under the same revision stops the run. The selected revision's
+runner executes over SSH without replacing the shared script or public
+checkout. The temporary checkout fetches the public base, verifies the
+bundle and checks out the requested descendant. The build still uses
+the server lock and memory and CPU limits.
+
+Retain the runner log, image ID, checkout receipt, test counts, APK hash,
+Android verification and NDK report. Android Build Tools must confirm
+the debug package name and flag, version, SDK levels and ARM64 ABI from
+the APK, verify its signature and check regular ZIP alignment. The recorded
+certificate digest identifies this debug build only. The ZIP check cannot
+certify 16 KiB ELF alignment. An unsuccessful run has no promoted APK.
+
 ## Isolated Siemens debug build
 
 The `pmb` target selects only the optional Siemens PMB887x shelf alongside

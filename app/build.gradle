@@ -450,9 +450,12 @@ dependencies { implementation project(':storage-core') }
 apply from: rootProject.file('engines/boards/verify.gradle')
 apply from: rootProject.file('engines/handheld/portable.gradle')
 
-if (providers.gradleProperty('platformRelease').orNull == 'true') {
+if (gradle.ext.has('releaseHandhelds')) {
+    def preview = gradle.ext.has('previewHosts')
     android.sourceSets.main.res.srcDir file('src/platformRelease/res')
-    android.variantFilter { variant -> variant.ignore = variant.flavors*.name != ['fdroid'] }
+    android.variantFilter { variant ->
+        variant.ignore = variant.flavors*.name != ['fdroid'] || (preview && variant.buildType.name != 'debug')
+    }
     ['PLAYDATE_PROBE', 'TIZEN_PROBE', 'LAVAX_PROBE', 'JSKY_PROBE', 'MAKECODE_PROBE',
      'DOJA_PROBE', 'EZPLUS_PROBE', 'HIPTOP_PROBE', 'EXEN_PROBE', 'SPMP8000_PROBE',
      'THUMBY_COLOR_PROBE', 'PEWPEW_PROBE', 'PICOPAD_PROBE', 'BREW_PROBE',
@@ -482,6 +485,7 @@ if (providers.gradleProperty('platformRelease').orNull == 'true') {
     dependencies.add('implementation', 'com.orangesignal:orangesignal-csv:2.2.1') { transitive = false }
     dependencies.add('implementation', 'com.googlecode.plist:dd-plist:1.28')
     android.buildTypes.release.proguardFile file('proguard-platforms.pro')
+    if (preview) apply from: rootProject.file('engines/handheld/preview.gradle')
     return
 }
 
