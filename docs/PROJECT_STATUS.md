@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Wrap V.Smile Pocket pointer accesses at the selected address width (2026-12-30)
+
+The independent board wraps ordinary pre-increment at 16 bits and keeps DS addressing at 22 bits. The generated guest recovered its red sprite and replayed an earlier checkpoint with byte-identical video, audio and state. Linux only. [Checks](checks/2026-12-30-vsmile-play.md)
+
 ## Read Tiny Arcade button states at byte and halfword offsets (2026-12-30)
 
 The independent SAMD21 player now reads the high byte containing A and B from the live pins. A generated Thumb probe verified 224 values through both port addresses, including simultaneous inputs and separate releases. Linux host only. [Trace](checks/2026-12-30-samd21-play.md)

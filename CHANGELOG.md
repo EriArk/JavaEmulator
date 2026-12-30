@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Wrap V.Smile Pocket pointer accesses at the selected address width
+
+Fixed a V.Smile Pocket palette read that crossed from RAM into cartridge space on pointer overflow. [Generated guest and save check](docs/checks/2026-12-30-vsmile-play.md)
+
 ## 2026-12-30 — Read Tiny Arcade button states at byte and halfword offsets
 
 Corrected false A and B presses in software that polls Tiny Arcade's input pins one byte at a time. A 16-frame generated guest checked 32-, 16- and 8-bit reads. [Evidence](docs/checks/2026-12-30-samd21-play.md)

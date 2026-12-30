@@ -103,6 +103,57 @@ void corrupt(const Bytes &good) {
     assert(save() == good);
 }
 
+void wrappedPalette() {
+    auto game = cartridgeProgram();
+    game.bytes.resize(0x20002);
+    game.put(0x10000, 0x03e0); // Green in the next segment, distinct from the requested red.
+
+    // Prefix the cartridge's vertical interrupt with a palette round trip
+    // through RAM word zero. Only the DS form should cross into the cartridge.
+    constexpr unsigned vector = 0xfff8;
+    const unsigned handler = game.bytes[2 * vector] | (game.bytes[2 * vector + 1] << 8);
+    game.put(vector, game.here);
+    game.emit(0xd490); // push r1..r2
+    game.literal(2, 0xffff);
+    game.emit(0x92fa); // r1 = ds:[++r2]
+    game.save(1, 0x31);
+    game.load(1, 0x2b01);
+    game.literal(2, 0xffff);
+    game.emit(0xd2da); // [++r2] = r1
+    game.save(2, 0x32);
+    game.literal(2, 0xffff);
+    game.emit(0x92da); // r1 = [++r2]
+    game.save(1, 0x2b01);
+    game.save(2, 0x33);
+    game.load(1, 0x3d2f);
+    game.save(1, 0x34); // DS must still be 1.
+    game.emit(0x9090); // pop r1..r2
+    game.jump(handler);
+
+    writeFile(systemFile, systemProgram().bytes);
+    writeFile(cartFile, game.bytes);
+    open();
+    frame(0);
+    frame(0x181); // Right + OK + Red
+    frame(0x181);
+    const auto s = state();
+    std::printf("Color report %02x, RAM[0] %04x, DS read %04x, sprite %06x\n",
+                s.m[0x29], s.m[0], s.m[0x31], pixel(157, 125));
+    std::fflush(stdout);
+    assert(s.m[0x29] == 0x98 && s.m[0x2a] == 0xa1 && s.m[0x2c01] == 2);
+    assert(s.m[0x31] == 0x03e0 && !s.m[0x32] && !s.m[0x33] && s.m[0x34] == 1);
+    assert(s.m[0] == 0x7c00 && s.m[0x2b01] == 0x7c00);
+    assert(pixel(157, 125) == 0xff0000 && pixel(156, 125) == 0x0000ff);
+    assert(std::count(screen.begin(), screen.end(), 0xff0000) == 60);
+    const auto checkpoint = save();
+    const auto expected = continuation();
+    assert(board.load(checkpoint.data()) && continuation() == expected);
+    frame(0);
+    frame(0);
+    assert(state().m[0] == 0x7fff && pixel(159, 125) == 0xffffff);
+    vsmile_close();
+}
+
 void exercise() {
     assert(spg::checksum(reinterpret_cast<const uint8_t *>("123456789"), 9) == 0xcbf43926);
     auto bios = systemProgram(), game = cartridgeProgram();
@@ -219,14 +270,21 @@ void failures() {
 void units();
 int main(int argc, char **argv) {
     assert(argc == 3 && argv[1][0] == '/');
-    systemFile = std::string(argv[1]) + "/system.bin";
-    cartFile = std::string(argv[1]) + "/game.bin";
-    if (std::string(argv[2]) == "create") {
+    const std::string dir = argv[1], mode = argv[2];
+    if (mode == "wrap" || mode == "create") {
+        systemFile = dir + "/wrap-system.bin";
+        cartFile = dir + "/wrap-game.bin";
+        wrappedPalette();
+        if (mode == "wrap") return 0;
+    }
+    systemFile = dir + "/system.bin";
+    cartFile = dir + "/game.bin";
+    if (mode == "create") {
         units();
         exercise();
         failures();
     } else {
-        assert(std::string(argv[2]) == "restore");
+        assert(mode == "restore");
         open();
         auto data = readFile("saved.state", board.bytes);
         assert(board.load(data.data()));

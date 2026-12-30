@@ -201,7 +201,9 @@ unsigned Machine::step() {
     case 3: {
         const unsigned ds = (n & 4) ? (r[sr] >> 10) : 0;
         const unsigned before = (ds << 16) | r[src];
-        const unsigned next = before + ((n & 3) == 1 ? -1u : 1u);
+        // [++r] wraps before the bus access. Only DS:[++r] carries into the segment.
+        const unsigned mask = (n & 4) ? addressMask : 0xffffu;
+        const unsigned next = (before + ((n & 3) == 1 ? -1u : 1u)) & mask;
         addr = (n & 3) == 3 ? next : before;
         if (n & 3) {
             r[src] = uint16_t(next);
