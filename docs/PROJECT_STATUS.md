@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Five optional iPhone component credits (#161) (2026-12-30)
+
+The [16 KiB candidate selector](checks/2026-12-30-iphone-five.md) can now preserve two native credits and three original GL notices in the same private archive. All five inputs matched their sources. The normal recipe and default selection are unchanged. Local miniature archives only.
+
 ## MRE input at a paused save (#58, #161) (2026-12-30)
 
 A generated ARM program reproduced movement after a cold restore with the controls released. [The Linux check](checks/2026-12-30-mre-held.md) now keeps both markers still through six idle ticks. An unsafe combination of pending events leaves the previous slot in place. Existing slots with missing releases still need manual input. Local portable code only.

@@ -158,7 +158,8 @@ def main(argv=None):
                      metavar=('STAGE', 'CHECKOUT', 'BOOST_ZIP', 'CARGO_ARCHIVES'),
                      help='Select a separate offline.py build/iphone tree and its verified build sources')
     cli.add_argument('--iphone-credits', type=Path, metavar='BUNDLE',
-                     help='Include the separate credits.py bundle with --iphone-candidate')
+                     help='Include the two-file SDL/OpenAL bundle and derive three GL notices '
+                          'from the locked Cargo archives supplied to --iphone-candidate')
     cli.add_argument('output', type=Path)
     args = cli.parse_args(argv)
     try:

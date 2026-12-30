@@ -38,12 +38,19 @@ RECIPE_SHA256 = '8710ac0e01c63bef9bdf9f1192c7e332111b53b036d6528c74e4fe0e8e17120
 CREDIT_RECIPE = {
     'tools/iphone-probe/credits.py': '123d79bee6e2f3dc37d5f36c905b115150318c0a2a0b24f8433e856062ec135a',
     'tools/iphone-probe/notice-inputs.sha256': '8eadddb05c97dc5da71b66fece0aca5e36963af79a04ff947974c1ff0100e906',
+    'tools/iphone-probe/bindings_notices.py': 'f81e1cedd54f1ab2d1faef277ba4e991fcb55f58e1b625c20f256ec02e328ccf',
 }
 CREDIT_INPUTS = {
     check.PREFIX + 'assets/licenses/iphone/SDL-yuv2rgb.txt':
         'f7d74004cc75778cae46c5f0139f244d67c07ef64cf51937e8272352197dcb18',
     check.PREFIX + 'assets/licenses/iphone/OpenAL-Soft-BSD-3Clause.txt':
         'b5a08cf98996dd83aa906a72c163600f6cb17a65ce546a553815a1267abd43ff',
+    check.PREFIX + 'assets/licenses/iphone/Khronos-GL-registry.txt':
+        'a09477db54103cef8f5c3bc9c6b4f64c746cd153c50160278f77c4a2a01bc681',
+    check.PREFIX + 'assets/licenses/iphone/gl-rs-2015.txt':
+        '7eb15307bafc2e83b48490a5a4f1024f860d00c98b173fb5b8fa11e4e6692a31',
+    check.PREFIX + 'assets/licenses/iphone/gl-rs-2015-2016.txt':
+        'b185f94aadadfc7d2ddcb32b94c39d84e38cbcef2d8b6ee603ad4d0072802d94',
 }
 
 
@@ -137,8 +144,17 @@ def select(inputs, sources, snapshot, stage, checkout, boost, cargo, *, credit_b
 
     input_pins = {name: sha256(path.read_bytes()).hexdigest() for name, path in selected.items()}
     if credit_bundle is not None:
+        import bindings_notices
         import credits
+        # The supplied bundle stays closed to everything except SDL and OpenAL.
+        # Derive the GL notices from the same archives included in the source ZIP.
         additions = credits.verified_inputs(checkout, credit_bundle, inputs)
+        bindings = {credits.PREFIX + name: data
+                    for name, data in bindings_notices.originals(checkout, cargo).items()}
+        destinations = {name.casefold() for name in bindings}
+        if any(name.casefold() in destinations for name in inputs) or not bindings.keys().isdisjoint(additions):
+            raise ValueError('An iPhone binding credit would replace an existing input')
+        additions.update(bindings)
         if {name: sha256(data).hexdigest() for name, data in additions.items()} != CREDIT_INPUTS:
             raise ValueError('Unexpected iPhone credit paths or contents')
         selected.update(additions)

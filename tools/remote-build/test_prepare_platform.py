@@ -255,8 +255,9 @@ class IphoneCandidateTest(unittest.TestCase):
     def build(self, bundle=None):
         prepare.prepare([self.root], self.root, self.out, iphone_candidate=self.args, iphone_credits=bundle)
 
-    def credit_fixture(self, checkout=None, bundle=None):
-        """Use inert bytes in unit tests. A local check can supply the two pinned originals."""
+    def credit_fixture(self, checkout=None, bundle=None, bindings=None):
+        """Use inert bytes in unit tests. A local check can supply independent reference bytes."""
+        import bindings_notices
         import credits
         self.credit_recipe = {k: (platform.ROOT / k).read_bytes() for k in iphone.CREDIT_RECIPE}
         pin_file = 'tools/iphone-probe/notice-inputs.sha256'
@@ -266,9 +267,13 @@ class IphoneCandidateTest(unittest.TestCase):
             self.credit_recipe[pin_file] = ''.join(
                 f'{digest(data)}  source/{name}\n' for name, data in originals.items()).encode()
             self.enterContext(patch.dict(iphone.CREDIT_RECIPE, {pin_file: digest(self.credit_recipe[pin_file])}))
+            bindings = {'Khronos-GL-registry.txt': b'registry\r\n', 'gl-rs-2015.txt': b'first\n',
+                        'gl-rs-2015-2016.txt': b'second \n'}
+            self.extract = self.enterContext(patch.object(bindings_notices, 'originals', return_value=bindings))
         else:
             originals = {name: (checkout / name).read_bytes() for name in credits.CREDITS}
         self.additions = {credits.PREFIX + credits.CREDITS[k]: v for k, v in originals.items()}
+        self.additions.update({credits.PREFIX + k: v for k, v in bindings.items()})
         if checkout is None:
             self.enterContext(patch.dict(iphone.CREDIT_INPUTS, {k: digest(v) for k, v in self.additions.items()}))
         kit.runtime.write_files(self.root, self.credit_recipe)
@@ -298,15 +303,19 @@ class IphoneCandidateTest(unittest.TestCase):
     def test_credit_pair(self):
         self.credit_fixture()
         self.check_credit_pair()
+        self.extract.assert_called_once_with(self.src, self.cargo)
 
     def check_credit_pair(self):
         baseline = self.root / 'without-credits'
         prepare.prepare([self.root], self.root, baseline, iphone_candidate=self.args)
         before = kit.runtime.read_tree(self.stage)
+        bundle = kit.runtime.read_tree(self.bundle)
+        self.assertEqual(set(bundle), {'SDL-yuv2rgb.txt', 'OpenAL-Soft-BSD-3Clause.txt'})
         prepare.main(['--archives', str(self.root), '--boards', str(self.root),
                       '--iphone-candidate', *map(str, self.args), '--iphone-credits', str(self.bundle),
                       str(self.out)])
         self.assertEqual(kit.runtime.read_tree(self.stage), before)
+        self.assertEqual(kit.runtime.read_tree(self.bundle), bundle)
         data = self.out / 'platform-inputs.zip'
         code = self.out / 'platform-sources.zip'
         old_inputs = kit.runtime.read_zip(baseline / data.name, '')
@@ -340,21 +349,24 @@ class IphoneCandidateTest(unittest.TestCase):
                 self.build(self.bundle)
             self.core.side_effect = None
             reader.assert_not_called()
+            self.extract.assert_not_called()
 
         layers = prepare.layers
         def collide(*args):
             inputs, sources = layers(*args)
             inputs[name.upper()] = b'occupied'
             return inputs, sources
-        with patch.object(prepare, 'layers', collide), self.assertRaisesRegex(ValueError, 'replace'):
-            self.build(self.bundle)
+        for name in self.additions:
+            with self.subTest(name=name), patch.object(prepare, 'layers', collide):
+                with self.assertRaisesRegex(ValueError, 'replace'):
+                    self.build(self.bundle)
         self.assertFalse(self.out.exists())
 
     def test_changed_credit_inputs_or_recipe(self):
         import credits
         self.credit_fixture()
         for name in [*(self.root / k for k in self.credit_recipe),
-                     *(self.bundle / Path(k).name for k in self.additions)]:
+                     *(self.bundle / name for name in credits.CREDITS.values())]:
             with self.subTest(file=name):
                 original = name.read_bytes()
                 name.write_bytes(original + b'\n')
@@ -365,11 +377,33 @@ class IphoneCandidateTest(unittest.TestCase):
                     self.build(self.bundle)
                 name.write_bytes(original)
                 self.assertFalse(self.out.exists())
-        extra = {**self.additions, credits.PREFIX + 'extra.txt': b'other'}
+        extra = credits.verified_inputs(self.src, self.bundle)
+        extra[credits.PREFIX + 'extra.txt'] = b'other'
         with patch.object(credits, 'verified_inputs', return_value=extra):
             with self.assertRaisesRegex(ValueError, 'Unexpected iPhone credit'):
                 self.build(self.bundle)
         self.assertFalse(self.out.exists())
+
+    def test_binding_credits_must_come_from_the_extractor_and_match_all_pins(self):
+        self.credit_fixture()
+        expected = self.extract.return_value
+        name = 'Khronos-GL-registry.txt'
+        supplied = self.bundle / name
+        supplied.write_bytes(expected[name])
+        with self.assertRaisesRegex(ValueError, 'credit bundle inventory'):
+            self.build(self.bundle)
+        self.extract.assert_not_called()
+        supplied.unlink()
+        for error, result in (
+                ('missing', {k: v for k, v in expected.items() if k != name}),
+                ('changed', {**expected, name: expected[name].replace(b'\r\n', b'\n')}),
+                ('extra', {**expected, 'other.txt': b'extra'}),
+                ('collision', {**expected, 'SDL-yuv2rgb.txt': (self.bundle / 'SDL-yuv2rgb.txt').read_bytes()})):
+            with self.subTest(error=error):
+                self.extract.return_value = result
+                with self.assertRaisesRegex(ValueError, 'Unexpected iPhone credit|replace'):
+                    self.build(self.bundle)
+                self.assertFalse(self.out.exists())
 
     def test_written_credit_members_checked_before_promotion(self):
         self.credit_fixture()

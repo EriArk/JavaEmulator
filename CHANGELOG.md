@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Five optional iPhone component credits (#161)
+
+Included verified binding notices from two pinned Cargo archives when the maintainer requests iPhone credits. [Seven focused tests and a source comparison](docs/checks/2026-12-30-iphone-five.md) checked the optional input and source archives. No binary was released.
+
 ## 2026-12-30 — MRE input at a paused save (#58, #161)
 
 Delivered queued MRE key and pen releases before a paused snapshot. Kept subsequent taps in order and left the save format alone. The [guest probe and worker cases](docs/checks/2026-12-30-mre-held.md) cover a fresh process, held and interleaved input and the previous slot. Tested on Linux only.
