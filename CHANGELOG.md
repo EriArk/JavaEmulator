@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Review Tamagotchi and webOS files with the source sample
+
+**Local tooling** — Included the TamaLIB license, Tamagotchi notice and two webOS inputs in the source sample. [The #161 checks](docs/checks/2026-12-30-source-handoff.md) reject wrong notice paths and changed content. The complete archive and APK remain separate checks.
+
 ## 2026-12-30 — Keep Thumb register loads intact on the shared ARM engine
 
 **Local source** — The shared ARM adapter keeps pointers loaded into the Thumb base register. Both [CPU variants](docs/checks/2026-12-30-thumb-shared.md) passed host execution and resume checks after the correction.

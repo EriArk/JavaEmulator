@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Review Tamagotchi and webOS files with the source sample (2026-12-30)
+
+The source review sample now includes four previously skipped tracked files. It checks three exact notice paths in the joint and standalone Siemens inventories. [Six tests and two Git archive samples](checks/2026-12-30-source-handoff.md) passed. No release artifact, license or distribution decision changed.
+
 ## Keep Thumb register loads intact on the shared ARM engine (2026-12-30)
 
 An overlapping Thumb load also affected the shared and Motorola builds. [Generated execution checks](checks/2026-12-30-thumb-shared.md) found 777 wrong loads per build before the fix. Each now passes all 2,040 nonempty register combinations and a branch after restoring the generated state. No old user saves, Android or retail games were tested.

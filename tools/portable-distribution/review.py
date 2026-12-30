@@ -80,6 +80,7 @@ INPUTS = {
                                'sky.c sky.h sky.rs '
                                'notices.sha256 inputs.sha256 sources.sha256 pc.lock giz.lock pc.registry giz.registry',
     'engines/rp2040-boot/': 'stage.py build.sh README.md guest.S math.S',
+    'engines/webos/bridge/src/main/assets/': 'webos/mojo.js',
     'engines/espboy/assets/': 'espboy/index.html espboy/display.js espboy/player.js licenses/espboy-art.txt',
     'engines/thumby/color/assets/': 'color/index.html color/guest-fs.js color/screen.js color/worker.js '
                                     'licenses/thumby-color-art.txt',
@@ -95,11 +96,24 @@ NEW = {
 }
 GRANTS = {
     'app/src/main/assets/boards/common/thumby-zero-timeout.txt': '14d9842e9467ce5948c4180091d0df2cc09e859fde9a7d3da7d4e993e18fcc40',
+    'engines/webos/bridge/src/main/assets/licenses/webos-art.txt':
+        '71e23705bc28e1b5bdac601cd0f6191073ce5df7fff273c2bf6c45c2f917113c',
     'engines/patch-licenses/pico-emulator.txt': '84a438709d54092b97528e5ec7062a7d8a2cfca84e5a165a6821df8301c0a7a3',
     'engines/gameking/bridge/src/main/assets/licenses/gameking-art.txt':
         '6d8aea3f7f9f7edd7fc228aa4314400a21611d59d1c2b06e145b2b35e6570c81',
     'engines/patch-licenses/didjemu.txt': '43e86cda77fdfbae61e09ea0076a55205aee1e5d2589d5b3ed0d4277b065857d',
     'engines/patch-licenses/PocketHLE.txt': '1a851dbea95a8881bd9ca9792827d54f0c66aeb59fe0e1959e15e9c4872ce988',
+}
+# Direct copies from Git. The joint inventory starts at the package root,
+# while the separate Siemens inventory starts inside assets/.
+NOTICE_SOURCES = {
+    'tools/remote-build/joint-public.sha256': {
+        'engines/gameking/tama/vendor/LICENSE': 'assets/licenses/TamaLIB-GPL.txt',
+        'engines/tamagotchi/bridge/src/main/assets/licenses/Tamagotchi.txt': 'assets/licenses/Tamagotchi.txt',
+    },
+    'engines/pmb887x/portable/assets.sha256': {
+        'engines/pmb887x/portable/NOTICE.txt': 'licenses/pmb887x/NOTICE.txt',
+    },
 }
 BRIDGES = ('gp32 gameking mre pocketpc gizmondo zodiac gp2x winphone bada picosystem exen zaurus '
            'didj gamebuinometa tinyarcade pmb887x nokiageos').split()
@@ -154,10 +168,27 @@ def read_sample(data, requested):
                 raise ValueError(f'Unexpected archive entry {name}')
             folded.add(name.casefold())
             contents[name] = tar.extractfile(entry).read()
+    check_notices(contents)
+    return contents
+
+
+def check_notices(contents):
+    """Use the archived manifests. The caller reports all missing inputs together."""
     for name, pin in GRANTS.items():
         if name in contents and sha256(contents[name]).hexdigest() != pin:
             raise ValueError(f'Wrong license notice {name}')
-    return contents
+    for manifest, sources in NOTICE_SOURCES.items():
+        if manifest not in contents:
+            continue
+        pins = {}
+        for line in contents[manifest].decode('ascii').splitlines():
+            fields = line.split()
+            if len(fields) != 2 or fields[1] in pins:
+                raise ValueError(f'Invalid or duplicate notice entry in {manifest}: {line}')
+            pins[fields[1]] = fields[0]
+        for source, member in sources.items():
+            if source in contents and sha256(contents[source]).hexdigest() != pins.get(member):
+                raise ValueError(f'Wrong license notice {source} for {member} in {manifest}')
 
 
 def save_sample(target, contents):
@@ -200,6 +231,9 @@ def inputs(ids):
         paths.update('tools/pmb887x-probe/' + name for name in
                      ('configure.py', 'collect.py', 'kit.py', 'receipt.py'))
         paths.add('tools/remote-build/build-pmb.sh')
+    for manifest, sources in NOTICE_SOURCES.items():
+        if manifest in paths:
+            paths.update(sources)
     return paths
 
 

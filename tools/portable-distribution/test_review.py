@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Offline tests for the selected source export. No project binaries or Git remotes."""
+from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 import tarfile
@@ -48,6 +49,44 @@ class Review(unittest.TestCase):
         name = next(iter(review.GRANTS))
         with self.assertRaisesRegex(ValueError, 'Wrong license'):
             review.read_sample(stream((name, b'stale')), {name})
+
+    def test_joint_bridge_inputs(self):
+        webos = 'engines/webos/bridge/src/main/assets/'
+        credit = webos + 'licenses/webos-art.txt'
+        selected = review.inputs(set())
+        required = {webos + 'webos/mojo.js', credit, 'engines/gameking/tama/vendor/LICENSE',
+                    'engines/tamagotchi/bridge/src/main/assets/licenses/Tamagotchi.txt',
+                    'tools/remote-build/joint-public.sha256'}
+        self.assertFalse(required - selected)
+        self.assertNotIn('engines/pmb887x/portable/NOTICE.txt', selected)
+        with self.assertRaisesRegex(ValueError, 'webos-art.txt'):
+            review.read_sample(stream((credit, b'stale')), {credit})
+
+    def test_notice_matches_exact_package_entry(self):
+        joint = 'tools/remote-build/joint-public.sha256'
+        pmb = 'engines/pmb887x/portable/'
+        cases = (
+            (joint, 'engines/gameking/tama/vendor/LICENSE', 'assets/licenses/TamaLIB-GPL.txt'),
+            (joint, 'engines/tamagotchi/bridge/src/main/assets/licenses/Tamagotchi.txt',
+             'assets/licenses/Tamagotchi.txt'),
+            (pmb + 'assets.sha256', pmb + 'NOTICE.txt', 'licenses/pmb887x/NOTICE.txt'),
+        )
+        text = b'original'
+        digest = sha256(text).hexdigest()
+        for manifest, source, name in cases:
+            with self.subTest(source=source):
+                requested = {manifest, source}
+                self.assertFalse(requested - review.inputs({61}))
+                row = f'{digest}  {name}\n'.encode()
+                other = f'{digest}  other/{name}\n'.encode()
+
+                def sample(data, rows):
+                    return review.read_sample(stream((source, data), (manifest, rows)), requested)
+
+                self.assertEqual(sample(text, other + row)[source], text)
+                for data, rows in ((b'modified', row), (text, other), (text, row + row), (text, b'no-path\n')):
+                    with self.assertRaisesRegex(ValueError, 'notice'):
+                        sample(data, rows)
 
     def test_fresh_sample_only(self):
         path = 'engines/gp32/portable/board.c'
