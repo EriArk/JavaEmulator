@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPhone player notice inventory (#161) (2026-12-30)
+
+Private source review for the proposed 16 KiB build. The modeled Rust notice generator reaches all 78 external normal dependencies in the selected ARM64 graph. The retained texts lack two specific credits from SDL yuv2rgb and OpenAL Soft. Binary contents, in-app coverage and redistribution remain open. [Source paths, hashes and limits](checks/2026-12-30-iphone-notices.md).
+
 ## Thumby game saves and the FPS label (#113, #161) (2026-12-30)
 
 Private Android x86-64 player checks. Donut Clicker kept 1 through ZIP reimport and a cold launch. Thumby Color Formula 1 reopened at best 20 and current 0. Both cards recorded only the two launches each. The shared FPS label can use space below a wide game image. Verified the change on square, narrow and landscape displays. ARM64 and Retroid remain open. [Inputs, captures and limits](checks/2026-12-30-thumby-cards.md).

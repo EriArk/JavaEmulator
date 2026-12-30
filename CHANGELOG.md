@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — iPhone player notice inventory (#161)
+
+**Local tooling.** Compare pinned Rust archives and native notice inputs against the iPhone player's staged text assets. Twelve focused checks passed. No staged binaries or license texts changed. [Findings](docs/checks/2026-12-30-iphone-notices.md).
+
 ## 2026-12-30 — Thumby game saves and the FPS label (#113, #161)
 
 **Local source and test APKs.** Keep the FPS label clear of the Thumby counter when the side margins are too small. Checked 13 placements, three screen sizes and two independent game saves on Waydroid. [Android sessions](docs/checks/2026-12-30-thumby-cards.md).
