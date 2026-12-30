@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Shared ARM audio calculation (#161) (2026-12-30)
+
+**Local source.** The shared and Motorola ARM adapters now match all 32 expected PCM samples and 20 accumulator cases each. [A short GP32 homebrew replay](checks/2026-12-30-arm-mixer.md) preserved the older slot and matched video and audio. That guest’s use of the affected instruction is unknown.
+
 ## PCM calculation on Pocket PC and Gizmondo (#66, #161) (2026-12-30)
 
 **Local source.** Fixed the 64-bit accumulator for four ARM signed halfword multiply-and-accumulate instructions in the WinCE adapter. A [small ARM mixer](checks/2026-12-30-wince-guest.md) now produces 32/32 expected samples per profile at the audio API boundary. No real title or audio output was tested.

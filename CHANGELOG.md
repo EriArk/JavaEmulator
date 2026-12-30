@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Shared ARM audio calculation (#161)
+
+**Unreleased.** Extended the signed halfword accumulator correction to the shared and Motorola ARM players. [Two targeted instruction runs and an older GP32 slot](docs/checks/2026-12-30-arm-mixer.md) matched on Linux.
+
 ## 2026-12-30 — PCM calculation on Pocket PC and Gizmondo (#66, #161)
 
 **Unreleased.** Corrected five inverted samples in a four-voice [WinCE mixing test](docs/checks/2026-12-30-wince-guest.md). Three focused checks passed for each Linux profile. Actual playback and hardware remain unverified.

@@ -48,6 +48,23 @@ static void load_byte_or_preload(arm7_t *core, uint32_t opcode) {
     if ((opcode & 0xf000f000u) == 0xf000f000u) return;
     arm9_single_word_transfer(core, opcode);
 }
+static void smlal_halfwords(arm7_t *core, uint32_t opcode) {
+    unsigned hi = (opcode >> 16) & 15, lo = (opcode >> 12) & 15;
+    unsigned rs = (opcode >> 8) & 15, rm = opcode & 15;
+    if ((opcode >> 28) == 15 || hi == lo || hi == PC || lo == PC || rs == PC || rm == PC) {
+        arm7_undefined(core, opcode);
+        return;
+    }
+    // Only the selected halves are signed. SkyEmu sign-extends the low
+    // accumulator word, losing the high word whenever bit 31 is set.
+    int32_t a = (int16_t)(arm7_reg_read(core, rm) >> ((opcode & 0x20) ? 16 : 0));
+    int32_t b = (int16_t)(arm7_reg_read(core, rs) >> ((opcode & 0x40) ? 16 : 0));
+    uint64_t sum = ((uint64_t)arm7_reg_read(core, hi) << 32) | arm7_reg_read(core, lo);
+    sum += (uint64_t)(a * b);
+    arm7_reg_write(core, lo, (uint32_t)sum);
+    arm7_reg_write(core, hi, (uint32_t)(sum >> 32));
+    ++core->i_cycles;
+}
 static void thumb_ldmia(arm7_t *core, uint32_t opcode) {
     unsigned base = (opcode >> 8) & 7u;
     // Thumb T1 loads the base from memory when listed. SkyEmu always sets
@@ -76,6 +93,9 @@ void arm_begin(ArmBus bindings, uint32_t entry, uint32_t mode, uint32_t stack) {
         // of the instruction to be clear for register-offset transfers.
         if (arm9_lookup_table[i] == arm9_single_word_transfer && (i & 0xd70) == 0x550)
             arm9_lookup_table[i] = load_byte_or_preload;
+        // SMLALxy has bits 27..20 = 0x14. The handler already selects 1yx0.
+        if (arm9_lookup_table[i] == arm9_signed_halfword_multiply && (i >> 4) == 0x14)
+            arm9_lookup_table[i] = smlal_halfwords;
     }
     for (unsigned i = 0; i < 256; ++i) {
         if (!arm9t_lookup_table[i]) arm9t_lookup_table[i] = arm7t_unknown;
