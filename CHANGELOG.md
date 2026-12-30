@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Siemens pause and audio queue
+
+Fixed delayed taps reaching a paused Siemens session and stale audio carrying over into the menu. A failed audio output stays muted for that session while LCD reads continue. [JVM tests](docs/checks/2026-12-30-pmb-pause.md) preserved the initial ONLINE input and rapid-tap intervals. No firmware, APK or device was used.
+
 ## 2026-12-30 — Joint preview minimum API review
 
 Checked selected launch and importer overloads against [Android 10 public signatures](docs/checks/2026-12-30-joint-android-api.md). All 19 controls passed on Linux. No app, packaging or release change.

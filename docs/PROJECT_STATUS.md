@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Siemens pause and audio queue (2026-12-30)
+
+The separate local PMB887x host cancels pending taps, releases held keys before the guest stop command and flushes queued mono output on pause. All 56 [host lifecycle checks](checks/2026-12-30-pmb-pause.md) passed. Guest execution, audible output, device FPS and Android acceptance are still open. Siemens stays outside the joint preview.
+
 ## Joint preview minimum API review (2026-12-30)
 
 Local source review covered 106 host files and 57 application files for the Android 10 floor. All 146 distinct Java and Android member references checked in two selected API 34 compilations were present in the API 29 baseline. The [coverage and exclusions](checks/2026-12-30-joint-android-api.md) do not establish device compatibility.

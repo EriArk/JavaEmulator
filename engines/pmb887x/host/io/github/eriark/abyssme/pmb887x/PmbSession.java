@@ -22,11 +22,16 @@ final class PmbSession implements Closeable {
     private final java.util.concurrent.ScheduledExecutorService keypad =
             java.util.concurrent.Executors.newSingleThreadScheduledExecutor();
     private final Map<Integer,Long> nextTransition = new HashMap<>();
+    private final Set<Integer> heldKeys = new HashSet<>(); // Keypad worker only
+    private volatile int keyGeneration;
+    private boolean paused;
     private Process process;
     private LocalSocket socket;
     private FileChannel lockChannel;
     private AudioTrack speaker;
     private final Object audioLock = new Object();
+    private volatile boolean audioPaused;
+    private boolean audioFailed;
     volatile PhoneDisplay display;
     volatile String error;
 
@@ -142,14 +147,38 @@ final class PmbSession implements Closeable {
 
     private void audio(byte[] bytes, int size) {
         synchronized (audioLock) {
-            if (closed.get()) return;
-            if (speaker == null) {
-                int min = AudioTrack.getMinBufferSize(44100, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
-                speaker = new AudioTrack(AudioManager.STREAM_MUSIC,44100,AudioFormat.CHANNEL_OUT_MONO,
-                        AudioFormat.ENCODING_PCM_16BIT, Math.max(min,8192), AudioTrack.MODE_STREAM);
-                speaker.play();
-            }
-            speaker.write(bytes, 0, size, AudioTrack.WRITE_NON_BLOCKING);
+            if (closed.get() || audioPaused || audioFailed || size == 0) return;
+            try {
+                if (speaker == null) {
+                    int min = AudioTrack.getMinBufferSize(44100, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
+                    speaker = new AudioTrack(AudioManager.STREAM_MUSIC,44100,AudioFormat.CHANNEL_OUT_MONO,
+                            AudioFormat.ENCODING_PCM_16BIT, Math.max(min,8192), AudioTrack.MODE_STREAM);
+                }
+                if (speaker.getPlayState() != AudioTrack.PLAYSTATE_PLAYING) speaker.play();
+                if (speaker.write(bytes, 0, size, AudioTrack.WRITE_NON_BLOCKING) < 0) disableAudio();
+            } catch (RuntimeException e) { disableAudio(); }
+        }
+    }
+
+    // Keep the LCD reader running even if Android loses the audio device.
+    private void disableAudio() {
+        audioFailed = true;
+        if (speaker == null) return;
+        try { speaker.release(); } catch (RuntimeException ignored) {}
+        speaker = null;
+    }
+
+    private void silence() {
+        audioPaused = true;
+        synchronized (audioLock) {
+            if (speaker == null) return;
+            try {
+                if (speaker.getPlayState() == AudioTrack.PLAYSTATE_PLAYING) {
+                    speaker.pause();
+                    speaker.flush();
+                }
+            } catch (RuntimeException e) { disableAudio(); }
+            if (closed.get()) disableAudio();
         }
     }
 
@@ -162,19 +191,49 @@ final class PmbSession implements Closeable {
         } catch (IOException ignored) {}
     }
 
-    void pause(boolean paused) { command(paused ? "stop" : "cont"); }
+    synchronized void pause(boolean value) {
+        if (closed.get()) return;
+        paused = value;
+        if (value) {
+            keyGeneration++;
+            nextTransition.clear();
+            silence();
+        }
+        int generation = keyGeneration;
+        // Serialize releases, stop and cont with actual key writes. A key already
+        // being written must be released too, without blocking the UI on the LCD.
+        keypad.execute(() -> {
+            if (closed.get()) return;
+            if (value) for (int code : new ArrayList<>(heldKeys)) sendKey(code, false);
+            synchronized (PmbSession.this) {
+                if (closed.get()) return;
+                command(value ? "stop" : "cont");
+                if (!value && generation == keyGeneration) audioPaused = false;
+            }
+        });
+    }
+
     void waitForExit() throws InterruptedException { process.waitFor(); }
     synchronized void key(int code, boolean down) {
-        if (closed.get()) return;
+        if (closed.get() || paused) return;
         // The guest scans a key matrix on a timer. Keep short Android taps visible
         // for a scan and preserve a release interval between taps on the same key.
         long now = SystemClock.uptimeMillis();
         long when = Math.max(now, nextTransition.getOrDefault(code, now));
         nextTransition.put(code, when + (down ? 100 : 40));
+        int generation = keyGeneration;
         keypad.schedule(() -> {
-            try { if (!closed.get() && display != null) display.key(code, down); }
-            catch (IOException e) { if (!closed.get()) error = "Siemens keypad disconnected"; }
+            if (generation == keyGeneration) sendKey(code, down);
         }, when - now, TimeUnit.MILLISECONDS);
+    }
+
+    private void sendKey(int code, boolean down) {
+        if (closed.get() || display == null) return;
+        try {
+            display.key(code, down);
+            if (down) heldKeys.add(code);
+            else heldKeys.remove(code);
+        } catch (IOException e) { if (!closed.get()) error = "Siemens keypad disconnected"; }
     }
 
     @Override public void close() {
@@ -182,13 +241,13 @@ final class PmbSession implements Closeable {
             if (!closed.compareAndSet(false,true)) return;
             keypad.shutdownNow();
         }
+        silence();
         if (socket != null) try { socket.close(); } catch (IOException ignored) {}
         if (process != null) {
             command("quit");
             try { if (!process.waitFor(1500,TimeUnit.MILLISECONDS)) { process.destroyForcibly(); process.waitFor(); } }
             catch (InterruptedException e) { process.destroyForcibly(); Thread.currentThread().interrupt(); }
         }
-        synchronized (audioLock) { if (speaker != null) { speaker.release(); speaker = null; } }
         if (lockChannel != null) try { lockChannel.close(); } catch (IOException ignored) {}
         deleteRun(run);
     }

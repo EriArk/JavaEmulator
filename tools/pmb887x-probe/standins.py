@@ -17,18 +17,43 @@ ANDROID = {
     'media.AudioFormat': 'public static final int CHANNEL_OUT_MONO=1, ENCODING_PCM_16BIT=2;',
     'media.AudioManager': 'public static final int STREAM_MUSIC=1;',
     'media.AudioTrack': '''
-        public static final int MODE_STREAM=1, WRITE_NON_BLOCKING=2;
-        public static volatile int samples;
+        public static final int MODE_STREAM=1, WRITE_NON_BLOCKING=2, PLAYSTATE_PLAYING=3;
+        public static volatile int samples, queued, plays, pauses, flushes, releases;
+        public static String fault = "";
+        private boolean playing, released;
         public AudioTrack(int... args) {
-            if (args[1] != 44100 || args[2] != 1 || args[3] != 2) throw new AssertionError();
+            if (args[1] != 44100 || args[2] != 1 || args[3] != 2 || args[5] != MODE_STREAM)
+                throw new AssertionError();
         }
         public static int getMinBufferSize(int... args) { return 4096; }
-        public void write(byte[] data, int off, int len, int flags) {
-            if (data[off] != 2 || data[off+2] != 3) throw new AssertionError();
-            samples += len;
+        private void check(String operation) {
+            if (released) throw new AssertionError("Using released track");
+            if (operation.equals(fault)) throw new IllegalStateException(operation);
         }
-        public void play() {}
-        public void release() {}
+        public int write(byte[] data, int off, int len, int flags) {
+            check("write");
+            if (!playing || flags != WRITE_NON_BLOCKING || data[off] != 2 || data[off+2] != 3)
+                throw new AssertionError();
+            if (fault.equals("negative")) return -1;
+            samples += len;
+            queued += len;
+            return len;
+        }
+        public int getPlayState() { return playing ? PLAYSTATE_PLAYING : 1; }
+        public void play() { check("play"); playing = true; plays++; }
+        public void pause() { check("pause"); playing = false; pauses++; }
+        public void flush() {
+            check("flush");
+            if (playing) throw new AssertionError("Flushing a playing track");
+            queued = 0;
+            flushes++;
+        }
+        public void release() {
+            check("release");
+            released = true;
+            queued = 0;
+            releases++;
+        }
     ''',
     'os.SystemClock': '''
         public static long elapsedRealtime() { return System.nanoTime()/1000000; }
@@ -108,9 +133,26 @@ APP = {
 }
 
 
-def generate(folder):
+def generate(folder, *, lifecycle=False):
     files = []
-    for base, classes in [('android.', ANDROID), ('ru.playsoftware.j2meloader.', APP),
+    android = ANDROID.copy()
+    if lifecycle:
+        android['os.SystemClock'] = '''
+            public static long now;
+            public static long elapsedRealtime() { return now; }
+            public static long uptimeMillis() { return now; }
+            public static void sleep(long ms) { throw new AssertionError("Unexpected reconnect"); }
+        '''
+        android['net.LocalSocket'] = '''
+            public static InputStream input;
+            public static OutputStream output;
+            public void connect(LocalSocketAddress addr) throws IOException {}
+            public void setSoTimeout(int timeout) {}
+            public InputStream getInputStream() { return input; }
+            public OutputStream getOutputStream() { return output; }
+            public void close() throws IOException { input.close(); output.close(); }
+        '''
+    for base, classes in [('android.', android), ('ru.playsoftware.j2meloader.', APP),
                           ('io.github.eriark.abyssme.pmb887x.', {
                               'PmbActivity': '',
                               'bridge.BuildConfig': 'public static final boolean PORTABLE = Boolean.getBoolean("portable");',
