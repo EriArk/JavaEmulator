@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Offline ExEn gamelet services (2026-12-30)
+
+Local portable interpreter work for #60 and #161. A generated V2 gamelet now passes native 90 and exercises price lookup, local SMS blocks and offline failure callbacks. An owner's Crazy Cobra game completed stage 001 on Linux and resumed at 002. [Checks and limits](checks/2026-12-30-exen-compat.md) include frame and save comparisons. No network messages, actual South Park or Pikubi 2 run, Android build or hardware check.
+
 ## Windows Phone save choice (2026-12-30)
 
 For #77 and #161 the local portable player asks before starting a separate history for a card with existing WPR data. It remembers a successful choice per game and keeps both histories. [Host checks](checks/2026-12-30-wp7-saves.md) covered cancellation, re-entry, progress, audio and exit with generated games. No WPR conversion, Android dialog rendering, cross-process or device check. Public selection unchanged.

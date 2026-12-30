@@ -57,7 +57,7 @@ done
 build() {
     run "${cxx[@]}" "$probe/$1.cpp" "${objects[@]}" "$zlib" -o "$out/$1"
 }
-for name in codecs execute graphics language playfield program resource runtime; do
+for name in codecs execute graphics language playfield program resource runtime sms; do
     build "test-$name"
     run "$out/test-$name"
     echo "Passed $name"
@@ -76,6 +76,12 @@ build smoke
 run "$out/smoke" "$fixture"
 build test-storage
 run "$out/test-storage" "$out/storage" "$fixture/gensimu.exe"
+build test-compat
+for mode in record replay; do
+    run "$out/test-compat" "$mode" "$out/diagnostic" "$out/system" >"$out/diagnostic-$mode.log"
+done
+cmp "$out/diagnostic-record.log" "$out/diagnostic-replay.log"
+cat "$out/diagnostic-record.log"
 build gameplay
 for mode in record replay continue; do
     run "$out/gameplay" "$mode" "$game" "$out/data/cpp" "$out/system" >"$out/$mode.log"

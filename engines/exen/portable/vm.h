@@ -92,7 +92,7 @@ struct Object {
     Word element = 0;   // zero for objects, otherwise bytecode array type
     Words slots;        // parent classes first. Arrays use one word per element, two for longs
     std::string text;   // String and StringBuffer contents
-    Word auxiliary = 0; // Class index or StringBuffer capacity
+    Word auxiliary = 0; // Class index, StringBuffer capacity or Sms bit cursor
     Image image;
 };
 
@@ -157,11 +157,13 @@ public:
     Result resource(Word index, Args args);
     Result language(Word index, Args args);
     Result gamelet(Word index, Args args);
+    Result sms(Word index, Args args);
     void present(Word image);
     Buffer save() const;
     void restore(Bytes encoded, const std::function<void(const State &)> &beforeCommit = {});
     Word eepromContext(Bytes bytes) const;
 private:
+    Word failedSends = 0; // drained within the same host event, before a checkpoint
     void event(Word hash, Args args);
     Word reserve(Word type, Word element, size_t count);
     std::vector<Word> freeHandles;

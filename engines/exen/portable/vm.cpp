@@ -226,6 +226,7 @@ Result VM::native(Word index, Args args) {
     if (index <= 45) return resource(index, args);
     if (index <= 53) return playfield(index, args);
     if (index >= 67 && index <= 88) return gamelet(index, args);
+    if (index >= 89 && index <= 100) return sms(index, args);
     if (index >= 110 && index <= 184) return language(index, args);
     throw Error("Unsupported ExEn native " + std::to_string(index));
 }
@@ -262,6 +263,11 @@ Result VM::gamelet(Word index, Args args) {
     case 77:
         s.period = s.timerElapsed = 0;
         return {};
+    case 78:
+        // Offline only. Notify the game after it returns from this callback.
+        require(program.instance(object(args[1]).type, 16), "Expected an ExEn Sms");
+        ++failedSends;
+        return {};
     case 79: case 80: {
         auto &array = arrayObject(args[1]);
         require(array.element == 0x90, "Expected ExEn byte context");
@@ -295,8 +301,14 @@ Result VM::gamelet(Word index, Args args) {
     case 86:
         return (Word(int8_t(s.eeprom[4])) << 24) | (Word(int8_t(s.eeprom[5])) << 16) |
                (Word(int8_t(s.eeprom[6])) << 8) | Word(int8_t(s.eeprom[7]));
-    case 87: case 88:
-        return 0; // No handset properties or external requests.
+    case 87: {
+        require(args[0], "java.lang.NullPointerException");
+        const auto &name = object(args[0]);
+        require(name.type == stringClass, "Expected an ExEn property name");
+        return name.text == "FrameWork" ? string("V2.00") : 0;
+    }
+    case 88:
+        return 0; // No external requests.
     default:
         throw Error("Unsupported ExEn gamelet service " + std::to_string(index));
     }
@@ -309,6 +321,14 @@ void VM::finishEvent() {
 void VM::event(Word hash, Args args) {
     budget = maxSteps;
     invoke(program.method(program.entry, hash), args);
+    // V2 SMS_SENT_UNSUCCESSFULLY is zero. Share the event's instruction
+    // budget with any retries and never enter a callback recursively.
+    while (failedSends && !state.done) {
+        --failedSends;
+        const std::array status{state.gamelet, 0u};
+        invoke(program.method(program.entry, memberHash("onSmsSent", "(I)V")), status);
+    }
+    failedSends = 0;
     finishEvent();
 }
 

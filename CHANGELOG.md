@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Offline ExEn gamelet services
+
+The opt-in ExEn player handles local SMS blocks and reports unavailable delivery without sending anything. [Linux checks](docs/checks/2026-12-30-exen-compat.md) included a generated gamelet and stage 001 in a local Crazy Cobra copy. Unreleased.
+
 ## 2026-12-30 — Windows Phone save choice
 
 Portable Windows Phone players can cancel or start separately when a game has WPR data only. A [targeted JVM check](docs/checks/2026-12-30-wp7-saves.md) exercised both choices and save isolation. Local source only.
