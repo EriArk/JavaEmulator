@@ -68,6 +68,9 @@ android {
         buildConfigField 'String', 'GAME_ARCHIVE_URL', groovy.json.JsonOutput.toJson(providers.gradleProperty('gameArchiveUrl').getOrElse('https://abyssme-archive.abysstail.art/v1/card'))
         buildConfigField 'boolean', 'JSKY_PROBE', 'false'
         manifestPlaceholders.enableDojaDescriptor = 'false'
+        // Only fdroidDebug uses this placeholder. Resolve the two library factories in the app.
+        manifestPlaceholders.fdroidComponentFactory = findProject(':wp7-probe') != null ?
+                'io.github.eriark.abyssme.wp7.EngineFactory' : 'androidx.core.app.CoreComponentFactory'
         buildConfigField 'boolean', 'DOJA_PROBE', 'false'
         buildConfigField 'boolean', 'EZPLUS_PROBE', 'false'
         buildConfigField 'boolean', 'MOTOMAGX_PROBE', 'false'

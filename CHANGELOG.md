@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — WP7 and AndroidX manifest priority
+
+The fdroid debug app now selects its component factory explicitly so AndroidX cannot conflict with WP7 during manifest merging. [Two merge orders, the comparison without WP7 and a binary XML check](docs/checks/2026-12-30-manifest-order.md) passed locally. This did not assemble an APK.
+
 ## 2026-12-30 — Siemens pause and audio queue
 
 Fixed delayed taps reaching a paused Siemens session and stale audio carrying over into the menu. A failed audio output stays muted for that session while LCD reads continue. [JVM tests](docs/checks/2026-12-30-pmb-pause.md) preserved the initial ONLINE input and rapid-tap intervals. No firmware, APK or device was used.

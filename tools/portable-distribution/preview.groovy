@@ -16,6 +16,13 @@ def common = text.substring(text.indexOf("if (gradle.ext.has('releaseHandhelds')
 def mame = text.substring(text.indexOf('def mameHandhelds'), text.indexOf('def midletArchivesBaseName'))
 def app = shell.parse(stub + mame + defaults.readLines().findAll { !it.contains("buildConfigField 'String'") }.join('\n') + '\n' + common)
 def selection = shell.parse(stub + new File('engines/handheld/preview.gradle').text)
+def xml = javax.xml.parsers.DocumentBuilderFactory.newNSInstance()
+def overlay = xml.newDocumentBuilder().parse(new File('app/src/fdroidDebug/AndroidManifest.xml'))
+def application = overlay.getElementsByTagName('application').item(0)
+assert application.getAttributeNS('http://schemas.android.com/apk/res/android', 'appComponentFactory') ==
+        '${fdroidComponentFactory}'
+assert application.getAttributeNS('http://schemas.android.com/tools', 'replace').split(',')*.trim()
+        .contains('android:appComponentFactory')
 def run = { props, boolean preview ->
     def modules = [:], added = [], excluded = [], flags = [:], variants = [], projects = []
     def record = { type, name, value -> assert type == 'boolean'; flags[name] = value }
@@ -60,6 +67,8 @@ def run = { props, boolean preview ->
     [settings, app, selection].each { it.binding = inputs }
     settings.run()
     app.run()
+    def factory = config.manifestPlaceholders.fdroidComponentFactory
+    assert factory == (preview ? 'io.github.eriark.abyssme.wp7.EngineFactory' : 'androidx.core.app.CoreComponentFactory')
     assert variants == (preview ? ['fdroid-debug'] : ['fdroid-debug', 'fdroid-release'])
     assert types == (preview ? ['engines/tamagotchi/bridge':'release'] : [:])
     assert projects.collect { it[1] }.toSet() == modules.values()*.projectDir.toSet()

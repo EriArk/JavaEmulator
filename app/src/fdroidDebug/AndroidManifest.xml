@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application android:appComponentFactory="${fdroidComponentFactory}"
+        tools:replace="android:appComponentFactory">
         <service android:name="ru.playsoftware.j2meloader.multiplayer.GameNetworkProbeService"
             android:process=":networkProbe" android:exported="false" />
         <activity android:name="ru.playsoftware.j2meloader.localization.LanguageProbeActivity" android:exported="false"
