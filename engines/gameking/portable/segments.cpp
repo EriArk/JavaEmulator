@@ -176,6 +176,15 @@ bool validGeometry(const lunasvg::Element &element, View tag) {
     return ok;
 }
 
+// The HeadGear backlight multiplies the whole display by (1, 0.2, 0.23).
+// Switched shapes supply coverage only. Fixed artwork retains its ink.
+uint32_t headgearColor(uint32_t paint, int pin) {
+    if (pin != fixed) paint = (paint >> 24) * 0x01010101u;
+    unsigned green = ((paint >> 8) & 255) / 5;
+    unsigned blue = (paint & 255) * 23 / 100;
+    return (paint & 0xffff0000u) | (green << 8) | blue;
+}
+
 bool rasterize(View svg, std::vector<Layer> &layers, unsigned width, Glass kind) {
     const unsigned area = width * height;
     std::vector<Part> parts;
@@ -224,7 +233,8 @@ bool rasterize(View svg, std::vector<Layer> &layers, unsigned width, Glass kind)
             if (!(data[j] >> 24)) continue;
             if (!remaining) return false;
             --remaining;
-            layer.mask.push_back({j, data[j]});
+            uint32_t paint = kind == Glass::RZone ? headgearColor(data[j], part.pin) : data[j];
+            layer.mask.push_back({j, paint});
         }
         if (layer.mask.empty()) return false;
         switched |= part.pin != fixed;
@@ -290,15 +300,8 @@ void sharp_pixels(const uint64_t *groups, bool light, uint32_t *pixels) {
     for (const auto &layer : screen) {
         int pin = layer.pin;
         if (pin != fixed && !(groups[pin / 64] & (uint64_t(1) << (pin % 64)))) continue;
-        for (auto pixel : layer.mask) {
-            // The HeadGear LED shines through the active areas of the mask.
-            uint32_t paint = pixel.argb;
-            if (red && pin != fixed) {
-                unsigned alpha = paint >> 24;
-                paint = (alpha << 24) | (alpha << 16) | ((alpha / 5) << 8) | (alpha * 23 / 100);
-            }
-            pixels[pixel.offset] = over(paint, pixels[pixel.offset]);
-        }
+        for (auto pixel : layer.mask)
+            pixels[pixel.offset] = over(pixel.argb, pixels[pixel.offset]);
     }
 }
 } // namespace pocket

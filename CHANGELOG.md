@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — R-Zone HeadGear backlight
+
+Applied the R-Zone backlight to fixed marks when caching the LCD image. Verified 256 Sharp outputs, 320 Brick Game outputs and four generated input and restore sequences. [Evidence](docs/checks/2026-12-30-lcd-controls.md)
+
 ## 2026-12-30 — ARM preloads on the shared interpreter
 
 Stopped ARM preloads in the shared and Motorola interpreters from reading guest memory or branching to byte values. Existing load, multimedia, state and Thumb controls passed on Linux. [Evidence](docs/checks/2026-12-30-arm-hints.md)

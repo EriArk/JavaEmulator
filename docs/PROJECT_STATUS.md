@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## R-Zone HeadGear backlight (2026-12-30)
+
+Fixed marks now receive the red HeadGear tint alongside the switched LCD segments. Three R-Zone configurations and a Tiger control loaded older 460-byte checkpoints and retained byte-identical audio and states in generated Linux fixtures. [Before and after](checks/2026-12-30-lcd-controls.md)
+
 ## ARM preloads on the shared interpreter (2026-12-30)
 
 Generated guest programs reproduced sixteen unwanted data reads or branches before the fix. Both the shared ARM9 and Motorola builds passed all sixteen cases plus normal loads, Thumb and state checks after the change. No ABI or save format change. [Scope](checks/2026-12-30-arm-hints.md)

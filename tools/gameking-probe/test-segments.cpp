@@ -88,6 +88,35 @@ void sharpPins() {
     }
 }
 
+void backlight() {
+    // A fixed white mark, a colored strip crossed by a switched segment,
+    // and a black mark over its right edge. Only the segment follows A0.
+    for (auto type : {Sharp::Toshinden, Sharp::Forever, Sharp::Indy, Sharp::Tiger}) {
+        unsigned w = sharp_width(type);
+        auto svg = "<svg width='" + std::to_string(w) + "' height='360'>"
+                   "<rect width='1' height='1' fill='white'/>"
+                   "<rect x='1' width='2' height='1' fill='#6496c8'/>"
+                   "<rect x='2' width='2' height='1'><title>0.0.0</title></rect>"
+                   "<rect x='3' width='1' height='1'/></svg>";
+        assert(sharp_screen(type, reinterpret_cast<const uint8_t *>(svg.data()), svg.size()));
+        std::vector<uint32_t> target(w * 360);
+        bool red = type != Sharp::Tiger;
+        uint32_t white = red ? 0xffff333a : 0xffffffff;
+        uint32_t strip = red ? 0xff641e2e : 0xff6496c8;
+        uint32_t active = red ? 0xffff333a : 0xff000000;
+        for (unsigned pressed : {0, 1, 0}) {
+            uint64_t groups[4]{pressed};
+            sharp_pixels(groups, true, target.data());
+            assert(target[0] == white && target[1] == strip);
+            assert(target[2] == (pressed ? active : strip) && target[3] == 0xff000000);
+            sharp_pixels(groups, false, target.data());
+            if (red) assert(std::count(target.begin(), target.end(), 0xff000000u) == w * 360);
+            else assert(target[0] == white && target[2] == (pressed ? active : strip));
+        }
+        lcd_screen_close();
+    }
+}
+
 void layers() {
     assert(load("<svg viewBox='10 20 252 360'><g transform='translate(10 20)'>"
                 "<rect width='1' height='1' fill='#1e2020'><title>7.39</title></rect>"
@@ -188,6 +217,7 @@ void invalid() {
 } // namespace
 
 int main() {
+    backlight();
     emptyScreen();
     allPins();
     sharpPins();
