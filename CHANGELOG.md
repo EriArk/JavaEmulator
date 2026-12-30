@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Retry a completed joint APK transfer without rebuilding
+
+Added a download-only retry for the private Linux ARM64 preview. A network interruption after successful completion no longer requires another build. [Instructions](docs/REMOTE_BUILDS.md#committed-preview-from-linux) and [local tests](docs/checks/2026-12-30-joint-transfer.md)
+
 ## 2026-12-30 — Restore iPhone build sources from the locked supplement
 
 Added isolated iPhone source and resource preparation for the 16 KiB rebuild. Fixed missing compile-time texts and prevented an archive under the app checkout from taking the app's Git version. Three staging tests passed. [Offline checks and remaining build work](docs/checks/2026-12-30-iphone-offline.md)

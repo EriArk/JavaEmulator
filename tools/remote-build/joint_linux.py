@@ -15,6 +15,8 @@ from joint_apk import APP_ID, validate as validate_android
 
 RUNNER = 'tools/remote-build/run.sh'
 ARCHIVES = ('platform-inputs.zip', 'platform-sources.zip', 'portable-kit.zip', 'app.bundle')
+RECEIPTS = ('BUILD-INFO.json', 'IMAGE-ID.txt', 'JOINT-CHECKOUT.txt', 'NDK-LINKS.json', 'SHA256SUMS.txt')
+TRANSFER = 'JOINT-TRANSFER.json'
 
 
 def require(ok, message):
@@ -177,7 +179,6 @@ def verify_receipts(evidence, base, revision, pins):
 
 
 def build(args, repo, evidence, artifacts):
-    os.nice(15)
     base, revision = args.base, args.revision
     bundle = Path.cwd() / 'app.bundle'
     paths = [args.pair / name for name in ARCHIVES[:2]] + [args.kit, bundle]
@@ -194,15 +195,43 @@ def build(args, repo, evidence, artifacts):
     with (evidence / 'runner.log').open('xb') as output:
         remote(args.host, command, base, pins[-1], revision, 'debug', 'joint', *pins[:3],
                input=script, stdout=output, stderr=subprocess.STDOUT, check=True)
-    last = (evidence / 'runner.log').read_text(errors='replace').splitlines()[-1]
-    match = re.fullmatch(r'Artifacts: .+/out/(\d{8}T\d{6}Z-' + revision[:12] + '-debug-joint)', last)
-    require(match, 'Builder did not return the requested run')
-    run = match[1]
-    for name in ('BUILD-INFO.json', 'SHA256SUMS.txt', 'JOINT-CHECKOUT.txt', 'NDK-LINKS.json', 'IMAGE-ID.txt'):
-        fetch(args.host, run, name, evidence / name)
+    ticket = completed_run(args.host, base, revision, pins, evidence / 'runner.log')
+    download(args.host, ticket, evidence, artifacts)
+
+
+def completed_run(host, base, revision, pins, log):
+    lines = log.read_text(errors='replace').splitlines()
+    require(len(lines) >= 2, 'Missing joint build result')
+    summary = re.fullmatch(r'Joint receipts: ([0-9a-f]{64})', lines[-2])
+    path = re.fullmatch(r'Artifacts: .+/out/([^/]+)', lines[-1])
+    require(summary and path, 'Builder did not return a completed joint run')
+    return dict(host=host, base=base, revision=revision, run=path[1], pins=pins, receiptsSha256=summary[1])
+
+
+def download(host, ticket, evidence, artifacts):
+    """Collect a completed run without ever invoking its upload or build steps."""
+    base, revision, run, pins = (ticket[k] for k in ('base', 'revision', 'run', 'pins'))
+    require(host == ticket['host'] and re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]*', host),
+            'Use the original builder alias')
+    require(base != revision and all(re.fullmatch('[0-9a-f]{40}', v) for v in (base, revision)) and
+            re.fullmatch(r'\d{8}T\d{6}Z-' + revision[:12] + '-debug-joint', run),
+            'Unexpected joint build revision or run')
+    require(isinstance(pins, list) and len(pins) == 4 and
+            all(re.fullmatch('[0-9a-f]{64}', v) for v in [*pins, ticket['receiptsSha256']]),
+            'Invalid joint build digests')
+    # The launcher retains evidence but discards temporary and partial artifacts.
+    with (evidence / TRANSFER).open('x') as out:
+        json.dump(ticket, out, indent=2)
+        out.write('\n')
+    summary = sha256()
+    for name in RECEIPTS:
+        dest = evidence / name
+        fetch(host, run, name, dest)
+        summary.update(f'{digest(dest)}  {name}\n'.encode('ascii'))
+    require(summary.hexdigest() == ticket['receiptsSha256'], 'Changed build receipts since completion')
     info = verify_receipts(evidence, base, revision, pins)
     candidate = Path.cwd() / 'candidate.apk'
-    fetch(args.host, run, info['apk'], candidate)
+    fetch(host, run, info['apk'], candidate)
     verify_download(candidate, info, evidence)
     candidate.rename(artifacts / info['apk'])
     print('Verified remote debug APK', info['apk'], info['sha256'])
@@ -211,16 +240,29 @@ def build(args, repo, evidence, artifacts):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', default='abyssdeck-server')
-    parser.add_argument('--base', required=True, help='Full public parent SHA')
-    parser.add_argument('--revision', required=True, help='Full reviewed HEAD SHA')
-    parser.add_argument('--pair', type=Path, required=True)
-    parser.add_argument('--kit', type=Path, required=True)
-    parser.add_argument('--pins', nargs=3, required=True, metavar=('INPUTS', 'SOURCES', 'KIT'))
+    parser.add_argument('--resume', type=Path, help='Download only, using the saved JOINT-TRANSFER.json')
+    parser.add_argument('--base', help='Full public parent SHA')
+    parser.add_argument('--revision', help='Full reviewed HEAD SHA')
+    parser.add_argument('--pair', type=Path)
+    parser.add_argument('--kit', type=Path)
+    parser.add_argument('--pins', nargs=3, metavar=('INPUTS', 'SOURCES', 'KIT'))
     args = parser.parse_args()
     if str(Path.cwd()) != os.getenv('ABYSSME_WORK_DIR'):
         parser.error('Invoke through tools/remote-build/test-build.py')
+    build_options = (args.base, args.revision, args.pair, args.kit, args.pins)
+    if args.resume and any(v is not None for v in build_options):
+        parser.error('--resume accepts only --host and the saved transfer file')
+    if not args.resume and not all(build_options):
+        parser.error('a new build requires --base, --revision, --pair, --kit and --pins')
     try:
-        build(args, *(Path(os.environ[key]) for key in ('ABYSSME_REPO', 'ABYSSME_EVIDENCE', 'ABYSSME_ARTIFACTS')))
+        os.nice(15)
+        evidence = Path(os.environ['ABYSSME_EVIDENCE'])
+        artifacts = Path(os.environ['ABYSSME_ARTIFACTS'])
+        if args.resume:
+            require(args.resume.is_file() and not args.resume.is_symlink(), 'Expected a regular transfer file')
+            download(args.host, json.loads(args.resume.read_bytes()), evidence, artifacts)
+        else:
+            build(args, Path(os.environ['ABYSSME_REPO']), evidence, artifacts)
     except (OSError, BadZipFile, ValueError, TypeError, KeyError, IndexError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
 

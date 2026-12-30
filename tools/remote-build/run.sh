@@ -162,4 +162,9 @@ docker run --rm --name abyssme-build-run --cpus=2 --memory=4g --memory-swap=4g \
   -v "$repo:/work" "${source_mount[@]}" \
   -v "$root/cache:/cache" -v "$root/tmp:/tmp" -v "$out:/out" \
   "$image" bash tools/remote-build/container-build.sh "$mode" "$target" "${pins[@]}" 2>&1 | tee "$out/build.log"
+if [[ "$target" == joint && -n ${ABYSSME_JOINT_BASE:-} ]]; then
+  # Bind a retry to these exact receipts even if no file transfer completes.
+  summary=$(cd "$out" && sha256sum BUILD-INFO.json IMAGE-ID.txt JOINT-CHECKOUT.txt NDK-LINKS.json SHA256SUMS.txt | sha256sum)
+  printf 'Joint receipts: %s\n' "${summary%% *}"
+fi
 printf 'Artifacts: %s\n' "$out"

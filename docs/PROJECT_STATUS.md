@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Retry a completed joint APK transfer without rebuilding (2026-12-30)
+
+The Linux joint client saves the run and checksums before requesting reports. A download retry verifies the original host, checkout and reports with the same artifact checks. Two local shell tests passed using a generated ZIP. No remote build or APK result. [Tests and limits](checks/2026-12-30-joint-transfer.md)
+
 ## Restore iPhone build sources from the locked supplement (2026-12-30)
 
 The offline path restores touchHLE, checks two missing compile-time templates and can reuse the verified Boost subset. Seven Rust includes passed and host CMake configured Dynarmic. The 40 retained files and one options update matched. The original 4 KiB SDL failed the new staging path as required. No native replacement or APK is available. [Evidence for #161](checks/2026-12-30-iphone-offline.md)

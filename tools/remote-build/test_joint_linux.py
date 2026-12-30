@@ -1,11 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """No SSH, Android or credentials. Use a local Git prerequisite and a local shell transfer."""
+from contextlib import chdir
 from hashlib import sha256
 import json
 from zipfile import ZipFile
 import os
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -149,6 +151,77 @@ class Transport(unittest.TestCase):
         info['ndkLinksSha256'] = client.digest(receipt)
         with self.assertRaisesRegex(ValueError, 'libdidj_run.so'):
             client.verify_download(archive, info, self.work)
+
+    def completed_job(self):
+        base, tip = 'a' * 40, 'b' * 40
+        pins = [c * 64 for c in '1234']
+        folder = self.storage / 'out' / f'20261230T010203Z-{tip[:12]}-debug-joint'
+        folder.mkdir(parents=True)
+        apk = folder / 'fixture.apk'
+        report = link_receipt('', pins[2])
+        with ZipFile(apk, 'x') as z:
+            z.writestr(report['notice'], b'fixture')
+            for name in report['products']:
+                z.writestr('lib/arm64-v8a/' + name, name.encode())
+        report['apkSha256'] = client.digest(apk)
+        links = folder / 'NDK-LINKS.json'
+        links.write_text(json.dumps(report))
+        (folder / 'IMAGE-ID.txt').write_text('sha256:' + 'e' * 64 + '\n')
+        (folder / 'JOINT-CHECKOUT.txt').write_text(' '.join((base, tip, pins[-1])))
+        (folder / 'SHA256SUMS.txt').write_text(f"{report['apkSha256']}  {apk.name}\n")
+        info = dict(revision=tip, mode='debug', target='joint', production_signed=False, device_tested=False,
+                    applicationId=client.APP_ID, platformInputsSha256=pins[0], platformSourcesSha256=pins[1],
+                    portableKitSha256=pins[2], apk=apk.name, sha256=report['apkSha256'], size=apk.stat().st_size,
+                    ndkLinksSha256=client.digest(links), tests=dict(tests=2, errors=0, failures=0),
+                    android=joint_apk.parse(BADGING, CERTS, 354, 'test', TREE), versionCode=354, version='test')
+        (folder / 'BUILD-INFO.json').write_text(json.dumps(info))
+        runner = Path(client.__file__).with_name('run.sh').read_text()
+        finish = runner[runner.rindex('if [[ "$target" == joint && -n '):]
+        output = subprocess.check_output(['bash', '-eu', '-o', 'pipefail', '-c', finish],
+                                         env=dict(os.environ, target='joint', ABYSSME_JOINT_BASE=base, out=str(folder)))
+        log = self.work / 'runner.log'
+        log.write_bytes(output)
+        return apk, client.completed_run('fixture', base, tip, pins, log)
+
+    def test_resume_after_an_interrupted_download_needs_no_upload_or_checkout(self):
+        apk, ticket = self.completed_job()
+        first, retry = self.work / 'attempt', self.work / 'retry'
+        first.mkdir()
+        retry.mkdir()
+
+        def interrupt(host, script, *args, **options):
+            if args[-1] == apk.name:
+                options['stdout'].write(b'incomplete')
+                raise subprocess.CalledProcessError(255, 'ssh')
+            return local_shell(host, script, *args, **options)
+
+        with chdir(first), patch.object(client, 'remote', interrupt), self.assertRaises(subprocess.CalledProcessError):
+            client.download('fixture', ticket, first, first)
+        saved = first / client.TRANSFER
+        self.assertEqual(json.loads(saved.read_bytes()), ticket)
+        self.assertFalse((first / apk.name).exists())
+        env = dict(ABYSSME_WORK_DIR=str(retry), ABYSSME_EVIDENCE=str(retry), ABYSSME_ARTIFACTS=str(retry))
+        with chdir(retry), patch.dict(os.environ, env), patch.object(client, 'remote', side_effect=local_shell) as ssh, \
+                patch.object(client, 'build', side_effect=AssertionError('Unexpected build')), \
+                patch.object(os, 'nice'), patch.object(sys, 'argv', ['client', '--host', 'fixture', '--resume', str(saved)]):
+            client.main()
+        self.assertEqual([c.args[-1] for c in ssh.call_args_list], [*client.RECEIPTS, apk.name])
+        self.assertEqual((retry / apk.name).read_bytes(), apk.read_bytes())
+        self.assertEqual((first / 'candidate.apk').read_bytes(), b'incomplete')
+
+    def test_resume_binds_host_revision_and_completed_reports(self):
+        apk, ticket = self.completed_job()
+        with patch.object(client, 'remote', side_effect=AssertionError('Unexpected connection')):
+            for bad in [{'host': 'other'}, {'run': '../elsewhere'}, {'revision': 'e' * 40},
+                        {'pins': ticket['pins'][:3]}, {'receiptsSha256': 'invalid'}]:
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    client.download('fixture', {**ticket, **bad}, self.work, self.work)
+        (apk.parent / 'IMAGE-ID.txt').write_text('different build\n')
+        with chdir(self.work), patch.object(client, 'remote', side_effect=local_shell) as ssh, \
+                self.assertRaisesRegex(ValueError, 'Changed build receipts'):
+            client.download('fixture', ticket, self.work, self.work)
+        self.assertEqual([c.args[-1] for c in ssh.call_args_list], list(client.RECEIPTS))
+        self.assertFalse((self.work / apk.name).exists())
 
     def test_receipt_pins_and_boundaries(self):
         base, tip = 'a' * 40, 'b' * 40

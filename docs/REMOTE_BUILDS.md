@@ -334,6 +334,23 @@ checkout. The temporary checkout fetches the public base, verifies the
 bundle and checks out the requested descendant. The build still uses
 the server lock and memory and CPU limits.
 
+After a successful private joint build the Linux client saves
+`evidence/JOINT-TRANSFER.json` before downloading any reports. If a download
+fails, keep the original evidence and start a fresh local run with its
+absolute transfer file path and the same builder alias.
+
+```bash
+python3 tools/remote-build/test-build.py -- \
+    python3 -B "$PWD/tools/remote-build/joint_linux.py" --host abyssdeck-server \
+    --resume "$original_evidence/JOINT-TRANSFER.json"
+```
+
+This repeats only the downloads and verification for that completed run.
+The [transfer check](checks/2026-12-30-joint-transfer.md) compares all five
+reports to the digest printed on completion before requesting the APK.
+A failure before the runner confirms completion has no transfer file.
+Review the builder log and current job state before deciding on a retry.
+
 Retain the runner log, image ID, checkout receipt, test counts, APK hash,
 Android verification and NDK report. Android Build Tools must confirm
 the debug package name and flag, version, SDK levels and ARM64 ABI from
