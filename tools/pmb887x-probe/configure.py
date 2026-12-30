@@ -2,13 +2,16 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Configure the PMB-only QEMU tree and check the Ninja plan without building it."""
 import argparse
+from collections import Counter
 import json
 import os
 from pathlib import Path
 import re
+import shlex
 import subprocess
 
 TARGET = 'qemu-system-arm'
+PAGE_SIZE = '-Wl,-z,max-page-size=65536'
 PMB = 'hw/arm/pmb887x/'
 EMBEDDED = {PMB + 'gen/' + name for name in ('brom.c', 'brom_data.h', 'dsp_rom.c')}
 OPTIONS = [
@@ -18,7 +21,7 @@ OPTIONS = [
     '--disable-vhost-user', '--disable-guest-agent', '--disable-werror',
     '--with-devices-arm=abyssme', '--without-default-devices', '--without-default-features',
     '--enable-tcg', '--enable-vnc', '--enable-pixman', '--enable-fdt=system',
-    '--audio-drv-list=', '--extra-ldflags=-Wl,-z,max-page-size=65536', '-Doptimization=1',
+    '--audio-drv-list=', '--extra-ldflags=' + PAGE_SIZE, '-Doptimization=1',
 ]
 
 
@@ -106,14 +109,100 @@ def check_sources(qemu, sources):
         raise ValueError(f'Missing sources {sorted(required - sources)}, unexpected {sorted(unexpected)}')
 
 
+def link_targets(inputs):
+    # Absolute archives are system dependencies, not targets in this build.
+    return {TARGET} | {p for p in inputs if p.endswith('.a') and not Path(p).is_absolute()}
+
+
+def check_link(commands, inputs):
+    outputs = link_targets(inputs)
+    if set(commands) != outputs:
+        raise ValueError(f'Unexpected or missing link commands: {sorted(set(commands) ^ outputs)}')
+    objects = Counter()
+    for output, command in commands.items():
+        args = shlex.split(command)
+        if any(arg.startswith('@') or ',@' in arg for arg in args):
+            raise ValueError(f'Unexpanded response file for {output}')
+        if output == TARGET:
+            if args.count('-o') != 1 or ('-o', TARGET) not in zip(args, args[1:]):
+                raise ValueError(f'Expected a link command for {TARGET}')
+            if [arg for arg in args if 'max-page-size' in arg] != [PAGE_SIZE]:
+                raise ValueError(f'Expected {PAGE_SIZE} for {TARGET}')
+            archives = [arg for arg in args if arg.endswith('.a') and not Path(arg).is_absolute()]
+            if sorted(archives) != sorted(outputs - {TARGET}):
+                raise ValueError(f'Wrong local archives for {TARGET}: {archives}')
+            # The final choice for -lfoo belongs to the linker. Explicit
+            # library paths, including system libraries, must be graph inputs.
+            libraries = {arg for arg in args if not arg.startswith('-')
+                         and re.search(r'\.(?:a|so(?:\.[0-9]+)*)$', arg)}
+            if libraries - inputs:
+                raise ValueError(f'Undeclared link libraries: {sorted(libraries - inputs)}')
+        else:
+            # Meson removes the old archive before calling ar. That removal
+            # alone does not establish which archive receives the objects.
+            if '&&' in args:
+                args = args[args.index('&&') + 1:]
+            if output not in args:
+                raise ValueError(f'Missing archive output {output}')
+        objects.update(arg for arg in args if arg.endswith('.o'))
+    expected = Counter(p for p in inputs if p.endswith('.o'))
+    if objects != expected:
+        raise ValueError(f'Missing link objects {sorted(expected - objects)}, '
+                         f'extra or repeated {sorted(objects - expected)}')
+
+
+def link_commands(ninja, targets, inputs):
+    # "ninja -t commands" leaves @file references in place. Ask Ninja itself
+    # to expand them, keeping argument order and only this executable's closure.
+    outputs = link_targets(inputs)
+    rules = {name: rule for name, rule in (line.rsplit(': ', 1) for line in targets.splitlines())
+             if name in outputs}
+    if rules.keys() != outputs:
+        raise ValueError(f'Missing Ninja link targets {sorted(outputs - rules.keys())}')
+    commands = {}
+    for row in json.loads(ninja('-t', 'compdb', '-x', *sorted(set(rules.values())))):
+        name = row['output']
+        if name in outputs:
+            if name in commands:
+                raise ValueError(f'Duplicate Ninja link command for {name}')
+            commands[name] = row['command']
+    check_link(commands, inputs)
+    return commands
+
+
+def object_map(qemu, build, inputs):
+    # Meson also defines unbuilt tests. Only the transitive inputs of this
+    # executable establish whether a source belongs to the requested build.
+    objects = {name for name in inputs if name.endswith('.o')}
+    rows = {}
+    for item in json.loads((build / 'compile_commands.json').read_text()):
+        obj = item['output']
+        if obj not in objects:
+            continue
+        if obj in rows:
+            raise ValueError(f'Duplicate compilation record for {obj}')
+        path = Path(item['directory']) / item['file']
+        path = Path(os.path.abspath(path))
+        if path.is_relative_to(qemu):
+            name = path.relative_to(qemu).as_posix()
+        else:
+            name = 'generated/' + path.relative_to(build).as_posix()
+        rows[obj] = name
+    if objects != rows.keys():
+        raise ValueError(f'Unmapped Ninja objects {sorted(objects - rows.keys())}')
+    return rows
+
+
+def object_manifest(rows):
+    return ''.join(f'{name}\t{obj}\n' for obj, name in sorted(rows.items()))
+
+
 def inspect(qemu):
     devices = check_options()
     rules = Path('build.ninja').read_text()
     if any(name in rules for name in EMBEDDED):
         raise ValueError('Unexpected embedded ROM rule')
 
-    # Meson also defines unbuilt tests. Only the transitive inputs of this
-    # executable establish whether a source belongs to the requested build.
     def ninja(*args):
         return subprocess.check_output(['ninja', *args], text=True)
 
@@ -122,26 +211,13 @@ def inspect(qemu):
     inputs = set(ninja('-t', 'inputs', TARGET).splitlines())
     if 'pyvenv/functests.group:' in targets or 'pc-bios/' in targets:
         raise ValueError('Unexpected online test or firmware target')
-    objects = {name for name in inputs if name.endswith('.o')}
-    rows = {}
-    sources = set()
-    for item in json.loads(Path('compile_commands.json').read_text()):
-        obj = item['output']
-        if obj not in objects:
-            continue
-        path = Path(item['directory']) / item['file']
-        path = Path(os.path.abspath(path))
-        if path.is_relative_to(qemu):
-            name = path.relative_to(qemu).as_posix()
-            sources.add(name)
-        else:
-            name = 'generated/' + path.relative_to(Path.cwd()).as_posix()
-        rows[obj] = name
-    if objects != rows.keys():
-        raise ValueError(f'Unmapped Ninja objects {sorted(objects - rows.keys())}')
+    rows = object_map(qemu, Path.cwd(), inputs)
+    sources = {name for name in rows.values() if not name.startswith('generated/')}
     check_sources(qemu, sources)
+    commands = link_commands(ninja, targets, inputs)
+    Path('pmb-link.json').write_text(json.dumps(commands, sort_keys=True, indent=2) + '\n')
     Path('pmb-targets.txt').write_text(targets)
-    Path('pmb-objects.tsv').write_text(''.join(f'{name}\t{obj}\n' for obj, name in sorted(rows.items())))
+    Path('pmb-objects.tsv').write_text(object_manifest(rows))
     Path('pmb-dry-run.txt').write_text(plan)
     count = sum(name.startswith(PMB) for name in sources)
     print(f'{TARGET} plan verified with {devices} device options, {len(rows)} objects, '

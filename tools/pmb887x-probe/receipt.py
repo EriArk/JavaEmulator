@@ -8,14 +8,15 @@ import re
 import sys
 
 import check
+import configure
 
 sys.path.insert(0, str(check.ENGINE))
 import sources
 
 REPORTS = ('packages.tsv', 'out/parent.o', 'out/compile_commands.json',
            'out/pmb-objects.tsv', 'out/pmb-commands.txt', 'out/pmb-inputs.txt',
-           'out/pmb-targets.txt', 'out/pmb-dry-run.txt')
-FORMAT = 'abyssme-pmb-linux-1'
+           'out/pmb-targets.txt', 'out/pmb-dry-run.txt', 'out/pmb-link.json')
+FORMAT = 'abyssme-pmb-linux-2'
 
 
 def file_hash(path):
@@ -53,6 +54,12 @@ def receipt(work, pin, image):
     manifests = {key: file_hash(work / 'clean' / (key + '.tsv')) for key in sources.PINS}
     if manifests != sources.LOCK:
         raise ValueError('Siemens source selection changed in the cross build')
+    out = (work / 'out').resolve()
+    inputs = set((out / 'pmb-inputs.txt').read_text().splitlines())
+    rows = configure.object_map((work / 'clean/qemu').resolve(), out, inputs)
+    if configure.object_manifest(rows) != (out / 'pmb-objects.tsv').read_text():
+        raise ValueError('Siemens object map differs from the compilation database')
+    configure.check_link(json.loads((out / 'pmb-link.json').read_text()), inputs)
     stage = work / 'clean/stage'
     entries = files(stage)
     packages = {tuple(row.split('\t')) for row in (work / 'packages.tsv').read_text().splitlines()}

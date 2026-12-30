@@ -40,6 +40,12 @@ def exercise_receipt(stage):
     for name in receipt.REPORTS:
         (work / name).parent.mkdir(exist_ok=True, parents=True)
         (work / name).write_text('synthetic build report\n')
+    (work / 'out/pmb-inputs.txt').write_text('main.o\n')
+    (work / 'out/compile_commands.json').write_text(json.dumps([{
+        'directory': str(work.resolve() / 'out'), 'file': '../clean/qemu/system/main.c', 'output': 'main.o'}]))
+    (work / 'out/pmb-objects.tsv').write_text('system/main.c\tmain.o\n')
+    (work / 'out/pmb-link.json').write_text(json.dumps({
+        'qemu-system-arm': 'gcc -o qemu-system-arm main.o -Wl,-z,max-page-size=65536'}))
     packages = work / 'packages.tsv'
     packages.write_text('libc6:arm64\t1\tglibc\t1\n')
     reports = work / 'PMB-BUILD.json'
@@ -49,8 +55,28 @@ def exercise_receipt(stage):
     reject(lambda: receipt.receipt(work, pin, image))
     with patch.object(sources, 'LOCK', locks):
         data = receipt.receipt(work, pin, image)
+        link = work / 'out/pmb-link.json'
+        assert data['reports']['out/pmb-link.json'] == check.digest(link)
         reports.write_text(json.dumps(data))
         receipt.verify(stage, reports, pin)
+        reports.write_text(json.dumps({**data, 'format': 'abyssme-pmb-linux-1'}))
+        reject(lambda: receipt.verify(stage, reports, pin))
+        incomplete = dict(data['reports'])
+        del incomplete['out/pmb-link.json']
+        reports.write_text(json.dumps({**data, 'reports': incomplete}))
+        reject(lambda: receipt.verify(stage, reports, pin))
+        for path, old, new in [(link, 'main.o', 'extra.o'),
+                               (work / 'out/pmb-objects.tsv', 'main.c', 'stale.c')]:
+            original = path.read_text()
+            path.write_text(original.replace(old, new))
+            reject(lambda: receipt.receipt(work, pin, image))
+            path.write_text(original)
+        db = work / 'out/compile_commands.json'
+        original = db.read_text()
+        db.write_text(json.dumps(json.loads(original) * 2))
+        reject(lambda: receipt.receipt(work, pin, image))
+        db.write_text(original)
+        reports.write_text(json.dumps(data))
         reject(lambda: receipt.verify(stage, reports, 'b' * 64))
         for name in ('stage', 'libraries', 'reports', 'manifests'):
             reports.write_text(json.dumps({**data, name: {}}))
@@ -59,7 +85,7 @@ def exercise_receipt(stage):
         reject(lambda: receipt.receipt(work, pin, image))
         (work / 'out/parent.o').unlink()
         reject(lambda: receipt.receipt(work, pin, image))
-    print('Simulated Linux build record accepted, 8 provenance mismatches refused')
+    print('Simulated Linux build record accepted, 13 provenance mismatches refused')
 
 
 def test(folder):

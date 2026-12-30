@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Siemens PMB887x link commands (#81, #161)
+
+**Local tooling.** Capture the Siemens linker arguments hidden in Ninja response files and check them against compiler output records. Four Ninja tests and 13 rejection cases covered the new evidence. No Siemens platform was enabled. [Checks](docs/checks/2026-12-30-pmb-lifecycle.md).
+
 ## 2026-12-30 — Gizmondo Reborn key-state dispatcher
 
 **Local check.** Resolved the offline dependency gap and type-checked both Reborn key-state dispatch paths. No emulator was linked and no game was rerun. [Scope and compiler inputs](docs/checks/2026-12-30-reborn-kernel.md).
