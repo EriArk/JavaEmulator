@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep portable checkout inputs byte-stable
+
+Set LF checkout rules for byte-checked notices, device data, patches and WinCE lock files. [Isolated checkout comparison](docs/checks/2026-12-30-portable-checkout.md).
+
 ## 2026-12-30 — Keep Classic BlackBerry RAR import available beside bada OSP
 
 Corrected the Classic BlackBerry RAR decoder and notice selection for builds with only the OSP variant of Samsung bada. [Local selection tests](docs/checks/2026-12-30-blackberry-rar.md).

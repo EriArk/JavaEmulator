@@ -16,9 +16,17 @@
 /engines/thumby/color/native/*.patch text eol=lf
 /engines/thumby/color/native/mixer.inc text eol=lf
 /engines/thumby/firmware/guest.patch text eol=lf
-/engines/picosystem/portable/*.patch text eol=lf
-/engines/picosystem/portable/NOTICE.txt text eol=lf
+# Portable recipes compare staged notices and device data byte for byte.
+/engines/*/portable/*.patch text eol=lf
+/engines/*/portable/NOTICE.txt text eol=lf
+/engines/*/portable/res/drawable/sticker_*.xml text eol=lf
+/engines/exen/portable/notice.txt text eol=lf
+/engines/samd21/*.txt text eol=lf
 /engines/gameking/portable/*.txt text eol=lf
+/engines/gameking/portable/leapster/*.txt text eol=lf
+/engines/gameking/portable/vsmile/*.txt text eol=lf
+/engines/gameking/bridge/src/main/assets/*-cart-crcs.txt text eol=lf
+/engines/gameking/bridge/src/main/res/drawable/sticker_tigerlcd.xml text eol=lf
 /engines/gameking/bridge/src/main/assets/licenses/gameking-art.txt text eol=lf
 /engines/gameking/bridge/src/main/assets/microvision/catalog.xml text eol=lf
 /engines/gameking/portable/inputs.sha256 text eol=lf
@@ -26,11 +34,19 @@
 /engines/rp2040-boot/README.md text eol=lf
 /engines/rp2040-boot/build.sh text eol=lf
 /engines/rp2040-boot/*.S text eol=lf
-/engines/gp32/portable/NOTICE.txt text eol=lf
 /engines/bada/osp/NOTICE.txt text eol=lf
-/engines/mre/portable/NOTICE.txt text eol=lf
 /engines/mre/bridge/src/main/assets/licenses/*.txt text eol=lf
 /engines/gp32/bridge/src/main/assets/licenses/GP32-device-art.txt text eol=lf
+/engines/gp2x/bridge/src/main/assets/licenses/*.txt text eol=lf
+/engines/gp2x/mobile/NOTICE.txt text eol=lf
+/engines/gp2x/motorola-portable/NOTICE.txt text eol=lf
+/engines/gp2x/motorola-portable/portable.patch text eol=lf
+/engines/didj/native/android.patch text eol=lf
+/engines/pocketpc/bridge/src/main/assets/licenses/pocketpc-art.txt text eol=lf
+/engines/gizmondo/bridge/src/main/assets/licenses/gizmondo-art.txt text eol=lf
+/engines/wince-portable/*.lock text eol=lf
+/engines/wince-portable/*.registry text eol=lf
+/engines/winphone/bridge/src/portable/assets/licenses/wp7-portable.txt text eol=lf
 
 # These diffs carry CRLF context from the pinned BREW sources.
 /engines/brew/patches/*.patch -text whitespace=cr-at-eol
