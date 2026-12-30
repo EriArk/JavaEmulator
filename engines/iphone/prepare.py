@@ -50,6 +50,15 @@ def check_sdl(path, core=None):
             raise ValueError(f"Missing SDL exports required by touchHLE: {sorted(imports - exports)}")
 
 
+def check_java(java):
+    # All nine Java sources after applying sdl-host.patch at the pinned revision.
+    digest = hashlib.sha256()
+    for path in sorted(java.rglob("*.java")):
+        digest.update(path.relative_to(java).as_posix().encode() + b"\0" + path.read_bytes())
+    if digest.hexdigest() != "3f50b90045b4106382edf3c223d68e38b68ee9806211a4d0c22907b1fda793be":
+        raise ValueError("Expected the pinned SDL Java sources with sdl-host.patch applied")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
@@ -61,12 +70,7 @@ def main():
     java = args.source / "vendor/SDL/android-project/app/src/main/java/org"
     if args.sdl_lib:
         check_sdl(args.sdl_lib, core)
-        # All nine Java sources after applying sdl-host.patch at the pinned revision.
-        digest = hashlib.sha256()
-        for path in sorted(java.rglob("*.java")):
-            digest.update(path.relative_to(java).as_posix().encode() + b"\0" + path.read_bytes())
-        if digest.hexdigest() != "3f50b90045b4106382edf3c223d68e38b68ee9806211a4d0c22907b1fda793be":
-            raise ValueError("Expected the pinned SDL Java sources with sdl-host.patch applied")
+        check_java(java)
     out = args.project / "build/iphone"
     jni = out / "jniLibs/arm64-v8a"
     jni.mkdir(exist_ok=True, parents=True)

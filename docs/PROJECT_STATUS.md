@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Restore iPhone build sources from the locked supplement (2026-12-30)
+
+The offline path restores touchHLE, checks two missing compile-time templates and can reuse the verified Boost subset. Seven Rust includes passed and host CMake configured Dynarmic. The 40 retained files and one options update matched. The original 4 KiB SDL failed the new staging path as required. No native replacement or APK is available. [Evidence for #161](checks/2026-12-30-iphone-offline.md)
+
 ## Keep Leapster video transfers working across mirrored RAM (2026-12-30)
 
 The independent Leapster and Leapster 2 players now finish a VRAM transfer that spans a RAM mirror. Generated programs recovered cursor movement, button transitions, video and audio and replayed prior checkpoints. Invalid transfers outside the window stayed blocked. Linux only. [Evidence](checks/2026-12-30-leapster-play.md)

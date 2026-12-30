@@ -39,6 +39,47 @@ Before replacing `android-sdl/libSDL2.so`, the script checks the ARM64 ELF type,
 
 Only host checks with mock builds have run for this option. A server build, final package alignment and runtime checks on 4 KiB and 16 KiB devices remain open. This option leaves platform selection and the existing release inputs unchanged.
 
+### Offline source and asset preparation
+
+Use the [offline tool](offline.py) when the reviewed platform inputs and
+Beta 1 source supplement are already available. The archive omits two
+text files used by Rust at compile time. Obtain
+[touchHLE_apps/README.txt](https://github.com/touchHLE/touchHLE/blob/8eb3418b3343bc1e3d1a330b55cb1d708a015721/touchHLE_apps/README.txt)
+and [touchHLE_options.txt](https://github.com/touchHLE/touchHLE/blob/8eb3418b3343bc1e3d1a330b55cb1d708a015721/touchHLE_options.txt)
+from that revision in a separate directory `templates` with both relative
+paths intact. The restorer checks their hashes, applies the four patches
+and copies the Android host. The optional Boost archive comes from the
+[locked Symbian bundle](../symbian/source-lock.json). Without it, provide
+the headers separately as above.
+
+Use absolute paths. Choose an unused checkout and a new candidate
+directory. Run the build steps only on the builder with the required NDK,
+CMake, Rust targets and matching locked Cargo source cache available.
+
+```sh
+set -eu
+frontend="$PWD/engines/iphone"
+python3 -B "$frontend/offline.py" restore "$beta1_sources" "$templates" "$checkout" --boost "$boost_zip"
+python3 -B "$frontend/offline.py" check "$inputs" "$inputs_sha256" "$checkout"
+(
+    cd "$checkout" || exit 1
+    set -eu
+    unset CARGO_TARGET_DIR
+    export JOBS=1 CMAKE_BUILD_PARALLEL_LEVEL=1 CARGO_BUILD_JOBS=1 CARGO_NET_OFFLINE=true
+    sh "$frontend/build-sdl.sh" "$beta1_sources"
+    sh "$frontend/build-core.sh"
+)
+python3 -B "$frontend/offline.py" stage "$inputs" "$inputs_sha256" "$checkout" "$candidate/build/iphone"
+```
+
+The check compares the reviewed resources, Java files, notices and
+default options before native compilation. The stage command verifies
+the two fresh libraries and writes an isolated tree. Keep the build log,
+the two extra source files, all source pins and the original supplement
+including the GNU guest sources. Repack only after reviewing the new
+libraries, source coverage and notices. The [host record](../../docs/checks/2026-12-30-iphone-offline.md)
+lists what was exercised and what still requires the builder.
+
 ### Source and compatibility checks
 
 The staging tool compares the guest libraries, fonts, notices and source manifests in the upstream APK with all 28 entries in the pinned Git directories. For the GNU guest libraries, run `bash engines/iphone/prepare-guest-sources.sh /path/to/release-sources` to produce the Apple source archives and checksums identified by touchHLE. The Android host, modified touchHLE/SDL code and other native dependencies still belong in the corresponding-source package for the final APK.

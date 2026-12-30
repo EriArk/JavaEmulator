@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
 : "${ANDROID_NDK_HOME:?Set ANDROID_NDK_HOME}"
+# An archived source tree nested in the app checkout has no Git revision
+# of its own. Keep upstream's version probe from reporting the app commit.
+if [ ! -e .git ]; then
+    export GIT_CEILING_DIRECTORIES="$(dirname "$PWD")${GIT_CEILING_DIRECTORIES:+:$GIT_CEILING_DIRECTORIES}"
+fi
 bin="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
 export CARGO_NDK_SYSROOT_LIBS_PATH="$bin/../sysroot/usr/lib/aarch64-linux-android"
 export CCACHE_DIR="${CCACHE_DIR:-$PWD/target/ccache}"

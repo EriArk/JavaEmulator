@@ -26,6 +26,13 @@ OUTPUTS = {
 }
 
 
+def check_options(previous, current):
+    # The last hunk of compatibility.patch adds the frame-sampled profile.
+    if current != previous + (b"\n# Games that poll contact state once per displayed frame.\n"
+                              b"com.gameloft.UNOFree: --frame-sampled-touch\n"):
+        raise ValueError("Unexpected touchHLE default options change")
+
+
 def check_stage(archive, stage, source):
     """A rebuilt pair and its patched defaults may change. Keep every other file intact."""
     names = [item.filename[len(PREFIX):] for item in archive.infolist()
@@ -55,10 +62,7 @@ def check_stage(archive, stage, source):
         if current != (source / OUTPUTS[name]).read_bytes():
             raise ValueError(f"Does not match the build checkout: {name}")
         if name == OPTIONS:
-            # The last hunk of compatibility.patch adds the frame-sampled profile.
-            if current != previous + (b"\n# Games that poll contact state once per displayed frame.\n"
-                                      b"com.gameloft.UNOFree: --frame-sampled-touch\n"):
-                raise ValueError("Unexpected touchHLE default options change")
+            check_options(previous, current)
         if name == CORE:
             image, alignment = load_image(current)
             if alignment < 16384 or image == load_image(previous)[0]:

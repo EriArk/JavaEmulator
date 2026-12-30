@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Restore iPhone build sources from the locked supplement
+
+Added isolated iPhone source and resource preparation for the 16 KiB rebuild. Fixed missing compile-time texts and prevented an archive under the app checkout from taking the app's Git version. Three staging tests passed. [Offline checks and remaining build work](docs/checks/2026-12-30-iphone-offline.md)
+
 ## 2026-12-30 — Keep Leapster video transfers working across mirrored RAM
 
 Fixed a second-frame stop when Leapster video crossed a RAM mirror. The original and second-generation models retain their existing save layout. [Focused host checks](docs/checks/2026-12-30-leapster-play.md)
