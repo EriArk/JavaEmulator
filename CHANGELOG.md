@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — MRE companion files and signed offsets (#58, #161)
+
+Fixed case matching for reads of MRE companion files and formatting of signed timing values. Existing writes keep their exact paths. [ABookPlayer host playback and cold restore](docs/checks/2026-12-30-mre-mobile.md).
+
 ## 2026-12-30 — Two contacts in the bada OSP player (#75, #161)
 
 Kept two separate contacts through OSP position updates, release and cancellation. The portable symbol audit now expects `OspCore_finger`. [Five host checks and integration boundary](docs/checks/2026-12-30-osp-routing.md). Marmalade remains on its existing pen path.

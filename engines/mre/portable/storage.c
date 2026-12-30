@@ -165,6 +165,46 @@ static unsigned decode_name(const char *name, uint16_t *out) {
 
 static uint16_t uppercase(uint16_t c) { return c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c; }
 
+static bool same_name(const char *a, const char *b) {
+    // Folding ASCII bytes leaves every multibyte UTF-8 sequence intact.
+    while (*a && uppercase((uint8_t)*a) == uppercase((uint8_t)*b)) {
+        ++a;
+        ++b;
+    }
+    return !*a && !*b;
+}
+
+// Guests may derive a companion filename instead of using the spelling
+// returned by find_first. Only a read can use a unique alternate spelling
+// of a regular file. Never redirect writes, deletes or directory traversal.
+static int entry_stat(int dir, char *name, struct stat *st, bool read_only) {
+    int result = fstatat(dir, name, st, AT_SYMLINK_NOFOLLOW);
+    if (!result || !read_only || errno != ENOENT || name[0] == '.') return result;
+
+    int fd = subdir(dir, ".", false);
+    if (fd < 0) return -1;
+    DIR *entries = fdopendir(fd);
+    if (!entries) { close(fd); return -1; }
+    char match[NAME_BYTES] = {0};
+    for (unsigned i = 0; i < SEARCH_LIMIT; ++i) {
+        errno = 0;
+        struct dirent *entry = readdir(entries);
+        if (!entry) {
+            // Require a complete scan. A second match could be past the limit.
+            if (!errno && *match && !fstatat(dir, match, st, AT_SYMLINK_NOFOLLOW) && S_ISREG(st->st_mode)) {
+                memcpy(name, match, strlen(match) + 1);
+                result = 0;
+            }
+            break;
+        }
+        if (!same_name(entry->d_name, name)) continue;
+        if (*match) break;
+        memcpy(match, entry->d_name, strlen(name) + 1);
+    }
+    closedir(entries);
+    return result;
+}
+
 // DOS-style wildcards apply only to the final component. A phone's *.*
 // also finds directories and filenames without an extension.
 static bool matches(const uint16_t *pattern, const uint16_t *name) {
@@ -291,7 +331,7 @@ static int open_file(uint32_t address, unsigned mode) {
     f->open = true;
     f->writable = mode != 1;
     struct stat st;
-    int result = fstatat(f->directory, f->name, &st, AT_SYMLINK_NOFOLLOW);
+    int result = entry_stat(f->directory, f->name, &st, mode == 1);
     if (result) {
         if (errno != ENOENT || mode == 1) goto error;
         f->dirty = true;
@@ -431,7 +471,7 @@ static int path_op(Service id, uint32_t path) {
     int result = -1;
     struct stat st;
     if (id == API_file_mkdir) result = mkdirat(dir, name, 0700);
-    else if (!fstatat(dir, name, &st, AT_SYMLINK_NOFOLLOW)) {
+    else if (!entry_stat(dir, name, &st, id == API_file_get_attributes)) {
         if (id == API_file_get_attributes) {
             if (S_ISREG(st.st_mode)) result = 0x20;
             if (S_ISDIR(st.st_mode)) result = 0x10;

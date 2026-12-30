@@ -3,6 +3,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 #define SYS(id, ...) storage(API_##id, (uint32_t[]){__VA_ARGS__})
 static uint32_t path(const char *name) {
@@ -17,6 +18,75 @@ static uint32_t wide_path(const uint16_t *name) {
         write16(target + 2 * i, name[i]);
         if (!name[i]) return target;
     }
+}
+
+static void companion_files(const char *root) {
+    assert(drives_open(root));
+    unsigned data = VM_BASE + 2048, count = data + 4;
+    assert(!SYS(file_mkdir, path("d:/Album")));
+    const uint16_t *names[] = {u"d:/Album/Ж.LrC", u"d:/Album/Ж.LRC"};
+    for (unsigned i = 0; i < 2; ++i) {
+        // Creating the second spelling must not truncate the first file.
+        unsigned f = SYS(file_open, wide_path(names[i]), 4);
+        write32(data, 100 + i);
+        assert(f == 1 && SYS(file_write, f, data, 4, count) == 4 && !SYS(file_close, f));
+        uint32_t alternate = wide_path(u"D:\\Album\\Ж.lrc");
+        assert(SYS(file_delete, alternate) == UINT32_MAX);
+        if (!i) {
+            assert(SYS(file_get_attributes, alternate) == 0x20);
+            f = SYS(file_open, alternate, 1);
+            write32(data, 0);
+            assert(f == 1 && SYS(file_read, f, data, 4, count) == 4 && read32(data) == 100);
+            assert(!SYS(file_close, f));
+            assert(SYS(file_open, wide_path(u"d:/Album/ж.lrc"), 1) == UINT32_MAX);
+            assert(SYS(file_open, wide_path(u"d:/album/Ж.lrc"), 1) == UINT32_MAX);
+        } else {
+            assert(SYS(file_get_attributes, alternate) == UINT32_MAX);
+            assert(SYS(file_open, alternate, 1) == UINT32_MAX);
+        }
+    }
+    for (unsigned i = 0; i < 2; ++i) {
+        unsigned f = SYS(file_open, wide_path(names[i]), 1);
+        assert(f == 1 && SYS(file_read, f, data, 4, count) == 4 && read32(data) == 100 + i);
+        assert(!SYS(file_close, f));
+    }
+    char link[4096];
+    int n = snprintf(link, sizeof(link), "%s/fs/d/Album/Link", root);
+    assert(n > 0 && (unsigned)n < sizeof(link) && !symlink("Ж.LrC", link));
+    assert(SYS(file_open, path("d:/Album/link"), 1) == UINT32_MAX);
+    assert(SYS(file_get_attributes, path("d:/Album/link")) == UINT32_MAX);
+    assert(SYS(file_get_attributes, path("d:/album")) == UINT32_MAX);
+    assert(!drives_busy() && drives_close());
+}
+
+static void signed_format(void) {
+    uint32_t dst = VM_BASE + 2048, fmt = VM_BASE + 1024, list = VM_BASE + 4100;
+    uint32_t args[8] = {dst, fmt, (uint32_t)-25};
+    double half = 0.5, zero = 0;
+    strcpy((char *)mem(fmt), "%+05d/%0+6.1f/%+g");
+    memcpy(args + 4, &half, 8);
+    memcpy(args + 6, &zero, 8);
+    const char direct[] = "-0025/+000.5/+0";
+    assert(standard(API_sprintf, args) == sizeof(direct) - 1);
+    assert(!memcmp(mem(dst), direct, sizeof(direct)));
+
+    // A va_list starting on an odd word skips it before the first double.
+    args[2] = list;
+    half = -half;
+    memcpy(mem(list + 4), &half, 8);
+    write32(list + 12, 4);
+    write32(list + 16, 3);
+    strcpy((char *)mem(fmt), "%+.1f/%+i/%02d%%");
+    const char via_list[] = "-0.5/+4/03%";
+    assert(standard(API_vsprintf, args) == sizeof(via_list) - 1);
+    assert(!memcmp(mem(dst), via_list, sizeof(via_list)));
+    strcpy((char *)mem(fmt), "%+257d");
+    assert(standard(API_sprintf, args) == UINT32_MAX);
+    strcpy((char *)mem(fmt), "%+.21f");
+    assert(standard(API_vsprintf, args) == UINT32_MAX);
+    strcpy((char *)mem(fmt), "%+s");
+    assert(standard(API_sprintf, args) == UINT32_MAX);
+    assert(!memcmp(mem(dst), via_list, sizeof(via_list)));
 }
 
 static void unicode_files(const char *root) {
@@ -415,6 +485,12 @@ static void canvas(void) {
 }
 
 int main(int argc, char **argv) {
+    if (argc == 3 && !strcmp(argv[2], "--karaoke")) {
+        companion_files(argv[1]);
+        signed_format();
+        puts("MRE companion file and signed format checks passed");
+        return 0;
+    }
     if (argc == 3 && !strcmp(argv[2], "--names")) {
         unicode_files(argv[1]);
         puts("MRE UCS-2 drive checks passed");
@@ -433,6 +509,8 @@ int main(int argc, char **argv) {
     assert(argc == 2);
     search_files(argv[1]);
     unicode_files(argv[1]);
+    companion_files(argv[1]);
+    signed_format();
     checkpoint_output(argv[1]);
     audio(argv[1]);
     files(argv[1]);

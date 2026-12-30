@@ -127,7 +127,12 @@ static int format(const uint32_t *a, bool list) {
         if (fmt[i] != '%') { out[n++] = fmt[i]; continue; }
         if (++i >= length) return -1;
         if (fmt[i] == '%') { out[n++] = '%'; continue; }
-        bool zero = fmt[i] == '0';
+        bool plus = false, zero = false;
+        while (i < length && (fmt[i] == '+' || fmt[i] == '0')) {
+            if (fmt[i] == '+') plus = true;
+            else zero = true;
+            ++i;
+        }
         unsigned width = 0;
         while (i < length && fmt[i] >= '0' && fmt[i] <= '9') {
             width = width * 10 + (fmt[i++] - '0');
@@ -145,6 +150,7 @@ static int format(const uint32_t *a, bool list) {
         unsigned longs = 0;
         while (i < length && fmt[i] == 'l' && longs < 2) { ++longs; ++i; }
         if (i >= length) return -1;
+        if (plus && !strchr("difg", fmt[i])) return -1;
         bool wide = longs == 2 || fmt[i] == 'f' || fmt[i] == 'g';
         // EABI aligns 64-bit arguments to even word boundaries.
         if (wide && ((argument + (list ? a[2] / 4 : 0)) & 1)) ++argument;
@@ -159,17 +165,21 @@ static int format(const uint32_t *a, bool list) {
         uint32_t v = raw;
         char number[384];
         const char *value = number;
+        // For signed numbers, put zero padding after the sign. Only the
+        // bounded width and precision reach these fixed host conversions.
+        int pad = zero ? (int)width : 0;
         int bytes;
         switch (fmt[i]) {
             case 'd': case 'i':
-                bytes = snprintf(number, sizeof(number), "%lld", wide ? (long long)raw : (int32_t)v);
+                bytes = snprintf(number, sizeof(number), plus ? "%+0*lld" : "%0*lld",
+                                 pad, wide ? (long long)raw : (int32_t)v);
                 break;
             case 'u': bytes = snprintf(number, sizeof(number), "%llu", (unsigned long long)raw); break;
             case 'f': case 'g': {
                 double d;
                 memcpy(&d, &raw, sizeof(d));
-                bytes = fmt[i] == 'f' ? snprintf(number, sizeof(number), "%.*f", precision, d)
-                                      : snprintf(number, sizeof(number), "%.*g", precision, d);
+                bytes = fmt[i] == 'f' ? snprintf(number, sizeof(number), plus ? "%+0*.*f" : "%0*.*f", pad, precision, d)
+                                      : snprintf(number, sizeof(number), plus ? "%+0*.*g" : "%0*.*g", pad, precision, d);
                 break;
             }
             case 'x': bytes = snprintf(number, sizeof(number), "%x", v); break;

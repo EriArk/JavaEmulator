@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## MRE companion files and signed offsets (#58, #161) (2026-12-30)
+
+ABookPlayer 1.3 now reads `Pilot.LRC` when it asks for `Pilot.lrc`. The adjustment shows the correct sign and tenths. Six host frames below the clock and 8,820 stereo sample frames matched the control, including from a version 1 save. [Local evidence and scope](checks/2026-12-30-mre-mobile.md). Android and physical audio remain open.
+
 ## Two contacts in the bada OSP player (#75, #161) (2026-12-30)
 
 Independent touch IDs now reach the native OSP frontend from screen touches, controller zones and the Touch action. Five Linux groups passed with the real Java queue and JNI frontend and a recording Phone replacement. [Input paths and limits](checks/2026-12-30-osp-routing.md). Android needs a matching Java and native rebuild.
