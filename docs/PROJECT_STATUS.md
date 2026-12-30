@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Keep Thumb register loads intact on the shared ARM engine (2026-12-30)
+
+An overlapping Thumb load also affected the shared and Motorola builds. [Generated execution checks](checks/2026-12-30-thumb-shared.md) found 777 wrong loads per build before the fix. Each now passes all 2,040 nonempty register combinations and a branch after restoring the generated state. No old user saves, Android or retail games were tested.
+
 ## Stop Windows Phone catch-up steps on pause (2026-12-30)
 
 The portable Windows Phone player finishes the current step on focus loss and skips the rest of the delayed batch. It rechecks playback before starting audio or locking a canvas. [Two JVM regressions](checks/2026-12-30-wp7-lifecycle.md) now save step 2 instead of 5 and leave the frame count at 52 during a cancelled bitmap copy. Actual Android timing and the visible counter remain open.

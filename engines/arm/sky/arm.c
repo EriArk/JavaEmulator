@@ -48,6 +48,15 @@ static void load_byte_or_preload(arm7_t *core, uint32_t opcode) {
     if ((opcode & 0xf000f000u) == 0xf000f000u) return;
     arm9_single_word_transfer(core, opcode);
 }
+static void thumb_ldmia(arm7_t *core, uint32_t opcode) {
+    unsigned base = (opcode >> 8) & 7u;
+    // Thumb T1 loads the base from memory when listed. SkyEmu always sets
+    // W, so use the same phased LDMIA with writeback disabled in that case.
+    if (opcode & (1u << base))
+        arm9_block_transfer(core, 0xe8900000u | (base << 16) | (opcode & 0xffu));
+    else
+        arm9t_mult_ldst(core, opcode);
+}
 
 void arm_jump(uint32_t address) {
     arm7_set_thumb_bit(&cpu, address & 1);
@@ -71,6 +80,8 @@ void arm_begin(ArmBus bindings, uint32_t entry, uint32_t mode, uint32_t stack) {
     for (unsigned i = 0; i < 256; ++i) {
         if (!arm9t_lookup_table[i]) arm9t_lookup_table[i] = arm7t_unknown;
         if (arm9t_lookup_table[i] == arm7t_soft_interrupt) arm9t_lookup_table[i] = service;
+        if (arm9t_lookup_table[i] == arm9t_mult_ldst && (i & 0xf8) == 0xc8)
+            arm9t_lookup_table[i] = thumb_ldmia;
     }
     cpu.read32 = read32;
     cpu.read16 = read16;

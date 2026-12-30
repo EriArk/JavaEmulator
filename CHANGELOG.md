@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep Thumb register loads intact on the shared ARM engine
+
+**Local source** — The shared ARM adapter keeps pointers loaded into the Thumb base register. Both [CPU variants](docs/checks/2026-12-30-thumb-shared.md) passed host execution and resume checks after the correction.
+
 ## 2026-12-30 — Stop Windows Phone catch-up steps on pause
 
 **Local source** — Avoided extra simulation steps, a second sound and an extra frame on pause in the portable WP7 player. [The timing tests](docs/checks/2026-12-30-wp7-lifecycle.md) used generated Meter code and controlled Android stand-ins on the host.
