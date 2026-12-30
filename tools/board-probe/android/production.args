@@ -1,0 +1,14 @@
+app/src/main/java/ru/playsoftware/j2meloader/catalog/BoardFirmware.java
+app/src/main/java/ru/playsoftware/j2meloader/catalog/ThumbyPackage.java
+app/src/main/java/ru/playsoftware/j2meloader/catalog/Rp2040Boot.java
+app/src/main/java/ru/playsoftware/j2meloader/catalog/Rp2040SystemImage.java
+app/src/main/java/ru/playsoftware/j2meloader/util/IOUtils.java
+app/src/main/java/ru/playsoftware/j2meloader/handheld/BoardRuntime.java
+app/src/main/java/ru/playsoftware/j2meloader/handheld/BoardWebActivity.java
+app/src/main/java/ru/playsoftware/j2meloader/handheld/GuestTouchEvents.java
+app/src/main/java/ru/playsoftware/j2meloader/handheld/PackagedWebActivity.java
+engines/espboy/host/io/github/eriark/abyssme/espboy/EspboyActivity.java
+engines/espboy/host/io/github/eriark/abyssme/espboy/LgeProgram.java
+engines/thumby/host/io/github/eriark/abyssme/thumby/ThumbyColorActivity.java
+engines/thumby/host/io/github/eriark/abyssme/thumby/ThumbyGameActivity.java
+engines/thumby/host/io/github/eriark/abyssme/thumby/ThumbyFirmware.java

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.eriark.abyssme.boardprobe">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+    <instrumentation android:name="ru.playsoftware.j2meloader.handheld.BoardProbe"
+        android:targetPackage="io.github.eriark.abyssme.boardprobe" />
+    <application android:testOnly="true" android:allowBackup="false"
+        android:usesCleartextTraffic="false" android:label="Board WebView probe"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity android:name="io.github.eriark.abyssme.thumby.ThumbyColorActivity" android:exported="false" />
+        <activity android:name="io.github.eriark.abyssme.thumby.ThumbyGameActivity" android:exported="false" />
+        <activity android:name="io.github.eriark.abyssme.espboy.EspboyActivity" android:exported="false" />
+        <activity android:name="ru.playsoftware.j2meloader.handheld.EspDiagnosticActivity" android:exported="false" />
+    </application>
+</manifest>

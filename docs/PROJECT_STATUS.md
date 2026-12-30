@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## ESPboy and Thumby checks in Android WebView (2026-12-30)
+
+The [isolated Android test](checks/2026-12-30-boards-android.md) reproduced the RC 11 missing-module message for both ESPboy and Thumby Color. All four suites passed on Waydroid API 33 with the staged modules. They cover board-specific errors, Thumby Color input, a generated ESP display and two storage paths. This private probe does not establish Retroid or joint APK acceptance.
+
 ## Handheld audio through rapid pause and resume (2026-12-30)
 
 Local changes in the native process reader keep the unwritten part of a short blocking PCM write and wait for all requested pauses before playing new sound. Duplicate pause commands are suppressed. [12 generated packet checks](checks/2026-12-30-handheld-process.md) passed with stand-ins for AudioTrack and the process pipe. Hardware playback and guest timing are still open.

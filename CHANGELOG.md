@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — ESPboy and Thumby checks in Android WebView
+
+Added [Android WebView regression checks](docs/checks/2026-12-30-boards-android.md) for the RC 11 board error, a missing ESP8266 ROM, diagnostic pixels, held and short inputs, and reopening flash data. Four suites passed using generated data in Waydroid.
+
 ## 2026-12-30 — Handheld audio through rapid pause and resume
 
 Fixed dropped PCM samples after short writes and stale audio after a quick resume on the shared Palm, Zodiac, Didj and Zaurus process path. [Host checks](docs/checks/2026-12-30-handheld-process.md) covered both audio modes, duplicate pause requests, save replies and exit.
