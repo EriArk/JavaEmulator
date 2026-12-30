@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Check the iPhone SDL host and the scope of a rebuild (2026-12-30)
+
+The [iPhone host and staged SDL](checks/2026-12-30-sdl-stage.md) matched the tested Java declarations and all 52 native SDL imports. Three load segments in libSDL2.so remain at 4 KiB. The separate replacement checks preserve the other 40 iPhone files. No rebuild, APK or device acceptance.
+
 ## Check WP7 startup and exit registrations in the joint package (2026-12-30)
 
 The [joint Android check](checks/2026-12-30-joint-preview.md#wp7-manifest-and-process-check) accepted a linked WP7 resource manifest and correctly rejected the public RC 11 manifest. Seven focused tests passed. The PowerShell receipt condition was inspected only. Application merging and gameplay remain open.

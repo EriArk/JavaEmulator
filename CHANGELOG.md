@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Check the iPhone SDL host and the scope of a rebuild
+
+Added Java and native checks for the iPhone SDL rebuild. The current library still fails the 16 KiB check. [Host tests, replacement limits and build steps](docs/checks/2026-12-30-sdl-stage.md).
+
 ## 2026-12-30 — Check WP7 startup and exit registrations in the joint package
 
 Check the WP7 factory, launcher, player and close receiver when accepting a joint APK. [Binary resource test and limitations](docs/checks/2026-12-30-joint-preview.md#wp7-manifest-and-process-check).
