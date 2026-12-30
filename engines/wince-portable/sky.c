@@ -262,6 +262,25 @@ int wce_hook(WceCpu *cpu, uint32_t first, uint32_t last) {
     return WCE_OK;
 }
 
+/* ARMv5TE SMLALxy. SkyEmu sign-extends RdLo before combining it with
+ * RdHi, replacing the high word whenever bit 31 of the low word is set.
+ * Only the selected halfwords are signed. Accumulation wraps at 64 bits. */
+static void smlal_halfwords(arm7_t *arm, uint32_t op) {
+    unsigned hi = (op >> 16) & 15, lo = (op >> 12) & 15;
+    unsigned rs = (op >> 8) & 15, rm = op & 15;
+    if ((op >> 28) == 15 || hi == lo || hi == PC || lo == PC || rs == PC || rm == PC) {
+        unsupported(arm->user_data);
+        return;
+    }
+    int32_t a = (int16_t)(arm7_reg_read(arm, rm) >> ((op & 0x20) ? 16 : 0));
+    int32_t b = (int16_t)(arm7_reg_read(arm, rs) >> ((op & 0x40) ? 16 : 0));
+    uint64_t acc = ((uint64_t)arm7_reg_read(arm, hi) << 32) | arm7_reg_read(arm, lo);
+    acc += (uint64_t)(a * b);
+    arm7_reg_write(arm, lo, (uint32_t)acc);
+    arm7_reg_write(arm, hi, (uint32_t)(acc >> 32));
+    arm->i_cycles++;
+}
+
 /* Dispatch one validated fetch at a time. SkyEmu's normal pipeline reads
  * ahead across page boundaries and uses the same bus for LDM and fetch.
  * A CE hook must fire before execution, even at the last word in a page. */
@@ -293,6 +312,8 @@ static void execute(WceCpu *cpu, uint32_t opcode, bool thumb) {
         if (!handler || handler == arm7_undefined || handler == arm7_software_interrupt ||
             handler == arm7_coproc_reg_transfer || handler == arm7_coproc_data_op ||
             handler == arm7_coproc_data_transfer) unsupported(cpu);
+        if (handler == arm9_signed_halfword_multiply && ((opcode >> 21) & 3) == 2)
+            handler = smlal_halfwords;
     }
     handler(arm, opcode);
     /* Finish every register in a multiword transfer before yielding. */

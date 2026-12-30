@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## PCM calculation on Pocket PC and Gizmondo (#66, #161) (2026-12-30)
+
+**Local source.** Fixed the 64-bit accumulator for four ARM signed halfword multiply-and-accumulate instructions in the WinCE adapter. A [small ARM mixer](checks/2026-12-30-wince-guest.md) now produces 32/32 expected samples per profile at the audio API boundary. No real title or audio output was tested.
+
 ## MediaTek MRE filenames (#58, #161) (2026-12-30)
 
 **Local portable source.** ABookPlayer 1.3 found a Cyrillic folder and played a generated WAV with Cyrillic and Chinese characters in its filename. The [Linux check](checks/2026-12-30-mre-guest.md) matched 2,940 stereo frames and resumed the picker from a cold checkpoint. UCS-2, per-component byte limits and ASCII-only case folding still apply.

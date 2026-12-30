@@ -251,6 +251,126 @@ fn thumb_load_multiple(cpu: &mut dyn Cpu) {
     println!("Thumb LDMIA passed the import return and all 2040 base and register list combinations");
 }
 
+// Run independently with rustc --test. Capture the guest's mono PCM at the
+// waveOutWrite boundary, before any host resampling or device scheduling.
+#[cfg_attr(test, test)]
+fn arm_mixer() {
+    let mut emulator = factory::Emulator::with_sky_cpu().unwrap();
+    let cpu = emulator.cpu();
+    layout(cpu);
+    let src = DATA + 0x100;
+    let hdr = DATA + 0x300;
+    let dst = DATA + 0x400;
+    let gains = [32767i16, 28672, 30720, 24576];
+    let wave = |t: i32| ((t % 32 - 16).abs() * 4096 - 32768).min(32767) as i16;
+    let mut expected = Vec::new();
+    for t in 0..32 {
+        let voices = [wave(t), wave(t + 1), wave(t + 2), wave(t + 4)];
+        let bytes: Vec<_> = voices.iter().flat_map(|s| s.to_le_bytes()).collect();
+        cpu.write_mem(src + t as u32 * 8, &bytes).unwrap();
+        // Four Q15 gains and a four-way average, with one final rounding down.
+        let sum: i64 = voices.iter().zip(gains).map(|(&s, g)| i64::from(s) * i64::from(g)).sum();
+        expected.push(sum.div_euclid(4 * 32768) as i16);
+    }
+    let size = 2 * expected.len() as u32;
+    arm(cpu, hdr, &[dst, size, 0, 0, 2, 0, 0, 0]); // WAVEHDR, WHDR_PREPARED
+    cpu.write_mem(dst + size, &[0xa5; 4]).unwrap();
+    cpu.write_mem(POOL, &return_stub_bytes(Arch::Arm)).unwrap();
+    cpu.write_mem(DATA, &POOL.to_le_bytes()).unwrap();
+    install_coalesced_code_hooks(cpu, &[POOL]).unwrap();
+    let packed = |a: i16, b: i16| u32::from(a as u16) | (u32::from(b as u16) << 16);
+    for (reg, value) in [(R0, src), (R1, hdr), (R2, expected.len() as u32), (R8, DATA),
+                         (R3, packed(gains[0], gains[2])), (R12, packed(gains[1], gains[3]))] {
+        cpu.write_reg(reg, value).unwrap();
+    }
+    arm(cpu, ENTRY, &[
+        0xe92d47f0, 0xe591a000,             // push {r4-r10,lr}, ldr r10,[r1]
+        0xe8b000c0,                         // loop: ldmia r0!,{r6,r7}
+        0xe3a04000, 0xe3a05000,             // clear the r5:r4 accumulator
+        0xe1454386, 0xe1454ca6,             // smlalbb r4,r5,r6,r3 / smlaltb r4,r5,r6,ip
+        0xe14543c7, 0xe1454ce7,             // smlalbt r4,r5,r7,r3 / smlaltt r4,r5,r7,ip
+        0xe1a048a4, 0xe1844785,             // r4 = (r4 >> 17) | (r5 << 15)
+        0xe0ca40b2, 0xe2522001, 0x1afffff3, // strh r4,[r10],#2 / subs r2,r2,#1 / bne loop
+        0xe3a00001, 0xe3a02020,             // waveOutWrite(1, header, 32)
+        0xe598c000, 0xe12fff3c, 0xe8bd87f0, // ldr ip,[r8] / blx ip / pop {r4-r10,pc}
+    ]);
+    assert_eq!(cpu.run_until_hook(ENTRY, 400).unwrap(), StopReason::Hook(POOL));
+    let thunk = Thunk {
+        thunk_va: POOL, iat_va: DATA, dll: "coredll.dll".into(),
+        binding: ImportBinding::Name("waveOutWrite".into()), friendly_name: None,
+    };
+    let mut state = KernelState { mem_op_scratch: vec![] };
+    let mut ctx = CallCtx { cpu, thunk: &thunk, kernel: &mut state };
+    assert_eq!((ctx.arg_u32(0).unwrap(), ctx.arg_u32(1).unwrap(), ctx.arg_u32(2).unwrap()),
+               (1, hdr, 32));
+    assert_eq!((cpu.read_u32_le(hdr).unwrap(), cpu.read_u32_le(hdr + 4).unwrap()), (dst, size));
+    let bytes = cpu.read_mem(dst, size).unwrap();
+    let actual: Vec<_> = bytes.chunks_exact(2).map(|b| i16::from_le_bytes([b[0], b[1]])).collect();
+    assert_eq!(actual, expected);
+    assert_eq!(cpu.read_mem(dst + size, 4).unwrap(), [0xa5; 4]);
+    cpu.write_return(0).unwrap();
+    let lr = cpu.read_reg(Lr).unwrap();
+    assert_eq!(cpu.run_until_hook(lr, 2).unwrap(), StopReason::Hook(EXIT));
+    assert_eq!(cpu.read_reg(Sp).unwrap(), DEFAULT_STACK_TOP - 16);
+    println!("ARM four-voice mix at waveOutWrite: {actual:?}");
+}
+
+#[test]
+fn arm_mixer_accumulator() {
+    let mut emulator = factory::Emulator::with_sky_cpu().unwrap();
+    let cpu = emulator.cpu();
+    layout(cpu);
+    cpu.write_reg(R6, 0xfffd8000).unwrap(); // -3, -32768
+    cpu.write_reg(R7, 0xfffe7fff).unwrap(); // -2, 32767
+    // Each lane pair encounters both a set low sign bit and a carry or borrow.
+    let products = [-32768i64 * 32767, -3 * 32767, -32768 * -2, -3 * -2];
+    for (lane, product) in products.into_iter().enumerate() {
+        let op = 0xe1454786 | (lane as u32) << 5; // smlalxy r4,r5,r6,r7
+        for seed in [0x1234567880000000u64, 0, u64::MAX, i64::MAX as u64, i64::MIN as u64] {
+            arm(cpu, ENTRY, &[op, op & 0x0fffffff]); // second instruction is EQ with Z clear
+            cpu.write_reg(R4, seed as u32).unwrap();
+            cpu.write_reg(R5, (seed >> 32) as u32).unwrap();
+            cpu.write_reg(Cpsr, 0xa8000010).unwrap();
+            for pc in [ENTRY, ENTRY + 4] {
+                assert_eq!(cpu.run_until_hook(pc, 1).unwrap(), StopReason::InstructionLimit);
+                let actual = (u64::from(cpu.read_reg(R5).unwrap()) << 32)
+                    | u64::from(cpu.read_reg(R4).unwrap());
+                assert_eq!(actual, seed.wrapping_add_signed(product), "op={op:#x} seed={seed:#x}");
+                assert_eq!(cpu.read_reg(Pc).unwrap(), pc + 4);
+                assert_eq!(cpu.read_reg(Cpsr).unwrap(), 0xa8000010);
+            }
+        }
+    }
+}
+
+#[test]
+fn arm_mixer_decode() {
+    let mut emulator = factory::Emulator::with_sky_cpu().unwrap();
+    let cpu = emulator.cpu();
+    layout(cpu);
+    cpu.write_reg(R4, 99).unwrap();
+    cpu.write_reg(R6, 0xfffd8000).unwrap();
+    cpu.write_reg(R7, 0xfffe7fff).unwrap();
+    // The other signed halfword operations still have a single destination.
+    let bb = -32768i32 * 32767;
+    let wb = ((-163840i64 * 32767) >> 16) as i32;
+    for (op, result) in [(0xe1054786, bb + 99), (0xe1254786, wb + 99),
+                         (0xe12507a6, wb), (0xe1650786, bb)] {
+        arm(cpu, ENTRY, &[op]);
+        assert_eq!(cpu.run_until_hook(ENTRY, 1).unwrap(), StopReason::InstructionLimit);
+        assert_eq!(cpu.read_reg(R5).unwrap(), result as u32, "op={op:#x}");
+        assert_eq!(cpu.read_reg(R4).unwrap(), 99);
+    }
+    // Reserved condition, duplicate destinations and PC in each operand.
+    for op in [0xf1454786, 0xe1444786, 0xe14f4786, 0xe145f786, 0xe1454f86, 0xe145478f] {
+        arm(cpu, ENTRY, &[op]);
+        assert!(matches!(cpu.run_until_hook(ENTRY, 1), Err(CpuError::Backend(_))), "op={op:#x}");
+        assert_eq!(cpu.read_reg(Pc).unwrap(), ENTRY);
+        assert_eq!(cpu.read_reg(R4).unwrap(), 99);
+        assert_eq!(cpu.read_reg(R5).unwrap(), bb as u32);
+    }
+}
+
 fn memory(cpu: &mut dyn Cpu) {
     // Host copies cover adjacent pages, fail before writing into holes,
     // and must never wrap through the top page into an unrelated mapping.
@@ -366,6 +486,7 @@ fn profile(cpu: &mut dyn Cpu) {
 }
 
 fn main() {
+    arm_mixer();
     let mut emulator = factory::Emulator::with_sky_cpu().unwrap();
     let cpu = emulator.cpu();
     layout(cpu);

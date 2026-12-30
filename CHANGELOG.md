@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — PCM calculation on Pocket PC and Gizmondo (#66, #161)
+
+**Unreleased.** Corrected five inverted samples in a four-voice [WinCE mixing test](docs/checks/2026-12-30-wince-guest.md). Three focused checks passed for each Linux profile. Actual playback and hardware remain unverified.
+
 ## 2026-12-30 — MediaTek MRE filenames (#58, #161)
 
 **Unreleased.** The independent MRE player now lists and opens [non-ASCII folders and filenames](docs/checks/2026-12-30-mre-guest.md). Verified ABookPlayer playback, cold restore and file operations on Linux. No Android playback check.
