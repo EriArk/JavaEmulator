@@ -67,29 +67,35 @@ U Guest::seekFile(U fd, int64_t offset, U whence) {
     return f.position=U(pos);
 }
 
+// Formatted output and writes from guest RAM share the same overlay limits.
+U writeFile(Guest &game, U fd, const void *data, U count) {
+    if (fd>=64) return U(-9);
+    auto &f = game.s.files[fd];
+    if (!(f.flags & Writable) || f.index<=MaxFiles || f.index>MaxFiles+game.changes.size()) return U(-9);
+    if (!count) return 0;
+    auto &file = game.changes[f.index-MaxFiles-1].second;
+    U pos = f.flags & Append ? file.size() : f.position;
+    if (pos>MaxSave || count>MaxSave-pos) return U(-28);
+    if (!data) return U(-14);
+    if (pos+count>file.size()) {
+        size_t total=pos+count-file.size();
+        for (auto &item:game.changes) total+=item.second.size();
+        if (total>MaxSaveBytes) return U(-28);
+        file.resize(pos+count);
+    }
+    std::memcpy(file.data()+pos,data,count);
+    f.position = pos+count;
+    game.changed=true;
+    return count;
+}
+
 U Guest::transfer(U fd, U data, U count, bool storing) {
+    if (storing) return writeFile(*this,fd,valid(data,count) ? at(data) : nullptr,count);
     if (fd>=64) return U(-9);
     auto &f = s.files[fd];
-    if (!f.index || !(f.flags & (storing ? Writable : Readable))) return U(-9);
+    if (!f.index || !(f.flags & Readable)) return U(-9);
     if (!count) return 0;
     U length = fileSize(f.index);
-    if (storing) {
-        if (f.index<=MaxFiles || f.index>MaxFiles+changes.size()) return U(-9);
-        U pos = f.flags & Append ? length : f.position;
-        if (pos>MaxSave || count>MaxSave-pos) return U(-28);
-        if (!valid(data,count)) return U(-14);
-        auto &file = changes[f.index-MaxFiles-1].second;
-        if (pos+count>length) {
-            size_t total=pos+count-length;
-            for (auto &item:changes) total+=item.second.size();
-            if (total>MaxSaveBytes) return U(-28);
-            file.resize(pos+count);
-        }
-        std::memcpy(file.data()+pos,at(data),count);
-        f.position = pos+count;
-        changed=true;
-        return count;
-    }
     U n = std::min(count,length-std::min(f.position,length));
     if (n<count) f.flags |= Eof;
     if (!n) return 0;

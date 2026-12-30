@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Xump configuration and cold Continue on Caanoo (#88, #161)
+
+Fixed Caanoo's empty Xump configuration on exit. The bounded guest formatter now writes complete supported records, including signed values with leading zeros. A [Linux test](docs/checks/2026-12-30-caanoo-level.md) crossed level 02, reached 03 and reloaded both the password and the new high score. The final width correction matched the prior fixed save and exit replay. Private work only.
+
 ## 2026-12-30 — OpenQuest inventory on Tapwave Zodiac (#85, #161)
 
 **Local check.** Recovered two new OpenQuest items on Zodiac, verified the previous saves and used the card on the scanner. No Android or device result. [Host sequence](docs/checks/2026-12-30-zodiac-playthrough.md).

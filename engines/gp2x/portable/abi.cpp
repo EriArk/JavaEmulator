@@ -29,27 +29,43 @@ static std::string decimal(U value, bool sign, U base) {
 }
 
 // No guest format string or argument is forwarded to a host variadic call.
-static U print(Guest &game, U dest, U cap, const std::string &format, const U *args, U count) {
-    std::string result;
+static bool formatText(Guest &game, std::string &result, U address, const U *args, U count) {
+    // Keep the existing best-effort buffer formatting, but tell file callers
+    // when a conversion or a bounded string could not be represented.
+    bool supported = true;
+    auto string = [&](U p) {
+        auto value = game.stringAt(p);
+        if (value.empty() && (!game.valid(p,1) || *game.at(p))) supported = false;
+        return value;
+    };
+    auto format = string(address);
     U i = 0, arg = 0;
     while (i < format.size() && result.size() < 8192) {
         if (format[i] != '%') { result += format[i++]; continue; }
         ++i;
-        if (i >= format.size()) break;
+        if (i >= format.size()) return false;
         if (format[i] == '%') { result += '%'; ++i; continue; }
         char pad = format[i] == '0' ? '0' : ' ';
         U width = 0;
-        while (i < format.size() && format[i] >= '0' && format[i] <= '9')
-            width = std::min(256u,width * 10 + format[i++] - '0');
-        if (i >= format.size() || arg == count) break;
+        while (i < format.size() && format[i] >= '0' && format[i] <= '9') {
+            width = width * 10 + format[i++] - '0';
+            if (width > 256) { supported = false; width = 256; }
+        }
+        if (i >= format.size() || arg == count) return false;
         char spec = format[i++];
+        if (!std::strchr("scdiux",spec)) supported = false;
         U value = args[arg++];
-        std::string field = spec == 's' ? game.stringAt(value) : spec == 'c' ? std::string(1,char(value)) :
+        std::string field = spec == 's' ? string(value) : spec == 'c' ? std::string(1,char(value)) :
             decimal(value, spec == 'd' || spec == 'i', spec == 'x' ? 16 : 10);
-        if (width > field.size()) result.append(width - field.size(),pad);
+        if (width > field.size()) {
+            if (spec == 's' || spec == 'c') pad = ' ';
+            // The sign counts toward the width and precedes any leading zeros.
+            bool signedZeros = pad == '0' && field.front() == '-';
+            field.insert(signedZeros ? 1 : 0, width - field.size(), pad);
+        }
         result += field;
     }
-    return game.copyString(dest,result,cap);
+    return supported && i == format.size() && result.size() <= 8192;
 }
 
 U Guest::library(Name name, const U *a) {
@@ -70,7 +86,7 @@ U Guest::library(Name name, const U *a) {
     }
     if (name == "__cxa_atexit" || name == "__aeabi_atexit" ||
             name == "_Unwind_SjLj_Register" || name == "_Unwind_SjLj_Unregister" || name == "munmap" ||
-            name == "printf" || name == "fprintf" || name == "puts") return 0;
+            name == "printf" || name == "puts") return 0;
     if (name == "time") {
         U seconds = 946684800 + s.ticks/1000;
         if (a[0]) write(a[0],seconds);
@@ -142,8 +158,18 @@ U Guest::library(Name name, const U *a) {
         return a[0];
     }
     if (name == "strcmp") return stringAt(a[0]).compare(stringAt(a[1]));
-    if (name == "snprintf") return print(*this,a[0],a[1],stringAt(a[2]),a+3,9);
-    if (name == "sprintf") return print(*this,a[0],std::min(8192u,RamEnd-a[0]),stringAt(a[1]),a+2,10);
+    if (name == "fprintf" || name == "snprintf" || name == "sprintf") {
+        bool bounded = name == "snprintf";
+        U first = bounded ? 3 : 2;
+        std::string text;
+        bool complete = formatText(*this,text,a[first-1],a+first,12-first);
+        if (name == "fprintf") {
+            // Reject unsupported or incomplete records before changing the file.
+            if (!complete || writeFile(*this,a[0],text.data(),text.size()) != text.size()) return ~0u;
+            return text.size();
+        }
+        return copyString(a[0],text,bounded ? a[1] : std::min(8192u,RamEnd-a[0]));
+    }
     if (name == "clock") return 1000 * s.ticks;
     if (name == "usleep") { sleepMicros(a[0]); return 0; }
     if (name == "srand") { s.random = a[0]; return 0; }

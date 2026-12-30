@@ -139,6 +139,7 @@ struct Guest {
     void yield(U delay = 0);
 };
 extern std::unique_ptr<Guest> guest;
+U writeFile(Guest &game, U fd, const void *data, U count);
 inline U little(const uint8_t *p, unsigned n = 4) {
     U v = 0;
     std::memcpy(&v, p, n);

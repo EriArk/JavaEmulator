@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Xump configuration and cold Continue on Caanoo (#88, #161) (2026-12-30)
+
+The local Linux player now writes formatted settings to the same per-game storage as binary records. [Xump 1.00](checks/2026-12-30-caanoo-level.md) kept its 392-byte configuration, opened level 03 with fresh lives via Continue and retained the 260-point score after a cold boot without a state slot. Earlier empty settings cannot be recovered. No Android or device result.
+
 ## OpenQuest inventory on Tapwave Zodiac (#85, #161) (2026-12-30)
 
 The local Linux player restored both collected items from OpenQuest's own save and reached the scanner response. All 2,992 inventory pixels matched after loading. Extended the host probe for translucent menu text. The playthrough used short segments with guest saves between phases. [Evidence](checks/2026-12-30-zodiac-playthrough.md).

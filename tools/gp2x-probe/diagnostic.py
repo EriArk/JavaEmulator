@@ -12,7 +12,7 @@ SLOTS = 0x400
 DATA = 0x800
 
 
-def elf(model, bad_name=False):
+def elf(model, bad_name=False, formatted=False):
     image = bytearray(4096)
     names, ops, literals = [], [], []
     data = BASE + DATA
@@ -50,6 +50,18 @@ def elf(model, bad_name=False):
     call('fclose')
     call('fopen', data + 16, data + 36)
     emit(0xe1a07000)
+    if formatted:
+        for at, text in [(96, b'%s=%d%%\n'), (112, b'partial=%f'), (128, b'%04i:%3d')]:
+            image[DATA+at:DATA+at+len(text)] = text
+        call('fprintf', 'r7', data + 96, data + 40, 37)
+        emit(0xe3500007)  # cmp r0, #7 for "ok=37%\n"
+        emit(0x13a07000)  # suppress the trailing marker if the count is wrong
+        call('fprintf', 'r7', data + 112, 0, 0)
+        emit(0xe3700001)  # cmn r0, #1 for an unsupported conversion
+        emit(0x13a07000)
+        call('fprintf', 'r7', data + 128, (-7) & 0xffffffff, 4)
+        emit(0xe3500008)  # count the sign inside the width, as in "-007:  4"
+        emit(0x13a07000)
     call('fwrite', data + 40, 1, 2, 'r7')
     call('fclose', 'r7')
     call('Mix_OpenAudio', 48000, 0x8010, 2, 512)

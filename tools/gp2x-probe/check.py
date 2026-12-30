@@ -3,9 +3,11 @@
 """Run the independent GamePark board and persistence probes on the host."""
 import ctypes as c
 from pathlib import Path
+from struct import pack
 from tempfile import TemporaryDirectory
 import sys
 import unittest
+from zlib import crc32
 
 from diagnostic import audio_writer, elf, files, game
 
@@ -35,8 +37,8 @@ class Board(unittest.TestCase):
         self.screen = (c.c_uint32 * (320 * 240))()
         self.pcm = (c.c_int16 * 1600)()
 
-    def enter(self, model=58):
-        self.pack.write_bytes(game(model, files(model)))
+    def enter(self, model=58, **kwargs):
+        self.pack.write_bytes(game(model, files(model, **kwargs)))
         self.assertTrue(lib.gph_open(bytes(self.pack), bytes(self.work)), lib.gph_error())
 
     def show(self, color, keys=0):
@@ -84,6 +86,16 @@ class Board(unittest.TestCase):
         self.assertEqual(self.screen[0], RED)
         self.show(BLUE)
         self.assertEqual(frame, bytes(self.pcm))
+
+    def test_formatted_file(self):
+        self.enter(formatted=True)
+        self.show(BLUE)
+        self.assertTrue(lib.gph_flush())
+        # The unsupported record must leave both the bytes and cursor intact.
+        data = b'ok=37%\n-007:  4ok'
+        expected = (pack('<4s4I', b'GSF1', 58, crc32(self.pack.read_bytes()), 1, 6)
+                    + b'marker' + pack('<I', len(data)) + data)
+        self.assertEqual(self.overlay.read_bytes(), expected + pack('<I', crc32(expected)))
 
     def test_corrupt_state(self):
         self.enter()

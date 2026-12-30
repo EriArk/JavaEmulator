@@ -13,7 +13,7 @@ import zlib
 
 
 def run(args):
-    storage = args.work / 'saves'
+    storage = args.work / ('cold-saves' if args.resume else 'saves')
     lib = c.CDLL(str(args.library.resolve()))
     lib.gph_error.restype = c.c_char_p
     lib.gph_presented.restype = c.c_uint
@@ -43,6 +43,8 @@ def run(args):
                 if not args.resume:
                     check(lib.gph_checkpoint(True), 'save')
                     (args.work / 'saved.xrgb').write_bytes(bytes(screen))
+                    # A later score write must not seed the second process.
+                    shutil.copytree(storage, args.work / 'cold-saves')
                 elif (args.work / 'saved.xrgb').read_bytes() != bytes(screen):
                     raise ValueError('Restored framebuffer differs')
             buttons = 0
@@ -59,7 +61,9 @@ def run(args):
                         break
                 lib.gph_axes(x, y)
             fresh = lib.gph_frame(buttons, screen, pcm)
-            check(not lib.gph_done(), f'frame {i}')
+            done = lib.gph_done()
+            if done:
+                check(args.expect_exit and i >= args.slot and not lib.gph_error(), f'frame {i}')
             if fresh:
                 images.add(zlib.crc32(screen))
             if any(pcm):
@@ -71,15 +75,25 @@ def run(args):
                 trace.update(pcm)
             if i in args.capture and not args.resume:
                 (args.work / f'{i}.xrgb').write_bytes(bytes(screen))
+            if done:
+                print('guest exit at tick', i, flush=True)
+                break
+        else:
+            if args.expect_exit:
+                raise ValueError('Guest did not exit before the end of the replay')
         check(lib.gph_flush(), 'flush')
         expected = args.work / 'continuation.sha256'
         if args.resume:
             if trace.hexdigest() != expected.read_text().strip():
                 raise ValueError('Cold replay mismatch')
+            initial = args.work / 'saves' / 'gph.files'
+            cold = storage / 'gph.files'
+            if initial.exists() != cold.exists() or (initial.exists() and initial.read_bytes() != cold.read_bytes()):
+                raise ValueError('Cold replay game files differ')
         else:
             expected.write_text(trace.hexdigest() + '\n')
             (args.work / 'final.xrgb').write_bytes(bytes(screen))
-        print('resume' if args.resume else 'initial', args.pack.name, 'steps', args.end-start,
+        print('resume' if args.resume else 'initial', args.pack.name, 'steps', i + 1 - start,
               'presented', lib.gph_presented(), 'distinct', len(images), 'nonzero_pcm', audible,
               'continuation', trace.hexdigest(), flush=True)
     finally:
@@ -99,8 +113,12 @@ if __name__ == '__main__':
                         metavar=('STEP', 'X', 'Y', 'DURATION'),
                         help='Hold the Caanoo stick at X and Y (-32767 to 32767), then center it')
     parser.add_argument('--capture', type=int, action='append', default=[])
-    parser.add_argument('--seed', type=Path, help='Earlier isolated run to branch from')
+    seed = parser.add_mutually_exclusive_group()
+    seed.add_argument('--seed', type=Path, help='Earlier isolated run to branch from')
+    seed.add_argument('--files', type=Path, help='Boot with a copy of gph.files and no checkpoint')
     parser.add_argument('--start', type=int, default=0, help='Step at which the seed was saved')
+    parser.add_argument('--expect-exit', action='store_true',
+                        help='Require a guest stop without an engine error between slot and end (exclusive)')
     parser.add_argument('--resume', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
     if bool(args.seed) != bool(args.start):
@@ -122,6 +140,8 @@ if __name__ == '__main__':
                 source = args.seed / 'saves' / name
                 if source.exists() or name == 'slot.gphstate':
                     shutil.copyfile(source, storage / name)
+        elif args.files:
+            shutil.copyfile(args.files, storage / 'gph.files')
     run(args)
     if not args.resume:
         subprocess.run([sys.executable, '-B', *sys.argv, '--resume'], check=True)
