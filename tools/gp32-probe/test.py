@@ -207,6 +207,56 @@ class TestMachine(unittest.TestCase):
             self.assertEqual([0xf80000, 0x00f800, 0x0000f8, 0xf8f8f8, 0, 0x3050a8, 0],
                              [pixels[(HEIGHT - 1 - y) * WIDTH] for y in range(7)])
 
+    def test_lcd_repeat_padded_lines(self):
+        # One LCD line is a bottom-to-top column on the handheld. Set a
+        # two-line DMA window in the upper 4 MiB bank with 16 bytes of padding.
+        arm = Arm()
+        base = GP_RAM + 0x410000
+        stride = HEIGHT * 2 + 16
+        arm.load(11, base)
+        arm.store(20, base >> 1, 10)
+        arm.store(24, ((base + 2 * stride) >> 1) & 0x1fffff, 10)
+        arm.store(28, (8 << 11) | HEIGHT, 10)
+        for x, colour in enumerate([0xf800, 0x07c0]):
+            arm.store(x * stride, colour, 11)
+            arm.store(x * stride + HEIGHT * 2 - 4, colour << 16, 11)
+            arm.store(x * stride + HEIGHT * 2, 0x003e, 11)
+        arm.store(2 * stride, 0x003e, 11)  # Would appear if DMA passed the end.
+        self.gxb.write_bytes(arm.finish())
+        self.assertTrue(self.start(self.gxb))
+        lib.gp_frame(0, pixels, stereo)
+        state = checkpoint()
+        lib.gp_close()
+        self.assertTrue(self.start(self.gxb))
+        self.assertTrue(restore(state))
+        lib.gp_frame(0, pixels, stereo)
+        for x in range(WIDTH):
+            colour = 0x00f800 if x & 1 else 0xf80000
+            self.assertEqual(colour, pixels[x - WIDTH], x)
+            self.assertEqual(colour, pixels[x], x)
+
+    def test_lcd_repeat_within_line(self):
+        arm = Arm()
+        arm.load(0, 8)
+        arm.load(1, 0)
+        arm.load(2, 0)
+        arm.words.append(0xef000008)
+        base = GP_RAM + 0x10000
+        arm.load(11, base)
+        arm.store(20, base >> 1, 10)
+        arm.store(24, ((base + 16) >> 1) & 0x1fffff, 10)
+        arm.store(0, 0x00001ce0, 11)
+        arm.store(12, 0x03000000, 11)
+        arm.store(16, 0xffffffff, 11)
+        self.gxb.write_bytes(arm.finish())
+        self.assertTrue(self.start(self.gxb))
+        lib.gp_frame(0, pixels, stereo)
+        # One 16-byte DMA burst repeats 15 times in each indexed line.
+        burst = [0xf80000, 0x00f800] + [0] * 13 + [0x0000f8]
+        for x in (0, 1, WIDTH - 1):
+            for y in range(HEIGHT):
+                self.assertEqual(burst[y % len(burst)], pixels[(HEIGHT - 1 - y) * WIDTH + x], (x, y))
+
     def test_ram_transfer_widths(self):
         arm = Arm()
         arm.load(11, GP_RAM + 0x800000 - 4)

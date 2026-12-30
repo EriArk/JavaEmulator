@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Respect short GP32 LCD buffers
+
+Corrected repeated short GP32 LCD buffers in the local portable core. The game’s own note display in Gtris is preserved. [Host checks](docs/checks/2026-12-30-gp32-glyphs.md).
+
 ## 2026-12-30 — Pin the missing Wine sources and check Gizmondo font selection
 
 The local Gizmondo recipe carries the Wine font generator and attribution, checks the font sources before compiling, and verifies the staged notice. Rebuild older portable kits. [Checks and remaining work](docs/checks/2026-12-30-wince-fonts.md).

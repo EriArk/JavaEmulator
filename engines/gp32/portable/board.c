@@ -371,8 +371,13 @@ static void render(uint32_t *screen) {
     unsigned stride = ((gp.lcd[7] & 2047) + (gp.lcd[7] >> 11 & 2047)) * 2;
     if (!stride) stride = GP_HEIGHT * bits / 8;
     uint32_t base = gp.lcd[5] << 1;
+    // LCDSADDR2 is an exclusive halfword address in LCDSADDR1's 4 MiB bank.
+    // Direct-boot surfaces can leave it unset and use the whole display.
+    uint32_t end = (base & ~0x3fffffu) | ((gp.lcd[6] & 0x1fffff) << 1);
+    if (end <= base) end = UINT32_MAX;
+    uint32_t line = base;
     for (unsigned x = 0; x < GP_WIDTH; ++x) {
-        uint32_t addr = base + x * stride;
+        uint32_t addr = line;
         for (unsigned y = 0; y < GP_HEIGHT; ) {
             uint32_t data = addr - GP_RAM <= GP_RAM_SIZE - 4 ? memory(gp.ram + (addr - GP_RAM), 4) : 0;
             if (gp.lcd[4] & 2) data = __builtin_bswap32(data);
@@ -383,7 +388,11 @@ static void render(uint32_t *screen) {
                 data <<= bits;
             }
             addr += 4;
+            if (addr >= end) addr = base;
         }
+        // A line runs up one screen column. Its stride includes OFFSIZE.
+        line += stride;
+        if (line >= end) line = base;
     }
 }
 
