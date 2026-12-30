@@ -13,15 +13,17 @@ static void close_game(void);
 
 // Callbacks can redraw the whole screen. Keep ARM execution off the UI
 // thread and coalesce consecutive pointer moves without dropping taps.
-enum { QUEUE = 64 };
+enum { QUEUE = 64, CAPACITY = 2 * QUEUE };
 typedef struct { int event, x, y; bool pen; } Input;
-static Input inputs[QUEUE];
-static unsigned head, count;
+typedef struct { int key; bool pen, refused; } Press;
+static Input inputs[CAPACITY];
+static Press pressed[QUEUE];
+static unsigned head, count, presses;
 static pthread_mutex_t queue_lock = PTHREAD_MUTEX_INITIALIZER;
 
 static void clear_input(void) {
     pthread_mutex_lock(&queue_lock);
-    head = count = 0;
+    head = count = presses = 0;
     pthread_mutex_unlock(&queue_lock);
 }
 
@@ -50,12 +52,31 @@ static bool start_game(const char *path, const char *saves) {
     return ok;
 }
 
+// Under queue_lock, track the producer's presses, including undelivered ones.
+// Beyond 64 entries only a matching release can append, once per accepted
+// press. Refused presses suppress their moves and release even after a drain.
+static bool admit(Input event) {
+    bool room = count < QUEUE;
+    bool up = event.event == (event.pen ? 2 : 1);
+    for (unsigned i = 0; i < presses; ++i) {
+        Press p = pressed[i];
+        if (p.pen != event.pen || (!p.pen && p.key != event.x)) continue;
+        if (up) pressed[i] = pressed[--presses];
+        return !p.refused && (room || up);
+    }
+    if (!up && event.event != 3) {
+        if (presses == QUEUE) return false;
+        pressed[presses++] = (Press){event.x, event.pen, !room};
+    }
+    return room;
+}
+
 static void enqueue(Input event) {
     pthread_mutex_lock(&queue_lock);
-    unsigned last = (head + count + QUEUE - 1) % QUEUE;
+    unsigned last = (head + count + CAPACITY - 1) % CAPACITY;
     if (event.pen && event.event == 3 && count && inputs[last].pen && inputs[last].event == 3)
         inputs[last] = event;
-    else if (count < QUEUE) inputs[(head + count++) % QUEUE] = event;
+    else if (admit(event)) inputs[(head + count++) % CAPACITY] = event;
     pthread_mutex_unlock(&queue_lock);
 }
 
@@ -75,7 +96,7 @@ static void run_machine_frame(void) {
     Input input = {0};
     if (count) {
         input = inputs[head];
-        head = (head + 1) % QUEUE;
+        head = (head + 1) % CAPACITY;
         --count;
     }
     pthread_mutex_unlock(&queue_lock);

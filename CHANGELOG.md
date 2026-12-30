@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — MRE key and pen releases under load (#58, #161)
+
+Fixed lost MRE button and stylus releases at queue capacity. The adapter still coalesces consecutive moves and limits ordinary input to 64 events. [The focused test](docs/checks/2026-12-30-mre-queue.md) checked callback order and queue resets on Linux. No public build change.
+
 ## 2026-12-30 — Optional native credits in the iPhone build inputs (#161)
 
 Added an opt-in `--iphone-credits` input to the iPhone candidate path. Both license texts and the two source tools are tracked through the written ZIP inventory. [Fixture results](docs/checks/2026-12-30-iphone-stage-credits.md) cover offline preparation only. No APK or public release.
