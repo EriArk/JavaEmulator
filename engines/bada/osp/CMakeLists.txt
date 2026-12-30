@@ -17,6 +17,10 @@ set(DYNARMIC_WARNINGS_AS_ERRORS OFF CACHE BOOL "" FORCE)
 set(Boost_NO_SYSTEM_PATHS ON)
 set(Boost_NO_BOOST_CMAKE ON)
 set(Boost_INCLUDE_DIR "${OSP_INPUTS}/ext-boost" CACHE PATH "" FORCE)
+if(ANDROID)
+    # The locked Boost container_hash used by Dynarmic still derives from std::unary_function.
+    add_compile_definitions(_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION=1)
+endif()
 add_subdirectory("${OSP_INPUTS}/dynarmic" dynarmic EXCLUDE_FROM_ALL)
 get_target_property(dynarmic_sources dynarmic SOURCES)
 if(NOT "backend/exception_handler_generic.cpp" IN_LIST dynarmic_sources OR

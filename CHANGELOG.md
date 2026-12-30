@@ -11,6 +11,13 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-31 — Samsung bada and Gizmondo on ARM64
+
+**Local development.** The [Android native builds](docs/checks/2026-12-31-joint-native.md)
+of the OSP runtime and both Windows CE adapters passed their target checks.
+Gizmondo no longer exports ten unrelated Pocket PC presentation methods.
+These checks do not demonstrate gameplay or change the public selection.
+
 ## 2026-12-31 — App update channels
 
 **Local release tooling.** [Signing checks](docs/checks/2026-12-31-app-updates.md)

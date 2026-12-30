@@ -26,7 +26,8 @@ def reject(test, *args):
 
 
 def bridge(profile, root):
-    api = (root / 'hle' / JNI / 'src/lib.rs').read_text()
+    modules = (root / 'hle' / JNI / 'src').rglob('*.rs')
+    api = '\n'.join(path.read_text() for path in sorted(modules))
     check_signatures(profile, api)
     reject(check_signatures, profile, api.replace('handle: jlong', 'handle: jint'))
     # Test only the report parser. This synthetic text is not an ELF result.

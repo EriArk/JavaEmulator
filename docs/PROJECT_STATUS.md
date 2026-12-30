@@ -41,15 +41,17 @@ Keep RC 11 for these platforms. Local changes restore all 48 in isolated
 Gradle tasks and check the final APK. A corrected release and a physical
 Symbian game check remain outstanding.
 
-## ARM64 integration after RC 12 (#161, 2026-12-30)
+## ARM64 integration after RC 12 (#161, 2026-12-31)
 
 **Local preparation.** The [selection](../tools/portable_matrix.py) still
 adds 30 IDs to the published 59. Siemens uses its own build. The three
 [reviewed archives](checks/2026-12-30-joint-stage.md#reviewed-input-set)
 matched their pins. The Linux builder client can reuse an owner-opened
 [SSH connection](REMOTE_BUILDS.md#committed-preview-from-linux).
-The 89-platform target still needs a real build, distribution review and
-device checks. No new private tester or feed was delivered. The last
+The [Android native checks](checks/2026-12-31-joint-native.md) reached
+Samsung bada, Pocket PC and Gizmondo. The 89-platform target still needs
+an integrated APK, distribution review and device checks. No new private
+tester or feed was delivered. The last
 [recorded tester distribution](checks/2026-12-20-rc11.md) was RC 11
 (90 platforms, feed 21). The [31 December check](checks/2026-12-31-app-updates.md)
 confirmed the offer and download through the installed client.

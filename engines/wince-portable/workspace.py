@@ -118,6 +118,21 @@ def check_signatures(profile, api):
     print(f'{profile} matched {len(found)} static JNI signatures', flush=True)
 
 
+def restrict_jni(root, profile):
+    # Reborn also declares Pocket PC presentation methods in graphics.rs.
+    # Keep the Rust helpers, but export only the selected Java bridge.
+    allowed = exports(profile)
+    pattern = r'#\[no_mangle\]\n(pub extern "system" fn (Java_\w+))'
+    modules = []
+    for path in sorted((root / JNI / 'src').rglob('*.rs')):
+        body = path.read_text()
+        filtered = re.sub(pattern, lambda m: m[0] if m[2] in allowed else m[1], body)
+        if filtered != body:
+            path.write_text(filtered)
+        modules.append(filtered)
+    check_signatures(profile, '\n'.join(modules))
+
+
 def configure_jni(root, profile):
     lib = root / JNI / 'src/lib.rs'
     runner = root / JNI / 'src/runner.rs'
@@ -155,12 +170,6 @@ compile_error!("This isolated JNI build requires --features sky");''')
         }
     };
 '''.replace('FAILURE', failure))
-    # Only publish symbols used by this shelf. Reborn's other upstream methods
-    # share the original Android package and would collide with Pocket PC.
-    allowed = exports(profile)
-    pattern = r'#\[no_mangle\]\n(pub extern "system" fn (Java_\w+))'
-    api = re.sub(pattern, lambda m: m[0] if m[2] in allowed else m[1], api)
-    check_signatures(profile, api)
     for file, body in [(runner, code), (lib, api)]:
         body = body.replace('CpuBackendPref, ', '')
         body = body.replace('format!("Backend: {}", entry.settings.cpu_backend.label())',
@@ -172,6 +181,7 @@ compile_error!("This isolated JNI build requires --features sky");''')
             if forbidden in body:
                 raise ValueError(f'Unexpected startup path {forbidden}')
         file.write_text(body)
+    restrict_jni(root, profile)
 
 
 def workspace(profile, cache, root, fetch=False):

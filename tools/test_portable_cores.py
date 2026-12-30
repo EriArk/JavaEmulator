@@ -2,6 +2,7 @@
 """Packaging checks with small local fixtures. No Android toolchain or guest inputs."""
 from contextlib import ExitStack, redirect_stdout
 from hashlib import sha256
+from importlib import import_module
 from io import StringIO
 from pathlib import Path
 import re
@@ -155,6 +156,24 @@ class PortablePackaging(unittest.TestCase):
         if self.app.exists():
             self.app.unlink()
         cores.write_zip(self.app, items)
+
+    def test_gizmondo_filters_jni_in_secondary_modules(self):
+        workspace = import_module('wince-portable.workspace')
+        src = self.tmp / workspace.JNI / 'src'
+        src.mkdir(parents=True)
+        keep = 'Java_io_github_eriark_abyssme_pocketpc_GizmondoBridge_rate'
+        other = 'Java_com_pockethle_app_NativeBridge_nativeCreatePresentation'
+        method = '#[no_mangle]\npub extern "system" fn {}(e: JNIEnv, c: JClass) {{}}\n'
+        (src / 'lib.rs').write_text(method.format(keep))
+        graphics = src / 'graphics.rs'
+        graphics.write_text(method.format(other))
+        signatures = {keep: (['JNIEnv', 'JClass'], 'void')}
+        with patch.object(workspace, 'java_signatures', return_value=signatures):
+            workspace.restrict_jni(self.tmp, 'giz')
+            self.assertEqual(graphics.read_text(), method.format(other).split('\n', 1)[1])
+            graphics.write_text(method.format(keep))
+            with self.assertRaisesRegex(ValueError, 'Duplicate export'):
+                workspace.restrict_jni(self.tmp, 'giz')
 
     def test_wince_sources_and_bridges(self):
         self.assertEqual(cores.WINCE, {'pocketpc': 'pc', 'gizmondo': 'giz'})
