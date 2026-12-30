@@ -130,3 +130,11 @@ The Wenquxing NC1020 sticker is an original ImageGen illustration based on the [
 | TI-Nspire | [CX II CAS sticker](nspire.webp) | [TiNspireCXiiCAS.jpg](https://commons.wikimedia.org/wiki/File:TiNspireCXiiCAS.jpg) | Prezi2, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Background removed, cropped and resized. The derivative uses the same license. |
 
 | Microsoft Zune HD | [Zune HD sticker](zune.webp) | [Zune HD](https://commons.wikimedia.org/wiki/File:Zune_HD.jpg) | Deggle, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Background removed, cropped and resized. |
+
+## Museum image credits
+
+The offline Museum keeps this credit for its private image reference. The app packages the exhibit text without the photograph. The Tiger LCD player uses the separate vector above.
+
+| Exhibit | Image reference | Source | Credit |
+| --- | --- | --- | --- |
+| Tiger LCD | Cabinet photograph (tigerlcd.webp) | [72-505 photograph](https://adb.arcadeitalia.net/media/mame.current/cabinets/tbatmana.png) | Arcade Database / progetto-SNAPS cabinet photograph. Private test artwork, public redistribution unconfirmed. |
