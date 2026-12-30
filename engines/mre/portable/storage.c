@@ -11,11 +11,11 @@
 #include <time.h>
 #include <unistd.h>
 
-enum { HANDLES = 16, NAME_BYTES = DRIVE_PATH_BYTES, FILE_LIMIT = 8 * 1024 * 1024, TOTAL_LIMIT = 16 * 1024 * 1024 };
+enum { HANDLES = 16, PATH_UNITS = 256, NAME_BYTES = 256, FILE_LIMIT = 8 * 1024 * 1024, TOTAL_LIMIT = 16 * 1024 * 1024 };
 typedef struct {
     int directory;
     char name[NAME_BYTES];
-    char output_path[NAME_BYTES];
+    char output_path[DRIVE_PATH_BYTES];
     uint8_t *bytes;
     unsigned length, capacity, offset;
     bool open, writable, dirty, write_failed;
@@ -27,7 +27,7 @@ static File *startup_output;
 enum { SEARCHES = 8, SEARCH_LIMIT = 4096, INFO_BYTES = 524, EXT_INFO_BYTES = 592 };
 typedef struct {
     DIR *dir;
-    char pattern[NAME_BYTES];
+    uint16_t pattern[PATH_UNITS];
     unsigned remaining;
     bool extended;
     char drive;
@@ -73,18 +73,34 @@ bool drives_open(const char *path) {
     return true;
 }
 
+// MRE paths are UCS-2. Keep the host encoding independent of the locale
+// and never substitute a different character when resolving a file.
+static bool path_character(uint16_t c) {
+    return c >= 32 && (c < 0x7f || c >= 0xa0) && (c < 0xd800 || c > 0xdfff);
+}
+
 static int resolve(uint32_t addr, char *name, bool directory, char *letter, char *output_path) {
-    char path[NAME_BYTES];
-    unsigned n = vm_length(addr, 2);
-    if (!n || n >= NAME_BYTES || !range(addr, 2 * n + 2)) return -1;
-    for (unsigned i = 0; i < n; ++i) {
+    char path[3 * PATH_UNITS];
+    unsigned units = vm_length(addr, 2), n = 0;
+    if (!units || units >= PATH_UNITS || !range(addr, 2 * units + 2)) return -1;
+    for (unsigned i = 0; i < units; ++i) {
         uint16_t c = read16(addr + 2 * i);
-        if (c < 32 || c >= 127 || (c == ':' && i != 1)) return -1;
-        path[i] = c == '\\' ? '/' : (char)c;
+        if (!path_character(c) || (c == ':' && i != 1)) return -1;
+        if (c < 0x80) path[n++] = c == '\\' ? '/' : c;
+        else {
+            if (c < 0x800) path[n++] = 0xc0 | (c >> 6);
+            else {
+                path[n++] = 0xe0 | (c >> 12);
+                path[n++] = 0x80 | ((c >> 6) & 63);
+            }
+            path[n++] = 0x80 | (c & 63);
+        }
     }
     if (directory && path[n - 1] == '/') --n;
     path[n] = 0;
-    if (output_path) memcpy(output_path, path, n + 1);
+    // A longer UTF-8 path can still be opened, but cannot identify a
+    // live output in the fixed-size checkpoint record. Never truncate it.
+    if (output_path && n < DRIVE_PATH_BYTES) memcpy(output_path, path, n + 1);
     char *part = path;
     char drive = 'c';
     if (n >= 2 && path[1] == ':') {
@@ -98,7 +114,7 @@ static int resolve(uint32_t addr, char *name, bool directory, char *letter, char
     while (dir >= 0) {
         char *slash = strchr(part, '/');
         if (slash) *slash = 0;
-        if (!*part || !strcmp(part, ".") || !strcmp(part, "..") || strchr(part, ':') ||
+        if (!*part || strlen(part) >= NAME_BYTES || !strcmp(part, ".") || !strcmp(part, "..") || strchr(part, ':') ||
             !strncmp(part, ".mre-save-", 10)) {
             close(dir);
             return -1;
@@ -125,20 +141,35 @@ static int get_path(uint32_t src, uint32_t dst) {
     return 0;
 }
 
-static void wide_name(uint32_t dst, const char *name) {
-    do {
-        write16(dst, (unsigned char)*name);
-        dst += 2;
-    } while (*name++);
+// Decode only canonical one-, two- or three-byte sequences. A malformed
+// name or a supplementary character has no reversible UCS-2 spelling.
+static unsigned decode_name(const char *name, uint16_t *out) {
+    const unsigned char *p = (const unsigned char *)name;
+    unsigned n = 0;
+    while (*p) {
+        unsigned c = *p++;
+        if (c >= 0x80) {
+            if (c < 0xc2 || c > 0xef || (*p & 0xc0) != 0x80) return 0;
+            if (c >= 0xe0) {
+                c = ((c & 15) << 6) | (*p++ & 63);
+                if (c < 32 || (*p & 0xc0) != 0x80) return 0;
+            } else c &= 31;
+            c = (c << 6) | (*p++ & 63);
+        }
+        if (!path_character(c) || n >= PATH_UNITS - 1) return 0;
+        out[n++] = c;
+    }
+    out[n] = 0;
+    return n;
 }
 
-static char uppercase(char c) { return c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c; }
+static uint16_t uppercase(uint16_t c) { return c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c; }
 
 // DOS-style wildcards apply only to the final component. A phone's *.*
 // also finds directories and filenames without an extension.
-static bool matches(const char *pattern, const char *name) {
-    if (!strcmp(pattern, "*.*")) return true;
-    const char *star = NULL, *retry = NULL;
+static bool matches(const uint16_t *pattern, const uint16_t *name) {
+    if (pattern[0] == '*' && pattern[1] == '.' && pattern[2] == '*' && !pattern[3]) return true;
+    const uint16_t *star = NULL, *retry = NULL;
     while (*name) {
         if (*pattern == '*') {
             star = ++pattern;
@@ -169,9 +200,9 @@ static int next_entry(Search *s, uint32_t out) {
         if (!entry) break;
         const char *name = entry->d_name;
         if (name[0] == '.' || strlen(name) >= NAME_BYTES || strpbrk(name, "\\/:*?")) continue;
-        const char *p = name;
-        while (*p >= 32 && *p < 127) ++p;
-        if (*p || !matches(s->pattern, name)) continue;
+        uint16_t wide[PATH_UNITS];
+        unsigned units = decode_name(name, wide);
+        if (!units || !matches(s->pattern, wide)) continue;
         struct stat st;
         if (fstatat(dirfd(s->dir), name, &st, AT_SYMLINK_NOFOLLOW)) continue;
         bool directory = S_ISDIR(st.st_mode);
@@ -180,12 +211,12 @@ static int next_entry(Search *s, uint32_t out) {
         // ARM vm_fileinfo_t and vm_fileinfo_ext both begin with 260 UCS2
         // code units. Never expose a host path, inode or native structure.
         memset(mem(out), 0, bytes);
-        wide_name(out, name);
+        memcpy(mem(out), wide, units * 2);
         write32(out + (s->extended ? 580 : 520), directory ? 0 : st.st_size);
         if (s->extended) {
             const char *dot = strrchr(name, '.');
             unsigned base = dot ? (unsigned)(dot - name) : strlen(name);
-            if (base <= 8 && (!dot || strlen(dot + 1) <= 3)) {
+            if (units == strlen(name) && base <= 8 && (!dot || strlen(dot + 1) <= 3)) {
                 for (unsigned i = 0; i < base; ++i) mem(out)[520 + i] = uppercase(name[i]);
                 if (dot) for (unsigned i = 0; dot[i + 1]; ++i) mem(out)[528 + i] = uppercase(dot[i + 1]);
             }
@@ -205,8 +236,10 @@ static int find_file(Service id, uint32_t value, uint32_t out) {
         while (i < SEARCHES && searches[i].dir) ++i;
         if (i == SEARCHES) return -1;
         Search *s = searches + i;
-        int fd = resolve(value, s->pattern, false, &s->drive, NULL);
+        char pattern[NAME_BYTES];
+        int fd = resolve(value, pattern, false, &s->drive, NULL);
         if (fd < 0) return -1;
+        if (!decode_name(pattern, s->pattern)) { close(fd); return -1; }
         s->dir = fdopendir(fd);
         if (!s->dir) { close(fd); return -1; }
         s->extended = extended;
@@ -398,11 +431,13 @@ static int path_op(Service id, uint32_t path) {
 
 uint32_t storage(Service id, const uint32_t *a) {
     switch (id) {
-        case API_get_exec_filename:
+        case API_get_exec_filename: {
             // MreLibrary installs each title as game.vxp in its own sandbox.
-            if (!range(a[0], 2 * sizeof("C:\\game.vxp"))) return -1;
-            wide_name(a[0], "C:\\game.vxp");
+            static const uint16_t path[] = u"C:\\game.vxp";
+            if (!range(a[0], sizeof(path))) return -1;
+            memcpy(mem(a[0]), path, sizeof(path));
             return 0;
+        }
         case API_get_path: return get_path(a[0], a[1]);
         case API_find_first: case API_find_first_ext: case API_find_next: case API_find_next_ext:
             return find_file(id, a[0], a[1]);

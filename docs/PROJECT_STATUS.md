@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## MediaTek MRE filenames (#58, #161) (2026-12-30)
+
+**Local portable source.** ABookPlayer 1.3 found a Cyrillic folder and played a generated WAV with Cyrillic and Chinese characters in its filename. The [Linux check](checks/2026-12-30-mre-guest.md) matched 2,940 stereo frames and resumed the picker from a cold checkpoint. UCS-2, per-component byte limits and ASCII-only case folding still apply.
+
 ## Move persistence in a separate MIDlet (2026-12-30)
 
 **Local Linux check.** An original headless MIDlet stored one move in the app’s RMS. A second JVM restored the exact board and left both files unchanged. [Evidence and the reason for using a separate game](checks/2026-12-30-folder-recovery.md#one-move-in-a-separate-midlet).

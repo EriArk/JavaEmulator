@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — MediaTek MRE filenames (#58, #161)
+
+**Unreleased.** The independent MRE player now lists and opens [non-ASCII folders and filenames](docs/checks/2026-12-30-mre-guest.md). Verified ABookPlayer playback, cold restore and file operations on Linux. No Android playback check.
+
 ## 2026-12-30 — Move persistence in a separate MIDlet
 
 **Local test.** Verified [one move across a cold start](docs/checks/2026-12-30-folder-recovery.md#one-move-in-a-separate-midlet) with a separate MIDlet and real RMS classes. No changes to Sudoku or the app’s storage behavior.

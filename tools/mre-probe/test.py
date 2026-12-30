@@ -234,6 +234,54 @@ def check_audio(expected, action):
     return actual
 
 
+def audiobook_folder(path, directory, captures):
+    """Resume the folder picker before opening a UCS-2 directory and track."""
+    require(sha256(path.read_bytes()).hexdigest() == PROGRAMS['ABookPlayer-v1-3.vxp'],
+            'Wrong ABookPlayer')
+    slot = directory / 'slot.mrestate'
+    cold = slot.exists()
+    if not cold:
+        for track, name in enumerate(['Books/Chapter.wav', 'Книги/Глава 一.wav']):
+            target = directory / 'fs/c' / name
+            target.parent.mkdir(parents=True)
+            with wave.open(str(target), 'wb') as out:
+                out.setparams((2, 2, 44100, 0, 'NONE', ''))
+                out.writeframes(b''.join(track_block(track, i) for i in range(30)))
+    require(lib.mre_open(bytes(path), bytes(directory)), 'ABookPlayer launch')
+    try:
+        if cold:
+            data = slot.read_bytes()
+            require(load(data) and save() == data, 'Folder picker restore')
+        else:
+            frame()
+            # Menu > Modes > Play from Folder. Pass Up, This Folder and Books.
+            for code in [-6, -2, -2, -2, -5, -2, -2, -5, -2, -2, -2]:
+                key(code)
+            data = save()
+            require(struct.unpack_from('<I', data, 4)[0] == 1, 'Expected v1 slot')
+            slot.write_bytes(data)
+        video = []
+        for i, actions in enumerate([(), (-5,), (-2, -5)]):
+            for code in actions:
+                key(code)
+            frame()
+            capture(captures, i)
+            video.append(crc32(bytes(pixels)[22 * 240 * 2:]))  # Exclude the clock.
+        tap(60, 32)
+        frame()
+        capture(captures, 3)
+        require(bytes(pcm) != track_block(0, 0), 'Opened Books instead of Книги')
+        require(bytes(pcm) == track_block(1, 0), 'Missing track from Книги')
+        # The two folder views and the resulting track list, checked with the pinned font.
+        require(video == [0x604fad02, 0x11d7a492, 0x72aac953], f'Incorrect folder labels {video}')
+        audio = bytes(pcm) + check_audio(track_block(1, 1), 'Next block from Книги')
+        print('Folder, contents, list', *(f'{v:08x}' for v in video),
+              f'PCM {crc32(audio):08x}, slot {len(data)} bytes')
+    finally:
+        lib.mre_close()
+    require(not lib.mre_error(), 'ABookPlayer shutdown')
+
+
 def audiobook_long(path, directory):
     """Jump past a minute of 8 kHz speech-rate PCM, then resume near EOF."""
     require(sha256(path.read_bytes()).hexdigest() == PROGRAMS['ABookPlayer-v1-3.vxp'],
@@ -647,11 +695,14 @@ if __name__ == '__main__':
     parser.add_argument('--captures', type=Path)
     parser.add_argument('--run', type=Path, nargs=2)
     parser.add_argument('--abook-loop', type=Path, nargs=2, metavar=('VXP', 'DIRECTORY'))
+    parser.add_argument('--abook-folder', type=Path, nargs=2, metavar=('VXP', 'DIRECTORY'))
     parser.add_argument('--abook-long', type=Path, nargs=2, metavar=('VXP', 'DIRECTORY'))
     parser.add_argument('--peanut-checkpoint', type=Path, nargs=2, metavar=('VXP', 'DIRECTORY'))
     args = parser.parse_args()
     if args.abook_loop:
         audiobook_loop(*args.abook_loop)
+    elif args.abook_folder:
+        audiobook_folder(*args.abook_folder, args.captures)
     elif args.abook_long:
         audiobook_long(*args.abook_long)
     elif args.peanut_checkpoint:

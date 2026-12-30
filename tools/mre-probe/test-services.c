@@ -11,6 +11,66 @@ static uint32_t path(const char *name) {
     return target;
 }
 
+static uint32_t wide_path(const uint16_t *name) {
+    uint32_t target = VM_BASE + 1024;
+    for (unsigned i = 0; ; ++i) {
+        write16(target + 2 * i, name[i]);
+        if (!name[i]) return target;
+    }
+}
+
+static void unicode_files(const char *root) {
+    assert(drives_open(root));
+    unsigned out = VM_BASE + 2048, count = out + 1024;
+    DriveOutput output;
+    assert(!SYS(file_mkdir, wide_path(u"d:\\Ж\\")));
+    unsigned f = SYS(file_open, wide_path(u"d:\\Ж\\一é.WAV"), 4);
+    write32(out, 0x12345678);
+    assert(f == 1 && SYS(file_write, f, out, 4, count) == 4 && !SYS(file_commit, f));
+    drives_started();
+    assert(drives_checkpoint(&output) && output.handle == f && !strcmp(output.path, "d:/Ж/一é.WAV"));
+    assert(!SYS(file_close, f));
+    assert(SYS(find_first, wide_path(u"d:/Ж/?.wav"), out) == UINT32_MAX);
+    unsigned h = SYS(find_first, wide_path(u"d:/Ж/??.wav"), out);
+    assert(h != UINT32_MAX && !memcmp(mem(out), u"一é.WAV", sizeof(u"一é.WAV")));
+    assert(read32(out + 520) == 4 && !SYS(find_close, h));
+    h = SYS(find_first_ext, wide_path(u"d:/Ж/*é.wav"), out);
+    assert(h != UINT32_MAX && !memcmp(mem(out), u"一é.WAV", sizeof(u"一é.WAV")));
+    for (unsigned i = 520; i < 531; ++i) assert(!mem(out)[i]);  // No invented 8.3 alias.
+    assert(mem(out)[531] == 0x20 && read32(out + 580) == 4 && !SYS(find_close_ext, h));
+    f = SYS(file_open, wide_path(u"d:/Ж/一é.WAV"), 1);
+    assert(f == 1 && SYS(file_read, f, out, 4, count) == 4 && read32(out) == 0x12345678);
+    assert(!SYS(file_close, f) && !SYS(file_delete, wide_path(u"d:/Ж/一é.WAV")));
+
+    // Host-only names must not be returned with a replacement character.
+    const char *invalid[] = {"\xc1\x81", "\xe0\x81\x81", "\xe1\x80", "\xed\xa0\x80", "\xf0\x90\x80\x80"};
+    for (unsigned i = 0; i < sizeof(invalid) / sizeof(invalid[0]); ++i) {
+        char file[4096];
+        int n = snprintf(file, sizeof(file), "%s/fs/d/Ж/%s", root, invalid[i]);
+        assert(n > 0 && (unsigned)n < sizeof(file));
+        FILE *fp = fopen(file, "wbx");
+        assert(fp && !fclose(fp));
+    }
+    assert(SYS(find_first_ext, wide_path(u"d:/Ж/*.*"), out) == UINT32_MAX);
+
+    // A 255-byte component fits on disk, but its drive prefix no longer
+    // fits in a live-output record. One more byte must fail before creating it.
+    uint32_t name = path("d:/");
+    for (unsigned i = 3; i < 88; ++i) write16(name + 2 * i, 0x4e00);
+    write16(name + 176, 0);
+    f = SYS(file_open, name, 4);
+    assert(f == 1 && SYS(file_write, f, out, 4, count) == 4 && !SYS(file_commit, f));
+    drives_started();
+    assert(!drives_checkpoint(&output) && !SYS(file_close, f));
+    write16(name + 176, 'x');
+    write16(name + 178, 0);
+    assert(SYS(file_open, name, 4) == UINT32_MAX);
+    write16(name + 6, 0xd800);
+    write16(name + 8, 0);
+    assert(SYS(file_open, name, 4) == UINT32_MAX);
+    assert(!drives_busy() && drives_close());
+}
+
 static void search_files(const char *root) {
     assert(drives_open(root));
     unsigned out = VM_BASE + 2048, other = out + 1024;
@@ -355,6 +415,11 @@ static void canvas(void) {
 }
 
 int main(int argc, char **argv) {
+    if (argc == 3 && !strcmp(argv[2], "--names")) {
+        unicode_files(argv[1]);
+        puts("MRE UCS-2 drive checks passed");
+        return 0;
+    }
     if (argc == 3 && !strcmp(argv[2], "--audio")) {
         audio(argv[1]);
         puts("MRE audio checks passed");
@@ -367,6 +432,7 @@ int main(int argc, char **argv) {
     }
     assert(argc == 2);
     search_files(argv[1]);
+    unicode_files(argv[1]);
     checkpoint_output(argv[1]);
     audio(argv[1]);
     files(argv[1]);
