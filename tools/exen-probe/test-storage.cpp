@@ -68,7 +68,9 @@ void test(const Path &root, const Path &simulator) {
     write(a / "eeprom.dat", original);
     const auto slot = a / "portable/slot.exnstate", eeprom = a / "portable/eeprom.bin";
     Session first(gameA, a, system);
-    require(read(first) == 0, "No blank EEPROM without a seed");
+    using Progress = Session::PriorProgress;
+    require(first.priorProgress == Progress::Separate && read(first) == 0,
+            "Truncated earlier file was treated as a valid seed");
     set(first, 42);
     first.speed(75);
     std::array<std::int16_t, Melody::samplesPerMs> one{};
@@ -76,6 +78,53 @@ void test(const Path &root, const Path &simulator) {
     first.checkpoint(true);
     const auto saved = readGame(slot), prior = readGame(eeprom);
     require(prior.size() == 2064, "EEPROM size");
+
+    // A pre-existing card has only a plain per-game image and the old VM's slot.
+    const auto old = root / "earlier";
+    fs::create_directory(old);
+    write(old / "slot.exnstate", original);
+    Buffer plain(prior.begin() + 12, prior.end() - 4);
+    write(old / "eeprom.dat", plain);
+    limitWrites([&] { rejects([&] { Session interrupted(gameA, old, system); }); });
+    require(!fs::exists(old / "portable/eeprom.bin") && readGame(old / "eeprom.dat") == plain,
+            "Failed first import replaced earlier progress");
+    {
+        Session copied(gameA, old, system);
+        require(copied.priorProgress == Progress::Copied && read(copied) == 42,
+                "Skipped the matching per-card image");
+        require(readGame(old / "portable/eeprom.bin") == prior, "Copied wrong record");
+        rejects([&] { copied.checkpoint(false); });
+        set(copied, 53);
+        copied.stop();
+    }
+    {
+        Session next(gameA, old, system);
+        require(next.priorProgress == Progress::None && read(next) == 53,
+                "A subsequent launch imported the same image again");
+        next.stop();
+    }
+    require(readGame(old / "eeprom.dat") == plain && readGame(old / "slot.exnstate") == original
+            && !fs::exists(old / "portable/slot.exnstate"), "Earlier progress changed");
+    const auto wrong = root / "different";
+    fs::create_directory(wrong);
+    plain[0x224 + 12] ^= 1; // Different application ID in the only record.
+    write(wrong / "eeprom.dat", plain);
+    {
+        Session skipped(gameA, wrong, system);
+        require(skipped.priorProgress == Progress::Separate && !read(skipped),
+                "Accepted a different game's data");
+        skipped.stop();
+    }
+    const auto link = root / "linked";
+    fs::create_directory(link);
+    fs::create_symlink(fs::absolute(old / "eeprom.dat"), link / "eeprom.dat");
+    {
+        Session skipped(gameA, link, system);
+        require(skipped.priorProgress == Progress::Separate && !read(skipped),
+                "Followed a link outside this card");
+        skipped.stop();
+    }
+    std::cout << "Plain matching image copied once, earlier state retained, bad files skipped, retry passed\n";
     first.advance(1, one);
     require(first.vm.state.now == 1, "Lost speed fraction");
     set(first, 51);

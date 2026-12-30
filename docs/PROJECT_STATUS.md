@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Preserve per-card ExEn progress (2026-12-30)
+
+Local #60 and #161 follow-up. A missing portable EEPROM can inherit a compatible plain per-game image once. Earlier files and slots stay intact. The [Linux storage probe](checks/2026-12-30-exen-progress.md) passed with generated game data, including interrupted writes, isolation and restart. Historical slot conversion and device behavior remain unverified.
+
 ## Offline ExEn gamelet services (2026-12-30)
 
 Local portable interpreter work for #60 and #161. A generated V2 gamelet now passes native 90 and exercises price lookup, local SMS blocks and offline failure callbacks. An owner's Crazy Cobra game completed stage 001 on Linux and resumed at 002. [Checks and limits](checks/2026-12-30-exen-compat.md) include frame and save comparisons. No network messages, actual South Park or Pikubi 2 run, Android build or hardware check.

@@ -113,9 +113,23 @@ Session::Session(const Path &game, const Path &saves, const Path &system) : dire
         std::copy_n(stored.begin() + 12, vm.state.eeprom.size(), vm.state.eeprom.begin());
         vm.eepromContext(vm.state.eeprom);
     } else {
-        const auto seed = readFile(system / "eeprom.dat", vm.state.eeprom.size(), true);
-        require(seed.empty() || seed.size() == vm.state.eeprom.size(), "Truncated ExEn EEPROM seed");
-        std::copy(seed.begin(), seed.end(), vm.state.eeprom.begin());
+        // Only a plain handset image on this card with an existing record for this
+        // game can supply progress. Never write a Handyplay image or open its slot.
+        try {
+            const auto previous = readFile(saves / "eeprom.dat", vm.state.eeprom.size(), true, true);
+            if (!previous.empty()) {
+                vm.eepromContext(previous);
+                std::copy(previous.begin(), previous.end(), vm.state.eeprom.begin());
+                priorProgress = PriorProgress::Copied;
+            }
+        } catch (const Error &) {
+            priorProgress = PriorProgress::Separate;
+        }
+        if (priorProgress != PriorProgress::Copied) {
+            const auto seed = readFile(system / "eeprom.dat", vm.state.eeprom.size(), true);
+            require(seed.empty() || seed.size() == vm.state.eeprom.size(), "Truncated ExEn EEPROM seed");
+            std::copy(seed.begin(), seed.end(), vm.state.eeprom.begin());
+        }
     }
     const auto initial = vm.state.eeprom;
     vm.start();

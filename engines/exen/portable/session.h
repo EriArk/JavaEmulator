@@ -14,6 +14,9 @@ Buffer readGame(const Path &file);
 // the library. No guest string is ever interpreted as a host path.
 class Session {
 public:
+    // Read only while the player owns this session. Values are shared with ExenCore.
+    enum class PriorProgress { None = 0, Copied = 1, Separate = 2 };
+    PriorProgress priorProgress = PriorProgress::None;
     VM vm;
     const Path directory;
 
