@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Check Android launch classes against the compiled manifest
+
+The ARM64 preview now checks the Thumby and ESPboy process assignments and Android layout exchange. It compares the registered platform classes with the program definitions across DEX files. The host probe verified 158 classes together and rejected a missing player. [Checks and boundaries](docs/checks/2026-12-30-joint-providers.md#compiled-manifest-to-dex)
+
 ## 2026-12-30 — Sample scaled Windows Phone sprites at pixel centers
 
 Fixed shifted texels and edges when scaling, mirroring and clipping XNA sprites. The Linux PongTwo comparison went from 150 differing pixels per frame to zero in two sampled frames. [Reference and limits](docs/checks/2026-12-30-wp7-rendering.md)

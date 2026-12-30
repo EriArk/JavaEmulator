@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Check Android launch classes against the compiled manifest (2026-12-30)
+
+The joint debug builder checks private board processes, layout exchange and DEX definitions for registered platform classes. In a local selection at `8919ab03` all 80 providers and 78 manifest classes occurred once in a single DEX. Six newer Java files compiled and converted in isolation at `1242dde3`. Classpath projections remain. No new APK or device acceptance. [Evidence](checks/2026-12-30-joint-providers.md#one-android-dex-with-both-sets-of-players)
+
 ## Sample scaled Windows Phone sprites at pixel centers (2026-12-30)
 
 The independent WP7 player keeps fractional positions and scale during XNA drawing. Two PongTwo frames now match the nearest-neighbour reference with generated textures. RuntimeProbe, StepChange and both Meter runs also passed on the Linux JVM. No device or release validation. [Checks](checks/2026-12-30-wp7-rendering.md)

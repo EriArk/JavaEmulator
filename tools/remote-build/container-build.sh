@@ -123,7 +123,8 @@ elif target_name in ('portable', 'joint', 'pmb'):
         provenance['android'] = joint_apk.inspect(source, meta['elements'][0])
         subprocess.run([sys.executable, '-B', 'tools/remote-build/joint.py', 'verify',
                         '--inputs', '/sources/platform-inputs.zip', '--inputs-sha256', pins[0],
-                        '--apk', source, '--config', configs[0], '--symbian', '/sources/symbian'], check=True)
+                        '--apk', source, '--config', configs[0], '--symbian', '/sources/symbian',
+                        *('--component=' + name for name in provenance['android']['platformComponents'])], check=True)
         provenance.update(platformInputsSha256=pins[0], platformSourcesSha256=pins[1])
     else:
         flag = '--pmb-config' if pmb else '--config'

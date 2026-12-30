@@ -92,12 +92,15 @@ class Driver(unittest.TestCase):
                     self.assertEqual(calls[0][2:4], ['tools/remote-build/joint.py', 'verify'])
                     self.assertEqual(calls[0][calls[0].index('--inputs-sha256') + 1], PINS[0])
                     self.assertEqual(calls[0][calls[0].index('--symbian') + 1], '/sources/symbian')
+                    passed = [arg.split('=', 1)[1] for arg in calls[0] if arg.startswith('--component=')]
+                    self.assertIn('aux/Host$Service', passed)
                     self.assertEqual(calls[1][2:4], ['tools/portable-distribution/ndk.py', 'verify'])
                     self.assertEqual(calls[1][-1], PINS[2])
                     info = json.loads((out / 'BUILD-INFO.json').read_bytes())
                     self.assertEqual([info[k] for k in ('platformInputsSha256', 'platformSourcesSha256',
                                                         'portableKitSha256')], PINS)
                     self.assertEqual(info['android']['applicationId'], ID)
+                    self.assertEqual(info['android']['platformComponents'], passed)
                     self.assertEqual(info['android']['certificateSha256'], 'a' * 64)
                     self.assertEqual(info['ndkLinksSha256'], sha256(b'{}').hexdigest())
                     self.assertFalse(info['production_signed'] or info['device_tested'])

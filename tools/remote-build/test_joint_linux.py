@@ -171,6 +171,7 @@ class Transport(unittest.TestCase):
                            ('device_tested', True), ('portableKitSha256', pins[0]),
                            ('ndkLinksSha256', pins[2]), ('mode', 'unsigned'), ('versionCode', 355),
                            ('android', {**info['android'], 'appComponentFactory': 'other'}),
+                           ('android', {**info['android'], 'platformComponents': ['wp7/Wp7Launch']}),
                            ('android', {**info['android'], 'debug': False})]:
             with self.subTest(key=key), self.assertRaises(ValueError):
                 record.write_text(json.dumps({**info, key: other}))

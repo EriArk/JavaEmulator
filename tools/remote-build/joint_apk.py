@@ -2,47 +2,75 @@
 """Confirm the packaged application identity and ABI directly from the joint debug APK."""
 import re
 import subprocess
+from xml.etree.ElementTree import Element
 
 APP_ID = 'io.github.eriark.abyssme.jointcheck.debug'
-WP7 = 'io.github.eriark.abyssme.wp7.'
-FACTORY = WP7 + 'EngineFactory'
+PREFIX = 'io.github.eriark.abyssme.'
+FACTORY = PREFIX + 'wp7.EngineFactory'
+LAYOUT = 'ru.playsoftware.j2meloader.config.LayoutExchange$'
+PRIVATE = (
+    ('activity', 'wp7.Wp7Launch', None),
+    ('activity', 'wp7.runtime.Player', '":wp7"'),
+    ('receiver', 'wp7.Wp7Close', '":wp7"'),
+    ('activity', 'thumby.ThumbyGameActivity', '":thumby"'),
+    ('activity', 'thumby.ThumbyColorActivity', '":thumby_color"'),
+    ('activity', 'espboy.EspboyActivity', '":espboy"'),
+)
+TRUE = '(type 0x12)0xffffffff'
+FALSE = '(type 0x12)0x0'
+COMPONENT_TAGS = ('activity', 'receiver', 'provider', 'service')
 
 
 def check_manifest(tree):
-    """Read aapt dump xmltree. Keep attributes on their own element, including nested intent filters."""
-    path = []
-    applications = []
-    components = []
+    """Extract registered players and check the entry points in aapt dump xmltree."""
+    root = Element('document')
+    stack = [(-1, root)]
     for line in tree.splitlines():
         event = re.fullmatch(r'( *)E: ([\w.-]+).*', line)
         if event:
             indent = len(event[1])
-            while path and path[-1][0] >= indent:
-                path.pop()
-            attrs = {}
-            tag = event[2]
-            parent = [node[1] for node in path]
-            if tag == 'application' and parent == ['manifest']:
-                applications.append(attrs)
-            elif parent == ['manifest', 'application'] and tag in ('activity', 'receiver'):
-                components.append((tag, attrs))
-            path.append((indent, tag, attrs))
+            while stack[-1][0] >= indent:
+                stack.pop()
+            node = Element(event[2])
+            stack[-1][1].append(node)
+            stack.append((indent, node))
             continue
-        attr = re.fullmatch(r' *A: android:(appComponentFactory|name|process|exported)\(0x[\da-fA-F]+\)=(.*)', line)
-        if path and attr:
-            attrs = path[-1][2]
-            if attr[1] in attrs:
+        attr = re.fullmatch(r' *A: android:(\w+)\(0x[\da-fA-F]+\)=(.*)', line)
+        if attr:
+            node = stack[-1][1]
+            if attr[1] in node.attrib:
                 raise ValueError(f'Ambiguous manifest attribute {attr[1]}')
-            attrs[attr[1]] = attr[2].split(' (Raw:', 1)[0]
-    if len(applications) != 1 or applications[0].get('appComponentFactory') != f'"{FACTORY}"':
+            node.set(attr[1], attr[2].split(' (Raw:', 1)[0])
+    apps = root.findall('manifest/application')
+    if len(apps) != 1 or apps[0].get('appComponentFactory') != f'"{FACTORY}"':
         raise ValueError('Expected the WP7 application component factory')
-    for tag, name, process in [('activity', 'Wp7Launch', None), ('activity', 'runtime.Player', '":wp7"'),
-                               ('receiver', 'Wp7Close', '":wp7"')]:
-        entries = [a for kind, a in components if kind == tag and a.get('name') == f'"{WP7}{name}"']
-        if (len(entries) != 1 or entries[0].get('exported') != '(type 0x12)0x0'
-                or entries[0].get('process') != process):
-            raise ValueError(f'Missing or misconfigured WP7 component {name}')
-    return FACTORY
+    app = apps[0]
+
+    def entry(kind, name, label, exported=FALSE, process=None):
+        found = [e for e in app if e.tag == kind and e.get('name') == f'"{name}"']
+        if (len(found) != 1 or found[0].get('exported') != exported or found[0].get('process') != process
+                or found[0].get('enabled', TRUE) != TRUE):
+            raise ValueError(f'Missing or misconfigured {label} component {name}')
+        return found[0]
+
+    for tag, name, process in PRIVATE:
+        entry(tag, PREFIX + name, 'WP7' if name.startswith('wp7.') else 'board', process=process)
+    provider = entry('provider', LAYOUT + 'Provider', 'layout')
+    if provider.get('authorities') != f'"{APP_ID}.layouts"' or provider.get('grantUriPermissions') != TRUE:
+        raise ValueError('Missing layout share authority or URI grants')
+    receive = entry('activity', LAYOUT + 'Receive', 'layout', exported=TRUE)
+    for intent in receive.findall('intent-filter'):
+        if ({'"android.intent.action.VIEW"', '"android.intent.action.SEND"'} <=
+                {a.get('name') for a in intent.findall('action')}
+                and any(c.get('name') == '"android.intent.category.DEFAULT"' for c in intent.findall('category'))
+                and any(d.get('mimeType') == '"application/vnd.abyssme.layout+json"' for d in intent.findall('data'))):
+            break
+    else:
+        raise ValueError('Missing layout import intent filter')
+    # Only component declarations are DEX requirements. Actions, permissions and metadata
+    # may also use the app namespace but are not class names.
+    return sorted({node.get('name')[1 + len(PREFIX):-1].replace('.', '/') for node in app
+                   if node.tag in COMPONENT_TAGS and node.get('name', '').startswith('"' + PREFIX)})
 
 
 def one(lines, prefix):
@@ -59,6 +87,12 @@ def validate(report, code, version):
             report.get('debug') is not True or
             not re.fullmatch(r'[0-9a-f]{64}', str(report.get('certificateSha256', '')))):
         raise ValueError('Unexpected joint debug APK identity, ABI, platform or certificate')
+    players = report.get('platformComponents')
+    if (not isinstance(players, list) or
+            not all(isinstance(p, str) and re.fullmatch(r'[\w$]+(?:/[\w$]+)+', p) for p in players) or
+            players != sorted(set(players)) or
+            not all(name.replace('.', '/') in players for _, name, _ in PRIVATE)):
+        raise ValueError('Missing or invalid Android platform component inventory')
     return report
 
 
@@ -80,7 +114,7 @@ def parse(badging, certs, code, version, tree):
                   versionName=meta.get('versionName'), abi=abi[0].strip("'"),
                   minSdk=one(lines, 'sdkVersion:').strip("'"), targetSdk=one(lines, 'targetSdkVersion:').strip("'"),
                   debug=lines.count('application-debuggable') == 1, zipalign='-c -p 4', certificateSha256=cert,
-                  appComponentFactory=check_manifest(tree))
+                  appComponentFactory=FACTORY, platformComponents=check_manifest(tree))
     return validate(report, code, version)
 
 

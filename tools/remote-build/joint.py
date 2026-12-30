@@ -197,7 +197,7 @@ class Retained:
         return self.entries
 
 
-def verify(inputs, inputs_pin, apk, config, symbian, readelf=None, strict_16k=False):
+def verify(inputs, inputs_pin, apk, config, symbian, readelf=None, strict_16k=False, components=()):
     enabled = configured_ids(config.read_text(encoding='utf-8'))
     providers = provider_classes(enabled)
     platform.check_pin(inputs, inputs_pin)
@@ -215,7 +215,7 @@ def verify(inputs, inputs_pin, apk, config, symbian, readelf=None, strict_16k=Fa
     files = cores.staged(cores.selections(), readelf)
     if files.keys() & companions.keys():
         raise ValueError('Portable stage overlaps retained public components')
-    cores.check_apk(apk, {**files, **companions}, mixed=False, providers=providers)
+    cores.check_apk(apk, {**files, **companions}, mixed=False, providers=providers.union(components))
     print(f'Joint input and package checks passed for {len(enabled)} configured shelves and '
           f'{len(providers)} provider classes. No device or release acceptance.')
 
@@ -235,6 +235,7 @@ if __name__ == '__main__':
     check.add_argument('--apk', type=Path, required=True)
     check.add_argument('--config', type=Path, required=True)
     check.add_argument('--symbian', type=Path, required=True)
+    check.add_argument('--component', action='append', default=[], help='Required manifest class in the AbyssME DEX namespace')
     check.add_argument('--readelf')
     check.add_argument('--strict-16k', action='store_true')
     args = cli.parse_args()
@@ -242,6 +243,7 @@ if __name__ == '__main__':
         if args.action == 'restore':
             restore(args.directory, args.inputs_sha256, args.sources_sha256, args.portable, args.portable_sha256)
         else:
-            verify(args.inputs, args.inputs_sha256, args.apk, args.config, args.symbian, args.readelf, args.strict_16k)
+            verify(args.inputs, args.inputs_sha256, args.apk, args.config, args.symbian, args.readelf, args.strict_16k,
+                   args.component)
     except (BadZipFile, OSError, ValueError, subprocess.CalledProcessError) as exc:
         cli.error(str(exc))

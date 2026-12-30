@@ -75,3 +75,82 @@ bash "$d/dex-joint-hosts.sh"
 bash "$d/check-providers.sh"
 bash "$d/check-host-inputs.sh"
 ```
+
+## One Android DEX with both sets of players
+
+The following local work extends the earlier, separate probes. The Java
+inputs were taken from `8919ab03`, the same revision as the manifest check.
+Additional host code compiled in two steps with the same boot classpath.
+
+1. Compiled 141 more player sources, nine SDL Java files from the verified
+   iPhone stage and six Java ME media declarations. AndroidX DocumentFile
+   1.0.1, Chaquopy Java 16.1.0, NanoHTTPD 2.3.1, OrangeSignal 2.2.1,
+   dd-plist 1.28 and lzo-core 1.0.6 were available on the classpath.
+   The projected `Manager.createPlayer` declaration stayed off the program
+   path. D8 added 250 program classes to the first DEX. All 80 providers
+   appeared once. The only absent platform component was SymbianActivity.
+2. Added 41 Symbian app and core sources and five shared sources, including
+   MapperDialog. AndroidX RecyclerView 1.3.2 was available. The first javac
+   selection lacked the mapper and the current GameRecovery signature.
+   After correcting those inputs, D8 added 137 program classes. Six further
+   declarations stayed on the classpath only, covering build constants,
+   MainActivity, AppLanguage and its NativeScreen interface, SocialMenuPages
+   and GameRecovery. SymbianImportDialog and its generated binding were
+   outside this probe.
+
+| Selected output | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Including public hosts | 1,345,464 | `7739659b5135881710b7a8f0a1fa66cf18b6fea86babcff66d428521744fc857` |
+| Including Symbian | 1,712,256 | `5d34c95e5f508a0fe498a3c9f7a74a0e1d8b45a09c54f7f87a2b65a5e0db08e1` |
+
+The last DEX had 1,140 distinct definitions under `io.github.eriark.abyssme`
+and zero duplicates there. The 80 provider classes and 78 directly
+registered platform classes all appeared once. The WP7 factory and the
+other required portable classes passed. No excluded WP7 or Siemens marker
+was found. Adding a fictitious ESPboy activity to the requirements made
+the same DEX fail.
+
+## Compiled manifest to DEX
+
+The [Android inspection](../../tools/remote-build/joint_apk.py) checks
+the private Thumby, Thumby Color and ESPboy processes as well as WP7.
+Layout exchange requires a private sharing provider with the build's
+authority and permission grants. The receiving activity needs a public
+filter for VIEW and SEND with the layout MIME type and default category.
+The [container](../../tools/remote-build/container-build.sh) passes
+the platform activity, service, receiver and provider list from that
+APK's binary manifest to the DEX check. The Linux client checks the list
+in the build receipt. The 78 names from the [linked manifest probe](2026-12-30-manifest-order.md)
+matched those from the merged XML exactly. Nine targeted Python tests
+passed, including a split filter, a disabled board player, incorrect
+processes, unrelated nested metadata, receipt generation and validation.
+The two test counts in the mocked Gradle reports are fixture values.
+
+A subsequent isolated compile at `1242dde3` used the six changed app and
+engine Java files since `8919ab03`, including the new board store, touch
+export and WP7 sprites. Javac produced 12 classes and D8 converted those
+alone to 36,320 bytes, SHA-256
+`ef3033293bcb68ac2c261fa514916685bb7430393f05e2ba1675d519c81ac1d2`.
+This separate output overlaps seven earlier program classes. It must
+never be appended to the previous DEX.
+
+All DEX containers here only hold selected code. Classpath projections
+remain in use. The binary manifest came from a separate resource check.
+No Gradle APK, JNI load, application launch or device result follows.
+
+The local scripts below use the existing ignored `hosts-V1Qb/public-xRIA`
+inputs and its `retrieved.txt` dependency record. Run just
+`check-component-dex.sh` to inspect the saved registration and DEX results.
+
+```sh
+d=build/continuation-1229/replay
+bash "$d/compile-included-hosts.sh"
+bash "$d/convert-included-hosts.sh"
+bash "$d/check-combined-providers.sh"
+bash "$d/compile-eka-hosts.sh"
+bash "$d/convert-eka-hosts.sh"
+bash "$d/check-eka-combined.sh"
+bash "$d/check-component-dex.sh"
+bash "$d/compile-host-updates.sh"
+bash "$d/convert-host-updates.sh"
+```

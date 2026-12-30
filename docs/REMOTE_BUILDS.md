@@ -339,10 +339,12 @@ Android verification and NDK report. Android Build Tools must confirm
 the debug package name and flag, version, SDK levels and ARM64 ABI from
 the APK, verify its signature and check regular ZIP alignment. Inspect
 the [WP7 factory, receiver and activity registrations](checks/2026-12-30-joint-preview.md#wp7-manifest-and-process-check)
-in the compiled manifest as part of this check. The joint verifier also
-requires a single [DEX definition for each selected package provider](checks/2026-12-30-joint-providers.md).
-The recorded
-certificate digest identifies this debug build only. The ZIP check cannot
+in the compiled manifest as part of this check. Verify the three board
+processes and layout sharing and import registrations there too. Retain
+the list of platform components from the manifest in the build report.
+The joint verifier requires [one DEX definition per selected package provider
+and registered platform class](checks/2026-12-30-joint-providers.md#compiled-manifest-to-dex).
+The recorded certificate digest identifies this debug build only. The ZIP check cannot
 certify 16 KiB ELF alignment. The Linux client also checks the exact
 set of direct links and compares their downloaded bytes with the NDK
 report before promoting the APK. See the [input and client checks](checks/2026-12-30-joint-stage.md).

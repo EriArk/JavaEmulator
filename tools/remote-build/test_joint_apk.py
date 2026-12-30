@@ -30,6 +30,39 @@ TREE = """  E: manifest (line=1)
         A: android:name(0x01010003)="io.github.eriark.abyssme.wp7.Wp7Close"
         A: android:process(0x01010011)=":wp7"
         A: android:exported(0x01010010)=(type 0x12)0x0
+      E: activity (line=6)
+        A: android:name(0x01010003)="io.github.eriark.abyssme.thumby.ThumbyGameActivity"
+        A: android:process(0x01010011)=":thumby"
+        A: android:exported(0x01010010)=(type 0x12)0x0
+      E: activity (line=7)
+        A: android:name(0x01010003)="io.github.eriark.abyssme.thumby.ThumbyColorActivity"
+        A: android:process(0x01010011)=":thumby_color"
+        A: android:exported(0x01010010)=(type 0x12)0x0
+      E: activity (line=8)
+        A: android:name(0x01010003)="io.github.eriark.abyssme.espboy.EspboyActivity"
+        A: android:process(0x01010011)=":espboy"
+        A: android:exported(0x01010010)=(type 0x12)0x0
+        E: meta-data (line=9)
+          A: android:name(0x01010003)="io.github.eriark.abyssme.ignored.Key"
+      E: service (line=10)
+        A: android:name(0x01010003)="io.github.eriark.abyssme.aux.Host$Service"
+      E: provider (line=11)
+        A: android:name(0x01010003)="ru.playsoftware.j2meloader.config.LayoutExchange$Provider"
+        A: android:authorities(0x01010018)="io.github.eriark.abyssme.jointcheck.debug.layouts"
+        A: android:exported(0x01010010)=(type 0x12)0x0
+        A: android:grantUriPermissions(0x0101001b)=(type 0x12)0xffffffff
+      E: activity (line=12)
+        A: android:name(0x01010003)="ru.playsoftware.j2meloader.config.LayoutExchange$Receive"
+        A: android:exported(0x01010010)=(type 0x12)0xffffffff
+        E: intent-filter (line=13)
+          E: action (line=14)
+            A: android:name(0x01010003)="android.intent.action.VIEW"
+          E: action (line=15)
+            A: android:name(0x01010003)="android.intent.action.SEND"
+          E: category (line=16)
+            A: android:name(0x01010003)="android.intent.category.DEFAULT"
+          E: data (line=17)
+            A: android:mimeType(0x01010026)="application/vnd.abyssme.layout+json"
 """
 
 
@@ -58,6 +91,26 @@ class AndroidOutput(unittest.TestCase):
                 android.check_manifest(TREE.replace(before, after))
         with self.assertRaisesRegex(ValueError, 'WP7'):
             android.check_manifest(TREE + TREE[TREE.index('      E: receiver'):])
+
+    def test_boards_require_private_processes_and_only_direct_components_count(self):
+        names = android.check_manifest(TREE)
+        self.assertEqual(names, ['aux/Host$Service', 'espboy/EspboyActivity', 'thumby/ThumbyColorActivity',
+                                 'thumby/ThumbyGameActivity', 'wp7/Wp7Close', 'wp7/Wp7Launch', 'wp7/runtime/Player'])
+        for before, after in [('ThumbyGameActivity', 'Other'), (':thumby_color', ':thumby'),
+                              (':espboy"', ':espboy"\n        A: android:enabled(0x0101000e)=(type 0x12)0x0'),
+                              ('0x0\n        E: meta-data', '0xffffffff\n        E: meta-data')]:
+            with self.subTest(change=before), self.assertRaisesRegex(ValueError, 'board'):
+                android.check_manifest(TREE.replace(before, after))
+
+    def test_layout_import_filter_and_private_sharing(self):
+        for before, after in [('debug.layouts', 'debug.files'), ('grantUriPermissions', 'unused'),
+                              ('Provider"', 'Other"'), ('Receive"', 'Missing"'),
+                              ('0xffffffff\n        E: intent-filter', '0x0\n        E: intent-filter'),
+                              ('action.VIEW', 'action.MAIN'), ('category.DEFAULT', 'category.OTHER'),
+                              ('layout+json', 'layout+xml'),
+                              ('          E: action (line=15)', '        E: intent-filter\n          E: action')]:
+            with self.subTest(change=before), self.assertRaisesRegex(ValueError, 'layout'):
+                android.check_manifest(TREE.replace(before, after))
 
     def test_bad_signature_never_resolves_to_a_report(self):
         with patch.object(subprocess, 'check_call'), \
