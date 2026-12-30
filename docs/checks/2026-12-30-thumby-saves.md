@@ -77,6 +77,13 @@ interface. The [classpath check](2026-12-30-folder-builds.md) exercised the
 changed provider types separately. The game save cases above used the
 earlier revision.
 
+**Addendum, 30 December 2026.** The cached ESPboy flags predate the use of
+`GP32_PORTABLE` in `ExternalLibrary.reserveGp32Saves`. Regenerate the flags
+from the current registry in a separate directory. Compile only the new
+`BuildConfig.java` from that directory alongside the full registry and keep
+`common` ahead of the cache. The [focused rerun](2026-12-30-folder-builds.md#provider-addendum-30-december-2026)
+uses the compilation block below without the baseline or game data.
+
 Use Bash from the checkout root. The local run used Ubuntu OpenJDK 17.0.21.1
 targeting Java 11. The wrapper shares the lock at nice 18, starts bursts
 below 73,500 millidegrees and pauses at 77,000. It caps each invocation at
@@ -100,10 +107,17 @@ j=app/src/main/java/$a
 probe=io.github.eriark.abyssme.thumby.ThumbySaveProbe
 mkdir "$w"/{baseline,after,common,before}
 git show "ccd550e0:$p/ThumbyLibrary.java" > "$w/before/ThumbyLibrary.java"
+```
+
+### Thumby provider compilation
+
+```bash
 python3 -B "$d/gentle.py" python3 -B - "$w" <<'PY'
 import runpy, sys
 from pathlib import Path
-src = Path(sys.argv[1]) / 'src'
+work = Path(sys.argv[1])
+runpy.run_path('tools/espboy-probe/check.py')['stubs'](work / 'flags')
+src = work / 'src'
 stubs = runpy.run_path('tools/board-storage-probe/check.py')['stubs']
 stubs(src)
 base = src / 'ru/playsoftware/j2meloader/handheld/PackagedWebActivity.java'
@@ -112,12 +126,18 @@ base.write_text(body.replace('class PackagedWebActivity {',
                              'class PackagedWebActivity extends android.app.Activity {') + '}\n')
 PY
 python3 -B "$d/gentle.py" javac -proc:none --release 11 -encoding UTF-8 -cp "$dep/classes" -d "$w/common" \
+    "$w/flags/src/$a/BuildConfig.java" \
     "$w/src"/{org/json/*.java,android/webkit/JsPromptResult.java,android/util/{Base64,AtomicFile}.java} \
     "$w/src/$a/handheld/PackagedWebActivity.java" tools/espboy-probe/reimport/MediaMetadataRetriever.java \
     "$j"/catalog/{ThumbyPackage,Rp2040Boot,Rp2040SystemImage,SourceIdentity,ExternalLibrary}.java \
     "$j"/handheld/{ManagedGameLibrary,BoardRuntime}.java "$p"/{ThumbyFirmware,ThumbyGameActivity}.java
-python3 -B "$d/gentle.py" javac --release 11 -proc:none -encoding UTF-8 -cp "$w/common:$dep/classes" -d "$w/baseline" "$w/before/ThumbyLibrary.java"
 python3 -B "$d/gentle.py" javac --release 11 -proc:none -encoding UTF-8 -cp "$w/common:$dep/classes" -d "$w/after" "$p/ThumbyLibrary.java"
+```
+
+### Save comparison with the earlier provider
+
+```bash
+python3 -B "$d/gentle.py" javac --release 11 -proc:none -encoding UTF-8 -cp "$w/common:$dep/classes" -d "$w/baseline" "$w/before/ThumbyLibrary.java"
 python3 -B "$d/gentle.py" javac -proc:none --release 11 -encoding UTF-8 -cp "$w/baseline:$w/common:$dep/classes" -d "$w/common" tools/board-probe/ThumbySaveProbe.java
 ```
 

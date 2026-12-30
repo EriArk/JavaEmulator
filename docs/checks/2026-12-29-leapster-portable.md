@@ -145,7 +145,16 @@ for step in create restore; do
 done
 ```
 
+### Leapster activity compilation
+
 The following optional activity and routing checks use the existing host stand-ins and JUnit 4.13.2. The local copies redirect all temporary paths to this run. They add file reads, menu callbacks and a pen recorder. These stand-ins and cached objects are local dependencies outside the repository. The two independent Java launchers above and below consume the generated directory from the dispatcher in the order shown.
+
+**Addendum, 30 December 2026.** Copy the current declarations through the
+closing brace of `PackageProvider`, then append the V.Smile fixture's `Item`.
+This keeps the real default methods and stops before `reserveGp32Saves`,
+which requires both the application flags and the registry. The
+[focused rerun](2026-12-30-folder-builds.md#provider-addendum-30-december-2026)
+uses only the Java compilation block below.
 
 ```bash
 mkdir -p "$o/stubs"
@@ -158,11 +167,23 @@ sed 's/public void action(String s,int icon,Runnable r){}/public java.util.Map<S
 sed 's/static void pen(int i){}/static int cell; static void pen(int i){cell=i;}/' "$stubs/GameKingCore.java" > "$o/stubs/GameKingCore.java"
 echo 'package ru.playsoftware.j2meloader; public class R {public static class string { public static int platform_files_leapster=3, setup_wrong_system=1; }}' > "$o/stubs/R.java"
 app=app/src/main/java/ru/playsoftware/j2meloader
-run_checked "$JAVA_HOME/bin/javac" --release 11 -encoding UTF-8 -cp "build/continuation-vsmile/classes" -d "$o/classes" \
+{
+    awk '/^import .*\.BuildConfig;$/ { next }
+         { print }
+         /^    public interface PackageProvider / { provider = 1 }
+         provider && /^    }$/ { exit }' "$app/catalog/ExternalLibrary.java"
+    sed -n '/public static abstract class Item extends AppItem/,$p' "$stubs/ExternalLibrary.java"
+} > "$o/stubs/ExternalLibrary.java"
+python3 -B build/continuation-1229/gentle.py "$JAVA_HOME/bin/javac" -proc:none --release 11 -encoding UTF-8 -cp "build/continuation-vsmile/classes" -d "$o/classes" \
     "$o"/stubs/*.java \
     "$host"/{PocketCore,GameKingGameActivity,GameKingLibrary,LeapsterActivity,LeapsterLibrary,CartridgeFirmwareLibrary}.java \
     "$app"/catalog/{LeapsterMedia,SourceIdentity,GameComMedia}.java \
     "$app"/handheld/{ManagedGameLibrary,CartridgeLibrary}.java "$test/ActivitySession.java"
+```
+
+### Activity and routing runs
+
+```bash
 for step in portable both mame; do
     run_checked "$JAVA_HOME/bin/java" -ea -Xcheck:jni -Djava.library.path="$o" -Dcore="$step" \
         -Dlibrary="$o/test library" -cp "$o/classes:build/continuation-vsmile/classes" \

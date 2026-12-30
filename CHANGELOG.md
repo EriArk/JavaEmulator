@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Provider checks with optional GP32 support
+
+Updated the Thumby and Leapster host check instructions to supply the current package provider and feature flags. [Reproduction](docs/checks/2026-12-30-folder-builds.md#provider-addendum-30-december-2026).
+
 ## 2026-12-30 — Soft key spacing after a layout transfer
 
 Fixed LFT and RGT colliding when a square layout was shared and used on a narrower screen. Version 3 retains the gap when the editor recorded one. Other unmarked files still use version 2. [Local checks](docs/checks/2026-12-30-board-touch.md).

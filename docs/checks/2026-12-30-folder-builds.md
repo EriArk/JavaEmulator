@@ -1,5 +1,9 @@
 # Folder imports in isolated host checks, 30 December 2026
 
+For a checkout with `reserveGp32Saves`, use the
+[provider addendum](#provider-addendum-30-december-2026).
+The original results and commands below are from `7fd61568` after #196.
+
 The #196 changes in `e66c535160a6` require
 [`ExternalLibrary.NewPackage` and `PackageProvider.installNew`](../../app/src/main/java/ru/playsoftware/j2meloader/catalog/ExternalLibrary.java)
 when compiling [`ManagedGameLibrary`](../../app/src/main/java/ru/playsoftware/j2meloader/handheld/ManagedGameLibrary.java).
@@ -67,3 +71,76 @@ The local JUnit and Hamcrest identifiers matched the
 Only the affected Java dependencies and test were compiled. No complete probe, native
 code, Gradle, APK, Room migration, Android runtime, device or game was tested.
 No downloads, game files or firmware were used.
+
+## Provider addendum, 30 December 2026
+
+The working tree on `main` at `6fa50a72` included the current
+[`ExternalLibrary`](../../app/src/main/java/ru/playsoftware/j2meloader/catalog/ExternalLibrary.java)
+(Git blob `0b505d816f59`, now committed in `89fb36c9`). Its new `reserveGp32Saves` calls
+`packageProvider(9)` when `BuildConfig.GP32_PORTABLE` is true. This affects
+both classpaths from [the earlier check](#reproduction).
+
+- **ESPboy cache used by Thumby.** The [ESPboy stub generator](../../tools/espboy-probe/check.py)
+  reads flags from the current registry via the [resource probe](../../tools/resource-probe/check.py).
+  The only change from the cached flag source was `GP32_PORTABLE = false`.
+  This matches the [application configuration](../../app/build.gradle) with
+  GP32 absent. Compile that source with the complete `ExternalLibrary.java`.
+- **Leapster with V.Smile stand-ins.** The old extraction dropped both the
+  flag import and the registry method but kept their new caller. End the copy
+  at the closing brace of `PackageProvider`. This preserves `NewPackage`,
+  `installNew` and the save defaults verbatim. Keep the local abstract `Item`.
+
+Both Java compilations passed on Linux, including `ThumbyGameActivity` and
+`ThumbyLibrary` in the first environment and `LeapsterActivity`,
+`LeapsterLibrary` and `ActivitySession` in the second. JUnit 4.13.2 reported
+`OK (4 tests)` in each JVM for the same four `ManagedGameLibraryTest` cases.
+The jar identifiers matched the earlier record. The tests used generated
+bytes in temporary directories. Both original caches stayed intact.
+
+Only the storage tests ran. The activity and provider checks covered compilation.
+No GP32 lock or card operation, UI, JNI, engine, game save scenario, Gradle,
+APK, device or release check ran. No downloads, game files or firmware were used.
+
+### Reproduce the two Java checks
+
+Use Bash in the checkout root with the same local caches and JDK 17 as above.
+Use the shared `gentle.py` limits for each command. The new classes precede
+the caches. Keep the same shell for all three steps.
+
+Prepare fresh output and verify the two local jar identifiers against
+the [recorded values](2026-12-30-folder-platforms.md#reproduction-on-this-workstation).
+
+```bash
+set -eu
+d=build/continuation-1229
+source "$d/environment"
+mkdir -p "$d/probe-provider-delta"
+w=$(mktemp -d "$PWD/$d/probe-provider-delta/run-XXXXXXXX")
+o="$w/leap"
+mkdir -p "$w"/{tmp,common,after,tests} "$o/classes"
+export TMPDIR="$w/tmp"
+export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS%-Djava.io.tmpdir=*}-Djava.io.tmpdir=$TMPDIR -XX:+UseSerialGC"
+dep="$PWD/$d/esp-jtynh1/classes-stage"
+a=ru/playsoftware/j2meloader
+j=app/src/main/java/$a
+p=engines/thumby/host/io/github/eriark/abyssme/thumby
+test=tools/leapster-probe
+host=engines/gameking/host/io/github/eriark/abyssme/gameking
+python3 -B "$d/gentle.py" sha1sum build/pocket-review/jni/{junit-4.13.2.jar,hamcrest-core-1.3.jar}
+```
+
+Run just the [Thumby provider compilation](2026-12-30-thumby-saves.md#thumby-provider-compilation)
+and [Leapster activity compilation](2026-12-29-leapster-portable.md#leapster-activity-compilation)
+blocks, in that order. Skip the earlier setup, baseline, native and game commands.
+
+Compile the storage tests once and run them in separate JVMs.
+
+```bash
+jars=build/pocket-review/jni/junit-4.13.2.jar:build/pocket-review/jni/hamcrest-core-1.3.jar
+python3 -B "$d/gentle.py" javac -proc:none --release 11 -encoding UTF-8 \
+    -cp "$w/common:$dep/classes:$jars" -d "$w/tests" \
+    app/src/test/java/ru/playsoftware/j2meloader/handheld/ManagedGameLibraryTest.java
+tests=(org.junit.runner.JUnitCore ru.playsoftware.j2meloader.handheld.ManagedGameLibraryTest)
+python3 -B "$d/gentle.py" java -ea -cp "$w/tests:$w/after:$w/common:$dep/classes:$jars" "${tests[@]}"
+python3 -B "$d/gentle.py" java -ea -cp "$w/tests:$o/classes:build/continuation-vsmile/classes:$jars" "${tests[@]}"
+```
