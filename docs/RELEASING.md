@@ -29,7 +29,8 @@ source sets; stale compiler outputs must not survive into a release.
    Record exactly which checks ran and which device/frontend cases remain
    untested; do not turn an earlier report into a fresh verification claim.
 3. Build the unified `fdroid` release variant. Starting with RC 12, use
-   `io.github.eriark.abyssme.app` and the replacement release signer.
+   `io.github.eriark.abyssme.app` and the
+   [replacement release signer](checks/2026-12-30-rc12-signed.md#build-and-signature).
    Reserve `io.github.eriark.abyssme` for the original signing identity
    through RC 11. The legacy `phone` flavor remains a migration/test target.
    Never publish a package signed with a contributor or debug key.

@@ -16,21 +16,16 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
-## RC 12 side-by-side installation, source only (2026-12-30)
+## Signed ARM64 RC 12 candidate, private (2026-12-30)
 
-The original signing identity is unavailable. The unified `fdroidRelease` now targets `io.github.eriark.abyssme.app` with a distinct RC launcher label. Keep the original installation. Follow the [manual transfer steps](LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12) for games, profiles and separate phone backups. Debug, Phone and rehearsal IDs are unchanged. Checked the RC 11 manifest's ten provider authorities, package placeholders in the tracked app and engine manifests and the existing updater package checks. The earlier unsigned package below is retired. Its results do not establish assembly, signing or migration for the new ID.
+The [signed candidate](checks/2026-12-30-rc12-signed.md) from `690fdedb` (355) passed 532 JVM tests and package verification. All 59 ARM64 platform entries remain. The replacement certificate and `io.github.eriark.abyssme.app` require [manual transfer](LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12) from RC 11. The [five source and input archives](releases/v1.0.0-rc.12/SHA256SUMS) are staged. No device install, populated transfer or publication yet. The earlier same-ID build is retired.
 
-## RC 12 unsigned ARM64 package, private (2026-12-30)
-
-The [private RC 12 package](checks/2026-12-30-rc12-unsigned.md) from `93ff6bff` passed 532 JVM tests, production checks and staged runtime inspection. It retains the RC 11 package ID, manifest permissions and 59 ARM64 platform entries. Both missing board modules are present. The five source archives remain private. Release signing, a populated RC 11 upgrade and physical-device checks are pending. The [draft notes](releases/v1.0.0-rc.12.md) describe this candidate only.
-
-## ARM64 RC 12 reached the server build (2026-12-30)
-
-The [corrected checkout](checks/2026-12-30-rc12-builder.md) at `3eb4c37c` restored the Tiger LCD Museum attribution while keeping the player vector. All 102 offline Museum files matched RC 11. The generated release configuration kept all 59 ARM64 shelf identities. The builder accepted the approved SSH connection, the public stage and three negative guards. No approved release or upgrade test at this point.
-
-## RC 12 source candidate, local only (2026-12-30)
-
-The [candidate record](checks/2026-12-30-rc12.md) pins `bfd2519e` (355). Static checks matched all 59 RC 11 ARM64 shelf IDs and names. The [draft notes](releases/v1.0.0-rc.12.md) cover touch defaults, game folders and board diagnostics. The builder rejected non-interactive SSH and no password was available through a protected client. No RC 12 APK, signed upgrade or publication. The [RC 11 release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.11) was still available on 30 December.
+The [draft notes](releases/v1.0.0-rc.12.md) cover touch defaults, game
+folders and board diagnostics. The earlier [source snapshot](checks/2026-12-30-rc12.md),
+[builder and Museum fix](checks/2026-12-30-rc12-builder.md) and
+[old-ID unsigned package](checks/2026-12-30-rc12-unsigned.md) are historical
+checkpoints. [RC 11](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.11)
+was the first public release listed on 30 December.
 
 ## ExEn restored a Crazy Cobra turn on Android (#60, #161) (2026-12-30)
 

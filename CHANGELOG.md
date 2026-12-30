@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Signed ARM64 RC 12 candidate, private
+
+**Private candidate.** Signed ARM64 RC 12 with the replacement identity and verified the [APK and corresponding sources](docs/checks/2026-12-30-rc12-signed.md). Retained the 59 platform entries, all prior notice paths and both board modules. Keep RC 11 installed for [manual transfer](docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12). Device verification remains pending.
+
 ## 2026-12-30 — RC 12 side-by-side installation, source only
 
 **Unreleased.** Prepared a separate Android package for RC 12 so RC 11 can remain installed. Documented [backup and restore](docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12), including separate phone backups. No automatic migration or in-place upgrade from RC 11 is available.
