@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GP32 music editor replay (2026-12-30)
+
+Private Linux evidence for #87 and #161. In [yAnl](checks/2026-12-30-gp32-play.md), copying a note, changing its pitch, pausing and returning to Gtris matched 49 frames, 49 PCM blocks and the final state across replay. No engine change, Android, speaker or device acceptance.
+
 ## GameKing timer reloads (2026-12-30)
 
 Local #94 and #161 follow-up. Rewriting timer 1 no longer suppresses a running GameKing DAC interrupt on GM-218 or GM-220. [Host checks](checks/2026-12-30-gameking-mix.md) matched 24,000 stereo pairs, the previous 32,000 pairs and four restored slots. Aerial Mini and AntiAir Mini still need the missing sound service. No real firmware, Android or hardware check.

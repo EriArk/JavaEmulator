@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GP32 music editor replay
+
+**Local checks.** Added a [GP32 yAnl editing and playback replay](docs/checks/2026-12-30-gp32-play.md) with a pitch control. Nine PCM blocks changed when pitch changed. The input is separate from the repository.
+
 ## 2026-12-30 — GameKing timer reloads
 
 **Local only.** GameKing timer 1 keeps the running interval when software updates its next count. [Diagnostics and save checks](docs/checks/2026-12-30-gameking-mix.md) passed. The homebrew audio command trace does not establish playable sound.
