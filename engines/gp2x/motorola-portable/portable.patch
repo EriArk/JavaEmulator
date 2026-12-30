@@ -7,7 +7,7 @@
  #include <cmath>
  #include <cstdlib>
  #include <zlib.h>
-@@ -53,6 +54,8 @@
+@@ -69,6 +70,8 @@
  }
 
  U Guest::library(Name name, const U *a) {
@@ -16,19 +16,16 @@
      if (name == "__libc_start_main") {
          U *r = arm_registers();
          r[1] = a[2]; r[2] = a[2] + (a[1]+1)*4; r[14] = BiosExit;
-@@ -61,6 +64,20 @@
+@@ -77,6 +80,17 @@
      }
      if (name == "exit" || name == "_exit" || name == "execl") { stopped = true; arm_suspend(); return 0; }
      if (name == "abort") { fail("ARM program aborted"); return 0; }
 +    if (name=="vsnprintf") {
 +        U args[16]{};
 +        if (valid(a[3],sizeof(args))) std::memcpy(args,at(a[3]),sizeof(args));
-+        return print(*this,a[0],a[1],stringAt(a[2]),args,16);
-+    }
-+    if (name=="fprintf" && a[0]>2) {
-+        U n=print(*this,TextBuffer,8192,stringAt(a[1]),a+2,10);
-+        if (n>=8192 || transfer(a[0],TextBuffer,n,true)!=n) return ~0u;
-+        return n;
++        std::string text;
++        formatText(*this,text,a[2],args,16);
++        return copyString(a[0],text,a[1]);
 +    }
 +    if (name=="fputc") {
 +        write(TextBuffer,a[0],1);
