@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — ExEn row and column effects
+
+**Local only.** The portable ExEn interpreter can execute horizontal and vertical image shifts on 8-bit targets. [Generated effects and the Crazy Cobra regression](docs/checks/2026-12-30-exen-followup.md) ran on Linux. The game checked scrolling only. No device or release check.
+
 ## 2026-12-30 — Distinguish the new touch draft from a saved profile
 
 **Local source** — Clarified the new touch profile flow and removed a second confirmation for an unlinked draft. [Android checks](docs/checks/2026-12-30-touch-android.md#create-a-new-touch-profile-from-scratch) moved a button, selected the default, reopened it on another screen and exercised both board mappings. The checks used isolated Android UI and generated settings.

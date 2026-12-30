@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## ExEn row and column effects (2026-12-30)
+
+Local source for #60 and #161 now implements two ExEn V2 image shifts on 8-bit targets. [Linux comparison](checks/2026-12-30-exen-followup.md) matched all 23,232 pixels per generated frame on record and replay, five unchanged diagnostic files and the last instruction row in Crazy Cobra. Separate source clipping, use of these effects in a game, Android and hardware remain unverified. No distribution change.
+
 ## Distinguish the new touch draft from a saved profile (2026-12-30)
 
 Creating a touch profile now starts with **Edit**. **Save profile** is visible above the controls. The first save goes straight to the default choice. Existing profile edits retain their confirmation. [Three Waydroid sessions](checks/2026-12-30-touch-android.md#create-a-new-touch-profile-from-scratch) verified direct save, exit, discard and persistence. A narrower portrait screen exposed a separate shoulder button overlap.

@@ -3,6 +3,7 @@
 #include "session.h"
 #include "synthetic.h"
 
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 
@@ -174,6 +175,53 @@ void writeFile(const Path &file, Bytes bytes) {
     require(bool(out), "Cannot write diagnostic file");
 }
 
+// Exercise the V2 method bindings and the actual Gamelet.update path after
+// comparing the original diagnostic's checkpoint and replay.
+void checkShifts(Session &s, bool horizontalFirst) {
+    auto &vm = s.vm;
+    const Word w = vm.state.width, h = vm.state.height;
+    const Word screen = vm.slot(vm.state.gamelet, 14, 1);
+    const Word g = vm.allocate(1), image = vm.allocate(2);
+    vm.slot(g, 1, 0) = screen;
+    vm.native(11, std::array{g, 0u, 0u, w, h});
+    vm.native(24, std::array{image, w, h, 8u});
+    auto &source = vm.object(image).image.pixels;
+    auto red = [](int x, int y) { return ((x / 16) ^ (y / 16)) & 1; };
+    auto wave = [](int i) { return 8 - std::abs(i % 32 - 16); };
+    for (Word y = 0; y < h; ++y)
+        for (Word x = 0; x < w; ++x)
+            source[y * w + x] = red(x, y) ? 0xe0 : 0x03;
+    const auto &update = vm.program.method(14, memberHash("update", "()V"));
+    Words frame(w * h);
+    // Reverse the order on replay so each method also runs on a fresh screen.
+    for (bool horizontal : {horizontalFirst, !horizontalFirst}) {
+        vm.native(0, std::array{g, 0u, 0u, w, h});
+        const Word count = horizontal ? h : w, offsets = vm.array(0x90, count);
+        for (Word i = 0; i < count; ++i) vm.arrayObject(offsets).slots[i] = Word(wave(i));
+        const auto name = horizontal ? "doShiftHorizontal" : "doShiftVertical";
+        const auto hash = memberHash(name, "(Lexen/Graphics;Lexen/Image;II[B)V");
+        vm.invoke(vm.program.method(18, hash), std::array{g, image, 0u, 0u, offsets});
+        require(!s.frame(frame), "FX submitted a frame before update");
+        vm.invoke(update, std::array{vm.state.gamelet});
+        require(s.frame(frame) && !s.frame(frame), "Missing or repeated FX frame");
+        if (std::getenv("EXEN_CAPTURE")) {
+            Buffer rgb;
+            for (Word pixel : frame)
+                for (int shift : {16, 8, 0}) rgb.push_back(Byte(pixel >> shift));
+            writeFile(s.directory / (std::string(name) + ".rgb"), rgb);
+        }
+        for (int y = 0; y < int(h); ++y) {
+            for (int x = 0; x < int(w); ++x) {
+                const int sx = horizontal ? x - wave(y) : x;
+                const int sy = horizontal ? y : y - wave(x);
+                const bool outside = sx < 0 || sy < 0 || sx >= int(w) || sy >= int(h);
+                const Word argb = outside ? 0xffffffff : red(sx, sy) ? 0xffff0000 : 0xff0000ff;
+                require(frame[y * w + x] == argb, "Unexpected FX pixel");
+            }
+        }
+    }
+}
+
 void run(const Path &root, const Path &system, bool record) {
     const auto file = root / "diagnostic.exn";
     const auto generated = diagnostic();
@@ -226,6 +274,7 @@ void run(const Path &root, const Path &system, bool record) {
     auto state = vm.save();
     if (record) writeFile(root / "after.exnstate", state);
     require(readGame(root / "after.exnstate") == state, "Restored VM differs");
+    checkShifts(s, record);
     std::cout << "Tariff length " << field(2) << ", bits " << field(7) << ", PCM peak "
               << *std::max_element(pcm.begin(), pcm.end()) << ", state " << std::hex
               << u32(state, state.size() - 4) << '\n';

@@ -175,6 +175,29 @@ void blit(const Canvas &out, const Image &source, Args a) {
     }
 }
 
+// V2 FX shifts one source row or column per signed byte. Index the offsets
+// before clipping so a partially visible effect keeps the same phase.
+void shift(const Canvas &out, const Image &source, Coord x, Coord y, Args offsets, bool horizontal) {
+    if (out.image.depth != 8) return;
+    // Vertical FX advances the source by an extra -x when starting off the
+    // left edge. Bound the read even if the entire image is off screen.
+    const Coord skip = !horizontal && x < 0 ? -x : 0;
+    const Coord count = std::min<Coord>(offsets.size(), horizontal ? source.height : source.width - skip);
+    if (count <= 0) return;
+    const Buffer snapshot = &out.image == &source ? source.pixels : Buffer{};
+    const Buffer &pixels = snapshot.empty() ? source.pixels : snapshot;
+    for (Coord i = 0; i < count; ++i) {
+        const Coord delta = std::int8_t(offsets[i]);
+        const Coord dx = x + (horizontal ? delta : i), dy = y + (horizontal ? i : delta);
+        const Coord sx = horizontal ? 0 : i + skip, sy = horizontal ? i : 0;
+        const Box box = out.clip.crop(dx, dy, horizontal ? source.width : 1, horizontal ? 1 : source.height);
+        for (Coord py = box.top; py < box.bottom; ++py) {
+            for (Coord px = box.left; px < box.right; ++px)
+                composite(out.at(px, py), source, pixels[(sy + py - dy) * source.width + sx + px - dx]);
+        }
+    }
+}
+
 struct Point { Coord x, y; };
 
 void line(const Canvas &out, Point a, Point b) {
@@ -425,6 +448,9 @@ Result draw(VM &vm, Word index, Args a) {
     case 1:
         blit(out, bitmap(vm, a[1]), a);
         break;
+    case 105: case 106:
+        shift(out, bitmap(vm, a[1]), coord(a[2]), coord(a[3]), elements(vm, a[4], 0x90), index == 105);
+        break;
     case 2:
         line(out, {x, y}, {coord(a[3]), coord(a[4])});
         break;
@@ -555,6 +581,10 @@ void init(VM &vm, Args a) {
 
 Result VM::graphics(Word index, Args a) {
     if (index == 101 || index == 102 || index == 109) return display(*this, index, a);
+    if (index == 105 || index == 106) {
+        require(a.size() == 5, "Invalid ExEn shift arguments");
+        return draw(*this, index, a);
+    }
     if (index == 66) {
         drawCommand(*this, a);
         return {};

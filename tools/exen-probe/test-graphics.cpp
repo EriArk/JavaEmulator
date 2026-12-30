@@ -189,4 +189,57 @@ int main() {
     assert(rejects(24, {sprite, none, 2, 8}));
     assert(rejects(1, {g, sprite}));
     assert(rejects(30, {}));
+
+    // FX reads signed offsets in source order even when the destination
+    // clip hides the first row or column. Byte 0xff must move by -1.
+    call(24, {sprite, 4, 3, 8});
+    src.pixels = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
+    const Word offsets = vm.array(0x90, 4);
+    auto &delta = vm.arrayObject(offsets).slots;
+    delta = {1, 255, 2, 0};
+    call(24, {screen, 6, 4, 8});
+    call(11, {g, 1, 1, 4, 2});
+    const Words clip = vm.object(g).slots;
+    call(105, {g, sprite, 1, 0, offsets});
+    assert(pixels == Buffer({255,255,255,255,255,255,
+                             255,  6,  7,  8,255,255,
+                             255,255,255,  9, 10,255,
+                             255,255,255,255,255,255}));
+    call(0, {g, 0, 0, 6, 4});
+    call(106, {g, sprite, 0, 0, offsets});
+    assert(pixels == Buffer({255,255,255,255,255,255,
+                             255, 10,255,  8,255,255,
+                             255,255,  3, 12,255,255,
+                             255,255,255,255,255,255}));
+    assert(vm.object(g).slots == clip);
+
+    // In-place shifts must sample the original rows and columns.
+    call(24, {screen, 4, 3, 8});
+    call(11, {g, 0, 0, 4, 3});
+    auto &dst = vm.object(screen).image.pixels;
+    delta.assign(4, 0);
+    dst = src.pixels;
+    call(105, {g, screen, 0, 1, offsets});
+    assert(pixels == Buffer({1, 2, 3, 4, 1, 2, 3, 4, 5, 6, 7, 8}));
+    dst = src.pixels;
+    call(106, {g, screen, 1, 0, offsets});
+    assert(pixels == Buffer({1, 1, 2, 3, 5, 5, 6, 7, 9, 9, 10, 11}));
+
+    // At x = -1 the V2 vertical effect starts reading from source column 2.
+    dst.assign(12, 0);
+    call(19, {sprite, 7});
+    call(106, {g, sprite, Word(-1), 0, offsets});
+    assert(pixels == Buffer({3, 4, 0, 0, 0, 8, 0, 0, 11, 12, 0, 0}));
+    dst.assign(12, 0);
+    delta = {Word(-1)};
+    call(105, {g, sprite, 0, 0, offsets});
+    delta.clear();
+    call(106, {g, sprite, 0, 0, offsets});
+    delta.assign(4, 127);
+    call(106, {g, sprite, 0x80000000, 0, offsets});
+    call(105, {g, sprite, 0x7fffffff, 0, offsets});
+    assert(pixels == Buffer({2, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0}));
+    assert(rejects(105, {g, sprite, 0, 0}));
+    assert(rejects(106, {g, sprite, 0, 0, table}));
+    assert(rejects(105, {g, sprite, 0, 0, 0}));
 }

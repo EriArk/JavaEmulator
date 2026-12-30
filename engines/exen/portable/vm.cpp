@@ -220,7 +220,8 @@ Result VM::native(Word index, Args args) {
         for (Word v : args) std::fprintf(stderr, " %08x", v);
         std::fputc('\n', stderr);
     }
-    if (index <= 29 || index == 66 || index == 101 || index == 102 || index == 109)
+    if (index <= 29 || index == 66 || index == 101 || index == 102 ||
+        index == 105 || index == 106 || index == 109)
         return graphics(index, args);
     if (index == 65) return 1; // Both soft keys are available on this profile.
     if (index <= 45) return resource(index, args);
