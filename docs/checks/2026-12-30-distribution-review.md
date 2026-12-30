@@ -20,6 +20,46 @@ respective commits. A final archive check at `50b58d53` confirmed
 32/32 images, 172/172 sampled inputs and zero payload name matches
 among 923 tracked paths.
 
+## Clean sample follow-up
+
+The [export check](../../tools/portable-distribution/review.py) now accepts
+`--sample <new-directory>` for isolated follow-up checks. It selects
+tracked files from the named tree, checks contents and archive paths,
+and refuses to overlay an existing destination. It does not run scripts
+from that tree. Only use trusted code for the following manual tests.
+
+The initial host run from a fresh selection passed 29 of the 30 portable
+core tests. The historical GameKing art credit, used to compare the
+old and new text, was missing. The corrected selection includes both
+credit texts without including the former artwork.
+
+A temporary Git index based on `286e199f` with the joint preview changes
+gave tree `dd67b2b103d4f2756d7cdbdc8fce16df64620ff7`. The selected
+source, licence and recipe sample exported 582/582 files and 32/32
+images. All 991 tracked names in scope passed the path screen.
+The extracted directory had neither a Git directory nor local build
+outputs. Four archive tests and the previously failing check passed
+using only the fresh sample on Linux.
+
+```sh
+python3 -B tools/portable-distribution/review.py HEAD --sample "$fresh"
+cd "$fresh"
+python3 -E -s -B tools/portable-distribution/test_review.py
+python3 -E -s -B tools/test_portable_cores.py -k release_and_private_art_credits
+```
+
+A second targeted sample based on `58907881` included the four new
+[Android checker](../../tools/remote-build/joint_apk.py) and
+[Linux transport](../../tools/remote-build/joint_linux.py) files and
+their tests. Git tree `a61cb9d642eac4f60c4da115cb3e9c9a8a486188`
+exported 586/586 sampled files and 32/32 images. All 995 names in scope
+passed the screen. The isolated Python imports of both clients and both
+receipt tests passed with no local Git or build directory.
+
+These counts refer to those exact trees. This is a static sample and an
+isolated Python check. No APK, full dependency closure, automatic rights
+clearance, emulator, game or device result is implied.
+
 ## Original findings
 
 After GEOS integration, the checkout contains all 31 selected shelf

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Export a clean sample of the integration sources
+
+Added an isolated sample export for portable build checks and confirmed the Android checker and Linux transfer client load from it. [Selections and limitations](docs/checks/2026-12-30-distribution-review.md).
+
 ## 2026-12-30 — Windows Phone controls after launch and resume
 
 Fixed a first-use controller crash and stale WP7 mappings after profile changes. [Seven JVM cases](docs/checks/2026-12-30-wp7-controls.md) passed with generated input.

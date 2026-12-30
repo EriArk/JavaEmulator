@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Export a clean sample of the integration sources (2026-12-30)
+
+The local #161 review can now extract selected tracked files into an empty directory. The [expanded sample](checks/2026-12-30-distribution-review.md#clean-sample-follow-up) matched 586 files and 32 images. The older GameKing attribution is included for the art comparison. No complete source or redistribution approval.
+
 ## Windows Phone controls after launch and resume (2026-12-30)
 
 Local #77, #190 and #194 work. A controller A press on WP7 could crash when no custom mappings existed. The host now resolves partial mappings, updates them after a save and resume and releases held contacts. Four failures reproduced before the change. [Seven host cases](checks/2026-12-30-wp7-controls.md) passed afterward. The Android window and physical input remain untested.

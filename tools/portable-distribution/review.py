@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import subprocess
 import tarfile
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = 'design-concepts/platform-stickers'
@@ -33,15 +34,30 @@ for number, engine in [(69, 'picosystem'), (78, 'zaurus'), (79, 'didj')]:
 INPUTS = {
     '': 'LICENSE app/src/main/assets/licenses/GPL-3.0.txt settings.gradle app/build.gradle',
     'app/src/main/assets/boards/common/': 'board.html screen.js worker.js',
-    'tools/': 'portable_cores.py portable_matrix.py portable_dex.py platform_catalogue.py test_portable_cores.py',
+    'app/src/main/java/ru/playsoftware/j2meloader/':
+        'applist/LibraryNavigation.java applist/LibraryQuery.java catalog/EzplusPackages.java catalog/JskyPackages.java '
+        'catalog/BoardFirmware.java handheld/BoardRuntime.java handheld/BoardWebActivity.java',
+    'tools/': 'portable_cores.py portable_matrix.py portable_dex.py platform_catalogue.py test_portable_cores.py '
+              'test_portable_matrix.py',
     'tools/remote-build/': 'build-portable.sh container-build.sh portable_kit.py restore_platform.py '
-                           'Dockerfile Dockerfile.portable portable-rust.sha256 run.sh',
+                           'prepare_platform.py verify_platform.py platform-archives.sha256 test_portable_kit.py '
+                           'test_prepare_platform.py test_restore_platform.py test_verify_platform.py joint.py test_joint.py joint-public.sha256 test_joint_driver.py '
+                           'joint_apk.py test_joint_apk.py joint_linux.py test_joint_linux.py '
+                           'Dockerfile Dockerfile.portable portable-rust.sha256 run.sh Invoke-RemoteBuild.ps1',
+    'tools/portable-distribution/': 'review.py test_review.py ndk.py test_ndk.py preview.groovy blackberry.groovy',
     'tools/wince-probe/fonts/': 'verify.py sfnt.py checks.py rebuild.py',
     'tools/linux-guest-probe/': 'build.sh prepare.py check.py',
     'docs/catalogue/': 'published.json tester.properties shelves.tsv',
-    'engines/': 'handheld/portable.gradle handheld/native/frontend.h handheld/native/checkpoint.h symbian/source-lock.json '
-                'tinyarcade/native/tiny-board.h didj/native/host.cpp zaurus/runner.cpp zaurus/session-save.h '
-                'arm/sky/prepare.py boards/runtime.py boards/pico.sources boards/kit.py boards/support.py '
+    'design-concepts/': 'game-genre-taxonomy.json',
+    'engines/': 'handheld/portable.gradle handheld/preview.gradle handheld/native/frontend.h handheld/native/checkpoint.h '
+                'handheld/native/lz4-checkpoint.h symbian/source-lock.json '
+                'webgames/assets/webgames/session.js boards/esp.sources boards/support/firmware.sources '
+                'boards/support/color.sources thumby/rp2040.sources '
+                'tinyarcade/native/tiny-board.h didj/native/host.cpp didj/native/android.patch '
+                'zaurus/runner.cpp zaurus/disk.h zaurus/session-save.h '
+                'arm/sky/arm.c arm/sky/arm.h mre/native/pack-font.py '
+                'picosystem/native/flash.h picosystem/native/uf2.h exen/portable/jni/bridge.cpp '
+                'arm/sky/prepare.py boards/runtime.py boards/pico.sources boards/kit.py boards/support.py boards/test_kit.py boards/verify.gradle '
                 'thumby/prepare.py picopad/runtime-files.sha256 picosystem/native/frontend.c gamebuinometa/native/frontend.c '
                 'gp2x/mobile/stb.sha256 gp2x/mobile/exports.map gp2x/portable/prepare.py gp2x/motorola-portable/prepare.py '
                 'mre/portable/prepare.py winphone/bridge/src/portable/AndroidManifest.xml '
@@ -51,16 +67,24 @@ INPUTS = {
                 'bada/osp/sources.py bada/osp/prepare.py bada/osp/CMakeLists.txt exen/portable/notice.txt '
                 'exen/portable/build-android.sh gp2x/motorola-portable/portable.patch '
                 'winphone/bridge/src/portable/assets/licenses/wp7-portable.txt',
+    'engines/winphone/bridge/src/portable/java/': 'PlayerSession.java Player.java EngineLoader.java',
     'engines/winphone/portable/': 'Assembly.java Bytes.java FinallyClause.java Interpreter.java LegacyRandom.java '
                                    'Screen.java Settings.java SpriteFont.java Touches.java Xap.java Xna.java',
     'engines/gameking/portable/': 'prepare.py inputs.sha256 MICROVISION.txt BRICK.txt SEGMENTS.txt '
                                   'SHARP.txt GAMECOM.txt leapster/NOTICE.txt vsmile/NOTICE.txt',
-    'engines/gameking/bridge/src/': 'portable/assets/licenses/gameking-art.txt main/assets/microvision/catalog.xml '
+    'engines/gameking/bridge/src/': 'portable/assets/licenses/gameking-art.txt main/assets/licenses/gameking-art.txt '
+                                    'main/assets/microvision/catalog.xml '
                                     'main/assets/vsmile-cart-crcs.txt main/assets/leapster-cart-crcs.txt',
     'engines/samd21/': 'bridge.gradle build.sh gamebuinometa.txt tinyarcade.txt',
     'engines/wince-portable/': 'bridge.gradle build.py prepare.py workspace.py wince_sources.py notices.py '
+                               'sky.c sky.h sky.rs '
                                'notices.sha256 inputs.sha256 sources.sha256 pc.lock giz.lock pc.registry giz.registry',
     'engines/rp2040-boot/': 'stage.py build.sh README.md guest.S math.S',
+    'engines/espboy/assets/': 'espboy/index.html espboy/display.js espboy/player.js licenses/espboy-art.txt',
+    'engines/thumby/color/assets/': 'color/index.html color/guest-fs.js color/screen.js color/worker.js '
+                                    'licenses/thumby-color-art.txt',
+    'engines/thumby/bridge/src/main/assets/': 'thumby/index.html thumby/runtime.js licenses/thumby-art.txt '
+                                             'licenses/thumby-runtime.txt licenses/thumby-re15.txt',
 }
 NEW = {
     61: 'pmb887x/portable/sources.py pmb887x/portable/assets.sha256 pmb887x/portable/Dockerfile '
@@ -72,6 +96,8 @@ NEW = {
 GRANTS = {
     'app/src/main/assets/boards/common/thumby-zero-timeout.txt': '14d9842e9467ce5948c4180091d0df2cc09e859fde9a7d3da7d4e993e18fcc40',
     'engines/patch-licenses/pico-emulator.txt': '84a438709d54092b97528e5ec7062a7d8a2cfca84e5a165a6821df8301c0a7a3',
+    'engines/gameking/bridge/src/main/assets/licenses/gameking-art.txt':
+        '6d8aea3f7f9f7edd7fc228aa4314400a21611d59d1c2b06e145b2b35e6570c81',
     'engines/patch-licenses/didjemu.txt': '43e86cda77fdfbae61e09ea0076a55205aee1e5d2589d5b3ed0d4277b065857d',
     'engines/patch-licenses/PocketHLE.txt': '1a851dbea95a8881bd9ca9792827d54f0c66aeb59fe0e1959e15e9c4872ce988',
 }
@@ -86,7 +112,65 @@ PAYLOAD = re.compile(
 
 def git(*args):
     return subprocess.check_output(['git', '--no-optional-locks', *args], cwd=ROOT,
-                                   env={**os.environ, 'GIT_ALLOW_PROTOCOL': ''})
+                                   env={**os.environ, 'GIT_ALLOW_PROTOCOL': '', 'GIT_LITERAL_PATHSPECS': '1'})
+
+
+def recipe_source(name):
+    """Only project source files in selected build areas. No private engines or cached binaries."""
+    if PAYLOAD.search(name):
+        return False
+    if name.startswith('engines/'):
+        parts = name.split('/')
+        if len(parts) < 3:
+            return False
+        engine, folder = parts[1:3]
+        if folder == 'host':
+            return engine in BRIDGES and name.endswith('.java')
+        if folder == 'bridge':
+            return (engine in BRIDGES and parts[3:5] in (['src', 'main'], ['src', 'portable'], ['src', 'nokia'])
+                    and name.endswith(('/AndroidManifest.xml', '.java')))
+        if not ((engine in BRIDGES and folder == 'portable') or
+                (engine, folder) in {('bada', 'osp'), ('gp2x', 'mobile'), ('gp2x', 'motorola-portable')} or
+                engine in {'wince-portable', 'boards', 'samd21', 'handheld', 'rp2040-boot'}):
+            return False
+        return name.endswith(('.java', '.c', '.cpp', '.h', '.hpp', '.S', '.inc', '.def', '.txt', '.py', '.rs',
+                              '.map', '.patch', '.sha256', '.sources', '.sh', '.gradle'))
+    return name.startswith(('tools/nokiageos-probe/', 'tools/linux-guest-probe/', 'tools/pmb887x-probe/')) and (
+        name.endswith(('.py', '.sh', '.cpp', '.c', '.h')))
+
+
+def read_sample(data, requested):
+    """Read only regular Git archive members. Never extract links or honor tar metadata."""
+    contents = {}
+    folded = set()
+    with tarfile.open(fileobj=BytesIO(data), mode='r:') as tar:
+        for entry in tar:
+            if entry.isdir():
+                continue
+            name = entry.name
+            if (not entry.isfile() or not entry.size or name not in requested or
+                    any(s in ('', '.', '..') for s in name.split('/')) or ':' in name or '\\' in name or
+                    name.casefold() in folded):
+                raise ValueError(f'Unexpected archive entry {name}')
+            folded.add(name.casefold())
+            contents[name] = tar.extractfile(entry).read()
+    for name, pin in GRANTS.items():
+        if name in contents and sha256(contents[name]).hexdigest() != pin:
+            raise ValueError(f'Wrong license notice {name}')
+    return contents
+
+
+def save_sample(target, contents):
+    if target.exists() or target.is_symlink():
+        raise ValueError(f'Choose a new checkout directory: {target}')
+    with TemporaryDirectory(dir=target.parent) as scratch:
+        tree = Path(scratch) / 'sample'
+        for name, data in contents.items():
+            path = tree / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open('xb') as stream:
+                stream.write(data)
+        tree.rename(target)
 
 
 def inputs(ids):
@@ -95,6 +179,8 @@ def inputs(ids):
     paths.add(f'{ART}/README.md')
     paths.add('engines/patch-licenses/README.md')
     paths.update(GRANTS)
+    paths.update(f'engines/handheld/ndk-r28c/assets/licenses/ndk-r28c-{lib}.txt'
+                 for lib in ('compiler-rt', 'libcxx', 'libcxxabi', 'libunwind'))
     for folder in ('gp32/portable', 'gameking/portable', 'mre/portable', 'zodiac/portable', 'gp2x/portable',
                    'gp2x/mobile', 'gp2x/motorola-portable', 'bada/osp', 'picosystem/portable'):
         paths.update(f'engines/{folder}/{file}' for file in ('build.sh', 'NOTICE.txt'))
@@ -102,7 +188,7 @@ def inputs(ids):
         paths.add(f'engines/{directory}/portable/NOTICE.txt')
     for name in ('gp32/GP32-device-art', 'mre/mre-art', 'mre/mre-unifont', 'pocketpc/pocketpc-art',
                  'gizmondo/gizmondo-art', 'gp2x/GP2X-device-art', 'gp2x/Wiz-device-art',
-                 'gp2x/Caanoo-device-art', 'gp2x/MotoEZX'):
+                 'gp2x/Caanoo-device-art', 'gp2x/MotoEZX', 'gp2x/MotoMAGX', 'gp2x/Linux-handsets'):
         folder, file = name.split('/')
         paths.add(f'engines/{folder}/bridge/src/main/assets/licenses/{file}.txt')
     for number, engine in [(61, 'pmb887x'), (62, 'nokiageos')]:
@@ -120,6 +206,8 @@ def inputs(ids):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('revision', nargs='?', default='HEAD')
+    cli.add_argument('--sample', type=Path, help='Save inputs for offline checks in a fresh directory. '
+                    'No upstream kits, APK or complete distribution. Does not run code from the revision.')
     args = cli.parse_args()
     rev = git('rev-parse', '--verify', '--end-of-options', args.revision + '^{}').decode().strip()
     if git('cat-file', '-t', rev).strip() not in (b'commit', b'tree'):
@@ -136,14 +224,11 @@ def main():
     roots += [f'tools/{p}-probe' for p in 'linux-guest bada exen gameking gp2x gp32 leapster moto-linux mre nokia-linux '
               'nokiageos picosystem pmb887x samd21 wince wp7 zodiac'.split()]
     tracked = set(git('ls-tree', '-rz', '--name-only', rev, '--', *roots, *sorted(files)).decode().split('\0')[:-1])
+    files.update(name for name in tracked if recipe_source(name))
     requested = files | set(IMAGES.values())
-    # Only small, named repository files enter this in-memory archive.
     data = git('archive', '--format=tar', rev, '--', *sorted(requested & tracked))
-    with tarfile.open(fileobj=BytesIO(data), mode='r:') as tar:
-        sent = {m.name for m in tar if m.isfile() and m.size}
-        for name, pin in GRANTS.items():
-            if name in sent and sha256(tar.extractfile(name).read()).hexdigest() != pin:
-                raise ValueError(f'Wrong license notice {name}')
+    contents = read_sample(data, requested)
+    sent = set(contents)
     print(len(files & sent), '/', len(files), 'sampled build, notice and catalogue files exported')
     print(sum(IMAGES.get(i) in sent for i in ids), '/', len(ids), 'selected shelf images exported')
     print(len(tracked), 'tracked paths screened by name')
@@ -163,6 +248,8 @@ def main():
         print(number, 'selected' if number in ids else 'outside matrix', status, path or '')
         if number in ids or number not in NEW:
             failures.add(number)
+    if args.sample and not failures:
+        save_sample(args.sample, contents)
     print('Static sample only. No dependency, licensing or APK acceptance.')
     return int(bool(failures))
 
