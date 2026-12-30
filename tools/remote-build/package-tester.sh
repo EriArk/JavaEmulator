@@ -18,6 +18,8 @@ output="$ABYSSME_ARTIFACTS/AbyssME-testers-arm64.apk"
 
 "$bt/aapt" dump badging "$input" > "$ABYSSME_EVIDENCE/badging.txt"
 grep -q "^package: name='io.github.eriark.abyssme.dingoocheck.debug'" "$ABYSSME_EVIDENCE/badging.txt"
+python3 -B "$(dirname "$0")/verify_tester.py" "$input" > "$ABYSSME_EVIDENCE/tester-platforms.tsv"
+python3 -B "$(dirname "$0")/../../engines/symbian/runtime_assets.py" "$input"
 "$bt/zipalign" -f -p 4 "$input" aligned.apk
 "$bt/apksigner" sign --v4-signing-enabled false --ks "$keystore" --ks-key-alias androiddebugkey \
     --ks-pass pass:android --key-pass pass:android --out "$output" aligned.apk

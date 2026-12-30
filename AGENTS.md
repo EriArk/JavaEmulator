@@ -23,6 +23,8 @@ in `docs/checks/2026-12-19-rc10.md`, RC 11 tester in
 count with the actual build flags and APK before publication. Report any
 shortfall first. Track public ARM64, ARMv7, private tester, signed update
 feeds and website separately. A joint debug APK is never a tester update.
+The tester must retain the full 90-platform inventory including Siemens.
+Any smaller public selection applies only to the public APK.
 The tester uses the existing private Nextcloud file and feed IDs. Verify
 the download before updating the signed feed. Keep private links out of Git.
 

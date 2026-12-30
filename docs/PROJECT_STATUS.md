@@ -16,6 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Private tester inventory (2026-12-30)
+
+The [packaging check](checks/2026-12-30-tester-inventory.md) requires
+the full 90-platform set including Siemens, irrespective of the public
+ARM64 selection. The signed tester installed on Retroid was RC 7, build
+350. No new tester was signed, installed or delivered through Nextcloud.
+
 ## Symbian and N-Gage in RC 12 (2026-12-30)
 
 **Known packaging regression.** The published RC 12 APK lacks 46 of 48

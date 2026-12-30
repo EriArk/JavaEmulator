@@ -122,7 +122,7 @@ def _check_osp(data, table, owner, pos):
         raise ValueError('DEX OspCore native signature mismatch. Rebuild Java and the OSP library together.')
 
 
-def definitions(data, *, osp=False):
+def _class_records(data):
     if (len(data) < 112 or data[:8] not in (b'dex\n035\0', b'dex\n037\0', b'dex\n038\0',
                                           b'dex\n039\0', b'dex\n040\0') or
             unpack_from('<III', data, 32) != (len(data), 112, 0x12345678)):
@@ -149,6 +149,11 @@ def definitions(data, *, osp=False):
         offset, = unpack_from('<I', data, s + 4 * idx)
         # Descriptors are MUTF-8 strings prefixed with a ULEB128 UTF-16 length.
         _, offset = _uleb(data, offset)
+        yield table, cls, pos, offset
+
+
+def definitions(data, *, osp=False):
+    for table, cls, pos, offset in _class_records(data):
         if data.startswith(PREFIX, offset):
             start = offset + len(PREFIX)
             end = data.find(b'\0', start, start + 65536)
@@ -158,6 +163,63 @@ def definitions(data, *, osp=False):
             if osp and name == 'bada/OspCore':
                 _check_osp(data, table, cls, pos)
             yield name
+
+
+def launcher_flags(data):
+    """Read declared boolean constants in an unminified app BuildConfig."""
+    for table, owner, pos, offset in _class_records(data):
+        if not data.startswith(b'Lru/playsoftware/j2meloader/BuildConfig;\0', offset):
+            continue
+        fields, base = table(80, 8)
+        strings, names = table(56, 4)
+        types, descriptors = table(64, 4)
+
+        def string(index):
+            if index >= strings:
+                raise ValueError('Invalid BuildConfig string')
+            pointer, = unpack_from('<I', data, names + 4 * index)
+            size, start = _uleb(data, pointer)
+            if data[start + size:start + size + 1] != b'\0':
+                raise ValueError('Expected ASCII BuildConfig field')
+            return data[start:start + size].decode('ascii')
+
+        cursor, values = unpack_from('<II', data, pos + 24)
+        count, cursor = _uleb(data, cursor)
+        for _ in range(3):
+            _, cursor = _uleb(data, cursor)
+        stored, values = _uleb(data, values)
+        if stored > count or count > fields:
+            raise ValueError('Invalid BuildConfig field count')
+        flags = {}
+        index = 0
+        for i in range(count):
+            delta, cursor = _uleb(data, cursor)
+            access, cursor = _uleb(data, cursor)
+            index += delta
+            if index >= fields or (i and not delta):
+                raise ValueError('Invalid BuildConfig field order')
+            cls, typ, name = unpack_from('<HHI', data, base + 8 * index)
+            if cls != owner or typ >= types or not access & 8:
+                raise ValueError('Unexpected BuildConfig field')
+            value = None  # DEX omits trailing default values.
+            if i < stored:
+                if values >= len(data):
+                    raise ValueError('Truncated BuildConfig value')
+                tag = data[values]
+                values += 1
+                if tag in (0x1f, 0x3f):
+                    value = tag == 0x3f
+                elif (tag & 31) in (0x04, 0x17) and tag >> 5 <= 3:  # int or String
+                    values += 1 + (tag >> 5)
+                else:
+                    raise ValueError('Unsupported BuildConfig value')
+            descriptor, = unpack_from('<I', data, descriptors + 4 * typ)
+            if string(descriptor) == 'Z' and access & 0x10:
+                key = string(name)
+                if key in flags or (value is None and i < stored):
+                    raise ValueError('Invalid BuildConfig boolean')
+                flags[key] = bool(value)
+        yield flags
 
 
 def verify(archive, selected, *, providers=()):

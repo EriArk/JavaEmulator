@@ -11,6 +11,15 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Combined tester checks and ARM64 compilation
+
+**Local development.** [Tester packaging](docs/checks/2026-12-30-tester-inventory.md)
+now checks all 90 platform IDs, installer classes and Symbian files before
+signing. Motorola builds against the shared GamePark formatter again.
+The Zaurus interpreter no longer needs a JIT header or Palm UI inspection.
+Zaurus and Didj linked for ARM64 and passed the binary and notice checks.
+These are build results only. The public APK and private tester are unchanged.
+
 ## 2026-12-30 — Symbian asset recovery after RC 12
 
 **Local fix.** A [comparison of both signed APKs](docs/checks/2026-12-30-symbian-runtime.md)

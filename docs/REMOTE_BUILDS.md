@@ -33,7 +33,13 @@ On the Linux maintainer workstation, the SSH alias for this host is `abyssdeck-s
 Run the full local packaging command with the disk-backed launcher. SDK and
 Gradle compilation still use the server. For a prepared combined tester APK,
 the following command aligns it, signs it with the existing tester key and
-checks the package ID, signing certificate and alignment.
+checks the package ID, signing certificate and alignment. Before signing,
+the [tester check](../tools/remote-build/verify_tester.py) reads the app's
+compiled DEX flags, compares the enabled shelves with the full tester
+inventory (currently 90, including Siemens) and checks that each external
+installer is defined once. Review `tester-platforms.tsv` in the evidence
+directory. All 48 Symbian runtime files must also match. The checks do
+not establish device compatibility or a right to distribute the package.
 
 ```bash
 bash tools/remote-build/package-tester.sh /path/to/prepared-tester.apk
