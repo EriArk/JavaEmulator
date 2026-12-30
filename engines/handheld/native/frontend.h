@@ -140,6 +140,26 @@ static bool start_audio(void) {
     return false;
 }
 
+// Only the runner owns this stream. Pause and flush are asynchronous. AAudio
+// rejects a flush while PAUSING and we must not restart during FLUSHING.
+static void pause_audio(void) {
+    const int64_t timeout_ns = 50000000;
+    aaudio_stream_state_t state = AAUDIO_STREAM_STATE_UNKNOWN;
+    aaudio_result_t result = AAudioStream_requestPause(audio);
+    if (result == AAUDIO_OK)
+        result = AAudioStream_waitForStateChange(audio, AAUDIO_STREAM_STATE_PAUSING, &state, timeout_ns);
+    if (result == AAUDIO_OK && state == AAUDIO_STREAM_STATE_PAUSED) {
+        result = AAudioStream_requestFlush(audio);
+        if (result == AAUDIO_OK)
+            result = AAudioStream_waitForStateChange(audio, AAUDIO_STREAM_STATE_FLUSHING, &state, timeout_ns);
+        if (result == AAUDIO_OK && state == AAUDIO_STREAM_STATE_FLUSHED) return;
+    }
+    // Bounded recovery outside core_lock. Resume will open a clean stream.
+    __android_log_print(ANDROID_LOG_WARN, CORE_TAG, "Audio pause: result %d, state %d", result, state);
+    AAudioStream_close(audio);
+    audio = NULL;
+}
+
 static size_t pcm(const int16_t *samples, size_t frames) {
     if (!audio || atomic_load(&paused) || frames == 0) return frames;
     int percent = atomic_load(&speed);
@@ -219,7 +239,7 @@ static void *loop(void *arg) {
 #endif
     while (!atomic_load(&stopping) && !atomic_load(&exited)) {
         if (atomic_load(&paused)) {
-            if (playing && audio) { AAudioStream_requestPause(audio); AAudioStream_requestFlush(audio); }
+            if (playing && audio) pause_audio();
             playing = false;
             retry_audio_at = 0;
             memset(minimum_ticks, 0, sizeof(minimum_ticks));

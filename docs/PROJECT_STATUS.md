@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GP32 paired checkpoints and shared audio pause (#87, #161) (2026-12-30)
+
+On the isolated Android x86-64 player, two plaintext GP32 programs kept independent checkpoints, card metadata and separate histories across opposite-extension reimports and a cold restart. Only yAnl had a SmartMedia card. GPem was a diagnostic named `.fxe`. Fixed an AAudio flush race seen on pause. The follow-up completed four flushes, three resumes and exit without a stream error. Physical audio and ARM64 remain open. [Two programs](checks/2026-12-30-gp32-pair.md) · [Audio transitions](checks/2026-12-30-handheld-audio.md).
+
 ## iPhone player notice inventory (#161) (2026-12-30)
 
 Private source review for the proposed 16 KiB build. The modeled Rust notice generator reaches all 78 external normal dependencies in the selected ARM64 graph. The retained texts lack two specific credits from SDL yuv2rgb and OpenAL Soft. Binary contents, in-app coverage and redistribution remain open. [Source paths, hashes and limits](checks/2026-12-30-iphone-notices.md).

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GP32 paired checkpoints and shared audio pause (#87, #161)
+
+**Local source and private tests.** Wait for output pause and flush to complete before resuming handheld audio. Recover a failed transition on the next start. Checked eight host cases and the Android stream sequence. Separately loaded two independent GP32 checkpoints after cross-extension reimports. [Audio](docs/checks/2026-12-30-handheld-audio.md) · [GP32](docs/checks/2026-12-30-gp32-pair.md).
+
 ## 2026-12-30 — iPhone player notice inventory (#161)
 
 **Local tooling.** Compare pinned Rust archives and native notice inputs against the iPhone player's staged text assets. Twelve focused checks passed. No staged binaries or license texts changed. [Findings](docs/checks/2026-12-30-iphone-notices.md).
