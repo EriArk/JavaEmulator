@@ -346,7 +346,9 @@ public final class SharedProfileDialog {
         menu.action(menu.text(store.touchDefault(catalog) == null ? R.string.shared_profiles_default : R.string.layout_fallback),
                 R.drawable.ic_setting_default, () -> edit(null));
         for(SharedProfiles.Entry e:catalog.profiles)action(e.name,()->details(e));
-        menu.action(context.getString(R.string.add_profile_description), R.drawable.ic_add_preset, () -> name(context.getString(R.string.add_profile_description),"",n -> {
+        String create = menu.text(R.string.add_profile_description);
+        int button = store == SharedProfiles.CONTROLS ? R.string.edit : R.string.library_save;
+        menu.action(create, R.drawable.ic_add_preset, () -> name(create, "", button, n -> {
             SharedProfiles.Entry created = store.create(catalog,n,new com.google.gson.JsonObject());
             if (store == SharedProfiles.CONTROLS) {
                 catalog.profiles.remove(created);
@@ -550,7 +552,15 @@ public final class SharedProfileDialog {
             searchTarget = 0;
         }
         if (e != null && e == store.touchDefault(catalog)) menu.message(menu.text(R.string.layout_default_help));
-        menu.message(menu.text(R.string.edit_linked, affected(e == null ? null : e.id)));
+        boolean creating = e != null && store.find(catalog,e.id) == null;
+        Runnable persist = () -> saveProfile(e, draft, creating);
+        Runnable writeProfile = creating ? persist : () -> confirm(menu.text(R.string.edit_save),
+                menu.text(R.string.edit_save_help, affected(e == null ? null : e.id)), persist);
+        if (creating) {
+            // Naming opens a private draft. Saving it cannot affect linked games yet.
+            menu.focusSetting(menu.text(R.string.edit_platform_buttons));
+            menu.primaryAction(menu.text(R.string.save_profile), R.drawable.ic_check, writeProfile);
+        } else menu.message(menu.text(R.string.edit_linked, affected(e == null ? null : e.id)));
         if (!store.graphics && (game == null || e != null && store == SharedProfiles.CONTROLS)) {
             draft.platformControls = ru.playsoftware.j2meloader.input.PlatformControls.forEngine(ENGINES[platformChoice]);
             menu.choice(menu.text(R.string.edit_platform_buttons), buttonSets(), platformChoice, i -> {
@@ -592,34 +602,7 @@ public final class SharedProfileDialog {
                     20, value -> draft.touchOpacity = value);
             menu.toggle(menu.text(R.string.game_feedback),draft.vkFeedback,v->draft.vkFeedback=v);
         }
-        boolean creating = e != null && store.find(catalog,e.id) == null;
-        Runnable writeProfile = () -> confirm(menu.text(R.string.edit_save),
-                menu.text(R.string.edit_save_help, affected(e == null ? null : e.id)), () -> {
-            // Layouts can save a new profile or change the default inside this editor.
-            // Merge this one edit into the current catalog, including when editing the fallback.
-            SharedProfiles.Entry saved;
-            try {
-                synchronized (store) {
-                    SharedProfiles.Catalog current = store.read(root);
-                    saved = e == null ? null : store.find(current,e.id);
-                    if (creating) saved = store.create(current,e.name,store.values(draft));
-                    else if (e == null) current.defaults = store.values(draft);
-                    else {
-                        if (!e.sameDefinition(saved))
-                            throw new java.io.IOException(menu.text(R.string.layout_default_changed));
-                        saved.values = store.values(draft);
-                    }
-                    if (saved != null && store == SharedProfiles.CONTROLS && sourceSelected)
-                        saved.controlSet = TouchTemplate.engine(draft.platformControls);
-                    store.write(root,current);
-                    catalog = current;
-                }
-            } catch (Exception failure) { error(failure); return; }
-            if (game != null) store.assign(game, store.profileId(game), catalog);
-            if (saved != null && store == SharedProfiles.CONTROLS) savedLayout(saved,this::home);
-            else home();
-        });
-        menu.primaryAction(menu.text(R.string.edit_save), R.drawable.ic_check, writeProfile);
+        if (!creating) menu.primaryAction(menu.text(R.string.edit_save), R.drawable.ic_check, writeProfile);
         String name = e == null ? menu.text(R.string.shared_profiles_default) : e.name;
         menu.protectProfile(name, () -> creating || !store.values(draft).equals(editorEntry)
                 || e != null && store == SharedProfiles.CONTROLS && sourceSelected
@@ -631,6 +614,33 @@ public final class SharedProfileDialog {
             else home();
         });
     }
+
+    private void saveProfile(SharedProfiles.Entry e, ProfileModel draft, boolean creating) {
+        // Layouts can save a new profile or change the default inside this editor.
+        // Merge this one edit into the current catalog, including when editing the fallback.
+        SharedProfiles.Entry saved;
+        try {
+            synchronized (store) {
+                SharedProfiles.Catalog current = store.read(root);
+                saved = e == null ? null : store.find(current,e.id);
+                if (creating) saved = store.create(current,e.name,store.values(draft));
+                else if (e == null) current.defaults = store.values(draft);
+                else {
+                    if (!e.sameDefinition(saved))
+                        throw new java.io.IOException(menu.text(R.string.layout_default_changed));
+                    saved.values = store.values(draft);
+                }
+                if (saved != null && store == SharedProfiles.CONTROLS && sourceSelected)
+                    saved.controlSet = TouchTemplate.engine(draft.platformControls);
+                store.write(root,current);
+                catalog = current;
+            }
+        } catch (Exception failure) { error(failure); return; }
+        if (game != null) store.assign(game, store.profileId(game), catalog);
+        if (saved != null && store == SharedProfiles.CONTROLS) savedLayout(saved,this::home);
+        else home();
+    }
+
     static void background(GameMenuDialog menu, ProfileModel draft, Runnable refresh) {
         String title = menu.text(R.string.editor_color);
         menu.action(title + " · " + String.format(java.util.Locale.ROOT, "#%06X", draft.screenBackgroundColor & 0xffffff),
@@ -720,12 +730,16 @@ public final class SharedProfileDialog {
     private interface NameAction { void run(String value) throws Exception; }
 
     private void name(String title, String initial, NameAction action) {
+        name(title, initial, R.string.library_save, action);
+    }
+
+    private void name(String title, String initial, int button, NameAction action) {
         EditText input = new EditText(context);
         input.setSingleLine(true);
         input.setText(initial);
         input.setSelectAllOnFocus(true);
         input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(64)});
-        MenuPrompt.show(context, title, input, menu.text(R.string.library_save), () -> {
+        MenuPrompt.show(context, title, input, menu.text(button), () -> {
             try {
                 action.run(input.getText().toString());
                 return true;

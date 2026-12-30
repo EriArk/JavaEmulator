@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Distinguish the new touch draft from a saved profile (2026-12-30)
+
+Creating a touch profile now starts with **Edit**. **Save profile** is visible above the controls. The first save goes straight to the default choice. Existing profile edits retain their confirmation. [Three Waydroid sessions](checks/2026-12-30-touch-android.md#create-a-new-touch-profile-from-scratch) verified direct save, exit, discard and persistence. A narrower portrait screen exposed a separate shoulder button overlap.
+
 ## Seek and resume longer WAV tracks in MRE (2026-12-30)
 
 The local MRE player now renders long PCM tracks from their source bytes. [ABookPlayer 1.3 on Linux](checks/2026-12-30-mre-followup.md) passed a seek to 65 seconds, pause, resume in a new process and transition to the next generated track. Version 3 saves are needed for long WAV audio. Versions 1 and 2 still load. No Android or audible playback test.

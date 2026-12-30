@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Distinguish the new touch draft from a saved profile
+
+**Local source** — Clarified the new touch profile flow and removed a second confirmation for an unlinked draft. [Android checks](docs/checks/2026-12-30-touch-android.md#create-a-new-touch-profile-from-scratch) moved a button, selected the default, reopened it on another screen and exercised both board mappings. The checks used isolated Android UI and generated settings.
+
 ## 2026-12-30 — Seek and resume longer WAV tracks in MRE
 
 **Local source** — MRE can play longer PCM WAVs up to 2,822,388 bytes of source samples. [Host checks](docs/checks/2026-12-30-mre-followup.md) compared the samples across a seek, pause, restore and track change. MP3 playback retains the 16-second limit.

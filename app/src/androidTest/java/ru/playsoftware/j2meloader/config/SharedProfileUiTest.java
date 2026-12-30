@@ -87,6 +87,44 @@ public class SharedProfileUiTest {
         return windows.get(windows.size()-1);
     }
 
+    @Test public void newTouchProfileIsADraftUntilSavedAndCanBecomeTheDefault() throws Exception {
+        Context context = ApplicationProvider.getApplicationContext();
+        File root = Files.createTempDirectory(context.getCacheDir().toPath(), "touch-draft-").toFile();
+        File dir = new File(root, "configs/Example");
+        assertTrue(dir.mkdirs());
+        ProfileModel game = new ProfileModel(dir);
+        assertTrue(ProfilesManager.saveConfig(game));
+        SharedProfiles.Store store = SharedProfiles.CONTROLS;
+        try (ActivityScenario<SettingsActivity> scenario = ActivityScenario.launch(SettingsActivity.class)) {
+            waitForHost(scenario);
+            scenario.onActivity(host -> menu = SharedProfileDialog.show(host, game, null));
+            press(menu.text(R.string.settings_profiles));
+            press(menu.text(R.string.add_profile_description));
+            main(() -> {
+                View window = prompt();
+                ((android.widget.EditText) nameInput(window)).setText("FreshPad");
+                TextView edit = window.findViewById(android.R.id.button1);
+                assertEquals(menu.text(R.string.edit), edit.getText().toString());
+                assertTrue(edit.performClick());
+            });
+            waitFor(menu.text(R.string.save_profile));
+            assertTrue(store.read(root).profiles.isEmpty());
+            press(menu.text(R.string.save_profile));
+            waitFor(menu.text(R.string.layout_default_use));
+            SharedProfiles.Catalog saved = store.read(root);
+            assertEquals(1, saved.profiles.size());
+            assertEquals("FreshPad", saved.profiles.get(0).name);
+            assertNull(store.touchDefault(saved));
+            press(menu.text(R.string.layout_default_use));
+            confirm();
+            waitFor(menu.text(R.string.layout_default) + " · FreshPad");
+            assertEquals(saved.profiles.get(0).id, store.touchDefault(store.read(root)).id);
+        } finally {
+            main(() -> { if (menu != null) menu.dismiss(); });
+            remove(root);
+        }
+    }
+
     @Test public void chooseGlobalDimensionsAndReuseGameProfiles() throws Exception {
         Context c = ApplicationProvider.getApplicationContext();
         File root = Files.createTempDirectory(c.getCacheDir().toPath(),"profile-edit-").toFile();

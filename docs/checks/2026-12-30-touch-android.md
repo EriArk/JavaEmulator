@@ -116,3 +116,46 @@ There was no separate approved drawing for this dialog.
 These were fresh Waydroid processes in the same temporary app with its
 own files. The controls and text used Android input events. No hardware
 keyboard, physical gamepad, guest gameplay or complete APK was tested.
+
+## Create a new touch profile from scratch
+
+The name prompt previously said **Save** while opening an uncommitted
+draft. Back then offered **Save changes** and **Save shared settings**
+consecutively, even with no linked games. See `fresh-exit.png` and
+`fresh-confirm.png` in `20261230-073455-j9eppowg/evidence/ui`.
+
+[SharedProfileDialog](../../app/src/main/java/ru/playsoftware/j2meloader/config/SharedProfileDialog.java)
+now labels this step **Edit** for new touch controls only. The draft opens
+with **Save profile** visible and focus on **Platform buttons**. A new
+entry has no linked games, so the direct save and the exit guard's Save
+both write the new entry and offer **Use as default for all platforms**.
+Editing existing shared settings still requests confirmation. The store
+reread, name checks and catalog merge apply to either route. Saving an
+imported copy keeps its immediate Save action.
+
+The isolated tool recompiled only SharedProfileDialog among 87 inputs
+to the earlier two-app harness. Source checksums match the record in
+`20261230-074934-wd9v9nxe/evidence`. The recipient APK SHA-256 was
+`3c472872a2af004a738b756e3f8ded853fbb0911c0fd48b98d756b144d59a0e0`.
+UI evidence is in `20261230-080211-ln2nk0ig/evidence`.
+
+| Waydroid test | Result |
+| --- | --- |
+| Square, 640 × 640 at 200 dpi | Typed FreshPad, tapped Edit, selected Gamepad and dragged L from (174,277) to (289,278) in the preview. Done, D-pad Up and A saved directly. A opened the global confirmation, Right and A assigned FreshPad. See `new-settings`, `pad0`, `pad1`, `post-edit`, `fresh-direct` and `default-fresh`. |
+| Portrait, 540 × 960 at 240 dpi | After process restart ESPboy and Thumby Color used the assigned gamepad. The shifted ESPboy LFT and adjacent RGT sent 55 and 57. Thumby Color kept LB and A at 42 and −5. Each press got a release. Opening Edit by controller and discarding LeaveDraft left one profile with FreshPad selected. The existing entry still requested confirmation with three linked test games. See `phone-edit`, `draft-prompt`, `after-discard` and `existing-guard`. |
+| Landscape, 960 × 540 at 240 dpi | Back from editing WideDraft followed by A saved the second entry directly. Done kept FreshPad selected. A subsequent external import still offered **Save**. Cancellation kept both profiles and the default. See `wide-edit-button`, `wide-new-draft`, `wide-back-save`, `wide-still-save` and `wide-cancel`. |
+
+The square test window has system bars and a wide deck. The immersive
+square preview uses the tall version. On the narrower tall phone the two
+moved and stationary shoulder keys still overlapped partly. Both centers
+worked. See `phone-new-espboy.png`. This aspect-ratio case needs its
+own follow-up. The measurements use the temporary Android UI, synthesized
+key events and button sinks. No guest, physical gamepad, release package
+or physical device was involved. Both isolated UIDs were uninstalled.
+
+The new [instrumentation case](../../app/src/androidTest/java/ru/playsoftware/j2meloader/config/SharedProfileUiTest.java)
+compiled with the two current profile classes against Android 34 and the
+[existing test projection](2026-12-30-joint-test-classes.md). The first
+attempt used an older cached Entry without `sameDefinition`. Including the
+current SharedProfiles fixed that mismatch. The new method was compiled
+only. The Waydroid actions above exercised the UI separately.
