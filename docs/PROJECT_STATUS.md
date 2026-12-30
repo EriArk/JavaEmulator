@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GP32 audio stop and restart (2026-12-30)
+
+The local portable GP32 board silences stopped playback and starts a fresh DMA stream without the previous sample. Two generated audio programs and a ten-button test passed. An earlier stopped slot round-tripped byte for byte. Four local Gtris frames retained the same pixels, PCM and following state. No device or speaker check. [Evidence](checks/2026-12-30-gp32-audio.md)
+
 ## Retry a completed joint APK transfer without rebuilding (2026-12-30)
 
 The Linux joint client saves the run and checksums before requesting reports. A download retry verifies the original host, checkout and reports with the same artifact checks. Two local shell tests passed using a generated ZIP. No remote build or APK result. [Tests and limits](checks/2026-12-30-joint-transfer.md)

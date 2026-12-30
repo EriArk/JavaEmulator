@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GP32 audio stop and restart
+
+Stopped GP32 playback now returns silence, including after restoring a stopped game. Starting a new DMA stream clears the old sample without discarding a manually preloaded FIFO. [Linux checks](docs/checks/2026-12-30-gp32-audio.md)
+
 ## 2026-12-30 — Retry a completed joint APK transfer without rebuilding
 
 Added a download-only retry for the private Linux ARM64 preview. A network interruption after successful completion no longer requires another build. [Instructions](docs/REMOTE_BUILDS.md#committed-preview-from-linux) and [local tests](docs/checks/2026-12-30-joint-transfer.md)

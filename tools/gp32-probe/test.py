@@ -45,6 +45,13 @@ class Arm:
         self.load(0, value)
         self.words.append(0xe5800000 | base << 16 | offset)
 
+    def wait_start(self, pressed):
+        self.words.extend([
+            0xe5980030,  # ldr r0, [r8, #48]
+            0xe3100040,  # tst r0, #64 (Start is active low)
+            0x1afffffc if pressed else 0x0afffffc,  # bne or beq back to the load
+        ])
+
     def sample(self, offset, pixel, high=False):
         self.words.append(0xe5980000 | offset)
         if high:
@@ -81,6 +88,37 @@ class Arm:
             self.words.append(value)
         self.words[2:5] = [GP_RAM + len(self.words) * 4] * 3
         return struct.pack('<%dI' % len(self.words), *self.words)
+
+
+def sound_test(first, second):
+    """Play one DMA loop, stop while Start is held, then play a different loop."""
+    arm = Arm()
+    args, source = GP_RAM + 0x2000, GP_RAM + 0x2100
+    arm.load(11, args)
+    arm.load(12, source)
+    arm.store(8, source, 11)
+    arm.store(12, source + 8, 11)
+    arm.store(16, 8, 11)
+    arm.store(20, 8000, 11)
+    arm.store(8, 0xe25ef004, 12)  # IRQ return stub. IRQs stay masked.
+
+    def sound(command):
+        arm.store(0, command, 11)
+        arm.words.extend([0xe1a0000b, 0xef000014])  # mov r0, r11 then SWI 0x14
+
+    def play(pairs):
+        for i, (left, right) in enumerate(pairs):
+            arm.store(4 * i, (left & 65535) | (right & 65535) << 16, 12)
+        sound(0x8010)  # Set rate and callback.
+        sound(0x180)   # Two repeating stereo pairs.
+        sound(0x4010)  # Start DMA and IIS.
+
+    play(first)
+    arm.wait_start(True)
+    sound(0x1000)
+    arm.wait_start(False)
+    play(second)
+    return arm.finish()
 
 
 def nand_test():
@@ -182,6 +220,53 @@ class TestMachine(unittest.TestCase):
                 lib.gp_frame(key, pixels, stereo)
                 self.assertEqual(mask | 12, sample(13))
             lib.gp_close()
+
+    def test_sound_stop_restart(self):
+        first = [(123, -456), (-789, 1024)]
+        second = [(2345, -3456), (-4567, 5678)]
+        self.gxb.write_bytes(sound_test(first, second))
+        self.assertTrue(self.start(self.gxb))
+
+        def check_block(start, pairs):
+            # At the default 10 MHz PCLK the 8 kHz request selects divisor 5.
+            # The sample clock pauses during stop. Each new stream starts silent.
+            period = 44100 * 256 * 5
+            prior = start * 10000000 // period
+            lib.gp_frame(0, pixels, stereo)
+            for i in range(735):
+                count = (start + i + 1) * 10000000 // period - prior
+                expected = pairs[(count - 1) % 2] if count else (0, 0)
+                self.assertEqual(expected, tuple(stereo[2 * i:2 * i + 2]), i)
+
+        check_block(0, first)
+        lib.gp_frame(8, pixels, stereo)
+        with self.subTest(phase='stop'):
+            self.assertEqual(0, sum(value != 0 for value in stereo))
+        saved = checkpoint()
+        lib.gp_close()
+        self.assertTrue(self.start(self.gxb))
+        self.assertTrue(restore(saved))
+        lib.gp_frame(8, pixels, stereo)
+        with self.subTest(phase='restore'):
+            self.assertEqual(0, sum(value != 0 for value in stereo))
+        with self.subTest(phase='restart'):
+            check_block(735, second)
+
+    def test_iis_disabled_with_fifo_data(self):
+        arm = Arm()
+        arm.load(11, 0x15508000)
+        arm.store(16, 0x0123fedc, 11)  # Preload the FIFO before enabling IIS.
+        arm.wait_start(True)
+        arm.store(0, 1, 11)
+        arm.wait_start(False)
+        arm.store(0, 0, 11)
+        self.gxb.write_bytes(arm.finish())
+        self.assertTrue(self.start(self.gxb))
+        for phase, key, pair in [('preload', 0, (0, 0)), ('enabled', 8, (291, -292)),
+                                 ('disabled', 0, (0, 0))]:
+            with self.subTest(phase=phase):
+                lib.gp_frame(key, pixels, stereo)
+                self.assertEqual({pair}, set(zip(stereo[::2], stereo[1::2])))
 
     def test_default_palette(self):
         arm = Arm()

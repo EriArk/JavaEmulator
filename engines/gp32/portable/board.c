@@ -276,6 +276,8 @@ static void sound_service(const uint32_t *arg, uint32_t *r) {
             d[2] = 0x50900000 | (arg[4] >> 1);
             break;
         case 0x4010:
+            // A new DMA stream has no sample until its first transfer.
+            if (!(gp.iis[0] & 1)) gp.sound[0] = gp.sound[1] = 0;
             reload(d);
             d[6] = 2;
             gp.iis[0] = 0x27;
@@ -453,9 +455,12 @@ void gp_frame(unsigned buttons, uint32_t *screen, int16_t *audio) {
                 if ((gp.dma[18] & 0x3800000) == 0x800000)
                     for (unsigned j = 0; j < count * 2; ++j) transfer(2);
             }
+            audio[2*i] = gp.sound[0];
+            audio[2*i+1] = gp.sound[1];
+        } else {
+            // Keep guest FIFO writes available for a later IIS enable.
+            audio[2*i] = audio[2*i+1] = 0;
         }
-        audio[2*i] = gp.sound[0];
-        audio[2*i+1] = gp.sound[1];
     }
     ++gp.frame;
     render(screen);
