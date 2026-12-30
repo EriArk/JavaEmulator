@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — RC 12 unsigned ARM64 package, private
+
+**Private build.** Produced an [unsigned ARM64 RC 12 APK](docs/checks/2026-12-30-rc12-unsigned.md) (355). Backups now check for a profile file or its recovery copy before opening Android atomic storage. All 532 tests passed, including the previously failing firmware and Zaurus cases. Verified both ESPboy and Thumby Color modules and staged the matching sources. RC 11 remains the signed release.
+
 ## 2026-12-30 — ARM64 RC 12 reached the server build
 
 **Unreleased.** Fixed the missing Tiger LCD credit that blocked Museum generation. The [isolated ARM64 run](docs/checks/2026-12-30-rc12-builder.md) verified the release configuration and passed Java compilation. Kept the same version code 355 and the same public platform selection.
