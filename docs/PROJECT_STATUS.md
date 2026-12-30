@@ -45,21 +45,18 @@ ARM64 selection. The signed tester installed on Retroid was RC 7, build
 
 **Known packaging regression.** The published RC 12 APK lacks 46 of 48
 [reviewed Symbian runtime assets](checks/2026-12-30-symbian-runtime.md).
-Keep RC 11 for these platforms. Local changes restore all 48 in isolated
-Gradle tasks and check the final APK. A corrected release and a physical
+Keep RC 11 for these platforms. All 48 files passed verification in the
+[89-platform debug APK](checks/2026-12-31-joint-apk.md). A corrected release and a physical
 Symbian game check remain outstanding.
 
 ## ARM64 integration after RC 12 (#161, 2026-12-31)
 
-**Local preparation.** The [selection](../tools/portable_matrix.py) still
-adds 30 IDs to the published 59. Siemens uses its own build. The three
-[reviewed archives](checks/2026-12-30-joint-stage.md#reviewed-input-set)
-matched their pins. The Linux builder client can reuse an owner-opened
-[SSH connection](REMOTE_BUILDS.md#committed-preview-from-linux).
-The [Android native checks](checks/2026-12-31-joint-native.md) reached
-Samsung bada, Pocket PC and Gizmondo. The 89-platform target still needs
-an integrated APK, distribution review and device checks. No new private
-tester or feed was delivered. The last
+**Private debug APK built.** The [combined ARM64 check](checks/2026-12-31-joint-apk.md)
+verified 89 IDs and 80 installer classes in the actual APK. All 532 JVM
+tests passed. The [selection](../tools/portable_matrix.py) adds 30 IDs
+to the published 59. Siemens is separate. The debug build at `87eddba6`
+uses the previous catalogue. Device checks and distribution review remain.
+No new private tester or feed was delivered. The last
 [recorded tester distribution](checks/2026-12-20-rc11.md) was RC 11
 (90 platforms, feed 21). The [31 December check](checks/2026-12-31-app-updates.md)
 confirmed the offer and download through the installed client.

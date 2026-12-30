@@ -11,6 +11,13 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-31 — First joint ARM64 debug APK
+
+**Private build.** The [completed package](docs/checks/2026-12-31-joint-apk.md)
+has 89 configured platform IDs and all 48 reviewed Symbian runtime assets.
+The build passed 532 JVM tests. Source staging verified 3,403 entries.
+Siemens remains separate. No public or tester release was made.
+
 ## 2026-12-31 — Replacement tester and catalogue keys
 
 **Local preparation.** [New signing identities](docs/checks/2026-12-31-signing.md)
