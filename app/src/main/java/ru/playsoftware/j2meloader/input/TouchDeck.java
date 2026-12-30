@@ -44,6 +44,7 @@ public final class TouchDeck {
     public static final int THEME_APP = 0, THEME_DARK = 1, THEME_LIGHT = 2;
     private static final Typeface KEY_FONT = Typeface.create("sans-serif-medium", Typeface.NORMAL);
     private static final String[] LETTERS = {"+", "", "ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ"};
+    private static final String[] DIGITS = {"1","2","3","4","5","6","7","8","9","*","0","#"};
     private static final int NUMBERS = 10000;
     public static final class Key {
         public final RectF bounds;
@@ -72,6 +73,7 @@ public final class TouchDeck {
     }
     private final java.util.Set<Key> latched = new java.util.HashSet<>();
     private final ProfileModel settings;
+    private final boolean editing;
     private final float density;
     private final Sink sink;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -151,7 +153,16 @@ public final class TouchDeck {
     };
 
     public TouchDeck(ProfileModel settings, float density, Sink sink) {
+        this(settings, density, sink, false);
+    }
+
+    public static TouchDeck forEditor(ProfileModel settings, float density, Sink sink) {
+        return new TouchDeck(settings, density, sink, true);
+    }
+
+    private TouchDeck(ProfileModel settings, float density, Sink sink, boolean editing) {
         this.settings = settings; this.density = density; this.sink = sink;
+        this.editing = editing;
     }
     private android.view.View legacyView;
     private Runnable legacyMenu;
@@ -235,6 +246,9 @@ public final class TouchDeck {
     private synchronized void layout(float w, float h, ButtonGeometry moved) {
         cancel();
         if (!compactMode()) compactNumbers = false;
+        boolean filter = !editing && style() == GAMEPAD;
+        boolean hideNumbers = filter && allDigitsAutomaticallyUnbound();
+        if (hideNumbers) numbers = compactNumbers = false;
         width = w; height = h; keys.clear(); dialKey = null; viewport.set(separateGameArea(w, h));
         java.util.Arrays.fill(stickKeys, null);
         updateLegacy(w, h);
@@ -305,6 +319,9 @@ public final class TouchDeck {
         applyButtonGeometry();
         addExtraButtons();
         fitSoftKey(moved);
+        // Keep placement, gap fitting and editable bounds identical to the full deck.
+        if (filter) keys.removeIf(key -> key.isLayoutSwitch() ? hideNumbers
+                : key.codes.length == 0 && settings.isAutomaticallyUnbound(key.id));
         sink.invalidate();
     }
 
@@ -621,9 +638,15 @@ public final class TouchDeck {
         int[][] codes = {{-1,-3},{-1},{-1,-4},{-3},{-5},{-4},{-2,-3},{-2},{-2,-4}};
         for (int i = 0; i < 9; i++) if (!platformLayout() || platformPhone() || i != 4) key(x + i % 3 * col, y + i / 3 * row, col, row, i == 4 && style() == SPLIT ? "F" : labels[i], codes[i]);
     }
+    private boolean allDigitsAutomaticallyUnbound() {
+        for (String label : DIGITS)
+            if (!settings.isAutomaticallyUnbound("literal:" + (int)label.charAt(0))) return false;
+        return true;
+    }
+
     private void digits(float x, float y, float w, float h) {
-        String[] labels = {"1","2","3","4","5","6","7","8","9","*","0","#"};
-        for (int i = 0; i < 12; i++) key(x + i % 3 * w, y + i / 3 * h, w, h, labels[i], labels[i].charAt(0));
+        for (int i = 0; i < DIGITS.length; i++)
+            key(x + i % 3 * w, y + i / 3 * h, w, h, DIGITS[i], DIGITS[i].charAt(0));
     }
     private void key(float x, float y, float w, float h, String label, int... codes) {
         String id = "literal:" + codes[0] + (codes.length == 2 ? ":" + codes[1] : "");

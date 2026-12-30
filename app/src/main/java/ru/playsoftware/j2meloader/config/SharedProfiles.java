@@ -205,6 +205,10 @@ public final class SharedProfiles {
         // Resolve before applying game overrides. The profile editor always uses the raw
         // base, so editing a partial definition cannot feed its own inherited values back.
         private JsonObject effective(Catalog c, ProfileModel game) {
+            return effective(c, game, null);
+        }
+
+        private JsonObject effective(Catalog c, ProfileModel game, Set<String> automaticUnbound) {
             String id = profileId(game);
             JsonObject settings = base(c,id);
             // A missing assignment falls back like an unassigned game. Keep its ID
@@ -212,11 +216,12 @@ public final class SharedProfiles {
             Entry entry = touchDefault(c);
             if (entry != null && id != null && find(c,id) != null) entry = null;
             if (this == CONTROLS) game.usesTouchDefault = entry != null;
-            if (entry != null) overlay(settings,projected(c,entry,game,settings));
+            if (entry != null) overlay(settings,projected(c,entry,game,settings,automaticUnbound));
             return settings;
         }
 
-        private JsonObject projected(Catalog c, Entry entry, ProfileModel game, JsonObject settings) {
+        private JsonObject projected(Catalog c, Entry entry, ProfileModel game, JsonObject settings,
+                                     Set<String> automaticUnbound) {
             if (TouchTemplate.knownSource(entry.controlSet) == null) return new JsonObject();
             ProfileModel target = new ProfileModel();
             // Backups and bulk operations have no live host to bind the target.
@@ -225,7 +230,7 @@ public final class SharedProfiles {
             applyValues(target,settings);
             ProfileModel source = editor(c,entry.id);
             source.platformControls = PlatformControls.forEngine(entry.controlSet);
-            return new TouchTemplate(entry.name,source).defaultsFor(target);
+            return new TouchTemplate(entry.name,source).defaultsFor(target,automaticUnbound);
         }
 
         // The per-field UI must use the same compatibility decision as the game.
@@ -234,7 +239,7 @@ public final class SharedProfiles {
             if (selected == null) return Collections.emptySet();
             if (selected != touchDefault(c) || selected.id.equals(profileId(game))) return selected.values.keySet();
             Set<String> fields = new HashSet<>(selected.values.keySet());
-            fields.retainAll(projected(c,selected,game,base(c,null)).keySet());
+            fields.retainAll(projected(c,selected,game,base(c,null),null).keySet());
             return fields;
         }
 
@@ -259,7 +264,7 @@ public final class SharedProfiles {
             if(overrides(p)==null)setOverrides(p,new JsonObject());
             setOverrides(p,filtered(overrides(p)));
             try{
-                Catalog c=read(root(p));JsonObject b=effective(c,p);overlay(b,overrides(p));applyValues(p,b);
+                applyEffective(p,read(root(p)));
             }catch(IOException|RuntimeException e){android.util.Log.w("SharedProfiles","Retaining stored settings; shared profile unavailable",e);}
             if(!graphics && !physical && p.extraTouchButtons!=null){
                 java.util.ArrayList<ru.playsoftware.j2meloader.input.ExtraTouchButton> valid=new java.util.ArrayList<>();
@@ -295,7 +300,15 @@ public final class SharedProfiles {
             } else overrides(p).remove(key);
             refresh(p,c);
         }
-        private void refresh(ProfileModel p,Catalog c){JsonObject b=effective(c,p);overlay(b,overrides(p));applyValues(p,b);setSnapshot(p,values(p));}
+        private void applyEffective(ProfileModel p, Catalog c) {
+            // Only applying a live default changes which buttons belong on the game surface.
+            Set<String> automaticUnbound = touchDefault(c) == null ? null : new HashSet<>();
+            JsonObject b = effective(c,p,automaticUnbound);
+            overlay(b,overrides(p));
+            applyValues(p,b);
+            if (this == CONTROLS) p.setAutomaticUnbound(automaticUnbound);
+        }
+        private void refresh(ProfileModel p,Catalog c){applyEffective(p,c);setSnapshot(p,values(p));}
         public ProfileModel editor(Catalog c,String id){ProfileModel p=new ProfileModel();applyValues(p,base(c,id));return p;}
         public String source(ProfileModel p,String key,Catalog c){
             if(overrides(p)!=null && overrides(p).has(key))return "Game override";

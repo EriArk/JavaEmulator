@@ -79,7 +79,9 @@ public final class TouchGapsTest implements TouchDeck.Sink {
         for (String engine : new String[]{"java", "espboy", "thumby_color"}) {
             ProfileModel profile = load(catalog, engine);
             String saved = CONTROLS.values(profile).toString();
-            TouchDeck phone = deck(profile, 1.5f, 540, 846);
+            // The editor retains the full row, including unassigned slots on the boards.
+            TouchDeck phone = TouchDeck.forEditor(profile, 1.5f, this);
+            phone.layout(540, 846);
             RectF l = bounds(phone, LEFT), r = bounds(phone, RIGHT), digits = bounds(phone, SWITCH);
             System.out.println(engine + " R " + r.left + ".." + r.right + " L " + l.left + ".." + l.right
                     + " 123 " + digits.left + ".." + digits.right);
@@ -99,6 +101,26 @@ public final class TouchGapsTest implements TouchDeck.Sink {
             assertNotNull(key(phone, "literal:50"));
             phone.moveButton(LEFT, 0, 0);
             assertEquals(l.left, bounds(phone, LEFT).left, 0);
+
+            TouchDeck game = deck(profile, 1.5f, 540, 846);
+            tap(game, RIGHT, r.right - 1, "java".equals(engine) ? -7 : '9');
+            if (leftCodes.length == 0) {
+                assertFalse(game.containsKey(l.left, l.centerY()));
+                assertFalse(game.down(1, l.right - 1, l.centerY()));
+            } else {
+                assertEquals(l.left, bounds(game, LEFT).left, 0);
+                assertEquals(l.right, bounds(game, LEFT).right, 0);
+                tap(game, LEFT, l.left, leftCodes);
+                tap(game, LEFT, l.right - 1, leftCodes);
+            }
+            if ("java".equals(engine)) {
+                assertTrue(game.down(2, digits.left, digits.centerY()));
+                assertTrue(game.up(2));
+                assertNotNull(key(game, "literal:50"));
+            } else {
+                assertFalse(game.containsKey(digits.left, digits.centerY()));
+                assertFalse(game.down(2, digits.centerX(), digits.centerY()));
+            }
             assertEquals(saved, CONTROLS.values(profile).toString());
             CONTROLS.capture(profile);
             assertTrue(profile.sharedOverrides.entrySet().isEmpty());

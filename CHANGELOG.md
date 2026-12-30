@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Filter unused buttons on inherited touch layouts
+
+Filter unused buttons and the empty digit layer on adapted defaults. [Checks and local edit limit](docs/checks/2026-12-30-touch-visibility.md) cover 41 host tests, 40 byte comparisons and 27 Android probe tests. Local only.
+
 ## 2026-12-30 — GP32 homebrew access to SmartMedia (#87, #161)
 
 Added [GP32 direct-boot SmartMedia callbacks](docs/checks/2026-12-30-gp32-song.md) locally. yAnl reopened an edited song from a separate generated card. The test required no system firmware. Existing no-card states were checked independently.

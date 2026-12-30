@@ -157,6 +157,10 @@ public final class TouchTemplate {
 
     /** Automatic inheritance must leave working actions without a manual mapping step. */
     JsonObject defaultsFor(ProfileModel target) {
+        return defaultsFor(target, null);
+    }
+
+    JsonObject defaultsFor(ProfileModel target, Set<String> automaticUnbound) {
         if (compatible(target)) return values(draft(target));
         PlatformControls controls = target.platformControls;
         // Only the native Playdate layout has the rotary control.
@@ -185,6 +189,11 @@ public final class TouchTemplate {
                 bindSystem(result,map,"soft_right",KEYCODE_BUTTON_START,'9');
                 for (char digit : "0123456789*#".toCharArray())
                     result.touchGamepadMappings.put("literal:" + (int)digit, ControllerInput.UNBOUND);
+                // A deliberately unbound source slot is still a user choice on the target.
+                if (automaticUnbound != null) result.touchGamepadMappings.forEach((slot, code) -> {
+                    if (code == ControllerInput.UNBOUND && (source.touchGamepadMappings == null
+                            || !code.equals(source.touchGamepadMappings.get(slot)))) automaticUnbound.add(slot);
+                });
             }
         }
         // Keep only extras with a verified equivalent action. Never match on guest numbers alone.

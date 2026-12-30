@@ -23,12 +23,15 @@ import com.google.gson.annotations.SerializedName;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Objects;
+import java.util.Set;
 
 import javax.microedition.lcdui.keyboard.KeyMapper;
 import javax.microedition.lcdui.keyboard.VirtualKeyboard;
 import javax.microedition.util.ContextHolder;
 
 import ru.playsoftware.j2meloader.BuildConfig;
+import ru.playsoftware.j2meloader.input.ControllerInput;
 import ru.playsoftware.j2meloader.util.SparseIntArrayAdapter;
 
 public class ProfileModel {
@@ -246,6 +249,24 @@ public class ProfileModel {
     @SerializedName("touchControlSet")
     public String touchControlSet;
     transient boolean usesTouchDefault;
+    private transient Set<String> automaticUnbound;
+    private transient String automaticProfileId;
+
+    void setAutomaticUnbound(Set<String> slots) {
+        automaticUnbound = slots;
+        automaticProfileId = sharedProfileId;
+    }
+
+    // A preview can replace the assignment in place and undo it on the same model.
+    // An explicit mapping table owns every slot, even when it matches the default.
+    public boolean isAutomaticallyUnbound(String slot) {
+        if (automaticUnbound == null || !automaticUnbound.contains(slot)
+                || !Objects.equals(automaticProfileId, sharedProfileId)
+                || sharedOverrides != null && sharedOverrides.has("touchGamepadMappings")) return false;
+        Integer code = touchGamepadMappings == null ? null : touchGamepadMappings.get(slot);
+        return code != null && code == ControllerInput.UNBOUND;
+    }
+
     @SerializedName("forcePhoneKeypad")
     public boolean forcePhoneKeypad;
 	@SerializedName("touchKeypadOverlay")

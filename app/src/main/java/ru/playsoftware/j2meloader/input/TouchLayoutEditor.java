@@ -1111,7 +1111,7 @@ public final class TouchLayoutEditor extends Dialog {
         Preview(Context context) {
             super(context); setContentDescription(getContext().getString(R.string.controls_touch_preview));
             host = new TouchPreviewHost(context, TouchLayoutEditor.this.getWindow().getDecorView(), draft);
-            deck=new TouchDeck(draft,density,new TouchDeck.Sink() {
+            deck=TouchDeck.forEditor(draft,density,new TouchDeck.Sink() {
                 public void press(int key) { } public void release(int key) { } public void repeat(int key) { }
                 public void feedback() { } public void invalidate() { Preview.this.invalidate(); }
             });
