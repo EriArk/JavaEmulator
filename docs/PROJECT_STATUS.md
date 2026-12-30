@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Offline Reborn dependency inventory (#84, #161) (2026-12-30)
+
+[The Reborn kernel graph](checks/2026-12-30-reborn-meta.md) resolved offline. All 146 registry archives matched the lock. Thirty of 57 Linux dependencies have matching artifact candidates. The other 27 still need build work, including three with a different feature selection. This inventory gives no Android or full-kernel result.
+
 ## Hartung homebrew level and cold restore (#110, #161) (2026-12-30)
 
 [Bellwake 1.0](checks/2026-12-30-master-play.md) reached port with all three bells on the final move. After saving during a tone with two keys held, a second Linux process matched the next 185 frames and 148,000 stereo pairs. This new homebrew uses a test reset stub. Original firmware startup, third-party games, Android and hardware remain open.
