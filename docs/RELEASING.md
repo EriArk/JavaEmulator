@@ -91,25 +91,26 @@ is a separate debug package. Neither establishes public availability.
 
 ### In-app delivery
 
-Record each delivery separately, including skipped channels. A release page
-and website links alone do not update **Archive → App updates**.
-Follow the [catalogue procedure](../archive/packages/README.md#serving-a-catalogue).
-Fetch the current signed catalogue from the app's HTTPS endpoint. Verify
-its signature against the key in the previous APK before preparing a newer
-revision. Keep the last RC 11 offers for both original ABIs when adding an
-ARM64 offer for `io.github.eriark.abyssme.app`. Use the APK downloaded from
-the final release URL for size, checksum, ABI, version, SDK and certificate.
-Verify the served bytes after deployment. Check the offer, verification and
-in-place installation from RC 12 or its successor. Confirm the original
-package has no cross-signer offer.
+For the [signing transition](checks/2026-12-31-signing.md), ask both
+audiences to **download the new APK manually**. A previous installation
+cannot authenticate the new catalogue key. Keep the RC 12 public package
+and APK signer. Verify an Android installation over RC 12 with the
+library and saves intact. The replacement tester uses a distinct package,
+so keep the old installation until a transfer and its saved data have
+been checked. Never suggest uninstalling it to fix a signature mismatch.
 
-For an approved private tester update, follow the [RC 10](checks/2026-12-19-rc10.md) and
-[RC 11](checks/2026-12-20-rc11.md) distribution records. Verify the existing
-tester package ID, signer and in-place upgrade first. Preserve the private
-Nextcloud APK and feed file IDs. Compare the original download with the
-tested APK before updating the signed tester feed. Verify its revision and
-the update check from the previous tester. Keep private links and update
-material out of the public release and the website.
+Follow the [catalogue procedure](../archive/packages/README.md#serving-a-catalogue).
+Use the final downloaded APK for size, checksum, ABI, version, SDK and
+certificate. Publish only after testing. Verify the served envelope and
+the **Archive → App updates** screen from an installation with the new key.
+The new baseline omits old offers. Advance the public and tester revisions
+independently. Record skipped channels as well as successful deliveries.
+
+For an approved tester release, preserve the Nextcloud APK and feed file
+IDs as in [RC 11](checks/2026-12-20-rc11.md). Compare the original
+download with the tested APK before updating the signed tester feed.
+Keep tester material out of the public GitHub release and website.
+Use the established Discord distribution channel for the tester link.
 
 For combined builds, use `-PsymbianRelease=true` for every build, inventory
 and APK verification command. Prepare `tools/prepare-release-sources.ps1 -Symbian`

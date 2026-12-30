@@ -16,17 +16,23 @@ BASE = SIGN['ROOT'] / 'archive/packages/baseline.json'
 class UpdateChannelTest(unittest.TestCase):
     def setUp(self):
         self.public = json.loads(BASE.read_bytes())
-        self.offer = dict(self.public['updates'][0], channel='tester',
-                          url='https://example.invalid/test.apk')
+        package, cert = next(iter(SIGN['PUBLIC_APKS'].items()))
+        self.public['updates'] = [dict(channel='public', package=package, certificate=cert,
+                                       abi='arm64-v8a', minSdk=29, size=42, versionCode=999,
+                                       version='fixture', sha256='1' * 64,
+                                       url='https://example.invalid/public.apk',
+                                       notes='https://example.invalid/notes')]
+        self.offer = dict(self.public['updates'][0], channel='tester', url='https://example.invalid/test.apk')
         self.offer['package'], self.offer['certificate'] = next(iter(SIGN['TESTER_APKS'].items()))
         self.tester = dict(schemaVersion=1, version=1, games=[], updates=[self.offer])
 
-    def test_public_identities_can_coexist(self):
+    def test_legacy_packages_rejected_after_key_change(self):
         CHECK(self.public)
-        package = 'io.github.eriark.abyssme.app'
-        self.public['updates'].append(dict(self.public['updates'][0], package=package,
-                                           certificate=SIGN['PUBLIC_APKS'][package], versionCode=9999))
-        CHECK(self.public)
+        for feed, tester in [(self.public, False), (self.tester, True)]:
+            entry = feed['updates'][0]
+            entry['package'] = entry['package'].replace('.app', '')
+            with self.assertRaises(ValueError):
+                CHECK(feed, tester=tester)
 
     def test_mixed_or_relabelled_feed(self):
         CHECK(self.tester, tester=True)

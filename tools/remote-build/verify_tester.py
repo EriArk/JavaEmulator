@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
 """Check the private tester's compiled platform gates and reflective installers."""
+import argparse
 from collections import Counter
 from pathlib import Path
 import re
-import sys
 from zipfile import ZipFile
 
 from joint import catalogue, provider_classes
@@ -26,6 +26,15 @@ def check_selection(configs, definitions):
     return {i: labels[i] for i in sorted(actual)}, len(providers)
 
 
+def verify_update_assets(archive):
+    names = Counter(archive.namelist())
+    for name in ('catalogue-key.der', 'catalogue.signed.json'):
+        path = 'assets/archive/' + name
+        reviewed = catalogue.ROOT / 'archive/packages' / name
+        if names[path] != 1 or archive.read(path) != reviewed.read_bytes():
+            raise ValueError(f'Unexpected tester update asset: {name}')
+
+
 def verify(archive):
     configs, seen, classes = [], set(), Counter()
     for item in archive.infolist():
@@ -44,7 +53,13 @@ def verify(archive):
 
 
 if __name__ == '__main__':
-    with ZipFile(Path(sys.argv[1])) as apk:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--for-signing', action='store_true')
+    parser.add_argument('apk', type=Path)
+    args = parser.parse_args()
+    with ZipFile(args.apk) as apk:
+        if args.for_signing:
+            verify_update_assets(apk)
         shelves, count = verify(apk)
     print(f'Compiled tester selection: {len(shelves)} shelves, {count} reflective installers')
     for number, label in shelves.items():

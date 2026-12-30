@@ -18,9 +18,9 @@ Run the service tests and refresh the coverage inventory before publication.
 
 ## Playable Museum coverage
 
-**Revision 26.** This revision updates the two public APK offers. The museum edition introduced in revision 25 includes 90 readings, 36 tours and a Playdate note. It also updates all 45 game descriptions. A public RC 10 installation can download the short text. The [RC 11 reader](../../docs/checks/2026-12-20-rc11.md) displays the chapters as well.
+**Revision 27, local baseline.** The replacement catalogue key starts with no app offers. The first APK using this key must be downloaded manually. The museum edition introduced in revision 25 includes 90 readings, 36 tours and a Playdate note. It also updates all 45 game descriptions. A public RC 10 installation can download the short text. The [RC 11 reader](../../docs/checks/2026-12-20-rc11.md) displays the chapters as well.
 
-The public update offers target 1.0.0 RC 11, build 354. Use the shared app repository lookup for J-SKY, Star i-appli, DoJa and KDDI EZplus. Older clients can misclassify these games as external handhelds and lose Play and Install actions. The current Archive targets updated clients and uses one catalogue.
+Use the shared app repository lookup for J-SKY, Star i-appli, DoJa and KDDI EZplus. Older clients can misclassify these games as external handhelds and lose Play and Install actions. The current Archive targets updated clients and uses one catalogue.
 
 The [candidate list](MUSEUM_GAME_CANDIDATES.md) records rights and engineering work in progress. The [generated inventory](museum-coverage.json) matches signed games to stable shelf and exhibit IDs. Its build flags refer to the platform registry. They do not indicate that a particular public APK has received these editions. The deficit is computed per shelf so an extra game for Java ME cannot fill a missing slot elsewhere.
 
@@ -40,7 +40,7 @@ Before distribution, run `python3 tools/archive/museum-coverage.py --apk public.
 2. Edit baseline.json and increment the integer revision, including for removals. Game IDs persist across editions. The games array contains the shelf, title, version, author, license, notice, HTTPS source and artifact addresses, filename, byte size and SHA-256. The asset preparation task reads package names and delivery modes from this file.
 3. Validate any systemResources against engine code and an actual APK. These entries describe engine-owned defaults and the path of a user override relative to the active library. The Archive checks the bundled bytes and validates original Thumby and PicoSystem overrides with the same format rules as the system picker. The first screen explains which firmware is in use or names the file needing attention. File details shows the individual checks, license and provenance. It does not copy firmware over the override.
 4. For an updates entry, inspect the exact published APK using apksigner verify --print-certs and aapt dump badging. Record channel, application ID, version code, display version, ABI, minimum SDK, signer certificate SHA-256, size, artifact digest, official HTTPS address and release notes. Read each asset's download URL from the published release and fetch that exact URL before signing the catalogue. GitHub draft assets can have temporary untagged URLs. Keep private tester URLs out of the public baseline. Ordinary game packages cannot invoke the Android package installer.
-5. Run tools/archive/sign-catalogue.py with the reviewed baseline, output envelope and --key pointing to the maintainer's separate catalogue key. The private PEM stays outside the repository and the build host. Keep a protected backup. Only the public DER and signed JSON are committed. A key change requires a trusted client update with an explicit migration before publishing revisions signed solely by the new key.
+5. Run `tools/archive/sign-catalogue.py` in the isolated signing environment with the reviewed baseline, output envelope and `--key` pointing to the separate catalogue key. For encrypted input, supply `--pass-file` with the protected local path. Keep private signing material outside source trees, build jobs and web roots. Only the public DER and signed JSON belong in Git. A key change needs a manually installed client with the new public key.
 6. The Android build verifies the payload against the exact baseline bytes, its RSA/SHA-256 signature and the packaged game checksums. Run the catalogue instrumentation and the game archive service tests. Publishing is separate from signing and building.
 
 The envelope fields are key (SHA-256 of the DER-encoded SubjectPublicKeyInfo), payload (base64 of the exact JSON bytes) and signature (base64 RSA PKCS#1 v1.5/SHA-256 over those bytes). Schema 1 uses a monotonically increasing version. The client rejects rollback, conflicting equal revisions and unknown signing keys. Failed refreshes retain the previously accepted file, with a bundled fallback if the local cache becomes unreadable. Removing an item from discovery leaves installed copies and saves alone.
@@ -79,7 +79,7 @@ Archive → Museum content checks the catalogue manually and offers single or ba
 
 ## Serving a catalogue
 
-The existing archive service serves GET /v1/packages/catalogue when ARCHIVE_SIGNED_CATALOGUE points to a readable envelope. Replace the reviewed file atomically, then verify its bytes over the intended HTTPS route. Keep the signing key off the web server. This route is independent of the on-demand metadata POST /v1/card and has no AI or account dependency.
+The existing archive service serves GET /v1/packages/catalogue when ARCHIVE_SIGNED_CATALOGUE points to a readable envelope. Replace the reviewed file atomically, then verify its bytes over the intended HTTPS route. Keep signing keys inaccessible to the web service. This route is independent of the on-demand metadata POST /v1/card and has no AI or account dependency.
 
 ## Private updates and scheduled checks
 

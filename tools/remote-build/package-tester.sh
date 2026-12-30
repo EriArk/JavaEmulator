@@ -12,18 +12,23 @@ host_tools="$HOME/.cache/abyssme-local/host-tools"
 bt=${ANDROID_BUILD_TOOLS:-"$host_tools/build-tools-34"}
 export JAVA_HOME=${JAVA_HOME:-"$host_tools/jdk21"}
 export PATH="$JAVA_HOME/bin:$PATH"
-keystore=${ABYSSME_TEST_KEYSTORE:-"$HOME/.cache/abyssme-local/cache/home/.android/debug.keystore"}
-expected=b66b26fbdf717e14106fec613c63feaa2042d711234daf9e01b6d4b0f0ab84a8
+signer=${ABYSSME_TEST_SIGNER:?Configure the isolated tester signing command}
+[[ "$signer" = /* && -f "$signer" && -x "$signer" ]]
+expected=423f8da5052f68305da02b329b7b67aafb8294bcdd08c6c1f4997a9779bca2db
 output="$ABYSSME_ARTIFACTS/AbyssME-testers-arm64.apk"
 
 "$bt/aapt" dump badging "$input" > "$ABYSSME_EVIDENCE/badging.txt"
-grep -q "^package: name='io.github.eriark.abyssme.dingoocheck.debug'" "$ABYSSME_EVIDENCE/badging.txt"
-python3 -B "$(dirname "$0")/verify_tester.py" "$input" > "$ABYSSME_EVIDENCE/tester-platforms.tsv"
+grep -Fq "package: name='io.github.eriark.abyssme.app.dingoocheck.debug' " "$ABYSSME_EVIDENCE/badging.txt"
+grep -Fxq "native-code: 'arm64-v8a'" "$ABYSSME_EVIDENCE/badging.txt"
+python3 -B "$(dirname "$0")/verify_tester.py" --for-signing "$input" > "$ABYSSME_EVIDENCE/tester-platforms.tsv"
 python3 -B "$(dirname "$0")/../../engines/symbian/runtime_assets.py" "$input"
 "$bt/zipalign" -f -p 4 "$input" aligned.apk
-"$bt/apksigner" sign --v4-signing-enabled false --ks "$keystore" --ks-key-alias androiddebugkey \
-    --ks-pass pass:android --key-pass pass:android --out "$output" aligned.apk
-"$bt/apksigner" verify --print-certs "$output" > "$ABYSSME_EVIDENCE/certificate.txt"
+"$signer" "$PWD/aligned.apk" "$output"
+"$bt/apksigner" verify --verbose --print-certs "$output" > "$ABYSSME_EVIDENCE/certificate.txt"
+grep -Fxq "Number of signers: 1" "$ABYSSME_EVIDENCE/certificate.txt"
 grep -Fxq "Signer #1 certificate SHA-256 digest: $expected" "$ABYSSME_EVIDENCE/certificate.txt"
 "$bt/zipalign" -c -p 4 "$output"
+"$bt/aapt" dump badging "$output" | cmp - "$ABYSSME_EVIDENCE/badging.txt"
+python3 -B "$(dirname "$0")/verify_tester.py" --for-signing "$output" | cmp - "$ABYSSME_EVIDENCE/tester-platforms.tsv"
+python3 -B "$(dirname "$0")/../../engines/symbian/runtime_assets.py" "$output"
 (cd "$ABYSSME_ARTIFACTS" && sha256sum "$(basename "$output")") > "$ABYSSME_EVIDENCE/SHA256SUMS"

@@ -11,6 +11,14 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-31 — Replacement tester and catalogue keys
+
+**Local preparation.** [New signing identities](docs/checks/2026-12-31-signing.md)
+and a signed revision 27 baseline are ready for the next APKs. Previous
+installations cannot discover this transition through in-app updates.
+The public RC 12 signing identity remains unchanged. No new APK or feed
+was published.
+
 ## 2026-12-31 — Samsung bada and Gizmondo on ARM64
 
 **Local development.** The [Android native builds](docs/checks/2026-12-31-joint-native.md)

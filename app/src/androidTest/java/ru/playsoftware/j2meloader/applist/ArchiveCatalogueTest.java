@@ -487,8 +487,13 @@ public class ArchiveCatalogueTest {
             JSONObject doc = new JSONObject().put("version",1).put("schemaVersion",1)
                     .put("games",new org.json.JSONArray()).put("updates",new org.json.JSONArray());
             assertTrue(feed.accept(sign(key,doc)));
-            JSONObject original = new ArchiveCatalogue(app).feed.baseline.getJSONArray("updates").getJSONObject(0);
-            doc.put("version",2).getJSONArray("updates").put(new JSONObject(original.toString()));
+            // The embedded catalogue can legitimately have no pending APKs.
+            String hash = String.join("", java.util.Collections.nCopies(64, "0"));
+            JSONObject offer = new JSONObject().put("channel", "public").put("package", "org.example.test")
+                    .put("versionCode", 2).put("version", "2").put("minSdk", 29).put("abi", "arm64-v8a")
+                    .put("size", 42).put("certificate", hash).put("sha256", hash)
+                    .put("url", "https://example.invalid/app.apk").put("notes", "https://example.invalid/notes");
+            doc.put("version",2).getJSONArray("updates").put(offer);
             rejected(() -> feed.accept(sign(key,doc)));
             assertEquals(1,feed.current().getLong("version"));
             doc.getJSONArray("updates").getJSONObject(0).put("channel","tester");

@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Tester distribution gates without a private APK."""
 from collections import Counter
+from io import BytesIO
 import unittest
+from zipfile import ZipFile
 
 import verify_tester as tester
 
@@ -18,6 +20,18 @@ class CombinedTester(unittest.TestCase):
         self.assertEqual(set(shelves), self.ids)
         self.assertIn(61, shelves)
         self.assertEqual(count, len(self.providers))
+
+    def test_update_assets_match_current_baseline(self):
+        for changed in (None, 'catalogue-key.der', 'catalogue.signed.json'):
+            with self.subTest(changed=changed), ZipFile(BytesIO(), 'w') as apk:
+                for name in ('catalogue-key.der', 'catalogue.signed.json'):
+                    path = tester.catalogue.ROOT / 'archive/packages' / name
+                    apk.writestr('assets/archive/' + name, b'old' if name == changed else path.read_bytes())
+                if changed:
+                    with self.assertRaisesRegex(ValueError, 'update asset'):
+                        tester.verify_update_assets(apk)
+                else:
+                    tester.verify_update_assets(apk)
 
     def test_without_siemens_is_not_a_tester(self):
         with self.assertRaisesRegex(ValueError, r'missing \[61\]'):

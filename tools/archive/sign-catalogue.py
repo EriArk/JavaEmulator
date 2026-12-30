@@ -16,11 +16,10 @@ ROOT = Path(__file__).resolve().parents[2]
 PINNED_KEY = ROOT / 'archive/packages/catalogue-key.der'
 # Android checks both the package and APK certificate before displaying an offer.
 PUBLIC_APKS = {
-    'io.github.eriark.abyssme': '722b6f8e74090bd3895eb0bc76433333c637e881758fc10ac276dd214499c38f',
     'io.github.eriark.abyssme.app': 'a4db12b2733b127ce29b935de77a644f3a471dc861dcdac358082662f91e11f3',
 }
 TESTER_APKS = {
-    'io.github.eriark.abyssme.dingoocheck.debug': 'b66b26fbdf717e14106fec613c63feaa2042d711234daf9e01b6d4b0f0ab84a8',
+    'io.github.eriark.abyssme.app.dingoocheck.debug': '423f8da5052f68305da02b329b7b67aafb8294bcdd08c6c1f4997a9779bca2db',
 }
 
 
@@ -131,14 +130,16 @@ def main():
     parser.add_argument('catalogue', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--key', type=Path, required=True)
+    parser.add_argument('--pass-file', type=Path, help='Read the encrypted key passphrase from this file')
     parser.add_argument('--tester', action='store_true', help='Sign the independent private tester feed')
     args = parser.parse_args()
     raw = args.catalogue.read_bytes()
     check_catalogue(json.loads(raw), tester=args.tester)
-    public = subprocess.check_output(['openssl', 'pkey', '-in', args.key, '-pubout', '-outform', 'DER'])
+    unlock = ['-passin', 'file:' + str(args.pass_file)] if args.pass_file else []
+    public = subprocess.check_output(['openssl', 'pkey', '-in', args.key, *unlock, '-pubout', '-outform', 'DER'])
     if public != PINNED_KEY.read_bytes():
         parser.error('The catalogue signing key does not match the public key trusted by the app')
-    signature = subprocess.check_output(['openssl', 'dgst', '-sha256', '-sign', args.key], input=raw)
+    signature = subprocess.check_output(['openssl', 'dgst', '-sha256', '-sign', args.key, *unlock], input=raw)
     envelope = dict(key=hashlib.sha256(public).hexdigest(), payload=encode(raw), signature=encode(signature))
     tmp = None
     try:

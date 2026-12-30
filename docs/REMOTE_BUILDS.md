@@ -32,8 +32,12 @@ On the Linux maintainer workstation, the SSH alias for this host is `abyssdeck-s
 
 Run the full local packaging command with the disk-backed launcher. SDK and
 Gradle compilation still use the server. For a prepared combined tester APK,
-the following command aligns it, signs it with the existing tester key and
-checks the package ID, signing certificate and alignment. Before signing,
+the following command aligns it and calls the isolated signing service.
+Set `ABYSSME_TEST_SIGNER` to the absolute path of the trusted executable
+that accepts the aligned input and the output path. Only the APK travels
+between the workstation and signer. The replacement tester uses
+`io.github.eriark.abyssme.app.dingoocheck.debug`. The client checks
+the package ID, ARM64 ABI, certificate, catalogue and alignment. Before signing,
 the [tester check](../tools/remote-build/verify_tester.py) reads the app's
 compiled DEX flags, compares the enabled shelves with the full tester
 inventory (currently 90, including Siemens) and checks that each external

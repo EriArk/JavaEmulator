@@ -811,6 +811,11 @@ if (providers.gradleProperty('dojaProbe').orNull == 'true') {
 }
 
 if (findProject(':pmb887x-probe') != null) {
+    // The replacement combined tester must install beside the original
+    // tester. Retain the channel suffix used by Archive and scheduled checks.
+    if (findProject(':dingoo-probe') != null) {
+        android.buildTypes.debug.applicationIdSuffix = '.app.dingoocheck.debug'
+    }
     dependencies.add('debugImplementation', project(':pmb887x-probe'))
     android.buildTypes.debug.buildConfigField 'boolean', 'PMB887X_PROBE', 'true'
     android.buildTypes.debug.buildConfigField 'boolean', 'PMB887X_PORTABLE', (providers.gradleProperty('pmbCore').orNull == 'portable').toString()

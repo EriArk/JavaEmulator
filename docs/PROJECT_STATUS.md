@@ -16,6 +16,14 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Replacement signing identities (2026-12-31)
+
+**Local preparation.** The [signing transition](checks/2026-12-31-signing.md)
+retains the RC 12 public APK signer and replaces the tester certificate
+and the shared catalogue key. Revision 27 is signed locally. Both
+audiences will need to download the first new APK manually. The replacement
+tester has a separate package to protect existing data.
+
 ## In-app updates (2026-12-31)
 
 The [live catalogue check](checks/2026-12-31-app-updates.md) verified

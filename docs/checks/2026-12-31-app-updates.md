@@ -15,8 +15,8 @@ Both the manual screen and scheduled notification use
 [`ArchiveUpdates.available`](../../app/src/main/java/ru/playsoftware/j2meloader/applist/ArchiveUpdates.java).
 They check the channel, increasing build number, package, certificate,
 SDK and process ABI. The installer checks the downloaded APK again.
-Retain both legacy entries in the public catalogue when adding an update
-for the new application. See [delivery steps](../RELEASING.md#in-app-delivery).
+The subsequent [key change](2026-12-31-signing.md) starts a new baseline
+without legacy offers. See [delivery steps](../RELEASING.md#in-app-delivery).
 
 Four [offline tests](../../tools/archive/test_sign_catalogue.py) passed
 for coexistence, channel separation, application certificates, private
