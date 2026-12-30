@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Native credits for the iPhone source build (#161)
+
+**Local tooling.** Prepare the two missing third-party credit files from the reviewed iPhone checkout. Five focused tests passed. The tool writes a separate bundle and leaves existing stages intact. [Checks](docs/checks/2026-12-30-iphone-credits.md).
+
 ## 2026-12-30 — GP32 paired checkpoints and shared audio pause (#87, #161)
 
 **Local source and private tests.** Wait for output pause and flush to complete before resuming handheld audio. Recover a failed transition on the next start. Checked eight host cases and the Android stream sequence. Separately loaded two independent GP32 checkpoints after cross-extension reimports. [Audio](docs/checks/2026-12-30-handheld-audio.md) · [GP32](docs/checks/2026-12-30-gp32-pair.md).

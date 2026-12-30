@@ -93,6 +93,31 @@ including the GNU guest sources. Repack only after reviewing the new
 libraries, source coverage and notices. The [host record](../../docs/checks/2026-12-30-iphone-offline.md)
 lists what was exercised and what still requires the builder.
 
+### Optional native credits for the 16 KiB candidate
+
+After restoring the checkout, use the [credit helper](../../tools/iphone-probe/credits.py)
+from the project root with Python 3.11 or newer. Choose a fresh directory
+under the ignored `build/` tree, separate from the checkout and the stage.
+Only the two upstream texts and their [existing pins](../../tools/iphone-probe/notice-inputs.sha256)
+are needed from the notice review. No Cargo resolution or native build is needed.
+
+```sh
+umask 077
+credits="$PWD/build/iphone-16k-credits"
+python3 -B tools/iphone-probe/credits.py create "$checkout" "$credits"
+python3 -B tools/iphone-probe/credits.py verify "$checkout" "$credits"
+```
+
+Open `SDL-yuv2rgb.txt` and `OpenAL-Soft-BSD-3Clause.txt` directly in that
+private directory. Both commands print the SHA-256 and proposed archive
+path for each file. The helper checks the original bytes, including line
+endings, and refuses to overwrite an existing directory.
+
+Keep this bundle outside `build/iphone`. The current candidate checks
+reject extra files. The **About → Licenses** dialog reads a separate HTML
+asset. Creating the bundle does not package or display the notices. See
+the [host evidence and packaging handoff](../../docs/checks/2026-12-30-iphone-credits.md).
+
 ### Source and compatibility checks
 
 The staging tool compares the guest libraries, fonts, notices and source manifests in the upstream APK with all 28 entries in the pinned Git directories. For the GNU guest libraries, run `bash engines/iphone/prepare-guest-sources.sh /path/to/release-sources` to produce the Apple source archives and checksums identified by touchHLE. The Android host, modified touchHLE/SDL code and other native dependencies still belong in the corresponding-source package for the final APK.
