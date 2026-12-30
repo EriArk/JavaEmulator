@@ -35,6 +35,43 @@ public class TouchDefaultTest {
         CONTROLS.write(root,c);
         return e;
     }
+    @Test public void justSavedProfileCanBecomeDefaultBeforeClosingTheImport() throws Exception {
+        ProfileModel pad = new ProfileModel();
+        pad.touchLayout = TouchDeck.GAMEPAD;
+        pad.buttonGeometry = new HashMap<>();
+        ButtonGeometry button = new ButtonGeometry();
+        button.x = -.02f;
+        button.y = .09f;
+        button.caption = "Eight";
+        pad.buttonGeometry.put("tall:1:action_bottom", button);
+        TouchTemplate layout = TouchLayoutFile.decode(new ByteArrayInputStream(
+                TouchLayoutFile.encode(new TouchTemplate("ActionProfile", pad))));
+        SharedProfiles.Catalog first = CONTROLS.read(root);
+        SharedProfiles.Entry saved = CONTROLS.create(first, layout.name, TouchTemplate.values(layout.source));
+        saved.controlSet = layout.controlSet;
+        CONTROLS.write(root, first);
+
+        // The confirmation reopens the catalog while the dialog holds the in-memory entry.
+        SharedProfiles.Catalog current = CONTROLS.read(root);
+        SharedProfiles.Entry selected = CONTROLS.find(current, saved.id);
+        assertTrue(saved.sameDefinition(selected));
+        CONTROLS.selectTouchDefault(current, selected, layout.controlSet);
+        CONTROLS.write(root, current);
+        assertEquals(saved.id, CONTROLS.read(root).touchDefaultId);
+        assertEquals(-.02f, open("espboy").buttonGeometry.get("tall:1:action_bottom").x, 0f);
+
+        assertFalse(saved.sameDefinition(null));
+        selected.controlSet = "espboy";
+        assertFalse(saved.sameDefinition(selected));
+        selected.controlSet = saved.controlSet;
+        selected.name = "Changed";
+        assertFalse(saved.sameDefinition(selected));
+        selected.name = saved.name;
+        selected.values.getAsJsonObject("buttonGeometry").getAsJsonObject("tall:1:action_bottom")
+                .addProperty("x", Math.nextUp(button.x));
+        assertFalse(saved.sameDefinition(selected));
+    }
+
     @Test public void importedPadAdaptsAtLaunchAndKeepsExceptionsAfterRestart() throws Exception {
         SharedProfiles.Catalog c = CONTROLS.read(root);
         c.defaults.addProperty("touchOpacity",79);

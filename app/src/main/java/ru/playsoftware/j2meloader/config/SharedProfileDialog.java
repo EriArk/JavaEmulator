@@ -204,8 +204,7 @@ public final class SharedProfileDialog {
                 synchronized (store) {
                     SharedProfiles.Catalog current = store.read(root);
                     SharedProfiles.Entry selected = entry == null ? null : store.find(current,entry.id);
-                    if (entry != null && (selected == null || !selected.values.equals(entry.values)
-                            || !Objects.equals(selected.controlSet,entry.controlSet)))
+                    if (entry != null && !entry.sameDefinition(selected))
                         throw new java.io.IOException(menu.text(R.string.layout_default_changed));
                     store.selectTouchDefault(current,selected,source);
                     store.write(root,current);
@@ -606,8 +605,7 @@ public final class SharedProfileDialog {
                     if (creating) saved = store.create(current,e.name,store.values(draft));
                     else if (e == null) current.defaults = store.values(draft);
                     else {
-                        if (saved == null || !saved.values.equals(e.values) ||
-                                !Objects.equals(saved.controlSet,e.controlSet))
+                        if (!e.sameDefinition(saved))
                             throw new java.io.IOException(menu.text(R.string.layout_default_changed));
                         saved.values = store.values(draft);
                     }

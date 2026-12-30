@@ -41,7 +41,19 @@ public final class SharedProfiles {
         public String controlSet;
         @com.google.gson.annotations.JsonAdapter(SharedValuesAdapter.class)
         public JsonObject values = new JsonObject();
+
+        boolean sameDefinition(Entry current) {
+            return current != null && Objects.equals(id, current.id) && Objects.equals(name, current.name)
+                    && Objects.equals(controlSet, current.controlSet) && sameValues(values, current.values);
+        }
     }
+    // Gson compares a live Float with a parsed decimal as doubles. Even a stored -0.02f
+    // then looks changed. Compare the JSON numbers that actually survive a save, with
+    // no tolerance for a real edit and with explicit nulls still distinct from missing keys.
+    private static boolean sameValues(JsonObject a, JsonObject b) {
+        return a.equals(b) || JsonParser.parseString(a.toString()).equals(JsonParser.parseString(b.toString()));
+    }
+
     public static final class Catalog {
         public int version = 2;
         /** True only for the independent graphics catalog split from Beta 6. */

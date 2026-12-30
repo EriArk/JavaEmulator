@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Apply an imported touch profile immediately (2026-12-30)
+
+Fixed the false profile-change warning when a newly saved layout has fractional button positions. [Android evidence](checks/2026-12-30-touch-android.md) for #190 and #194 includes a two-app import, 35 passing tests, two board mappings, phone-only extras, one game override, undo and three process starts. The square keyboard still clipped the name prompt in this run. These are private Waydroid control tests.
+
 ## ESPboy and Thumby checks in Android WebView (2026-12-30)
 
 The [isolated Android test](checks/2026-12-30-boards-android.md) reproduced the RC 11 missing-module message for both ESPboy and Thumby Color. All four suites passed on Waydroid API 33 with the staged modules. They cover board-specific errors, Thumby Color input, a generated ESP display and two storage paths. This private probe does not establish Retroid or joint APK acceptance.
