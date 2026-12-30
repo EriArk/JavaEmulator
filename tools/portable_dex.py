@@ -70,10 +70,10 @@ def definitions(data):
             yield data[start:end-1].decode('ascii', errors='replace')
 
 
-def verify(archive, selected):
+def verify(archive, selected, *, providers=()):
     """Check actual definitions, including multidex and optional handset players."""
     selected = set(selected)
-    if not selected.intersection(REQUIRED):
+    if not providers and not selected.intersection(REQUIRED):
         return
     found = Counter()
     names = set()
@@ -87,7 +87,7 @@ def verify(archive, selected):
         found.update(definitions(archive.read(item)))
     if 'classes.dex' not in names:
         raise ValueError('Missing primary DEX in standalone APK')
-    required = set().union(*(REQUIRED.get(module, ()) for module in selected))
+    required = set(providers).union(*(REQUIRED.get(module, ()) for module in selected))
     excluded = set().union(*(FORBIDDEN.get(module, ()) for module in selected))
     for module in REQUIRED.keys() - selected:
         excluded.update(REQUIRED[module] - required)

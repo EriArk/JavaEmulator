@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Joint debug provider definitions (2026-12-30)
+
+The joint packaging check now requires each of 80 reflective providers once in DEX. [Separate local checks](checks/2026-12-30-joint-providers.md) found 50 public providers in RC 11 and 30 additional providers plus five existing ones in a new targeted D8 output. These results do not establish a new APK or device run.
+
 ## Export of inherited button combinations (2026-12-30)
 
 Fixed #190 and #194 cases where a game inherited combinations after clearing its own mapping table. Layout export now preserves the active combinations and leaves the game and catalog untouched. Seven [host tests and a storage check](checks/2026-12-30-layout-storage.md) passed. The input was generated, with no Android device interaction.

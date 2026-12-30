@@ -547,6 +547,18 @@ class PortablePackaging(unittest.TestCase):
         self.assertEqual(player.get(android + 'exported'), 'false')
         self.assertFalse(any(n.endswith('.Open') for n in activities))
 
+    def test_reflective_providers_must_be_defined_exactly_once_across_dex_files(self):
+        provider = 'thumby/ThumbyColorLibrary'
+        app = 'espboy/EspboyLibrary'
+        self.merged({'classes.dex': dex([app], [provider]), 'classes2.dex': dex([provider])})
+        with ZipFile(self.app) as archive:
+            portable_dex.verify(archive, [], providers={provider, app})
+        for other in ([], [provider, provider], [app, provider]):
+            self.merged({'classes.dex': dex([app], [provider]), 'classes2.dex': dex(other)})
+            with self.subTest(other=other), ZipFile(self.app) as archive, self.assertRaisesRegex(
+                    ValueError, 'DEX class selection mismatch'):
+                portable_dex.verify(archive, [], providers={provider, app})
+
     def test_wp7_requires_all_portable_runtime_classes(self):
         runtime = cores.ROOT / 'engines/winphone/portable'
         names = {'wp7/runtime/' + path.stem for path in runtime.glob('*.java')}

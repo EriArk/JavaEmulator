@@ -5,6 +5,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZipFile
@@ -96,7 +97,7 @@ def restore(directory, inputs_pin, sources_pin, portable, portable_pin, root=pla
         main.rename(target)
 
 
-def check_config(config):
+def configured_ids(config):
     report = portable_matrix.matrix(config=config)
     published = json.loads((catalogue.ROOT / catalogue.CATALOGUE / 'published.json').read_text(encoding='utf-8'))
     expected = catalogue.inventory(published, 'arm64') | {
@@ -109,7 +110,41 @@ def check_config(config):
             raise ValueError(f'Expected {name}={wanted} in joint debug build')
     _, actual = catalogue.registry(flags)
     catalogue.check_ids(expected, actual, 'Joint public and portable selection')
-    return len(expected)
+    return expected
+
+
+def check_config(config):
+    return len(configured_ids(config))
+
+
+def provider_classes(enabled, directory=catalogue.ROOT / catalogue.JAVA / 'catalog'):
+    """Find the exact reflective package providers for the enabled debug shelves."""
+    # Java, Mophun, Symbian/N-Gage and the Java phone profiles use other importers.
+    external = set(enabled) - {1, 2, 3, 4, 33, 34, 50, 51}
+    source = (directory / 'ExternalLibrary.java').read_text(encoding='utf-8')
+    routes = {}
+    for cases, name in re.findall(
+            r'^[ \t]*((?:case\s+[\w.]+\s*:\s*)+)provider\s*=\s*'
+            r'"io\.github\.eriark\.abyssme\.([\w.$]+)"\s*;\s*break\s*;', source, re.MULTILINE):
+        for key in re.findall(r'case\s+([\w.]+)\s*:', cases):
+            if not key.isdecimal():
+                symbol = re.fullmatch(r'(\w+)\.(\w+)', key)
+                if not symbol:
+                    raise ValueError(f'Unsupported package provider key {key}')
+                data = (directory / (symbol[1] + '.java')).read_text(encoding='utf-8')
+                values = re.findall(rf'\b{symbol[2]}\s*=\s*(\d+)\s*[,;]', data)
+                if len(values) != 1:
+                    raise ValueError(f'Unresolved package provider key {key}')
+                key = values[0]
+            number = int(key)
+            if number in routes:
+                raise ValueError(f'Duplicate package provider for shelf {number}')
+            routes[number] = name.replace('.', '/')
+    missing = sorted(external - routes.keys())
+    if missing:
+        raise ValueError(f'No package provider mapping for shelves {missing}')
+    # Dingoo and Gemei deliberately share one implementation.
+    return {routes[number] for number in external}
 
 
 def public_companions(package):
@@ -163,7 +198,8 @@ class Retained:
 
 
 def verify(inputs, inputs_pin, apk, config, symbian, readelf=None, strict_16k=False):
-    count = check_config(config.read_text(encoding='utf-8'))
+    enabled = configured_ids(config.read_text(encoding='utf-8'))
+    providers = provider_classes(enabled)
     platform.check_pin(inputs, inputs_pin)
     kit.check_paths(inputs, ('',))
     kit.check_paths(apk, ('assets/', 'lib/'))
@@ -179,8 +215,9 @@ def verify(inputs, inputs_pin, apk, config, symbian, readelf=None, strict_16k=Fa
     files = cores.staged(cores.selections(), readelf)
     if files.keys() & companions.keys():
         raise ValueError('Portable stage overlaps retained public components')
-    cores.check_apk(apk, {**files, **companions}, mixed=False)
-    print(f'Joint input and package checks passed for {count} configured shelves. No device or release acceptance.')
+    cores.check_apk(apk, {**files, **companions}, mixed=False, providers=providers)
+    print(f'Joint input and package checks passed for {len(enabled)} configured shelves and '
+          f'{len(providers)} provider classes. No device or release acceptance.')
 
 
 if __name__ == '__main__':

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Joint debug provider definitions
+
+Added joint DEX checks for the package loaders behind 81 shelf IDs, including the shared Dingoo and Gemei implementation. [Five focused tests and an Android 34 compilation](docs/checks/2026-12-30-joint-providers.md) passed with the stated classpath limits. Actual merged app verification is pending.
+
 ## 2026-12-30 — Export of inherited button combinations
 
 Improved .abysslayout export for implicitly assigned first keys, including platform-specific diagonals. [Reimport and storage probes](docs/checks/2026-12-30-layout-storage.md) checked the active actions and existing overrides. Incoming file validation and format versions are unchanged.

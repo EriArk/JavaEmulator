@@ -581,7 +581,7 @@ def check_linux_resources(archive, runners):
                 raise ValueError(f'Unexpected Linux guest input {path}')
 
 
-def check_apk(path, files, mixed):
+def check_apk(path, files, mixed, *, providers=()):
     check_paths(path, ('lib/', 'assets/licenses/', 'assets/rp2040/', 'assets/microvision/',
                        'assets/nokiageos/', 'assets/pmb887x/'))
     with ZipFile(path) as z:
@@ -631,7 +631,7 @@ def check_apk(path, files, mixed):
                 java_players.append('wp7')
             elif WP7_NOTICE in entries:
                 raise ValueError('Unexpected WP7 notice')
-            portable_dex.verify(z, java_players)
+            portable_dex.verify(z, java_players, providers=providers)
         libraries = {library(core) for core in ([*JNI, *WINCE, *PIE] if mixed else selections())
                      if core not in JAVA_ONLY}
         guest = 'assets/rp2040/guest.rom' in files

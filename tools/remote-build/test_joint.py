@@ -173,6 +173,11 @@ class JointInputs(unittest.TestCase):
 
         full = preview(extra=release)
         self.assertEqual(joint.check_config(full), 89)
+        providers = joint.provider_classes(joint.configured_ids(full))
+        self.assertEqual(len(providers), 80)
+        self.assertTrue({'espboy/EspboyLibrary', 'thumby/ThumbyColorLibrary', 'gp2x/LinuxPhoneLibrary$Harmattan',
+                         'exen/ExenLibrary', 'gameking/HartungLibrary', 'pocketpc/GizmondoLibrary'} <= providers)
+        self.assertNotIn('pmb887x/PmbLibrary', providers)
         for field, value in [('JOINT_PREVIEW', 'true'), ('BADA_OSP', 'true'),
                              ('BADA_MARMALADE', 'false'), ('PSION_SIBO', 'false')]:
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
@@ -183,6 +188,23 @@ class JointInputs(unittest.TestCase):
                 joint.check_config(preview(extra=release, exclude=[flag]))
         with self.assertRaises(ValueError):
             joint.check_config(preview(extra=release | {'PMB887X_PROBE', 'PMB887X_PORTABLE'}))
+
+    def test_provider_routes_allow_shared_implementations_and_reject_missing_cases(self):
+        self.assertEqual(joint.provider_classes({1, 6, 7, 34}), {'dingoo/DingooLibrary'})
+        source = self.root / 'ExternalLibrary.java'
+        case = 'case Handset.SHELF: provider = "io.github.eriark.abyssme.test.Player"; break;\n'
+        source.write_text('// ' + case, encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'No package provider'):
+            joint.provider_classes({5}, self.root)
+        source.write_text(case, encoding='utf-8')
+        field = self.root / 'Handset.java'
+        field.write_text('final int SHELF = UNKNOWN;', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Unresolved'):
+            joint.provider_classes({5}, self.root)
+        field.write_text('final int SHELF = 5;', encoding='utf-8')
+        source.write_text(case + case.replace('Handset.SHELF', '5'), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Duplicate'):
+            joint.provider_classes({5}, self.root)
 
 
 if __name__ == '__main__':
