@@ -16,6 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Two independent native OSP contacts (2026-12-30)
+
+Local #75 and #161. [BadaDoom on the Linux host](checks/2026-12-30-osp-session.md)
+now keeps the first touch active when the second lifts. A one-pixel move
+no longer selects Options again. The native test reached the episode menu.
+The Android host still sends one contact at this revision.
+
 ## A scored Gtris line and cold continuation (2026-12-30)
 
 Local #87 and #161. [The yAnl homebrew on Linux](checks/2026-12-30-gp32-gameplay.md)

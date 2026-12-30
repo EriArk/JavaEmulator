@@ -20,7 +20,7 @@ public:
     explicit Phone(const std::string& binary, const std::string& resources, const std::string& saves);
     ~Phone();
     bool frame(u32* pixels);
-    void touch(unsigned type, int x, int y);
+    void touch(unsigned type, int x, int y, unsigned contact = 0);
     bool has_keyboard() const;
     void key(unsigned value, bool down);
     void stop();

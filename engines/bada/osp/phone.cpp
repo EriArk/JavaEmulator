@@ -4,6 +4,12 @@
 #include <cctype>
 
 namespace wave {
+namespace {
+// Give each contact its own Point and opaque TouchEventInfo while keeping
+// the original sizes of the two guest allocations.
+constexpr u32 contacts = 2, point_stride = 16, event_stride = 64;
+}
+
 Phone::Phone(const std::string& binary, const std::string& resources, const std::string& saves)
     : image(binary), ram(ram_end - base),
       display(std::make_unique<Surface>()), drive(std::make_unique<Drive>(resources, saves)) {
@@ -23,10 +29,12 @@ Phone::Phone(const std::string& binary, const std::string& resources, const std:
     write(app_frame + 512, vtable);
     registry = allocate(512);
     write(registry, vtable);
-    point = allocate(32);
-    write(point, vtable);
-    event = allocate(128);
-    write(event, vtable);
+    point = allocate(contacts * point_stride);
+    event = allocate(contacts * event_stride);
+    for (u32 id = 0; id < contacts; ++id) {
+        write(point + id * point_stride, vtable);
+        write(event + id * event_stride, vtable);
+    }
     newlib = allocate(4096);
     for (unsigned i = 1; i <= 3; ++i) write(newlib + i * 4, newlib + 256 * i);
 
@@ -86,18 +94,20 @@ bool Phone::frame(u32* pixels) {
     return true;
 }
 
-void Phone::touch(unsigned type, int x, int y) {
-    if (exited || !listener || type >= 3 || unsigned(x) >= width || unsigned(y) >= height) return;
+void Phone::touch(unsigned type, int x, int y, unsigned contact) {
+    if (exited || !listener || type >= 3 || contact >= contacts ||
+            unsigned(x) >= width || unsigned(y) >= height) return;
     static const char* names[] = {"14OnTouchPressedE", "12OnTouchMovedE", "15OnTouchReleasedE"};
     u32 fn = image.resolve_contains(names[type]);
     if (!fn) return;
     // Osp::Graphics::Point starts with the Object vptr.
-    write(point + 4, u32(x));
-    write(point + 8, u32(y));
+    u32 position = point + contact * point_stride;
+    write(position + 4, u32(x));
+    write(position + 8, u32(y));
     // Deliver the event on a separate callback stack. Direct methods expect
     // the original control when the listener is one of its secondary bases.
     u32 self = listener >= touch_control && listener - touch_control < 4096 ? touch_control : listener;
-    invoke(fn, self, touch_control, point, event);
+    invoke(fn, self, touch_control, position, event + contact * event_stride);
 }
 
 // Some DoomGeneric ports export their input queue as a C ABI. Touch-only
@@ -141,7 +151,11 @@ u32 Phone::dispatch(std::string_view name, const Args& a) {
         else if (name.ends_with("8GetWidthEv")) return width;
         else if (name.ends_with("9GetHeightEv")) return height;
         else if (name.ends_with("13GetPeerHandleEv")) return a[0];
-        else if (name.ends_with("10GetPointIdEv")) return 0;
+        else if (name.ends_with("10GetPointIdEv")) {
+            for (u32 id = 0; id < contacts; ++id)
+                if (a[0] == event + id * event_stride) return id;
+            return 0;
+        }
         else if (name.ends_with("8GetTicksERx")) write<u64>(a[0], millis);
         else if (name.ends_with("6Thread5SleepEl")) millis += std::min(a[0], 1000u);
         else if (name.ends_with("6Thread5StartEv")) {

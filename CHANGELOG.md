@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Two independent native OSP contacts
+
+Separated OSP point IDs and coordinates for two contacts. The [22-frame
+Linux comparison](docs/checks/2026-12-30-osp-session.md) reproduced the
+old selection error and checked the fix. No Marmalade change or device test.
+
 ## 2026-12-30 — A scored Gtris line and cold continuation
 
 Recorded a [GP32 line clear, near miss and cold continuation](docs/checks/2026-12-30-gp32-gameplay.md).

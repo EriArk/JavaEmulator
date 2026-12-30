@@ -37,6 +37,8 @@ int main(int argc, char** argv) {
             for (const auto& e : events) if (i == e.frame) {
                 if (e.kind < 3) p.touch(e.kind, e.x, e.y);
                 else if (e.kind == 3 || e.kind == 4) p.key(e.x, e.kind == 3);
+                // Kind 5 captures a frame. Kinds 6–8 mirror 0–2 for a second contact.
+                else if (e.kind >= 6 && e.kind <= 8) p.touch(e.kind - 6, e.x, e.y, 1);
             }
             if (!p.frame(pixels.data())) { std::cout << "exit " << i << "\n"; break; }
             u32 crc = crc32(0, reinterpret_cast<const Bytef*>(pixels.data()), pixels.size() * 4);

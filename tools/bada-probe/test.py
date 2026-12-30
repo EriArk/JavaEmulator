@@ -41,13 +41,17 @@ def play(exe, res, home, count, inputs, capture_dir=None, frames=()):
         events.extend((i, 5, 0, 0) for i in frames)
     seq = ''.join('%d %d %d %d\n' % event for event in sorted(events))
     out = invoke(*args, events=seq)
+    return frame_log(out), out
+
+
+def frame_log(out):
     video = []
     for line in out.splitlines():
         if line.startswith('frame '):
             _, i, pixel, crc = line.split()
             require(int(i) == len(video), 'Missing frame')
             video.append((int(pixel, 16), int(crc, 16)))
-    return video, out
+    return video
 
 
 class OspTests(unittest.TestCase):
@@ -248,6 +252,18 @@ class OspTests(unittest.TestCase):
         self.assertEqual(outside.read_bytes(), b'old')
 
 
+def check_contacts(out, reference):
+    # Hold Down, tap Up with another finger, then move one pixel within Down.
+    # The cursor blinks at frame 13, so compare the move within that blink.
+    video = frame_log(out)
+    require(len(video) == 22, 'Stopped during overlapping touches')
+    require(video[3] != video[6] and video[9] == video[3], 'Down and Up did not cancel')
+    require(video[17] == video[13], 'Moving within held Down repeated the menu action')
+    require(video[21] != video[17], 'Enter did not open a submenu')
+    if reference:
+        require(video[21][1] == 0xb3677614, 'Expected the episode menu after Enter')
+
+
 def external(root, captures, reference, quick=False):
     exe = root / 'Bin/BadaDoomApp.exe'
     res = root / 'Res'
@@ -305,6 +321,10 @@ def external(root, captures, reference, quick=False):
         print('Native save', len(data), sha256(data).hexdigest())
         print(f'First frame {video[0][1]:08x}, level {video[99][1]:08x}, '
               f'shot {video[149][1]:08x}, loaded {loaded[159][1]:08x}')
+    with tempfile.TemporaryDirectory() as fresh:
+        contacts = Path(__file__).with_name('contacts.seq').read_text(encoding='ascii')
+        check_contacts(invoke(exe, res, fresh, '22', events=contacts), reference)
+        print('Overlapping Down and Up preserved the New Game selection')
 
 
 if __name__ == '__main__':
