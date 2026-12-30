@@ -116,9 +116,21 @@ public final class MenuPrompt {
         }
         actions.addView(cancel, cancelParams);
         actions.addView(ok, new LinearLayout.LayoutParams(0, -1, 1));
+        boolean confirmation = body instanceof TextView && !(body instanceof EditText) && !body.isFocusable();
+        if (confirmation) {
+            cancel.setFocusedByDefault(true);
+            scroll.addOnLayoutChangeListener((v, l, t, r, b, oldL, oldT, oldR, oldB) ->
+                    v.setFocusable(v.canScrollVertically(-1) || v.canScrollVertically(1)));
+        }
         cancel.setOnClickListener(v -> dialog.cancel());
         ok.setOnClickListener(v -> { if (submit.accept()) dialog.dismiss(); });
         dialog.setOnKeyListener((d, code, event) -> {
+            if (confirmation && (code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_DPAD_RIGHT)) {
+                if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0 && !event.isCanceled()) {
+                    (code == KeyEvent.KEYCODE_DPAD_RIGHT ? ok : cancel).requestFocusFromTouch();
+                }
+                return true;
+            }
             if (code != KeyEvent.KEYCODE_BUTTON_A && code != KeyEvent.KEYCODE_BUTTON_B) return false;
             if (event.getAction() == KeyEvent.ACTION_UP && !event.isCanceled()) {
                 View focus = dialog.getCurrentFocus();
@@ -141,7 +153,13 @@ public final class MenuPrompt {
         MenuLayout.watchDialog(dialog);
         dialog.show();
         if (body instanceof EditText) body.requestFocus();
-        else if (body instanceof TextView) cancel.requestFocusFromTouch();
+        else if (confirmation) {
+            // The window can clear a pre-layout focus request when it enters touch mode.
+            cancel.post(() -> {
+                View focus = dialog.getCurrentFocus();
+                if (dialog.isShowing() && (focus == null || focus == scroll)) cancel.requestFocusFromTouch();
+            });
+        } else if (body instanceof TextView) cancel.requestFocusFromTouch();
     }
 
     private static Button button(Context context, int id, String label, int color) {

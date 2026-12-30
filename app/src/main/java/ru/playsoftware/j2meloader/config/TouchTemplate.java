@@ -405,6 +405,7 @@ public final class TouchTemplate {
                     || field.equals("platformTouchMappings") && !nativeKeys(draft)
                     || field.equals("extraTouchButtons") && draft.usesSharedKeypad()
                     || field.equals("touchGamepadMappings") && nativeKeys(draft)) continue;
+            if (field.equals("touchGamepadMappings")) target.touchInheritedUnbound = null;
             target.sharedOverrides.add(field,copy.get(field).deepCopy());
         }
         CONTROLS.capture(target);

@@ -144,7 +144,10 @@ public final class TouchLayoutEditor extends Dialog {
                 if (preview.deck.platformLayout()) {
                     if (draft.platformTouchMappings != null)
                         draft.platformTouchMappings.keySet().removeIf(id -> id.startsWith(draft.platformControls.prefix));
-                } else draft.touchGamepadMappings = null;
+                } else {
+                    draft.touchGamepadMappings = null;
+                    draft.touchInheritedUnbound = null;
+                }
                 preview.rebuild(); buildControls(); return;
             }
             if (draft.touchPlacements != null) for (int i=0;i<2;i++) draft.touchPlacements.remove(preview.deck.placementId(i));
@@ -247,6 +250,7 @@ public final class TouchLayoutEditor extends Dialog {
         to.touchPortraitReach = copy.touchPortraitReach; to.touchLandscapeReach = copy.touchLandscapeReach;
         to.touchPlacements = copy.touchPlacements; to.buttonGeometry = copy.buttonGeometry;
         to.touchGamepadMappings = copy.touchGamepadMappings;
+        to.touchInheritedUnbound = copy.touchInheritedUnbound;
         to.touchChords = copy.touchChords;
         to.touchVisibility = copy.touchVisibility;
         if (copy.usesSharedKeypad()) to.legacyKeypad = copy.legacyKeypad;
@@ -566,8 +570,7 @@ public final class TouchLayoutEditor extends Dialog {
         if (draft.platformControls != null && draft.platformControls.analogSticks() > (right ? 1 : 0)) {
             boolean analog = draft.touchGamepadMappings != null && Integer.valueOf(1).equals(draft.touchGamepadMappings.get(id));
             choice(getContext().getString(R.string.edit_output, stickName), new String[]{getContext().getString(R.string.edit_mapped), getContext().getString(R.string.edit_axes)}, analog ? 1 : 0, i -> {
-                if (draft.touchGamepadMappings == null) draft.touchGamepadMappings = new java.util.HashMap<>();
-                if (i == 1) draft.touchGamepadMappings.put(id, 1); else draft.touchGamepadMappings.remove(id);
+                draft.setGamepadBinding(id, i == 1 ? 1 : null);
                 preview.rebuild();
             });
         }
@@ -611,8 +614,7 @@ public final class TouchLayoutEditor extends Dialog {
             if (draft.platformTouchMappings == null) draft.platformTouchMappings = new java.util.HashMap<>();
             draft.platformTouchMappings.put(id, code);
         } else {
-            if (draft.touchGamepadMappings == null) draft.touchGamepadMappings = new java.util.HashMap<>();
-            draft.touchGamepadMappings.put(id,code);
+            draft.setGamepadBinding(id, code);
         }
         preview.rebuild();
         buildControls();
@@ -753,6 +755,7 @@ public final class TouchLayoutEditor extends Dialog {
                     if (draft.touchChords!=null) draft.touchChords.keySet().removeIf(id ->
                             id.startsWith("literal:") || TouchMappings.index(id)>=0 && !id.startsWith("stick2/"));
                     draft.touchGamepadMappings = next;
+                    draft.touchInheritedUnbound = null;
                     preview.rebuild(); buildControls();
                 });
     }

@@ -235,6 +235,64 @@ public final class TouchAutoVisibilityTest implements TouchDeck.Sink {
         assertArrayEquals(catalog, Files.readAllBytes(new File(root, CONTROLS.FILE).toPath()));
     }
 
+    private ProfileModel openColor(File dir) throws Exception {
+        ProfileModel game = ProfilesManager.loadGameConfig(dir);
+        SharedProfiles.bindControls(game, PlatformControls.forEngine("thumby_color"));
+        return game;
+    }
+
+    @Test public void assigningOneChordDoesNotExposeAnEmptyLayer() throws Exception {
+        File root = temp.getRoot(), dir = new File(root, "configs/color-chord");
+        SharedProfiles.Catalog c = catalog(new ProfileModel(), "phone");
+        CONTROLS.write(root, c);
+        ProfileModel live = openColor(dir);
+        GameEdits edit = new GameEdits(live, ProfilesManager.copy(live), () -> {});
+        edit.draft.setGamepadBinding("soft_left", (int)'#');
+        edit.draft.touchChords = new HashMap<>();
+        edit.draft.touchChords.put("soft_left", new int[]{'#', '*'});
+        assertTrue(edit.save(GameEdits.Scope.LAYOUT, edit.draft));
+        for (ProfileModel p : new ProfileModel[]{live, openColor(dir)}) {
+            TouchDeck deck = play(p);
+            assertNull(find(deck, SWITCH));
+            TouchDeck.Key key = find(deck, "soft_left");
+            assertNotNull(key);
+            events.clear();
+            assertTrue(deck.down(1, key.bounds.centerX(), key.bounds.centerY()));
+            assertTrue(deck.up(1));
+            assertEquals(Arrays.asList(35, 42, -42, -35), events);
+            assertFalse(TouchTemplate.values(p).has("touchInheritedUnbound"));
+        }
+        assertTrue(edit.undoLast());
+        for (ProfileModel p : new ProfileModel[]{live, openColor(dir)}) {
+            assertNull(p.touchInheritedUnbound);
+            assertNull(find(play(p), SWITCH));
+            assertNull(find(play(p), "soft_left"));
+        }
+    }
+
+    @Test public void choosingUnboundOnAnAutomaticSlotRestoresOnlyThatSlot() throws Exception {
+        File root = temp.getRoot(), dir = new File(root, "configs/color-restore");
+        SharedProfiles.Catalog c = catalog(new ProfileModel(), "phone");
+        CONTROLS.write(root, c);
+        ProfileModel live = openColor(dir);
+        GameEdits edit = new GameEdits(live, ProfilesManager.copy(live), () -> {});
+        edit.draft.setGamepadBinding("soft_left", UNBOUND);
+        assertTrue(edit.dirty(GameEdits.Scope.LAYOUT, edit.draft));
+        assertTrue(edit.save(GameEdits.Scope.LAYOUT, edit.draft));
+        ProfileModel reopened = openColor(dir);
+        for (ProfileModel p : new ProfileModel[]{live, reopened}) {
+            assertTrue(p.sharedOverrides.has("touchGamepadMappings"));
+            tap(play(p), "soft_left");
+            assertNull(find(play(p), SWITCH));
+        }
+        CONTROLS.clear(reopened, "touchOpacity", c);
+        tap(play(reopened), "soft_left");
+        CONTROLS.clear(reopened, null, c);
+        assertTrue(ProfilesManager.saveConfig(reopened));
+        assertNull(find(play(openColor(dir)), "soft_left"));
+        assertNull(openColor(dir).touchInheritedUnbound);
+    }
+
     @Test public void savingNewButtonsFromALayoutDraftSurvivesRestartAndReset() throws Exception {
         File root = temp.getRoot(), dir = new File(root, "configs/espboy-edit");
         SharedProfiles.Catalog c = catalog(new ProfileModel(), "phone");
@@ -243,16 +301,18 @@ public final class TouchAutoVisibilityTest implements TouchDeck.Sink {
         SharedProfiles.bindControls(live, PlatformControls.forEngine("espboy"));
         assertNull(find(play(live), SWITCH));
         GameEdits edit = new GameEdits(live, ProfilesManager.copy(live), () -> {});
-        edit.draft.touchGamepadMappings.put("action_left", -7);
-        edit.draft.touchGamepadMappings.put(HASH, (int)'9');
+        edit.draft.setGamepadBinding("action_left", -7);
+        edit.draft.setGamepadBinding(HASH, (int)'9');
         assertTrue(edit.save(GameEdits.Scope.LAYOUT, edit.draft));
         ProfileModel reopened = ProfilesManager.loadGameConfig(dir);
         SharedProfiles.bindControls(reopened, PlatformControls.forEngine("espboy"));
         for (ProfileModel p : new ProfileModel[]{live, reopened}) {
             TouchDeck game = play(p);
             tap(game, "action_left", -7);
+            assertNull(find(game, "action_top"));
             tap(game, SWITCH);
             tap(game, HASH, '9');
+            assertNull(find(game, "literal:48"));
         }
         CONTROLS.clear(reopened, "touchGamepadMappings", c);
         assertTrue(ProfilesManager.saveConfig(reopened));

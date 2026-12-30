@@ -279,6 +279,10 @@ public final class SharedProfiles {
             if(!settings(p)) {setSettings(p,true);setOverrides(p,values(p));}
             if(overrides(p)==null)setOverrides(p,new JsonObject());
             JsonObject now=values(p);
+            if (this == CONTROLS && p.touchInheritedUnbound != null) {
+                // An explicit unbind can change visibility without changing the numeric code.
+                overrides(p).add("touchGamepadMappings", now.get("touchGamepadMappings").deepCopy());
+            }
             if (physical && snapshot(p)!=null) {
                 // Save the binding table, presets and selected index as one unit.
                 for (int i=0; i<3; i++) {
@@ -294,6 +298,8 @@ public final class SharedProfiles {
         public void assign(ProfileModel p,String id,Catalog c){capture(p);setProfileId(p,id);refresh(p,c);}
         public void clear(ProfileModel p,String key,Catalog c){
             capture(p);
+            if (this == CONTROLS && (key == null || key.equals("touchGamepadMappings")))
+                p.touchInheritedUnbound = null;
             if(key==null) setOverrides(p,new JsonObject());
             else if(physical && !key.equals("PlaydateCrankStick")) {
                 for (int i=0; i<3; i++) overrides(p).remove(FIELDS[i]);

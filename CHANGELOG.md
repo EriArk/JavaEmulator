@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Editing one button on a shared touch layout
+
+Fixed the empty number layer returning after an individual binding, kept old custom tables intact and corrected directional focus in text confirmations. [Waydroid evidence](docs/checks/2026-12-30-touch-visibility.md#partial-game-edits-and-controller-confirmation) includes a saved LB + RB chord on Thumby Color and an unaffected ESPboy default. Local control test only.
+
 ## 2026-12-30 — Blank SmartMedia for GP32 homebrew (#87, #161)
 
 Added a source-built, per-game GP32 homebrew card and [host checks](docs/checks/2026-12-30-gp32-blank.md) for FAT12, NAND geometry, refusing existing saves and reopening a new song. The generator has no caller in this change. Local only.

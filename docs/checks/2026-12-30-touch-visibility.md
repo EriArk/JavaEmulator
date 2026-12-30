@@ -40,11 +40,12 @@ used in the probe. This route was traced in source.
   unavailable, the deck closes that layer and omits **123**. The layout
   editor retains both layers for assignment. An available key restores
   access to the number layer.
-* The mapping table is one override. A saved table owns every entry,
+* The mapping table is one override. A pre-existing table owns every entry,
   including any unbound values identical to the default. Explicit empty
   and null overrides stay intact. A standalone copy has no automatic
-  classification until a shared default is resolved. No additional field
-  is written into a catalog, game config or layout file.
+  classification until a shared default is resolved. Automatic adaptation
+  alone adds no field to a catalog, game config or layout file. The
+  per-game exception for new manual edits is described below.
 
 ## Host checks
 
@@ -153,3 +154,46 @@ and `ui/color-post-chord-layer.png` show a returned switch and an empty
 layer. The ESPboy default remained intact. These are production controls
 in a diagnostic activity, without board execution, a combined APK or
 physical input hardware.
+
+## Partial game edits and controller confirmation
+
+`ProfilesManager.copy` now carries the derived slots into the editor.
+On the first single binding change to an adapted gamepad, the editor
+records the remaining automatic slots in the game's optional
+`touchInheritedUnbound`. Choosing **Unbound** explicitly removes that
+slot from the list even when its numeric code does not change.
+Resetting the mapping override drops the list. A full preset or a full
+gamepad template also replaces it. The shared catalog and the
+`.abysslayout` schema stay unchanged. There is no inference or
+migration for existing full tables. The original host byte comparison
+above predates this per-game addition.
+
+`MenuPrompt` now starts plain text confirmations on **Cancel** and
+handles left and right on the two buttons. Previously the first right
+arrow selected the non-scrolling message and A moved to Cancel.
+Long messages remain scrollable. Text input and the color chooser have
+their own focus handling.
+
+The incremental Waydroid follow-up used
+`build/test-runs/20261230-101750-zkvsvmrv`. Eight Java inputs changed.
+The nine targeted `TouchAutoVisibilityTest` methods passed on Android 13,
+including undo, an explicit unbind with an unchanged code, clearing the
+override, a single digit and a chord on a fresh read. See
+`build/test-runs/20261230-102148-4d8l9388/evidence` for `results.log`,
+`journey.log`, `actions.log`, `ui.sha256` and `ui/`.
+
+1. Create FreshPad, move L and save at 640 × 640, 200 dpi. Use A to
+   choose the global default. The UI hierarchy shows **Cancel**, then
+   **OK** on one right press, **Cancel** on left, then right and A
+   applied the profile. See `choose-all`, `focus-ok` and `focus-cancel`.
+2. Reopen at 540 × 960, 240 dpi. Use the editor to recover the spare
+   Color soft key, assign LB + RB and save. The new key sent 35 and 42
+   down and released 42 then 35. ESPboy reported zero overrides.
+3. In a new Android process (22791 then 23192) the same Color chord
+   worked again. The region x 0–539 and y 485–887 matched pixel for
+   pixel in `color-override`, `color-post-chord-layer`, `color-reopened`
+   and `color-reopened-released`. Touching the former **123** location
+   opened no layer and sent no action. Both temporary UIDs were removed.
+
+The editor and buttons ran in a control harness with Android input
+events. This does not verify hardware keys, an upgrade or game execution.

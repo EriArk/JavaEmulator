@@ -257,14 +257,43 @@ public class ProfileModel {
         automaticProfileId = sharedProfileId;
     }
 
-    // A preview can replace the assignment in place and undo it on the same model.
-    // An explicit mapping table owns every slot, even when it matches the default.
+    void copyAutomaticUnbound(ProfileModel source) {
+        // Derived once during resolution. Edits only mutate the per-game copy below.
+        automaticUnbound = source.automaticUnbound;
+        automaticProfileId = source.automaticProfileId;
+    }
+
+    // Only a partial edit of an adapted pad needs this information. Old mapping
+    // tables and imported layouts own every slot, including deliberate unbinds.
+    @SerializedName("touchInheritedUnbound")
+    public Set<String> touchInheritedUnbound;
+
+    private Set<String> inheritedUnbound() {
+        if (touchInheritedUnbound != null) return touchInheritedUnbound;
+        if (!Objects.equals(automaticProfileId, sharedProfileId)
+                || sharedOverrides != null && sharedOverrides.has("touchGamepadMappings")) return null;
+        return automaticUnbound;
+    }
+
     public boolean isAutomaticallyUnbound(String slot) {
-        if (automaticUnbound == null || !automaticUnbound.contains(slot)
-                || !Objects.equals(automaticProfileId, sharedProfileId)
-                || sharedOverrides != null && sharedOverrides.has("touchGamepadMappings")) return false;
+        Set<String> inherited = inheritedUnbound();
+        if (inherited == null || !inherited.contains(slot)) return false;
         Integer code = touchGamepadMappings == null ? null : touchGamepadMappings.get(slot);
         return code != null && code == ControllerInput.UNBOUND;
+    }
+
+    public void setGamepadBinding(String slot, Integer code) {
+        Integer old = touchGamepadMappings == null ? null : touchGamepadMappings.get(slot);
+        if (Objects.equals(old, code) && !isAutomaticallyUnbound(slot)) return;
+        Set<String> inherited = inheritedUnbound();
+        if (inherited != null && !inherited.isEmpty()) {
+            if (touchInheritedUnbound == null) touchInheritedUnbound = new java.util.TreeSet<>(inherited);
+            // Choosing Unbound explicitly restores this slot even when the code is unchanged.
+            touchInheritedUnbound.remove(slot);
+        }
+        if (touchGamepadMappings == null) touchGamepadMappings = new java.util.HashMap<>();
+        if (code == null) touchGamepadMappings.remove(slot);
+        else touchGamepadMappings.put(slot, code);
     }
 
     @SerializedName("forcePhoneKeypad")

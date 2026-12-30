@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Editing one button on a shared touch layout (2026-12-30)
+
+A local binding now keeps the other automatically unused buttons hidden. Choosing Unbound explicitly restores that slot. The global confirmation focuses Cancel first and accepts one right press for OK. [Nine Android tests and a controller and touch walkthrough](checks/2026-12-30-touch-visibility.md#partial-game-edits-and-controller-confirmation) passed in Waydroid, including a fresh process. Local only.
+
 ## Blank SmartMedia for GP32 homebrew (#87, #161) (2026-12-30)
 
 The local GP32 helper builds a fresh FAT12 image for an empty per-game directory. [Linux checks](checks/2026-12-30-gp32-blank.md) exercised short writes, conflicting files, concurrent creation and a 34,236-byte yAnl song across processes. No ordinary launch path calls it in this change. Android storage and Retroid remain open.

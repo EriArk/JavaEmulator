@@ -250,6 +250,7 @@ public class ProfilesManager {
 		result.dir = source.dir;
         result.platformControls = source.platformControls;
         result.usesTouchDefault = source.usesTouchDefault;
+        result.copyAutomaticUnbound(source);
         result.sharedRoot = source.sharedRoot;
         result.sharedSnapshot = source.sharedSnapshot == null ? null : source.sharedSnapshot.deepCopy();
 		return result;
