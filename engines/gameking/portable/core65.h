@@ -9,6 +9,8 @@ extern "C" {
 struct Cpu65 {
     uint16_t pc, instruction, temporary;
     uint8_t a, x, y, sp, flags, opcode, clocks, waiting, stopped;
+    // The board keeps its DAC timer phase in the v1 trailing padding byte.
+    uint8_t dacOvershoot;
 };
 
 bool core65_reset(struct Cpu65 *);

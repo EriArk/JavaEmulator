@@ -19,6 +19,8 @@ struct State {
     unsigned frequency, prescaler, osc, lcd, audio, wake;
     unsigned base[5], oscillatorTimer;
 } s;
+static_assert(offsetof(Cpu65, dacOvershoot) == 15 && sizeof(Cpu65) == 16);
+static_assert(offsetof(State, io) == 16 && sizeof(State) == 43204);
 
 uint16_t word(unsigned reg) {
     return s.io[reg] | (s.io[reg+1] << 8);
@@ -46,9 +48,20 @@ unsigned period() {
     unsigned clocks;
     if (mode & 1) clocks = (64 - (pitch >> 6)) * (64 - (pitch & 63)) * 64;
     else if ((mode & 13) == 4) clocks = 4096 - pitch;
-    else return 0;
+    else {
+        s.cpu.dacOvershoot = 0;
+        return 0;
+    }
     if ((mode & 0x70) == 0x40) return clocks;
-    if ((mode & 0x70) == 0x70) return uint64_t(clocks) * hz / 32768;
+    if ((mode & 0x70) == 0x70) {
+        // A 32768 Hz tick is exactly 46875 or 62500 units of 1/256 CPU cycle.
+        // Deliver on the first cycle at or after the deadline. Carry the
+        // excess into the next reload so rounding cannot change the rate.
+        const uint64_t due = uint64_t(clocks) * hz * 256 / 32768 - s.cpu.dacOvershoot;
+        const unsigned cycles = (due + 255) / 256;
+        s.cpu.dacOvershoot = uint8_t(uint64_t(cycles) * 256 - due);
+        return cycles;
+    }
     return clocks << (((mode >> 4) & 3) + 1);
 }
 

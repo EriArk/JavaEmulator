@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GameKing DAC timing on both models
+
+Corrected fractional DAC reload timing on both GameKing models and retained the v1 save size. [Linux checks](docs/checks/2026-12-30-gameking-audio.md) matched ten generated sequences and four earlier saves. No real firmware or hardware check.
+
 ## 2026-12-30 — Verify webOS bridge files in the joint package
 
 Added checks for missing, duplicate and changed webOS bridge files and a desktop applet that must stay out of the APK. The [local comparison](docs/checks/2026-12-30-joint-contents.md) passed on those assets in RC 11.

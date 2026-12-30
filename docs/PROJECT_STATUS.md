@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GameKing DAC timing on both models (2026-12-30)
+
+The local GameKing core now keeps the fractional delay between DAC interrupts on GM-218 and GM-220. [All 32,000 generated stereo pairs matched](checks/2026-12-30-gameking-audio.md), including ten resume cases. Four earlier saves retained their bytes. The two GM-218 games still need a system mixer, so real game audio is open.
+
 ## Verify webOS bridge files in the joint package (2026-12-30)
 
 For #161, [the joint APK inspector](checks/2026-12-30-joint-contents.md) now checks the Mojo adapter and art notice and rejects the excluded desktop applet. All 11 focused tests passed. Both files in the stored RC 11 APK matched the current sources. A complete joint APK remains unverified.

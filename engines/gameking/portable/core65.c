@@ -11,6 +11,7 @@ bool core65_reset(struct Cpu65 *out) {
     cpu = vrEmu6502New(CPU_W65C02, st_read, st_write);
     if (!cpu) return false;
     cpu->sp = 0xfd;
+    out->dacOvershoot = 0;
     core65_save(out);
     return true;
 }
@@ -33,7 +34,7 @@ void core65_load(const struct Cpu65 *in) {
 void core65_save(struct Cpu65 *out) {
     *out = (struct Cpu65){cpu->pc, cpu->currentOpcodeAddr, cpu->tmpAddr,
         cpu->ac, cpu->ix, cpu->iy, cpu->sp, cpu->flags, cpu->currentOpcode,
-        cpu->step, cpu->wai, cpu->stp};
+        cpu->step, cpu->wai, cpu->stp, out->dacOvershoot};
 }
 
 void core65_tick(bool irq) {
