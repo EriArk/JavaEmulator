@@ -1,0 +1,231 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package io.github.eriark.abyssme.bada;
+
+import android.util.SparseIntArray;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.View;
+import java.io.File;
+import java.lang.reflect.Field;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.Semaphore;
+import ru.playsoftware.j2meloader.config.ProfileModel;
+import ru.playsoftware.j2meloader.handheld.HandheldActivity;
+import ru.playsoftware.j2meloader.input.ControllerInput;
+import ru.playsoftware.j2meloader.input.ControllerZones;
+
+import static android.view.MotionEvent.*;
+
+/** JVM-only. The fake Phone parks in each JNI frame while the test submits UI input. */
+public final class RoutingProbe extends BadaActivity {
+    private static final BlockingQueue<String> reports = new LinkedBlockingQueue<>();
+    private static final Semaphore advance = new Semaphore(0);
+    private final OspPlayer player = new OspPlayer();
+    private Thread worker;
+    private View screen;
+    private ControllerInput pad;
+
+    private static void report(String events, boolean stopped) throws InterruptedException {
+        reports.add((stopped ? "stop " : "") + events);
+        if (!stopped) advance.acquire();
+    }
+
+    private static void receive(String expected) throws InterruptedException {
+        String actual = reports.take();
+        if (!actual.equals(expected)) throw new AssertionError("Expected [" + expected + "], got [" + actual + "]");
+    }
+
+    private static void frames(String... expected) throws InterruptedException {
+        for (String event : expected) {
+            advance.release();
+            receive(event);
+        }
+    }
+
+    private static Field field(Class<?> type, String name) throws Exception {
+        Field f = type.getDeclaredField(name);
+        f.setAccessible(true);
+        return f;
+    }
+
+    @Override protected void configureProfile(ProfileModel profile) {
+        profile.controllerTouchZones.put(ControllerZones.LEFT_STICK, new float[]{0, 0, 1});
+        profile.controllerTouchZones.put(97, new float[]{1, 1, .22f});
+    }
+
+    private void start() throws Exception {
+        // Skip package selection, installation and file I/O. Use the actual session hooks.
+        field(BadaActivity.class, "osp").set(this, player);
+        field(BadaActivity.class, "width").setInt(this, OspArchive.WIDTH);
+        field(BadaActivity.class, "height").setInt(this, OspArchive.HEIGHT);
+        File dummy = new File("bada-probe");
+        prepareSession(dummy);
+        sessionStarted("OSP");
+        screen = (View)field(HandheldActivity.class, "screen").get(this);
+        pad = (ControllerInput)field(HandheldActivity.class, "physical").get(this);
+        SparseIntArray mappings = (SparseIntArray)field(HandheldActivity.class, "mappings").get(this);
+        mappings.put(96, javax.microedition.lcdui.Canvas.KEY_FIRE);
+        onResume();
+        onWindowFocusChanged(true);
+        player.speed(800);
+        worker = new Thread(() -> {
+            try { player.play(dummy, dummy, dummy); }
+            catch (Throwable error) { reports.add("failure " + error); }
+        });
+        worker.setDaemon(true);
+        worker.start();
+    }
+
+    private void finishWorker(String lifts) throws Exception {
+        frames("stop " + lifts);
+        worker.join();
+        if (player.canType()) throw new AssertionError("Closed keyboard");
+    }
+
+    private void touch(int action, int... points) {
+        if (!screen.onTouchEvent(new MotionEvent() {
+            public int getActionMasked() { return action; }
+            public int getPointerCount() { return points.length / 3; }
+            public int getActionIndex() { return getPointerCount() - 1; }
+            public int getPointerId(int i) { return points[3 * i]; }
+            public float getX(int... i) { return points[3 * (i.length == 0 ? 0 : i[0]) + 1]; }
+            public float getY(int... i) { return points[3 * (i.length == 0 ? 0 : i[0]) + 2]; }
+        })) throw new AssertionError("Input not accepted");
+    }
+
+    private void key(int code, boolean down) {
+        if (!dispatchKeyEvent(new KeyEvent(down ? KeyEvent.ACTION_DOWN : KeyEvent.ACTION_UP, code, 0)))
+            throw new AssertionError("Key not mapped");
+    }
+
+    private void fingers() throws Exception {
+        touch(ACTION_DOWN, 31,200,420);
+        touch(ACTION_POINTER_DOWN, 31,200,420, 5,200,175);
+        touch(ACTION_POINTER_DOWN, 31,200,420, 5,200,175, 1,1,2);
+        touch(ACTION_MOVE, 5,201,176, 31,201,421, 1,3,4);
+        touch(ACTION_MOVE, 31,202,422, 1,5,6, 5,202,177);
+        frames("D0 200 420", "D1 200 175", "M1 202 177");
+        // Another burst must let the pending move of contact 0 through.
+        touch(ACTION_MOVE, 5,203,178, 31,203,423, 1,7,8);
+        touch(ACTION_POINTER_UP, 5,203,178, 1,7,8, 31,204,424);
+        touch(ACTION_MOVE, 1,9,10, 5,204,179);
+        touch(ACTION_POINTER_DOWN, 1,9,10, 5,204,179, 16,51,52);
+        touch(ACTION_POINTER_UP, 5,204,179, 16,51,52, 1,11,12);
+        touch(ACTION_POINTER_UP, 5,204,179, 16,53,54);
+        touch(ACTION_UP, 5,205,180);
+        frames("M0 203 423", "M1 203 178", "U0 204 424", "M1 204 179",
+                "D0 51 52", "U0 53 54", "U1 205 180", "");
+        touch(ACTION_DOWN, 3,71,72);
+        touch(ACTION_POINTER_DOWN, 3,71,72, 4,81,82);
+        touch(ACTION_MOVE, 3,73,74, 4,83,84);
+        player.text("X");
+        touch(ACTION_MOVE, 3,75,76, 4,85,86);
+        touch(ACTION_CANCEL, 3,0,0, 4,0,0);
+        frames("D0 71 72", "D1 81 82", "M0 73 74", "M1 83 84", "+X", "-X",
+                "M0 75 76", "M1 85 86", "U0 75 76", "U1 85 86", "");
+        System.out.println("PASS reordered pointers, interleaved moves, third pointer, slot reuse and lift coordinates");
+    }
+
+    private void controls() throws Exception {
+        pad.axes(1, 1, 0, 0, 0, 0, 0);
+        key(96, true);
+        key(97, true); // Third source, still held when FIRE releases.
+        // The zone's float round trip (239.5f / 799) * 799 lands just below 239.5.
+        pad.axes(1, .5f, 0, 0, 0, 0, 0);
+        key(96, false);
+        touch(ACTION_DOWN, 0,300,92);
+        key(97, false);
+        touch(ACTION_MOVE, 0,810,-3);
+        touch(ACTION_CANCEL, 0,1,1);
+        key(97, true);
+        pad.clear();
+        frames("D0 0 0", "M0 479 0", "D1 400 240", "M0 239 0", "U1 400 240",
+                "D1 300 92", "M1 799 0", "U1 799 0", "D1 799 479", "U1 799 479", "U0 239 0");
+        touch(ACTION_DOWN, 17,41,42);
+        key(96, true);
+        touch(ACTION_MOVE, 17,43,44);
+        onConfigurationChanged(new android.content.res.Configuration());
+        frames("D0 41 42", "D1 400 240", "M0 43 44", "U0 43 44", "U1 400 240", "");
+        System.out.println("PASS stick, zone button, FIRE, clamp, cancel and configuration change");
+    }
+
+    private void pauseAndReturn() throws Exception {
+        touch(ACTION_DOWN, 8,11,12);
+        touch(ACTION_POINTER_DOWN, 8,11,12, 9,21,22);
+        touch(ACTION_MOVE, 8,13,14, 9,23,24);
+        frames("D0 11 12", "D1 21 22", "M0 13 14", "M1 23 24");
+        touch(ACTION_MOVE, 8,15,16, 9,25,26);
+        touch(ACTION_POINTER_UP, 9,25,26, 8,17,18);
+        touch(ACTION_POINTER_DOWN, 9,25,26, 3,31,32);
+        player.text("A");
+        onWindowFocusChanged(false);
+        player.text("B");
+        onWindowFocusChanged(true);
+        onPause();
+        onResume();
+        frames("U0 13 14");
+        onPause(); // Only the second point is still active in the worker.
+        guestTouch(9, ACTION_MOVE, 29, 30);
+        guestTouch(9, ACTION_UP, 29, 30);
+        player.touch(true, false, 41, 42);
+        player.touch(false, true, 41, 42);
+        onResume();
+        frames("U1 23 24", "+A", "-A", "+B", "-B", "D0 41 42", "U0 41 42", "");
+        System.out.println("PASS repeated pause, discarded gestures, delivered positions, late edges, text and new tap");
+    }
+
+    private void fullQueue() throws Exception {
+        touch(ACTION_DOWN, 0,1,2);
+        touch(ACTION_POINTER_DOWN, 0,1,2, 1,3,4);
+        frames("D0 1 2", "D1 3 4");
+        player.text("K".repeat(64));
+        touch(ACTION_MOVE, 0,5,6, 1,7,8);
+        touch(ACTION_POINTER_UP, 0,5,6, 1,9,10);
+        touch(ACTION_UP, 0,11,12);
+        touch(ACTION_DOWN, 7,13,14); // No room. A late move must not bind this pointer.
+        for (int i = 0; i < 63; ++i) frames("+K", "-K");
+        frames("U1 9 10", "U0 11 12");
+        touch(ACTION_MOVE, 7,15,16);
+        touch(ACTION_UP, 7,17,18);
+        touch(ACTION_DOWN, 7,19,20);
+        touch(ACTION_UP, 7,21,22);
+        frames("D0 19 20", "U0 21 22", "");
+        System.out.println("PASS 128 queue entries, 63 key pairs, both lifts, rejected press and fresh tap");
+    }
+
+    private void replace() throws Exception {
+        key(96, true);
+        touch(ACTION_DOWN, 2,55,56);
+        frames("D0 400 240", "D1 55 56");
+        touch(ACTION_MOVE, 2,57,58);
+        onPause();
+        RoutingProbe next = new RoutingProbe();
+        next.start(); // prepareSession closes the previous activity while its worker owns SESSION.
+        guestTouch(2, ACTION_DOWN, 59, 60);
+        player.pause(false);
+        finishWorker("U0 400 240U1 55 56");
+        receive("");
+        onDestroy();
+        next.touch(ACTION_DOWN, 2,61,62);
+        next.touch(ACTION_UP, 2,63,64);
+        frames("D0 61 62", "U0 63 64", "");
+        next.finish();
+        next.onDestroy();
+        next.finishWorker("");
+        if (!reports.isEmpty()) throw new AssertionError(reports);
+        System.out.println("PASS replacement, close during pause, independent new session and exit");
+    }
+
+    public static void main(String[] args) throws Exception {
+        RoutingProbe game = new RoutingProbe();
+        game.start();
+        receive("");
+        game.fingers();
+        game.controls();
+        game.pauseAndReturn();
+        game.fullQueue();
+        game.replace();
+        System.out.println("PASS " + System.getProperty("java.runtime.version"));
+    }
+}

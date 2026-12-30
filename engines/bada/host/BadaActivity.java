@@ -4,6 +4,7 @@ package io.github.eriark.abyssme.bada;
 import android.app.AlertDialog;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.MotionEvent;
 import android.widget.EditText;
 import io.github.eriark.abyssme.bada.bridge.BuildConfig;
 import java.io.*;
@@ -147,12 +148,25 @@ public class BadaActivity extends HandheldActivity {
         });
     }
     @Override protected boolean directTouchFirst() { return true; }
-    @Override protected boolean usesStylus() { return true; }
+    @Override protected boolean multiTouch() { return osp != null; }
+    @Override protected boolean usesStylus() { return osp == null; }
+    @Override protected void guestTouch(int id, int action, float x, float y) {
+        if (osp == null) return;
+        // HandheldScreen normalizes pointer edges and sends one UP per cancelled finger.
+        int type;
+        switch (action) {
+            case MotionEvent.ACTION_DOWN: type = OspPlayer.DOWN; break;
+            case MotionEvent.ACTION_MOVE: type = OspPlayer.MOVE; break;
+            case MotionEvent.ACTION_UP: type = OspPlayer.UP; break;
+            default: return;
+        }
+        osp.finger(id, type, (int)x, (int)y);
+    }
     @Override protected synchronized void stylus(float x, float y, boolean down) {
         if (!touching && !down) return;
         if (down) { penX = (int)x; penY = (int)y; }
-        if (osp != null) osp.touch(down, touching,
-                Math.max(0, Math.min(width - 1, penX)), Math.max(0, Math.min(height - 1, penY)));
+        // Only the mapped Touch key uses this pen in OSP. Its lift has no coordinates.
+        if (osp != null) osp.touch(down, touching, penX, penY);
         else command((down ? touching ? "move" : "down" : "up") + " " + penX + " " + penY);
         touching = down;
     }
@@ -167,7 +181,10 @@ public class BadaActivity extends HandheldActivity {
     }; }
     @Override protected synchronized void pauseCore(boolean value) {
         paused = value;
-        if (osp != null) osp.pause(value);
+        if (osp != null) {
+            if (value) touching = false;
+            osp.pause(value);
+        }
         command(value ? "pause" : "resume");
     }
     @Override protected synchronized void stopCore() {

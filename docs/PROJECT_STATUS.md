@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Two contacts in the bada OSP player (#75, #161) (2026-12-30)
+
+Independent touch IDs now reach the native OSP frontend from screen touches, controller zones and the Touch action. Five Linux groups passed with the real Java queue and JNI frontend and a recording Phone replacement. [Input paths and limits](checks/2026-12-30-osp-routing.md). Android needs a matching Java and native rebuild.
+
 ## PicoSystem Formula 1 cold race (#112, #161) (2026-12-30)
 
 A fresh Linux probe read a saved high score of 20, started a new race at zero and steered right and back. All 4,100 flash bytes survived the flush. The earlier on-screen 50 had not reached the save file. [Local inputs and comparison](checks/2026-12-30-picosystem-session.md). No runtime change, Android or release test.

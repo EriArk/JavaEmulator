@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Two contacts in the bada OSP player (#75, #161)
+
+Kept two separate contacts through OSP position updates, release and cancellation. The portable symbol audit now expects `OspCore_finger`. [Five host checks and integration boundary](docs/checks/2026-12-30-osp-routing.md). Marmalade remains on its existing pen path.
+
 ## 2026-12-30 — PicoSystem Formula 1 cold race (#112, #161)
 
 Added a [cold-start steering sequence and flash check](docs/checks/2026-12-30-picosystem-session.md) for Formula 1 using an existing local save and the source-built boot image. No new game or firmware files.

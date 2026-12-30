@@ -88,7 +88,7 @@ JNI = {
     'gameking': ('PocketCore', COMMON + ' checkpoint paddle pen displaySlot error'),
     'gp32': ('Gp32Core', COMMON + ' checkpoint'),
     'mre': ('MreCore', COMMON + ' checkpoint key pen'),
-    'bada': ('OspCore', 'inspect start stop frame touch key'),
+    'bada': ('OspCore', 'inspect start stop frame finger key'),
 }
 NOTICES = {
     'nokia': {'nokia-portable.txt': '9840fa512a83ef3b2e055965967e1babf04431e3e8b4b1c15d20bc7fb2c841d5'},

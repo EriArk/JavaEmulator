@@ -50,8 +50,8 @@ JNIEXPORT jboolean JNICALL METHOD(frame)(JNIEnv* env, jclass, jintArray pixels) 
     } catch (const std::exception& e) { error(env, e); return false; }
 }
 
-JNIEXPORT void JNICALL METHOD(touch)(JNIEnv* env, jclass, jint type, jint x, jint y) {
-    try { if (phone) phone->touch(type, x, y); }
+JNIEXPORT void JNICALL METHOD(finger)(JNIEnv* env, jclass, jint contact, jint type, jint x, jint y) {
+    try { if (phone) phone->touch(type, x, y, contact); }
     catch (const std::exception& e) { error(env, e); }
 }
 JNIEXPORT void JNICALL METHOD(key)(JNIEnv* env, jclass, jint code, jboolean down) {

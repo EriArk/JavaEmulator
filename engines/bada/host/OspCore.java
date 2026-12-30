@@ -10,7 +10,7 @@ final class OspCore {
     static native boolean inspect(String path) throws IOException;
     static native boolean start(String path, String resources, String saves) throws IOException;
     static native boolean frame(int[] pixels) throws IOException;
-    static native void touch(int type, int x, int y) throws IOException;
+    static native void finger(int contact, int type, int x, int y) throws IOException;
     static native void key(int code, boolean down) throws IOException;
     static native void stop() throws IOException;
 }
