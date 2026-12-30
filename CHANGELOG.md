@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Validate the Epoch speaker timer on restore (#100, #161)
+
+Prevent a damaged Epoch slot from leaving the speaker permanently high. [Host comparison](docs/checks/2026-12-30-early-restore.md) used a synthetic program. No game, JNI, physical device or release check.
+
 ## 2026-12-30 — Original Thumby inputs for Donut Clicker (#113, #161)
 
 Recorded [local Thumby evidence](docs/checks/2026-12-30-thumby-inputs.md) for 846 selected source files, the boot archive contents and rejection of a stale same-size UF2. No new firmware download, guest execution or release.

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Validate the Epoch speaker timer on restore (#100, #161) (2026-12-30)
+
+The standalone Epoch adapter rejects a timer output outside 0 and 1 before loading or replacing a portable state. [Linux fixture checks](checks/2026-12-30-early-restore.md) rejected 254 invalid outputs and reproduced the previous core's frame, stereo output and valid state bytes. Local source only.
+
 ## Original Thumby inputs for Donut Clicker (#113, #161) (2026-12-30)
 
 Local only. [Input and source checks](checks/2026-12-30-thumby-inputs.md) matched the credited Donut Clicker 2.5 script and both source-built system images to the signed catalog. No separate user override was identified in the checked paths. No save or device was accessed.

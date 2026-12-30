@@ -53,6 +53,8 @@ const uint8_t *rom, *cartridge;
 bool valid(const Console &s) {
     for (const auto &lcd : s.lcd)
         if (lcd.page > 3 || lcd.column >= 50 || lcd.down > 1 || lcd.on > 1) return false;
+    // The timer toggles only bit 0. Any higher bit would keep the speaker high.
+    if (s.cpu.m_to > 1) return false;
     return s.startPages < 64 && s.phase < 48000 && s.cpu.m_icount <= 0 && s.cpu.m_icount >= -256 &&
            s.cpu.m_ovc0 >= 0 && s.cpu.m_ovc0 <= 128 * 255;
 }
