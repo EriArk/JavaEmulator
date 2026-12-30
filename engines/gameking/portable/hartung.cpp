@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-#include "board.h"
+#include "early_state.h"
 #include "machine.h"
 
 namespace {
@@ -17,6 +17,10 @@ bool valid(const Machine &s) {
            s.cpu.m_ovcs >= 0 && s.cpu.m_ovcs < 4096 &&
            s.cpu.m_adin >= 0 && s.cpu.m_adin < 8 && s.cpu.m_adout >= 0 && s.cpu.m_adout < 4;
 }
+}
+
+bool pocket::validHartungState(const uint8_t *data) {
+    return validCopy(data, valid);
 }
 
 pocket::Board pocket::hartung(const uint8_t *boot, const uint8_t *cart) {

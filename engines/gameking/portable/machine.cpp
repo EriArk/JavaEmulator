@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "pocket.h"
-#include "board.h"
+#include "early_state.h"
 #include "gamecom.h"
 #include "leapster/leapster.h"
 #include "vsmile/vsmile.h"
@@ -252,11 +252,33 @@ bool retro_serialize(void *out, size_t bytes) {
     return true;
 }
 
-bool retro_unserialize(const void *in, size_t bytes) {
-    if (!board.frame || !in || bytes != retro_serialize_size()) return false;
+static const uint8_t *statePayload(const void *in, size_t bytes) {
+    if (!board.frame || !in || bytes != retro_serialize_size()) return nullptr;
     Header header;
     std::memcpy(&header, in, sizeof(header));
     auto data = static_cast<const uint8_t *>(in) + sizeof(Header);
-    return !std::memcmp(&header, &session, offsetof(Header, checksum)) &&
-           header.checksum == crc32(0, data, board.bytes) && board.load(data);
+    if (std::memcmp(&header, &session, offsetof(Header, checksum)) ||
+        header.checksum != crc32(0, data, board.bytes)) return nullptr;
+    return data;
+}
+
+bool retro_unserialize(const void *in, size_t bytes) {
+    const auto data = statePayload(in, bytes);
+    return data && board.load(data);
+}
+
+bool pocket_is_early_handheld() {
+    return board.frame && (session.model == GM218 || session.model == GM220 ||
+                           session.model == Hartung || session.model == Epoch);
+}
+
+bool pocket_can_replace_state(const void *in, size_t bytes) {
+    const auto data = statePayload(in, bytes);
+    if (!data) return false;
+    switch (session.model) {
+        case GM218: case GM220: return pocket::validGameKingState(data);
+        case Hartung: return pocket::validHartungState(data);
+        case Epoch: return pocket::validEpochState(data);
+        default: return false;
+    }
 }

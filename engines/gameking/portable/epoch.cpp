@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Epoch Game Pocket Computer. Based on the BSD-3-Clause MAME board and
 // HD44102 documentation in gamepock.cpp and hd44102.cpp. See NOTICE.txt.
-#include "board.h"
+#include "early_state.h"
 #include "epoch/upd7810.h"
 
 namespace {
@@ -110,6 +110,10 @@ uint8_t EpochCpu::input() {
 }
 
 void EpochCpu::port_c_write(uint8_t) {}
+
+bool pocket::validEpochState(const uint8_t *data) {
+    return validCopy(data, valid);
+}
 
 pocket::Board pocket::epoch(const uint8_t *boot, const uint8_t *cart) {
     rom = boot;

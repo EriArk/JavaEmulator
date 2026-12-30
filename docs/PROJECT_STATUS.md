@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Early handheld slot preservation (2026-12-30)
+
+GM-218, GM-220, Hartung and Epoch now refuse to overwrite incompatible portable slots and avoid collisions with old temporary files. [JNI checks](checks/2026-12-30-early-handheld-saves.md) fixed 36 failures and preserved both files on a forced short write on each model. Local Linux diagnostics only. No user slots, real MAME conversion or upgrade tested.
+
 ## WP7 and AndroidX manifest priority (2026-12-30)
 
 Fixed an order-dependent debug manifest conflict. [Direct Android merger checks](checks/2026-12-30-manifest-order.md) produced identical joint manifests with Core before and after WP7. The smaller selection kept AndroidX. Both flag inventories stayed unchanged. No release manifest or device installation changed.

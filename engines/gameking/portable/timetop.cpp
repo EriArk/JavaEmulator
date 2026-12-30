@@ -2,7 +2,7 @@
 // TimeTop board for the standalone host. Adapted from gameking.cpp
 // (Peter Trauner and AJR, GPL-2.0-or-later) and the BSD-3-Clause ST2204
 // device by AJR. See NOTICE.txt. This file models the two LCD variants.
-#include "board.h"
+#include "early_state.h"
 #include "core65.h"
 #include <algorithm>
 
@@ -281,6 +281,10 @@ void st_write(uint16_t address, uint8_t value) {
             return;
     }
     s.io[address] = value;
+}
+
+bool pocket::validGameKingState(const uint8_t *data) {
+    return validCopy(data, valid);
 }
 
 pocket::Board pocket::gameking(const uint8_t *boot, const uint8_t *cart, bool rgb) {

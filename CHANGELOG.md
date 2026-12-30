@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Early handheld slot preservation
+
+New saves for the four early handheld models validate the old portable slot without loading it and write to a unique temporary file. [Generated checks](docs/checks/2026-12-30-early-handheld-saves.md) preserved the original data on failure. The shared header keeps the previous default behavior for other engines.
+
 ## 2026-12-30 — WP7 and AndroidX manifest priority
 
 The fdroid debug app now selects its component factory explicitly so AndroidX cannot conflict with WP7 during manifest merging. [Two merge orders, the comparison without WP7 and a binary XML check](docs/checks/2026-12-30-manifest-order.md) passed locally. This did not assemble an APK.

@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #include "pocket.h"
+#include <errno.h>
+#include <fcntl.h>
 #include <stdatomic.h>
+#include <sys/stat.h>
 
 static unsigned screen_width, screen_height;
 static atomic_int pending_paddle = -1;
@@ -17,6 +20,53 @@ enum { RATE = 48000 };
 #include "../../handheld/native/frontend.h"
 
 #define FRONTEND_STATE_FILE "slot.pocketstate"
+
+static FILE *read_slot(const char *path, bool *missing) {
+    int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
+    if (fd < 0) {
+        if (missing) *missing = errno == ENOENT;
+        return NULL;
+    }
+    struct stat info;
+    FILE *file = !fstat(fd, &info) && S_ISREG(info.st_mode) ? fdopen(fd, "rb") : NULL;
+    if (!file) close(fd);
+    return file;
+}
+
+static bool can_replace_slot(const char *path) {
+    bool missing = false;
+    FILE *file = read_slot(path, &missing);
+    if (!file) return missing;
+    size_t size = retro_serialize_size();
+    void *previous = malloc(size);
+    bool ok = previous && fread(previous, 1, size, file) == size &&
+              fgetc(file) == EOF && !ferror(file) && pocket_can_replace_state(previous, size);
+    free(previous);
+    return !fclose(file) && ok;
+}
+
+// checkpoint.h opens its writable tmp buffer under core_lock and uses that
+// same path for rename and cleanup. Give it a fresh file in the save directory.
+// An interrupted write or a link to slot.gamekingstate may occupy the old name.
+static FILE *open_checkpoint(char *path, size_t capacity, const char *mode) {
+    if (!pocket_is_early_handheld()) return fopen(path, mode);
+    if (!strcmp(mode, "rb")) return read_slot(path, NULL);
+    if (strcmp(mode, "wb")) return NULL;
+    int length = snprintf(path, capacity, "%s/" FRONTEND_STATE_FILE, save_dir);
+    if (length < 0 || (size_t)length >= capacity || !can_replace_slot(path)) return NULL;
+    length = snprintf(path, capacity, "%s/.pocket-XXXXXX", save_dir);
+    if (length < 0 || (size_t)length >= capacity) return NULL;
+    int fd = mkstemp(path);
+    if (fd < 0) return NULL;
+    FILE *file = fdopen(fd, "wb");
+    if (!file) {
+        close(fd);
+        unlink(path);
+    }
+    return file;
+}
+
+#define FRONTEND_OPEN_CHECKPOINT(path, mode) open_checkpoint(path, sizeof(path), mode)
 #include "../../handheld/native/checkpoint.h"
 
 // Keep a tap visible through a scan and a release between two taps.
