@@ -196,6 +196,10 @@ void mre_pen(unsigned event, int x, int y) {
     if (active && vm.pen) call(vm.pen, event, x, y);
 }
 
+static bool audio_ended(uint32_t callback) {
+    return call(callback, 5, 0, 0); // VM_AUDIO_RESULT_END_OF_FILE
+}
+
 bool mre_frame(uint16_t *pixels, int16_t *audio) {
     if (!active || done) return false;
     vm.elapsed += 1000;
@@ -208,8 +212,7 @@ bool mre_frame(uint16_t *pixels, int16_t *audio) {
         call(timer->callback, i + 1, 0, 0);
     }
     memcpy(pixels, vm.frame, sizeof(vm.frame));
-    uint32_t notify = mix_frame(audio);
-    if (notify) call(notify, 5, 0, 0); // VM_AUDIO_RESULT_END_OF_FILE
+    mix_frame(audio, audio_ended);
     return !done;
 }
 

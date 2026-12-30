@@ -223,6 +223,59 @@ def audiobook(path, directory, captures):
     print(f'11 blocks B to A, PCM {audio:08x}, video below clock {video:08x}')
 
 
+def audiobook_loop(path, directory):
+    """Exercise guest EOF decisions inside a 1,470-frame output block."""
+    require(sha256(path.read_bytes()).hexdigest() == PROGRAMS['ABookPlayer-v1-3.vxp'],
+            'Wrong ABookPlayer')
+    drive = directory / 'fs/c'
+    slot = directory / 'slot.mrestate'
+    block = 4 * SAMPLES
+    silence = bytes(block)
+
+    def track(level, frames):
+        return b''.join(struct.pack('<hh', level + i, -level - i) for i in range(frames))
+
+    def check(expected, action):
+        frame()
+        actual = bytes(pcm)
+        if actual != expected:
+            offset = next(i for i in range(0, block, 4) if actual[i:i+4] != expected[i:i+4])
+            require(False, f'{action} mismatch at stereo frame {offset // 4}, '
+                           f'{len(actual[offset:]) // 4} remaining, silent={not any(actual[offset:])}')
+        return actual
+
+    a, b = track(1000, SAMPLES + 311), track(5000, SAMPLES + 507)
+    stream = a + b + b
+    cold = slot.exists()
+    if not cold:
+        drive.mkdir(parents=True)
+        for name, data in [('A.wav', a), ('B.wav', b)]:
+            with wave.open(str(drive / name), 'wb') as out:
+                out.setparams((2, 2, 44100, 0, 'NONE', ''))
+                out.writeframes(data)
+    require(lib.mre_open(bytes(path), bytes(directory)), 'ABookPlayer launch')
+    if cold:
+        require(load(slot.read_bytes()), 'Paused loop restore')
+    else:
+        frame()
+        key(-5)
+        check(stream[:block], 'Start A')
+        check(stream[block:2 * block], 'List A to B')
+        tap(210, 266)  # List -> One
+        tap(120, 285)  # Pause the active track in the player dock.
+        check(silence, 'Pause B')
+        slot.write_bytes(save())
+    check(silence, 'Stay paused')
+    tap(120, 285)
+    replay = check(stream[2 * block:3 * block], 'Resume and repeat B')
+    tap(210, 266)  # One -> None
+    replay += check(stream[3 * block:].ljust(block, b'\0'), 'Stop after B')
+    check(silence, 'Stay stopped')
+    lib.mre_close()
+    require(not lib.mre_error(), 'ABookPlayer shutdown')
+    print(f'{"Cold restore" if cold else "List A to B"}, repeat and stop PCM {crc32(replay):08x}')
+
+
 def peanut_input(battery=False):
     # Original A-button diagnostic. No boot image, logo, game or external data.
     data = bytearray(32768)
@@ -526,9 +579,12 @@ if __name__ == '__main__':
     parser.add_argument('--external', type=Path, nargs='+')
     parser.add_argument('--captures', type=Path)
     parser.add_argument('--run', type=Path, nargs=2)
+    parser.add_argument('--abook-loop', type=Path, nargs=2, metavar=('VXP', 'DIRECTORY'))
     parser.add_argument('--peanut-checkpoint', type=Path, nargs=2, metavar=('VXP', 'DIRECTORY'))
     args = parser.parse_args()
-    if args.peanut_checkpoint:
+    if args.abook_loop:
+        audiobook_loop(*args.abook_loop)
+    elif args.peanut_checkpoint:
         peanut_checkpoint(*args.peanut_checkpoint, args.captures)
     elif args.run:
         play(*args.run, args.captures)

@@ -170,6 +170,18 @@ static void files(const char *root) {
     assert(drives_close());
 }
 
+static unsigned restarts;
+
+static bool repeat_sample(uint32_t callback) {
+    assert(callback == VM_BASE && !vm.voice.length && !vm.voice.position);
+    ++restarts;
+    vm.voice.length = 1;
+    vm.voice.callback = callback;
+    vm.voice.stereo[0] = 100 + restarts;
+    vm.voice.stereo[1] = -vm.voice.stereo[0];
+    return true;
+}
+
 static void audio(const char *root) {
     uint32_t a = VM_BASE + 4096;
     uint32_t samples = 1600;
@@ -192,12 +204,14 @@ static void audio(const char *root) {
     vm.voice.volume = 6;
     assert(sound(API_audio_play_bytes, args) == 0);
     int16_t pcm[2 * MRE_SAMPLES];
-    assert(!mix_frame(pcm));
+    mix_frame(pcm, repeat_sample);
     assert(pcm[0] == -32768 && pcm[0] == pcm[1] && pcm[40] != pcm[0]);
     assert(!sound(API_audio_pause, args));
-    assert(!mix_frame(pcm) && !pcm[0] && vm.voice.position == MRE_SAMPLES);
+    mix_frame(pcm, repeat_sample);
+    assert(!pcm[0] && vm.voice.position == MRE_SAMPLES);
     assert(!sound(API_audio_resume, args));
-    assert(!mix_frame(pcm) && vm.voice.position == 2 * MRE_SAMPLES);
+    mix_frame(pcm, repeat_sample);
+    assert(vm.voice.position == 2 * MRE_SAMPLES && !restarts);
     assert(!sound(API_audio_stop_all, args));
     assert(!vm.voice.length);
     assert(drives_open(root));
@@ -215,6 +229,22 @@ static void audio(const char *root) {
     assert(drives_close());
     write32(a + 40, samples + 1);
     assert(sound(API_audio_play_bytes, args) == UINT32_MAX);
+
+    // Even a one-sample guest loop gets bounded work and retains the next voice.
+    assert(!sound(API_audio_stop_all, args));
+    vm.voice.length = 1;
+    vm.voice.callback = VM_BASE;
+    vm.voice.stereo[0] = 100;
+    vm.voice.stereo[1] = -100;
+    for (int tick = 0; tick < 2; ++tick) {
+        mix_frame(pcm, repeat_sample);
+        assert(restarts == 4u * (tick + 1) && vm.voice.length == 1 && !vm.voice.position);
+        for (int i = 0; i < MRE_SAMPLES; ++i) {
+            int value = i < 4 ? 100 + 4 * tick + i : 0;
+            assert(pcm[2 * i] == value && pcm[2 * i + 1] == -value);
+        }
+    }
+    assert(!sound(API_audio_stop_all, args));
 }
 
 static void layers(void) {

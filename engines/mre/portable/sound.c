@@ -136,17 +136,24 @@ uint32_t sound(Service id, const uint32_t *a) {
     }
 }
 
-uint32_t mix_frame(int16_t *audio) {
+void mix_frame(int16_t *audio, bool (*on_end)(uint32_t callback)) {
     Voice *v = &vm.voice;
     memset(audio, 0, 2 * MRE_SAMPLES * sizeof(*audio));
-    if (!v->length || v->paused) return 0;
-    unsigned count = v->length - v->position;
-    if (count > MRE_SAMPLES) count = MRE_SAMPLES;
-    for (unsigned i = 0; i < count * 2; ++i)
-        audio[i] = v->stereo[v->position * 2 + i] * (int)v->volume / 6;
-    v->position += count;
-    if (v->position != v->length) return 0;
-    unsigned callback = v->callback;
-    stop();
-    return callback;
+    // A guest can start the next track from its EOF handler. Bound guest
+    // work for tiny looping clips and keep the last restart for the next tick.
+    enum { MAX_EOF_CALLBACKS = 4 };
+    unsigned filled = 0;
+    for (unsigned i = 0; i < MAX_EOF_CALLBACKS && filled < MRE_SAMPLES; ++i) {
+        if (!v->length || v->paused) break;
+        unsigned count = v->length - v->position;
+        if (count > MRE_SAMPLES - filled) count = MRE_SAMPLES - filled;
+        for (unsigned j = 0; j < count * 2; ++j)
+            audio[filled * 2 + j] = v->stereo[v->position * 2 + j] * (int)v->volume / 6;
+        filled += count;
+        v->position += count;
+        if (v->position != v->length) break;
+        uint32_t callback = v->callback;
+        stop();
+        if (!callback || !on_end(callback)) break;
+    }
 }

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — MRE track transitions within an audio block
+
+Fixed a 26.3 ms gap at a tested ABookPlayer transition. The [host tests](docs/checks/2026-12-30-mre-playback.md) cover next track, repeat, pause, stop and cold restore. At most four EOF callbacks run per block. Streaming, MIDI and device audio remain untested.
+
 ## 2026-12-30 — Joint debug provider definitions
 
 Added joint DEX checks for the package loaders behind 81 shelf IDs, including the shared Dingoo and Gemei implementation. [Five focused tests and an Android 34 compilation](docs/checks/2026-12-30-joint-providers.md) passed with the stated classpath limits. Actual merged app verification is pending.

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## MRE track transitions within an audio block (2026-12-30)
+
+The independent MRE player now supplies the rest of a PCM block when a guest starts the next track or repeats the current one at EOF. [Linux checks](checks/2026-12-30-mre-playback.md) with ABookPlayer removed 1,159 zero frames from the transition. The v1 and v2 comparison slots round-tripped byte for byte. No Android playback result.
+
 ## Joint debug provider definitions (2026-12-30)
 
 The joint packaging check now requires each of 80 reflective providers once in DEX. [Separate local checks](checks/2026-12-30-joint-providers.md) found 50 public providers in RC 11 and 30 additional providers plus five existing ones in a new targeted D8 output. These results do not establish a new APK or device run.
