@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep Zodiac audio in sync across buffer boundaries
+
+Fixed a one-sample timing loss when converting Zodiac audio from 48 to 44.1 kHz across refills. [Generated guest regressions for #85 and #161](docs/checks/2026-12-30-zodiac-gameplay.md).
+
 ## 2026-12-30 — Silence stopped Didj tracks immediately
 
 Didj now stops mixing an old track as soon as the guest stops it. A replacement can play before cleanup without hearing both. [WAV and pause checks for #148 and #161](docs/checks/2026-12-30-didj-playback.md).

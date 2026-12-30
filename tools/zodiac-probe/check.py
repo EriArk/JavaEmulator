@@ -223,6 +223,44 @@ def power(work, executable):
     print('PASS battery read, output widths and rejected write')
 
 
+def pcm(work, executable):
+    errors = []
+    cases = [(48000, False, None), (48000, True, None), (22050, False, None),
+             (48000, True, 0), (48000, True, 1)]
+    for rate, extended, gap_status in cases:
+        name = f'pcm-{rate}' + ('-extended' if extended else '')
+        options = ['--defsym', f'RATE={rate}']
+        if extended:
+            options.extend(['--defsym', 'EXTENDED=1'])
+        if gap_status is not None:
+            name += f'-gap-{gap_status}'
+            options.extend(['--defsym', f'GAP_STATUS={gap_status}'])
+        code = assemble(work, 'pcm.s', name, *options)
+        app = work / (name + '.prc')
+        app.write_bytes(database([(b'ARMC', 1, code)]))
+        result = subprocess.run([executable, app], cwd=work, stdin=subprocess.DEVNULL,
+                                capture_output=True, timeout=30)
+        assert result.returncode == 0, result.stderr
+        # The guest delay pumps two 10 ms stereo packets before closing the stream.
+        data = result.stdout
+        consumed = 0
+        for block in range(2):
+            assert data[:5] == struct.pack('<cI', b'A', 441 * 4), data[:64]
+            # An empty or failed second refill leaves the first packet silent
+            # after 23 output frames. Resume at the same position next time.
+            active = 23 if gap_status is not None and block == 0 else 441
+            for i, pair in enumerate(struct.iter_unpack('<hh', data[5:5 + 441 * 4])):
+                sample = 1 + (consumed + i) * rate // 44100 if i < active else 0
+                if pair != (sample, -sample):
+                    errors.append((name, block * 441 + i, pair, (sample, -sample)))
+                    break
+            consumed += active
+            data = data[5 + 441 * 4:]
+        assert data == b'X' + bytes(4), data[:64]
+    assert not errors, errors
+    print('PASS 48 kHz fixed, short, empty and failed refills, 22.05 kHz, 882 stereo pairs each')
+
+
 def bad_saves(work, command):
     ram = work / 'data/portable/ram'
     pref = ram / '41595a44-0007-1.pref'
@@ -311,6 +349,7 @@ def main():
     negatives(work, executable)
     bad_saves(work, command)
     power(work, executable)
+    pcm(work, executable)
     if args.scummvm:
         scummvm(work, executable, args.scummvm, args.module_seconds)
 

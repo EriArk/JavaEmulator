@@ -73,18 +73,20 @@ void mix(void) {
     uint32_t step = s->format & 15, stride = step * s->channels;
     int16_t pcm[441 * 2] = {0};
     for (unsigned i = 0; i < 441; ++i) {
-        if (s->pos >= s->available) {
+        while (s->pos >= s->available) {
             uint32_t bytes = stride * s->capacity, len = s->buffer + bytes;
             memset(span(s->buffer, bytes), s->format == 0x11 ? 128 : 0, bytes);
             write32(len, bytes);
             s->busy = true;
             uint32_t status = invoke(s->fn, s->user, 1, s->buffer, s->extended ? len : s->capacity);
             s->busy = false;
-            if (status || !s->running) break;
+            if (status || !s->running) goto submit;
+            // Above 44.1 kHz the next sample can skip the first frame of
+            // the new buffer, even an entire one-frame extended callback.
+            s->pos -= s->available;
             s->available = s->extended ? read32(len) / stride : s->capacity;
             if (s->available > s->capacity) fail("Invalid Zodiac sound callback size");
-            s->pos = 0;
-            if (!s->available) break;
+            if (!s->available) goto submit;
         }
         uint32_t at = s->buffer + s->pos * stride;
         int left = sample(at, s->format), right = s->channels == 2 ? sample(at + step, s->format) : left;
@@ -94,5 +96,6 @@ void mix(void) {
         s->pos += s->phase / 44100;
         s->phase %= 44100;
     }
+submit:
     packet('A', pcm, sizeof pcm);
 }
