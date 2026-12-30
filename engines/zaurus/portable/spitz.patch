@@ -1,3 +1,11 @@
+--- a/core/src/uarm/uarm/cp15mmu.cpp
++++ b/core/src/uarm/uarm/cp15mmu.cpp
+@@ -13,3 +13,5 @@
+ #include "icache.h"
++#ifdef FROND_DYNARMIC
+ #include "jit_dynarmic.h"
++#endif
+ #include "savestate/savestateAll.h"
 --- a/core/src/uarm/uarm/soc_PXA.cpp
 +++ b/core/src/uarm/uarm/soc_PXA.cpp
 @@ -56,5 +56,5 @@
