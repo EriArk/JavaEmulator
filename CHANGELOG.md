@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — TI-Nspire Play checks the selected calculator
+
+TI-Nspire now checks the selected game’s boot ROM, writable NAND and document before starting. Reusing a prepared session no longer depends on shared seed files. An OS update is still conditional on guest setup. [Generated-file checks and limits](docs/checks/2026-12-30-nspire-setup.md) cover Play, trial, history and saved data on the host.
+
 ## 2026-12-30 — Windows Phone stereo pan
 
 Fixed games ending on a panned Windows Phone XNA sound. Added linear stereo attenuation and kept centered playback mono. [Generated XAP and host audio tests](docs/checks/2026-12-30-wp7-audio.md)

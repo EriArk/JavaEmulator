@@ -5,7 +5,6 @@ import android.os.Bundle;
 import java.io.*;
 import java.nio.file.*;
 import java.nio.charset.StandardCharsets;
-import io.github.eriark.abyssme.storage.StoragePaths;
 import ru.playsoftware.j2meloader.config.Config;
 import ru.playsoftware.j2meloader.handheld.HandheldActivity;
 import ru.playsoftware.j2meloader.input.ControllerInput;
@@ -20,7 +19,7 @@ public final class NspireActivity extends HandheldActivity {
     private final Object frameLock = new Object();
     private final int[] latest = new int[320 * 240];
     private int generation, delivered;
-    private Path system, session;
+    private Path session;
     private boolean closing;
     private long previewAfter = Long.MAX_VALUE;
 
@@ -29,34 +28,20 @@ public final class NspireActivity extends HandheldActivity {
         if (StorageActivity.guard(this)) return;
         try {
             String id = getIntent().getStringExtra("installed");
-            File game = new NspireLibrary().installed(this, id);
+            Path game = new NspireLibrary().installed(this, id).toPath();
             prepareSession(new File(Config.getConfigsDir(), "nspire-" + id));
-            system = NspireLibrary.system(this).toPath();
-            session = new File(StoragePaths.library(this), "nspire/data/" + id).toPath();
+            session = NspireLibrary.session(game);
             android.widget.ProgressBar loading = new android.widget.ProgressBar(this);
             setContentView(loading);
             new Thread(() -> {
                 try {
-                    Files.createDirectories(session);
-                    provision(system.resolve("boot.rom"), session.resolve("boot.rom"));
-                    provision(system.resolve("flash.img"), session.resolve("flash.img"));
-                    provision(game.toPath(), session.resolve("game.tns"));
-                    if (Files.exists(system.resolve("system.tcc2")))
-                        provision(system.resolve("system.tcc2"), session.resolve("system.tcc2"));
+                    NspireLibrary.prepare(this, session, game);
                     runOnUiThread(this::start);
                 } catch (IOException e) {
-                    runOnUiThread(() -> fail("Install a matching boot ROM and NAND flash in the TI-Nspire library. " + e.getMessage()));
+                    runOnUiThread(() -> fail(e.getMessage()));
                 }
             }, "Prepare calculator").start();
         } catch (IOException e) { fail(e.getMessage()); }
-    }
-    private static void provision(Path source, Path destination) throws IOException {
-        if (Files.isRegularFile(destination)) return;
-        Path tmp = Files.createTempFile(destination.getParent(), "copy-", ".tmp");
-        try {
-            Files.copy(source, tmp, StandardCopyOption.REPLACE_EXISTING);
-            Files.move(tmp, destination, StandardCopyOption.ATOMIC_MOVE);
-        } finally { Files.deleteIfExists(tmp); }
     }
     private void start() {
         if (isDestroyed() || isFinishing()) return;

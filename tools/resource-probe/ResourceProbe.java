@@ -7,6 +7,7 @@ import java.nio.*;
 import java.nio.file.*;
 import java.util.*;
 import java.util.zip.*;
+import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.applist.AppItem;
 import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
 import ru.playsoftware.j2meloader.catalog.ExternalLibrary.Item;
@@ -81,6 +82,9 @@ public final class ResourceProbe {
         } catch (IllegalStateException expected) {
             assert "System file missing".equals(expected.getMessage());
         }
+        after = reload(host, card);
+        assert host.starts == starts && after.getPlayCount() == before.getPlayCount()
+                && after.getLastPlayedAt() == before.getLastPlayedAt() : reason + " changed trial history";
     }
 
     private static Item reload(Activity host, Item previous) throws IOException {
@@ -210,6 +214,10 @@ public final class ResourceProbe {
             checkHiptop(dir);
             return;
         }
+        if (args.length == 2 && args[1].equals("--nspire")) {
+            checkNspire(dir);
+            return;
+        }
         System.out.println("ExEn PORTABLE=" + BuildConfig.PORTABLE);
         for (int version : new int[]{1, 2, 4, 36}) {
             byte[] sgs = new byte[52];
@@ -225,6 +233,167 @@ public final class ResourceProbe {
         Path flash = dir.resolve("probe.fls");
         size(flash, 1 << 20);
         check(flash, 77, "FLS", "wqx/system/obj_lu.bin", "obj_lu.bin (24 MiB)", ROM);
+        if (!BuildConfig.PORTABLE) checkNspire(dir);
+    }
+
+    // The preparation worker is package-private. Other probe modes can omit the entire provider.
+    private static void prepareNspire(Activity host, Item card, Path session) throws IOException {
+        try {
+            Class<?> library = ExternalLibrary.packageProvider(89).getClass();
+            Path game = card.getArtworkDirectory().toPath().resolve("game.tns");
+            var directory = library.getDeclaredMethod("session", Path.class);
+            directory.setAccessible(true);
+            assert session.equals(directory.invoke(null, game));
+            var prepare = library.getDeclaredMethod("prepare", android.content.Context.class, Path.class, Path.class);
+            prepare.setAccessible(true);
+            prepare.invoke(null, host, session, game);
+        } catch (java.lang.reflect.InvocationTargetException e) {
+            if (e.getCause() instanceof IOException) throw (IOException) e.getCause();
+            throw new AssertionError(e.getCause());
+        } catch (ReflectiveOperationException e) { throw new AssertionError(e); }
+    }
+
+    private static void checkNspire(Path dir) throws IOException {
+        Activity host = new Activity() {
+            @Override public String getString(int id) {
+                if (id == R.string.platform_files_nspire) return "platform_files_nspire";
+                if (id == R.string.transfer_restore_backup) return "transfer_restore_backup";
+                throw new AssertionError(id);
+            }
+        };
+        Path root = dir.resolve("nspire.library");
+        host.root = root.toFile();
+        PackageProvider provider = ExternalLibrary.packageProvider(89);
+        Uri game = Uri.fromFile(Files.write(dir.resolve("probe.tns"), new byte[]{7}).toFile());
+        Item card = provider.install(host, game);
+        assert card.platformId() == 89 && card.getVersion().equals("TNS");
+        String hint = host.getString(R.string.platform_files_nspire);
+        String restore = host.getString(R.string.transfer_restore_backup);
+        Path system = root.resolve("nspire/system");
+        Path session = root.resolve("nspire/data").resolve(card.getArtworkDirectory().getName());
+        Path boot = system.resolve("boot.rom"), flash = system.resolve("flash.img"), os = system.resolve("system.tcc2");
+        blocked(host, card, hint, "New calculator without boot ROM and NAND");
+        assert Files.notExists(session.getParent()) && Files.notExists(system);
+        card.launch(host, true);
+        assert host.starts == 1 && reload(host, card).getPlayCount() == 0;
+
+        // An update the size of a boot ROM is still only an update.
+        Path update = Files.write(dir.resolve("probe.TCC2"), new byte[]{9});
+        size(update, 128 << 10);
+        provider.installSystemFile(host, Uri.fromFile(update.toFile()), null);
+        assert Files.size(os) == (128 << 10) && Files.notExists(boot);
+        Files.delete(os);
+        size(flash, 138412032);
+        blocked(host, card, hint, "NAND only");
+        size(boot, (128 << 10) - 1);
+        blocked(host, card, hint, "Short boot ROM");
+        Path input = Files.write(dir.resolve("probe.rom"), new byte[]{42});
+        size(input, 512 << 10);
+        provider.installSystemFile(host, Uri.fromFile(input.toFile()), null);
+        assert reload(host, card).missingSystemFile(host) == null;
+        size(input, (128 << 10) - 1);
+        try {
+            provider.installSystemFile(host, Uri.fromFile(input.toFile()), null);
+            throw new AssertionError("Replaced a valid boot ROM with a truncated file");
+        } catch (IOException expected) {
+            assert Files.size(boot) == (512 << 10) && Files.readAllBytes(boot)[0] == 42;
+        }
+        Files.delete(flash);
+        blocked(host, card, hint, "Boot ROM only");
+        Files.createDirectory(flash);
+        blocked(host, card, hint, "NAND directory");
+        Files.delete(flash);
+        size(flash, 34603007);
+        blocked(host, card, hint, "Short NAND");
+        Path nandInput = dir.resolve("probe.img");
+        size(nandInput, 34603008);
+        provider.installSystemFile(host, Uri.fromFile(nandInput.toFile()), null);
+        assert card.missingSystemFile(host) == null && Files.notExists(session);
+        Path document = card.getArtworkDirectory().toPath().resolve("game.tns");
+        size(document, 0);
+        blocked(host, card, restore, "Empty document without a session copy");
+        Files.write(document, new byte[]{7});
+        card.launch(host, false);
+        assert host.starts == 2 && reload(host, card).getPlayCount() == 1;
+
+        // Resume an interrupted first copy. The session already owns its boot ROM.
+        Files.createDirectories(session);
+        Path localBoot = Files.move(boot, session.resolve("boot.rom"));
+        Path localFlash = session.resolve("flash.img");
+        assert reload(host, card).missingSystemFile(host) == null;
+        prepareNspire(host, card, session);
+        assert Files.size(localFlash) == 34603008 && Files.notExists(session.resolve("system.tcc2"));
+        assert Arrays.equals(Files.readAllBytes(session.resolve("game.tns")), new byte[]{7});
+        Files.delete(flash);
+        Files.delete(system);
+        try (RandomAccessFile nand = new RandomAccessFile(localFlash.toFile(), "rw")) {
+            nand.seek(nand.length() - 1);
+            nand.write(73);
+        }
+        Path save = Files.write(session.resolve("session.gz"), new byte[]{4, 5});
+        card = provider.install(host, game);
+        assert card.missingSystemFile(host) == null;
+        prepareNspire(host, card, session);
+        card.launchTrial(host);
+        assert host.starts == 3 && reload(host, card).getPlayCount() == 2 && Files.notExists(system);
+
+        Files.delete(localBoot);
+        blocked(host, card, hint, "Session without boot ROM");
+        size(input, 128 << 10);
+        provider.installSystemFile(host, Uri.fromFile(input.toFile()), null);
+        provider.installSystemFile(host, Uri.fromFile(update.toFile()), null);
+        assert card.missingSystemFile(host) == null;
+        prepareNspire(host, card, session);
+        assert Files.size(localBoot) == (128 << 10) && Files.size(session.resolve("system.tcc2")) == (128 << 10);
+        size(boot, 512 << 10);
+        size(flash, 138412032);
+        size(os, 1);
+        prepareNspire(host, card, session);
+        assert Files.size(localBoot) == (128 << 10) && Files.size(session.resolve("system.tcc2")) == (128 << 10);
+
+        Path savedFlash = Files.move(localFlash, dir.resolve("saved.img"));
+        blocked(host, card, restore, "Checkpoint without its NAND");
+        try {
+            prepareNspire(host, card, session);
+            throw new AssertionError("Replaced lost NAND with a clean seed");
+        } catch (IOException expected) {
+            assert restore.equals(expected.getMessage()) && Files.notExists(localFlash);
+        }
+        assert Arrays.equals(Files.readAllBytes(save), new byte[]{4, 5});
+        Files.delete(save);
+        for (String marker : new String[]{"installed", "session.tmp", "runtime.lock"}) {
+            Path prior = Files.createFile(session.resolve(marker));
+            blocked(host, card, restore, marker + " without its NAND");
+            Files.delete(prior);
+        }
+        Files.createSymbolicLink(localFlash, Path.of("absent"));
+        blocked(host, card, restore, "Dangling NAND link");
+        Files.delete(localFlash);
+        size(localFlash, 0);
+        blocked(host, card, restore, "Truncated session NAND despite a valid seed");
+        Files.delete(localFlash);
+        Files.move(savedFlash, localFlash);
+        prepareNspire(host, card, session);
+        try (RandomAccessFile nand = new RandomAccessFile(localFlash.toFile(), "r")) {
+            assert nand.length() == 34603008;
+            nand.seek(nand.length() - 1);
+            assert nand.read() == 73;
+        }
+        card.launch(host, false);
+        assert host.starts == 4 && reload(host, card).getPlayCount() == 3;
+        Files.delete(boot);
+        Files.delete(flash);
+        Item other = provider.install(host, Uri.fromFile(Files.write(dir.resolve("other.tns"), new byte[]{8}).toFile()));
+        assert card.missingSystemFile(host) == null && hint.equals(other.missingSystemFile(host));
+        other.launch(host, false);
+        assert host.starts == 4;
+        List<AppItem> cards = ExternalLibrary.read(host);
+        assert cards.size() == 2;
+        for (AppItem item : cards) {
+            if (item.getId() == other.getId()) assert item.getPlayCount() == 0 && item.getLastPlayedAt() == 0;
+            else assert item.getId() == card.getId() && item.getPlayCount() == 3;
+        }
+        System.out.println("PASS 89 TNS fresh, partial, resume, optional OS, lost NAND and separate games");
     }
 
     private static void checkHiptop(Path dir) throws IOException {

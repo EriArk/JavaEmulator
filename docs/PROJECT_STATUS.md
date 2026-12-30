@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## TI-Nspire Play checks the selected calculator (2026-12-30)
+
+Local source for [#185](https://github.com/EriArk/JavaEmulator/issues/185) checks each TI-Nspire card before Play or a trial records history. A new session needs both seed images. A prepared session keeps its own NAND when shared files change. Missing NAND with session markers requests restoration. The [host check](checks/2026-12-30-nspire-setup.md) includes fourteen blocked states and two cards. No calculator firmware, Android boot or release test.
+
 ## Windows Phone stereo pan (2026-12-30)
 
 The portable XNA player accepts a nonzero pan on mono PCM effects and tracks stereo completion in frames. A generated game went from no output to seven effects and one posted frame. The JVM probe matched all 192 samples, pause and release. [Limits](checks/2026-12-30-wp7-audio.md)

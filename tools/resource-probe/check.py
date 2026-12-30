@@ -20,10 +20,11 @@ HOSTS = {
     "hiptop": ("HiptopLibrary", "HiptopActivity"),
     "exen": ("ExenLibrary", "ExenActivity"),
     "wqx": ("WqxLibrary", "WqxGameActivity"),
+    "nspire": ("NspireLibrary", "NspireActivity"),
 }
 
 
-def sources(work, *, zaurus=False, hiptop_only=False):
+def sources(work, *, zaurus=False, hiptop_only=False, nspire_only=False):
     files = [HERE / "ResourceProbe.java", JAVA / "applist/AppItem.java",
              JAVA / "handheld/ManagedGameLibrary.java", JAVA / "handheld/CartridgeLibrary.java",
              ROOT / "engines/hiptop/host/HiptopResources.java"]
@@ -47,6 +48,11 @@ public {kind} {short} {parent} {{
     hosts = {"hiptop": HOSTS["hiptop"]} if hiptop_only else dict(HOSTS)
     if hiptop_only:
         files = [p for p in files if p.stem not in ("CartridgeLibrary", "ExenPackage")]
+    if nspire_only:
+        hosts = {"nspire": HOSTS["nspire"]}
+        files = [p for p in files if p.stem not in ("HiptopResources", "HiptopPackage", "ExenPackage")]
+    if "nspire" in hosts:
+        files.append(catalog / "NspireDocument.java")
     if zaurus:
         hosts["zaurus"] = ("ZaurusLibrary", "ZaurusActivity")
         files.extend(catalog / (name + ".java") for name in
@@ -151,7 +157,9 @@ public {kind} {short} {parent} {{
     stub(APP + ".applist.GameArtwork", """
     public static final String USER_COVER = "cover", USER_ICON = "icon";
     public static void extractArchive(Object... args) throws IOException { throw new AssertionError(); }""")
-    stub(APP + ".R", "public static class string { public static int author, version, setup_wrong_system; }")
+    stub(APP + ".R", """public static class string {
+        public static int author, version, setup_wrong_system, platform_files_nspire = 1, transfer_restore_backup = 2;
+    }""")
     stub(APP + ".config.Config", """
     public static String getAppDir() { throw new AssertionError(); }
     public static File getConfigsDir() { throw new AssertionError(); }""")
@@ -185,8 +193,8 @@ public {kind} {short} {parent} {{
     return files
 
 
-def check(work, *, hiptop_only=False):
-    files = sources(work, hiptop_only=hiptop_only)
+def check(work, *, hiptop_only=False, nspire_only=False):
+    files = sources(work, hiptop_only=hiptop_only, nspire_only=nspire_only)
     digest = sha256()
     for path in files:
         if work not in path.parents:
@@ -200,9 +208,10 @@ def check(work, *, hiptop_only=False):
     subprocess.run([jdk / "javac", *("-J" + option for option in limits), "--release", "11",
                     "-proc:none", "-encoding", "UTF-8", "-classpath", classes, "-d", classes, *files],
                    check=True)
-    if hiptop_only:
+    if hiptop_only or nspire_only:
+        name = "nspire" if nspire_only else "hiptop"
         subprocess.run([jdk / "java", *limits, "-ea", "-cp", classes,
-                        "ResourceProbe", work / "hiptop", "--hiptop"], check=True)
+                        "ResourceProbe", work / name, "--" + name], check=True)
         return
     for mode in ("false", "true"):
         subprocess.run([jdk / "java", *limits, "-ea", "-Dportable=" + mode, "-cp", classes,
@@ -211,9 +220,11 @@ def check(work, *, hiptop_only=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--hiptop", action="store_true", help="only compile and check the Hiptop provider")
+    focus = parser.add_mutually_exclusive_group()
+    focus.add_argument("--hiptop", action="store_true", help="only compile and check the Hiptop provider")
+    focus.add_argument("--nspire", action="store_true", help="only compile and check the TI-Nspire provider")
     args = parser.parse_args()
     scratch = ROOT / "build/continuation-1229"
     scratch.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="resource-probe-", dir=scratch) as tmp:
-        check(Path(tmp), hiptop_only=args.hiptop)
+        check(Path(tmp), hiptop_only=args.hiptop, nspire_only=args.nspire)
