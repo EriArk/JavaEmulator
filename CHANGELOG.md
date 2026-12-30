@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — ARM preloads on the shared interpreter
+
+Stopped ARM preloads in the shared and Motorola interpreters from reading guest memory or branching to byte values. Existing load, multimedia, state and Thumb controls passed on Linux. [Evidence](docs/checks/2026-12-30-arm-hints.md)
+
 ## 2026-12-30 — LCD effect at low intensity
 
 Fixed the lowest positive LCD intensity values losing all opacity when the grid faded out. Off, zero, the default and full strength keep their existing behavior. [Paint checks for #191](docs/checks/2026-12-30-graphics-effects.md)

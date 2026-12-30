@@ -42,6 +42,12 @@ static void service(arm7_t *core, uint32_t opcode) {
     if (!bus.service || !bus.service(number, core->registers))
         arm7_software_interrupt(core, opcode);
 }
+static void load_byte_or_preload(arm7_t *core, uint32_t opcode) {
+    // PLD shares the offset LDRB slots. With cond and Rd both 0xf it is a
+    // cache hint, so leave the advanced PC alone and never call the bus.
+    if ((opcode & 0xf000f000u) == 0xf000f000u) return;
+    arm9_single_word_transfer(core, opcode);
+}
 
 void arm_jump(uint32_t address) {
     arm7_set_thumb_bit(&cpu, address & 1);
@@ -57,6 +63,10 @@ void arm_begin(ArmBus bindings, uint32_t entry, uint32_t mode, uint32_t stack) {
     for (unsigned i = 0; i < 4096; ++i) {
         if (!arm9_lookup_table[i]) arm9_lookup_table[i] = arm7_undefined;
         if (arm9_lookup_table[i] == arm7_software_interrupt) arm9_lookup_table[i] = service;
+        // Key bits 11..4 select 01I1 U101. SkyEmu already requires bit 4
+        // of the instruction to be clear for register-offset transfers.
+        if (arm9_lookup_table[i] == arm9_single_word_transfer && (i & 0xd70) == 0x550)
+            arm9_lookup_table[i] = load_byte_or_preload;
     }
     for (unsigned i = 0; i < 256; ++i) {
         if (!arm9t_lookup_table[i]) arm9t_lookup_table[i] = arm7t_unknown;

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## ARM preloads on the shared interpreter (2026-12-30)
+
+Generated guest programs reproduced sixteen unwanted data reads or branches before the fix. Both the shared ARM9 and Motorola builds passed all sixteen cases plus normal loads, Thumb and state checks after the change. No ABI or save format change. [Scope](checks/2026-12-30-arm-hints.md)
+
 ## LCD effect at low intensity (2026-12-30)
 
 Soft and Classic no longer round all submitted paint to zero at low positive intensity. The Linux JVM probe found 20 fully transparent submissions among 800 combinations before the edit and zero afterwards. It measures alpha at the Canvas boundary. Pixel appearance and physical displays remain unverified. [Evidence](checks/2026-12-30-graphics-effects.md)
