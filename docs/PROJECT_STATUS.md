@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Require the WP7 session and close receiver in DEX (2026-12-30)
+
+Two [local D8 outputs](checks/2026-12-30-wp7-dex.md) contained all 19 required classes. Three focused packaging tests passed. Some app dependencies used declaration substitutes. The joint APK has yet to be built.
+
 ## Protect Motorola save transfers at launch (2026-12-30)
 
 [The MAGX launcher check](checks/2026-12-30-gp2x-phone-launch.md) kept existing card bytes and the regular save across two JVMs. Unsupported tar types stopped the transfer before a save was assigned. Generated files and a JNI stand-in only.

@@ -551,7 +551,9 @@ class PortablePackaging(unittest.TestCase):
         runtime = cores.ROOT / 'engines/winphone/portable'
         names = {'wp7/runtime/' + path.stem for path in runtime.glob('*.java')}
         required = portable_dex.REQUIRED['wp7']
-        self.assertEqual(names | {'wp7/runtime/Player'}, {n for n in required if n.startswith('wp7/runtime/')})
+        names.update({'wp7/runtime/Player', 'wp7/runtime/PlayerSession', 'wp7/EngineLoader',
+                      'wp7/EngineFactory', 'wp7/Wp7Launch', 'wp7/Wp7Close', 'wp7/Wp7Controls', 'wp7/Wp7Library'})
+        self.assertEqual(names, required)
         for name in sorted(names):
             # A reference to an unloaded helper cannot satisfy a class definition.
             self.merged({'classes.dex': dex(sorted(required - {name}), [name])})

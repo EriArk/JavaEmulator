@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Require the WP7 session and close receiver in DEX
+
+WP7 package checks now reject references without the session or exit receiver implementation. [Real D8 output, host substitutions and tests](docs/checks/2026-12-30-wp7-dex.md).
+
 ## 2026-12-30 — Protect Motorola save transfers at launch
 
 Limit MAGX installer comparisons to ordinary files and directories when transferring legacy saves. [Launch and reopen results for #117 and #161](docs/checks/2026-12-30-gp2x-phone-launch.md).
