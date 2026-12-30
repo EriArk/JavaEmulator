@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Pocket PC and Gizmondo preloads (2026-12-30)
+
+Both replacement WinCE CPUs handle ARM data preloads without reading outside a buffer or treating a data byte as the next instruction address. Four hint encodings now pass on Linux. Normal loads still check memory access. [Guest and limits](checks/2026-12-30-wince-execution.md)
+
 ## bada OSP progress on game completion (2026-12-30)
 
 Native OSP now delivers `OnAppTerminating` once on normal worker return. A generated game reopened at level 3 after finishing. Two native checks, a JNI pause and restart sequence and the floating-point ABI control passed on Linux. No Android or commercial game acceptance. [Evidence](checks/2026-12-30-bada-storage.md)

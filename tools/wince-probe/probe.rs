@@ -236,6 +236,39 @@ fn memory(cpu: &mut dyn Cpu) {
     assert_eq!(cpu.read_reg(Pc).unwrap(), va);
 }
 
+fn preload(cpu: &mut dyn Cpu) {
+    // Copy the last word of a buffer. Looking ahead crosses into a hole,
+    // looking back points at an odd byte that must never become a Thumb PC.
+    let code = ENTRY + 0x500;
+    let src = DATA + 4092;
+    let dst = DATA + 0x380;
+    cpu.write_mem(src, &0x11223344u32.to_le_bytes()).unwrap();
+    cpu.write_mem(src - 16, &[0xa5]).unwrap();
+    arm(cpu, code, &[
+        0xf5d0f010, 0xf550f010, // pld [r0, #16] and [r0, #-16]
+        0xf7d0f102, 0xf750f102, // pld [r0, +/-r2, lsl #2]
+        0xe5903000, 0xe5813000, 0xe12fff1e, // ldr r3,[r0], str r3,[r1], bx lr
+        0xe5d03010, 0xe7503102, // ldrb r3,[r0,#16] and [r0,-r2,lsl #2]
+        0xf750f112, // bit 4 set in the register form is not PLD
+    ]);
+    for (reg, value) in [(R0, src), (R1, dst), (R2, 4), (Lr, EXIT), (Cpsr, 0xa0000010)] {
+        cpu.write_reg(reg, value).unwrap();
+    }
+    for pc in (code..code + 16).step_by(4) {
+        assert_eq!(cpu.run_until_hook(pc, 1).unwrap(), StopReason::InstructionLimit);
+        assert_eq!(cpu.read_reg(Pc).unwrap(), pc + 4);
+        assert_eq!(cpu.read_reg(Cpsr).unwrap(), 0xa0000010);
+    }
+    assert_eq!(cpu.run_until_hook(code + 16, 4).unwrap(), StopReason::Hook(EXIT));
+    assert_eq!(cpu.read_u32_le(dst).unwrap(), 0x11223344);
+    assert!(matches!(cpu.run_until_hook(code + 28, 1),
+                     Err(CpuError::BadMemory { va, size: 1 }) if va == src + 16));
+    assert_eq!(cpu.run_until_hook(code + 32, 1).unwrap(), StopReason::InstructionLimit);
+    assert_eq!(cpu.read_reg(R3).unwrap(), 0xa5);
+    assert!(matches!(cpu.run_until_hook(code + 36, 1), Err(CpuError::Backend(_))));
+    println!("ARM PLD preserved control flow across the buffer end and LDRB checked access");
+}
+
 #[cfg(not(feature = "sky-reborn"))]
 fn profile(cpu: &mut dyn Cpu) {
     arm(cpu, DATA, &[0xe3a0001b, 0xe12fff1e]);
@@ -282,6 +315,7 @@ fn main() {
     thunks(cpu);
     thumb(cpu);
     memory(cpu);
+    preload(cpu);
     profile(cpu);
     let mut second = factory::Emulator::with_sky_cpu().unwrap();
     let other = second.cpu();

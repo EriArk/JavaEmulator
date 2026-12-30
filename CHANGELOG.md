@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Pocket PC and Gizmondo preloads
+
+Fixed a Pocket PC and Gizmondo ARM preload that could stop an end-of-page copy or jump into Thumb code. Both host CPU profiles passed the generated guest and the ordinary load controls. [Evidence](docs/checks/2026-12-30-wince-execution.md)
+
 ## 2026-12-30 — bada OSP progress on game completion
 
 Fixed missed saves when an OSP game finished its worker before the host closed. Existing storage formats and the Marmalade path are unchanged. [Linux and JNI checks](docs/checks/2026-12-30-bada-storage.md)

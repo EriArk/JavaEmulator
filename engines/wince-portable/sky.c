@@ -275,6 +275,10 @@ static void execute(WceCpu *cpu, uint32_t opcode, bool thumb) {
             (opcode >> 8) == 0xde) unsupported(cpu);
     } else {
         if (!arm7_check_cond_code(arm, opcode)) return;
+        /* ARMv5TE PLD is a non-faulting cache hint. The ARM9 table otherwise
+         * treats it as LDRB into PC. Only the register form fixes bit 4. */
+        if ((opcode & 0xff70f000u) == 0xf550f000u ||
+            (opcode & 0xff70f010u) == 0xf750f000u) return;
         handler = arm9_lookup_table[((opcode >> 4) & 15) | ((opcode >> 16) & 0xff0)];
         if (!handler || handler == arm7_undefined || handler == arm7_software_interrupt ||
             handler == arm7_coproc_reg_transfer || handler == arm7_coproc_data_op ||
