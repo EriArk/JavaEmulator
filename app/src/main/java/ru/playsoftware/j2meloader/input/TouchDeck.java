@@ -231,7 +231,8 @@ public final class TouchDeck {
                 (h - dp(56)) / (platformLayout() ? platformRows(w > h) + (w > h ? 0 : 2) : w > h ? 5 : 8)));
     }
     private float dp(float value) { return value * density; }
-    public synchronized void layout(float w, float h) {
+    public void layout(float w, float h) { layout(w, h, null); }
+    private synchronized void layout(float w, float h, ButtonGeometry moved) {
         cancel();
         if (!compactMode()) compactNumbers = false;
         width = w; height = h; keys.clear(); dialKey = null; viewport.set(separateGameArea(w, h));
@@ -303,6 +304,7 @@ public final class TouchDeck {
         applyPlacements();
         applyButtonGeometry();
         addExtraButtons();
+        fitSoftKey(moved);
         sink.invalidate();
     }
 
@@ -327,8 +329,9 @@ public final class TouchDeck {
         layout(width, height);
     }
     public void moveButton(String id, float dx, float dy) {
-        if (width <= 0 || height <= 0) return;
+        if (width <= 0 || height <= 0 || dx == 0 && dy == 0) return;
         ButtonGeometry g = geometry(id);
+        g.gapAspect = null;
         // Start from the visible center even when an earlier move hit a screen edge.
         if (g.hidden) {
             g.x = TouchPlacement.bounded(g.x + dx / width, -1, 1, 0);
@@ -343,7 +346,52 @@ public final class TouchDeck {
             g.y = (y - key.baseY) / height;
             break;
         }
-        layout(width, height);
+        layout(width, height, g);
+    }
+
+    // On a narrower portrait deck the key widths can grow relative to the saved
+    // offsets. Only the gap between the other soft key and 123 is unambiguous.
+    private void fitSoftKey(ButtonGeometry moved) {
+        if (settings.buttonGeometry == null || style() != GAMEPAD || width > height || height <= 0
+                || compactMode() || settings.touchLeftStick || settings.touchRightStick) return;
+        if (settings.touchPlacements != null && (settings.touchPlacements.containsKey(placementId(0))
+                || settings.touchPlacements.containsKey(placementId(1)))) return;
+
+        RectF button = null, other = null, digits = null;
+        ButtonGeometry position = null;
+        for (Key key : keys) {
+            if (!key.isLayoutSwitch() && !key.id.equals("soft_left") && !key.id.equals("soft_right")) continue;
+            ButtonGeometry g = settings.buttonGeometry.get(geometryId(key.id));
+            if (g != null && (!g.valid() || g.width != 1 || g.height != 1)) return;
+            if (g != null && (g.x != 0 || g.y != 0)) {
+                if (button != null || key.isLayoutSwitch()) return;
+                button = key.bounds;
+                position = g;
+            } else if (key.isLayoutSwitch()) digits = key.bounds;
+            else other = key.bounds;
+        }
+        if (button == null || other == null || digits == null
+                || Math.abs(button.centerY() - other.centerY()) > other.height() / 4) return;
+        float left = other.right, right = digits.left;
+        if (button.centerX() <= left || button.centerX() >= right) return;
+        for (Key key : keys) {
+            RectF b = key.bounds;
+            if (b != button && b.left < right && b.right > left
+                    && b.top < button.bottom && b.bottom > button.top) return;
+        }
+        boolean clear = button.left >= left && button.right <= right;
+        if (position == moved) {
+            // Record the user's placement after each drag step. Never snap the drag itself.
+            if (clear) position.gapAspect = width / height;
+            return;
+        }
+        if (clear || position.gapAspect == null || width / height >= position.gapAspect) return;
+        // Keep the original hit width when possible. Allow at most an eighth off
+        // a default key and keep the hit box at least 48 dp wide when shrinking.
+        float span = Math.min(button.width(), right - left);
+        if (span < button.width() && (span < button.width() * .875f || span < dp(48))) return;
+        float x = Math.max(left, Math.min(button.left, right - span));
+        button.set(x, button.top, x + span, button.bottom);
     }
     private void applyButtonGeometry() {
         editableKeys.clear();

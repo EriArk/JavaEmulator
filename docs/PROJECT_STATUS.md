@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Portrait controls across screen shapes (2026-12-30)
+
+Local #190 and #194 updates keep a deliberately moved soft key clear of its neighbours on narrower phones when there is room. Old layouts, overrides and the v1/v2 exchange format retain their coordinates. [Two-way file checks, 24 Android tests and the editor journey](checks/2026-12-30-touch-gaps.md#file-exchange-and-android-follow-up) passed on host and Waydroid. No gameplay, Retroid or release check.
+
 ## BBK setup at Play (2026-12-30)
 
 Local #185 and #190 work now checks the selected BBK pair before recording play. Play and trial can repair a missing file through the model picker. [Host checks and three Waydroid screens](checks/2026-12-30-bbk-setup.md#play-and-trial-follow-up) covered cancellation, retry, activity recreation and the final launch requests using generated data. No firmware boot, Retroid or release check.

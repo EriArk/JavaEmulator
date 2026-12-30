@@ -18,13 +18,25 @@ public final class TouchLayoutFile {
         if (!condition) throw new IOException("Invalid layout");
     }
 
+    // Versions 1 and 2 compare the complete layout, including each button's
+    // fields. The source screen hint belongs to local profiles only. Use the
+    // same projection on input to keep rejecting unexpected fields.
+    private static JsonObject fileValues(ProfileModel source) {
+        JsonObject layout = TouchTemplate.values(source);
+        JsonElement buttons = layout.get("buttonGeometry");
+        if (buttons.isJsonObject())
+            for (Map.Entry<String, JsonElement> item : buttons.getAsJsonObject().entrySet())
+                item.getValue().getAsJsonObject().remove("gapAspect");
+        return layout;
+    }
+
     public static byte[] encode(TouchTemplate template) throws IOException {
         JsonObject file = new JsonObject();
         file.addProperty("format", FORMAT);
         file.addProperty("version", 2);
         file.addProperty("name", template.name);
         file.addProperty("controls", template.controlSet);
-        JsonObject layout = TouchTemplate.values(template.source);
+        JsonObject layout = fileValues(template.source);
         JsonObject bindings = new JsonObject();
         for (String key : new String[]{"touchGamepadMappings","platformTouchMappings","touchChords"})
             bindings.add(key, layout.remove(key));
@@ -128,10 +140,10 @@ public final class TouchLayoutFile {
             ProfileModel p = new ProfileModel();
             SharedProfiles.CONTROLS.applyValues(p,layout);
             p.platformControls=platform;
-            require(JsonParser.parseString(TouchTemplate.values(p).toString()).equals(layout));
+            require(JsonParser.parseString(fileValues(p).toString()).equals(layout));
             validate(p);
             TouchTemplate result = new TouchTemplate(name,p);
-            require(JsonParser.parseString(TouchTemplate.values(result.source).toString()).equals(layout));
+            require(JsonParser.parseString(fileValues(result.source).toString()).equals(layout));
             return result;
         } catch (RuntimeException e) { throw new IOException("Invalid layout",e); }
     }

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Portrait controls across screen shapes
+
+**Local only.** Newly placed gamepad soft keys can adapt to a narrower screen without changing their saved position. The placement hint stays local. [Android tests and a comparison with the RC11 reader](docs/checks/2026-12-30-touch-gaps.md#file-exchange-and-android-follow-up) verified inheritance and file compatibility on generated layouts.
+
 ## 2026-12-30 — BBK setup at Play
 
 **Local only.** BBK Play and Try changes offer a model choice when the required files are missing. A cancelled picker leaves the prior retry intact. [Checks](docs/checks/2026-12-30-bbk-setup.md#play-and-trial-follow-up) used generated files and intercepted the final Android launches. No firmware or games were included.

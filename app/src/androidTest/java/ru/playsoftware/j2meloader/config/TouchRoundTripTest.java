@@ -128,6 +128,35 @@ public class TouchRoundTripTest {
         assertEquals(2, game.touchChords.size());
     }
 
+    @Test public void localPlacementHintKeepsTheVersionTwoFileCompatible() throws Exception {
+        ProfileModel pad = gamepad();
+        pad.touchLeftStick = false;
+        String id = "tall:1:soft_left";
+        pad.buttonGeometry = new HashMap<>();
+        ButtonGeometry left = new ButtonGeometry();
+        left.x = 115f / 640;
+        pad.buttonGeometry.put(id, left);
+        byte[] previous = TouchLayoutFile.encode(new TouchTemplate("ActionProfile", pad));
+        JsonObject values = TouchTemplate.values(pad);
+        JsonObject button = values.getAsJsonObject("buttonGeometry").getAsJsonObject(id);
+        assertFalse(button.has("gapAspect"));
+        button.addProperty("gapAspect", 1f);
+        CONTROLS.applyValues(pad, values);
+        TouchTemplate template = new TouchTemplate("ActionProfile", pad);
+        byte[] bytes = TouchLayoutFile.encode(template);
+        assertArrayEquals(previous, bytes);
+        assertEquals(1f, TouchTemplate.values(template.source).getAsJsonObject("buttonGeometry")
+                .getAsJsonObject(id).get("gapAspect").getAsFloat(), 0f);
+        assertEquals(left.x, exchange(pad).source.buttonGeometry.get(id).x, 0f);
+
+        JsonObject file = JsonParser.parseString(new String(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
+        assertEquals(2, file.get("version").getAsInt());
+        file.getAsJsonObject("layout").getAsJsonObject("buttonGeometry").getAsJsonObject(id)
+                .addProperty("gapAspect", 1f);
+        byte[] invalid = file.toString().getBytes(StandardCharsets.UTF_8);
+        assertThrows(IOException.class, () -> TouchLayoutFile.decode(new ByteArrayInputStream(invalid)));
+    }
+
     @Test public void conflictingBindingInsideAnIncomingFileIsStillInvalid() throws Exception {
         byte[] bytes = TouchLayoutFile.encode(new TouchTemplate("ActionProfile", gamepad()));
         JsonObject file = JsonParser.parseString(new String(bytes, StandardCharsets.UTF_8)).getAsJsonObject();
