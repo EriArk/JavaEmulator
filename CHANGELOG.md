@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GP32 homebrew access to SmartMedia (#87, #161)
+
+Added [GP32 direct-boot SmartMedia callbacks](docs/checks/2026-12-30-gp32-song.md) locally. yAnl reopened an edited song from a separate generated card. The test required no system firmware. Existing no-card states were checked independently.
+
 ## 2026-12-30 — Isolated provider checks after #196
 
 Updated [host reproduction instructions](docs/checks/2026-12-30-folder-builds.md) for the new package provider contract. Verified the affected classes with both older test environments.

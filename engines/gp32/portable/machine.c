@@ -12,7 +12,7 @@ typedef struct {
 } Header;
 _Static_assert(sizeof(Header) == 32, "GP32 state header");
 static Header session;
-enum { FIRMWARE = 1, SMARTMEDIA, HOMEBREW };
+enum { FIRMWARE = 1, SMARTMEDIA, HOMEBREW, HOMEBREW_CARD };
 
 static size_t image(const char *path, uint8_t *out, size_t capacity) {
     FILE *file = fopen(path, "rb");
@@ -67,8 +67,8 @@ bool gp_open(const char *path, const char *saves) {
         kind = SMARTMEDIA;
     } else if (!strcasecmp(ext, ".gxb") || !strcasecmp(ext, ".fxe")) {
         entry = homebrew(path, &source);
-        if (!entry) return false;
-        kind = HOMEBREW;
+        if (!entry || !card_open_homebrew(saves)) return false;
+        kind = card_present() ? HOMEBREW_CARD : HOMEBREW;
     } else return false;
     gp_begin(entry);
     session = (Header){0x32335047, 1, kind, source, crc32(0, gp_boot, sizeof(gp_boot)),

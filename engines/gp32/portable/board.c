@@ -286,8 +286,53 @@ static void sound_service(const uint32_t *arg, uint32_t *r) {
     }
 }
 
+// GpFatInit requests 13 low-level SmartMedia callbacks. The guest implements
+// the translation layer and FAT. Put the ARM stubs after the display callback.
+enum { SMC_STUB = 0xc7b1408, SMC_SWI = 0xf10, SMC_COUNT = 13 };
+
+static void smc_table(uint32_t table) {
+    if ((table & 3) || !guest_range(table, 4 * SMC_COUNT)) return;
+    for (unsigned i = 0; i < SMC_COUNT; ++i) {
+        uint32_t fn = SMC_STUB + 8 * i;
+        write_bus(table + 4 * i, fn, 4);
+        write_bus(fn, 0xef000000 | (SMC_SWI + i), 4);
+        write_bus(fn + 4, 0xe12fff1e, 4); // bx lr
+    }
+}
+
+static void smc_service(unsigned op, uint32_t *r) {
+    // Use the same GPIO latches and NAND state as guest bus transactions.
+    uint32_t *g = gp.gpio;
+    switch (op) {
+        case 0: // Pulse nWE with a command, address or data byte.
+            g[3] = (g[3] & ~255u) | (r[0] & 255);
+            write_bus(0x15600030, g[12] & ~8u, 4);
+            g[12] |= 8;
+            break;
+        case 1: // Pulse nRE.
+            write_bus(0x15600024, g[9] & ~256u, 4);
+            g[9] |= 256;
+            r[0] = gp.nand.rx;
+            break;
+        case 2: r[0] = 1; break; // The NAND completes synchronously.
+        case 3: g[2] &= ~1u; break; // Data input
+        case 4: g[2] |= 1; break;   // Data output
+        case 5: g[12] |= 16; break; // ALE
+        case 6: g[12] &= ~16u; break;
+        case 7: g[12] |= 32; break; // CLE
+        case 8: g[12] &= ~32u; break;
+        case 9: g[9] &= ~128u; break; // nCE
+        case 10: g[9] |= 128; break;
+        case 11: case 12: break; // Initial GPIO setup is done by gp_begin.
+    }
+}
+
 static bool service(uint32_t number, uint32_t *r) {
     if (!gp.direct) return false;
+    if (number - SMC_SWI < SMC_COUNT && card_present()) {
+        smc_service(number - SMC_SWI, r);
+        return true;
+    }
     uint32_t args[6] = {0};
     if (guest_range(r[0], sizeof(args))) memcpy(args, gp.ram + (r[0] - GP_RAM), sizeof(args));
     switch (number) {
@@ -309,6 +354,7 @@ static bool service(uint32_t number, uint32_t *r) {
         }
         case 8: display(r); break;
         case 0xb: // System addresses. The application owns RAM below the stack area.
+            if (r[0] == 3 && card_present()) smc_table(r[1]);
             r[0] = r[0] == 0 ? 0xc7b1400 : r[0] == 5 ? 0xc79c000 : r[0] == 6 ? 0xc7b0398 : 0;
             break;
         case 0xd:
@@ -333,6 +379,7 @@ static bool service(uint32_t number, uint32_t *r) {
                 r[1] = 0x15600030;
             } else r[0] = 0xfffffc00 | (gp.keys >> 8) | (gp.menu << 2);
             break;
+        case 0x11: r[0] = card_present(); break;
         case 0x13: timer_service(args); break;
         case 0x14: sound_service(args, r); break;
         case 0x15:

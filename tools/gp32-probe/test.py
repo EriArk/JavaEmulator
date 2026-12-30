@@ -150,6 +150,52 @@ def nand_test():
     return arm.finish()
 
 
+def homebrew_card_test():
+    """Read the ID through the direct-boot table and program one byte for GPIO."""
+    arm = Arm()
+    arm.words.extend([0xef000011, 0xe3500000])  # Card present?
+    skip = len(arm.words)
+    arm.words.append(0)  # Skip the table when there is no card.
+    arm.load(11, GP_RAM + 0x2000)
+    arm.load(0, 3)
+    arm.words.extend([0xe1a0100b, 0xef00000b])  # mov r1, r11 then SWI 0xb
+
+    def call(index, value=0):
+        arm.load(0, value)
+        # ldr ip,[r11,#offset] then mov lr,pc and bx ip
+        arm.words.extend([0xe59bc000 | 4 * index, 0xe1a0e00f, 0xe12fff1c])
+
+    def send(command, *address):
+        call(7)
+        call(4)
+        call(0, command)
+        call(8)
+        if address:
+            call(5)
+            for byte in address:
+                call(0, byte)
+            call(6)
+
+    call(12)
+    call(11)
+    call(9)
+    send(0x90, 0)
+    call(3)
+    for pixel in range(2):
+        call(1)
+        arm.words.extend([0xe1a00080, 0xe5890000 | 4 * pixel])
+    send(0x80, 3, 35, 0)
+    call(0, 0x5a)
+    send(0x10)
+    call(2)
+    call(10)
+    arm.store(36, 0x140)
+    arm.command(0, 3, 35, 0)
+    arm.received(2)
+    arm.words[skip] = 0x0a000000 | (len(arm.words) - skip - 2)  # beq
+    return arm.finish()
+
+
 def bind():
     lib = ct.CDLL(os.environ.get('GP32_LIB', str(LIB)))
     for name, result, args in [
@@ -425,6 +471,53 @@ class TestMachine(unittest.TestCase):
         self.gxb.write_bytes(self.gxb.read_bytes() + b'X')
         self.assertTrue(self.start(self.gxb))
         self.assertFalse(restore(now))
+
+    def test_homebrew_card(self):
+        self.gxb.write_bytes(homebrew_card_test())
+        original = b'\xff' * (8192 * PAGE)
+        self.older.write_bytes(original)
+        self.newer.write_bytes(b'firmware')
+        card = self.saves / 'homebrew.portable.smc'
+        self.assertTrue(self.start(self.gxb))
+        lib.gp_frame(0, pixels, stereo)
+        self.assertEqual(4, sample(13) & 4)
+        no_card = checkpoint()
+        lib.gp_close()
+        self.assertFalse(card.exists())
+
+        card.write_bytes(original)
+        self.assertTrue(self.start(self.gxb))
+        self.assertFalse(restore(no_card))
+        before = checkpoint()
+        lib.gp_frame(0, pixels, stereo)
+        self.assertEqual(0, sample(13) & 4)
+        self.assertEqual([0xec, 0xe3, 0x5a], [sample(i) for i in range(3)])
+        self.assertTrue(lib.card_flush())
+        saved = checkpoint()
+        lib.gp_close()
+        expected = bytearray(original)
+        expected[35 * PAGE + 3] = 0x5a
+        self.assertEqual(expected, card.read_bytes())
+        self.assertTrue(self.start(self.gxb))
+        self.assertFalse(restore(before))
+        self.assertTrue(restore(saved))
+        self.assertEqual(saved, checkpoint())
+        lib.gp_close()
+
+        card.write_bytes(b'truncated')
+        self.assertFalse(self.start(self.gxb))
+        self.assertEqual(b'truncated', card.read_bytes())
+        card.unlink()
+        card.symlink_to(self.older)
+        self.assertFalse(self.start(self.gxb))
+        self.assertTrue(card.is_symlink())
+        card.unlink()
+        self.assertTrue(self.start(self.gxb))
+        self.assertFalse(restore(saved))
+        self.assertTrue(restore(no_card))
+        self.assertEqual(no_card, checkpoint())
+        self.assertEqual(original, self.older.read_bytes())
+        self.assertEqual(b'firmware', self.newer.read_bytes())
 
     def test_card_legacy_checkpoint(self):
         self.fw.write_bytes(Arm().finish())

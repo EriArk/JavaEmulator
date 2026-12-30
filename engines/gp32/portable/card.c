@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <unistd.h>
 #include <zlib.h>
 
@@ -43,6 +44,36 @@ void card_close(void) {
     memset(&media, 0, sizeof(media));
 }
 
+static bool read_pages(FILE *file) {
+    media.image = malloc(media.length);
+    bool ok = media.image && fread(media.image, 1, media.length, file) == media.length &&
+              fgetc(file) == EOF && !ferror(file);
+    fclose(file);
+    if (!ok) { card_close(); return false; }
+    media.pages = media.image + (media.length - media.rows * GP_PAGE);
+    media.row_bytes = media.rows > 65536 ? 3 : 2;
+    media.block = media.rows <= 16384 ? 16 : 32;
+    return true;
+}
+
+// Direct boot only mounts an explicitly supplied writable copy in this game's
+// save directory. Never infer a card from the firmware or GP32emu save names.
+bool card_open_homebrew(const char *saves) {
+    card_close();
+    if (!saves || snprintf(media.path, sizeof(media.path), "%s/homebrew.portable.smc", saves)
+            >= (int)sizeof(media.path)) return false;
+    struct stat st;
+    if (lstat(media.path, &st)) return errno == ENOENT;
+    if (!S_ISREG(st.st_mode)) return false;
+    FILE *file = fopen(media.path, "rb");
+    if (!file) return false;
+    if (!geometry(file, media.id, &media.length, &media.rows)) {
+        fclose(file);
+        return false;
+    }
+    return read_pages(file);
+}
+
 bool card_open(const char *path, const char *saves) {
     card_close();
     if (!saves || snprintf(media.path, sizeof(media.path), "%s/card.portable.smc", saves)
@@ -74,17 +105,10 @@ bool card_open(const char *path, const char *saves) {
         }
         break;
     }
-    if (ok) {
-        media.image = malloc(media.length);
-        ok = media.image && fread(media.image, 1, media.length, file) == media.length &&
-             fgetc(file) == EOF && !ferror(file);
-    }
+    if (ok) return read_pages(file);
     fclose(file);
-    if (!ok) { card_close(); return false; }
-    media.pages = media.image + (media.length - media.rows * GP_PAGE);
-    media.row_bytes = media.rows > 65536 ? 3 : 2;
-    media.block = media.rows <= 16384 ? 16 : 32;
-    return true;
+    card_close();
+    return false;
 }
 
 bool card_present(void) { return media.image != NULL; }

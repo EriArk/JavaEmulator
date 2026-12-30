@@ -11,6 +11,7 @@ typedef struct {
 } GpNand;
 
 bool card_open(const char *path, const char *saves);
+bool card_open_homebrew(const char *saves);
 bool card_present(void);
 bool card_flush(void);
 bool card_checkpoint(void);

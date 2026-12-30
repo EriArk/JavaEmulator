@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GP32 homebrew access to SmartMedia (#87, #161) (2026-12-30)
+
+The independent GXB path detects an explicitly supplied per-game writable card and exposes 13 NAND callbacks. On Linux, yAnl saved a modified song and recovered all 34,236 MOD bytes after a cold launch without a state slot. [Four card tests and earlier no-card slots](checks/2026-12-30-gp32-song.md) passed. This check used a generated card with GPETC. Automatic setup and Android remain open.
+
 ## Isolated provider checks after #196 (2026-12-30)
 
 Two older Thumby and Leapster host tests used a stale provider interface. Both corrected classpaths compiled the affected code and passed all four managed-storage tests each. [Commands and limits](checks/2026-12-30-folder-builds.md). No gameplay run was repeated.
