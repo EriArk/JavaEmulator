@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Folder installs on managed shelves (#196)
+
+Added [guarded batch imports for managed games](docs/checks/2026-12-30-folder-platforms.md) locally. The worker reserves a new destination and publishes the card last. It leaves incomplete and occupied folders for review.
+
 ## 2026-12-30 — Mophun folder installation (#196)
 
 Added a [Mophun worker](docs/checks/2026-12-30-folder-mophun.md) for local scans. It checks the selected entry again, retains an edited card and defers conflicts. The checks used the host store with framework substitutes.

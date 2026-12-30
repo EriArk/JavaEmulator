@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Folder installs on managed shelves (#196) (2026-12-30)
+
+The local worker recognizes selected package extensions on 23 shelf IDs. It rechecks the file, game identity, destination and platform with the existing provider. Cases needing a decision stay in review. [Twelve host tests](checks/2026-12-30-folder-platforms.md) include real provider code for a subset of these routes. This does not change the public shelf list or certify every engine.
+
 ## Mophun folder installation (#196) (2026-12-30)
 
 Where Mophun is enabled, the local queue can pass a loose MPN or one verified ZIP or 7z entry to the existing store without a launch. Conflicting entries stay available for review. [Ten host tests](checks/2026-12-30-folder-mophun.md) used generated packages. Android acceptance of this optional engine remains open.

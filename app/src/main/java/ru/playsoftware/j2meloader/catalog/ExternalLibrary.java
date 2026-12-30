@@ -2,8 +2,10 @@ package ru.playsoftware.j2meloader.catalog;
 
 import android.app.Activity;
 import android.content.Context;
+import java.io.File;
 import java.io.IOException;
 import java.util.*;
+import java.util.function.BooleanSupplier;
 import ru.playsoftware.j2meloader.BuildConfig;
 import ru.playsoftware.j2meloader.applist.AppItem;
 
@@ -18,8 +20,27 @@ public final class ExternalLibrary {
             this.entries = Collections.unmodifiableList(new ArrayList<>(entries));
         }
     }
+    /** A folder import is approved for one document name, shelf, package root and digest. */
+    public static final class NewPackage {
+        public final int platform;
+        public final String displayName, sha256;
+        public final File packages;
+        public final BooleanSupplier isCurrent;
+
+        public NewPackage(int platform, String displayName, File packages, String sha256, BooleanSupplier isCurrent) {
+            this.platform = platform;
+            this.displayName = Objects.requireNonNull(displayName);
+            this.packages = Objects.requireNonNull(packages);
+            this.sha256 = Objects.requireNonNull(sha256);
+            this.isCurrent = Objects.requireNonNull(isCurrent);
+        }
+    }
     public interface PackageProvider extends Provider {
         Item install(Context context, android.net.Uri uri) throws IOException;
+        /** Verify the staged package and publish only to a new directory. Return null for manual review. */
+        default Item installNew(Context context, android.net.Uri uri, NewPackage expected) throws IOException {
+            return null;
+        }
         default Item installEntry(Context context, android.net.Uri uri, String entry) throws IOException {
             throw new IOException("This package has no selectable entry");
         }

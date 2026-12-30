@@ -10,11 +10,14 @@ import android.provider.OpenableColumns;
 import android.util.AtomicFile;
 import io.github.eriark.abyssme.storage.StoragePaths;
 import java.io.*;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.StandardCopyOption;
 import java.util.*;
 import ru.playsoftware.j2meloader.applist.*;
 import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
+import ru.playsoftware.j2meloader.catalog.ExternalLibrary.NewPackage;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 import ru.playsoftware.j2meloader.config.*;
 
@@ -77,37 +80,50 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
         return importDocument(context, uri, false);
     }
 
+    @Override public final ExternalLibrary.Item installNew(Context context, Uri uri, NewPackage expected) throws IOException {
+        try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+            if (in == null) throw new IOException("Could not open game file");
+            return installStream(context, expected.displayName, SourceIdentity.key(uri), in, false, expected);
+        }
+    }
+
     protected final ExternalLibrary.Item importDocument(Context context, Uri uri, boolean system) throws IOException {
         String name = displayName(context, uri);
         try (InputStream in=context.getContentResolver().openInputStream(uri)) {
             if (in == null) throw new IOException("Could not open game file");
-            return installStream(context, name, ru.playsoftware.j2meloader.catalog.SourceIdentity.key(uri), in, system);
+            return installStream(context, name, SourceIdentity.key(uri), in, system, null);
         }
     }
     protected final ExternalLibrary.Item installStream(Context context, String name, String source, InputStream in) throws IOException {
-        return installStream(context, name, source, in, false);
+        return installStream(context, name, source, in, false, null);
     }
-    private ExternalLibrary.Item installStream(Context context, String name, String source, InputStream in, boolean system) throws IOException {
+    final ExternalLibrary.Item installStream(Context context, String name, String source, InputStream in,
+                                            boolean system, NewPackage expected) throws IOException {
         File root = root(context);
+        if (expected != null && !expected.packages.equals(root)) return null;
         Files.createDirectories(root.toPath());
         File tmp = Files.createTempDirectory(root.toPath(), ".import-").toFile();
         try {
             File content = new File(tmp,"import");
             String sourceHash = SourceIdentity.copyAndHash(in, content);
+            if (expected != null && (!expected.sha256.equals(sourceHash)
+                    || !canInstall(context, expected))) return null;
             Properties info = new Properties();
             if (name.toLowerCase(Locale.ROOT).endsWith(".zip")) {
                 try { GameArtwork.extractArchive(content, tmp, null, false); }
                 catch (IOException | IllegalArgumentException e) { android.util.Log.d("ManagedGameLibrary", "Archive artwork unavailable", e); }
             }
             String id = inspect(context, content, name, info);
+            if (expected != null && (!expected.sha256.equals(id) || platformId(info) != expected.platform
+                    || !Files.notExists(new File(root, id).toPath(), LinkOption.NOFOLLOW_LINKS))) return null;
             if (system && !isSystemImage(id, info))
                 throw new IOException(context.getString(ru.playsoftware.j2meloader.R.string.setup_wrong_system));
             info.setProperty("source",source);
             info.setProperty("archiveSha256",sourceHash);
             File dir = new File(root, id);
             File game = new File(dir, filename(info));
-            boolean refresh = refreshContentOnImport(info) && new File(dir, "card.properties").isFile();
-            if (game.isFile() || refresh) {
+            boolean refresh = expected == null && refreshContentOnImport(info) && new File(dir, "card.properties").isFile();
+            if (expected == null && (game.isFile() || refresh)) {
                 if (refresh) Files.move(content.toPath(), game.toPath(),
                         StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
                 mergePackage(tmp, dir);
@@ -130,7 +146,9 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
             if (!info.containsKey("title")) info.setProperty("title", dot > 0 ? name.substring(0,dot) : name);
             Files.move(content.toPath(), new File(tmp, filename(info)).toPath());
             store(tmp, info);
-            if (!tmp.renameTo(dir) && !game.isFile()) throw new IOException("Cannot install game");
+            if (expected != null) {
+                if (!canInstall(context, expected) || !publishNew(tmp, dir)) return null;
+            } else if (!tmp.renameTo(dir) && !game.isFile()) throw new IOException("Cannot install game");
             imported(context, id, info);
             backfillArt(context, dir, game);
             return new Card(dir,load(dir),stableId(context,id));
@@ -138,6 +156,31 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
             if (tmp.exists()) removeTree(tmp);
         }
     }
+
+    private boolean canInstall(Context context, NewPackage expected) throws IOException {
+        if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
+        return expected.isCurrent.getAsBoolean() && expected.packages.equals(root(context))
+                && Files.notExists(new File(expected.packages, expected.sha256).toPath(), LinkOption.NOFOLLOW_LINKS);
+    }
+
+    static boolean publishNew(File stage, File target) throws IOException {
+        // A directory rename can replace an empty directory created after the last check.
+        // Claim the name exclusively and make the card visible only after all its files.
+        File[] files = stage.listFiles();
+        if (files == null) throw new IOException("Cannot read staged package");
+        try {
+            Files.createDirectory(target.toPath());
+        } catch (FileAlreadyExistsException occupied) {
+            return false;
+        }
+        for (File file : files) {
+            if (!file.getName().equals("card.properties"))
+                Files.move(file.toPath(), new File(target, file.getName()).toPath());
+        }
+        Files.move(new File(stage, "card.properties").toPath(), new File(target, "card.properties").toPath());
+        return true;
+    }
+
     protected static void removeTree(File file) throws IOException {
         if (!Files.isSymbolicLink(file.toPath()) && file.isDirectory()) {
             File[] children = file.listFiles();
