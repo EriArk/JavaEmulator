@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Mophun folder installation (#196) (2026-12-30)
+
+Where Mophun is enabled, the local queue can pass a loose MPN or one verified ZIP or 7z entry to the existing store without a launch. Conflicting entries stay available for review. [Ten host tests](checks/2026-12-30-folder-mophun.md) used generated packages. Android acceptance of this optional engine remains open.
+
 ## Installing indexed Java packages (#196) (2026-12-30)
 
 The local batch worker uses the Java installer and dx without starting games. It validates paired descriptors, keeps artwork and prompts for duplicates and ambiguous packages. [Five Android cases and the host checks](checks/2026-12-30-folder-install.md) passed. Real picker permissions and game launches remain open.

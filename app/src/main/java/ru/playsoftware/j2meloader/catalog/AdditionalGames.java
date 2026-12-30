@@ -3,8 +3,11 @@ package ru.playsoftware.j2meloader.catalog;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Looper;
 import android.util.Log;
 import android.widget.Toast;
+import androidx.annotation.Nullable;
+import androidx.annotation.WorkerThread;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentManager;
 import java.io.File;
@@ -18,11 +21,21 @@ public final class AdditionalGames {
     private static Engine engine;
     private static boolean loaded;
 
+    /** The caller should offer the interactive installer for this source. */
+    public static final class FolderReviewException extends IOException {
+        public FolderReviewException(String message) { super(message); }
+    }
+
     public interface Engine {
         boolean accepts(Context context, Uri uri);
         DialogFragment installer(Uri uri, boolean autoStart, boolean finishHost);
         AppItem readInstalled(File directory) throws IOException;
         void launch(Context context, String title, File directory, boolean controls);
+        @WorkerThread
+        default AppItem installFolderGame(Context context, Uri source, String name,
+                                          @Nullable String archiveEntry) throws Exception {
+            throw new FolderReviewException("This engine does not support folder installation");
+        }
         default AppItem installArchiveGame(Context context, File root, File game, String name,
                                            Uri archive, String entry, boolean single) throws Exception {
             throw new IOException("This build cannot import this game type");
@@ -53,6 +66,23 @@ public final class AdditionalGames {
 
     public static boolean isManaged(File directory) {
         return new File(directory, MANIFEST).exists();
+    }
+
+    /**
+     * Install one user-approved local document synchronously, without opening a game or dialog.
+     * Pass the original display name and exact FolderPreview entry, or null for a loose game.
+     */
+    @WorkerThread
+    public static AppItem installFolderGame(Context context, Uri source, String name,
+                                            @Nullable String archiveEntry) throws Exception {
+        if (Looper.myLooper() == Looper.getMainLooper())
+            throw new IllegalStateException("Folder installation requires a worker thread");
+        if (source == null || !("content".equals(source.getScheme())
+                || archiveEntry == null && "file".equals(source.getScheme())))
+            throw new FolderReviewException("Folder installation requires a local document");
+        Engine extra = get(context);
+        if (extra == null) throw new FolderReviewException("The game engine is unavailable");
+        return extra.installFolderGame(context, source, name, archiveEntry);
     }
 
     public static void install(Context context, FragmentManager fragments, Uri uri,

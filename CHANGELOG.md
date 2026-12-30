@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Mophun folder installation (#196)
+
+Added a [Mophun worker](docs/checks/2026-12-30-folder-mophun.md) for local scans. It checks the selected entry again, retains an edited card and defers conflicts. The checks used the host store with framework substitutes.
+
 ## 2026-12-30 — Installing indexed Java packages (#196)
 
 Added local [Java folder installation](docs/checks/2026-12-30-folder-install.md) for loose and paired packages and supported single-game archives. Separate copies require consent tied to the reviewed documents. An isolated Android run exercised real conversion and database writes.
