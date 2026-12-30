@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — MRE pet progress in LittleDues (#58, #161)
+
+Added a [four-visit check](docs/checks/2026-12-30-mre-title.md) for the portable MRE player. The last visit recovered both remaining items and all 153,600 inventory bytes from the guest's save. The test controls wall time locally. No guest or runtime modification.
+
 ## 2026-12-30 — WinCE key states on ARM (#66, #84, #161)
 
 Fixed signed return values from GetAsyncKeyState and GetKeyState on the two portable WinCE paths. The [local game test](docs/checks/2026-12-30-wince-title.md) went from no movement to 56 matching frames, including the three solutions and return to level one. [Kernel coverage and limits](docs/checks/2026-12-30-wince-kernel.md) distinguish Pocket PC from the partial Gizmondo check.

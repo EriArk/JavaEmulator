@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## MRE pet progress in LittleDues (#58, #161) (2026-12-30)
+
+In [LittleDues 0.2.4 on the Linux host](checks/2026-12-30-mre-title.md), two feeding actions left two items and a taller pink gauge. The next process read the game's own save and reproduced every inventory pixel. The six-hour interval used a test clock. Android and physical input remain untested here. No public selection change.
+
 ## WinCE key states on ARM (#66, #84, #161) (2026-12-30)
 
 Held directions now reach callers that compare the full ARM register with zero. In the [Dock Push source port](checks/2026-12-30-wince-title.md), both Linux host paths cleared all three boards in 3, 9 and 10 moves. The Gizmondo check used a reduced display. The [kernel type check](checks/2026-12-30-wince-kernel.md) passed for Pocket PC. Reborn lacked compiled dependencies. No Android, hardware or public build change.
