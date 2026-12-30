@@ -69,6 +69,41 @@ static void search_files(const char *root) {
     assert(read16(VM_TOP - 2) == 'x');
 }
 
+static void checkpoint_output(const char *root) {
+    assert(drives_open(root));
+    DriveOutput output;
+    unsigned data = VM_BASE + 4096, count = data + 8;
+    write32(data, 0x12345678);
+    assert(drives_checkpoint(&output) && !output.handle);
+    unsigned f = SYS(file_open, path("e:\\events.txt"), 4);
+    assert(f == 1 && SYS(file_write, f, data, 4, count) == 4);
+    assert(SYS(file_commit, f) == 0);
+    drives_started();
+    assert(drives_checkpoint(&output) && output.handle == f);
+    assert(!strcmp(output.path, "e:/events.txt"));
+    unsigned other = SYS(file_open, path("e:/events.txt"), 1);
+    assert(other == 2 && !drives_checkpoint(&output));
+    assert(SYS(file_close, other) == 0);
+    unsigned search = SYS(find_first, path("e:/*.txt"), data + 64);
+    assert(search != UINT32_MAX && !drives_checkpoint(&output));
+    assert(SYS(find_close, search) == 0 && drives_checkpoint(&output));
+    assert(SYS(file_write, f, data, 4, count) == 4 && !drives_checkpoint(&output));
+    assert(SYS(file_commit, f) == 0 && drives_checkpoint(&output));
+    assert(SYS(file_seek, f, 0, 3) == 0 && !drives_checkpoint(&output));
+    assert(SYS(file_close, f) == 0 && drives_checkpoint(&output) && !output.handle);
+    // Reopening the same path and reusing its handle cannot inherit eligibility.
+    assert(SYS(file_open, path("e:/events.txt"), 4) == f);
+    assert(SYS(file_write, f, data, 4, count) == 4 && SYS(file_commit, f) == 0);
+    assert(!drives_checkpoint(&output) && drives_close());
+
+    assert(drives_open(root));
+    assert(SYS(file_open, path("e:/events.txt"), 4) == f);
+    assert(SYS(file_write, f, data, 4, count) == 4 && SYS(file_commit, f) == 0);
+    drives_started();
+    assert(SYS(file_write, f, VM_TOP - 2, 4, count) == 0 && !drives_checkpoint(&output));
+    assert(!drives_close());
+}
+
 static void files(const char *root) {
     assert(drives_open(root));
     assert(SYS(file_open, path("C:\\..\\outside"), 4) == UINT32_MAX);
@@ -252,8 +287,14 @@ static void canvas(void) {
 }
 
 int main(int argc, char **argv) {
+    if (argc == 3 && !strcmp(argv[2], "--checkpoint")) {
+        checkpoint_output(argv[1]);
+        puts("MRE checkpoint output checks passed");
+        return 0;
+    }
     assert(argc == 2);
     search_files(argv[1]);
+    checkpoint_output(argv[1]);
     audio(argv[1]);
     files(argv[1]);
     layers();

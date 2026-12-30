@@ -184,7 +184,8 @@ bool mre_open(const char *file, const char *saves) {
     }
     // CREATE, ACTIVE and PAINT are separate events on an MRE phone.
     active = call(vm.system, 4, 0, 0) && call(vm.system, 2, 0, 0) && call(vm.system, 1, 0, 0);
-    if (!active) drives_close();
+    if (active) drives_started();
+    else drives_close();
     return active;
 }
 
@@ -216,24 +217,40 @@ typedef struct {
     uint32_t magic, version, image, size, checksum, reserved;
 } Header;
 
-size_t retro_serialize_size(void) { return active ? sizeof(vm) + sizeof(Header) : 0; }
+// Closed drives keep the original v1 layout. A v2 slot also identifies the
+// already open output. The record is only compared, never used to open a file.
+static size_t checkpoint_size(DriveOutput *output) {
+    if (!active || !drives_checkpoint(output)) return 0;
+    return sizeof(Header) + sizeof(vm) + (output->handle ? sizeof(*output) : 0);
+}
+
+size_t retro_serialize_size(void) {
+    DriveOutput output;
+    return checkpoint_size(&output);
+}
 
 bool retro_serialize(void *out, size_t size) {
-    if (!active || done || !out || size != retro_serialize_size() || drives_busy()) return false;
+    DriveOutput output;
+    if (done || !out || !size || size != checkpoint_size(&output)) return false;
     arm_save(&vm.cpu);
-    Header h = {0x45524d41, 1, identity, sizeof(vm), crc32(0, (const uint8_t *)&vm, sizeof(vm)), 0};
+    uint8_t *data = (uint8_t *)out + sizeof(Header);
+    memcpy(data, &vm, sizeof(vm));
+    if (output.handle) memcpy(data + sizeof(vm), &output, sizeof(output));
+    uint32_t bytes = size - sizeof(Header);
+    Header h = {0x45524d41, output.handle ? 2 : 1, identity, bytes, crc32(0, data, bytes), 0};
     memcpy(out, &h, sizeof(h));
-    memcpy((uint8_t *)out + sizeof(h), &vm, sizeof(vm));
     return true;
 }
 
 bool retro_unserialize(const void *src, size_t size) {
-    if (!active || !src || size != retro_serialize_size() || drives_busy()) return false;
+    DriveOutput output;
+    if (!src || !size || size != checkpoint_size(&output)) return false;
     Header h;
     memcpy(&h, src, sizeof(h));
     const uint8_t *data = (const uint8_t *)src + sizeof(h);
-    if (h.magic != 0x45524d41 || h.version != 1 || h.image != identity || h.size != sizeof(vm) ||
-        h.reserved || h.checksum != crc32(0, data, sizeof(vm)) ||
+    if (h.magic != 0x45524d41 || h.version != (output.handle ? 2u : 1u) || h.image != identity ||
+        h.size != size - sizeof(h) || h.reserved || h.checksum != crc32(0, data, h.size) ||
+        (output.handle && memcmp(data + sizeof(vm), &output, sizeof(output))) ||
         (uintptr_t)data % _Alignof(Machine)) return false;
     const Machine *m = (const Machine *)data;
     if (m->image_end != vm.image_end || m->rw_base != vm.rw_base || m->heap != vm.heap || !program(m->system) ||

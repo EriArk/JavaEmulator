@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Save MRE sessions while Peanut keeps its log open (2026-12-30)
+
+The [Linux Peanut check](checks/2026-12-30-mre-gameplay.md) restored a held A input in a new process and checked the subsequent release. The older Flappy Bird v1 slot matched byte for byte. Only one eligible sequential output can be open. No firmware, Android or device result.
+
 ## Resume the held direction on Nokia Communicator (2026-12-30)
 
 [Nokia GEOS input](checks/2026-12-30-geos-interaction.md) now continues a held arrow after releasing Enter, F2 or another arrow. The diagnostic improved from five to eight passing cases out of eight. Linux host only, no game or device result.

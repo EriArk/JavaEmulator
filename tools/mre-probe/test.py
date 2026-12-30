@@ -223,21 +223,85 @@ def audiobook(path, directory, captures):
     print(f'11 blocks B to A, PCM {audio:08x}, video below clock {video:08x}')
 
 
+def peanut_input(battery=False):
+    # Original A-button diagnostic. No boot image, logo, game or external data.
+    data = bytearray(32768)
+    data[0x100:0x104] = bytes.fromhex('00 c3 50 01')  # jump to $0150
+    data[0x134:0x139] = b'INPUT'
+    code = bytes.fromhex('f3')  # disable interrupts
+    if battery:
+        data[0x147:0x14a] = bytes([3, 0, 2])  # MBC1, 32 KiB program, 8 KiB RAM
+        code += bytes.fromhex('3e 0a ea 00 00')  # enable cartridge RAM
+    data[0x14d] = (-sum(data[0x134:0x14d]) - 25) & 255
+    # Poll A and set the background palette. Also store it at $a000 if backed.
+    code += bytes.fromhex('3e 10 e0 00 f0 00 e6 01 3c e0 47')
+    code += bytes.fromhex('ea 00 a0 18 f0' if battery else '18 f3')
+    data[0x150:0x150 + len(code)] = code
+    return data
+
+
+def peanut_checkpoint(path, directory, captures):
+    require(sha256(path.read_bytes()).hexdigest() == PROGRAMS['peanut.vxp'], 'Wrong Peanut')
+    drive = directory / 'fs/e/peanutvxp'
+    slot = directory / 'slot.mrestate'
+    log = drive / 'log.txt'
+    battery = drive / 'input.sav'
+    cold = slot.exists()
+    if not cold:
+        drive.mkdir(parents=True)
+        (drive / 'input.gb').write_bytes(peanut_input(battery=True))
+    require(lib.mre_open(bytes(path), bytes(directory)), 'Peanut launch')
+    if cold:
+        before = log.read_bytes()
+        require(battery.read_bytes() == bytes([1]) + bytes(8191), 'Previous A down save')
+        state = slot.read_bytes()
+        require(struct.unpack_from('<I', state, 4)[0] == 2, 'Expected an output stream slot')
+        require(state[-256:].rstrip(b'\0') == b'e:/peanutvxp/log.txt', 'Wrong output path')
+        # Mismatched handle or drive with an otherwise valid payload checksum.
+        for index in (-260, -256):
+            wrong = bytearray(state)
+            wrong[index] ^= 1
+            struct.pack_into('<I', wrong, 16, crc32(memoryview(wrong)[24:]))
+            require(not load(bytes(wrong)), 'Accepted different live output')
+        require(load(state), 'Peanut machine restore')
+        require(log.read_bytes() == before, 'Restore rewrote log')
+        require(battery.read_bytes() == bytes([1]) + bytes(8191), 'Restore rewrote cartridge RAM')
+    else:
+        frame()
+        key(-5)
+        frame()
+        key(-5)
+        frame()
+        lib.mre_key(2, -7)
+    held = frame()
+    require(held == 0xc08bb7c3, f'Expected held A, got {held:08x}')
+    capture(captures, int(cold))
+    if cold:
+        lib.mre_key(1, -7)
+        released = frame()
+        require(released == 0x4292f055, f'Expected A up, got {released:08x}')
+        capture(captures, 2)
+    else:
+        before = log.read_bytes()
+        slot.write_bytes(save())
+        require(log.read_bytes() == before and not battery.exists(), 'Checkpoint wrote to drive')
+    lib.mre_close()
+    require(not lib.mre_error(), 'Peanut shutdown')
+    require(log.read_bytes() == before + b'Wrote save file\n', 'Log did not append at live EOF')
+    marker = 2 if cold else 1
+    require(battery.read_bytes() == bytes([marker]) + bytes(8191), 'Wrong cartridge RAM')
+    require(not list(drive.glob('*.ss*')), 'Unexpected Peanut save slot')
+    print(f'Peanut machine slot {slot.stat().st_size} bytes, A down {held:08x}, '
+          f'RAM {marker}, log {len(before)} -> {log.stat().st_size}')
+
+
 def peanut(path, directory, captures):
     drive = directory / 'fs/e/peanutvxp'
     slot = drive / 'input.ss0'
     cold = slot.is_file()
     if not cold:
         drive.mkdir(parents=True)
-        # Original diagnostic. Poll the A button and choose the background
-        # palette accordingly. No boot image, logo, game or external data.
-        data = bytearray(32768)
-        data[0x100:0x104] = bytes.fromhex('00 c3 50 01')  # jump to $0150
-        data[0x134:0x139] = b'INPUT'
-        data[0x14d] = (-sum(data[0x134:0x14d]) - 25) & 255
-        code = bytes.fromhex('f3 3e 10 e0 00 f0 00 e6 01 3c e0 47 18 f3')
-        data[0x150:0x150 + len(code)] = code
-        (drive / 'input.gb').write_bytes(data)
+        (drive / 'input.gb').write_bytes(peanut_input())
         (drive / 'ignore.txt').write_bytes(b'not a program')
     require(lib.mre_open(bytes(path), bytes(directory)), 'Peanut launch')
     frame()
@@ -462,8 +526,11 @@ if __name__ == '__main__':
     parser.add_argument('--external', type=Path, nargs='+')
     parser.add_argument('--captures', type=Path)
     parser.add_argument('--run', type=Path, nargs=2)
+    parser.add_argument('--peanut-checkpoint', type=Path, nargs=2, metavar=('VXP', 'DIRECTORY'))
     args = parser.parse_args()
-    if args.run:
+    if args.peanut_checkpoint:
+        peanut_checkpoint(*args.peanut_checkpoint, args.captures)
+    elif args.run:
         play(*args.run, args.captures)
     else:
         result = unittest.main(argv=[sys.argv[0]], exit=False, verbosity=2).result

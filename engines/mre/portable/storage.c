@@ -11,10 +11,11 @@
 #include <time.h>
 #include <unistd.h>
 
-enum { HANDLES = 16, NAME_BYTES = 256, FILE_LIMIT = 8 * 1024 * 1024, TOTAL_LIMIT = 16 * 1024 * 1024 };
+enum { HANDLES = 16, NAME_BYTES = DRIVE_PATH_BYTES, FILE_LIMIT = 8 * 1024 * 1024, TOTAL_LIMIT = 16 * 1024 * 1024 };
 typedef struct {
     int directory;
     char name[NAME_BYTES];
+    char output_path[NAME_BYTES];
     uint8_t *bytes;
     unsigned length, capacity, offset;
     bool open, writable, dirty, write_failed;
@@ -22,6 +23,7 @@ typedef struct {
 
 static int root = -1;
 static File files[HANDLES];
+static File *startup_output;
 enum { SEARCHES = 8, SEARCH_LIMIT = 4096, INFO_BYTES = 524, EXT_INFO_BYTES = 592 };
 typedef struct {
     DIR *dir;
@@ -71,7 +73,7 @@ bool drives_open(const char *path) {
     return true;
 }
 
-static int resolve(uint32_t addr, char *name, bool directory, char *letter) {
+static int resolve(uint32_t addr, char *name, bool directory, char *letter, char *output_path) {
     char path[NAME_BYTES];
     unsigned n = vm_length(addr, 2);
     if (!n || n >= NAME_BYTES || !range(addr, 2 * n + 2)) return -1;
@@ -82,6 +84,7 @@ static int resolve(uint32_t addr, char *name, bool directory, char *letter) {
     }
     if (directory && path[n - 1] == '/') --n;
     path[n] = 0;
+    if (output_path) memcpy(output_path, path, n + 1);
     char *part = path;
     char drive = 'c';
     if (n >= 2 && path[1] == ':') {
@@ -202,7 +205,7 @@ static int find_file(Service id, uint32_t value, uint32_t out) {
         while (i < SEARCHES && searches[i].dir) ++i;
         if (i == SEARCHES) return -1;
         Search *s = searches + i;
-        int fd = resolve(value, s->pattern, false, &s->drive);
+        int fd = resolve(value, s->pattern, false, &s->drive, NULL);
         if (fd < 0) return -1;
         s->dir = fdopendir(fd);
         if (!s->dir) { close(fd); return -1; }
@@ -234,6 +237,7 @@ static bool reserve(File *f, unsigned size) {
 
 static void release(File *f) {
     if (!f->open) return;
+    if (f == startup_output) startup_output = NULL;
     close(f->directory);
     allocated -= f->capacity;
     free(f->bytes);
@@ -246,8 +250,11 @@ static int open_file(uint32_t address, unsigned mode) {
     while (index < HANDLES && files[index].open) ++index;
     if (index == HANDLES) return -1;
     File *f = &files[index];
-    f->directory = resolve(address, f->name, false, NULL);
-    if (f->directory < 0) return -1;
+    f->directory = resolve(address, f->name, false, NULL, mode == 4 ? f->output_path : NULL);
+    if (f->directory < 0) {
+        *f = (File){0};
+        return -1;
+    }
     f->open = true;
     f->writable = mode != 1;
     struct stat st;
@@ -320,6 +327,36 @@ bool drives_busy(void) {
     return false;
 }
 
+// Some programs create a log at launch, commit each line and never close it.
+// Only a committed, sequential output already present at the end of startup
+// can continue at its live end after a cold load.
+void drives_started(void) {
+    startup_output = NULL;
+    for (unsigned i = 0; i < HANDLES; ++i) {
+        File *f = files + i;
+        if (!f->open) continue;
+        if (startup_output || !f->output_path[0] || !f->length || f->dirty || f->write_failed) {
+            startup_output = NULL;
+            return;
+        }
+        startup_output = f;
+    }
+}
+
+bool drives_checkpoint(DriveOutput *output) {
+    *output = (DriveOutput){0};
+    for (unsigned i = 0; i < SEARCHES; ++i) if (searches[i].dir) return false;
+    for (unsigned i = 0; i < HANDLES; ++i) {
+        const File *f = files + i;
+        if (!f->open) continue;
+        if (f != startup_output || !f->output_path[0] || f->dirty || f->write_failed ||
+            f->offset != f->length) return false;
+        output->handle = i + 1;
+        memcpy(output->path, f->output_path, sizeof(output->path));
+    }
+    return true;
+}
+
 bool drives_close(void) {
     bool ok = true;
     for (unsigned i = 0; i < SEARCHES; ++i) close_search(searches + i);
@@ -344,7 +381,7 @@ bool drives_close(void) {
 
 static int path_op(Service id, uint32_t path) {
     char name[NAME_BYTES];
-    int dir = resolve(path, name, id == API_file_mkdir, NULL);
+    int dir = resolve(path, name, id == API_file_mkdir, NULL, NULL);
     if (dir < 0) return -1;
     int result = -1;
     struct stat st;
@@ -378,6 +415,9 @@ uint32_t storage(Service id, const uint32_t *a) {
     }
     if (a[0] - 1 >= HANDLES || !files[a[0] - 1].open) return -1;
     File *f = &files[a[0] - 1];
+    // Observing the contents, length or cursor makes the stream position significant.
+    if (id == API_file_read || id == API_file_getfilesize || id == API_file_seek ||
+        id == API_file_tell) f->output_path[0] = 0;
     switch (id) {
         case API_file_commit: return commit(f) ? 0 : -1;
         case API_file_close:

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Save MRE sessions while Peanut keeps its log open
+
+MRE can checkpoint Peanut 2.3.0 with its startup log still open. These slots use v2 and require a matching live stream. Closed-file v1 slots stay compatible. [Host evidence for #58 and #161](docs/checks/2026-12-30-mre-gameplay.md).
+
 ## 2026-12-30 — Resume the held direction on Nokia Communicator
 
 Nokia Communicator resumes held directions with the guest's repeat delay after another key is released. [Eight host checks for #103 and #161](docs/checks/2026-12-30-geos-interaction.md).

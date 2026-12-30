@@ -20,6 +20,14 @@ bool valid_layers(const Machine *m);
 uint32_t storage(Service id, const uint32_t *args);
 uint8_t *read_drive_file(uint32_t path, unsigned *length);
 bool drives_open(const char *path);
+void drives_started(void);
 bool drives_close(void);
 bool drives_busy(void);
+// A slot can identify one live output stream. Never serialize a host handle.
+enum { DRIVE_PATH_BYTES = 256 };
+typedef struct {
+    uint32_t handle;
+    char path[DRIVE_PATH_BYTES];
+} DriveOutput;
+bool drives_checkpoint(DriveOutput *output);
 uint32_t phone_clock(void);
