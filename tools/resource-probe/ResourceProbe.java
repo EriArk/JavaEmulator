@@ -218,6 +218,10 @@ public final class ResourceProbe {
             checkNspire(dir);
             return;
         }
+        if (args.length == 2 && args[1].equals("--bbk")) {
+            checkBbk(dir);
+            return;
+        }
         System.out.println("ExEn PORTABLE=" + BuildConfig.PORTABLE);
         for (int version : new int[]{1, 2, 4, 36}) {
             byte[] sgs = new byte[52];
@@ -233,7 +237,153 @@ public final class ResourceProbe {
         Path flash = dir.resolve("probe.fls");
         size(flash, 1 << 20);
         check(flash, 77, "FLS", "wqx/system/obj_lu.bin", "obj_lu.bin (24 MiB)", ROM);
-        if (!BuildConfig.PORTABLE) checkNspire(dir);
+        if (!BuildConfig.PORTABLE) {
+            checkNspire(dir);
+            checkBbk(dir);
+        }
+    }
+
+    private static String bbkModel(Activity host) throws IOException {
+        try {
+            var method = ExternalLibrary.packageProvider(76).getClass()
+                    .getDeclaredMethod("selectedModel", android.content.Context.class);
+            method.setAccessible(true);
+            return (String) method.invoke(null, host);
+        } catch (java.lang.reflect.InvocationTargetException e) {
+            if (e.getCause() instanceof IOException) throw (IOException) e.getCause();
+            throw new AssertionError(e.getCause());
+        } catch (ReflectiveOperationException e) { throw new AssertionError(e); }
+    }
+
+    private static void rejectBbk(Activity host, Path input, String model) {
+        try {
+            ExternalLibrary.packageProvider(76).installSystemFile(host, Uri.fromFile(input.toFile()), model);
+            throw new AssertionError("Accepted " + input.getFileName() + " for " + model);
+        } catch (IOException expected) { }
+    }
+
+    private static void noBbkPair(Activity host) {
+        try {
+            throw new AssertionError("Unexpected BBK model " + bbkModel(host));
+        } catch (IOException expected) { }
+    }
+
+    private static void checkBbkImage(Path file, int marker) throws IOException {
+        assert Files.size(file) == (2 << 20);
+        try (InputStream in = Files.newInputStream(file)) {
+            assert in.read() == marker : file;
+        }
+    }
+
+    private static Path bbkZip(Path file, String font, String os) throws IOException {
+        byte[] image = new byte[2 << 20];
+        try (ZipOutputStream out = new ZipOutputStream(Files.newOutputStream(file))) {
+            out.setLevel(Deflater.BEST_SPEED);
+            for (String name : new String[]{font, os}) {
+                out.putNextEntry(new ZipEntry(name));
+                image[0]++;
+                out.write(image);
+            }
+        }
+        return file;
+    }
+
+    private static void checkBbk(Path dir) throws IOException {
+        Activity host = new Activity();
+        Path root = dir.resolve("bbk.library");
+        host.root = root.toFile();
+        PackageProvider provider = ExternalLibrary.packageProvider(76);
+        byte[] gam = ByteBuffer.allocate(0x46).putInt(0x47414d00).array();
+        Uri game = Uri.fromFile(Files.write(dir.resolve("probe.gam"), gam).toFile());
+        Item card = provider.install(host, game);
+        String id = card.getArtworkDirectory().getName();
+        Path installed = card.getArtworkDirectory().toPath().resolve("game.gam");
+        Path config = Files.createDirectories(root.resolve("configs/bbk-" + id)).resolve("config.json");
+        Path data = root.resolve("bbk/data").resolve(id);
+        Path slot = Files.createDirectories(data.resolve("a4980")).resolve("slot.bbkstate");
+        Path otherSlot = Files.createDirectories(data.resolve("a4988")).resolve("slot.bbkstate");
+        Path writable = Files.writeString(otherSlot.resolveSibling("probe.dat"), "user data");
+        Files.writeString(config, "profile");
+        Files.writeString(slot, "first save");
+        Files.writeString(otherSlot, "second save");
+        card.rename("Kept title");
+        card.favorite();
+        card.launch(host, true);
+        assert host.starts == 1 && reload(host, card).getPlayCount() == 0;
+
+        int length = 2 << 20;
+        Path system = root.resolve("bbk/system/bbkemu");
+        Path selected = system.resolve("selected");
+        Path first = system.resolve("a4980"), second = system.resolve("a4988");
+        Path pair = bbkZip(dir.resolve("pair.zip"), "dir/8.bin", "dir/E.BIN");
+        rejectBbk(host, pair, null);
+        noBbkPair(host);
+        assert Files.notExists(system);
+        provider.installSystemFile(host, Uri.fromFile(pair.toFile()), "a4980");
+        assert bbkModel(host).equals("a4980") && card.missingSystemFile(host) == null;
+        card.launch(host, false);
+        Item played = reload(host, card);
+        assert host.starts == 2 && played.getPlayCount() == 1 && played.getLastPlayedAt() > 0;
+
+        // A restore left a short OS. Importing just the font must keep the working selection.
+        Files.createDirectories(second);
+        size(second.resolve("E.BIN"), length - 1);
+        Path font = Files.write(dir.resolve("4988.font"), new byte[]{3});
+        Path os = Files.write(dir.resolve("0E00.DAT"), new byte[]{4});
+        size(font, length);
+        size(os, length);
+        provider.installSystemFile(host, Uri.fromFile(font.toFile()), "a4988");
+        assert Files.readString(selected).equals("a4980") : "Selected a short OS";
+        assert bbkModel(host).equals("a4980");
+        provider.installSystemFile(host, Uri.fromFile(os.toFile()), "a4988");
+        assert Files.readString(selected).equals("a4988") && bbkModel(host).equals("a4988");
+        rejectBbk(host, font, "a4980");
+        rejectBbk(host, os, "a4980");
+        Path mixed = bbkZip(dir.resolve("mixed.zip"), "A4988/8.BIN", "backup\\a4980\\E.BIN");
+        rejectBbk(host, mixed, "a4988");
+        rejectBbk(host, mixed, "a4980");
+        size(os, length + 1);
+        rejectBbk(host, os, "a4988");
+        size(os, length - 1);
+        rejectBbk(host, os, "a4988");
+        // A missing or linked file must not open the other model's save directory.
+        Path installedOs = second.resolve("E.BIN");
+        Path backup = Files.move(installedOs, dir.resolve("saved-os"));
+        noBbkPair(host);
+        Files.createSymbolicLink(installedOs, first.resolve("E.BIN"));
+        noBbkPair(host);
+        rejectBbk(host, pair, "a4988");
+        assert Files.isSymbolicLink(installedOs);
+        Files.delete(installedOs);
+        Files.move(backup, installedOs);
+        assert Files.readString(selected).equals("a4988") && bbkModel(host).equals("a4988");
+        checkBbkImage(first.resolve("8.BIN"), 1);
+        checkBbkImage(first.resolve("E.BIN"), 2);
+        checkBbkImage(second.resolve("8.BIN"), 3);
+        checkBbkImage(installedOs, 4);
+
+        for (boolean missing : new boolean[]{true, false}) {
+            if (missing) Files.delete(installed);
+            else size(installed, 4);
+            Item repaired = provider.install(host, game);
+            assert Arrays.equals(Files.readAllBytes(installed), gam);
+            assert repaired.getId() == card.getId() && repaired.getPath().equals(card.getPath());
+            Item saved = reload(host, card);
+            assert saved.getTitle().equals("Kept title") && saved.isFavorite();
+            assert saved.getPlayCount() == 1 && saved.getLastPlayedAt() == played.getLastPlayedAt();
+            assert Files.readString(config).equals("profile") && Files.readString(slot).equals("first save");
+            assert Files.readString(otherSlot).equals("second save") && bbkModel(host).equals("a4988");
+            assert Files.readString(writable).equals("user data");
+        }
+        // Reuse a complete model directory from an older library without writing a selection.
+        Files.delete(selected);
+        Files.delete(first.resolve("8.BIN"));
+        assert bbkModel(host).equals("a4988") && Files.notExists(selected);
+        reload(host, card).launchTrial(host);
+        assert host.starts == 3 && reload(host, card).getPlayCount() == 2;
+        Files.delete(installedOs);
+        noBbkPair(host);
+        System.out.println("PASS 76 GAM repair, BBK model selection, settings, history and both checkpoints");
     }
 
     // The preparation worker is package-private. Other probe modes can omit the entire provider.

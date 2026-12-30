@@ -21,10 +21,11 @@ HOSTS = {
     "exen": ("ExenLibrary", "ExenActivity"),
     "wqx": ("WqxLibrary", "WqxGameActivity"),
     "nspire": ("NspireLibrary", "NspireActivity"),
+    "bbk": ("BbkLibrary", "BbkGameActivity"),
 }
 
 
-def sources(work, *, zaurus=False, hiptop_only=False, nspire_only=False):
+def sources(work, *, zaurus=False, hiptop_only=False, nspire_only=False, bbk_only=False):
     files = [HERE / "ResourceProbe.java", JAVA / "applist/AppItem.java",
              JAVA / "handheld/ManagedGameLibrary.java", JAVA / "handheld/CartridgeLibrary.java",
              ROOT / "engines/hiptop/host/HiptopResources.java"]
@@ -48,11 +49,14 @@ public {kind} {short} {parent} {{
     hosts = {"hiptop": HOSTS["hiptop"]} if hiptop_only else dict(HOSTS)
     if hiptop_only:
         files = [p for p in files if p.stem not in ("CartridgeLibrary", "ExenPackage")]
-    if nspire_only:
-        hosts = {"nspire": HOSTS["nspire"]}
+    if nspire_only or bbk_only:
+        name = "bbk" if bbk_only else "nspire"
+        hosts = {name: HOSTS[name]}
         files = [p for p in files if p.stem not in ("HiptopResources", "HiptopPackage", "ExenPackage")]
     if "nspire" in hosts:
         files.append(catalog / "NspireDocument.java")
+    if "bbk" in hosts:
+        files.append(catalog / "BbkPackage.java")
     if zaurus:
         hosts["zaurus"] = ("ZaurusLibrary", "ZaurusActivity")
         files.extend(catalog / (name + ".java") for name in
@@ -193,8 +197,8 @@ public {kind} {short} {parent} {{
     return files
 
 
-def check(work, *, hiptop_only=False, nspire_only=False):
-    files = sources(work, hiptop_only=hiptop_only, nspire_only=nspire_only)
+def check(work, *, hiptop_only=False, nspire_only=False, bbk_only=False):
+    files = sources(work, hiptop_only=hiptop_only, nspire_only=nspire_only, bbk_only=bbk_only)
     digest = sha256()
     for path in files:
         if work not in path.parents:
@@ -208,8 +212,8 @@ def check(work, *, hiptop_only=False, nspire_only=False):
     subprocess.run([jdk / "javac", *("-J" + option for option in limits), "--release", "11",
                     "-proc:none", "-encoding", "UTF-8", "-classpath", classes, "-d", classes, *files],
                    check=True)
-    if hiptop_only or nspire_only:
-        name = "nspire" if nspire_only else "hiptop"
+    if hiptop_only or nspire_only or bbk_only:
+        name = "bbk" if bbk_only else "nspire" if nspire_only else "hiptop"
         subprocess.run([jdk / "java", *limits, "-ea", "-cp", classes,
                         "ResourceProbe", work / name, "--" + name], check=True)
         return
@@ -223,8 +227,9 @@ if __name__ == "__main__":
     focus = parser.add_mutually_exclusive_group()
     focus.add_argument("--hiptop", action="store_true", help="only compile and check the Hiptop provider")
     focus.add_argument("--nspire", action="store_true", help="only compile and check the TI-Nspire provider")
+    focus.add_argument("--bbk", action="store_true", help="only compile and check the BBK A-Series provider")
     args = parser.parse_args()
     scratch = ROOT / "build/continuation-1229"
     scratch.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="resource-probe-", dir=scratch) as tmp:
-        check(Path(tmp), hiptop_only=args.hiptop, nspire_only=args.nspire)
+        check(Path(tmp), hiptop_only=args.hiptop, nspire_only=args.nspire, bbk_only=args.bbk)

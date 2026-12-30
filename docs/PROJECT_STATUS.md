@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Keep BBK game data with its firmware model (2026-12-30)
+
+A partial BBK firmware import no longer selects an incomplete model. A damaged selected pair stops startup before entering another model's saves. Reimporting the same GAM repairs missing or truncated game content. [Generated file checks](checks/2026-12-30-bbk-setup.md) covered both save directories, the profile and library metadata. The shared Play setup still needed a model choice in this check.
+
 ## Game.com saved-data prompt after restore (2026-12-30)
 
 The Game.com adapter preserves whether the guest has already seen its one-time saved-data prompt. The [Linux regression](checks/2026-12-30-gamecom-slots.md) matched two uninterrupted reference runs and six earlier snapshots. A zero slot before the first frame was a display indicator. Slot 2 remained selected. No hardware or retail game check.

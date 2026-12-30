@@ -55,6 +55,19 @@ class ResourceChecks(unittest.TestCase):
         self.assertEqual(set(lifecycle['firmwareDirectories']), {47, 48, 49})
         self.assertEqual(len(lifecycle['firmwareBackup']), 5)
 
+    def test_bbk_model_picker(self):
+        route, = self.shelves[76]['routes']
+        self.assertEqual((route['player'], route['entry'], route['hint']),
+                         ('required', 'shelf', 'R.string.platform_files_bbk'))
+        refs = audit.rules(self.tsv, set(self.shelves))[76, 'base']['evidence']
+        for name, call in [('AppsListFragment', 'pickHandheldFiles(76, true, model)'),
+                           ('SetupDialog', 'provider.installSystemFile(context, file, model)')]:
+            path = audit.APP / (name + '.java')
+            broken = self.src.read(path).replace(call, call.replace('model)', 'null)'))
+            with self.subTest(name=name), patch.dict(self.src.text, {path: broken}):
+                with self.assertRaisesRegex(ValueError, 'Review source locator'):
+                    self.src.evidence(refs, Path('engines/bbk/host/BbkLibrary.java'))
+
     def test_missing_firmware_restore_policy(self):
         src = audit.Sources()
         path = audit.CAT / 'HandheldBackup.java'

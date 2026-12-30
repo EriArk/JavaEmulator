@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep BBK game data with its firmware model
+
+**Local source** — BBK rejects ZIPs mixing model folders and retains the previous model during incomplete installs. The [host check](docs/checks/2026-12-30-bbk-setup.md) also repaired two damaged cartridge copies without losing the card or either model's saves. No firmware, Android boot or physical device was tested.
+
 ## 2026-12-30 — Game.com saved-data prompt after restore
 
 Fixed skipped or repeated Game.com saved-data prompts after loading a checkpoint. [Generated two-slot cases](docs/checks/2026-12-30-gamecom-slots.md) cover SRAM, input, LCD and PCM across process restart. Older saves still load and allow the next prompt.
