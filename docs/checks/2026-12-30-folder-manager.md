@@ -108,10 +108,46 @@ Touch, injected D-pad, A, B and Back navigated the menus. All eight resource
 sets contain the same 37 names, types and format placeholders with nonempty
 plural forms. Screens were inspected in English.
 
+## Entering from Settings and reopening a source
+
+Waydroid, same private app and simulated picker. The test screen hosts
+the app's Settings activity and folder manager with test dependencies.
+The first harness matched the launcher as well as the picker. Its UI
+attempt was discarded. Limiting the monitor to the document tree action
+and starting Settings explicitly fixed the harness. The corrected runner
+used the existing app classes in `20261230-104605-_o0_1y6q`.
+
+Run `20261230-105011-bn9ik2or` saved 14 screens in `evidence/ui/index.html`,
+the original PNGs and view trees, action log, session logs and hashes.
+
+* On the phone (540 × 960, 240 dpi), touch opened Settings → Library →
+  Game folders. A opened Add folder. After one picker selection the app
+  offered five new games and two for review. D-pad and A chose Keep in
+  library only. The summary changed to one folder. Seven links, zero plays.
+* After leaving and restarting in Classic (640 × 640, 200 dpi), the
+  summary still showed one folder. Opening its actions with D-pad and A
+  showed the same installation counts without invoking the picker.
+  B returned to the folder list. Remove from library described the seven
+  affected entries with Cancel focused. After confirmation both screens
+  showed no selected folder. All seven rows were detached, without a
+  single play. Both runs compared all nine original files byte for byte.
+* The temporary package was removed. The separate A/B test above was
+  not repeated.
+
+## Optional Mophun installer
+
+In `20261230-104257-8q2cdl7v/evidence/junit.log`, all 10 cases of
+[MophunFolderInstallTest](../../engines/mophun/tests/ru/playsoftware/j2meloader/mophun/MophunFolderInstallTest.java)
+passed on Android with no ignored tests. These used Room, test content
+URIs for eligible documents and small generated MPN, ZIP and 7z examples.
+Cases include retries, changes to source bytes and selection, existing
+card identity and preservation of installed files. The harness used the
+store, executable validation methods and a stub importer lock. It did
+not start the engine or exercise provider registration in a combined APK.
+
 ## Open checks
 
-Check Settings entry in an integrated activity, real persistent grants,
-removable media, larger collections and manual recovery decisions. Test
-the optional engine providers on Android and check the actual ARM64 app,
-an in-place Retroid upgrade, physical controller input and a real game
-save. No GitHub issue was closed or build distributed.
+Check real persistent grants, removable media, larger collections and
+manual recovery decisions. Test the remaining optional engine providers,
+the ARM64 app, an in-place Retroid upgrade, physical controller input and
+a real game save. No GitHub issue was closed or build distributed.

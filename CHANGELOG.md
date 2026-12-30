@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Game folders in Settings and Mophun on Android
+
+Verified Settings entry, remembered-folder counts and removal by controller in a private Android harness. All ten focused Mophun store checks passed. The picker was simulated. [Local evidence](docs/checks/2026-12-30-folder-manager.md#entering-from-settings-and-reopening-a-source).
+
 ## 2026-12-30 — Validate the Epoch speaker timer on restore (#100, #161)
 
 Prevent a damaged Epoch slot from leaving the speaker permanently high. [Host comparison](docs/checks/2026-12-30-early-restore.md) used a synthetic program. No game, JNI, physical device or release check.
