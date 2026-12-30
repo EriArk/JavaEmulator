@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Windows Phone stereo pan (2026-12-30)
+
+The portable XNA player accepts a nonzero pan on mono PCM effects and tracks stereo completion in frames. A generated game went from no output to seven effects and one posted frame. The JVM probe matched all 192 samples, pause and release. [Limits](checks/2026-12-30-wp7-audio.md)
+
 ## Java GLES Smooth during frame interpolation (2026-12-30)
 
 Java ME uses the requested sampling filter on the final interpolated draw. Three magnification comparisons and one minification comparison now match the ordinary Smooth path byte for byte in Mesa softpipe GLES 2.0. Pixel sharp, filter restoration and the small FSR fallback were checked. [Limits](checks/2026-12-30-gles-smooth.md)

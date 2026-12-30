@@ -172,13 +172,14 @@ public final class Player extends Activity implements PlayerSession.Output, Surf
             sound = new AudioTrack.Builder().setAudioAttributes(new AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_GAME).build())
                     .setAudioFormat(new AudioFormat.Builder().setSampleRate(effect.rate)
-                            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                            .setChannelMask(effect.channels == 1 ? AudioFormat.CHANNEL_OUT_MONO :
+                                    AudioFormat.CHANNEL_OUT_STEREO)
                             .setEncoding(AudioFormat.ENCODING_PCM_16BIT).build())
                     .setBufferSizeInBytes(effect.samples.length * 2)
                     .setTransferMode(AudioTrack.MODE_STATIC).build();
             if (sound.write(effect.samples, 0, effect.samples.length) == effect.samples.length) {
                 sound.play();
-                return new Track(sound, effect.samples.length);
+                return new Track(sound, effect.samples.length / effect.channels);
             }
         } catch (IllegalArgumentException | IllegalStateException | UnsupportedOperationException error) {
             Log.w("AbyssXNA", "Cannot play XNA effect", error);

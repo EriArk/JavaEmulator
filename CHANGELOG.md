@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Windows Phone stereo pan
+
+Fixed games ending on a panned Windows Phone XNA sound. Added linear stereo attenuation and kept centered playback mono. [Generated XAP and host audio tests](docs/checks/2026-12-30-wp7-audio.md)
+
 ## 2026-12-30 — Java GLES Smooth during frame interpolation
 
 Restored Smooth filtering on Java ME when interpolation is active, including frames reused under load. [#191 software GLES comparisons](docs/checks/2026-12-30-gles-smooth.md)

@@ -211,29 +211,43 @@ final class Xap implements Closeable {
     }
 
     static final class Sound {
-        final int rate;
+        final int rate, channels;
         final short[] samples;
 
-        private Sound(int rate, short[] samples) {
+        private Sound(int rate, int channels, short[] samples) {
             this.rate = rate;
+            this.channels = channels;
             this.samples = samples;
         }
 
         Sound adjusted(float volume, float pitch, float pan) {
-            require(volume >= 0 && volume <= 1 && pitch >= -1 && pitch <= 1 && pan == 0,
-                    "Expected a centered XNA effect with valid volume and pitch");
+            require(volume >= 0 && volume <= 1 && pitch >= -1 && pitch <= 1 && pan >= -1 && pan <= 1,
+                    "Invalid XNA effect volume, pitch or pan");
+            int playbackRate = (int) Math.round(rate * Math.pow(2.0, pitch));
+            if (pan != 0) {
+                // Expand the cached mono source only for a panned play. Round once per channel.
+                float left = volume * (1 - Math.max(0, pan));
+                float right = volume * (1 + Math.min(0, pan));
+                short[] stereo = new short[samples.length * 2];
+                for (int i = 0; i < samples.length; i++) {
+                    stereo[2 * i] = (short) Math.round(samples[i] * left);
+                    stereo[2 * i + 1] = (short) Math.round(samples[i] * right);
+                }
+                return new Sound(playbackRate, 2, stereo);
+            }
             short[] pcm = samples;
             if (volume != 1) {
                 pcm = new short[samples.length];
                 for (int i = 0; i < samples.length; i++) pcm[i] = (short) Math.round(samples[i] * volume);
             }
-            return new Sound((int) Math.round(rate * Math.pow(2.0, pitch)), pcm);
+            return new Sound(playbackRate, 1, pcm);
         }
 
         Sound(Bytes in) {
             int format = in.i32();
             require(format >= 16 && format <= 256 && in.u16() == 1 && in.u16() == 1,
                     "Expected mono PCM sound");
+            channels = 1;
             rate = in.i32();
             in.skip(6);
             require(rate >= 8000 && rate <= 48000 && in.u16() == 16, "Unsupported PCM format");
