@@ -16,6 +16,14 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Symbian and N-Gage in RC 12 (2026-12-30)
+
+**Known packaging regression.** The published RC 12 APK lacks 46 of 48
+[reviewed Symbian runtime assets](checks/2026-12-30-symbian-runtime.md).
+Keep RC 11 for these platforms. Local changes restore all 48 in isolated
+Gradle tasks and check the final APK. A corrected release and a physical
+Symbian game check remain outstanding.
+
 ## ARM64 integration after RC 12 (#161, 2026-12-30)
 
 **Local preparation.** The [selection](../tools/portable_matrix.py) still

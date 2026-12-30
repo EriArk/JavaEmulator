@@ -11,6 +11,14 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Symbian asset recovery after RC 12
+
+**Local fix.** A [comparison of both signed APKs](docs/checks/2026-12-30-symbian-runtime.md)
+found missing Symbian patches, compatibility settings and shaders in RC 12.
+Keep RC 11 for Symbian and N-Gage. Both Gradle curation tasks restored
+the 48 reviewed files from source. New checks cover the merged APK.
+The published RC 12 file has not changed.
+
 ## 2026-12-30 — Joint ARM64 build preparation
 
 **Local tooling.** The [Linux client](docs/REMOTE_BUILDS.md#committed-preview-from-linux)
