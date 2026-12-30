@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## MRE game state, per-game controls and narrow FPS margins (#58, #161) (2026-12-30)
+
+Two private [Android x86-64 walkthroughs](checks/2026-12-30-mre-cards.md) verified Flappy Bird save and load across processes, Calculator key and pen input and a LittleDues guest file across launches. The FPS label now fits beside a full-height phone display on a square screen. The same player reverted to one line on narrow and wide displays. [Both settled Calculator frames](checks/2026-12-30-mre-digits.md) matched Linux. Crossfire, ARM64, physical hardware and a library upgrade remain open.
+
 ## iPhone graphics binding credits (#161) (2026-12-30)
 
 The local [source review](checks/2026-12-30-iphone-bindings.md) located three missing credits in the GL generator path. The extractor reproduced all three from two pinned Cargo archives. The existing mcl summary retained the author and terms. No linked binary or public package has been accepted.

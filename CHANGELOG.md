@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — MRE game state, per-game controls and narrow FPS margins (#58, #161)
+
+Kept the FPS label clear of the guest title when a two-line caption fits the side margin. Verified all three layouts and a per-game keypad change with [the private MRE Android player](docs/checks/2026-12-30-mre-cards.md). A new launcher and log reader cover three separate VXP cards, process stops, machine state and guest storage. The [Calculator animation comparison](docs/checks/2026-12-30-mre-digits.md) traced the early frame differences to button highlights. No public package change.
+
 ## 2026-12-30 — iPhone graphics binding credits (#161)
 
 Added an offline extractor for the Khronos GL Registry and two distinct gl-rs headers. [Five focused tests](docs/checks/2026-12-30-iphone-bindings.md) passed. The three private outputs matched their original source ranges. No third-party text was added to Git.

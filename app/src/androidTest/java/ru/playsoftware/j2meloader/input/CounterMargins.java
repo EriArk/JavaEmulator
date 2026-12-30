@@ -95,6 +95,48 @@ public final class CounterMargins {
         image.offset(0, 80);
         chrome.positionCounter(counter, screen, image, deck);
         expect(counter, 310);
+
+        // A 3:4 display filling a square handheld has narrow margins. Keep
+        // the text intact and let the view break at the space before FPS.
+        counter.setText("23 FPS");
+        int unbounded = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+        counter.measure(unbounded, unbounded);
+        int row = counter.getMeasuredWidth();
+        int column = 20 + (int) Math.ceil(counter.getPaint().measureText("FPS"));
+        int side = column + 20;
+        image.set(side, 0, 676 - side, 720);
+        position(chrome, counter, screen, deck, image, unbounded);
+        position(chrome, counter, screen, deck, image, unbounded);
+        expect(counter, 34);
+        if (counter.getLineCount() != 2 || counter.getWidth() > column || !"23 FPS".contentEquals(counter.getText()))
+            throw new AssertionError("FPS must fit on two lines in the side margin");
+        // The second row must clear controls, including on a subsequent draw.
+        shortcut.layout(36, counter.getBottom() - 5, 52, counter.getBottom() + 12);
+        shortcut.setVisibility(View.VISIBLE);
+        position(chrome, counter, screen, deck, image, unbounded);
+        expect(counter, 700 - 10 - column);
+        shortcut.setVisibility(View.GONE);
+        image.set(row + 22, 0, 676 - side, 720);
+        position(chrome, counter, screen, deck, image, unbounded);
+        position(chrome, counter, screen, deck, image, unbounded);
+        expect(counter, 34);
+        if (counter.getLineCount() != 1 || counter.getWidth() != row)
+            throw new AssertionError("FPS did not return to one line after resizing");
+
+        // Movie and source labels have their own units. Never force them into a column.
+        counter.setText("23 display FPS · SWF 15");
+        image.set(side, 0, 676 - side, 720);
+        position(chrome, counter, screen, deck, image, unbounded);
+        expect(counter, counter.getLeft());
+        if (counter.getLineCount() != 1) throw new AssertionError("Unexpected movie rate wrap");
+    }
+
+    private static void position(GameChrome chrome, FpsCounter counter, View screen,
+                                 TouchDeck deck, RectF image, int spec) {
+        counter.measure(spec, spec);
+        int left = (720 - counter.getMeasuredWidth()) / 2;
+        counter.layout(left, 10, left + counter.getMeasuredWidth(), 10 + counter.getMeasuredHeight());
+        chrome.positionCounter(counter, screen, image, deck);
     }
 
     private static void expect(View counter, int left) {

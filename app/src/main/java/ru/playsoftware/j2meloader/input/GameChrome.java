@@ -9,6 +9,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.config.ProfileModel;
 
@@ -264,34 +265,78 @@ public final class GameChrome {
         return safe;
     }
 
-    /** Prefer the side margins, then the gap below a wide picture between touch controls. */
+    private CharSequence counterLabel;
+    private int rowWidth, columnWidth;
+    private boolean stacked;
+
+    /** Prefer a single line beside or below the picture. Only split a plain FPS label. */
     public void positionCounter(View counter, View screen, android.graphics.RectF picture, TouchDeck controls) {
         if (counter.getVisibility() != View.VISIBLE || counter.getWidth() == 0) return;
-        int dx = 0, dy = 0;
-        int x = screen.getLeft(), y = screen.getTop();
-        if (!picture.isEmpty() && picture.intersects(counter.getLeft() - x, counter.getTop() - y,
-                counter.getRight() - x, counter.getBottom() - y)) {
-            int pad = counter.getPaddingLeft();
-            int left = safeLeft + pad;
-            int right = safeRight - pad - counter.getWidth();
-            int below = y + (int) Math.ceil(picture.bottom) + pad;
-            if (left + counter.getWidth() + pad <= x + picture.left
-                    && freeMargin(left, counter.getTop(), counter, screen, controls)) {
-                dx = left - counter.getLeft();
-            } else if (right - pad >= x + picture.right
-                    && freeMargin(right, counter.getTop(), counter, screen, controls)) {
-                dx = right - counter.getLeft();
-            } else if (below + counter.getHeight() + pad <= Math.min(safeBottom, screen.getBottom())
-                    && freeMargin(counter.getLeft(), below, counter, screen, controls)) {
-                dy = below - counter.getTop();
+        // Measure once per reading, independent of the previous frame's line break.
+        TextView readout = counter instanceof TextView ? (TextView) counter : null;
+        CharSequence label = readout == null ? "" : readout.getText();
+        if (counterLabel != label) {
+            counterLabel = label;
+            columnWidth = 0;
+            String text = label.toString();
+            if (readout != null && text.endsWith(" FPS") && text.indexOf(' ') == text.length() - 4) {
+                android.text.TextPaint paint = readout.getPaint();
+                int padding = counter.getPaddingLeft() + counter.getPaddingRight();
+                rowWidth = padding + (int) Math.ceil(paint.measureText(text));
+                columnWidth = padding + (int) Math.ceil(Math.max(paint.measureText("FPS"),
+                        paint.measureText(text, 0, text.length() - 4)));
             }
         }
+        int width = stacked && columnWidth > 0 ? rowWidth : counter.getWidth();
+        int height = counter.getHeight();
+        if (stacked && readout != null && readout.getLineCount() == 2) height -= readout.getLineHeight();
+        int center = counter.getLeft() + (counter.getWidth() - width) / 2;
+        int top = counter.getTop(), left = center;
+        int x = screen.getLeft(), y = screen.getTop();
+        boolean split = false;
+        if (!picture.isEmpty() && picture.intersects(center - x, top - y, center + width - x, top + height - y)) {
+            int below = y + (int) Math.ceil(picture.bottom) + counter.getPaddingLeft();
+            int side = counterSide(counter, screen, picture, controls, width, height);
+            if (side >= 0) {
+                left = side;
+            } else if (below + height + counter.getPaddingLeft() <= Math.min(safeBottom, screen.getBottom())
+                    && freeMargin(center, below, width, height, counter, screen, controls)) {
+                top = below;
+            } else if (readout != null && columnWidth > 0 && columnWidth < width) {
+                int twoLines = height + readout.getLineHeight();
+                if (top + twoLines <= Math.min(safeBottom, screen.getBottom())) {
+                    side = counterSide(counter, screen, picture, controls, columnWidth, twoLines);
+                    if (side >= 0) {
+                        left = side;
+                        split = true;
+                    }
+                }
+            }
+        }
+        if (readout != null && (stacked != split || (split && readout.getMaxWidth() != columnWidth))) {
+            stacked = split;
+            readout.setGravity(Gravity.TOP | (split ? Gravity.CENTER_HORIZONTAL : Gravity.START));
+            readout.setMaxWidth(split ? columnWidth : Integer.MAX_VALUE);
+        }
+        int dx = left - counter.getLeft(), dy = top - counter.getTop();
         if (counter.getTranslationX() != dx) counter.setTranslationX(dx);
         if (counter.getTranslationY() != dy) counter.setTranslationY(dy);
     }
 
-    private boolean freeMargin(int left, int top, View counter, View screen, TouchDeck controls) {
-        int right = left + counter.getWidth(), bottom = top + counter.getHeight();
+    private int counterSide(View counter, View screen, android.graphics.RectF picture, TouchDeck controls,
+                            int width, int height) {
+        int pad = counter.getPaddingLeft();
+        int left = safeLeft + pad;
+        int right = safeRight - pad - width;
+        if (left + width + pad <= screen.getLeft() + picture.left
+                && freeMargin(left, counter.getTop(), width, height, counter, screen, controls)) return left;
+        if (right - pad >= screen.getLeft() + picture.right
+                && freeMargin(right, counter.getTop(), width, height, counter, screen, controls)) return right;
+        return -1;
+    }
+
+    private boolean freeMargin(int left, int top, int width, int height, View counter, View screen, TouchDeck controls) {
+        int right = left + width, bottom = top + height;
         // FpsCounter already avoids visible bars and cutouts vertically. A hidden bar
         // can still reserve the top gesture strip for buttons, but the label takes no input.
         if (left < safeLeft || right > safeRight) return false;
