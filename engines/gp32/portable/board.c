@@ -217,6 +217,7 @@ static void display(uint32_t *r) {
         if (gp.depth == 8 && !r[1] && !r[2]) default_palette();
         gp.lcd[0] = gp.depth == 8 ? 0x377 : 0x379;
         gp.lcd[4] = gp.depth == 8 ? 2 : 1;
+        gp.lcd[6] = 0; // Full surfaces must not wrap at the previous mode's DMA limit.
         gp.lcd[7] = gp.depth * GP_HEIGHT / 16;
         r[0] = gp.depth == 8 ? 4 : 2;
     } else if (guest_range(r[0], 28) && r[1] < (gp.depth == 8 ? 4u : 2u)) {

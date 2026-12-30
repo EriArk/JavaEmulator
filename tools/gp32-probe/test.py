@@ -207,6 +207,38 @@ class TestMachine(unittest.TestCase):
             self.assertEqual([0xf80000, 0x00f800, 0x0000f8, 0xf8f8f8, 0, 0x3050a8, 0],
                              [pixels[(HEIGHT - 1 - y) * WIDTH] for y in range(7)])
 
+    def test_lcd_mode_change_replaces_old_window(self):
+        # One 16-bit column occupies two 8-bit columns at the same address.
+        base = GP_RAM + 0x7b4000  # First direct-boot surface at either depth.
+        limit = ((base + 2 * HEIGHT) >> 1) & 0x1fffff
+        for old_window in (True, False):
+            with self.subTest(old_window=old_window):
+                arm = Arm()
+                arm.store(20, base >> 1, 10)
+                if old_window:
+                    arm.store(24, limit, 10)
+                arm.load(0, 8)
+                arm.load(1, 0)
+                arm.load(2, 0)
+                arm.words.append(0xef000008)  # Switch from 16-bit to indexed mode.
+                if not old_window:
+                    arm.store(24, limit, 10)
+                surface = GP_RAM + 0x3000
+                arm.load(0, surface)
+                arm.load(2, 1)
+                arm.words.append(0xef000008)  # Query and flip surface zero.
+                arm.load(0, surface)
+                arm.words.append(0xe590b000)  # ldr r11, [r0]
+                arm.words.append(0xef000f00)
+                arm.store(0, 0xe0, 11)
+                arm.store(2 * HEIGHT, 0x1c, 11)
+                self.gxb.write_bytes(arm.finish())
+                self.assertTrue(self.start(self.gxb))
+                lib.gp_frame(0, pixels, stereo)
+                lib.gp_close()
+                self.assertEqual(0xf80000, pixels[-WIDTH])
+                self.assertEqual(0x00f800 if old_window else 0xf80000, pixels[2 - WIDTH])
+
     def test_lcd_repeat_padded_lines(self):
         # One LCD line is a bottom-to-top column on the handheld. Set a
         # two-line DMA window in the upper 4 MiB bank with 16 bytes of padding.

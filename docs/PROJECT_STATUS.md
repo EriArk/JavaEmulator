@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Reset the GP32 display limit on full mode changes (2026-12-30)
+
+Local #87 and #161 follow-up. The portable GP32 player clears the previous LCD end address when the guest selects a full surface. Four [Linux checks and Gtris comparisons](checks/2026-12-30-gp32-select.md) passed. In the examined game, Select opens the music tracker. The earlier palette correction is separate. No Retroid run.
+
 ## Explain separated ExEn histories (2026-12-30)
 
 On the local independent player, a startup notice distinguishes an inherited plain image from an older save that needs Handyplay. [Five generated histories](checks/2026-12-30-exen-progress.md#earlier-save-guidance-in-the-portable-player) passed across JNI on Linux. Android rendering and real slot conversion were not tested.
