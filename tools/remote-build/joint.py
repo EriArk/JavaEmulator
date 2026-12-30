@@ -43,6 +43,15 @@ def companion_pins(path=Path(__file__).with_name('joint-public.sha256')):
 
 
 COMPANIONS = companion_pins()
+# The public importer is stripped during Android packaging. Its input is
+# independently pinned so a wrong provider fails before native compilation.
+RAR_PATH = 'build/bada/jni/arm64-v8a/libabyssbadarar.so'
+RAR_INPUT_SHA256 = 'b6457607f56fef775e0337ab2ab8024754cc4306068f3edca5bb4fea4a04d991'
+
+
+def check_rar(data):
+    if data is None or sha256(data).hexdigest() != RAR_INPUT_SHA256:
+        raise ValueError('Missing or changed public BlackBerry RAR importer')
 
 
 def check_replaced(files):
@@ -61,6 +70,8 @@ def restore(directory, inputs_pin, sources_pin, portable, portable_pin, root=pla
         public.mkdir()
         extra.mkdir()
         platform.restore(directory, inputs_pin, sources_pin, public)
+        importer = public / RAR_PATH
+        check_rar(importer.read_bytes() if importer.is_file() and not importer.is_symlink() else None)
         portable_kit.restore(portable, portable_pin, extra)
         main = public / 'build'
         incoming = extra / 'build'
@@ -145,6 +156,7 @@ class Retained:
             else:
                 self.entries.append(entry)
         check_replaced(old)
+        check_rar(archive.read(RAR_PATH) if RAR_PATH in archive.namelist() else None)
 
     def infolist(self):
         return self.entries

@@ -30,6 +30,9 @@ class JointInputs(unittest.TestCase):
         self.addCleanup(work.cleanup)
         self.root = Path(work.name)
         self.old = dict.fromkeys(joint.REPLACED, b'previous')
+        importer = patch.object(joint, 'RAR_INPUT_SHA256', sha256(b'importer').hexdigest())
+        importer.start()
+        self.addCleanup(importer.stop)
         self.guest = {'rp2040/' + k: k.encode() for k in ('thumby.rom', 'guest.rom', 'guest-source.zip')}
         self.base = {**self.old, 'build/bada/jni/arm64-v8a/libabyssbadarar.so': b'importer',
                      **{'build/rp2040-boot/assets/' + k: v for k, v in self.guest.items()}}
@@ -54,6 +57,20 @@ class JointInputs(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'overlay'):
             self.stage()
         self.assertEqual(joint.cores.read_tree(self.root), expected)
+
+    def test_rar_input_is_required_before_merging_and_when_checking_the_package(self):
+        for data in (None, b'wrong importer'):
+            with self.subTest(data=data):
+                if data is None:
+                    del self.base[joint.RAR_PATH]
+                else:
+                    self.base[joint.RAR_PATH] = data
+                with self.assertRaisesRegex(ValueError, 'RAR'):
+                    self.stage()
+                self.assertEqual(list(self.root.iterdir()), [])
+                with patch.object(joint, 'REPLACED', pins(self.old)), archive(self.base) as source:
+                    with self.assertRaisesRegex(ValueError, 'RAR'):
+                        joint.Retained(source)
 
     def test_public_inputs_without_picosystem_retain_the_portable_image(self):
         pico = 'build/rp2040-boot/assets/rp2040/guest.rom'

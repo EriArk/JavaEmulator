@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Verify the public RAR importer before native compilation (2026-12-30)
+
+[Joint stage checks](checks/2026-12-30-joint-stage.md#blackberry-rar-importer) verified the restored BlackBerry importer and its distinct RC 11 packaged form. Three local tests passed. No Android build or game run.
+
 ## Select the public Tamagotchi bridge variant for the debug preview (2026-12-30)
 
 The [joint preview](checks/2026-12-30-joint-preview.md#tamagotchi-variant) requests the release bridge to match RC 11. Only this dependency is affected. The 59 and 89 shelf projections passed with 41 invalid selections rejected. Android resolution and the packaged library digest remain untested.

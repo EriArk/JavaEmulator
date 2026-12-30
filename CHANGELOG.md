@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Verify the public RAR importer before native compilation
+
+Reject a missing or substituted public BlackBerry RAR library while preparing a joint preview. [Real library comparison and staging tests](docs/checks/2026-12-30-joint-stage.md#blackberry-rar-importer).
+
 ## 2026-12-30 — Select the public Tamagotchi bridge variant for the debug preview
 
 The combined debug selection requests the release Tamagotchi library while retaining its RC 11 digest check. [Local configuration test and remaining AGP checks](docs/checks/2026-12-30-joint-preview.md#tamagotchi-variant).

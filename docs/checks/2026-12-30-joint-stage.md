@@ -86,6 +86,19 @@ it also checks the receipt again and hashes the 14 libraries from the
 archive. The simulated receipt replacement and changed Didj digest were
 rejected. No live APK or NDK output was used.
 
+## BlackBerry RAR importer
+
+The [joint restorer](../../tools/remote-build/joint.py) checks the raw
+public importer before unpacking the portable kit and again when reading
+the retained public inputs. The packaged pin stays separate. Three focused
+tests covered staging, the retained view and the absence or substitution
+of the importer. The original archive and the restored stage both contained
+the [reviewed input](2026-12-30-blackberry-rar.md) of 2,322,656 bytes,
+SHA-256 `b6457607f56fef775e0337ab2ab8024754cc4306068f3edca5bb4fea4a04d991`.
+The 456,024-byte stripped output in RC 11 matched its [own pin](../../tools/remote-build/joint-public.sha256)
+and was rejected as an input. The local log is `logs/joint-rar`. This
+check does not exercise archive import in the Android player.
+
 ## Local reproduction
 
 The ignored evidence root on this workstation is `build/continuation-1229`.
