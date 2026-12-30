@@ -142,6 +142,7 @@ application, instrumentation and native code, merge all manifests and
 resources, then check actual APK contents and the link receipt. A debug
 build may produce different native bytes, including the locally compiled
 Tamagotchi library. Investigate any difference against the source and
-toolchain before accepting another pin. Source distribution review must
-account for the old ExEn supplement in the public input pair. No APK
+toolchain before accepting another pin. The [source supplement](2026-12-30-joint-sources.md#full-local-export)
+omits the superseded ExEn archive. Review the complete corresponding
+source set separately. No APK
 signing, device, real gameplay, upgrade or public acceptance in this check.

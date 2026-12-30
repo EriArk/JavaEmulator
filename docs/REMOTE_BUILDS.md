@@ -302,6 +302,12 @@ its own review, including the replacement of the earlier ExEn sources.
 
 ### Committed preview from Linux
 
+For the reviewed joint sources use the [offline source supplement](checks/2026-12-30-joint-sources.md).
+It consumes two source archives, retains historical notices and omits the
+superseded ExEn VM. It must accompany the selected Git sources and the
+separate locked Symbian source set for a complete review. Do not substitute
+a builder input archive for any of these.
+
 The [Linux client](../tools/remote-build/joint_linux.py) also supports a
 private test before the selected commits are pushed. Review the whole
 commit range first. Start in the checkout root on the existing Linux

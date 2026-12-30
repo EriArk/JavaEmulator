@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Assemble the joint ARM64 source supplement for review (2026-12-30)
+
+The [local supplement](checks/2026-12-30-joint-sources.md#full-local-export) at aa98d655 passed readback of 3,403 entries including the correction for the retired ExEn engine. Both source archives matched their pins. The Git checkout, Symbian sources and full rights assessment remain separate. Nothing was released.
+
 ## Keep WP7 movement and frame time in sync (2026-12-30)
 
 The [XNA timestep check](checks/2026-12-30-wp7-gameplay.md) now reports consistent elapsed time to Update and Draw when the game changes speed. Seven updates and five frame presentations passed with a generated XAP on Linux. No Android or device result.

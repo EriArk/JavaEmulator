@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Assemble the joint ARM64 source supplement for review
+
+Combined both reviewed source archives and removed only the superseded ExEn VM. Seven fixture tests and one full local export passed. [Source pins, result and limits for #161](docs/checks/2026-12-30-joint-sources.md).
+
 ## 2026-12-30 — Keep WP7 movement and frame time in sync
 
 WP7 games changing TargetElapsedTime during Update now receive the new interval from the next step. [Host movement and touch test for #77 and #161](docs/checks/2026-12-30-wp7-gameplay.md).
