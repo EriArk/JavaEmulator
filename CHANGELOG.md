@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Caanoo analog controls in Xump
+
+Added two-axis holds and release to the [GamePark host replay](docs/checks/2026-12-30-linux-play.md). Six Xump comparisons matched displayed frames and PCM over 183 replay ticks. These are emulator checkpoints, with no in-game file save verified.
+
 ## 2026-12-30 — Samsung bada OSP package consistency
 
 Checked all six OSP native declarations and six required host classes in [standalone debug packages](docs/checks/2026-12-30-osp-package.md). Reproduced 13 previously missed cases. No release build or device test.

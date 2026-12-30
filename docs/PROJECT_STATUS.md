@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Caanoo analog controls in Xump (2026-12-30)
+
+Xump v1.00 cleared level 01 and reached 130 points on level 02 on the [Linux Caanoo player](checks/2026-12-30-linux-play.md). Six checkpoint continuations, including a turn under stick input, matched in a new process. Game files stayed private. No physical stick or Android validation.
+
 ## Samsung bada OSP package consistency (2026-12-30)
 
 The [standalone debug check](checks/2026-12-30-osp-package.md) now rejects a stale one-contact Java bridge and missing OSP player classes. Real D8 output for both bridge revisions and focused package fixtures were checked locally. The joint ARM64 artifact and device trial remain pending.

@@ -17,6 +17,8 @@ def run(args):
     lib = c.CDLL(str(args.library.resolve()))
     lib.gph_error.restype = c.c_char_p
     lib.gph_presented.restype = c.c_uint
+    lib.gph_axes.argtypes = [c.c_int, c.c_int]
+    lib.gph_axes.restype = None
     for name in ('open', 'done', 'frame', 'screen', 'flush', 'checkpoint'):
         getattr(lib, 'gph_' + name).restype = c.c_bool
     screen = (c.c_uint32 * (320 * 240))()
@@ -47,6 +49,15 @@ def run(args):
             for at, bit, length in args.press:
                 if at <= i < at + length:
                     buttons |= 1 << bit
+            if args.axes:
+                # A fresh process may start partway through a held stick.
+                # Reapply the current position and center it between intervals.
+                x, y = 0, 0
+                for at, horizontal, vertical, length in args.axes:
+                    if at <= i < at + length:
+                        x, y = horizontal, vertical
+                        break
+                lib.gph_axes(x, y)
             fresh = lib.gph_frame(buttons, screen, pcm)
             check(not lib.gph_done(), f'frame {i}')
             if fresh:
@@ -84,6 +95,9 @@ if __name__ == '__main__':
     parser.add_argument('--end', type=int, required=True)
     parser.add_argument('--press', type=int, nargs=3, action='append', default=[],
                         metavar=('STEP', 'BUTTON_BIT', 'DURATION'))
+    parser.add_argument('--axes', type=int, nargs=4, action='append', default=[],
+                        metavar=('STEP', 'X', 'Y', 'DURATION'),
+                        help='Hold the Caanoo stick at X and Y (-32767 to 32767), then center it')
     parser.add_argument('--capture', type=int, action='append', default=[])
     parser.add_argument('--seed', type=Path, help='Earlier isolated run to branch from')
     parser.add_argument('--start', type=int, default=0, help='Step at which the seed was saved')
@@ -93,6 +107,12 @@ if __name__ == '__main__':
         parser.error('Supply --seed and --start together')
     if not 0 <= args.start < args.slot < args.end or any(not 0 <= p[1] <= 18 for p in args.press):
         parser.error('Use 0 <= start < slot < end and button bits 0 through 18')
+    previous_end = 0
+    for at, x, y, length in sorted(args.axes):
+        if at < previous_end or length <= 0 or max(abs(x), abs(y)) > 32767:
+            parser.error('Use non-overlapping stick intervals with nonnegative starts, positive durations '
+                         'and axis values from -32767 to 32767')
+        previous_end = at + length
     if not args.resume:
         args.work.mkdir()
         storage = args.work / 'saves'
