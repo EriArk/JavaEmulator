@@ -360,6 +360,18 @@ bool drives_busy(void) {
     return false;
 }
 
+// Only create-always handles retain an output path, and only until the
+// guest reads, seeks or queries the cursor. The shared drive quota bounds
+// the sum. Rewriting the same bytes cannot keep startup running.
+unsigned drives_created_bytes(void) {
+    unsigned bytes = 0;
+    for (unsigned i = 0; i < HANDLES; ++i) {
+        const File *f = files + i;
+        if (f->open && f->output_path[0] && !f->write_failed) bytes += f->length;
+    }
+    return bytes;
+}
+
 // Some programs create a log at launch, commit each line and never close it.
 // Only a committed, sequential output already present at the end of startup
 // can continue at its live end after a cold load.

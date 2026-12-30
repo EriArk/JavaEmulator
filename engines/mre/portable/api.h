@@ -21,6 +21,7 @@ bool valid_layers(const Machine *m);
 uint32_t storage(Service id, const uint32_t *args);
 uint8_t *read_drive_file(uint32_t path, unsigned *length);
 bool drives_open(const char *path);
+unsigned drives_created_bytes(void);
 void drives_started(void);
 bool drives_close(void);
 bool drives_busy(void);

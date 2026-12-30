@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — First world generation and cold play in MRE
+
+The portable MRE entry point can continue while it writes new data.
+Normal callback limits are unchanged. [mtmine64 on Linux](docs/checks/2026-12-30-mre-world.md)
+generated a fresh world and retained harvested items after restart. Local only.
+
 ## 2026-12-30 — Native link records for Bada and WinCE
 
 Added Bada OSP, Pocket PC and Gizmondo to the portable link inventory.

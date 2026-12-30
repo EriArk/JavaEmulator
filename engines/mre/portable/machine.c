@@ -27,11 +27,10 @@ void vm_fail(const char *message) {
 
 static uint32_t bus_read(uint32_t address, unsigned bytes) {
     uint32_t addr = address & ~(bytes - 1);
-    if (range(addr, bytes)) {
-        uint32_t word = 0;
-        memcpy(&word, mem(addr), bytes);
-        return word;
-    }
+    // Keep the interpreter's instruction fetch a fixed-width load.
+    if (bytes == 4 && range(addr, 4)) return u32(mem(addr));
+    if (bytes == 2 && range(addr, 2)) return u16(mem(addr));
+    if (bytes == 1 && range(addr, 1)) return *mem(addr);
     if (addr - VM_GATE < NUM_SERVICES * 8u && bytes == 4)
         return (addr & 4) ? 0xe12fff1e : 0xef000000 | ((addr - VM_GATE) / 8);
     // The ARM9 pipeline fetches ahead of the last BX LR.
@@ -42,7 +41,9 @@ static uint32_t bus_read(uint32_t address, unsigned bytes) {
 
 static void bus_write(uint32_t address, uint32_t value, unsigned bytes) {
     uint32_t addr = address & ~(bytes - 1);
-    if (range(addr, bytes)) memcpy(mem(addr), &value, bytes);
+    if (bytes == 4 && range(addr, 4)) write32(addr, value);
+    else if (bytes == 2 && range(addr, 2)) write16(addr, value);
+    else if (bytes == 1 && range(addr, 1)) *mem(addr) = value;
     else vm_fail("Invalid guest write");
 }
 
@@ -82,7 +83,7 @@ static bool service(uint32_t id, uint32_t *r) {
     return true;
 }
 
-static bool call(uint32_t function, uint32_t a, uint32_t b, uint32_t c) {
+static bool invoke(uint32_t function, uint32_t a, uint32_t b, uint32_t c, unsigned slices) {
     if (done || !program(function)) return false;
     uint32_t *r = arm_registers();
     r[0] = a; r[1] = b; r[2] = c; r[3] = 0;
@@ -90,9 +91,22 @@ static bool call(uint32_t function, uint32_t a, uint32_t b, uint32_t c) {
     r[14] = VM_GATE + RETURN_GATE * 8;
     returned = false;
     arm_jump(function);
-    arm_step(128000000, false);
+    // Some entry points generate data before registering any callbacks.
+    // Continue the same invocation only while new sequential output grows.
+    unsigned previous = 0;
+    for (;;) {
+        arm_step(128000000, false);
+        if (returned || done || --slices == 0) break;
+        unsigned bytes = drives_created_bytes();
+        if (bytes <= previous) break;
+        previous = bytes;
+    }
     if (!returned && !done) vm_fail("Guest callback exceeded its execution budget");
     return !done;
+}
+
+static bool call(uint32_t function, uint32_t a, uint32_t b, uint32_t c) {
+    return invoke(function, a, b, c, 1);
 }
 
 static uint32_t system_call(Service id, const uint32_t *a) {
@@ -177,7 +191,7 @@ bool mre_open(const char *file, const char *saves) {
         vm_fail("Could not open the MRE drives");
         return false;
     }
-    if (!call(entry, VM_GATE, 0, 0) || !vm.system) {
+    if (!invoke(entry, VM_GATE, 0, 0, 8) || !vm.system) {
         if (!done) vm_fail("No MRE system event handler");
         drives_close();
         return false;

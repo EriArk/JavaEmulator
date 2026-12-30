@@ -16,6 +16,14 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## First world generation and cold play in MRE (2026-12-30)
+
+Local #58 and #161. A new mtmine64 world now completes within a bounded
+startup allowance while sequential output grows. [One seed on Linux](checks/2026-12-30-mre-world.md)
+reached a player save, harvested four planks and restored the map and
+inventory on a cold start. Startup took 12.51 CPU seconds and remains
+synchronous here. Android responsiveness and physical gameplay are open.
+
 ## Native link records for Bada and WinCE (2026-12-30)
 
 Local #161 source. The portable and joint recipes now require 17 native
