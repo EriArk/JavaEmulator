@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Gizmondo Reborn key-state dispatcher (2026-12-30)
+
+Private Linux x86-64 type check for #84 and #161. The full `pocket-kernel` library now checks with `sky` enabled, including both calls to the corrected key-state helper. This covers 55 Rust sources and 14 font inputs. Runtime input, Android and physical hardware remain unverified. [Compiler evidence](checks/2026-12-30-reborn-kernel.md).
+
 ## Crazy Cobra score after a guest quit (#60, #161) (2026-12-30)
 
 In the independent ExEn player on Linux, confirming quit and dismissing the result wrote five points to EEPROM. After starting another game, a [fresh process without a VM slot](checks/2026-12-30-exen-outcome.md) showed the same score in My scores. No new title, APK or hardware result.

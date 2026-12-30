@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Gizmondo Reborn key-state dispatcher
+
+**Local check.** Resolved the offline dependency gap and type-checked both Reborn key-state dispatch paths. No emulator was linked and no game was rerun. [Scope and compiler inputs](docs/checks/2026-12-30-reborn-kernel.md).
+
 ## 2026-12-30 — Crazy Cobra score after a guest quit (#60, #161)
 
 Extended [Crazy Cobra V2 gameplay coverage](docs/checks/2026-12-30-exen-outcome.md) to include confirming a quit and recording a score. The Linux replay verified the guest menu, on-disk write and cold score table, using separate save directories.
