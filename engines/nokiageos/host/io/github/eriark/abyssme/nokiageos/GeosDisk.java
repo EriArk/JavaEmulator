@@ -14,7 +14,8 @@ final class GeosDisk {
     private static final long OFFSET = 63 * 512;
     private static final long CAPACITY = 32L << 20;
     private static final String BASE = BuildConfig.PORTABLE ? "portable.zip" : "base.img";
-    private static final String IMAGE = BuildConfig.PORTABLE ? "portable.img" : "phone.img";
+    private static final String LEGACY_IMAGE = "phone.img";
+    private static final String IMAGE = BuildConfig.PORTABLE ? "portable.img" : LEGACY_IMAGE;
     private GeosDisk() {}
 
     private static File systemFile(Context c) throws IOException {
@@ -35,8 +36,13 @@ final class GeosDisk {
         return !Files.notExists(target.toPath(), LinkOption.NOFOLLOW_LINKS);
     }
 
+    private static boolean hasLegacyDisk(File saves) {
+        // Check only the directory entry. The private disk belongs to a different engine.
+        return BuildConfig.PORTABLE && hasDisk(new File(saves, LEGACY_IMAGE));
+    }
+
     static boolean needsSystem(Context c, File saves) throws IOException {
-        if (hasDisk(new File(saves, IMAGE)))
+        if (hasDisk(new File(saves, IMAGE)) || hasLegacyDisk(saves))
             return false;
         File base = systemFile(c);
         return !hasBaseSize(base) || (BuildConfig.PORTABLE && !GeosPortable.hasSystem(base));
@@ -158,13 +164,25 @@ final class GeosDisk {
         if (Files.isSymbolicLink(saves.toPath()))
             throw new IOException("Invalid Communicator save directory");
         if (hasDisk(target)) {
-            if (!Files.isRegularFile(target.toPath(), LinkOption.NOFOLLOW_LINKS)
-                    || (!BuildConfig.PORTABLE && target.length() != CAPACITY))
+            boolean regular = Files.isRegularFile(target.toPath(), LinkOption.NOFOLLOW_LINKS);
+            if (BuildConfig.PORTABLE) {
+                try {
+                    if (!regular)
+                        throw new IOException("Expected a regular file");
+                    GeosFat16.externalDos(target);
+                } catch (IOException invalid) {
+                    throw new IOException("Cannot open portable.img. Keep this game's files and restore a portable "
+                        + "backup in a separate library."
+                        + (hasLegacyDisk(saves) ? " Use the original private build for phone.img." : ""), invalid);
+                }
+            } else if (!regular || target.length() != CAPACITY) {
                 throw new IOException("Invalid Communicator disk. Restore this game's backup.");
-            if (BuildConfig.PORTABLE)
-                GeosFat16.externalDos(target);
+            }
             return target;
         }
+        if (hasLegacyDisk(saves))
+            throw new IOException("This build cannot use this game's phone.img. Back up the nokiageos folder. "
+                + "Use the original private build to resume or start fresh in a separate library.");
         File base = systemFile(c);
         if (!hasBaseSize(base))
             throw new IOException("Install the Nokia SDK target from the platform menu first");

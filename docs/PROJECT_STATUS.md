@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Protect earlier Communicator disks (2026-12-30)
+
+Local #161 work. If a Communicator card contains only the previous phone.img, the portable path gives recovery guidance before creating a second disk. A portable disk keeps priority. The [Linux disk probe](checks/2026-12-30-geos-saves.md) checked a generated private marker, a dangling link, both disks and a separate card. Private selection, damaged portable data, backup and device scenarios remain open.
+
 ## Check the shared RP2040 guest explicitly (2026-12-30)
 
 For #112, #113 and #161 the board verifier can check an extra PicoSystem guest in an opt-in test package. The ordinary public verifier continues to exclude it. [One synthetic board check](../engines/boards/test_kit.py) exercised absence, changed bytes, an unknown file and a changed Thumby guest. Six [platform verifier tests](../tools/remote-build/test_verify_platform.py) passed after extracting a reusable genre comparison. No APK or device change.

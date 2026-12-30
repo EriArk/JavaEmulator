@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Protect earlier Communicator disks
+
+The optional GEOS player warns when a game has only a previous private disk. It keeps that disk and does not silently start a new one. [Linux host check](docs/checks/2026-12-30-geos-saves.md) only.
+
 ## 2026-12-30 — Check the shared RP2040 guest explicitly
 
 Local verification tools can check a shared [PicoSystem and Thumby archive](engines/boards/test_kit.py) while keeping the public checks strict. Seven focused fixture tests passed. No release change.

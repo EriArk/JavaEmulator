@@ -137,12 +137,13 @@ public final class GeosSetupProbe {
     }
 
     private interface Action { void run() throws IOException; }
-    private static void reject(Action action) throws IOException {
+    private static String reject(Action action) throws IOException {
         try {
             action.run();
             throw new AssertionError("Unexpected success");
         } catch (IOException expected) {
             assert expected.getMessage() != null;
+            return expected.getMessage();
         }
     }
 
@@ -154,6 +155,12 @@ public final class GeosSetupProbe {
         Files.createDirectories(disk.getParent());
         Path other = disk.resolveSibling(PORTABLE ? "phone.img" : "portable.img");
         Files.writeString(other, "other save");
+        if (PORTABLE) {
+            assert card.missingSystemFile(host) == null;
+            assert reject(() -> open(lib, id)).contains("phone.img");
+            assert Files.notExists(disk);
+            other = Files.move(other, Path.of("held-phone.img").toAbsolutePath());
+        }
         Files.writeString(base.resolveSibling(PORTABLE ? "base.img" : "portable.zip"), "other target");
         Files.createDirectory(base);
         assert card.missingSystemFile(host) == null;
@@ -197,7 +204,10 @@ public final class GeosSetupProbe {
         assert dialogs.current == null && host.starts == 2 && read(id).getPlayCount() == 1;
         assert card.missingSystemFile(host) == null && Files.notExists(disk);
         assert open(lib, id).toPath().equals(disk);
-        if (PORTABLE) assert !GeosFat16.externalDos(disk.toFile());
+        if (PORTABLE) {
+            assert !GeosFat16.externalDos(disk.toFile());
+            other = Files.move(other, disk.resolveSibling("phone.img"));
+        }
         assert Files.readString(other).equals("other save");
         System.out.println("Play, retry after missing drivers, same-card resume, settings, trial gate and creation passed");
     }
@@ -277,6 +287,13 @@ public final class GeosSetupProbe {
         System.out.println("Extracted backup, library switch, local disk and replacement target retained on repeat restore");
     }
 
+    private static void invalidDisk(GeosLibrary lib, String id) throws IOException {
+        String message = reject(() -> open(lib, id));
+        if (PORTABLE)
+            assert message.contains("portable.img") && message.contains("backup")
+                && message.contains("phone.img") : message;
+    }
+
     private static void reopen(GeosLibrary lib) throws IOException {
         host.root = new File("restored").getCanonicalFile();
         String id = Files.readString(Path.of("id"));
@@ -285,20 +302,26 @@ public final class GeosSetupProbe {
         Path disk = open(lib, id).toPath();
         assert card.missingSystemFile(host) == null && hash(disk).equals(newer);
         Path kept = Files.move(disk, Path.of("kept").toAbsolutePath());
-        assert card.missingSystemFile(host) != null;
+        if (PORTABLE) {
+            assert card.missingSystemFile(host) == null;
+            assert reject(() -> open(lib, id)).contains("phone.img");
+        } else assert card.missingSystemFile(host) != null;
         Files.writeString(disk, "damaged");
         assert card.missingSystemFile(host) == null;
-        reject(() -> open(lib, id));
+        invalidDisk(lib, id);
         assert Files.readString(disk).equals("damaged");
         Files.delete(disk);
         Files.createDirectory(disk);
-        reject(() -> open(lib, id));
+        invalidDisk(lib, id);
+        assert Files.isDirectory(disk, LinkOption.NOFOLLOW_LINKS);
         Files.delete(disk);
         Files.createSymbolicLink(disk, kept);
-        reject(() -> open(lib, id));
+        invalidDisk(lib, id);
+        assert Files.readSymbolicLink(disk).equals(kept);
         Files.delete(disk);
         Files.createSymbolicLink(disk, Path.of("absent"));
-        reject(() -> open(lib, id));
+        invalidDisk(lib, id);
+        assert Files.readSymbolicLink(disk).equals(Path.of("absent"));
         Files.delete(disk);
         Path parent = disk.getParent();
         Path elsewhere = Files.move(parent, Path.of("other").toAbsolutePath());
@@ -308,6 +331,7 @@ public final class GeosSetupProbe {
         Files.move(elsewhere, parent);
         Files.move(kept, disk);
         assert hash(open(lib, id).toPath()).equals(newer);
+        if (PORTABLE) assert Files.readString(disk.resolveSibling("phone.img")).equals("other save");
         System.out.println("Cold reopen without a base, damaged disk, directory, linked disk and parent guards passed");
     }
 

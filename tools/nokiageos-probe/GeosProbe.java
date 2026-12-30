@@ -115,13 +115,22 @@ public final class GeosProbe {
         }
     }
 
-    private static void rejects(Attempt attempt) throws IOException {
+    private static String rejects(Attempt attempt) throws IOException {
         try {
             attempt.run();
             throw new AssertionError("Invalid input accepted");
         } catch (IOException expected) {
             assert expected.getMessage() != null;
+            return expected.getMessage();
         }
+    }
+
+    private static void legacyOnly() throws IOException {
+        assert !GeosDisk.needsSystem(context, saves);
+        String message = rejects(() -> GeosDisk.open(context, card, saves, TITLE));
+        assert message.contains("phone.img") && message.contains("original private build")
+            && message.contains("separate library") : message;
+        assert Files.notExists(saves.toPath().resolve("portable.img"), LinkOption.NOFOLLOW_LINKS);
     }
 
     private static void session(File disk) throws Exception {
@@ -169,18 +178,21 @@ public final class GeosProbe {
         }
         if (args[0].equals("private")) {
             assert GeosDisk.open(context, card, saves, TITLE).getName().equals("phone.img");
+            checkLegacyImage(new File(saves, "phone.img"));
+            assert !GeosFat16.externalDos(new File(saves, "portable.img"));
             System.out.println("Private disk selection passed");
             return;
         }
         Files.createDirectories(system.toPath());
         Files.createDirectories(saves.toPath());
         legacyImage(new File(system, "base.img"));
-        legacyImage(new File(saves, "phone.img"));
+        File phone = new File(saves, "phone.img");
+        legacyImage(phone);
         Files.writeString(Paths.get("id"), game(card, "installer.zip"));
         game(new File("standalone"), "one.geo");
         game(new File("single"), "one.zip");
         rejects(() -> game(new File("multiple"), "two.zip"));
-        rejects(() -> GeosDisk.open(context, card, saves, TITLE));
+        legacyOnly();
         rejects(() -> install(false, "no-drivers"));
         install(true, "internal");
         byte[] first = Files.readAllBytes(snapshot.toPath());
@@ -188,7 +200,18 @@ public final class GeosProbe {
             rejects(() -> install(true, bad));
             assert Arrays.equals(first, Files.readAllBytes(snapshot.toPath()));
         }
+        legacyOnly();
+        checkLegacyImage(phone);
+        Path kept = Files.move(phone.toPath(), Paths.get("kept-phone.img"));
+        Files.createSymbolicLink(phone.toPath(), Paths.get("absent"));
+        legacyOnly();
+        assert Files.isSymbolicLink(phone.toPath());
+        Files.delete(phone.toPath());
+        // Create an independent history, then put both generated saves on the same card.
         File disk = GeosDisk.open(context, card, saves, TITLE);
+        Files.move(kept, phone.toPath());
+        assert GeosDisk.open(context, card, saves, TITLE).equals(disk);
+        checkLegacyImage(phone);
         assert !GeosFat16.externalDos(disk);
         boolean disksOnly = args[0].equals("disks");
         if (disksOnly)
