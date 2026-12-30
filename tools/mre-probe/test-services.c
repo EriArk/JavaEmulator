@@ -182,6 +182,43 @@ static bool repeat_sample(uint32_t callback) {
     return true;
 }
 
+// Reuse the mono 8-bit, 8 kHz header with generated samples in guest RAM.
+static void wave_limits(uint32_t a) {
+    const unsigned boundary = 16 * 8000, capacity = sizeof(vm.voice.wave.data);
+    uint8_t *samples = mem(a + 44);
+    int16_t pcm[2 * MRE_SAMPLES];
+    uint32_t args[] = {a, 0, 13, 0, 0, 0};
+    const unsigned sizes[] = {boundary, boundary + 1, capacity, capacity + 1};
+    for (unsigned i = 0; i < sizeof(sizes) / sizeof(sizes[0]); ++i) {
+        unsigned n = sizes[i];
+        args[1] = n + 44;
+        write32(a + 4, n + 36);
+        write32(a + 40, n);
+        if (n > capacity) {
+            assert(sound(API_audio_bytes_duration, args) == UINT32_MAX);
+            assert(sound(API_audio_play_bytes, args) == UINT32_MAX);
+            continue;
+        }
+        unsigned frames = (uint64_t)n * 44100 / 8000;
+        unsigned ms = (uint64_t)frames * 1000 / 44100;
+        assert(sound(API_audio_bytes_duration, args) == ms);
+        args[3] = n == boundary + 1 ? 16000 : ms - 1;
+        unsigned start = (uint64_t)args[3] * 44100 / 1000;
+        memset(samples + n - 32, 160, 32);
+        assert(!sound(API_audio_play_bytes, args) && valid_voice(&vm.voice));
+        assert(vm.voice.position == start && vm.voice.length == frames);
+        assert(sound(API_audio_get_time, args) == (uint64_t)start * 1000 / 44100);
+        // Changes to the guest source must not affect an active voice.
+        memset(samples + n - 32, 0, 32);
+        assert(!sound(API_set_volume, (uint32_t[]){3}));
+        mix_frame(pcm, repeat_sample);
+        for (unsigned j = 0; j < 2 * MRE_SAMPLES; ++j)
+            assert(pcm[j] == (j < 2 * (frames - start) ? 4096 : 0));
+        assert(!vm.voice.length && vm.voice.volume == 3);
+    }
+    assert(!sound(API_set_volume, (uint32_t[]){6}));
+}
+
 static void audio(const char *root) {
     uint32_t a = VM_BASE + 4096;
     uint32_t samples = 1600;
@@ -229,6 +266,7 @@ static void audio(const char *root) {
     assert(drives_close());
     write32(a + 40, samples + 1);
     assert(sound(API_audio_play_bytes, args) == UINT32_MAX);
+    wave_limits(a);
 
     // Even a one-sample guest loop gets bounded work and retains the next voice.
     assert(!sound(API_audio_stop_all, args));
@@ -317,6 +355,11 @@ static void canvas(void) {
 }
 
 int main(int argc, char **argv) {
+    if (argc == 3 && !strcmp(argv[2], "--audio")) {
+        audio(argv[1]);
+        puts("MRE audio checks passed");
+        return 0;
+    }
     if (argc == 3 && !strcmp(argv[2], "--checkpoint")) {
         checkpoint_output(argv[1]);
         puts("MRE checkpoint output checks passed");

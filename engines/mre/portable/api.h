@@ -13,6 +13,7 @@ typedef enum {
 uint32_t standard(Service id, const uint32_t *args);
 uint32_t graphics(Service id, const uint32_t *args);
 uint32_t sound(Service id, const uint32_t *args);
+bool valid_voice(const Voice *voice);
 uint32_t resources(Service id, const uint32_t *args);
 void mix_frame(int16_t *stereo, bool (*on_end)(uint32_t callback));
 unsigned vm_length(uint32_t addr, unsigned unit);

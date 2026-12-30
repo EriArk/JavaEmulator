@@ -220,8 +220,13 @@ typedef struct {
     uint32_t magic, version, image, size, checksum, reserved;
 } Header;
 
-// Closed drives keep the original v1 layout. A v2 slot also identifies the
-// already open output. The record is only compared, never used to open a file.
+// Long WAVs use v3 to distinguish source PCM from the old stereo buffer.
+// The optional live output record is still compared without opening a file.
+static unsigned checkpoint_version(const Voice *voice, const DriveOutput *output) {
+    if (voice->length > SOUND_FRAMES) return 3;
+    return output->handle ? 2 : 1;
+}
+
 static size_t checkpoint_size(DriveOutput *output) {
     if (!active || !drives_checkpoint(output)) return 0;
     return sizeof(Header) + sizeof(vm) + (output->handle ? sizeof(*output) : 0);
@@ -240,7 +245,7 @@ bool retro_serialize(void *out, size_t size) {
     memcpy(data, &vm, sizeof(vm));
     if (output.handle) memcpy(data + sizeof(vm), &output, sizeof(output));
     uint32_t bytes = size - sizeof(Header);
-    Header h = {0x45524d41, output.handle ? 2 : 1, identity, bytes, crc32(0, data, bytes), 0};
+    Header h = {0x45524d41, checkpoint_version(&vm.voice, &output), identity, bytes, crc32(0, data, bytes), 0};
     memcpy(out, &h, sizeof(h));
     return true;
 }
@@ -251,7 +256,7 @@ bool retro_unserialize(const void *src, size_t size) {
     Header h;
     memcpy(&h, src, sizeof(h));
     const uint8_t *data = (const uint8_t *)src + sizeof(h);
-    if (h.magic != 0x45524d41 || h.version != (output.handle ? 2u : 1u) || h.image != identity ||
+    if (h.magic != 0x45524d41 || h.image != identity ||
         h.size != size - sizeof(h) || h.reserved || h.checksum != crc32(0, data, h.size) ||
         (output.handle && memcmp(data + sizeof(vm), &output, sizeof(output))) ||
         (uintptr_t)data % _Alignof(Machine)) return false;
@@ -265,9 +270,7 @@ bool retro_unserialize(const void *src, size_t size) {
         const Timer *t = &m->timer[i];
         if (t->callback && (!program(t->callback) || !t->period)) return false;
     }
-    if (m->voice.length > SOUND_FRAMES || m->voice.position > m->voice.length ||
-        m->voice.paused > 1 || m->voice.volume > 6 ||
-        (m->voice.callback && !program(m->voice.callback))) return false;
+    if (h.version != checkpoint_version(&m->voice, &output) || !valid_voice(&m->voice)) return false;
     if (!arm_restore(&m->cpu)) return false;
     memcpy(&vm, data, sizeof(vm));
     error[0] = 0;

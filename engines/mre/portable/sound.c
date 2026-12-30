@@ -9,16 +9,16 @@
 typedef struct {
     unsigned frames;
     uint64_t phase;
-    int16_t *out;
+    Voice *voice;
 } Decode;
 
 static bool push(Decode *s, unsigned rate, int16_t left, int16_t right) {
     s->phase += 44100;
     while (s->phase >= rate) {
         if (s->frames == SOUND_FRAMES) return false;
-        if (s->out) {
-            s->out[s->frames * 2] = left;
-            s->out[s->frames * 2 + 1] = right;
+        if (s->voice) {
+            s->voice->stereo[s->frames * 2] = left;
+            s->voice->stereo[s->frames * 2 + 1] = right;
         }
         ++s->frames;
         s->phase -= rate;
@@ -26,27 +26,65 @@ static bool push(Decode *s, unsigned rate, int16_t left, int16_t right) {
     return true;
 }
 
+static unsigned wave_stride(const WaveFormat *f) {
+    if (f->rate < 4000 || f->rate > 96000 || (f->channels != 1 && f->channels != 2)
+        || (f->width != 8 && f->width != 16)) return 0;
+    return f->channels * (f->width / 8);
+}
+
+static unsigned wave_length(const WaveFormat *f) {
+    return (uint64_t)f->frames * 44100 / f->rate;
+}
+
+bool valid_voice(const Voice *v) {
+    if (v->position > v->length || v->paused > 1 || v->volume > 6 ||
+        (v->callback && !program(v->callback))) return false;
+    if (v->length <= SOUND_FRAMES) return true;
+    const WaveFormat *f = &v->wave.format;
+    unsigned stride = wave_stride(f);
+    return stride && f->frames <= sizeof(v->wave.data) / stride && wave_length(f) == v->length;
+}
+
+static void render_wave(const WaveFormat *f, const uint8_t *data, unsigned position,
+                        unsigned count, int16_t *out) {
+    // Invert the cumulative output count floor(input_frames * 44100 / rate).
+    // The absolute position preserves the fractional phase across seeks and loads.
+    uint64_t phase = (uint64_t)(position + 1) * f->rate - 1;
+    unsigned stride = wave_stride(f);
+    for (unsigned i = 0; i < count; ++i, phase += f->rate) {
+        const uint8_t *p = data + (phase / 44100) * stride;
+        int16_t left = f->width == 16 ? u16(p) : (p[0] - 128) * 256;
+        *out++ = left;
+        *out++ = f->channels == 1 ? left : f->width == 16 ? u16(p + 2) : (p[1] - 128) * 256;
+    }
+}
+
 static bool wave(Decode *s, const uint8_t *data, unsigned length) {
     if (length < 44 || memcmp(data, "RIFF", 4) || memcmp(data + 8, "WAVE", 4)) return false;
-    unsigned channels = 0, rate = 0, width = 0;
+    WaveFormat f = {0};
+    unsigned stride = 0;
     for (unsigned i = 12; i + 8 <= length; ) {
         unsigned n = u32(data + i + 4);
         if (n > length - i - 8) return false;
         const uint8_t *chunk = data + i + 8;
         if (!memcmp(data + i, "fmt ", 4)) {
             if (n < 16 || u16(chunk) != 1) return false;
-            channels = u16(chunk + 2);
-            rate = u32(chunk + 4);
-            width = u16(chunk + 14);
-            if (rate < 4000 || rate > 96000 || (channels != 1 && channels != 2)
-                || (width != 8 && width != 16)) return false;
-        } else if (!memcmp(data + i, "data", 4) && channels) {
-            unsigned step = width / 8 * channels;
-            for (unsigned j = 0; j + step <= n; j += step) {
-                const uint8_t *p = chunk + j;
-                int16_t left = width == 16 ? u16(p) : (p[0] - 128) * 256;
-                int16_t right = channels == 1 ? left : width == 16 ? u16(p + 2) : (p[1] - 128) * 256;
-                if (!push(s, rate, left, right)) return false;
+            f.channels = u16(chunk + 2);
+            f.rate = u32(chunk + 4);
+            f.width = u16(chunk + 14);
+            stride = wave_stride(&f);
+            if (!stride) return false;
+        } else if (!memcmp(data + i, "data", 4) && stride) {
+            f.frames = n / stride;
+            s->frames = wave_length(&f);
+            if (s->frames > SOUND_FRAMES) {
+                if (f.frames > sizeof(s->voice->wave.data) / stride) return false;
+                if (s->voice) {
+                    s->voice->wave.format = f;
+                    memcpy(s->voice->wave.data, chunk, f.frames * stride);
+                }
+            } else if (s->voice) {
+                render_wave(&f, chunk, 0, s->frames, s->voice->stereo);
             }
             return s->frames > 0;
         }
@@ -86,7 +124,7 @@ static int clip(const uint8_t *data, unsigned size, unsigned format, bool play,
                 uint32_t start_ms, uint32_t callback) {
     if (!data || !size || size > 4 * 1024 * 1024 || (callback && !program(callback))) return -1;
     if (play) stop();
-    Decode s = {0, 0, play ? vm.voice.stereo : NULL};
+    Decode s = {0, 0, play ? &vm.voice : NULL};
     if (format == 5) {
         if (!mp3(&s, data, size)) return -1;
     } else if (format == 13) {
@@ -147,8 +185,13 @@ void mix_frame(int16_t *audio, bool (*on_end)(uint32_t callback)) {
         if (!v->length || v->paused) break;
         unsigned count = v->length - v->position;
         if (count > MRE_SAMPLES - filled) count = MRE_SAMPLES - filled;
-        for (unsigned j = 0; j < count * 2; ++j)
-            audio[filled * 2 + j] = v->stereo[v->position * 2 + j] * (int)v->volume / 6;
+        int16_t *out = audio + filled * 2;
+        if (v->length > SOUND_FRAMES)
+            render_wave(&v->wave.format, v->wave.data, v->position, count, out);
+        else
+            memcpy(out, v->stereo + v->position * 2, count * 2 * sizeof(*out));
+        if (v->volume != 6)
+            for (unsigned j = 0; j < count * 2; ++j) out[j] = out[j] * (int)v->volume / 6;
         filled += count;
         v->position += count;
         if (v->position != v->length) break;

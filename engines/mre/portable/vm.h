@@ -29,12 +29,24 @@ typedef struct {
     uint64_t next;
 } Timer;
 
-// One short effect, already converted to the output rate. Keep samples and
-// position together so a restored session never points into a host decoder.
+typedef struct {
+    uint32_t rate, frames;
+    uint16_t channels, width;
+} WaveFormat;
+
+// Length and position count 44.1 kHz output frames. For longer WAVs the
+// same slot holds the original PCM, with no host decoder or open file.
 typedef struct {
     uint32_t length, position, callback, paused, volume;
-    int16_t stereo[2 * SOUND_FRAMES];
+    union {
+        int16_t stereo[2 * SOUND_FRAMES];
+        struct {
+            WaveFormat format;
+            uint8_t data[4 * SOUND_FRAMES - sizeof(WaveFormat)];
+        } wave;
+    };
 } Voice;
+_Static_assert(sizeof(Voice) == 20 + 4 * SOUND_FRAMES, "Keep the original voice size");
 
 typedef struct {
     ArmState cpu;

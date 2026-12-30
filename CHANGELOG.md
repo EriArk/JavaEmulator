@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Seek and resume longer WAV tracks in MRE
+
+**Local source** — MRE can play longer PCM WAVs up to 2,822,388 bytes of source samples. [Host checks](docs/checks/2026-12-30-mre-followup.md) compared the samples across a seek, pause, restore and track change. MP3 playback retains the 16-second limit.
+
 ## 2026-12-30 — Retain original Thumby flash across reimports
 
 **Local source** — A matching original Thumby reimport can now restore its game ZIP when card metadata survives. [The script and ZIP regression](docs/checks/2026-12-30-thumby-saves.md) preserved saved flash across a JVM restart and kept a different same-name game separate.

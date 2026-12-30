@@ -223,6 +223,82 @@ def audiobook(path, directory, captures):
     print(f'11 blocks B to A, PCM {audio:08x}, video below clock {video:08x}')
 
 
+def check_audio(expected, action):
+    frame()
+    actual = bytes(pcm)
+    require(len(actual) == len(expected), f'{action} block size')
+    if actual != expected:
+        offset = next(i for i in range(0, len(actual), 4) if actual[i:i+4] != expected[i:i+4])
+        require(False, f'{action} mismatch at stereo frame {offset // 4}, '
+                       f'{len(actual[offset:]) // 4} remaining, silent={not any(actual[offset:])}')
+    return actual
+
+
+def audiobook_long(path, directory):
+    """Jump past a minute of 8 kHz speech-rate PCM, then resume near EOF."""
+    require(sha256(path.read_bytes()).hexdigest() == PROGRAMS['ABookPlayer-v1-3.vxp'],
+            'Wrong ABookPlayer')
+    drive = directory / 'fs/c'
+    slot = directory / 'slot.mrestate'
+    rate = 8000
+    block = 4 * SAMPLES
+
+    def ramp(start, frames):
+        return b''.join(struct.pack('<hh', start + i, -start - i) for i in range(frames))
+
+    def expand(data):
+        # Count output frames cumulatively at each source sample boundary.
+        result = bytearray()
+        for i in range(0, len(data), 4):
+            end = (i // 4 + 1) * 44100 // rate
+            result.extend(data[i:i+4] * (end - len(result) // 4))
+        return bytes(result)
+
+    first, tail = ramp(1000, rate), ramp(12000, 637)
+    next_track = ramp(20000, 2 * SAMPLES)
+    cold = slot.exists()
+    if not cold:
+        drive.mkdir(parents=True)
+        for name, hz, data in [('A.wav', rate, first * 65 + tail), ('B.wav', 44100, next_track)]:
+            with wave.open(str(drive / name), 'wb') as out:
+                out.setparams((2, 2, hz, 0, 'NONE', ''))
+                out.writeframes(data)
+    require(lib.mre_open(bytes(path), bytes(directory)), 'ABookPlayer launch')
+    stream = expand(tail) + next_track
+    if cold:
+        data = slot.read_bytes()
+        require(struct.unpack_from('<I', data, 4)[0] == 3, 'Expected long WAV slot')
+        before = save()
+        header = struct.pack('<IIHH', rate, 65 * rate + len(tail) // 4, 2, 16)
+        offset = data.index(header)
+        for at, value in [(4, 1), (offset, 0), (offset + 4, 0xffffffff), (offset + 4, rate)]:
+            invalid = bytearray(data)
+            struct.pack_into('<I', invalid, at, value)
+            struct.pack_into('<I', invalid, 16, crc32(memoryview(invalid)[24:]))
+            require(not load(bytes(invalid)), 'Invalid long WAV slot loaded')
+        require(save() == before, 'Rejected slot changed the machine')
+        require(load(data) and save() == data, 'Long WAV restore')
+    else:
+        frame()
+        key(-5)
+        check_audio(expand(first[:4 * 300])[:block], 'Long WAV start')
+        tap(60, 266)  # The player clamps 00:01:09 to its reported 65 whole seconds.
+        for digit in b'000109':
+            key(digit)
+        key(-5)
+        check_audio(stream[:block], 'Jump to 65 s')
+        slot.write_bytes(save())
+    tap(120, 285)
+    check_audio(bytes(block), 'Pause after jump')
+    tap(120, 285)
+    replay = check_audio(stream[block:2 * block], 'Resume after jump')
+    replay += check_audio(stream[2 * block:3 * block], 'Long WAV to short WAV')
+    require(struct.unpack_from('<I', save(), 4)[0] == 1, 'Expected short WAV slot')
+    lib.mre_close()
+    require(not lib.mre_error(), 'ABookPlayer shutdown')
+    print(f'{"Cold restore" if cold else "Jump to 65 s"}, resume and next PCM {crc32(replay):08x}')
+
+
 def audiobook_loop(path, directory):
     """Exercise guest EOF decisions inside a 1,470-frame output block."""
     require(sha256(path.read_bytes()).hexdigest() == PROGRAMS['ABookPlayer-v1-3.vxp'],
@@ -234,15 +310,6 @@ def audiobook_loop(path, directory):
 
     def track(level, frames):
         return b''.join(struct.pack('<hh', level + i, -level - i) for i in range(frames))
-
-    def check(expected, action):
-        frame()
-        actual = bytes(pcm)
-        if actual != expected:
-            offset = next(i for i in range(0, block, 4) if actual[i:i+4] != expected[i:i+4])
-            require(False, f'{action} mismatch at stereo frame {offset // 4}, '
-                           f'{len(actual[offset:]) // 4} remaining, silent={not any(actual[offset:])}')
-        return actual
 
     a, b = track(1000, SAMPLES + 311), track(5000, SAMPLES + 507)
     stream = a + b + b
@@ -259,18 +326,18 @@ def audiobook_loop(path, directory):
     else:
         frame()
         key(-5)
-        check(stream[:block], 'Start A')
-        check(stream[block:2 * block], 'List A to B')
+        check_audio(stream[:block], 'Start A')
+        check_audio(stream[block:2 * block], 'List A to B')
         tap(210, 266)  # List -> One
         tap(120, 285)  # Pause the active track in the player dock.
-        check(silence, 'Pause B')
+        check_audio(silence, 'Pause B')
         slot.write_bytes(save())
-    check(silence, 'Stay paused')
+    check_audio(silence, 'Stay paused')
     tap(120, 285)
-    replay = check(stream[2 * block:3 * block], 'Resume and repeat B')
+    replay = check_audio(stream[2 * block:3 * block], 'Resume and repeat B')
     tap(210, 266)  # One -> None
-    replay += check(stream[3 * block:].ljust(block, b'\0'), 'Stop after B')
-    check(silence, 'Stay stopped')
+    replay += check_audio(stream[3 * block:].ljust(block, b'\0'), 'Stop after B')
+    check_audio(silence, 'Stay stopped')
     lib.mre_close()
     require(not lib.mre_error(), 'ABookPlayer shutdown')
     print(f'{"Cold restore" if cold else "List A to B"}, repeat and stop PCM {crc32(replay):08x}')
@@ -580,10 +647,13 @@ if __name__ == '__main__':
     parser.add_argument('--captures', type=Path)
     parser.add_argument('--run', type=Path, nargs=2)
     parser.add_argument('--abook-loop', type=Path, nargs=2, metavar=('VXP', 'DIRECTORY'))
+    parser.add_argument('--abook-long', type=Path, nargs=2, metavar=('VXP', 'DIRECTORY'))
     parser.add_argument('--peanut-checkpoint', type=Path, nargs=2, metavar=('VXP', 'DIRECTORY'))
     args = parser.parse_args()
     if args.abook_loop:
         audiobook_loop(*args.abook_loop)
+    elif args.abook_long:
+        audiobook_long(*args.abook_long)
     elif args.peanut_checkpoint:
         peanut_checkpoint(*args.peanut_checkpoint, args.captures)
     elif args.run:

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Seek and resume longer WAV tracks in MRE (2026-12-30)
+
+The local MRE player now renders long PCM tracks from their source bytes. [ABookPlayer 1.3 on Linux](checks/2026-12-30-mre-followup.md) passed a seek to 65 seconds, pause, resume in a new process and transition to the next generated track. Version 3 saves are needed for long WAV audio. Versions 1 and 2 still load. No Android or audible playback test.
+
 ## Retain original Thumby flash across reimports (2026-12-30)
 
 Reimporting the same original Thumby title and script content repairs a missing or damaged game ZIP and updates the source hash without changing the flash ID. [Six host stages](checks/2026-12-30-thumby-saves.md) used the licensed Donut Clicker 2.5 script and a sector marker. Its actual in-game score, the guest firmware and hardware still need checking.
