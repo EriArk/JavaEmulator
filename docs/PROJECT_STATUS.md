@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPhone graphics binding credits (#161) (2026-12-30)
+
+The local [source review](checks/2026-12-30-iphone-bindings.md) located three missing credits in the GL generator path. The extractor reproduced all three from two pinned Cargo archives. The existing mcl summary retained the author and terms. No linked binary or public package has been accepted.
+
 ## GP32 tracker controls with a card inserted (#87, #161) (2026-12-30)
 
 In the local Linux player, yAnl retained its muted channel and paused music across a state reload. The [SmartMedia route](checks/2026-12-30-gp32-tracker.md) returns to the browser after resuming and unmuting. The author intentionally turns the tracker sideways. The card and music file were unchanged. No new Android or hardware check.
