@@ -101,3 +101,36 @@ dependency resolution, desugaring, runtime behavior, or Android 10 device
 compatibility. WP7, duplicate classes, unrelated public engines, Gradle,
 D8, native builds, APK packaging, Retroid and release state were outside
 this check.
+
+## Follow-up through `0d040d4647cb`
+
+The changed-source check used the same locally verified API 29 and API 34
+references. From the 163 earlier paths, 14 changed. The review added 37
+modified files previously outside the list and 15 new files. Only the 66
+changed files (49 app, 17 engines) required a new evaluation. These include
+the new GP32 lock and save setup, profiles, folder management, the Room
+model and the installer under `ru/woesss`. The separate PMB887x host
+is outside this combined selection.
+
+The name and arity scan raised 83 candidates across 25 files. Source review
+found no confirmed link to an unavailable API at those sites. For example,
+the image decoder takes a wrapped byte buffer, and the installer calls
+project factories named `of`. The 13 changed `readAllBytes` sites are
+`Files.readAllBytes(Path)` as provided by API 29. Counting the eight
+unchanged sites once gives 21 across the expanded 215 paths. The 90
+reference checks covered 75 signatures present in both, 14 in API 34
+alone and one negative control in both. The API check for
+`Files.getAttribute` does not establish filesystem support for
+`unix:nlink`. See the [separate GP32 exercise](2026-12-30-gp32-setup.md)
+for the specific Android 13 path that did run.
+
+The local evidence directory under `build/continuation-1229/api-delta`
+contains `2026-12-30-api-delta.md`, reference locators, script checksums and
+`runs/0d040d4647cb-f1ca117fcc29ba49`. Both sides of this final paired
+snapshot reused matching content hashes. Its checked `results.sha256` has
+SHA-256 `f1ca117fcc29ba49c0f3f795a229c37d4e3dc92bc9845260eb6c69376c368c6e`.
+The expanded scope SHA-256 is
+`b5c7b659daeac0b087a6be36058c895a985f6de9dd900e0ec898c8df11b84b3b`.
+This is a local source screen. It can miss inferred, generated or
+reflective references. Compilation, runtime on API 29, ARM64 packaging
+and approval for distribution remain separate checks.

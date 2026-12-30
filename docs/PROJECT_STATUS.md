@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Android 10 source review for the combined preview (2026-12-30)
+
+[API review](checks/2026-12-30-joint-android-api.md) through `0d040d46` found no confirmed missing API 29 member among 83 candidates across 66 changed Java files. This local check covers folder installation, touch layouts and GP32 setup. Runtime and package checks remain separate.
+
 ## Provider checks with optional GP32 support (2026-12-30)
 
 Refreshed the isolated ESPboy and Leapster Java classpaths for the new save reservation. Both compiled. The [four shared storage tests](checks/2026-12-30-folder-builds.md#provider-addendum-30-december-2026) passed in each environment. Linux host evidence only.

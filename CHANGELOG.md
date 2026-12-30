@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Android 10 source review for the combined preview
+
+Expanded the [local API screen](docs/checks/2026-12-30-joint-android-api.md) to cover the recent installer, profile and host changes. Reviewed the candidate calls and verified the recorded manifests. No new APK or Android 10 device result.
+
 ## 2026-12-30 — Provider checks with optional GP32 support
 
 Updated the Thumby and Leapster host check instructions to supply the current package provider and feature flags. [Reproduction](docs/checks/2026-12-30-folder-builds.md#provider-addendum-30-december-2026).
