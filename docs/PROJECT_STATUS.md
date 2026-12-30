@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## bada OSP second game save (#75, #161) (2026-12-30)
+
+[A Linux BadaDoom sequence](checks/2026-12-30-bada-storage.md#partial-game-check-on-the-same-day) created a second save while preserving the first file byte for byte. Cold loading the second file remains open. No engine or public package change.
+
 ## Xump progress and settings on GP2X Wiz (#88, #161) (2026-12-30)
 
 After the formatted write fix, [Wiz Xump v1.00](checks/2026-12-30-gamepark-progress.md) reopened level 03 from its own files, retained the 263-point entry and read the new volume after another cold start. Confirm EXIT inside Xump to write its files. Local Linux replay only.

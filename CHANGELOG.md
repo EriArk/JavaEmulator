@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — bada OSP second game save (#75, #161)
+
+Recorded a [two-contact movement and shooting case](docs/checks/2026-12-30-bada-storage.md#partial-game-check-on-the-same-day) and creation of a second save on a disposable card. A second process has yet to open that file.
+
 ## 2026-12-30 — Xump progress and settings on GP2X Wiz (#88, #161)
 
 Added a [Wiz check](docs/checks/2026-12-30-gamepark-progress.md) comparing a previously empty configuration with the corrected 344-byte file and a shorter rewrite. All 31 occupied cells matched when Continue opened level 03 without a checkpoint. The portable engine was unchanged.

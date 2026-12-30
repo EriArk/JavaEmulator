@@ -128,3 +128,17 @@ The player offers no new background save. The game owns the write and rename.
 No crash recovery, forced process death, power loss, backup, package reimport,
 real game, audio, FPS, full suite, Android build, Retroid, upgrade or release
 check. No changes to Marmalade, selection defaults or shared code.
+
+## Partial game check on the same day
+
+The [two-contact sequence](../../tools/bada-probe/gameplay.seq) continues a
+local BadaDoom 1.0.0 save with the existing Linux OSP probe. A trial
+confirmed movement with a second contact firing twice, reducing ammunition
+from 50 to 48 at 100 health. The corrected sequence reached frame 246
+(CRC32 `8e2cb463`) and created a second 25,350-byte file. The original
+and the first file on the disposable card both retained SHA-256
+`e8e6044bca8e6bcc534b221c2ad01d8b222c7cc422a8f855f751b62b44c02ed6`.
+The second file was `6fe1ba2e38f7d50c06ceeca48408b3be0d6f8d79ad06624713f9a1741e0e574e`.
+Its label and a cold load remain unverified. See the private
+`build/continuation-1229/osp-progress/HANDOFF.md`, `gameplay.log` and
+`card/.savegame`. No engine edits, Android run or redistribution.
