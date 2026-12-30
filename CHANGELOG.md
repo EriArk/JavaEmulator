@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GP32 save card setup and paired restore
+
+Added explicit SmartMedia creation for compatible GP32 homebrew. Blocked concurrent writes and prevented a restore from combining unrelated GP32 cards and checkpoints. [Generated inputs, cancellation and restart](docs/checks/2026-12-30-gp32-setup.md) and [restore limits](docs/checks/2026-12-30-gp32-restore.md).
+
 ## 2026-12-30 — Sharing adapted touch layouts
 
 Fixed the return of a blank number layer after copying or sharing a Gamepad layout adapted to another system. Existing layouts keep their explicit empty buttons. [Version compatibility](docs/SHARED_PROFILES.md#touch-layout-templates) and [Android checks](docs/checks/2026-12-30-touch-visibility.md#saving-and-sharing-an-adapted-gamepad).

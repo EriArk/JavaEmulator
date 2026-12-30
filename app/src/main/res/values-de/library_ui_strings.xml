@@ -61,4 +61,9 @@
     <string-array name="library_view_modes"><item>@string/library_gallery</item><item>@string/library_list</item><item>@string/library_grid</item></string-array>
     <string-array name="library_generations"><item>@string/library_all_generations</item><item>Classic</item><item>2.0</item></string-array>
     <string-array name="library_cover_formats"><item>Automatisch</item><item>Breit</item><item>Hochformat</item></string-array>
+    <string name="gp32_create_card">SmartMedia-Karte erstellen</string>
+    <string name="gp32_create_card_prompt">Leere Karte mit 4 MB für „%1$s“ erstellen? Ab dem nächsten Start kann das Spiel darauf speichern.</string>
+    <string name="gp32_card_progress">Speicherkarte wird erstellt…</string>
+    <string name="gp32_card_ready">Die Karte ist bereit. Starte das Spiel, um sie zu nutzen.</string>
+    <string name="gp32_card_failed">Karte konnte nicht erstellt werden. Schließe das Spiel und prüfe den Speicher. Vorhandene Spielstände bleiben erhalten.</string>
 </resources>

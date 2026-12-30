@@ -132,4 +132,9 @@
     <string name="platform_files_epoch">Game Pocket Computer BIOS (egpcboot.bin or gamepock.zip).</string>
     <string name="platform_files_added">System files added</string>
     <string name="platform_files_thumby">The boot ROM and MicroPython firmware are included. You can import a custom bootrom.bin or emulator-firmware.uf2.</string>
+    <string name="gp32_create_card">Create SmartMedia card</string>
+    <string name="gp32_create_card_prompt">Create a blank 4 MB card for %1$s? This game will use it for saves the next time you play.</string>
+    <string name="gp32_card_progress">Creating the save card…</string>
+    <string name="gp32_card_ready">The card is ready. Start the game to use it.</string>
+    <string name="gp32_card_failed">Could not create the card. Close the game and check storage. Existing saves were kept.</string>
 </resources>

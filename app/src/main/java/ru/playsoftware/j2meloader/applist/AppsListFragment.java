@@ -1833,6 +1833,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         if (appItem instanceof ExternalLibrary.Item) {
             ExternalLibrary.Item item = (ExternalLibrary.Item) appItem;
             if (item.platformId() >= 5) {
+                if (BuildConfig.GP32_PORTABLE && item.platformId() == 9)
+                    SaveCardAction.offer(dialog, item, folderExecutor, () -> populateGameMore(dialog, item));
                 dialog.action(getString(R.string.library_delete), android.R.drawable.ic_menu_delete, () -> {
                     dialog.confirmationPage(getString(R.string.library_delete_question));
                     dialog.message(item.getTitle());

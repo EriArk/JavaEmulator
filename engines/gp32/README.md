@@ -6,6 +6,19 @@ Choose the GamePark GP32 sticker in the platform launcher, then use **Add game**
 - Homebrew can be imported as an FXE executable or a GP Manager FPK package. A ZIP with a single FXE and supporting files retains the files with their guest paths. Direct boot without a BIOS works with some homebrew. An extracted retail game directory alone lacks the original card layout.
 - The touch deck, physical controller mappings, graphics profiles and game area use the common handheld settings. The in-game menu has **Save state** and **Load state**. When the guest writes to SmartMedia, the emulator keeps a writable card for that game and preserves the imported image.
 
+## Homebrew save card in the local portable build
+
+For a GXB or compatible raw FXE that needs writable media, open its
+library card and choose **More → Create SmartMedia card**. Review the
+game name and confirm to create an empty 4 MB card just for this game.
+Start the game to use it. Ordinary launch leaves this choice to you.
+
+The action needs accessible storage and an empty save directory. It
+stays hidden when a card, checkpoint or other save already exists.
+Keep your existing progress. The action cannot replace it or add a
+card to an existing checkpoint. No BIOS or game is included.
+[Setup checks](../../docs/checks/2026-12-30-gp32-setup.md).
+
 ## Optional ARM64 debug build
 
 On the Android builder with the NDK installed, run:

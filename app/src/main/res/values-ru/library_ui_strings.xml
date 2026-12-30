@@ -77,4 +77,9 @@
         <item>Широкий</item>
         <item>Портретный</item>
     </string-array>
+    <string name="gp32_create_card">Создать карту SmartMedia</string>
+    <string name="gp32_create_card_prompt">Создать пустую карту на 4 МБ для игры «%1$s»? Игра сможет записывать на неё сохранения со следующего запуска.</string>
+    <string name="gp32_card_progress">Создаём карту памяти…</string>
+    <string name="gp32_card_ready">Карта готова. Она станет доступна при запуске игры.</string>
+    <string name="gp32_card_failed">Не удалось создать карту. Закройте игру и проверьте хранилище. Прежние сохранения не изменены.</string>
 </resources>

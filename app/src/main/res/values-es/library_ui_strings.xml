@@ -61,4 +61,9 @@
     <string-array name="library_view_modes"><item>@string/library_gallery</item><item>@string/library_list</item><item>@string/library_grid</item></string-array>
     <string-array name="library_generations"><item>@string/library_all_generations</item><item>Clásico</item><item>2.0</item></string-array>
     <string-array name="library_cover_formats"><item>Automático</item><item>Panorámico</item><item>Vertical</item></string-array>
+    <string name="gp32_create_card">Crear tarjeta SmartMedia</string>
+    <string name="gp32_create_card_prompt">¿Crear una tarjeta vacía de 4 MB para «%1$s»? La próxima vez que inicies el juego podrás guardar partidas en ella.</string>
+    <string name="gp32_card_progress">Creando tarjeta de memoria…</string>
+    <string name="gp32_card_ready">La tarjeta está lista. Inicia el juego para usarla.</string>
+    <string name="gp32_card_failed">No se pudo crear la tarjeta. Cierra el juego y comprueba el almacenamiento. Se conservaron las partidas guardadas.</string>
 </resources>

@@ -61,4 +61,9 @@
     <string-array name="library_view_modes"><item>@string/library_gallery</item><item>@string/library_list</item><item>@string/library_grid</item></string-array>
     <string-array name="library_generations"><item>@string/library_all_generations</item><item>初代</item><item>2.0</item></string-array>
     <string-array name="library_cover_formats"><item>自動</item><item>横長</item><item>縦長</item></string-array>
+    <string name="gp32_create_card">SmartMedia カードを作成</string>
+    <string name="gp32_create_card_prompt">「%1$s」用に空の 4 MB のカードを作成しますか？ 次回の起動から、このカードにゲームを保存できます。</string>
+    <string name="gp32_card_progress">メモリーカードを作成しています…</string>
+    <string name="gp32_card_ready">カードの準備ができました。ゲームを起動すると使えます。</string>
+    <string name="gp32_card_failed">カードを作成できませんでした。ゲームを終了し、ストレージを確認してください。既存のセーブデータは保持されています。</string>
 </resources>

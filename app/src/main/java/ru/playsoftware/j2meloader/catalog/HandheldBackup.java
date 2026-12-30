@@ -310,6 +310,10 @@ final class HandheldBackup {
         }
         File saves = new File(root, data()), local = new File(destination, data());
         switch (engine) {
+            case "gp32":
+                if (format.equals("BIN") || format.equals("FPK")) merge(saves, local, cancelled);
+                else restoreGp32(destination, saves, local, cancelled);
+                break;
             case "gp2x": case "wiz": case "caanoo":
                 LinuxSaves.GAMEPARK.restore(saves, local, cancelled);
                 break;
@@ -323,6 +327,85 @@ final class HandheldBackup {
                 merge(saves, local, cancelled);
         }
         restoreCard(new File(root, card()), new File(destination, card()), cancelled);
+    }
+
+    // A portable slot records both the presence of SmartMedia and its CRC.
+    // Direct boot ignores the original core's files. With raw images, card.smc
+    // backs both cores until the portable core has its own copy.
+    private List<List<String>> gp32Histories(File saves, File local) {
+        if (format.equals("GXB") || format.equals("FXE"))
+            return Collections.singletonList(Arrays.asList("homebrew.portable.smc", "slot.gp32portable"));
+        if (format.equals("SMC")) {
+            if (new File(local, "card.portable.smc").isFile()
+                    || !new File(local, "card.smc").exists() && !new File(saves, "card.smc").exists())
+                return Arrays.asList(Arrays.asList("card.smc", "slot.gp32st"),
+                        Arrays.asList("card.portable.smc", "slot.gp32portable"));
+            return Collections.singletonList(Arrays.asList("card.smc", "card.portable.smc", "slot.gp32st", "slot.gp32portable"));
+        }
+        // Without a recognized launch format, account for both possible card paths.
+        return Collections.singletonList(Arrays.asList("card.smc", "card.portable.smc", "homebrew.portable.smc",
+                "slot.gp32st", "slot.gp32portable"));
+    }
+
+    private void restoreGp32(File destination, File saves, File local, AtomicBoolean cancelled) throws IOException {
+        checkCancelled(cancelled);
+        if (Files.notExists(saves.toPath(), LinkOption.NOFOLLOW_LINKS)) return;
+        File[] files = saves.listFiles();
+        if (files == null || !local.getCanonicalFile().equals(local) || local.exists() && !local.isDirectory())
+            throw new IOException("Invalid GP32 save directory");
+        boolean clean = !local.exists() || emptyDirectory(local);
+        Set<String> members = new HashSet<>(), existing = new HashSet<>();
+        List<String> missing = new ArrayList<>();
+        for (List<String> history : gp32Histories(saves, local)) {
+            members.addAll(history);
+            List<String> add = new ArrayList<>();
+            for (String name : history) {
+                File incoming = new File(saves, name), current = new File(local, name);
+                if (Files.isSymbolicLink(incoming.toPath()) || incoming.exists() && !incoming.isFile()
+                        || Files.isSymbolicLink(current.toPath()) || current.exists() && !current.isFile())
+                    throw new IOException("Invalid GP32 save file " + name);
+                if (current.isFile()) existing.add(name);
+                else if (incoming.isFile()) add.add(name);
+            }
+            // Fill a partial set only when every local member also occurs unchanged in the backup.
+            if (add.isEmpty()) continue;
+            for (String name : history) {
+                if (!existing.contains(name)) continue;
+                File current = new File(local, name), incoming = new File(saves, name);
+                if (!incoming.isFile() || current.length() != incoming.length()
+                        || !fingerprint(current, null, cancelled).equals(fingerprint(incoming, null, cancelled))) {
+                    add.clear();
+                    break;
+                }
+            }
+            missing.addAll(add);
+        }
+        if (!clean) {
+            for (File file : files) {
+                if (!members.contains(file.getName())) merge(file, new File(local, file.getName()), cancelled);
+            }
+            if (missing.isEmpty()) return;
+        }
+        Files.createDirectories(local.getParentFile().toPath());
+        Path pending = Files.createTempDirectory(local.getParentFile().toPath(), ".restore-");
+        try {
+            if (clean) merge(saves, pending.toFile(), cancelled);
+            else for (String name : missing)
+                merge(new File(saves, name), pending.resolve(name).toFile(), cancelled);
+            checkPath(destination, local);
+            checkCancelled(cancelled);
+            if (clean) {
+                if (!local.exists() || emptyDirectory(local))
+                    Files.move(pending, local.toPath(), StandardCopyOption.ATOMIC_MOVE);
+            } else {
+                // Finish all cancellable work before publishing any part of a set.
+                for (String name : members) {
+                    File file = new File(local, name);
+                    if (Files.isSymbolicLink(file.toPath()) || file.exists() != existing.contains(name)) return;
+                }
+                for (String name : missing) Files.move(pending.resolve(name), local.toPath().resolve(name));
+            }
+        } finally { LibraryArchive.remove(pending.toFile()); }
     }
 
     // A .frond checkpoint loads its writable NAND from the same folder. The shared

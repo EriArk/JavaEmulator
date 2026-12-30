@@ -77,4 +77,9 @@
         <item>Large</item>
         <item>Portrait</item>
     </string-array>
+    <string name="gp32_create_card">Créer une carte SmartMedia</string>
+    <string name="gp32_create_card_prompt">Créer une carte vierge de 4 Mo pour « %1$s » ? Le jeu pourra y enregistrer vos parties dès le prochain lancement.</string>
+    <string name="gp32_card_progress">Création de la carte mémoire…</string>
+    <string name="gp32_card_ready">La carte est prête. Lancez le jeu pour l’utiliser.</string>
+    <string name="gp32_card_failed">Impossible de créer la carte. Fermez le jeu et vérifiez le stockage. Vos sauvegardes ont été conservées.</string>
 </resources>

@@ -36,6 +36,14 @@ public final class ExternalLibrary {
         }
     }
     public interface PackageProvider extends Provider {
+        /** Optional exclusion with a separate game process during a backup or restore. */
+        default java.io.Closeable reserveSaveData(Context context) throws IOException { return null; }
+        /** Optional blank per-game media. Both methods run off the UI thread. */
+        default boolean canCreateSaveCard(Context context, String itemPath) throws IOException { return false; }
+        /** Called only after confirmation. Recheck identity and refuse any existing saves. */
+        default void createSaveCard(Context context, String itemPath) throws IOException {
+            throw new IOException("Save card setup is unavailable");
+        }
         Item install(Context context, android.net.Uri uri) throws IOException;
         /** Verify the staged package and publish only to a new directory. Return null for manual review. */
         default Item installNew(Context context, android.net.Uri uri, NewPackage expected) throws IOException {
@@ -48,6 +56,12 @@ public final class ExternalLibrary {
             install(context, uri);
         }
     }
+    /** GP32 runs in a different process. Keep card data stable during whole-library transfers. */
+    static java.io.Closeable reserveGp32Saves(Context context) throws IOException {
+        if (!BuildConfig.GP32_PORTABLE) return null;
+        return packageProvider(9).reserveSaveData(context);
+    }
+
     public static PackageProvider packageProvider(int platform) throws IOException {
         String provider;
         switch (platform) {

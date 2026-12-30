@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GP32 save card setup and paired restore (2026-12-30)
+
+Local portable GP32 (#87, #161) can create a private 4 MB SmartMedia card from More for eligible homebrew. Backup, creation and portable launch share a lock. Restore preserves existing card and checkpoint pairs. [Setup and Android scope](checks/2026-12-30-gp32-setup.md) and [27 GP32 restore cases](checks/2026-12-30-gp32-restore.md). No retail media, physical test or release.
+
 ## Sharing adapted touch layouts (2026-12-30)
 
 Local #190 and #194 changes preserve automatically hidden Gamepad buttons across named profiles, backups and layout files while retaining deliberate empty slots. Files with this information need a version 3 reader. Ordinary exports remain version 2. All 42 targeted Android tests passed in a private Waydroid app. [Checks and limits](checks/2026-12-30-touch-visibility.md#saving-and-sharing-an-adapted-gamepad).

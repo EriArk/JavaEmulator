@@ -77,4 +77,9 @@
         <item>Horizontal</item>
         <item>Vertical</item>
     </string-array>
+    <string name="gp32_create_card">Criar cartão SmartMedia</string>
+    <string name="gp32_create_card_prompt">Criar um cartão vazio de 4 MB para “%1$s”? Na próxima vez que abrir o jogo, você poderá salvar partidas nele.</string>
+    <string name="gp32_card_progress">Criando cartão de memória…</string>
+    <string name="gp32_card_ready">O cartão está pronto. Abra o jogo para usá-lo.</string>
+    <string name="gp32_card_failed">Não foi possível criar o cartão. Feche o jogo e verifique o armazenamento. As partidas salvas foram mantidas.</string>
 </resources>

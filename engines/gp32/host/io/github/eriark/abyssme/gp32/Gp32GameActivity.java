@@ -15,6 +15,7 @@ public final class Gp32GameActivity extends HandheldActivity {
     private static final String SLOT = BuildConfig.GP32_PORTABLE ? "slot.gp32portable" : "slot.gp32st";
     private File saves;
     private boolean saving;
+    private Gp32SaveLock saveLock;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -23,9 +24,24 @@ public final class Gp32GameActivity extends HandheldActivity {
             String id = getIntent().getStringExtra("installed");
             File game = new Gp32Library().installed(this,id);
             saves = new File(StoragePaths.library(this),"gp32/data/" + id);
-            Files.createDirectories(saves.toPath());
+            // Direct boot and raw images both have mutable media and a paired checkpoint.
+            String name = game.getName();
+            boolean lockSaves = BuildConfig.GP32_PORTABLE &&
+                    (name.endsWith(".gxb") || name.endsWith(".fxe") || name.endsWith(".smc"));
+            if (!lockSaves) Files.createDirectories(saves.toPath());
             prepareSession(new File(Config.getConfigsDir(),"gp32-" + id));
-            if (!Gp32Core.start(game.getPath(),saves.getPath())) {
+            // prepareSession closes the previous activity and waits for its native stop.
+            boolean started = false;
+            try {
+                if (lockSaves) {
+                    saveLock = Gp32SaveLock.acquire(this);
+                    Files.createDirectories(saves.toPath());
+                }
+                started = Gp32Core.start(game.getPath(),saves.getPath());
+            } finally {
+                if (!started) releaseSaveLock();
+            }
+            if (!started) {
                 if (BuildConfig.GP32_PORTABLE) {
                     if (game.getName().endsWith(".smc"))
                         throw new IOException("Check the imported GP32 BIOS (.bin) and the raw SmartMedia image. Saved cards must have matching geometry.");
@@ -34,6 +50,7 @@ public final class Gp32GameActivity extends HandheldActivity {
                 throw new IOException("Could not start GP32 content. Encrypted cards require a compatible GP32 BIOS (.bin).");
             }
             sessionStarted(getIntent().getStringExtra("title"));
+            if (lockSaves && saveLock == null) return; // Session rejected and already stopped.
             if (BuildConfig.GP32_PORTABLE && !new File(saves, SLOT).isFile()
                     && new File(saves, "slot.gp32st").isFile())
                 android.widget.Toast.makeText(this, "Your previous save state is preserved. Load it with the original GP32 core.",
@@ -71,7 +88,16 @@ public final class Gp32GameActivity extends HandheldActivity {
     }
     @Override protected void setSpeed(int percent) { Gp32Core.speed(percent); }
     @Override protected void pauseCore(boolean paused) { Gp32Core.pause(paused); }
-    @Override protected void stopCore() { Gp32Core.stop(); }
+    @Override protected void stopCore() {
+        try { Gp32Core.stop(); }
+        finally { releaseSaveLock(); }
+    }
+    private void releaseSaveLock() {
+        if (saveLock == null) return;
+        try { saveLock.close(); }
+        catch (IOException e) { android.util.Log.w("Gp32GameActivity", "Could not close GP32 save lock", e); }
+        finally { saveLock = null; }
+    }
     @Override protected boolean frame(int[] pixels) { return Gp32Core.frame(pixels); }
     @Override protected int width() { return 320; }
     @Override protected int height() { return 240; }

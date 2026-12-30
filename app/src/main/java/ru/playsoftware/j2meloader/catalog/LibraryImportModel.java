@@ -236,7 +236,7 @@ public class LibraryImportModel extends AndroidViewModel {
 		busy = true; cancelled.set(false); preview = null;
 		state.setValue(new State(true, getApplication().getString(R.string.transfer_saving), 0, 0, null, null));
 		executor.execute(() -> {
-			try {
+			try (java.io.Closeable saves = ExternalLibrary.reserveGp32Saves(getApplication())) {
 				cleanBackup();
 				android.app.ActivityManager manager = getApplication().getSystemService(android.app.ActivityManager.class);
 				List<android.app.ActivityManager.RunningAppProcessInfo> processes = manager.getRunningAppProcesses();

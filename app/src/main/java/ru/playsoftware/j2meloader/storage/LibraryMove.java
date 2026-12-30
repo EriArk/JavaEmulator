@@ -51,13 +51,30 @@ public final class LibraryMove {
         for(int i=0;i<rows.length();i++)total=Math.addExact(total,VerifiedTree.allocatedSize(new File(rows.getJSONObject(i).getString("from")),block));
         return total;
     }
-    private interface Job { void run() throws Exception; }
+    public interface Job { void run() throws Exception; }
+
+    /** Pin the selected library until a short, confirmed write has finished. */
+    public void withCurrentLibrary(File expected, Job job) throws Exception {
+        exclusive(() -> {
+            if (StoragePaths.moving(context) || !StoragePaths.available(context)
+                    || !expected.equals(StoragePaths.library(context)))
+                throw new IOException(context.getString(R.string.storage_offline));
+            job.run();
+        });
+    }
+
+    // Closing a second descriptor in this process can release the first file lock.
+    private static final java.util.concurrent.atomic.AtomicBoolean active = new java.util.concurrent.atomic.AtomicBoolean();
+
     private void exclusive(Job job) throws Exception {
+        if (!active.compareAndSet(false, true)) throw new IOException(context.getString(R.string.storage_busy));
         try (RandomAccessFile file=new RandomAccessFile(new File(context.getFilesDir(),"library-move.lock"),"rw")) {
             java.nio.channels.FileLock lock;
             try {lock=file.getChannel().tryLock();}catch(java.nio.channels.OverlappingFileLockException e){throw new IOException(context.getString(R.string.storage_busy));}
             if(lock==null)throw new IOException(context.getString(R.string.storage_busy));
             try{job.run();}finally{if(lock.isValid())lock.release();}
+        } finally {
+            active.set(false);
         }
     }
     public interface StopWriters { void stop() throws Exception; }

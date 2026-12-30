@@ -13,8 +13,84 @@ import ru.playsoftware.j2meloader.handheld.*;
 import ru.playsoftware.j2meloader.config.ProfileModel;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 
+import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
+
 public final class Gp32Library extends ManagedGameLibrary {
     public Gp32Library() { super("gp32", Gp32GameActivity.class); }
+
+    @Override public java.io.Closeable reserveSaveData(Context context) throws IOException {
+        return BuildConfig.GP32_PORTABLE ? Gp32SaveLock.acquire(context) : null;
+    }
+
+    @Override public boolean canCreateSaveCard(Context context, String itemPath) throws IOException {
+        try {
+            return saveCardDirectory(context, itemPath) != null && Gp32SaveLock.available(context);
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    @Override public void createSaveCard(Context context, String itemPath) throws IOException {
+        if (!homebrewItem(itemPath)) throw new IOException("Invalid GP32 homebrew item");
+        try (Gp32SaveLock guard = Gp32SaveLock.acquire(context)) {
+            Path saves = saveCardDirectory(context, itemPath);
+            if (saves == null) throw new IOException("GP32 save card setup is unavailable");
+            // Only these two components may be missing before the first launch.
+            for (Path dir : new Path[]{saves.getParent(), saves}) {
+                if (Files.notExists(dir, NOFOLLOW_LINKS)) Files.createDirectory(dir);
+                if (!realDirectory(dir)) throw new IOException("Invalid GP32 save directory");
+            }
+            Gp32SaveCard.create(saves);
+        }
+    }
+
+    private static boolean homebrewItem(String path) {
+        return BuildConfig.GP32_PORTABLE && path != null && path.matches("gp32/[0-9a-f]{64}");
+    }
+
+    private static boolean realDirectory(Path path) throws IOException {
+        return Files.isDirectory(path, NOFOLLOW_LINKS) && path.equals(path.toRealPath());
+    }
+
+    private static boolean singleFile(Path path) throws IOException {
+        return Files.isRegularFile(path, NOFOLLOW_LINKS) && path.equals(path.toRealPath())
+                && Integer.valueOf(1).equals(Files.getAttribute(path, "unix:nlink", NOFOLLOW_LINKS));
+    }
+
+    /** Read the installed package without AtomicFile recovery or any save directory writes. */
+    private Path saveCardDirectory(Context context, String itemPath) throws IOException {
+        if (!homebrewItem(itemPath) || !StoragePaths.available(context) || StoragePaths.moving(context)) return null;
+        String id = itemPath.substring("gp32/".length());
+        Path packages = root(context).toPath();
+        Path dir = packages.resolve(id);
+        Path metadata = dir.resolve("card.properties");
+        if (!realDirectory(dir) || !singleFile(metadata)
+                || !Files.notExists(dir.resolve("card.properties.bak"), NOFOLLOW_LINKS)
+                || !Files.notExists(dir.resolve("card.properties.new"), NOFOLLOW_LINKS)) return null;
+        Properties info = new Properties();
+        try (InputStream in = Files.newInputStream(metadata, NOFOLLOW_LINKS)) {
+            info.load(in);
+        } catch (IllegalArgumentException malformed) {
+            return null;
+        }
+        if (!variant(info).matches("gxb|fxe")) return null;
+        Path game = dir.resolve(filename(info));
+        if (!singleFile(game)) return null;
+        byte[] header = new byte[32];
+        try (DataInputStream in = new DataInputStream(Files.newInputStream(game, NOFOLLOW_LINKS))) {
+            in.readFully(header);
+            checkRaw(ByteBuffer.wrap(header).order(ByteOrder.LITTLE_ENDIAN), Files.size(game));
+        }
+        // archiveSha256 may describe the source ZIP. The directory ID identifies the extracted bytes.
+        if (!id.equals(SourceIdentity.sha256(game.toFile())) || !StoragePaths.available(context)
+                || StoragePaths.moving(context) || !packages.equals(root(context).toPath())) return null;
+        Path data = packages.getParent().resolve("data");
+        Path saves = data.resolve(id);
+        if (Files.notExists(data, NOFOLLOW_LINKS)) return Files.isWritable(data.getParent()) ? saves : null;
+        if (!realDirectory(data)) return null;
+        if (Files.notExists(saves, NOFOLLOW_LINKS)) return Files.isWritable(data) ? saves : null;
+        return Gp32SaveCard.canCreate(saves) ? saves : null;
+    }
 
     @Override protected void imported(Context context, String id, Properties info) throws IOException {
         if (!"bin".equals(variant(info))) return;

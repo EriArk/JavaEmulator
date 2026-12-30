@@ -340,16 +340,19 @@ public final class LibraryImporter {
 		if (entry.problem != null) throw entry.problemFailure==null?new IOException(entry.problem):entry.problemFailure;
 		if (entry.handheld != null) {
             HandheldBackup card = entry.handheld;
-            synchronized (LibraryImporter.class) {
-                HandheldBackup.migratePieceBase(context,destination);
-                File config = new File(destination,card.config()), source = new File(card.root,card.config());
-                importProfiles(entry);
-                if (source.isDirectory() && !new File(config,"config.json").exists()) {
-                    mkdir(config);
-                    importConfig(DocumentFile.fromFile(source),config,true);
+            try (java.io.Closeable saves = "gp32".equals(card.engine)
+                    ? ExternalLibrary.reserveGp32Saves(context) : null) {
+                synchronized (LibraryImporter.class) {
+                    HandheldBackup.migratePieceBase(context,destination);
+                    File config = new File(destination,card.config()), source = new File(card.root,card.config());
+                    importProfiles(entry);
+                    if (source.isDirectory() && !new File(config,"config.json").exists()) {
+                        mkdir(config);
+                        importConfig(DocumentFile.fromFile(source),config,true);
+                    }
+                    card.restore(destination,cancelled);
+                    if (entry.backupInfo != null) ru.playsoftware.j2meloader.applist.GameGenres.get(context).restore(entry.backupInfo,null,card.engine + "/" + card.id);
                 }
-                card.restore(destination,cancelled);
-                if (entry.backupInfo != null) ru.playsoftware.j2meloader.applist.GameGenres.get(context).restore(entry.backupInfo,null,card.engine + "/" + card.id);
             }
             return "Restored missing files; existing games and saves were kept";
         }

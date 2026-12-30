@@ -77,4 +77,9 @@
         <item>横版</item>
         <item>竖版</item>
     </string-array>
+    <string name="gp32_create_card">创建 SmartMedia 卡</string>
+    <string name="gp32_create_card_prompt">为《%1$s》创建一张 4 MB 的空白存储卡吗？下次启动游戏时即可用它存档。</string>
+    <string name="gp32_card_progress">正在创建存储卡…</string>
+    <string name="gp32_card_ready">存储卡已就绪。启动游戏后即可使用。</string>
+    <string name="gp32_card_failed">无法创建存储卡。请关闭游戏并检查存储空间。现有存档已保留。</string>
 </resources>
