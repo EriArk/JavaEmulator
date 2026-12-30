@@ -37,7 +37,15 @@
          cpu.r[15] = 0xFFFFFFFF;
          return;
      }
-@@ -1732,8 +1724,8 @@
+@@ -1680,6 +1672,7 @@
+
+ /* Guest-time of the last bootrom readiness push (see below). */
+ static uint64_t bootrom_last_push_us = 0;
++static uint32_t wfe_wake_acc_us; /* Sleep time since the last forced WFE wakeup. */
+
+ void dual_core_init(void) {
+     /* Reset core states; firmware (re-)launches Core 1 through the FIFO
+@@ -1732,8 +1725,10 @@
      memset(spinlocks, 0, sizeof(spinlocks));
      memset(shared_ram, 0, sizeof(shared_ram));
 
@@ -46,8 +54,20 @@
 +    /* Boot from the SDK vector table. Core 1 waits in the launch protocol. */
 +    core1_bootrom.waiting_for_launch = 1;
      core1_bootrom.launch_count = 0;
++    bootrom_last_push_us = timer_state.time_us;
++    wfe_wake_acc_us = 0;
 
      /* Initialize dispatch table if needed */
+@@ -1954,9 +1949,6 @@
+
+ void dual_core_step(void) {
+     static int current = 0;
+-    /* Fast-forwarded microseconds since the last forced WFE re-evaluation
+-     * wakeup (see below). */
+-    static uint32_t wfe_wake_acc_us = 0;
+
+     for (int i = 0; i < num_active_cores; i++) {
+         int c = current % num_active_cores;
 @@ -1972,8 +1964,8 @@
              if (c == CORE0 &&
                  (num_active_cores == 1 || cores[CORE1].is_wfi || cores[CORE1].is_halted)) {

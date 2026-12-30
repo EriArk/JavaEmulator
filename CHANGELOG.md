@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Reset PicoSystem wake timing on restart
+
+PicoSystem now starts the boot notification and sleep intervals afresh on reopen. [Host regression and patch evidence for #112 and #161](docs/checks/2026-12-30-picosystem-followup.md).
+
 ## 2026-12-30 — Verify the public RAR importer before native compilation
 
 Reject a missing or substituted public BlackBerry RAR library while preparing a joint preview. [Real library comparison and staging tests](docs/checks/2026-12-30-joint-stage.md#blackberry-rar-importer).

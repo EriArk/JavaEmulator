@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Reset PicoSystem wake timing on restart (2026-12-30)
+
+The [portable PicoSystem restart check](checks/2026-12-30-picosystem-followup.md) reproduced two early first polls across three launches. Resetting both counters made all three sessions read A down at 65,002 µs and then released. Generated UF2 on Linux only, with no Android or game acceptance.
+
 ## Verify the public RAR importer before native compilation (2026-12-30)
 
 [Joint stage checks](checks/2026-12-30-joint-stage.md#blackberry-rar-importer) verified the restored BlackBerry importer and its distinct RC 11 packaged form. Three local tests passed. No Android build or game run.
