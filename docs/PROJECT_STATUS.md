@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GameKing ADPCM host check (#94, #161) (2026-12-30)
+
+An independent decoder now accepts caller-supplied tables in a Linux probe. Synthetic checks covered all 256 byte values, seven rates, 11,200 stereo frames and seven state restores. No BIOS data was imported. Game playback still needs a permitted table source and verification of the mixer. The active player is unchanged. [Evidence](checks/2026-12-30-gameking-service.md).
+
 ## Game folder metadata before first play (#196) (2026-12-30)
 
 Local source. The old Android indexer reproduced six empty icons and duplicate tree identities on Waydroid. The new reader pairs local JAD and JAR files, extracts bounded artwork and identifies cases for review. Startup cleanup retains the preview cache and pending card art. The new reader passed 21 host tests. Android restart, merge and installation remain separate checks. [Evidence](checks/2026-12-30-folder-preview.md).

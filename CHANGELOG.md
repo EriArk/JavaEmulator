@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GameKing ADPCM host check (#94, #161)
+
+Added a local [GM-218 decoding and DAC test](docs/checks/2026-12-30-gameking-service.md) using generated sounds and tables. Guest audio, Android and hardware are unverified.
+
 ## 2026-12-30 — Game folder metadata before first play (#196)
 
 Added scan-time titles and cached thumbnails for supported Java packages. Keep indexed artwork during startup and preserve installed rows when storage cannot be listed. [Baseline reproduction, host checks and limits](docs/checks/2026-12-30-folder-preview.md).
