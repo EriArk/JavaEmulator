@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — RC 12 source candidate, local only
+
+**Local source only.** Prepared [1.0.0 RC 12](docs/releases/v1.0.0-rc.12.md) with the existing Android package ID and version code 355. Preserved the RC 11 public platform selection, verified the incremental source backup and checked the two staging archive hashes. [Release checks and pending steps](docs/checks/2026-12-30-rc12.md) distinguish the component tests from a signed in-place update. No new APK or tag.
+
 ## 2026-12-30 — ExEn restored a Crazy Cobra turn on Android (#60, #161)
 
 Checked Crazy Cobra with the [production installer and game activity in a private host](docs/checks/2026-12-30-exen-android.md). Verified earlier progress stayed intact, A and Up worked, Show FPS appeared, and the manual slot survived exit and a cold launch. Inputs were injected on Android x86-64.

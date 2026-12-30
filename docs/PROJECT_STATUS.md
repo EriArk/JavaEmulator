@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## RC 12 source candidate, local only (2026-12-30)
+
+The [candidate record](checks/2026-12-30-rc12.md) pins `bfd2519e` (355). Static checks matched all 59 RC 11 ARM64 shelf IDs and names. The [draft notes](releases/v1.0.0-rc.12.md) cover touch defaults, game folders and board diagnostics. The builder rejected non-interactive SSH and no password was available through a protected client. No RC 12 APK, signed upgrade or publication. The [RC 11 release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.11) was still available on 30 December.
+
 ## ExEn restored a Crazy Cobra turn on Android (#60, #161) (2026-12-30)
 
 An isolated [x86-64 Android player](checks/2026-12-30-exen-android.md) imported the name and icon before launch, read level 002 from a copied guest record and restored a manual slot across two processes. Both runs and a Linux trace agreed on 12 observed displays. This used the independent internal player. The public engine selection is unchanged.
