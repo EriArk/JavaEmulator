@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Windows Phone XNA on Android ART (2026-12-30)
+
+The [isolated Waydroid probe](checks/2026-12-30-wp7-android.md) drove the portable Player with Tide Lights, verified posted pixels and restored a save in another Android process. The Chimes diagnostic confirmed two audio starts. These original XAPs do not establish retail compatibility, physical controls or audible output.
+
 ## GameKing DAC timing on both models (2026-12-30)
 
 The local GameKing core now keeps the fractional delay between DAC interrupts on GM-218 and GM-220. [All 32,000 generated stereo pairs matched](checks/2026-12-30-gameking-audio.md), including ten resume cases. Four earlier saves retained their bytes. The two GM-218 games still need a system mixer, so real game audio is open.

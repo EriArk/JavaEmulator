@@ -1,0 +1,13 @@
+engines/winphone/portable/Assembly.java
+engines/winphone/portable/Bytes.java
+engines/winphone/portable/FinallyClause.java
+engines/winphone/portable/Interpreter.java
+engines/winphone/portable/LegacyRandom.java
+engines/winphone/portable/Screen.java
+engines/winphone/portable/Settings.java
+engines/winphone/portable/SpriteFont.java
+engines/winphone/portable/Touches.java
+engines/winphone/portable/Xap.java
+engines/winphone/portable/Xna.java
+engines/winphone/bridge/src/portable/java/PlayerSession.java
+engines/winphone/bridge/src/portable/java/Player.java

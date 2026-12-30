@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.eriark.abyssme.wp7probe">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+    <instrumentation android:name="io.github.eriark.abyssme.wp7.runtime.Wp7Probe"
+        android:targetPackage="io.github.eriark.abyssme.wp7probe" />
+    <application android:testOnly="true" android:allowBackup="false"
+        android:usesCleartextTraffic="false" android:label="WP7 XNA probe"
+        android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <activity android:name="io.github.eriark.abyssme.wp7.runtime.Player"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:exported="false" />
+    </application>
+</manifest>

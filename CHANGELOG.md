@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Windows Phone XNA on Android ART
+
+Ran [Tide Lights and Chimes](docs/checks/2026-12-30-wp7-android.md) on the Android XNA player in three separate processes. The saved puzzle reopened, solved and restarted. Mono and right-panned playback were accepted. The private test used Android 13 x86_64.
+
 ## 2026-12-30 — GameKing DAC timing on both models
 
 Corrected fractional DAC reload timing on both GameKing models and retained the v1 save size. [Linux checks](docs/checks/2026-12-30-gameking-audio.md) matched ten generated sequences and four earlier saves. No real firmware or hardware check.
