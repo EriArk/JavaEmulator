@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## OpenQuest inventory on Tapwave Zodiac (#85, #161) (2026-12-30)
+
+The local Linux player restored both collected items from OpenQuest's own save and reached the scanner response. All 2,992 inventory pixels matched after loading. Extended the host probe for translucent menu text. The playthrough used short segments with guest saves between phases. [Evidence](checks/2026-12-30-zodiac-playthrough.md).
+
 ## Native credits for the iPhone source build (#161) (2026-12-30)
 
 Two matching upstream credit files for SDL yuv2rgb and OpenAL Soft are now available in a separate local bundle. Both match the pinned originals byte for byte. Existing package inputs and the in-app dialog are unchanged at this step. [Proof and packaging requirements](checks/2026-12-30-iphone-credits.md).

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — OpenQuest inventory on Tapwave Zodiac (#85, #161)
+
+**Local check.** Recovered two new OpenQuest items on Zodiac, verified the previous saves and used the card on the scanner. No Android or device result. [Host sequence](docs/checks/2026-12-30-zodiac-playthrough.md).
+
 ## 2026-12-30 — Native credits for the iPhone source build (#161)
 
 **Local tooling.** Prepare the two missing third-party credit files from the reviewed iPhone checkout. Five focused tests passed. The tool writes a separate bundle and leaves existing stages intact. [Checks](docs/checks/2026-12-30-iphone-credits.md).

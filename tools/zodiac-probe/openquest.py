@@ -99,10 +99,31 @@ REGIONS = {
     'open': (206, 206, 66, 11, 0x9281acc3),
     'cabinet': (206, 206, 66, 11, 0x1d0da180),
     'drawer': (212, 145, 15, 5, 0x37f1e123),
-    'menu': (215, 92, 53, 14, 0x3d1547f3),
-    'slots': (205, 69, 65, 13, 0x2bb8397d),
-    'selected': (323, 231, 43, 12, 0xb5067e6b),
+    'pickup': (206, 206, 66, 11, 0x2a95bfb4),
+    'pick-cabinet': (206, 206, 66, 11, 0x3d933c78),
+    # Both inventory rows, including the scanner the player starts with.
+    'scanner-only': (296, 222, 88, 34, 0xf0e12564),
+    'sidearm': (296, 222, 88, 34, 0x0ad02a67),
+    'with-card': (296, 222, 88, 34, 0xc2725a09),
+    'use-card': (166, 206, 148, 11, 0x683c8bdd),
+    'scanner-reply': (100, 77, 280, 29, 0x694a264b),
 }
+
+# The classic dialogs are translucent. Check the complete green lettering
+# of Resume, Save game and the enabled Save button over any scene.
+LABELS = {
+    'menu': (215, 92, 53, 14, 0xffb2d2cc),
+    'slots': (205, 69, 65, 13, 0xb37535dd),
+    'selected': (323, 231, 43, 12, 0x3ed0cc64),
+}
+
+
+def matches(frame, name):
+    x, y, w, h, checksum = (LABELS if name in LABELS else REGIONS)[name]
+    data = pixels(frame, x, y, w, h)
+    if name in LABELS:
+        data = bytes(data[i:i+4] == b'\x20\xa1\x20\xff' for i in range(0, len(data), 4))
+    return zlib.crc32(data) == checksum
 
 
 class Game:
@@ -148,17 +169,16 @@ class Game:
         self.child.stdin.write(struct.pack('<IIi', ord(key), a & 0xffffffff, b))
 
     def expect(self, name):
-        x, y, w, h, checksum = REGIONS[name]
         while True:
-            if self.frame is not None and zlib.crc32(pixels(self.frame, x, y, w, h)) == checksum:
+            if self.frame is not None and matches(self.frame, name):
                 capture(self.evidence / (name + '.png'), self.frame)
                 print('PASS', name, 'frame', self.frames, flush=True)
                 return
             self.wait(b'F')
 
-    def tap(self, x, y):
+    def tap(self, x, y, hold=10):
         self.send('T', x, y)
-        self.blocks(10)
+        self.blocks(hold)
         self.send('T', -1, 0)
 
     def press(self, mask):
@@ -184,11 +204,30 @@ class Game:
             assert p.returncode == 0 and self.audio and self.frames
 
 
-def verify_slot(slot):
+def verify_slot(slot, number=1):
     raw = gzip.decompress(slot.read_bytes())
     assert len(raw) > 50000 and raw[:4] == b'SCVM' and raw[8:12] == struct.pack('<I', 73)
-    assert raw[12:19] == b'Save 1\0'
-    print('PASS slot 1, SCVM v73, bytes on card', slot.stat().st_size, 'expanded', len(raw))
+    assert raw.startswith(f'Save {number}\0'.encode(), 12)
+    print('PASS slot', number, 'SCVM v73, bytes on card', slot.stat().st_size, 'expanded', len(raw))
+
+
+def choose_save(game, number):
+    game.press(0x8000)  # Fn opens the guest menu
+    game.expect('menu')
+    hold = 10 if number == 1 else 6
+    game.tap(240, 139, hold)
+    game.expect('slots')
+    game.tap(151, {1: 95, 2: 108, 3: 122}[number], hold)
+    game.expect('selected')
+
+
+def save_progress(game, path, number):
+    choose_save(game, number)
+    game.blocks(2)
+    game.tap(343, 236, 6)
+    while not path.exists():
+        game.packet()
+    verify_slot(path, number)
 
 
 def play(lab, exe, action, wall_seconds):
@@ -202,14 +241,23 @@ def play(lab, exe, action, wall_seconds):
     assert Path(command[4]).resolve().parent == lab / 'cache'
     with ZipFile(lab / 'game.zip') as bundle:
         assert Path(command[4]).read_bytes() == bundle.read('OpenQuest.prc')
-    before = None
-    if action in ('interrupt', 'load', 'cabinet'):
-        verify_slot(slot)
-        before = slot.read_bytes()
-    elif action == 'save':
-        assert not slot.exists(), 'Use a fresh probe directory for the first save'
-    extra = {'title': '', 'intro': '', 'save': 'boot_param=1\n', 'interrupt': 'boot_param=1\n',
-             'load': 'save_slot=1\n', 'cabinet': 'save_slot=1\n'}[action]
+    start = {'load': 1, 'cabinet': 1, 'save-drawer': 1, 'collect': 2, 'scanner': 3}.get(action, 0)
+    target = {'save': 1, 'save-drawer': 2, 'collect': 3}.get(action)
+    slots = {i: slot.with_suffix(f'.s{i:02d}') for i in (1, 2, 3)}
+    before = {}
+    required = 1 if action == 'interrupt' else start
+    for number in range(1, required + 1):
+        path = slots[number]
+        verify_slot(path, number)
+        before[path] = path.read_bytes()
+    if target:
+        # The portable card resolves names case-insensitively, even on Linux.
+        wanted = slots[target].name.casefold()
+        assert all(p.name.casefold() != wanted for p in slot.parent.iterdir()), (
+            f'Use a fresh probe directory for slot {target}')
+    extra = f'save_slot={start}\n' if start else ''
+    if action in ('save', 'interrupt'):
+        extra = 'boot_param=1\n'
     # Only the isolated test card is configured. The install ZIP starts at
     # the title screen. Parameter 1 is OpenQuest's own OfficeRoom entry.
     config.write_text(CONFIG + extra)
@@ -235,29 +283,54 @@ def play(lab, exe, action, wall_seconds):
                 game.expect('office')
         else:
             game.expect('office')
-        if action == 'cabinet':
+        if action in ('cabinet', 'save-drawer'):
             # Continue from the guest save. Check the command, the actual
             # drawer below the pointer and the sound of opening it.
-            game.blocks(24)
-            game.tap(268, 225)
+            hold = 6 if action == 'save-drawer' else 10
+            game.blocks(11 if action == 'save-drawer' else 24)
+            game.tap(268, 225, hold)
             game.expect('open')
             nonzero_before = game.audible
-            game.tap(220, 138)
+            game.tap(220, 138, hold)
             game.expect('cabinet')
             game.expect('drawer')
-            for _ in range(60):
-                if game.audible > nonzero_before:
-                    break
-                game.wait(b'A')
-            assert game.audible > nonzero_before, 'No nonzero PCM from the cabinet'
+            if action == 'save-drawer':
+                game.blocks(6)
+                save_progress(game, slots[target], target)
+            else:
+                for _ in range(60):
+                    if game.audible > nonzero_before:
+                        break
+                    game.wait(b'A')
+            assert game.audible > nonzero_before, 'No nonzero PCM after opening the cabinet'
+        elif action == 'collect':
+            # Slot 2 must supply an already open drawer. Each object appears
+            # separately during the cabinetDrawer script in officeroom.scc.
+            game.expect('drawer')
+            game.blocks(8)
+            game.expect('scanner-only')
+            game.tap(182, 225, 6)
+            game.expect('pickup')
+            game.tap(220, 138, 6)
+            game.expect('pick-cabinet')
+            game.expect('sidearm')
+            game.expect('with-card')
+            game.blocks(12)
+            save_progress(game, slots[target], target)
+        elif action == 'scanner':
+            # Use both objects after a cold load. The card's Use handler
+            # in inventoryitems.scc rejects this specific scanner model.
+            game.expect('with-card')
+            game.blocks(10)
+            game.tap(315, 247, 6)
+            game.blocks(6)
+            game.expect('use-card')
+            game.tap(315, 230, 6)
+            game.blocks(18)
+            game.expect('scanner-reply')
         elif action in ('save', 'interrupt'):
             game.blocks(20)
-            game.press(0x8000)  # Fn opens the guest menu
-            game.expect('menu')
-            game.tap(240, 139)
-            game.expect('slots')
-            game.tap(151, 95)
-            game.expect('selected')
+            choose_save(game, 1)
             # Watch for the temporary slot even while the pen is down.
             game.send('T', 343, 236)
             release = game.audio + 10
@@ -275,7 +348,7 @@ def play(lab, exe, action, wall_seconds):
                     game.packet()
                 verify_slot(slot)
             else:
-                assert slot.read_bytes() == before
+                assert slot.read_bytes() == before[slot]
         if action != 'interrupt':
             game.send('P', 1)
             assert not game.wait(b'P')
@@ -283,8 +356,8 @@ def play(lab, exe, action, wall_seconds):
             assert not game.wait(b's')
     finally:
         game.close()
-    if before is not None:
-        assert slot.read_bytes() == before
+    for path, data in before.items():
+        assert path.read_bytes() == data, f'Changed earlier slot {path.name}'
     assert not list((root / 'ram').glob('.scummvm-*.tmp'))
     print('PASS OpenQuest', action)
 
@@ -293,7 +366,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', type=Path)
     parser.add_argument('lab', type=Path, help='New ignored directory, reused for each subsequent case')
-    parser.add_argument('action', choices=['prepare', 'title', 'intro', 'save', 'interrupt', 'load', 'cabinet'])
+    parser.add_argument('action', choices=['prepare', 'title', 'intro', 'save', 'interrupt', 'load',
+                                           'cabinet', 'save-drawer', 'collect', 'scanner'])
     parser.add_argument('--scummvm', type=Path)
     parser.add_argument('--demo', type=Path)
     parser.add_argument('--wall-seconds', type=int, default=15,
