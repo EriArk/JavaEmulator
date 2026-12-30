@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Joint Android test compilation (2026-12-30)
+
+The Linux host compiled 12 changed app test classes and six preview engine test classes. D8 preserved all 145 JUnit method names and runtime annotations. The classpath includes projected dependencies. Full Gradle compilation, installation and test execution remain open. [Scope and hashes](checks/2026-12-30-joint-test-classes.md)
+
 ## Pocket PC and Gizmondo preloads (2026-12-30)
 
 Both replacement WinCE CPUs handle ARM data preloads without reading outside a buffer or treating a data byte as the next instruction address. Four hint encodings now pass on Linux. Normal loads still check memory access. [Guest and limits](checks/2026-12-30-wince-execution.md)
