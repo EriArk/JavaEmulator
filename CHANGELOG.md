@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Loading a Donut Clicker save on the original Thumby
+
+Added a local Thumby regression check that reads the counter after a cold restart using generated flash sectors. [Evidence and limitations](docs/checks/2026-12-30-thumby-donut.md).
+
 ## 2026-12-30 — GP32 save card setup and paired restore
 
 Added explicit SmartMedia creation for compatible GP32 homebrew. Blocked concurrent writes and prevented a restore from combining unrelated GP32 cards and checkpoints. [Generated inputs, cancellation and restart](docs/checks/2026-12-30-gp32-setup.md) and [restore limits](docs/checks/2026-12-30-gp32-restore.md).
