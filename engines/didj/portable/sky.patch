@@ -543,3 +543,12 @@
 +        if (a2 && !e.g2h(a1, a2)) return e.setReg(0, -EINVAL_);
          std::vector<char> tmp(a2);
          int n = read(f->hostfd, tmp.data(), a2);
+--- a/src/hle_audio.cpp
++++ b/src/hle_audio.cpp
+@@ -161,5 +161,5 @@ void didjMix(int16_t *out, int frames) {
+     std::vector<int32_t> acc(frames * 2, 0);
+     for (auto &v : g_voices) {
+-        if (v.paused || v.finished || !v.snd) continue;
++        if (v.paused || v.finished || v.stopped || !v.snd) continue;
+         const Sound &s = *v.snd;
+         size_t nframes = s.pcm.size() / s.channels;

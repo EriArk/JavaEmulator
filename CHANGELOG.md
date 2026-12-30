@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Silence stopped Didj tracks immediately
+
+Didj now stops mixing an old track as soon as the guest stops it. A replacement can play before cleanup without hearing both. [WAV and pause checks for #148 and #161](docs/checks/2026-12-30-didj-playback.md).
+
 ## 2026-12-30 — Check the iPhone SDL host and the scope of a rebuild
 
 Added Java and native checks for the iPhone SDL rebuild. The current library still fails the 16 KiB check. [Host tests, replacement limits and build steps](docs/checks/2026-12-30-sdl-stage.md).
