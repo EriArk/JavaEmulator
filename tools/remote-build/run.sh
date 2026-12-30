@@ -31,7 +31,18 @@ case "$target" in
     pins=("$4") ;;
   *) exit 2 ;;
 esac
+cpu_limits=(--cpus=2)
 root=${ABYSSME_BUILD_ROOT:-"$HOME/abyssme-build"}
+if [[ "$target" == joint && -n ${ABYSSME_JOINT_BASE:-} ]]; then
+  # Private previews share the host with live services. Keep new files
+  # private even if the login shell has a permissive default umask.
+  umask 077
+  cpu_limits=(--cpus=1 --cpu-shares=128)
+  for path in "$root" "$root"/{build.lock,cache,cache/home,cache/gradle,tmp,sources,out} \
+              "$root/sources"/{symbian-rc11.zip,symbian-rc11.zip.part,joint,joint/"$revision"}; do
+    [[ ! -L "$path" ]] || { echo 'Expected dedicated build directories' >&2; exit 2; }
+  done
+fi
 mkdir -p "$root"
 root=$(realpath "$root")
 [[ "$root" != / && "$root" != "$HOME" ]] || exit 2
@@ -156,7 +167,7 @@ if [[ "$target" == pmb ]]; then
   source_mount=(-v "$work/clean/stage:/sources/pmb-stage:ro")
 fi
 wait_for_memory
-docker run --rm --name abyssme-build-run --cpus=2 --memory=4g --memory-swap=4g \
+docker run --rm --name abyssme-build-run "${cpu_limits[@]}" --memory=4g --memory-swap=4g \
   --pids-limit=512 --cap-drop=ALL --security-opt=no-new-privileges --read-only \
   --user "$(id -u):$(id -g)" \
   -v "$repo:/work" "${source_mount[@]}" \

@@ -19,8 +19,9 @@ host account UID with dropped capabilities and a read-only root filesystem.
 
 Only one build may hold the account's lock. Compilation is limited to two CPUs,
 4 GiB RAM with no additional swap, one Gradle worker and one native compile job.
+A private joint preview uses one CPU and lower scheduling weight.
 The launcher waits up to ten minutes for 4.5 GiB available host RAM before
-starting and checks again after setup; live services take priority. The initial
+starting and checks again after setup. Live services take priority. The initial
 SDK image installation is separate from compilation.
 No existing image, volume, service or Windows cache is automatically deleted.
 Output and cache retention is explicit, not an unattended cleanup job.
@@ -325,7 +326,19 @@ python3 tools/remote-build/test-build.py -- \
 
 The client sends three pinned archives and a Git bundle with one HEAD
 relative to the public ancestor. Untracked files and worktree edits stay
-local. The builder must have a trusted host key and working batch SSH.
+local. Use the authorized builder alias for this workstation. The builder
+must have a trusted host key and working batch SSH. The client disables
+agent, X11 and port forwarding. It never supplies a login secret.
+
+On a shared host first check free disk space, memory, builder availability
+and whether the two Android images are already prepared. Image installation
+and Git checkout run outside the compilation container's CPU and RAM limits.
+Use a dedicated build root owned by the build account, separate from all
+service directories. Keep its caches, temporary space, lock, inputs and
+outputs there, without symlinks to other locations. The private runner uses
+`umask 077` and runs the compilation container with `--cpus=1 --cpu-shares=128`.
+This does not change permissions on existing files.
+
 The upload and download respect the build account's `ABYSSME_BUILD_ROOT`.
 Each input becomes visible only after its digest matches. A conflicting
 file under the same revision stops the run. The selected revision's

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Private ARM64 previews on a shared builder (2026-12-30)
+
+The Linux client disables SSH forwarding. The private joint compilation now uses one CPU, lower scheduling weight and private file permissions. [Four local checks](checks/2026-12-30-joint-transfer.md#private-preview-on-a-shared-builder) passed with shell fixtures and no Docker run. Batch SSH from the workstation did not authenticate. No sources were transferred and the joint APK is still pending.
+
 ## Keep the profile name visible above the keyboard (2026-12-30)
 
 The name field is now 48 dp tall with the square keyboard open. Both actions fit, and dismissing the keyboard restores the heading. [Waydroid checks](checks/2026-12-30-touch-android.md#naming-a-profile-with-the-keyboard-visible) cover touch, controller key events and three screen shapes. This corrects the clipping in the earlier import test.

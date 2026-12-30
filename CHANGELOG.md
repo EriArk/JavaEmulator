@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Private ARM64 previews on a shared builder
+
+**Local build tooling** — Reduced CPU use for private joint compilations, applied restrictive file creation permissions and rejected redirected working and output paths. [The transport checks](docs/checks/2026-12-30-joint-transfer.md#private-preview-on-a-shared-builder) used local fixtures. The shared builder and merged APK remain unverified.
+
 ## 2026-12-30 — Keep the profile name visible above the keyboard
 
 **Local source** — Fixed a clipped name field on square screens when saving touch profiles. Verified [square, portrait and landscape prompts](docs/checks/2026-12-30-touch-android.md#naming-a-profile-with-the-keyboard-visible) in isolated Android tests including save and cancel. Physical hardware remains untested.

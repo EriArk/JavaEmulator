@@ -54,6 +54,7 @@ def make_delta(repo, base, revision, dest):
 def remote(host, script, *args, **options):
     require(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]*', host), 'Expected a configured SSH alias')
     return subprocess.run(['ssh', '-T', '-oBatchMode=yes', '-oStrictHostKeyChecking=yes',
+                           '-oForwardAgent=no', '-oForwardX11=no', '-oClearAllForwardings=yes',
                            '-oConnectTimeout=15', '-oServerAliveInterval=30', host,
                            shlex.join(['bash', '-ec', script, 'joint', *args])], **options)
 
@@ -103,9 +104,13 @@ def stage(host, revision, name, file, pin):
 def fetch(host, run, name, dest):
     require(re.fullmatch(r'[A-Za-z0-9_.-]+', name) and name not in ('.', '..'), 'Invalid artifact name')
     require(re.fullmatch(r'\d{8}T\d{6}Z-[a-f0-9]{12}-debug-joint', run), 'Unexpected output directory')
+    script = REMOTE_ROOT + r'''
+dir="$root/out/$1"
+[[ ! -L "$root/out" && ! -L "$dir" && -f "$dir/$2" && ! -L "$dir/$2" ]] || exit 2
+cat "$dir/$2"
+'''
     with dest.open('xb') as data:
-        remote(host, REMOTE_ROOT + 'f="$root/out/$1/$2"; [[ -f "$f" && ! -L "$f" ]]; cat "$f"',
-               run, name, stdin=subprocess.DEVNULL, stdout=data, check=True)
+        remote(host, script, run, name, stdin=subprocess.DEVNULL, stdout=data, check=True)
 
 
 def native_contract():

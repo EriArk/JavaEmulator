@@ -51,6 +51,7 @@ case "$mode" in
   debug) variant=Debug; extra=(); guard=() ;;
   *) echo 'Expected unsigned or debug' >&2; exit 2 ;;
 esac
+if [[ "$target" == joint ]]; then umask 077; fi
 test ! -e keystore.properties || { echo 'Signing configuration must not enter the builder' >&2; exit 2; }
 mkdir -p "$HOME" "$GRADLE_USER_HOME" /out
 # Java resolves UID 1000 through /etc/passwd, independently of the HOME variable.

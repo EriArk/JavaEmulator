@@ -99,6 +99,57 @@ class Transport(unittest.TestCase):
         with self.assertRaises(ValueError):
             client.remote('-BadOption', 'exit 1')
 
+    def test_batch_ssh_uses_only_the_build_channel(self):
+        with patch.object(subprocess, 'run') as invoke:
+            client.remote('fixture', 'true')
+        command = invoke.call_args.args[0]
+        self.assertEqual(command[:2], ['ssh', '-T'])
+        for option in ['BatchMode=yes', 'StrictHostKeyChecking=yes', 'ForwardAgent=no',
+                       'ForwardX11=no', 'ClearAllForwardings=yes']:
+            self.assertIn('-o' + option, command[:-2])
+        self.assertEqual(command[-2], 'fixture')
+
+    def test_service_host_private_paths_and_cpu_budget(self):
+        driver = Path(__file__).with_name('run.sh').read_text()
+        # Exercise the real shell up to the lock, then print the container
+        # arguments without invoking Docker, Gradle, SSH or a network.
+        start = driver.split('exec 9>', 1)[0]
+        run = driver[driver.index('docker run --rm'):].split(' 2>&1 | tee', 1)[0]
+        script = 'umask 022\n' + start + '''
+umask
+repo="$root/repo" out="$root/out/probe" image=fixture
+source_mount=()
+docker() { printf '%s\\n' "$@"; }
+''' + run
+        env = dict(os.environ, ABYSSME_JOINT_BASE='f' * 40)
+        args = ['bash', '-c', script, 'fixture', 'a' * 40, 'debug', 'joint',
+                'b' * 64, 'c' * 64, 'd' * 64]
+        result = subprocess.run(args, env=env, text=True, capture_output=True, check=True)
+        command = result.stdout.splitlines()
+        self.assertEqual(command[0], '0077')
+        self.assertEqual(self.storage.stat().st_mode & 0o077, 0)
+        self.assertEqual([s for s in command if s.startswith('--cpus=')], ['--cpus=1'])
+        for option in ['--cpu-shares=128', '--memory=4g', '--memory-swap=4g', '--read-only',
+                       '--cap-drop=ALL', '--security-opt=no-new-privileges']:
+            self.assertIn(option, command)
+        ordinary = subprocess.run(args, env=dict(env, ABYSSME_JOINT_BASE=''), text=True,
+                                  capture_output=True, check=True).stdout.splitlines()
+        self.assertIn('--cpus=2', ordinary)
+        other = self.work / 'unrelated'
+        other.mkdir()
+        for path in ['cache', 'tmp', 'sources', 'out', 'build.lock', 'cache/home', 'cache/gradle',
+                     'sources/symbian-rc11.zip', 'sources/symbian-rc11.zip.part', 'sources/joint',
+                     'sources/joint/' + 'a' * 40]:
+            link = self.storage / path
+            link.parent.mkdir(parents=True, exist_ok=True)
+            link.symlink_to(other)
+            with self.subTest(path=path):
+                failed = subprocess.run(args, env=env, text=True, capture_output=True)
+                self.assertEqual(failed.returncode, 2)
+                self.assertIn('dedicated build directories', failed.stderr)
+            link.unlink()
+        self.assertEqual(list(other.iterdir()), [])
+
     def test_configured_build_root_for_both_directions(self):
         root = self.work / 'other builder'
         revision = 'c' * 40
@@ -113,6 +164,17 @@ class Transport(unittest.TestCase):
             client.stage('fixture', revision, 'app.bundle', source, client.digest(source))
             client.fetch('fixture', run, report.name, target)
             self.assertEqual(target.read_bytes(), report.read_bytes())
+            # A receiver must not follow a redirected run or output parent.
+            for index, path in enumerate([report.parent, root / 'out']):
+                relocated = self.work / f'other-output-{index}'
+                path.rename(relocated)
+                path.symlink_to(relocated)
+                retry = self.work / f'download-{index}'
+                with self.assertRaises(subprocess.CalledProcessError):
+                    client.fetch('fixture', run, report.name, retry)
+                self.assertEqual(retry.read_bytes(), b'')
+                path.unlink()
+                relocated.rename(path)
             self.assertEqual((root / 'sources/joint' / revision / 'app.bundle').read_bytes(), source.read_bytes())
             self.assertFalse(self.storage.exists())
             os.environ['ABYSSME_BUILD_ROOT'] = str(self.work)
