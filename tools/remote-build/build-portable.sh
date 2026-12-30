@@ -10,6 +10,8 @@ export ABYSSME_GP2X_SOURCES="$inputs/gp2x"
 export ABYSSME_MRE_SOURCES="$inputs/mre"
 export OSP_HLE_SOURCES="$inputs/bada/hle"
 export BUILD_JOBS=1
+export ABYSSME_NDK_REPORTS="$PWD/build/ndk-links"
+mkdir "$ABYSSME_NDK_REPORTS"
 python3 -B tools/wince-probe/fonts/verify.py "$inputs/gizmondo"
 for core in picosystem gameking gp32 mre gp2x; do
     bash "engines/$core/portable/build.sh" android

@@ -45,8 +45,9 @@ if [[ $1 != host ]]; then
     fi
     "$cc" "${flags[@]}" -std=gnu11 -c "$here/frontend.c" -o "$work/frontend.o"
 fi
-"$cxx" -shared "$work"/*.o "${libs[@]}" -o "$work/$name"
-if [[ $1 == android ]]; then "$bin/llvm-strip" --strip-unneeded "$work/$name"; fi
+linker=("$cxx")
+if [[ $1 == android ]]; then linker=(python3 -B "$root/tools/portable-distribution/ndk.py" "$cxx"); fi
+"${linker[@]}" -shared "$work"/*.o "${libs[@]}" -o "$work/$name"
 mkdir -p "$stage/assets/licenses"
 mv "$work/moto-portable.txt" "$stage/assets/licenses/"
 mv "$work/$name" "$out/$name"

@@ -108,7 +108,10 @@ elif target_name in ('portable', 'pmb'):
         receipt = pathlib.Path('/out/PMB-BUILD.json')
         provenance = dict(pmbSourcesSha256=pins[0], pmbBuildSha256=hashlib.sha256(receipt.read_bytes()).hexdigest())
     else:
-        provenance = dict(portableKitSha256=pins[0])
+        links = pathlib.Path('/out/NDK-LINKS.json')
+        subprocess.run([sys.executable, '-B', 'tools/portable-distribution/ndk.py', 'verify',
+                        source, links, pins[0]], check=True)
+        provenance = dict(portableKitSha256=pins[0], ndkLinksSha256=hashlib.sha256(links.read_bytes()).hexdigest())
 target = pathlib.Path('/out') / source.name
 shutil.copy2(source, target)
 mapping = base / 'outputs/mapping/fdroidRelease/mapping.txt'

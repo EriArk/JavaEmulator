@@ -39,8 +39,8 @@ if [[ $1 == host ]]; then
     mv "$work/$name" "$work/gp32-portable.txt" "$stage/"
 else
     "$cc" "${flags[@]}" -c "$port/frontend.c" -o "$work/frontend.o"
-    "$cc" "${link[@]}" -Wl,-z,max-page-size=16384 "$work"/*.o -laaudio -llog -lz -o "$work/$name"
-    "$bin/llvm-strip" --strip-unneeded "$work/$name"
+    python3 -B "$root/tools/portable-distribution/ndk.py" \
+        "$cc" "${link[@]}" -Wl,-z,max-page-size=16384 "$work"/*.o -laaudio -llog -lz -o "$work/$name"
     mkdir -p "$stage/jniLibs/arm64-v8a" "$stage/assets/licenses"
     mv "$work/gp32-portable.txt" "$stage/assets/licenses/"
     mv "$work/$name" "$stage/jniLibs/arm64-v8a/"

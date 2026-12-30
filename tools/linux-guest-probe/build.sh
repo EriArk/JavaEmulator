@@ -81,9 +81,9 @@ stage="$work/stage"
 mkdir -p "$stage/jniLibs/arm64-v8a"
 mv "$work/prepared/assets" "$stage/"
 runner="$stage/jniLibs/arm64-v8a/lib${platform}_run.so"
-"$cxx" -pie -static-libstdc++ -Wl,--gc-sections,-z,max-page-size=16384 -Wl,--no-undefined \
-    "-Wl,--export-dynamic-symbol=abyssme_${platform}_portable_v1" \
-    "${objects[@]}" "${libs[@]}" -landroid -llog -ldl -lm -o "$runner"
-"$bin/llvm-strip" --strip-unneeded "$runner"
+python3 -B "$root/tools/portable-distribution/ndk.py" \
+    "$cxx" -pie -static-libstdc++ -Wl,--gc-sections,-z,max-page-size=16384 -Wl,--no-undefined \
+        "-Wl,--export-dynamic-symbol=abyssme_${platform}_portable_v1" \
+        "${objects[@]}" "${libs[@]}" -landroid -llog -ldl -lm -o "$runner"
 python3 -B "$probe/check.py" "$platform" "$stage" --readelf "$bin/llvm-readelf"
 mv -T "$stage" "$out"

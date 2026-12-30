@@ -331,8 +331,21 @@ def guest_files(files=None):
     return files
 
 
+def ndk_notices(cores):
+    if 'nokiageos' in cores or not set(cores) - JAVA_ONLY - {PMB}:
+        return {}
+    pins = geos_inputs.manifest()
+    expected = {f'licenses/ndk-r28c-{name}.txt': pins[f'llvm/{name}/LICENSE.TXT']
+                for name in ('compiler-rt', 'libcxx', 'libcxxabi', 'libunwind')}
+    assets = read_tree(ROOT / 'engines/handheld/ndk-r28c/assets')
+    if {k: sha256(v).hexdigest() for k, v in assets.items()} != expected:
+        raise ValueError('Missing, changed or extra NDK r28c notice')
+    return {'assets/' + k: v for k, v in assets.items()}
+
+
 def staged(cores, tool):
-    files = {GPL: gpl_text()}
+    cores = tuple(cores)
+    files = {GPL: gpl_text(), **ndk_notices(cores)}
     for core in cores:
         if core == PMB:
             files.update(pmb_stage.apk_files(BUILD / stage_name(core), tool or 'readelf'))
@@ -565,6 +578,9 @@ def check_apk(path, files, mixed):
                        'assets/nokiageos/', 'assets/pmb887x/'))
     with ZipFile(path) as z:
         entries = set(z.namelist())
+        for entry in entries:
+            if entry.casefold().startswith('assets/licenses/ndk-r28c-') and entry not in files:
+                raise ValueError(f'Unexpected NDK notice {entry}')
         for name, data in files.items():
             if name not in entries or z.read(name) != data:
                 raise ValueError(f'{path}: missing or changed {name}')

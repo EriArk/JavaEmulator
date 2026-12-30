@@ -214,6 +214,32 @@ class PortablePackaging(unittest.TestCase):
                 (cores.ROOT / f'design-concepts/platform-stickers/{c}.webp').read_bytes()
                 for c in cores.SAMD}
 
+    def test_ndk_notices_follow_the_selection(self):
+        notices = cores.ndk_notices(['exen'])
+        self.assertEqual(len(notices), 4)
+        self.assertEqual(cores.ndk_notices(['gp32', 'bada', 'wp7']), notices)
+        for selected in (['wp7'], ['pmb887x'], ['nokiageos'], ['gameking', 'nokiageos']):
+            self.assertEqual(cores.ndk_notices(selected), {})
+        files = cores.staged(cores.SAMD, 'test-readelf')
+        package = {**files, **self.samd_resources()}
+        for key, text in notices.items():
+            self.assertEqual(files[key], text)
+            for replacement in (None, b'edited'):
+                edited = dict(package)
+                if replacement is None:
+                    del edited[key]
+                else:
+                    edited[key] = replacement
+                self.merged(edited)
+                with self.assertRaisesRegex(ValueError, 'missing or changed'):
+                    cores.check_apk(self.app, files, False)
+        self.merged({**package, 'assets/licenses/ndk-r28c-unknown.txt': b'extra'})
+        with self.assertRaisesRegex(ValueError, 'Unexpected NDK'):
+            cores.check_apk(self.app, files, False)
+        with patch.object(cores, 'read_tree', return_value={}):
+            with self.assertRaisesRegex(ValueError, 'NDK r28c notice'):
+                cores.ndk_notices(['mre'])
+
     def test_samd_isolation(self):
         self.assertEqual(cores.sources(cores.SAMD), {})
         with self.assertRaisesRegex(ValueError, 'extra source'):

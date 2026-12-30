@@ -43,9 +43,9 @@ if [[ $1 == host ]]; then
 else
     name=libabysspicosystem_portable.so
     "$cc" "${flags[@]}" -c "$port/../native/frontend.c" -o "$work/frontend.o"
-    "$cxx" -shared -static-libstdc++ "${link[@]}" -Wl,-z,max-page-size=16384,-soname,"$name" \
-        "$work"/*.o -laaudio -llog -lm -o "$work/$name"
-    "$bin/llvm-strip" --strip-unneeded "$work/$name"
+    python3 -B "$root/tools/portable-distribution/ndk.py" \
+        "$cxx" -shared -static-libstdc++ "${link[@]}" -Wl,-z,max-page-size=16384,-soname,"$name" \
+            "$work"/*.o -laaudio -llog -lm -o "$work/$name"
     mkdir -p "$dest/jniLibs/arm64-v8a" "$dest/assets/licenses"
     cp LICENSE "$dest/assets/licenses/picosystem-pico-emulator.txt"
     cp "$port/NOTICE.txt" "$dest/assets/licenses/picosystem.txt"

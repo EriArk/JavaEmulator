@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Record selected NDK archives and keep standalone notices (2026-12-30)
+
+The portable debug builder now records archive hashes and members for 14 direct links and compares stripped outputs with the APK. Standalone NDK selections without GEOS retain the four pinned LLVM notices. [Seven host checks, four package checks and a simulated receipt](checks/2026-12-30-ndk-links.md) passed on Linux. CMake and rustc archive inventory, live r28c builds, PowerShell transfer and device verification remain open.
+
 ## Keep GP32 checkpoints independent of the old SmartMedia file (2026-12-30)
 
 On its first checkpoint with inherited SmartMedia, the portable GP32 core saves a private copy even if the guest has not written to the card. It preserves `card.smc` and skips further clean writes. [Host evidence](checks/2026-12-30-gp32-card.md) covers the original failure, three SmartMedia tests and two byte-identical earlier slot round trips. Existing slots still need matching media and no device or app upgrade was tested.

@@ -74,7 +74,7 @@ try {
     $info = Get-Content (Join-Path $destination 'BUILD-INFO.json') -Raw | ConvertFrom-Json
     $fields = @('revision','mode','target','sha256','apk')
     if ($Target -eq 'platform') { $fields += @('platformInputsSha256','platformSourcesSha256') }
-    if ($Target -eq 'portable') { $fields += 'portableKitSha256' }
+    if ($Target -eq 'portable') { $fields += @('portableKitSha256', 'ndkLinksSha256') }
     if ($Target -eq 'pmb') { $fields += @('pmbSourcesSha256', 'pmbBuildSha256') }
     foreach ($field in $fields) {
         if ($info.$field -isnot [string]) { throw "Expected a string for $field" }
@@ -84,8 +84,14 @@ try {
                                     $info.platformSourcesSha256 -ne $PlatformSourcesSha256)) {
         throw 'Platform archive provenance mismatch'
     }
-    if ($Target -eq 'portable' -and $info.portableKitSha256 -ne $PortableKitSha256) {
-        throw 'Portable kit provenance mismatch'
+    if ($Target -eq 'portable') {
+        $record = Join-Path $destination 'NDK-LINKS.json'
+        $ndk = Get-Content $record -Raw | ConvertFrom-Json
+        if ($info.portableKitSha256 -ne $PortableKitSha256 -or $ndk.portableKitSha256 -ne $PortableKitSha256 -or
+                $ndk.apkSha256 -ne $info.sha256 -or $ndk.ndk -ne '28.2.13676358' -or
+                $info.ndkLinksSha256 -ne (Get-FileHash -Algorithm SHA256 -LiteralPath $record).Hash) {
+            throw 'Portable kit or NDK link provenance mismatch'
+        }
     }
     if ($Target -eq 'pmb') {
         $record = Join-Path $destination 'PMB-BUILD.json'

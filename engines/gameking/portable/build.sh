@@ -79,9 +79,9 @@ if [[ $1 == host ]]; then
 else
     "$cxx" "${cxxflags[@]}" -c "$port/machine.cpp" -o "$work/machine.o"
     "$cc" "${flags[@]}" -c "$port/frontend.c" -o "$work/frontend.o"
-    "$cxx" "${link[@]}" -static-libstdc++ -Wl,-z,max-page-size=16384 "$work"/*.o \
-        -laaudio -llog -lz -lm -o "$work/$name"
-    "$bin/llvm-strip" --strip-unneeded "$work/$name"
+    python3 -B "$root/tools/portable-distribution/ndk.py" \
+        "$cxx" "${link[@]}" -static-libstdc++ -Wl,-z,max-page-size=16384 "$work"/*.o \
+            -laaudio -llog -lz -lm -o "$work/$name"
     mkdir -p "$dest/jniLibs/arm64-v8a" "$dest/assets/licenses"
     mv "$work/gameking-portable.txt" "$dest/assets/licenses/"
     mv "$work/$name" "$dest/jniLibs/arm64-v8a/$name"

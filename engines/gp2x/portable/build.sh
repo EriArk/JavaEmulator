@@ -37,6 +37,7 @@ elif [[ $1 == host-jni ]]; then
         -I"$root/tools/gp2x-probe/include" -std=gnu11 -c "$port/frontend.c" -o "$work/frontend.o"
     ld+=(-pthread)
 fi
-"$cxx" -shared "$work"/*.o "${ld[@]}" -o "$work/$name"
-if [[ $1 == android ]]; then "$bin/llvm-strip" --strip-unneeded "$work/$name"; fi
+linker=("$cxx")
+if [[ $1 == android ]]; then linker=(python3 -B "$root/tools/portable-distribution/ndk.py" "$cxx"); fi
+"${linker[@]}" -shared "$work"/*.o "${ld[@]}" -o "$work/$name"
 mv "$work/$name" "$output/$name"

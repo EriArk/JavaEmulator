@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Record selected NDK archives and keep standalone notices
+
+Added per-library archive and object evidence to the portable debug build. Retained the four LLVM grants in smaller NDK selections. [Host LLD and fixture checks](docs/checks/2026-12-30-ndk-links.md) passed. No APK or release.
+
 ## 2026-12-30 — Keep GP32 checkpoints independent of the old SmartMedia file
 
 Fixed GP32 checkpoints that became unreadable after GP32emu changed the inherited SmartMedia file. [Linux regression checks](docs/checks/2026-12-30-gp32-card.md) used generated media. Older snapshots cannot recreate an already lost card revision.

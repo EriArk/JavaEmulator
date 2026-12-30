@@ -21,6 +21,7 @@
 /engines/*/portable/NOTICE.txt text eol=lf
 /engines/*/portable/res/drawable/sticker_*.xml text eol=lf
 /engines/exen/portable/notice.txt text eol=lf
+/engines/handheld/ndk-r28c/assets/licenses/*.txt -text
 /engines/samd21/*.txt text eol=lf
 /engines/gameking/portable/*.txt text eol=lf
 /engines/gameking/portable/leapster/*.txt text eol=lf

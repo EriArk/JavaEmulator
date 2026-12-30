@@ -17,6 +17,11 @@ for (name in ['nokia', 'moto']) {
     enabled.add(name)
 }
 if (!enabled) return
+// The joint build includes these exact LLVM grants in the Communicator notice.
+// Keep standalone NDK selections covered without duplicating them there.
+if (!enabled.contains('nokiageos') && enabled.any { it != 'wp7' && it != 'pmb887x' }) {
+    android.sourceSets.main.assets.srcDir rootProject.file('engines/handheld/ndk-r28c/assets')
+}
 // Guest launchers execute a PIE from ApplicationInfo.nativeLibraryDir.
 def runners = [zaurus: 'libzaurus_run.so', didj: 'libdidj_run.so', zodiac: 'libzodiac_portable.so',
                nokiageos: 'libnokiageos_run.so']

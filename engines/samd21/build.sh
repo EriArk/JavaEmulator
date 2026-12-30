@@ -38,9 +38,9 @@ for core in "${cores[@]}"; do
     else
         "$cc" -std=gnu11 -O2 -fPIC -fvisibility=hidden "${board[@]}" \
             -c "$port/../gamebuinometa/native/frontend.c" -o "$work/frontend.o"
-        "$cxx" "${link[@]}" -Wl,-z,max-page-size=16384,--exclude-libs,ALL -static-libstdc++ \
-            "$work/frontend.o" -laaudio -llog -o "$work/$name"
-        "$bin/llvm-strip" --strip-unneeded "$work/$name"
+        python3 -B "$root/tools/portable-distribution/ndk.py" \
+            "$cxx" "${link[@]}" -Wl,-z,max-page-size=16384,--exclude-libs,ALL -static-libstdc++ \
+                "$work/frontend.o" -laaudio -llog -o "$work/$name"
         mkdir -p "$stage/jniLibs/arm64-v8a" "$stage/assets/licenses"
         cp "$port/$core.txt" "$stage/assets/licenses/$core-portable.txt"
         mv "$work/$name" "$stage/jniLibs/arm64-v8a/"

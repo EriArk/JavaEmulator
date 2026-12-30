@@ -25,11 +25,12 @@ for unit in runner services storage host graphics windows audio; do
     "$cc" "${flags[@]}" -Wall -Wextra -Werror -c "$port/$unit.c" -o "$work/$unit.o"
 done
 name=libzodiac_portable.so
-"$cc" -pie -Wl,-z,defs,-z,max-page-size=16384 \
+linker=("$cc")
+if [[ $1 == android ]]; then linker=(python3 -B "$root/tools/portable-distribution/ndk.py" "$cc"); fi
+"${linker[@]}" -pie -Wl,-z,defs,-z,max-page-size=16384 \
     -Wl,--export-dynamic-symbol=abyssme_zodiac_portable_v1 "$work"/*.o -lz -o "$work/$name"
 { cat "$port/NOTICE.txt"; echo; cat "$stage/sources/LICENSE"; } > "$work/zodiac-portable.txt"
 if [[ $1 == android ]]; then
-    "$bin/llvm-strip" --strip-unneeded "$work/$name"
     mkdir -p "$stage/assets/licenses"
     mv "$work/zodiac-portable.txt" "$stage/assets/licenses/"
 else

@@ -65,11 +65,12 @@ while IFS= read -r path; do
     if [[ $path == local/* ]]; then path=$here/${path#local/}; fi
     compile_unit "$path"
 done < "src/$target.list"
-"$cxx" -pie -Wl,--no-undefined,--gc-sections,-z,text,-z,relro,-z,now,-z,noexecstack,--build-id=sha1 \
+linker=("$cxx")
+if [[ $target == android ]]; then linker=(python3 -B "$repo/tools/portable-distribution/ndk.py" "$cxx"); fi
+"${linker[@]}" -pie -Wl,--no-undefined,--gc-sections,-z,text,-z,relro,-z,now,-z,noexecstack,--build-id=sha1 \
     -Wl,--export-dynamic-symbol=abyssme_nokiageos_portable_v1 \
     "${objects[@]}" "${libs[@]}" -o "stage/$runner"
 if [[ $target == android ]]; then
-    "$bin/llvm-strip" --strip-unneeded "stage/$runner"
     python3 -B "$repo/tools/nokiageos-probe/check.py" stage --readelf "$bin/llvm-readelf"
 fi
 mv -T stage "$out"
