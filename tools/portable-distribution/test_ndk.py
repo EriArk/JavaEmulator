@@ -12,6 +12,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 import ndk
+import indirect
 
 
 class LinkTest(unittest.TestCase):
@@ -184,6 +185,116 @@ class LinkTest(unittest.TestCase):
         self.libcxx.symlink_to(backup)
         with self.assertRaisesRegex(ValueError, 'Unexpected static archive'):
             self.parse()
+
+    def test_rust_archives_stay_with_their_toolchain_and_profile(self):
+        rustlib = self.base / 'rustlib'
+        deps = self.base / 'target/aarch64-linux-android/release/deps'
+        native = self.base / 'native'
+        for path in (native, rustlib, deps):
+            path.mkdir(parents=True)
+        compiler = rustlib / 'libcompiler_builtins-a90240e87173996f.rlib'
+        cpu = deps / 'libpocket_cpu-b0ab73ac7375245a.rlib'
+        xmp = native / 'libxmp-lite.a'
+        resolve = indirect.archive_resolver(self.base, rustlib, {})
+        pc = 'libabysspocketpc_portable.so'
+        for lib in (compiler, cpu, xmp):
+            lib.write_bytes(lib.name.encode())
+        rows = self.stats + f'2\t0\t{compiler}\n3\t1\t{cpu}\n1\t1\t{xmp}\n'
+        trace = self.trace + f'{cpu}(sky.o)\n{xmp}(lite-mix.o)\n'
+        data = ndk.inventory(self.bin.parent, pc, rows, trace, resolve_archive=resolve)
+        self.assertEqual(data['archives']['cargo/' + cpu.name]['extracted'], ['sky.o'])
+        self.assertEqual(data['archives']['rustlib/' + compiler.name]['extracted'], [])
+        self.assertEqual(data['archives']['wince/native/libxmp-lite.a']['sha256'], ndk.digest(xmp))
+        for product, bad in [('libabyssgizmondo_portable.so', xmp), (pc, deps / 'unlisted.a'),
+                             (pc, self.base / cpu.name), (pc, deps / 'unknown.rlib')]:
+            with self.subTest(product=product, file=bad), self.assertRaises(ValueError):
+                resolve(bad, self.bin.parent, product)
+        with self.assertRaisesRegex(ndk.LinkInventoryError, 'Unexpected static archive'):
+            ndk.inventory(self.bin.parent, 'libabyssgizmondo_portable.so', rows, trace, resolve_archive=resolve)
+        with self.assertRaisesRegex(ndk.LinkInventoryError, 'Archive missing'):
+            ndk.inventory(self.bin.parent, pc, self.stats, trace, resolve_archive=resolve)
+
+    def test_thin_lto_uses_only_unchanged_members_of_the_matching_dependency(self):
+        product = 'libabysspocketpc_portable.so'
+        scratch = self.base / 'compiler-tmp/rustcA5jX7'
+        deps = self.base / 'target/aarch64-linux-android/release/deps'
+        lib = 'libpocket_cpu-0123456789abcdef.rlib'
+        rustlib = self.base / 'rustlib'
+        for folder in (scratch, deps, rustlib):
+            folder.mkdir(parents=True)
+        sky = self.base / 'sky.o'
+        metadata = self.base / 'lib.rmeta'
+        sky.write_bytes(b'original code')
+        metadata.write_bytes(b'rust metadata')
+        reduced = {}
+        resolve = indirect.archive_resolver(self.base, rustlib, reduced)
+        with self.assertRaises(ValueError):
+            resolve(scratch / lib, self.bin.parent, product)
+        subprocess.run(['ar', 'crs', deps / lib, metadata, sky], check=True)
+        subprocess.run(['ar', 'crs', scratch / lib, sky], check=True)
+        rows = self.stats + f'1\t1\t{scratch / lib}\n'
+        trace = self.trace + f'{scratch / lib}(sky.o)\n'
+        data = ndk.inventory(self.bin.parent, product, rows, trace, resolve_archive=resolve)
+        archives = data['archives']
+        indirect.bind_reduced_archives(archives, reduced, 'ar')
+        entry = archives['rustc/' + lib]
+        self.assertEqual(entry['source'], 'cargo/' + lib)
+        self.assertEqual(entry['sourceSha256'], ndk.digest(deps / lib))
+        self.assertNotEqual(entry['sourceSha256'], entry['sha256'])
+        self.assertNotIn(str(scratch), json.dumps(data))
+        data.update(via='rustc', driver=ndk.INDIRECT[product][1], unstrippedSha256='1'*64, sha256='2'*64)
+        self.assertTrue(ndk.valid_product(product, data))
+        with patch.dict(entry, source='rustlib/other.rlib'):
+            self.assertFalse(ndk.valid_product(product, data))
+        sky.write_bytes(b'modified code')
+        subprocess.run(['ar', 'rs', scratch / lib, sky], check=True)
+        with self.assertRaisesRegex(ValueError, 'member differs'):
+            indirect.bind_reduced_archives(archives, reduced, 'ar')
+        (rustlib / lib).write_bytes(b'unrelated')
+        with self.assertRaises(ValueError):
+            resolve(scratch / lib, self.bin.parent, product)
+
+    def test_cmake_requires_the_selected_build_and_both_machine_archives(self):
+        name = 'libabyssbada_osp.so'
+        resolver = indirect.archive_resolver(self.base, None, {})
+        files = [self.base / key for key in ndk.OSP_ARCHIVES]
+        for lib in files:
+            lib.parent.mkdir(parents=True, exist_ok=True)
+            lib.write_bytes(lib.name.encode())
+        rows = self.stats + ''.join(f'1\t1\t{lib}\n' for lib in files)
+        trace = self.trace + ''.join(f'{lib}(selected.o)\n' for lib in files)
+        fields = ndk.inventory(self.bin.parent, name, rows, trace, resolve_archive=resolver)
+        fields.update(via='cmake', driver='clang++', unstrippedSha256='f' * 64, sha256='a' * 64)
+        self.assertTrue(ndk.valid_product(name, fields))
+        self.assertNotIn(str(self.base), json.dumps(fields))
+        with self.assertRaises(ValueError):
+            resolver(self.base / 'libs' / 'libdynarmic.a', self.bin.parent, name)
+        fields['archives']['bada/libosp_machine.a']['extracted'] = []
+        self.assertFalse(ndk.valid_product(name, fields))
+
+    def test_strip_input_and_packaged_output_are_bound_to_the_original_link(self):
+        self.product = 'libabyssgizmondo_portable.so'
+        via, driver = ndk.INDIRECT[self.product]
+        binary = self.base / self.product
+        original = self.base / 'debug.so'
+        original.write_bytes(b'original')
+        binary.write_bytes(b'stripped')
+        data = dict(product=self.product, via=via, driver=driver, unstrippedSha256=ndk.digest(original), **self.parse())
+        data['archives']['wince/native/libwince_sky.a'] = dict(
+            component='sky', members=1, extracted=['sky.o'], sha256='3' * 64)
+        ndk.write_json(self.base / indirect.CAPTURE, data)
+        with patch.dict(os.environ, ABYSSME_NDK_REPORTS=str(self.reports)):
+            original.write_bytes(b'wrong')
+            with self.assertRaisesRegex(ValueError, 'strip input'):
+                indirect.finish(self.base, original, binary)
+            self.assertFalse(list(self.reports.iterdir()))
+            original.write_bytes(b'original')
+            indirect.finish(self.base, original, binary)
+            self.assertEqual(self.check_package(b'stripped')['unstrippedSha256'], ndk.digest(original))
+            with self.assertRaisesRegex(ValueError, 'do not match'):
+                self.check_package(b'original')
+            with self.assertRaises(FileExistsError):
+                indirect.finish(self.base, original, binary)
 
     def test_only_the_built_didj_gl_archive(self):
         with patch.object(ndk, 'ROOT', self.base):

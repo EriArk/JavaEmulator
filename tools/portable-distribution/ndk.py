@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Inventory the direct Android Clang links in the isolated portable debug build."""
+"""Inventory Android Clang links in the isolated portable debug build."""
 from collections import Counter
 from hashlib import sha256
 import json
@@ -22,7 +22,18 @@ RUNTIMES = {
     'libc++abi.a': 'libcxxabi',
     'libunwind.a': 'libunwind',
 }
-OTHER_LINKS = {'bada', 'pocketpc', 'gizmondo'}  # CMake and rustc
+OSP_ARCHIVES = {
+    'libosp_machine.a': 'osp',
+    'dynarmic/src/dynarmic/libdynarmic.a': 'dynarmic',
+    'dynarmic/externals/mcl/src/libmcl.a': 'mcl',
+    'dynarmic/externals/fmt/libfmt.a': 'fmt',
+}
+
+INDIRECT = {
+    'libabyssbada_osp.so': ('cmake', 'clang++'),
+    'libabysspocketpc_portable.so': ('rustc', 'aarch64-linux-android29-clang'),
+    'libabyssgizmondo_portable.so': ('rustc', 'aarch64-linux-android29-clang'),
+}
 
 
 class LinkInventoryError(ValueError):
@@ -32,7 +43,7 @@ class LinkInventoryError(ValueError):
 def _input_label(value):
     # Treat LLD text as untrusted. Never echo a path, command, or arbitrary malformed row.
     name = value.rsplit('/', 1)[-1]
-    if len(name) <= 80 and re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.+-]*\.(?:a|o|bc|lds?|so(?:\.[0-9]+)*)', name):
+    if len(name) <= 80 and re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.+-]*\.(?:a|rlib|o|bc|lds?|so(?:\.[0-9]+)*)', name):
         return name
     return f'<redacted:{len(value)} chars>'
 
@@ -83,7 +94,7 @@ def archive_name(file, toolchain, product):
     raise ValueError(f'Unexpected static archive for {product}: {file}')
 
 
-def inventory(toolchain, product, stats, trace):
+def inventory(toolchain, product, stats, trace, *, resolve_archive=archive_name):
     """Join LLD archive counts to member names. Repeated -l options can report the same file twice."""
     rows = stats.splitlines()
     lines = trace.splitlines()
@@ -94,7 +105,7 @@ def inventory(toolchain, product, stats, trace):
     def archive(name, position, evidence):
         try:
             file = Path(name).resolve(strict=True)
-            key, component = archive_name(file, toolchain, product)
+            key, component = resolve_archive(file, toolchain, product)
             return file, key, component
         except (OSError, RuntimeError, ValueError) as exc:
             reason = 'Unexpected static archive' if isinstance(exc, ValueError) else 'Cannot resolve archive'
@@ -134,7 +145,7 @@ def inventory(toolchain, product, stats, trace):
     objects = []
     for index, line in enumerate(lines, 1):
         position = f'trace[{index}]'
-        member = re.fullmatch(r'(.+\.a)\(([^()/\\\t]+)\)', line)
+        member = re.fullmatch(r'(.+\.(?:a|rlib))\(([^()/\\\t]+)\)', line)
         if member:
             evidence = 'member=' + _input_label(member[2])
             _, key, _ = archive(member[1], position, evidence)
@@ -172,8 +183,7 @@ def write_json(dest, fields):
         stream.write('\n')
 
 
-def _traced_link(driver, args, toolchain, stats):
-    product = Path(args[-1]).name
+def traced_link(driver, args, toolchain, stats, product, *, resolve_archive=archive_name):
     try:
         trace = subprocess.run([driver, '-Xlinker', '--trace', '-Xlinker', '--print-archive-stats=' + str(stats),
                                 *args], stdout=subprocess.PIPE, check=True, text=True).stdout
@@ -188,7 +198,7 @@ def _traced_link(driver, args, toolchain, stats):
         rows = stats.read_text()
     except (OSError, UnicodeDecodeError):
         raise _failure(product, 'Cannot read LLD statistics', trace_lines=len(trace.splitlines())) from None
-    return inventory(toolchain, product, rows, trace)
+    return inventory(toolchain, product, rows, trace, resolve_archive=resolve_archive)
 
 
 def link(driver, args):
@@ -207,7 +217,7 @@ def link(driver, args):
             raise ValueError(f'Refusing a repeated Android link for {binary.name}')
         with TemporaryDirectory() as work:
             try:
-                inputs = _traced_link(driver, args, toolchain, Path(work) / 'stats')
+                inputs = traced_link(driver, args, toolchain, Path(work) / 'stats', binary.name)
             except LinkInventoryError as error:
                 print(error, file=sys.stderr, flush=True)
                 raise
@@ -230,9 +240,58 @@ def llvm_notices(license_root, pins, notice):
     return expected
 
 
+def project_component(via, product, key):
+    if via == 'cmake' and key.startswith('bada/'):
+        return OSP_ARCHIVES.get(key.removeprefix('bada/'))
+    if via == 'rustc':
+        if key == 'wince/native/libwince_sky.a':
+            return 'sky'
+        if key == 'wince/native/libxmp-lite.a' and product == 'libabysspocketpc_portable.so':
+            return 'libxmp-lite'
+        match = re.fullmatch(r'(rustlib|cargo)/lib([a-zA-Z0-9_]+)-[0-9a-f]+\.rlib', key)
+        if match:
+            return ('cargo/' if match[1] == 'cargo' else 'rust/') + match[2]
+    return RUNTIMES.get(Path(key).name)
+
+
+def valid_product(name, fields):
+    if not (fields.get('ndkInputs') and fields.get('objects')
+            and re.fullmatch('[0-9a-f]{64}', fields.get('sha256', ''))):
+        return False
+    if name not in INDIRECT:
+        return fields.get('driver') in DRIVERS and 'via' not in fields
+    via = fields.get('via')
+    if ((via, fields.get('driver')) != INDIRECT[name]
+            or not re.fullmatch('[0-9a-f]{64}', fields.get('unstrippedSha256', ''))):
+        return False
+    archives = fields.get('archives', {})
+    if not isinstance(archives, dict) or not archives:
+        return False
+    for key, entry in archives.items():
+        if (key.startswith('/') or '..' in key.split('/') or not entry.get('component')
+                or not re.fullmatch('[0-9a-f]{64}', entry.get('sha256', ''))
+                or not isinstance(entry.get('members'), int) or entry['members'] < 0
+                or not isinstance(entry.get('extracted'), list)):
+            return False
+        origin = key
+        if key.startswith('rustc/'):
+            lib = key.removeprefix('rustc/')
+            origin = entry.get('source')
+            if (via != 'rustc' or origin not in ('cargo/' + lib, 'rustlib/' + lib)
+                    or not re.fullmatch('[0-9a-f]{64}', entry.get('sourceSha256', ''))):
+                return False
+        if project_component(via, name, origin) != entry['component']:
+            return False
+    if via == 'cmake':
+        return all('bada/' + lib in archives for lib in OSP_ARCHIVES) and all(
+            archives['bada/' + lib]['extracted'] for lib in ('libosp_machine.a', 'dynarmic/src/dynarmic/libdynarmic.a'))
+    # The CPU is either a direct native archive or bundled into pocket-cpu.
+    return any(a['component'] in ('sky', 'cargo/pocket_cpu') and a['extracted'] for a in archives.values())
+
+
 def packaged_links(reports, names, apk):
     if reports.is_symlink() or {p.name for p in reports.iterdir()} != {lib + '.json' for lib in names}:
-        raise ValueError('Unexpected direct link inventory')
+        raise ValueError('Unexpected native link inventory')
     products = {}
     for name in sorted(names):
         record = reports / (name + '.json')
@@ -240,9 +299,9 @@ def packaged_links(reports, names, apk):
             raise ValueError(f'Invalid report for {name}')
         fields = json.loads(record.read_bytes())
         path = 'lib/arm64-v8a/' + name
-        if (fields['driver'] not in DRIVERS or not fields['objects'] or not fields['ndkInputs']
+        if (not valid_product(name, fields)
                 or apk.namelist().count(path) != 1 or sha256(apk.read(path)).hexdigest() != fields['sha256']):
-            raise ValueError(f'APK and direct link do not match for {name}')
+            raise ValueError(f'APK and native link do not match for {name}')
         products[name] = fields
     return products
 
@@ -251,14 +310,14 @@ def verify(source, dest, kit):
     sys.path.insert(0, str(ROOT / 'tools'))
     import portable_cores as cores
     toolchain = check_ndk(Path(os.environ['ANDROID_NDK_HOME']).resolve(strict=True))
-    direct = set(cores.selections()) - cores.JAVA_ONLY - OTHER_LINKS
+    native = set(cores.selections()) - cores.JAVA_ONLY
     with ZipFile(source) as apk:
-        products = packaged_links(ROOT / 'build/ndk-links', {cores.library(c) for c in direct}, apk)
+        products = packaged_links(ROOT / 'build/ndk-links', {cores.library(c) for c in native}, apk)
         notice = 'assets/licenses/nokiageos-portable.txt'
         grants = llvm_notices(ROOT / 'build/portable/nokiageos', cores.geos_inputs.manifest(), apk.read(notice))
-    tools = {tool: digest(toolchain / 'bin' / tool) for tool in ('clang', 'ld.lld', 'llvm-strip')}
+    tools = {tool: digest(toolchain / 'bin' / tool) for tool in ('clang', 'ld.lld', 'llvm-strip', 'llvm-ar')}
     write_json(dest, dict(ndk=NDK, tools=tools, products=products, apkSha256=digest(source),
-                          portableKitSha256=kit, notice=notice, grants=grants, separate=sorted(OTHER_LINKS)))
+                          portableKitSha256=kit, notice=notice, grants=grants, separate=[]))
 
 
 if __name__ == '__main__':

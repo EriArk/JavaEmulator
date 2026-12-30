@@ -7,6 +7,10 @@ that same commit contained **150/150** requested files (1,396,178 bytes of
 file contents). The reader and its [new tests](../../tools/portable-distribution/test_review.py)
 were working copies. No complete sample or source supplement was exported.
 
+To reproduce this sample, use the reader and tests at `96f2831a`.
+The [later link inventory](2026-12-30-ndk-indirect.md) requires an
+additional launcher file which did not exist in the sampled tree.
+
 ## Selection changes
 
 Compared the [586-file sample tree](2026-12-30-distribution-review.md#clean-sample-follow-up)

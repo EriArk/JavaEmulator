@@ -42,7 +42,7 @@ class Review(unittest.TestCase):
         app = 'app/src/main/java/ru/playsoftware/j2meloader/catalog/'
         required = {app + name + '.java' for name in (
             'ExternalLibrary', 'LinuxPhoneDeb', 'MotoEzxPackage', 'MotoMagxPackage', 'SailfishRpm', 'SiemensFlash')}
-        required.update(('tools/portable-distribution/joint_sources.py',
+        required.update(('tools/portable-distribution/indirect.py', 'tools/portable-distribution/joint_sources.py',
                          'tools/portable-distribution/test_joint_sources.py',
                          'tools/restore-symbian-sources.py', 'tools/test_restore_symbian_sources.py',
                          'app/src/fdroidDebug/AndroidManifest.xml', 'engines/blackberry/bridge/build.gradle',

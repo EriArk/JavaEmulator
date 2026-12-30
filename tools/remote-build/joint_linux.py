@@ -179,26 +179,25 @@ def native_contract():
     from portable_kit import cores
     from importlib import import_module
     recipe = import_module('portable-distribution.ndk')
-    direct = set(cores.selections()) - cores.JAVA_ONLY - recipe.OTHER_LINKS
-    libraries = {cores.library(core) for core in direct}
+    native = set(cores.selections()) - cores.JAVA_ONLY
+    libraries = {cores.library(core) for core in native}
     pins = cores.geos_inputs.manifest()
     grants = {n: pins[f'llvm/{n}/LICENSE.TXT'] for n in set(recipe.RUNTIMES.values())}
-    require(len(libraries) == 14 and len(grants) == 4, 'Review the joint link inventory')
+    require(len(libraries) == 17 and recipe.INDIRECT.keys() <= libraries and len(grants) == 4, 'Review the joint link inventory')
     return libraries, grants, recipe
 
 
 def verify_native_receipt(ndk):
     libraries, grants, recipe = native_contract()
-    require(ndk['separate'] == sorted(recipe.OTHER_LINKS) and
+    require(ndk['separate'] == [] and
             ndk['notice'] == 'assets/licenses/nokiageos-portable.txt' and ndk['grants'] == grants,
             'Unexpected native component selection or LLVM grants')
-    require(set(ndk['tools']) == {'clang', 'ld.lld', 'llvm-strip'} and
+    require(set(ndk['tools']) == {'clang', 'ld.lld', 'llvm-strip', 'llvm-ar'} and
             all(re.fullmatch('[0-9a-f]{64}', v) for v in ndk['tools'].values()),
             'Incomplete native toolchain receipt')
-    require(set(ndk['products']) == libraries, 'Unexpected direct link products')
+    require(set(ndk['products']) == libraries, 'Unexpected native link products')
     for name, record in ndk['products'].items():
-        require(record['driver'] in recipe.DRIVERS and record['objects'] and record['ndkInputs']
-                and re.fullmatch('[0-9a-f]{64}', record['sha256']), f'Incomplete link report for {name}')
+        require(recipe.valid_product(name, record), f'Incomplete link report for {name}')
 
 
 def verify_download(path, info, evidence):

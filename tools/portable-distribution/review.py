@@ -54,7 +54,7 @@ INPUTS = {
                            'test_prepare_platform.py test_restore_platform.py test_verify_platform.py joint.py test_joint.py joint-public.sha256 test_joint_driver.py '
                            'joint_apk.py test_joint_apk.py joint_linux.py test_joint_linux.py '
                            'Dockerfile Dockerfile.portable portable-rust.sha256 run.sh Invoke-RemoteBuild.ps1',
-    'tools/portable-distribution/': 'review.py test_review.py ndk.py test_ndk.py preview.groovy blackberry.groovy '
+    'tools/portable-distribution/': 'review.py test_review.py ndk.py indirect.py test_ndk.py preview.groovy blackberry.groovy '
                                    'joint_sources.py test_joint_sources.py',
     'tools/wince-probe/fonts/': 'verify.py sfnt.py checks.py rebuild.py',
     'tools/linux-guest-probe/': 'build.sh prepare.py check.py',

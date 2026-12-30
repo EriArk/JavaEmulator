@@ -5,9 +5,11 @@ import argparse
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import struct
 import subprocess
+import sys
 
 if __package__:
     from .prepare import HERE
@@ -24,6 +26,17 @@ ALLOWED = {'libc.so', 'libdl.so', 'liblog.so', 'libm.so'}
 
 def library(profile):
     return f'libabyss{SHELF[profile]}_portable.so'
+
+
+def link_launcher(work, cc, reporter):
+    # The final cargo rustc target alone gets this launcher. Leave build scripts,
+    # dependency crates and the host linker under Cargo's ordinary selection.
+    launcher = work / 'aarch64-linux-android29-clang'
+    command = shlex.join([sys.executable, '-B', str(reporter), 'rustc', str(work), cc])
+    with launcher.open('x', encoding='utf-8') as stream:
+        stream.write('#!/bin/sh\nexec ' + command + ' "$@"\n')
+    launcher.chmod(0o700)
+    return ['-C', 'linker=' + str(launcher)]
 
 
 def native(profile, sources, out, cc, ar, android):
@@ -91,14 +104,24 @@ def android(profile, sources, work, stage):
            'CARGO_BUILD_JOBS': '1', 'CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER': cc,
            'CC_aarch64_linux_android': cc, 'AR_aarch64_linux_android': ar,
            'ABYSS_SKY_LIB': str(archive), 'ABYSS_XMP_LIB': str(archive)}
+    reporter = HERE.parents[1] / 'tools/portable-distribution/indirect.py'
+    capture = os.environ.get('ABYSSME_NDK_REPORTS')
+    launcher = link_launcher(work, cc, reporter) if capture else []
+    if capture:
+        # ThinLTO can hand the linker a temporary archive of the native
+        # members of a dependency rlib. Keep those files in this build.
+        (work / 'compiler-tmp').mkdir()
+        env['TMPDIR'] = str(work / 'compiler-tmp')
     subprocess.run(['cargo', 'rustc', '--frozen', '-j1', '--release', '--target', TARGET, '--lib',
                     '-p', 'pocket-android-jni', '--no-default-features', '--features', 'sky',
-                    '--', '-C', 'link-arg=-Wl,-soname,' + name, '-C', 'link-arg=-Wl,-z,max-page-size=16384',
+                    '--', *launcher, '-C', 'link-arg=-Wl,-soname,' + name, '-C', 'link-arg=-Wl,-z,max-page-size=16384',
                     '-C', 'link-arg=-Wl,--no-undefined'], cwd=work / 'hle', env=env, check=True)
     binary = work / name
-    subprocess.run([tools / 'llvm-strip', '--strip-unneeded', '-o', binary,
-                    work / 'target' / TARGET / 'release' / name], check=True)
+    original = work / 'target' / TARGET / 'release' / name
+    subprocess.run([tools / 'llvm-strip', '--strip-unneeded', '-o', binary, original], check=True)
     check_elf(profile, binary, tools / 'llvm-readelf')
+    if capture:
+        subprocess.run([sys.executable, '-B', reporter, 'finish', work, original, binary], check=True)
     stage.mkdir(parents=True)
     abi = stage / 'jniLibs' / ABI
     licenses = stage / 'assets/licenses'

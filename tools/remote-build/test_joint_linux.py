@@ -27,13 +27,18 @@ def local_shell(host, script, *args, **options):
 
 
 def link_receipt(apk, kit):
-    names, grants, _ = client.native_contract()
+    names, grants, recipe = client.native_contract()
     products = {name: dict(sha256=sha256(name.encode()).hexdigest(), driver='aarch64-linux-android29-clang',
                            objects=['main.o'], ndkInputs={'crtbegin_so.o': 'a' * 64}) for name in names}
+    for name, (via, driver) in recipe.INDIRECT.items():
+        keys = ['bada/' + key for key in recipe.OSP_ARCHIVES] if via == 'cmake' else ['wince/native/libwince_sky.a']
+        products[name].update(via=via, driver=driver, unstrippedSha256='1' * 64, archives={
+            key: dict(component=recipe.project_component(via, name, key), members=1,
+                      sha256='2' * 64, extracted=['source.o']) for key in keys})
     return dict(ndk='28.2.13676358', apkSha256=apk, portableKitSha256=kit, products=products,
-                tools=dict.fromkeys(('clang', 'ld.lld', 'llvm-strip'), 'a' * 64),
+                tools=dict.fromkeys(('clang', 'ld.lld', 'llvm-strip', 'llvm-ar'), 'a' * 64),
                 grants=grants, notice='assets/licenses/nokiageos-portable.txt',
-                separate=['bada', 'gizmondo', 'pocketpc'])
+                separate=[])
 
 
 class Transport(unittest.TestCase):
@@ -188,7 +193,16 @@ docker() { printf '%s\\n' "$@"; }
 
     def test_native_report_must_cover_current_selection(self):
         report = link_receipt('a' * 64, 'b' * 64)
-        self.assertEqual(len(report['products']), 14)
+        self.assertEqual(len(report['products']), 17)
+        client.verify_native_receipt(report)
+        for name in client.native_contract()[2].INDIRECT:
+            entry = report['products'][name]
+            for field in ('archives', 'unstrippedSha256', 'via'):
+                with self.subTest(name=name, field=field), patch.dict(entry, {field: ''}), self.assertRaises(ValueError):
+                    client.verify_native_receipt(report)
+            with patch.dict(report['products']), self.assertRaises(ValueError):
+                del report['products'][name]
+                client.verify_native_receipt(report)
         self.assertIn('libabyssexen_portable.so', report['products'])
         for field in ('products', 'tools', 'grants', 'separate', 'notice'):
             with self.subTest(field=field), self.assertRaises(ValueError):

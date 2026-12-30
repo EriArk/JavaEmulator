@@ -16,6 +16,14 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Native link records for Bada and WinCE (2026-12-30)
+
+Local #161 source. The portable and joint recipes now require 17 native
+library reports including the CMake and rustc targets. [Small Linux
+links](checks/2026-12-30-ndk-indirect.md) matched the control output or
+expected return values. Altered archive members and package bytes failed.
+The real ARM64 build and review of corresponding source remain open.
+
 ## Siemens device list agreement (#161) (2026-12-30)
 
 **Separate local PMB configuration.** All four recorded source selections still matched their locks. The verifier now cross-checks the selected devices against the header consumed by Ninja. [One 56-setting pair and five mismatch cases](checks/2026-12-30-pmb-delta.md) used the recorded plan only.

@@ -11,6 +11,13 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Native link records for Bada and WinCE
+
+Added Bada OSP, Pocket PC and Gizmondo to the portable link inventory.
+The launcher checks temporary Rust archive members before cleanup.
+[Local host checks](docs/checks/2026-12-30-ndk-indirect.md) only. No APK
+or change in public availability.
+
 ## 2026-12-30 — Siemens device list agreement (#161)
 
 **Local tooling.** The [PMB configuration check](docs/checks/2026-12-30-pmb-delta.md) rejects a stale or inconsistent generated device header before building. No firmware, emulator build or device check.

@@ -261,11 +261,12 @@ toolchain](../tools/remote-build/portable-rust.sha256) for frozen builds.
 Gradle assembles F-Droid debug and compiles its instrumentation sources.
 The generated debug BuildConfig must agree with the portable matrix.
 A separate check compares the packaged libraries, notices and guest assets.
-The portable builder records the input pin and [direct Android links](checks/2026-12-30-ndk-links.md)
-in `NDK-LINKS.json`. It checks the stripped libraries against the APK
-and the four NDK grants against the source pins and GEOS notice. Keep
-the report with `BUILD-INFO.json` and the image ID. Inspect the CMake
-and rustc links separately. The report has no device results.
+The portable builder records the input pin and 17 Android library links
+in `NDK-LINKS.json`. Review the [14 direct links](checks/2026-12-30-ndk-links.md)
+and [three CMake and rustc links](checks/2026-12-30-ndk-indirect.md).
+It checks the stripped libraries against the APK and the four NDK grants
+against the source pins and GEOS notice. Keep the report with
+`BUILD-INFO.json` and the image ID. The report has no device results.
 The isolated package is for testing away from the Retroid installation.
 Use the existing combined application ID and signing key for an in-place
 Retroid update. Neither new server path has completed a real remote build.
