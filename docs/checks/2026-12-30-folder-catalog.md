@@ -52,5 +52,6 @@ no corresponding URI or link cannot be inferred from a display name.
 
 These checks used a local test provider and private data. See the separate
 [manager workflow](2026-12-30-folder-manager.md) for the process restart and actual installation via the
-surviving child. Persisted picker grants, removable media and a Retroid
-upgrade still need device verification.
+surviving child. That report also covers a single persisted grant and its release in
+Waydroid. Removable media and an in-place Retroid upgrade still need
+device verification.

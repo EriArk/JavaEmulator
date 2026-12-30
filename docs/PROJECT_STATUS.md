@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Folder installation after a system picker grant (#196) (2026-12-30)
+
+[Six Android processes](checks/2026-12-30-folder-manager.md) confirmed read-only access after restarts, pre-install artwork, selective installation and removal after access loss. One uninstalled card disappeared. The installed game and source file hashes stayed intact. Local Android 13 subset only.
+
 ## Android 10 source review for the combined preview (2026-12-30)
 
 [API review](checks/2026-12-30-joint-android-api.md) through `0d040d46` found no confirmed missing API 29 member among 83 candidates across 66 changed Java files. This local check covers folder installation, touch layouts and GP32 setup. Runtime and package checks remain separate.

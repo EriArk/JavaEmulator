@@ -145,9 +145,52 @@ card identity and preservation of installed files. The harness used the
 store, executable validation methods and a stub importer lock. It did
 not start the engine or exercise provider registration in a combined APK.
 
+## System picker, read access and an offline source
+
+The private Android 13 x86-64 test package in
+`build/test-runs/20261230-113135-v0p9os3l` reused the compiled settings
+and library subset of `20261230-103313-z_otqg8i`. A new instrumentation
+entry point used the system DocumentsUI picker and Android external storage
+provider. The original synthetic picker was disabled and the runner checked
+for zero intercepted picks. App storage and three source documents in a
+unique Download subdirectory belonged to this test. The runner released
+only its own read grant for that exact tree. It did not simulate ejecting
+a physical SD card.
+
+`20261230-113849-by1trmdb/evidence` records six processes.
+The ten-screen local gallery is `ui/index.html`.
+
+1. `modern-pick.log` on 540 × 960 at 240 dpi began with no persisted
+   grant. In Settings → Library → Game folders, Add folder opened Android's
+   picker. The original [MIT Sudoku pair](../../test-games/sudoku-j2me/README.md)
+   and a generated Park Walk JAR gave two new games. Keep in library only
+   left two source links, no installed DEX and one persisted read-only grant.
+2. `indexed.log` verified the same grant. The gallery displayed the Sudoku
+   icon and Park Walk initials before installation.
+3. `classic-pick.log` on 640 × 640 at 200 dpi reopened the remembered
+   folder without a picker. D-pad and A selected only Sudoku. Results
+   showed one installation, zero skips, zero failures and one remaining
+   game. Done had focus. No plays were recorded.
+4. `released.log` checked the installed card, released the tree permission
+   through ContentResolver and verified that no persisted grants remained.
+5. `unavailable.log` reopened Settings on the phone. The source retained
+   its name and path. Remove from library counted one uninstalled entry.
+   Cancel had initial focus. Confirming removal left no source or links.
+6. `post-loss.log` reopened the Classic gallery with only Sudoku visible.
+   Card 1 was detached. Card 2 stayed ready with its icon, zero plays and
+   unchanged DEX SHA-256
+   `026e169cde86e6629bab517a84352c2a3d2b8bf37614b16b01859ca9e7656bb8`.
+   All three source file hashes matched before the test files, their
+   empty directory and the temporary package were removed.
+
+Input included touch and injected controller keys. The source was a
+single folder on emulated internal storage. This did not repeat the
+overlap check or start Sudoku. The selected package predates the separate
+GP32 work.
+
 ## Open checks
 
-Check real persistent grants, removable media, larger collections and
+Check removable media, larger collections and
 manual recovery decisions. Test the remaining optional engine providers,
 the ARM64 app, an in-place Retroid upgrade, physical controller input and
 a real game save. No GitHub issue was closed or build distributed.
