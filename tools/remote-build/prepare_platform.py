@@ -114,7 +114,9 @@ def write(path, files):
     return f'{digest.hexdigest()}  {path.name}'
 
 
-def prepare(directories, boards, target, *, iphone_candidate=None):
+def prepare(directories, boards, target, *, iphone_candidate=None, iphone_credits=None):
+    if iphone_credits is not None and iphone_candidate is None:
+        raise ValueError('--iphone-credits requires --iphone-candidate')
     if target.exists() or target.is_symlink():
         raise ValueError(f'Use a new destination: {target}')
     paths = archives(directories)
@@ -125,7 +127,8 @@ def prepare(directories, boards, target, *, iphone_candidate=None):
             # Only the opt-in path needs the iPhone checks and Python 3.11 Cargo reader.
             # No historical layer can run after this selection.
             import iphone_candidate as iphone
-            review = iphone.select(inputs, sources, Path(temp) / 'iphone', *iphone_candidate)
+            review = iphone.select(inputs, sources, Path(temp) / 'iphone', *iphone_candidate,
+                                   credit_bundle=iphone_credits)
         work = Path(temp) / 'pair'
         work.mkdir()
         data = work / 'platform-inputs.zip'
@@ -146,7 +149,7 @@ def prepare(directories, boards, target, *, iphone_candidate=None):
     print(*sums, sep='\n')
 
 
-if __name__ == '__main__':
+def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--archives', action='append', type=Path, required=True,
                      help='Directory with historical release archives. Repeat to search several directories.')
@@ -154,9 +157,16 @@ if __name__ == '__main__':
     cli.add_argument('--iphone-candidate', type=Path, nargs=4,
                      metavar=('STAGE', 'CHECKOUT', 'BOOST_ZIP', 'CARGO_ARCHIVES'),
                      help='Select a separate offline.py build/iphone tree and its verified build sources')
+    cli.add_argument('--iphone-credits', type=Path, metavar='BUNDLE',
+                     help='Include the separate credits.py bundle with --iphone-candidate')
     cli.add_argument('output', type=Path)
-    args = cli.parse_args()
+    args = cli.parse_args(argv)
     try:
-        prepare(args.archives, args.boards, args.output, iphone_candidate=args.iphone_candidate)
+        prepare(args.archives, args.boards, args.output, iphone_candidate=args.iphone_candidate,
+                iphone_credits=args.iphone_credits)
     except (OSError, BadZipFile, ValueError, subprocess.CalledProcessError) as error:
         cli.error(str(error))
+
+
+if __name__ == '__main__':
+    main()

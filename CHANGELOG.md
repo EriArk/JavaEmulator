@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Optional native credits in the iPhone build inputs (#161)
+
+Added an opt-in `--iphone-credits` input to the iPhone candidate path. Both license texts and the two source tools are tracked through the written ZIP inventory. [Fixture results](docs/checks/2026-12-30-iphone-stage-credits.md) cover offline preparation only. No APK or public release.
+
 ## 2026-12-30 — Xump configuration and cold Continue on Caanoo (#88, #161)
 
 Fixed Caanoo's empty Xump configuration on exit. The bounded guest formatter now writes complete supported records, including signed values with leading zeros. A [Linux test](docs/checks/2026-12-30-caanoo-level.md) crossed level 02, reached 03 and reloaded both the password and the new high score. The final width correction matched the prior fixed save and exit replay. Private work only.

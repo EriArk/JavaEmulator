@@ -109,14 +109,30 @@ python3 -B tools/iphone-probe/credits.py verify "$checkout" "$credits"
 ```
 
 Open `SDL-yuv2rgb.txt` and `OpenAL-Soft-BSD-3Clause.txt` directly in that
-private directory. Both commands print the SHA-256 and proposed archive
+private directory. Both commands print the SHA-256 and destination archive
 path for each file. The helper checks the original bytes, including line
 endings, and refuses to overwrite an existing directory.
 
-Keep this bundle outside `build/iphone`. The current candidate checks
-reject extra files. The **About → Licenses** dialog reads a separate HTML
-asset. Creating the bundle does not package or display the notices. See
-the [host evidence and packaging handoff](../../docs/checks/2026-12-30-iphone-credits.md).
+Keep the [verified bundle](../../docs/checks/2026-12-30-iphone-credits.md)
+outside `build/iphone`. After reviewing a real rebuild and its sources,
+use `--iphone-credits` with `--iphone-candidate` to include these notices
+in a new private platform pair. Use the locked historical archives, a
+reviewed board kit and a fresh output path.
+
+```sh
+python3 -B tools/remote-build/prepare_platform.py \
+    --archives "$history" --boards "$board_kit" \
+    --iphone-candidate "$candidate/build/iphone" "$checkout" "$boost_zip" "$cargo_archives" \
+    --iphone-credits "$credits" "$new_pair"
+```
+
+The [assembler](../../tools/remote-build/iphone_candidate.py) still rejects
+extra files inside the stage. It checks the separate texts against the
+checkout and adds them under `build/iphone/assets/licenses/iphone/` only
+in the archive. It adds the helper and pin list to the source supplement.
+Omitting `--iphone-credits` preserves the original candidate inventory.
+The [fixture check](../../docs/checks/2026-12-30-iphone-stage-credits.md)
+covers archive contents. In-app visibility and distribution review remain separate.
 
 ### Source and compatibility checks
 

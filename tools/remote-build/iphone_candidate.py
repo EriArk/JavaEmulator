@@ -34,6 +34,17 @@ RECIPE = (
     'tools/iphone-probe/cargo_graph.py',
 )
 RECIPE_SHA256 = '8710ac0e01c63bef9bdf9f1192c7e332111b53b036d6528c74e4fe0e8e171203'
+# The optional bundle extends the written pair only after the unchanged stage checks.
+CREDIT_RECIPE = {
+    'tools/iphone-probe/credits.py': '123d79bee6e2f3dc37d5f36c905b115150318c0a2a0b24f8433e856062ec135a',
+    'tools/iphone-probe/notice-inputs.sha256': '8eadddb05c97dc5da71b66fece0aca5e36963af79a04ff947974c1ff0100e906',
+}
+CREDIT_INPUTS = {
+    check.PREFIX + 'assets/licenses/iphone/SDL-yuv2rgb.txt':
+        'f7d74004cc75778cae46c5f0139f244d67c07ef64cf51937e8272352197dcb18',
+    check.PREFIX + 'assets/licenses/iphone/OpenAL-Soft-BSD-3Clause.txt':
+        'b5a08cf98996dd83aa906a72c163600f6cb17a65ce546a553815a1267abd43ff',
+}
 
 
 def regular(path):
@@ -92,7 +103,7 @@ def candidate(inputs, stage, checkout, snapshot):
     return {name: snapshot / name.removeprefix(check.PREFIX) for name in names}
 
 
-def select(inputs, sources, snapshot, stage, checkout, boost, cargo):
+def select(inputs, sources, snapshot, stage, checkout, boost, cargo, *, credit_bundle=None):
     if BASE not in sources or any(name.startswith(PREFIX) for name in sources):
         raise ValueError('Missing Beta 1 source supplement or conflicting iPhone sources')
     selected = candidate(inputs, stage, checkout, snapshot)
@@ -101,6 +112,12 @@ def select(inputs, sources, snapshot, stage, checkout, boost, cargo):
     recipe = {name: regular(ROOT / name).read_bytes() for name in RECIPE}
     if platform.kit.runtime.digest(recipe) != RECIPE_SHA256:
         raise ValueError('Review the changed iPhone patches and build scripts')
+    if credit_bundle is not None:
+        for name, digest in CREDIT_RECIPE.items():
+            path = regular(ROOT / name)
+            if path.resolve() != ROOT.resolve() / name:
+                raise ValueError(f'Linked iPhone credit source: {name}')
+            recipe[name] = cargo_cache.checked(path.read_bytes(), digest, name)
     extras = {PREFIX + name: data for name, data in recipe.items()}
     extras.update({PREFIX + 'templates/' + name: data for name, data in offline.templates(checkout).items()})
     pins = {name: sha256(data).hexdigest() for name, data in extras.items()}
@@ -118,10 +135,17 @@ def select(inputs, sources, snapshot, stage, checkout, boost, cargo):
     for name, digest, _ in cargo_cache.archives(cargo_cache.packages(checkout)):
         include('cargo/' + name, cargo / name, digest)
 
+    input_pins = {name: sha256(path.read_bytes()).hexdigest() for name, path in selected.items()}
+    if credit_bundle is not None:
+        import credits
+        additions = credits.verified_inputs(checkout, credit_bundle, inputs)
+        if {name: sha256(data).hexdigest() for name, data in additions.items()} != CREDIT_INPUTS:
+            raise ValueError('Unexpected iPhone credit paths or contents')
+        selected.update(additions)
+        input_pins.update(CREDIT_INPUTS)
     inputs.update(selected)
     sources.update(extras)
-    return {'checkout_sha256': CHECKOUT_SHA256, 'sources': pins,
-            'inputs': {name: sha256(path.read_bytes()).hexdigest() for name, path in selected.items()}}
+    return {'checkout_sha256': CHECKOUT_SHA256, 'sources': pins, 'inputs': input_pins}
 
 
 def verify(path, pins, prefix=PREFIX):

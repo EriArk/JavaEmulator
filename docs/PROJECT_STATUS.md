@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Optional native credits in the iPhone build inputs (#161) (2026-12-30)
+
+Local packaging tools can carry both verified iPhone notices into a candidate pair. The [ten focused tests and small ZIP comparison](checks/2026-12-30-iphone-stage-credits.md) retained the existing selection checks and rejected missing or altered additions. The actual build pair and public 59 are unchanged.
+
 ## Xump configuration and cold Continue on Caanoo (#88, #161) (2026-12-30)
 
 The local Linux player now writes formatted settings to the same per-game storage as binary records. [Xump 1.00](checks/2026-12-30-caanoo-level.md) kept its 392-byte configuration, opened level 03 with fresh lives via Continue and retained the 260-point score after a cold boot without a state slot. Earlier empty settings cannot be recovered. No Android or device result.

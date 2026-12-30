@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Offline tests for consolidating historical release layers into a platform pair."""
-from contextlib import ExitStack, redirect_stdout
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
 from hashlib import sha256
 from io import StringIO
 import json
@@ -199,6 +199,7 @@ class IphoneCandidateTest(unittest.TestCase):
 
         old = {check.SDL: b'old SDL', check.CORE: elf(), check.OPTIONS: b'old options\n',
                'assets/licenses/iphone/SDL.txt': b'SDL', 'assets/licenses/iphone/MPL-2.0.txt': b'MPL',
+               'assets/licenses/iphone/COPYING.txt': b'distribution',
                'sdl-java/org/Example.java': b'Java', 'assets/fonts/NOTICE': b'notice'}
         self.old = {check.PREFIX + k: v for k, v in old.items()}
         self.new = {**old, check.SDL: b'new SDL', check.CORE: elf(flags=6),
@@ -235,6 +236,7 @@ class IphoneCandidateTest(unittest.TestCase):
                       f'checksum="{digest(b"crate")}"\n').encode()
         source = {**templates, 'LICENSE': b'MPL', 'vendor/SDL/LICENSE.txt': b'SDL', 'Cargo.lock': cargo_lock,
                   offline.JAVA + '/Example.java': b'Java', check.OUTPUTS[check.OPTIONS]: self.new[check.OPTIONS]}
+        self.source_files = source
         runtime.write_files(self.src, source)
         runtime.write_files(self.src, {check.OUTPUTS[k]: self.new[k] for k in (check.SDL, check.CORE)})
         replace(iphone, 'CHECKOUT_SHA256', runtime.digest(source))
@@ -250,8 +252,142 @@ class IphoneCandidateTest(unittest.TestCase):
         replace(iphone, 'ROOT', self.root)
         replace(iphone, 'RECIPE_SHA256', runtime.digest(recipe))
 
-    def build(self):
-        prepare.prepare([self.root], self.root, self.out, iphone_candidate=self.args)
+    def build(self, bundle=None):
+        prepare.prepare([self.root], self.root, self.out, iphone_candidate=self.args, iphone_credits=bundle)
+
+    def credit_fixture(self, checkout=None, bundle=None):
+        """Use inert bytes in unit tests. A local check can supply the two pinned originals."""
+        import credits
+        self.credit_recipe = {k: (platform.ROOT / k).read_bytes() for k in iphone.CREDIT_RECIPE}
+        pin_file = 'tools/iphone-probe/notice-inputs.sha256'
+        if checkout is None:
+            originals = {'vendor/SDL/src/video/yuv2rgb/LICENSE': b'one\r\n\r\n',
+                         'vendor/openal-soft/BSD-3Clause': b'two \xc2\xa9\nend'}
+            self.credit_recipe[pin_file] = ''.join(
+                f'{digest(data)}  source/{name}\n' for name, data in originals.items()).encode()
+            self.enterContext(patch.dict(iphone.CREDIT_RECIPE, {pin_file: digest(self.credit_recipe[pin_file])}))
+        else:
+            originals = {name: (checkout / name).read_bytes() for name in credits.CREDITS}
+        self.additions = {credits.PREFIX + credits.CREDITS[k]: v for k, v in originals.items()}
+        if checkout is None:
+            self.enterContext(patch.dict(iphone.CREDIT_INPUTS, {k: digest(v) for k, v in self.additions.items()}))
+        kit.runtime.write_files(self.root, self.credit_recipe)
+        self.enterContext(patch.object(credits, 'PINS', self.root / pin_file))
+        kit.runtime.write_files(self.src, originals)
+        tree = kit.runtime.digest({**self.source_files, **originals})
+        self.enterContext(patch.object(iphone, 'CHECKOUT_SHA256', tree))
+        supplement = self.root / offline.SUPPLEMENT
+        with ZipFile(supplement, 'a') as archive:
+            for name, data in originals.items():
+                archive.writestr('touchHLE/' + name, data)
+        prepare.LOCK.write_text(''.join(map(checksum, [self.root / BASE, supplement, self.root / UPDATE])))
+        self.bundle = bundle if bundle is not None else self.root / 'credits'
+        if bundle is None:
+            credits.create(self.src, self.bundle)
+
+    def test_credits_require_candidate_before_archive_access(self):
+        with patch.object(prepare, 'archives') as archives, redirect_stderr(StringIO()) as error:
+            with self.assertRaises(SystemExit) as raised:
+                prepare.main(['--archives', 'unused', '--boards', 'unused',
+                              '--iphone-credits', 'unused', str(self.out)])
+        self.assertEqual(raised.exception.code, 2)
+        self.assertIn('--iphone-credits requires --iphone-candidate', error.getvalue())
+        archives.assert_not_called()
+        self.assertFalse(self.out.exists())
+
+    def test_credit_pair(self):
+        self.credit_fixture()
+        self.check_credit_pair()
+
+    def check_credit_pair(self):
+        baseline = self.root / 'without-credits'
+        prepare.prepare([self.root], self.root, baseline, iphone_candidate=self.args)
+        before = kit.runtime.read_tree(self.stage)
+        prepare.main(['--archives', str(self.root), '--boards', str(self.root),
+                      '--iphone-candidate', *map(str, self.args), '--iphone-credits', str(self.bundle),
+                      str(self.out)])
+        self.assertEqual(kit.runtime.read_tree(self.stage), before)
+        data = self.out / 'platform-inputs.zip'
+        code = self.out / 'platform-sources.zip'
+        old_inputs = kit.runtime.read_zip(baseline / data.name, '')
+        old_sources = kit.runtime.read_zip(baseline / code.name, '')
+        old_review = json.loads(old_sources.pop(iphone.REPORT))
+        self.assertTrue(self.additions.keys().isdisjoint(old_inputs))
+        self.assertEqual(kit.runtime.read_zip(data, ''), {**old_inputs, **self.additions})
+        sources = kit.runtime.read_zip(code, '')
+        review = json.loads(sources.pop(iphone.REPORT))
+        extra = {iphone.PREFIX + k: v for k, v in self.credit_recipe.items()}
+        self.assertTrue(extra.keys().isdisjoint(old_sources))
+        self.assertEqual(sources, {**old_sources, **extra})
+        old_review['inputs'].update(iphone.CREDIT_INPUTS)
+        old_review['sources'].update({iphone.PREFIX + k: v for k, v in iphone.CREDIT_RECIPE.items()})
+        old_review['platform_inputs_sha256'] = digest(data.read_bytes())
+        self.assertEqual(review, old_review)
+        self.assertEqual((self.out / 'SHA256SUMS').read_text(), checksum(data) + checksum(code))
+
+    def test_credits_cannot_bypass_stage_or_replace_a_layer(self):
+        import credits
+        self.credit_fixture()
+        name = next(iter(self.additions))
+        path = self.stage / name.removeprefix(check.PREFIX)
+        path.write_bytes(self.additions[name])
+        with patch.object(credits, 'verified_inputs') as reader:
+            with self.assertRaisesRegex(ValueError, 'Unexpected iPhone stage file'):
+                self.build(self.bundle)
+            path.unlink()
+            self.core.side_effect = ValueError('native rejection')
+            with self.assertRaisesRegex(ValueError, 'native rejection'):
+                self.build(self.bundle)
+            self.core.side_effect = None
+            reader.assert_not_called()
+
+        layers = prepare.layers
+        def collide(*args):
+            inputs, sources = layers(*args)
+            inputs[name.upper()] = b'occupied'
+            return inputs, sources
+        with patch.object(prepare, 'layers', collide), self.assertRaisesRegex(ValueError, 'replace'):
+            self.build(self.bundle)
+        self.assertFalse(self.out.exists())
+
+    def test_changed_credit_inputs_or_recipe(self):
+        import credits
+        self.credit_fixture()
+        for name in [*(self.root / k for k in self.credit_recipe),
+                     *(self.bundle / Path(k).name for k in self.additions)]:
+            with self.subTest(file=name):
+                original = name.read_bytes()
+                name.write_bytes(original + b'\n')
+                with self.assertRaisesRegex(ValueError, 'SHA-256 mismatch|Changed iPhone credit'):
+                    self.build(self.bundle)
+                name.unlink()
+                with self.assertRaises((ValueError, FileNotFoundError)):
+                    self.build(self.bundle)
+                name.write_bytes(original)
+                self.assertFalse(self.out.exists())
+        extra = {**self.additions, credits.PREFIX + 'extra.txt': b'other'}
+        with patch.object(credits, 'verified_inputs', return_value=extra):
+            with self.assertRaisesRegex(ValueError, 'Unexpected iPhone credit'):
+                self.build(self.bundle)
+        self.assertFalse(self.out.exists())
+
+    def test_written_credit_members_checked_before_promotion(self):
+        self.credit_fixture()
+        write = prepare.write
+        for key in [*self.additions, *(iphone.PREFIX + name for name in self.credit_recipe)]:
+            for omit in (True, False):
+                def tamper(path, files):
+                    if key in files:
+                        files = dict(files)
+                        if omit:
+                            del files[key]
+                        else:
+                            files[key] += b'\n'
+                    return write(path, files)
+                with self.subTest(key=key, omit=omit), patch.object(prepare, 'write', tamper):
+                    with self.assertRaisesRegex(ValueError, 'Missing iPhone member|Changed iPhone member'):
+                        self.build(self.bundle)
+                    self.assertFalse(self.out.exists())
 
     def test_separate_pair_after_last_overlay_and_exact_source_inventory(self):
         original = self.root / 'original'
