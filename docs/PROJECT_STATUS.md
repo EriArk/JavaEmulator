@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Recover interrupted board saves before play (2026-12-30)
+
+The local Thumby, Thumby Color and ESPboy players preserve a committed 4 KiB flash sector when a legacy backup is its only surviving copy. The Linux callback probe passed 30 checks. Two short writes retained the previous ESPboy sectors. Android storage and an in-place upgrade are pending. [Results](checks/2026-12-30-board-storage.md)
+
 ## Keep the final ExEn instruction line visible (2026-12-30)
 
 Local Linux checks for #60 and #161 recovered the final word of Crazy Cobra's Special pills page on the 128 × 141 display. All 104 square frames and four small-screen checkpoints stayed identical. The previously deferred session test also passed. No Android or distribution result. [Frame comparisons](checks/2026-12-30-exen-play.md)
