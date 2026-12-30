@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Separate iPhone build inputs (2026-12-30)
+
+Local #161 tooling can select an entire rebuilt iPhone directory after the archive merge, verify its source and resource inventory and recheck both written archives. [Ten host tests and the restored checkout](checks/2026-12-30-sdl-candidate.md) passed. The existing pair still uses a 4 KiB SDL library. Replacement binaries, link evidence, Android page-size tests and redistribution review remain open.
+
 ## ExEn row and column effects (2026-12-30)
 
 Local source for #60 and #161 now implements two ExEn V2 image shifts on 8-bit targets. [Linux comparison](checks/2026-12-30-exen-followup.md) matched all 23,232 pixels per generated frame on record and replay, five unchanged diagnostic files and the last instruction row in Crazy Cobra. Separate source clipping, use of these effects in a game, Android and hardware remain unverified. No distribution change.

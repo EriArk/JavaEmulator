@@ -1,0 +1,146 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""Select the complete offline iPhone rebuild after the historical platform merge."""
+from hashlib import file_digest, sha256
+from io import BytesIO
+import json
+import os
+from pathlib import Path
+import shutil
+import stat
+import sys
+from zipfile import ZipFile
+
+import restore_platform as platform
+
+ROOT = platform.ROOT
+sys.path.insert(0, str(ROOT / 'engines/iphone'))
+sys.path.insert(0, str(ROOT / 'tools/iphone-probe'))
+import cargo_cache
+import offline
+from offline import check
+
+PREFIX = 'supplements/iphone-16k/'
+REPORT = PREFIX + 'inventory.json'
+BASE = 'supplements/' + offline.SUPPLEMENT
+# Restored Beta 1, the two templates, five patches, Android host and locked Boost.
+# See docs/checks/2026-12-30-iphone-audio-build.md for the pre-build tree.
+CHECKOUT_SHA256 = 'acced6fd8dd781dd84953870c9e83109717ae5ed82db7ab41b624af70762fd07'
+RECIPE = (
+    *('engines/iphone/' + name for name in (
+        'arguments.patch', 'compatibility.patch', 'sdl-host.patch', 'dynarmic.patch',
+        'openal-archive.patch', 'android_host.rs', 'build-core.sh', 'build-sdl.sh',
+        'offline.py', 'prepare.py', 'tests/check_sdl_rebuild.py')),
+    'tools/iphone-probe/cargo-inputs.sha256', 'tools/iphone-probe/cargo_cache.py',
+    'tools/iphone-probe/cargo_graph.py',
+)
+RECIPE_SHA256 = '8710ac0e01c63bef9bdf9f1192c7e332111b53b036d6528c74e4fe0e8e171203'
+
+
+def regular(path):
+    if not stat.S_ISREG(path.lstat().st_mode):
+        raise ValueError(f'Expected a regular iPhone build file: {path}')
+    return path
+
+
+def checkout_digest(root):
+    """Exclude only the output trees and generated toolchain of the two build scripts."""
+    entries = {}
+    for directory, dirs, files in os.walk(root):
+        folder = Path(directory)
+        if folder == root:
+            dirs[:] = [name for name in dirs if name not in ('android-sdl', 'target')]
+        if any((folder / name).is_symlink() for name in dirs):
+            raise ValueError(f'Linked iPhone source directory in {folder}')
+        for name in files:
+            path = regular(folder / name)
+            key = path.relative_to(root).as_posix()
+            if key != 'abyss-toolchain.cmake':
+                with path.open('rb') as stream:
+                    entries[key] = file_digest(stream, 'sha256').digest()
+    result = sha256()
+    for key, digest in sorted(entries.items()):
+        result.update(key.encode() + b'\0' + digest)
+    return result.hexdigest()
+
+
+def candidate(inputs, stage, checkout, snapshot):
+    if stage.is_symlink() or not stage.is_dir() or snapshot.resolve().is_relative_to(stage.resolve()):
+        raise ValueError('Expected a separate iPhone stage directory')
+    for output in check.OUTPUTS.values():
+        path = regular(checkout / output)
+        if path.resolve() != checkout.resolve() / output:
+            raise ValueError(f'Linked iPhone build path: {path}')
+    def copy_member(src, dest):
+        path = Path(src)
+        if check.PREFIX + path.relative_to(stage).as_posix() not in inputs:
+            raise ValueError(f'Unexpected iPhone stage file: {path}')
+        return shutil.copyfile(regular(path), dest, follow_symlinks=False)
+
+    # Copy only known paths into private scratch. Preserve links so check_stage rejects them.
+    shutil.copytree(stage, snapshot, symlinks=True, copy_function=copy_member)
+    names = [name for name in inputs if name.startswith(check.PREFIX)]
+    # These members can come from different historical layers. Give the existing
+    # rebuild checks their final merged view without creating another platform ZIP.
+    with ZipFile(BytesIO(), 'w') as reference:
+        for name in names:
+            archive, entry = inputs[name]
+            reference.writestr(name, archive.read(entry))
+        offline.resources(reference, checkout)
+        check.check_stage(reference, snapshot, checkout)
+    check.prepare.check_sdl(snapshot / check.SDL, snapshot / check.CORE)
+    check.check_core(snapshot / check.CORE)
+    return {name: snapshot / name.removeprefix(check.PREFIX) for name in names}
+
+
+def select(inputs, sources, snapshot, stage, checkout, boost, cargo):
+    if BASE not in sources or any(name.startswith(PREFIX) for name in sources):
+        raise ValueError('Missing Beta 1 source supplement or conflicting iPhone sources')
+    selected = candidate(inputs, stage, checkout, snapshot)
+    if checkout_digest(checkout) != CHECKOUT_SHA256:
+        raise ValueError('Unexpected patched iPhone source tree')
+    recipe = {name: regular(ROOT / name).read_bytes() for name in RECIPE}
+    if platform.kit.runtime.digest(recipe) != RECIPE_SHA256:
+        raise ValueError('Review the changed iPhone patches and build scripts')
+    extras = {PREFIX + name: data for name, data in recipe.items()}
+    extras.update({PREFIX + 'templates/' + name: data for name, data in offline.templates(checkout).items()})
+    pins = {name: sha256(data).hexdigest() for name, data in extras.items()}
+    lock = (offline.BUILDER / 'platform-archives.sha256').read_text().splitlines()
+    pins[BASE], = [line.split()[0] for line in lock if line.split()[1] == offline.SUPPLEMENT]
+
+    def include(name, path, digest):
+        platform.check_pin(regular(path), digest)
+        extras[PREFIX + name] = path
+        pins[PREFIX + name] = digest
+
+    components = json.loads((ROOT / 'engines/symbian/source-lock.json').read_text())['components']
+    headers, = [item for item in components if item['path'] == 'src/external/ext-boost']
+    include(headers['archive'], boost, headers['sha256'])
+    for name, digest, _ in cargo_cache.archives(cargo_cache.packages(checkout)):
+        include('cargo/' + name, cargo / name, digest)
+
+    inputs.update(selected)
+    sources.update(extras)
+    return {'checkout_sha256': CHECKOUT_SHA256, 'sources': pins,
+            'inputs': {name: sha256(path.read_bytes()).hexdigest() for name, path in selected.items()}}
+
+
+def verify(path, pins, prefix=PREFIX):
+    """Check what was actually written, including the unchanged nested source archive."""
+    with ZipFile(path) as archive:
+        names = set(archive.namelist())
+        extra = {name for name in names if name.startswith(prefix)} - pins.keys()
+        if extra:
+            raise ValueError(f'Unexpected iPhone member: {min(extra)}')
+        for name, expected in pins.items():
+            if name not in names:
+                raise ValueError(f'Missing iPhone member: {name}')
+            with archive.open(name) as stream:
+                if file_digest(stream, 'sha256').hexdigest() != expected:
+                    raise ValueError(f'Changed iPhone member: {name}')
+
+
+def record(review, sources, data, digest):
+    verify(data, review['inputs'], check.PREFIX)
+    review['platform_inputs_sha256'] = digest
+    sources[REPORT] = (json.dumps(review, sort_keys=True, indent=2) + '\n').encode()
+    return {**review['sources'], REPORT: sha256(sources[REPORT]).hexdigest()}

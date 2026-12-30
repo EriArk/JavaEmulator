@@ -6,6 +6,7 @@ from contextlib import ExitStack
 from hashlib import sha256
 from pathlib import Path
 import shutil
+import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
@@ -113,13 +114,18 @@ def write(path, files):
     return f'{digest.hexdigest()}  {path.name}'
 
 
-def prepare(directories, boards, target):
+def prepare(directories, boards, target, *, iphone_candidate=None):
     if target.exists() or target.is_symlink():
         raise ValueError(f'Use a new destination: {target}')
     paths = archives(directories)
     target.parent.mkdir(parents=True, exist_ok=True)
     with ExitStack() as stack, TemporaryDirectory(dir=target.parent) as temp:
         inputs, sources = layers(paths, boards, stack)
+        if iphone_candidate is not None:
+            # Only the opt-in path needs the iPhone checks and Python 3.11 Cargo reader.
+            # No historical layer can run after this selection.
+            import iphone_candidate as iphone
+            review = iphone.select(inputs, sources, Path(temp) / 'iphone', *iphone_candidate)
         work = Path(temp) / 'pair'
         work.mkdir()
         data = work / 'platform-inputs.zip'
@@ -128,8 +134,12 @@ def prepare(directories, boards, target):
         with ZipFile(data) as archive:
             platform.check_inputs(archive)
         kit.check_inputs(data)
+        if iphone_candidate is not None:
+            source_pins = iphone.record(review, sources, data, sums[0].split()[0])
         sums.append(write(code, sources))
         kit.check_sources(code)
+        if iphone_candidate is not None:
+            iphone.verify(code, source_pins)
         (work / 'SHA256SUMS').write_bytes(('\n'.join(sums) + '\n').encode())
         work.rename(target)
     print(f'Prepared {len(inputs)} platform inputs and {len(sources)} source entries.')
@@ -141,9 +151,12 @@ if __name__ == '__main__':
     cli.add_argument('--archives', action='append', type=Path, required=True,
                      help='Directory with historical release archives. Repeat to search several directories.')
     cli.add_argument('--boards', type=Path, required=True, help='Directory from engines/boards/kit.py export')
+    cli.add_argument('--iphone-candidate', type=Path, nargs=4,
+                     metavar=('STAGE', 'CHECKOUT', 'BOOST_ZIP', 'CARGO_ARCHIVES'),
+                     help='Select a separate offline.py build/iphone tree and its verified build sources')
     cli.add_argument('output', type=Path)
     args = cli.parse_args()
     try:
-        prepare(args.archives, args.boards, args.output)
-    except (OSError, BadZipFile, ValueError) as error:
+        prepare(args.archives, args.boards, args.output, iphone_candidate=args.iphone_candidate)
+    except (OSError, BadZipFile, ValueError, subprocess.CalledProcessError) as error:
         cli.error(str(error))

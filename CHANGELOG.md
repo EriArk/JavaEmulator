@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Separate iPhone build inputs
+
+**Local tooling.** Added an opt-in iPhone stage and source inventory for a future private platform pair. [Ten host tests](docs/checks/2026-12-30-sdl-candidate.md) passed, including rejection of mixed outputs and missing sources. No production pair or APK changed.
+
 ## 2026-12-30 — ExEn row and column effects
 
 **Local only.** The portable ExEn interpreter can execute horizontal and vertical image shifts on 8-bit targets. [Generated effects and the Crazy Cobra regression](docs/checks/2026-12-30-exen-followup.md) ran on Linux. The game checked scrolling only. No device or release check.
