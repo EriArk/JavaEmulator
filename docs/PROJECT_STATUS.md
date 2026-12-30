@@ -16,16 +16,18 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
-## Signed ARM64 RC 12 candidate, private (2026-12-30)
+## ARM64 RC 12 verified on Retroid, pending publication (2026-12-30)
 
-The [signed candidate](checks/2026-12-30-rc12-signed.md) from `690fdedb` (355) passed 532 JVM tests and package verification. All 59 ARM64 platform entries remain. The replacement certificate and `io.github.eriark.abyssme.app` require [manual transfer](LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12) from RC 11. The [five source and input archives](releases/v1.0.0-rc.12/SHA256SUMS) are staged. No device install, populated transfer or publication yet. The earlier same-ID build is retired.
-
-The [draft notes](releases/v1.0.0-rc.12.md) cover touch defaults, game
-folders and board diagnostics. The earlier [source snapshot](checks/2026-12-30-rc12.md),
-[builder and Museum fix](checks/2026-12-30-rc12-builder.md) and
-[old-ID unsigned package](checks/2026-12-30-rc12-unsigned.md) are historical
-checkpoints. [RC 11](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.11)
-was the first public release listed on 30 December.
+[RC 12](releases/v1.0.0-rc.12.md) from `690fdedb` passed [532 JVM tests and
+package verification](checks/2026-12-30-rc12-signed.md). The 59 ARM64
+platform entries remain. The replacement certificate and package require
+[manual transfer](LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12) from RC 11.
+On a [Retroid Pocket Classic](checks/2026-12-30-rc12-retroid.md), the
+restored RMS move, favorite, per-game controls and named touch profile
+survived. ESPboy and Thumby Color reached a race. Original Thumby restored
+the Donut Clicker counter. The existing combined tester and sampled saves
+were unchanged. The [APK and five archives](releases/v1.0.0-rc.12/SHA256SUMS)
+remain staged. ARMv7 remains on RC 11.
 
 ## ExEn restored a Crazy Cobra turn on Android (#60, #161) (2026-12-30)
 
