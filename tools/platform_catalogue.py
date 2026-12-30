@@ -190,10 +190,11 @@ def run(args):
             config = path.read_text(encoding="utf-8")
             build_type = match(r'\bBUILD_TYPE\s*=\s*"([^"]+)"', config, "build type")
             version = match(r'\bVERSION_NAME\s*=\s*"([^"]+)"', config, "APK version")
-            if build_type != "release" or "v" + version != published["tag"]:
-                raise ValueError(f"{abi} BuildConfig does not match the published release {published['tag']}")
-            old_labels, ids = registry(config_flags(config), published["revision"])
-            check_ids(inventory(published, abi), ids, f"Published {abi} at {published['revision']}")
+            release = published.get(f"{abi}_release", published)
+            if build_type != "release" or "v" + version != release["tag"]:
+                raise ValueError(f"{abi} BuildConfig does not match its published release {release['tag']}")
+            old_labels, ids = registry(config_flags(config), release["revision"])
+            check_ids(inventory(published, abi), ids, f"Published {abi} at {release['revision']}")
             if any(i >= len(labels) or labels[i] != old_labels[i] for i in ids):
                 raise ValueError("Published shelf IDs have changed identity; review the catalogue")
 
@@ -229,7 +230,7 @@ if __name__ == "__main__":
     parser.add_argument("--write", action="store_true", help="regenerate only the two marked README sections")
     parser.add_argument("--tester-config", type=Path, help="verify against the combined generated BuildConfig.java")
     parser.add_argument("--release-configs", type=Path, nargs=2, metavar=("ARM64", "ARMV7"),
-                        help="replay published inventories with generated configs and the pinned Git revision")
+                        help="replay published inventories with generated configs and the pinned Git revision for each ABI")
     try:
         run(parser.parse_args())
     except (ValueError, OSError, subprocess.CalledProcessError, sqlite3.Error) as error:

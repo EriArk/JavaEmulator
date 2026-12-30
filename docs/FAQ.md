@@ -246,7 +246,7 @@ Legacy layouts](SHARED_PROFILES.md#touch-layout-templates).
 
 **Snap to grid (RC 7).** Tap the grid icon in the layout editor to align button centers on a 16 dp grid. Drag a button until the guides line up with another button. The arrows move to the next grid line along one axis. Tap the icon again for free movement. The editor remembers this choice. Switching the grid on leaves existing positions alone.
 
-**RC 10.** From the Library, open the game’s **Controls**.
+**RC 10 through RC 12.** From the Library, open the game’s **Controls**.
 Pick the layout above **Edit touch layout**, move a button and tap **Save**.
 This writes the layout for that game and returns to Controls. The game stays
 closed. From the pause dock, **Layout → Save** resumes play. Other pending
@@ -275,7 +275,7 @@ Some old Java games use numeric `2/4/6/8` for movement and `5` for action rather
 
 - Try the **Phone Keypad** so you can press those actual digits.
 - With a **physical controller**, use **Controller mapping** and the built-in **Numpad 2/4/6/8** preset.
-- For the **virtual gamepad** in **RC 10 and RC 11**, open the game’s **Controls → Edit touch layout → Buttons**. Under **Button**, select a virtual button, choose the digit it should send and tap **Save**. For example, assign `2` to Up. This saves the mapping for that game and leaves physical-controller mappings alone.
+- For the **virtual gamepad** in **RC 10 through RC 12**, open the game’s **Controls → Edit touch layout → Buttons**. Under **Button**, select a virtual button, choose the digit it should send and tap **Save**. For example, assign `2` to Up. This saves the mapping for that game and leaves physical-controller mappings alone.
 
 The **Use layout → Try changes → Keep** steps above apply to RC 1. If another setting still prompts you to try changes, check the preview and choose **Keep** or **Undo**.
 

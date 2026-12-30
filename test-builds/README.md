@@ -5,9 +5,9 @@ not one of the old experimental APKs in this directory.
 
 ## Current release candidate
 
-[AbyssME 1.0.0 RC 11](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.11) ships two signed APKs for Android 10 and newer (build 354). ARM64 offers 59 platforms. ARMv7 offers Java ME and Mophun. Update over the matching public installation to retain your library and saves.
+[AbyssME 1.0.0 RC 12](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.12) ships an ARM64 APK for Android 10 and newer (build 355, 59 platforms). **Keep RC 11 installed.** The signing identity changed. [Transfer your library](../docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12) before removing anything. For ARMv7, use [RC 11](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.11) for Java ME and Mophun.
 
-[Release notes](../docs/releases/v1.0.0-rc.11.md) · [SHA-256 checksums](../docs/releases/v1.0.0-rc.11/SHA256SUMS)
+[Release notes](../docs/releases/v1.0.0-rc.12.md) · [SHA-256 checksums](../docs/releases/v1.0.0-rc.12/SHA256SUMS)
 
 ## Historical files
 

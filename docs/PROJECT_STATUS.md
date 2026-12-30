@@ -16,9 +16,12 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
-## ARM64 RC 12 verified on Retroid, pending publication (2026-12-30)
+## ARM64 RC 12 published (2026-12-30)
 
-[RC 12](releases/v1.0.0-rc.12.md) from `690fdedb` passed [532 JVM tests and
+[Download RC 12 for ARM64](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.12) (build 355).
+The [release notes](releases/v1.0.0-rc.12.md) cover shared touch defaults,
+folder indexing and installation, and the restored native board runtimes.
+The build from `690fdedb` passed [532 JVM tests and
 package verification](checks/2026-12-30-rc12-signed.md). The 59 ARM64
 platform entries remain. The replacement certificate and package require
 [manual transfer](LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12) from RC 11.
@@ -26,8 +29,10 @@ On a [Retroid Pocket Classic](checks/2026-12-30-rc12-retroid.md), the
 restored RMS move, favorite, per-game controls and named touch profile
 survived. ESPboy and Thumby Color reached a race. Original Thumby restored
 the Donut Clicker counter. The existing combined tester and sampled saves
-were unchanged. The [APK and five archives](releases/v1.0.0-rc.12/SHA256SUMS)
-remain staged. ARMv7 remains on RC 11.
+were unchanged. All seven release files were publicly accessible. The
+[APK and five archive checksums](releases/v1.0.0-rc.12/SHA256SUMS) matched
+GitHub's digests. A fresh public APK download matched the tested binary.
+ARMv7 remains on [RC 11](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.11).
 
 ## ExEn restored a Crazy Cobra turn on Android (#60, #161) (2026-12-30)
 
@@ -1333,7 +1338,7 @@ The local combined tester reached the authored frame rates during World 1-1 in S
 
 ## ESPboy and Thumby Color native Formula 1 (2026-12-10)
 
-**Public build exception.** [RC 11 inspection](checks/2026-12-26-board-runtimes.md) found neither native board runtime in the public ARM64 APK.
+**ARM64 release history.** Both native board runtimes were missing from [RC 11](checks/2026-12-26-board-runtimes.md). [RC 12 on Retroid](checks/2026-12-30-rc12-retroid.md#board-paths-in-the-same-signed-rc-12) reached a race on each platform.
 
 The local combined ARM64 tester can import the original ESPboy BIN and Thumby Color UF2 on their existing shelves. ESPboy requires a player-supplied silicon ROM. Native board compatibility is experimental. [Retroid checks, audio and flash persistence](checks/2026-12-10-native-boards.md)
 

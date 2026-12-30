@@ -11,13 +11,21 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
-## 2026-12-30 — RC 12 ARM64 transfer and board checks
+## 2026-12-30 — AbyssME 1.0.0 RC 12 for ARM64
 
-**Signed candidate.** Verified the [manual RC 11 transfer on Retroid](docs/checks/2026-12-30-rc12-retroid.md) with a saved move, favorite, individual layout and shared profile. Formula 1 ran on both ESPboy and Thumby Color. Donut Clicker kept its progress on original Thumby. Keep RC 11 installed while [transferring your library](docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12).
+**Released.** [Download build 355](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.12). **Keep RC 11 installed.** The signing key changed. RC 12 installs alongside RC 11 and requires [manual library transfer](docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12). ARMv7 stays on RC 11.
+
+- Save an imported layout as the default for all platforms. Games with individual layouts keep their settings.
+- See names and icons during folder scanning. Install selected games or all compatible entries without recording plays. Forgetting a source keeps installed games, original files and saves.
+- Run native ESPboy and Thumby Color games with the restored runtimes. Native ESPboy BIN games require a player-supplied silicon ROM.
+
+[Release notes](docs/releases/v1.0.0-rc.12.md) · [Checksums](docs/releases/v1.0.0-rc.12/SHA256SUMS) · [Build and publication checks](docs/checks/2026-12-30-rc12-signed.md)
+
+Verified the [manual RC 11 transfer on Retroid](docs/checks/2026-12-30-rc12-retroid.md) with a saved move, favorite, individual layout and shared profile. Formula 1 ran on both ESPboy and Thumby Color. Donut Clicker kept its progress on original Thumby.
 
 ## 2026-12-30 — Signed ARM64 RC 12 candidate, private
 
-**Private candidate.** Signed ARM64 RC 12 with the replacement identity and verified the [APK and corresponding sources](docs/checks/2026-12-30-rc12-signed.md). Retained the 59 platform entries, all prior notice paths and both board modules. Keep RC 11 installed for [manual transfer](docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12). Device verification remains pending.
+**Private candidate.** Signed ARM64 RC 12 with the replacement identity and verified the [APK and corresponding sources](docs/checks/2026-12-30-rc12-signed.md). Retained the 59 platform entries, all prior notice paths and both board modules. This preceded the [Retroid checks](docs/checks/2026-12-30-rc12-retroid.md).
 
 ## 2026-12-30 — RC 12 side-by-side installation, source only
 
