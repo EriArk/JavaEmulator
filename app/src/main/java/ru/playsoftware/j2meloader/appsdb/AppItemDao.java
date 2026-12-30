@@ -56,8 +56,8 @@ public interface AppItemDao {
 	@Insert(onConflict = OnConflictStrategy.IGNORE)
 	long insertIndexed(AppItem item);
 
-	@Query("SELECT EXISTS(SELECT 1 FROM apps WHERE sourceKey = :key OR sourceUri = :uri "
-			+ "OR id IN (SELECT appId FROM source_aliases WHERE sourceKey = :key))")
+	@Query("SELECT EXISTS(SELECT 1 FROM apps WHERE preparationState IS NOT 'detached' AND (sourceKey = :key OR sourceUri = :uri "
+			+ "OR id IN (SELECT appId FROM source_aliases WHERE sourceKey = :key)))")
 	boolean containsIndexedSource(String key, String uri);
 
 	@Update
@@ -75,7 +75,8 @@ public interface AppItemDao {
 	@Query("DELETE FROM apps")
 	void deleteAll();
 
-	@Query("SELECT * FROM apps WHERE title = :name AND author = :vendor")
+	@Query("SELECT * FROM apps WHERE title = :name AND author = :vendor AND preparationState IS NOT 'detached' "
+			+ "ORDER BY preparationState = 'ready' DESC, id LIMIT 1")
 	AppItem get(String name, String vendor);
 
 	@Query("SELECT * FROM apps WHERE id = :id")
@@ -84,7 +85,7 @@ public interface AppItemDao {
 	@Query("SELECT * FROM apps WHERE sourceKey = :sourceKey LIMIT 1")
 	AppItem getBySourceKey(String sourceKey);
 
-	@Query("SELECT * FROM apps WHERE sourceHash = :hash ORDER BY id")
+	@Query("SELECT * FROM apps WHERE sourceHash = :hash AND preparationState IS NOT 'detached' ORDER BY id")
 	List<AppItem> getBySourceHash(String hash);
 
 	@Query("SELECT apps.* FROM apps JOIN source_aliases ON apps.id = source_aliases.appId "
@@ -93,4 +94,22 @@ public interface AppItemDao {
 
 	@Insert(onConflict = OnConflictStrategy.REPLACE)
 	void rememberSourceAlias(SourceAlias alias);
+
+	@Query("SELECT indexedTitle FROM folder_links WHERE document = :document AND uri = :uri LIMIT 1")
+	String indexedTitle(String document, String uri);
+
+	@Query("SELECT * FROM folder_links")
+	List<FolderLink> folderLinks();
+
+	@Insert(onConflict = OnConflictStrategy.REPLACE)
+	void linkFolder(List<FolderLink> links);
+
+	@Query("DELETE FROM folder_links WHERE folder = :folder")
+	void unlinkFolder(String folder);
+
+	@Query("SELECT * FROM apps WHERE sourceUri IS NOT NULL OR sourceKey IS NOT NULL ORDER BY id")
+	List<AppItem> sourcedGames();
+
+	@Query("SELECT * FROM source_aliases")
+	List<SourceAlias> sourceAliases();
 }

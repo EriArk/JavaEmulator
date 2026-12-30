@@ -68,7 +68,7 @@ public class DatabaseMigrationTest {
 		oldDatabase(root, "J2ME-apps.db", 1, false);
 		try (AppDatabase db = AppDatabase.open(context, root.getPath())) {
 			assertNull(db.appItemDao().get(42));
-			assertEquals(4, db.getOpenHelper().getWritableDatabase().getVersion());
+			assertEquals(5, db.getOpenHelper().getWritableDatabase().getVersion());
 		}
 		assertFalse(new File(root, "abyssme.db").exists());
 		assertTrue(new File(root, "J2ME-apps.db").exists());
@@ -91,8 +91,9 @@ public class DatabaseMigrationTest {
 				db.appItemDao().insert(item);
 			}
 		}
-		// Recreate the actual v3 table set and version, without a v4 Room identity.
+		// Recreate the actual v3 table set and version, without the current Room identity.
 		try (SQLiteDatabase old = SQLiteDatabase.openDatabase(new File(root, "abyssme.db").getPath(), null, 0)) {
+			old.execSQL("DROP TABLE folder_links");
 			old.execSQL("DROP TABLE source_aliases");
 			old.execSQL("DROP TABLE room_master_table");
 			old.setVersion(3);

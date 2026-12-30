@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Remembered folder links and migration (#196)
+
+Added [folder membership and reconnect support](docs/checks/2026-12-30-folder-catalog.md) locally. A removal count is checked again at confirmation and shared cards retain a URI through a remaining source. The previous schema and user files are preserved during migration.
+
 ## 2026-12-30 — Prebuilt images for the private ARM64 preview
 
 Added an opt-in [image check for joint builds](docs/checks/2026-12-30-joint-warm.md) so a shared builder can decline a cold build before upload. No production job or release was started.

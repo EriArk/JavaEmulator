@@ -115,6 +115,19 @@ public class AppRepository implements SharedPreferences.OnSharedPreferenceChange
 		return appItemDao.getAll(new MutableSortSQLiteQuery(this, orderTerms));
 	}
 
+	public synchronized FolderCatalog folders() {
+		if (closed || db == null) throw new IllegalStateException("Library unavailable");
+		return new FolderCatalog(context, db);
+	}
+
+	/** Worker thread. Preserve intentional renames when promoting a preview to an installation. */
+	public boolean isFolderTitleCustom(AppItem app) {
+		String uri = app.getSourceUri();
+		if (uri == null) return false;
+		String title = appItemDao.indexedTitle(FolderCatalog.document(uri), uri);
+		return title != null && !title.equals(app.getTitle());
+	}
+
 	public synchronized void insert(AppItem item) {
 		if (closed) return;
 		AppItemDao dao = appItemDao;
@@ -334,7 +347,7 @@ public class AppRepository implements SharedPreferences.OnSharedPreferenceChange
 	}
 
 	private static class MutableSortSQLiteQuery implements SupportSQLiteQuery {
-		private static final String SELECT = "SELECT * FROM apps ORDER BY ";
+		private static final String SELECT = "SELECT * FROM apps WHERE preparationState IS NOT 'detached' ORDER BY ";
 		private final AppRepository repository;
 		private final String[] orderTerms;
 

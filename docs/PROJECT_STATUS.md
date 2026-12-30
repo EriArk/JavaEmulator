@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Remembered folder links and migration (#196) (2026-12-30)
+
+Room v5 tracks each document separately from the grants used to read it. Forgetting a folder keeps installations and hides only the unique source cards. Older cards retain their IDs, edits, favorites, play history and art on reconnection. [Five migration and two catalog checks](checks/2026-12-30-folder-catalog.md) passed on isolated Waydroid. A real removable volume and in-place user upgrade remain open.
+
 ## Prebuilt images for the private ARM64 preview (2026-12-30)
 
 The optional Linux joint builder can verify two existing image IDs and the build recipes under one server lock before it requests private inputs. It skips both Docker builds, checks again and starts the selected image by ID without a pull. [17 local tests](checks/2026-12-30-joint-warm.md) passed. The server, trusted image IDs and APK are unverified.

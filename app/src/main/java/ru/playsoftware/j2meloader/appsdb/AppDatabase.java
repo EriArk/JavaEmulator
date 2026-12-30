@@ -28,7 +28,7 @@ import java.io.File;
 
 import ru.playsoftware.j2meloader.applist.AppItem;
 
-@Database(entities = {AppItem.class, SourceAlias.class}, version = 4, exportSchema = true)
+@Database(entities = {AppItem.class, SourceAlias.class, FolderLink.class}, version = 5, exportSchema = true)
 public abstract class AppDatabase extends RoomDatabase implements AutoCloseable {
 
 	public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
@@ -67,6 +67,14 @@ public abstract class AppDatabase extends RoomDatabase implements AutoCloseable 
 		}
 	};
 
+	public static final Migration MIGRATION_4_5 = new Migration(4, 5) {
+		@Override public void migrate(SupportSQLiteDatabase db) {
+			db.execSQL("CREATE TABLE folder_links (folder TEXT NOT NULL, document TEXT NOT NULL, "
+					+ "uri TEXT NOT NULL, indexedTitle TEXT, PRIMARY KEY(folder, document))");
+			db.execSQL("CREATE INDEX index_folder_links_document ON folder_links(document)");
+		}
+	};
+
 	public static synchronized AppDatabase open(Context context, String dir) {
 		return open(context, dir, null);
 	}
@@ -80,7 +88,7 @@ public abstract class AppDatabase extends RoomDatabase implements AutoCloseable 
 				context.getApplicationContext(),
 				AppDatabase.class,
 				database.getAbsolutePath())
-				.addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+				.addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
 				.enableMultiInstanceInvalidation();
 		if (queryExecutor != null) builder.setQueryExecutor(queryExecutor);
 		return builder.build();
