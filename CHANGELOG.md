@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Gamebuino Classic controller defaults
+
+Kept Gamebuino Classic Start and Select mapped to B and C in the pre-launch editor. [Four baseline failures and six passing checks](docs/checks/2026-12-30-gamebuino-controls.md).
+
 ## 2026-12-30 — Recover missing native ESPboy and Thumby Color images
 
 Fixed native board reimport for incomplete ESPboy and Thumby Color cards. [Host checks](docs/checks/2026-12-30-board-life.md) covered direct and ZIP recovery with saved data intact.

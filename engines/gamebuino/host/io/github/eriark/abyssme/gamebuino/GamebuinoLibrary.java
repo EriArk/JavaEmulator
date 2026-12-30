@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.zip.*;
 import ru.playsoftware.j2meloader.applist.GameArtwork;
+import ru.playsoftware.j2meloader.config.ProfileModel;
 import ru.playsoftware.j2meloader.handheld.CartridgeLibrary;
 
 public final class GamebuinoLibrary extends CartridgeLibrary {
@@ -18,6 +19,9 @@ public final class GamebuinoLibrary extends CartridgeLibrary {
     @Override protected String filename(Properties info) { return "game.hex"; }
     @Override protected String variant(Properties info) { return "Gamebuino Classic"; }
     @Override protected String platformName(Properties info) { return variant(info); }
+
+    // Keep the web player's Start → B and Select → C defaults. Classic ignores Libretro's 9 and 7.
+    @Override protected void configureProfile(ProfileModel profile) {}
 
     @Override protected void inspectImage(File file, String name, Properties info) throws IOException {
         if (!cartridge(name)) throw new IOException("Choose a Gamebuino Classic HEX program");

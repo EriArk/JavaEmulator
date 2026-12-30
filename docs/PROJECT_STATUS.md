@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Gamebuino Classic controller defaults (2026-12-30)
+
+Local #190 and #194 work. Before first launch the Classic game card now shows the same Start and Select actions as the web player. Remapping A keeps those defaults. [Six host cases](checks/2026-12-30-gamebuino-controls.md) passed, including the web key handler. Explicit older 9 and 7 assignments need manual remapping. No change to META.
+
 ## Recover missing native ESPboy and Thumby Color images (2026-12-30)
 
 Local #185 and #113 follow-up. Reimporting a matching BIN or UF2 repairs a card whose metadata survived. ESPboy now records the correct source hash when switching between ZIP and direct imports. [Generated host cases](checks/2026-12-30-board-life.md) retained titles, favorites, flash and the richer LGE header. An installed APK missing board modules still requires an update.
