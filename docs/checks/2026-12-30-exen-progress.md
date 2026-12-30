@@ -39,3 +39,22 @@ image was derived from the probe's own data. This does not demonstrate
 conversion of an actual Handyplay slot or all historical saves.
 
 No Android APK, physical input, UI rendering, device update or release test.
+
+## Earlier save guidance in the portable player
+
+After startup the host distinguishes copied progress from a separate
+older history. When only the earlier state slot exists, it explains which
+player can read it. The older slot stays intact. The portable player uses
+its own slot. This is an English launch notice in the experimental host.
+
+I linked the updated [JNI bridge](../../engines/exen/portable/jni/bridge.cpp)
+on Linux against the same interpreter objects. The library exported all
+11 expected JNI methods. Java 11 bytecode built with the regular player
+selected still references `abyssexen` and `slot.exnstate`. The portable
+binding passed [JniProbe progress](../../tools/exen-probe/JniProbe.java)
+with `-Xcheck:jni`, the owner's Crazy Cobra file and local V2 simulator
+data. The five generated directories contained no history, an earlier slot,
+a matching plain EEPROM, both earlier files or a truncated EEPROM. I
+checked guidance, a separate checkpoint, cold reopen and preservation of
+the originals. No real earlier slot was converted. Android toast display
+and the separate Handyplay library were not exercised.

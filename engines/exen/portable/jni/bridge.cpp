@@ -184,6 +184,11 @@ extern "C" JNIEXPORT jboolean JNICALL CORE(start)(JNIEnv *env, jclass, jstring g
     catch (...) { failure("start"); return false; }
 }
 
+extern "C" JNIEXPORT jint JNICALL CORE(priorProgress)(JNIEnv *, jclass) {
+    std::lock_guard lock(player.mutex);
+    return player.session ? static_cast<jint>(player.session->priorProgress) : 0;
+}
+
 extern "C" JNIEXPORT void JNICALL CORE(stop)(JNIEnv *, jclass) {
     player.stop();
 }

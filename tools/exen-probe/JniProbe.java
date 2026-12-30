@@ -128,10 +128,60 @@ public final class JniProbe {
         throw new AssertionError("No frame after resume");
     }
 
+    private static void progress(String game, Path root) throws IOException {
+        String[] scenarios = {"fresh", "slot", "eeprom", "both", "short"};
+        byte[] plain = null;
+        for (String scenario : scenarios) {
+            Path saves = Files.createDirectory(root.resolveSibling("earlier-" + scenario));
+            Path old = saves.resolve("slot.exnstate"), eeprom = saves.resolve("eeprom.dat");
+            boolean slot = scenario.equals("slot") || scenario.equals("both");
+            boolean matching = scenario.equals("eeprom") || scenario.equals("both");
+            if (slot) Files.writeString(old, "original state");
+            if (matching) Files.write(eeprom, plain);
+            if (scenario.equals("short")) Files.writeString(eeprom, "short");
+            check(ExenCore.start(game, saves.toString()), "Start with " + scenario);
+            try {
+                String note = ExenCore.progressNotice(saves.toFile());
+                if (scenario.equals("fresh")) {
+                    check(note == null, "Spurious prior progress");
+                    byte[] saved = Files.readAllBytes(saves.resolve("portable/eeprom.bin"));
+                    check(saved.length == 2064, "Expected EEP1");
+                    plain = Arrays.copyOfRange(saved, 12, 2060);
+                } else {
+                    check(note != null && note.contains("Handyplay"), "Missing guidance for " + scenario);
+                    check(note.toLowerCase(java.util.Locale.ROOT).contains("copied") == matching, "Wrong import result");
+                    check(note.contains("save state") == slot, "Wrong earlier state guidance");
+                }
+                if (slot) {
+                    check(!Files.exists(saves.resolve(ExenCore.SLOT)), "Offered legacy load");
+                    check(ExenCore.checkpoint(saves.toString(), true), "Could not create independent slot");
+                }
+            } finally {
+                ExenCore.stop();
+            }
+            if (scenario.equals("fresh")) continue;
+            check(ExenCore.start(game, saves.toString()), "Second start");
+            try {
+                check(ExenCore.progressNotice(saves.toFile()) == null, "Imported twice");
+                if (slot) check(ExenCore.checkpoint(saves.toString(), false), "Independent load failed");
+            } finally {
+                ExenCore.stop();
+            }
+            if (slot) check(Files.readString(old).equals("original state"), "Changed old slot");
+            if (matching) check(Arrays.equals(Files.readAllBytes(eeprom), plain), "Changed old EEPROM");
+            if (scenario.equals("short")) check(Files.readString(eeprom).equals("short"), "Changed short file");
+        }
+        System.out.println("Earlier ExEn progress, guidance, isolated slots and cold starts passed");
+    }
+
     public static void main(String[] args) throws Exception {
         String mode = args[0], game = args[1], saves = args[2];
         check(ExenCore.exited() && ExenCore.SLOT.equals("portable/slot.exnstate"), "Core selection");
         manual(!mode.equals("clock"));
+        if (mode.equals("progress")) {
+            progress(game, Path.of(saves));
+            return;
+        }
         int[] icon = ExenCore.icon(game);
         check(icon != null && icon.length == 2 + icon[0] * icon[1], "Game icon");
         check(ExenCore.start(game, saves), "Start failed");

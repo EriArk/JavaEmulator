@@ -81,7 +81,7 @@ JNI = {
     'nokia': ('NokiaCore', COMMON + ' input setPaused checkpoint error'),
     'moto': ('MotoCore', COMMON + ' key pen cancel checkpoint error'),
     'gp2x': ('Gp2xCore', COMMON + ' axes pen checkpoint error'),
-    'exen': ('ExenCore', COMMON + ' checkpoint geometry icon'),
+    'exen': ('ExenCore', COMMON + ' checkpoint geometry icon priorProgress'),
     'gamebuinometa': ('MetaCore', COMMON),
     'tinyarcade': ('TinyCore', COMMON),
     'picosystem': ('PicoCore', COMMON),

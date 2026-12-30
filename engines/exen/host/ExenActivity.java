@@ -27,6 +27,9 @@ public final class ExenActivity extends HandheldActivity {
             prepareSession(new File(Config.getConfigsDir(),"exen-" + id));
             if (!ExenCore.start(game.getPath(),saves.getPath())) throw new IOException("Could not load the ExEn game or its system files");
             sessionStarted(getIntent().getStringExtra("title"));
+            String notice = ExenCore.progressNotice(saves);
+            if (notice != null)
+                android.widget.Toast.makeText(this, notice, android.widget.Toast.LENGTH_LONG).show();
         } catch (IOException | LinkageError e) { fail(e.toString()); }
     }
     @Override protected void more(ru.playsoftware.j2meloader.input.GameMenuDialog menu) {

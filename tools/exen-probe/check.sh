@@ -101,7 +101,7 @@ export JAVA_TOOL_OPTIONS="-Xms16m -Xmx150m -XX:+UseSerialGC -XX:ActiveProcessorC
 jni=(-I"$jdk/include" -I"$jdk/include/linux" -shared -Wl,-z,defs -fvisibility=hidden)
 run "${cxx[@]}" "${jni[@]}" "$src/jni/bridge.cpp" "${objects[@]}" "$zlib" -o "$out/host.so"
 run nm -D --defined-only "$out/host.so" >"$out/symbols"
-[[ $(grep -c ' Java_io_github_eriark_abyssme_exen_ExenCore_' "$out/symbols") == 10 ]]
+[[ $(grep -c ' Java_io_github_eriark_abyssme_exen_ExenCore_' "$out/symbols") == 11 ]]
 if grep -q JniProbe "$out/symbols"; then exit 1; fi
 run "${cxx[@]}" "${jni[@]}" -DEXEN_HOST_TEST "$src/jni/bridge.cpp" "${objects[@]}" "$zlib" \
     -o "$out/libabyssexen_portable.so"
@@ -122,7 +122,7 @@ JAVA
             engines/exen/host/ExenCore.java "$probe/JniProbe.java"
     fi
 done
-for mode in record replay clock; do
+for mode in record replay clock progress; do
     run "$jdk/bin/java" -Xcheck:jni -Djava.library.path="$out" -cp "$out/classes" \
         io.github.eriark.abyssme.exen.JniProbe "$mode" "$game" "$out/data/jni"
 done

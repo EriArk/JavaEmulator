@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Explain separated ExEn histories
+
+Added guidance for existing Handyplay progress in the portable ExEn player. Verified 11 JNI exports and five host-side cold starts. [Evidence](docs/checks/2026-12-30-exen-progress.md).
+
 ## 2026-12-30 — Joint ARM64 debug selection
 
 Added an opt-in joint ARM64 debug target and input and package checks for the public and portable sets. The public selection is unchanged. [Host evidence and limits](docs/checks/2026-12-30-joint-preview.md).

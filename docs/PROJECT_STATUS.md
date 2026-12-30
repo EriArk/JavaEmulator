@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Explain separated ExEn histories (2026-12-30)
+
+On the local independent player, a startup notice distinguishes an inherited plain image from an older save that needs Handyplay. [Five generated histories](checks/2026-12-30-exen-progress.md#earlier-save-guidance-in-the-portable-player) passed across JNI on Linux. Android rendering and real slot conversion were not tested.
+
 ## Joint ARM64 debug selection (2026-12-30)
 
 A local #161 integration target selects 89 shelves, including 30 additions to the 59 public IDs. ExEn keeps ID 73. Siemens remains separate. The [selection and staging checks](checks/2026-12-30-joint-preview.md) passed on the host, including both projected registries, 41 rejected options and 34 retained RC 11 components. No joint APK or device acceptance yet.
