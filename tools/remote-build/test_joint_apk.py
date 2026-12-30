@@ -1,8 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Focused Android tool result checks. No SDK, APK, keys or device required."""
+"""Focused Android output and ZIP checks. No SDK, APK, keys or device required."""
+from io import BytesIO
+from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 import joint_apk as android
 
@@ -66,12 +70,55 @@ TREE = """  E: manifest (line=1)
 """
 
 
+class WebOsAssets(unittest.TestCase):
+    def setUp(self):
+        work = TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.assets = Path(work.name)
+        self.bridge = {'assets/webos/mojo.js': b'mojo', 'assets/licenses/webos-art.txt': b'credit'}
+        for name, data in self.bridge.items():
+            source = self.assets / name.removeprefix('assets/')
+            source.parent.mkdir()
+            source.write_bytes(data)
+
+    def check(self, entries):
+        archive = BytesIO()
+        with ZipFile(archive, 'w') as package:
+            package.writestr('assets/webos/enyo/build/enyo-build.js', b'enyo')
+            package.writestr('assets/licenses/other.txt', b'other')
+            for name, data in entries:
+                package.writestr(name, data)
+        android.check_webos(archive, self.assets)
+
+    def test_bridge_with_staged_framework_and_unrelated_assets(self):
+        self.check(self.bridge.items())
+
+    def test_missing_empty_stale_or_duplicate_bridge_file(self):
+        for name, data in self.bridge.items():
+            for changed in (None, b'', data.upper()):
+                entries = self.bridge.copy()
+                if changed is None:
+                    del entries[name]
+                else:
+                    entries[name] = changed
+                with self.subTest(name=name, changed=changed), self.assertRaisesRegex(ValueError, name):
+                    self.check(entries.items())
+            with self.subTest(duplicate=name), self.assertWarns(UserWarning), self.assertRaisesRegex(ValueError, name):
+                self.check([*self.bridge.items(), (name, data)])
+
+    def test_desktop_applet_is_excluded_even_below_enyo(self):
+        for folder in ('assets/webos/', 'assets/webos/enyo/lib/'):
+            with self.subTest(folder=folder), self.assertRaisesRegex(ValueError, 'webOSconnect_1_3.jar'):
+                self.check([*self.bridge.items(), (folder + 'webOSconnect_1_3.jar', b'd')])
+
+
 class AndroidOutput(unittest.TestCase):
     def test_android_tools_check_the_same_file(self):
-        with patch.object(subprocess, 'check_call') as call, \
+        with patch.object(android, 'check_webos') as bridge, patch.object(subprocess, 'check_call') as call, \
                 patch.object(subprocess, 'check_output', side_effect=[CERTS, BADGING, TREE]) as result:
             report = android.inspect('candidate.apk', ELEMENT)
         call.assert_called_once_with(['zipalign', '-c', '-p', '4', 'candidate.apk'])
+        bridge.assert_called_once_with('candidate.apk')
         self.assertEqual([c.args[0] for c in result.call_args_list],
                          [['apksigner', 'verify', '--print-certs', 'candidate.apk'],
                           ['aapt', 'dump', 'badging', 'candidate.apk'],

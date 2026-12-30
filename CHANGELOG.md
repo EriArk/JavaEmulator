@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Verify webOS bridge files in the joint package
+
+Added checks for missing, duplicate and changed webOS bridge files and a desktop applet that must stay out of the APK. The [local comparison](docs/checks/2026-12-30-joint-contents.md) passed on those assets in RC 11.
+
 ## 2026-12-30 — Apply an imported touch profile immediately
 
 A saved touch layout can be used as the default directly from import. The editor compares fractional positions as they are stored and still rejects actual edits. [Waydroid checks](docs/checks/2026-12-30-touch-android.md) cover Android Open and Share, local exceptions, duplicate names, restoring previous defaults and relaunch.

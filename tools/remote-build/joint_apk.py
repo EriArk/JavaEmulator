@@ -1,9 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Confirm the packaged application identity and ABI directly from the joint debug APK."""
+"""Check the joint debug APK and the webOS assets supplied by its Android bridge."""
+import argparse
+from pathlib import Path
 import re
 import subprocess
 from xml.etree.ElementTree import Element
+from zipfile import BadZipFile, ZipFile
 
+WEBOS_ASSETS = Path(__file__).resolve().parents[2] / 'engines/webos/bridge/src/main/assets'
 APP_ID = 'io.github.eriark.abyssme.jointcheck.debug'
 PREFIX = 'io.github.eriark.abyssme.'
 FACTORY = PREFIX + 'wp7.EngineFactory'
@@ -19,6 +23,21 @@ PRIVATE = (
 TRUE = '(type 0x12)0xffffffff'
 FALSE = '(type 0x12)0x0'
 COMPONENT_TAGS = ('activity', 'receiver', 'provider', 'service')
+
+
+def check_webos(apk, assets=WEBOS_ASSETS):
+    """The staged Enyo comparison skips the desktop applet and never sees these bridge files."""
+    with ZipFile(apk) as package:
+        names = package.namelist()
+        for name in names:
+            if name.startswith('assets/webos/') and name.endswith('/webOSconnect_1_3.jar'):
+                raise ValueError(f'Unexpected webOS desktop applet {name}')
+        for relative in ('webos/mojo.js', 'licenses/webos-art.txt'):
+            name = 'assets/' + relative
+            expected = (assets / relative).read_bytes()
+            if (not expected or names.count(name) != 1 or package.getinfo(name).file_size != len(expected)
+                    or package.read(name) != expected):
+                raise ValueError(f'Missing, duplicate or changed webOS asset {name}')
 
 
 def check_manifest(tree):
@@ -124,4 +143,16 @@ def inspect(apk, element):
     certificates = subprocess.check_output(['apksigner', 'verify', '--print-certs', apk], text=True)
     badging = subprocess.check_output(['aapt', 'dump', 'badging', apk], text=True)
     tree = subprocess.check_output(['aapt', 'dump', 'xmltree', apk, 'AndroidManifest.xml'], text=True)
-    return parse(badging, certificates, element['versionCode'], element['versionName'], tree)
+    report = parse(badging, certificates, element['versionCode'], element['versionName'], tree)
+    check_webos(apk)
+    return report
+
+
+if __name__ == '__main__':
+    cli = argparse.ArgumentParser(description='Check webOS bridge assets in an unsigned or debug APK without Android tools.')
+    cli.add_argument('--check-webos', required=True, type=Path, metavar='APK')
+    args = cli.parse_args()
+    try:
+        check_webos(args.check_webos)
+    except (OSError, BadZipFile, ValueError) as exc:
+        cli.error(str(exc))

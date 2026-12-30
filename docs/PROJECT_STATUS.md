@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Verify webOS bridge files in the joint package (2026-12-30)
+
+For #161, [the joint APK inspector](checks/2026-12-30-joint-contents.md) now checks the Mojo adapter and art notice and rejects the excluded desktop applet. All 11 focused tests passed. Both files in the stored RC 11 APK matched the current sources. A complete joint APK remains unverified.
+
 ## Apply an imported touch profile immediately (2026-12-30)
 
 Fixed the false profile-change warning when a newly saved layout has fractional button positions. [Android evidence](checks/2026-12-30-touch-android.md) for #190 and #194 includes a two-app import, 35 passing tests, two board mappings, phone-only extras, one game override, undo and three process starts. The square keyboard still clipped the name prompt in this run. These are private Waydroid control tests.

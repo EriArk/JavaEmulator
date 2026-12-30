@@ -9,6 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 from test_joint_apk import BADGING, CERTS, TREE
 
@@ -74,7 +75,10 @@ class Driver(unittest.TestCase):
                 reports.mkdir(parents=True)
                 (reports / 'TEST-sample.xml').write_text('<testsuite tests="1"/>')
             meta = dict(applicationId=ID, elements=[dict(outputFile='fixture.apk', versionName='test', versionCode=354)])
-            (folder / 'fixture.apk').write_bytes(b'command probe only')
+            assets = HERE.parents[1] / 'engines/webos/bridge/src/main/assets'
+            with ZipFile(folder / 'fixture.apk', 'w') as archive:
+                for name in ('webos/mojo.js', 'licenses/webos-art.txt'):
+                    archive.write(assets / name, 'assets/' + name)
             (out / 'NDK-LINKS.json').write_bytes(b'{}')
             # Run the embedded writer against a private directory with the two verifiers stubbed.
             self.assertEqual(CONTAINER.count("<<'PY'\n"), 1)
