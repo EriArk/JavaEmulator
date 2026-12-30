@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "vm.h"
+#include "math_state.h"
 
 #include <algorithm>
 #include <cstdint>
 
 namespace exn {
 namespace {
-constexpr Word mathClass = 21, objectClass = 29, classClass = 30, stringClass = 33;
+constexpr Word objectClass = 29, classClass = 30, stringClass = 33;
 constexpr Word bufferClass = 35, cloneableClass = 41, catalogClass = 52, propertyClass = 53;
 constexpr Word byteType = 0x90, charType = 0x55, longType = 0x6e, referenceType = 0x99;
 constexpr Word bufferLimit = 0x4000;
@@ -98,11 +99,11 @@ std::span<Word> mathState(VM &vm) {
     auto &slots = vm.state.statics[mathClass];
     require(fields <= UINT16_MAX && slots.size() >= fields, "Missing Math statics");
     if (slots.size() == fields) {
-        slots.resize(fields + 2);
+        slots.resize(fields + mathStateWords);
         slots[fields] = 1;
         slots[fields + 1] = vm.state.seed = 0xc800;
     }
-    require(slots.size() == fields + 2, "Invalid Math state");
+    require(slots.size() == fields + mathStateWords, "Invalid Math state");
     return std::span<Word>(slots).subspan(fields);
 }
 

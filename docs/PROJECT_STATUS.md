@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Crazy Cobra Arena checkpoint recovery (#60, #161) (2026-12-30)
+
+On Linux the independent ExEn player [finished level 002 and opened Arena](checks/2026-12-30-exen-level.md). A valid save after the first Arena pickup exposed two unhandled Math fields. [The changed reader](checks/2026-12-30-exen-math.md) restored the next pickup with identical pixels, PCM and final state. Private player only.
+
 ## bada OSP second game save (#75, #161) (2026-12-30)
 
 [A Linux BadaDoom sequence](checks/2026-12-30-bada-storage.md#partial-game-check-on-the-same-day) created a second save while preserving the first file byte for byte. Cold loading the second file remains open. No engine or public package change.

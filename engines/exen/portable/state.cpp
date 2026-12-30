@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #include "vm.h"
+#include "math_state.h"
 
 #include <algorithm>
 #include <utility>
@@ -143,9 +144,13 @@ void VM::restore(Bytes encoded, const std::function<void(const State &)> &before
             std::all_of(initialized.begin(), initialized.end(), [](Byte flag) { return flag <= 1; }),
             "Invalid ExEn class flags");
     next.initialized.assign(initialized.begin(), initialized.end());
-    for (const auto &c : classes) {
-        auto slots = in.words(c.statics);
-        require(slots.size() == c.statics, "Truncated ExEn static fields");
+    for (size_t i = 0; i < classes.size(); ++i) {
+        const size_t declared = classes[i].statics;
+        auto slots = in.words(declared + (i == mathClass ? mathStateWords : 0));
+        // Before the first Math call a valid checkpoint contains only the declared fields.
+        require(slots.size() == declared ||
+                (i == mathClass && slots.size() == declared + mathStateWords &&
+                 std::int32_t(slots[declared]) > 0), "Invalid ExEn static fields");
         next.statics.push_back(std::move(slots));
     }
     const Word count = in.word();

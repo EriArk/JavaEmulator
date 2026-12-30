@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Crazy Cobra Arena checkpoint recovery (#60, #161)
+
+Fixed valid EXP1 and EXP2 checkpoints containing the ExEn Math period and random accumulator. [A focused test](docs/checks/2026-12-30-exen-math.md) covered their absence, the next random values, ten invalid layouts and a real [Crazy Cobra continuation](docs/checks/2026-12-30-exen-level.md). No save format or public backend change.
+
 ## 2026-12-30 — bada OSP second game save (#75, #161)
 
 Recorded a [two-contact movement and shooting case](docs/checks/2026-12-30-bada-storage.md#partial-game-check-on-the-same-day) and creation of a second save on a disposable card. A second process has yet to open that file.

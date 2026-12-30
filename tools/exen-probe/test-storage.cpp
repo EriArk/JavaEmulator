@@ -7,6 +7,7 @@
 #include <fstream>
 #include <iostream>
 #include <sys/resource.h>
+#include <zlib.h>
 
 namespace {
 using namespace exn;
@@ -37,6 +38,82 @@ Word read(Session &s) {
     return s.vm.arrayObject(ref).slots[0];
 }
 
+Buffer checkpoint(const VM &vm, bool legacy) {
+    auto bytes = vm.save();
+    if (legacy) {
+        // EXP1 ends after the heap. With no melody the EXP2 trailer is ten words.
+        require(vm.state.music.data.empty(), "Expected a silent checkpoint");
+        bytes.resize(bytes.size() - 40);
+        bytes[3] = '1';
+        fixture::put32(bytes, bytes.size() - 4, crc32(0, bytes.data(), bytes.size() - 4));
+    }
+    return bytes;
+}
+
+void mathCheckpoints(const Path &game, const Path &system, const Path &card, bool legacy) {
+    constexpr Word math = 21; // V2 exen.Math
+    require(fs::create_directory(card), "Need a fresh Math card");
+    Session s(game, card, system);
+    auto &vm = s.vm;
+    const auto slot = card / "portable/slot.exnstate", eeprom = card / "portable/eeprom.bin";
+    set(s, 42);
+    require(vm.program.classes.at(math).statics == 2 && vm.state.statics.at(math).size() == 2,
+            "Expected two declared V2 Math fields");
+    vm.state.statics[math] = {123, 456};
+    const auto plain = checkpoint(vm, legacy);
+    const auto original = readGame(eeprom);
+    vm.native(113, std::array{37u});
+    vm.native(120, std::array{1u});
+    require(vm.native(121, {}).lo == 0x85967cb5 && vm.native(121, {}).lo == 0x8000f09a &&
+            vm.state.statics[math] == Words{123, 456, 37, 0x80007f20}, "Math checkpoint setup");
+    const auto saved = checkpoint(vm, legacy);
+    VM donor = vm;
+    require(vm.native(121, {}).lo == 0x05985cca && vm.native(121, {}).lo == 0x000ae3b0,
+            "Uninterrupted Math sequence");
+    const auto continued = vm.save();
+
+    write(slot, plain);
+    s.checkpoint(false);
+    require(checkpoint(vm, legacy) == plain && vm.native(114, {}).lo == 1 &&
+            vm.native(121, {}).lo == 0x05980cb6, "Math fields before first native call");
+    set(s, 53);
+    const auto live = vm.save(), current = readGame(eeprom);
+    require(current != original, "Expected distinct live EEPROM");
+    // Serialize a separate VM so every malformed vector has a matching shape and CRC.
+    auto reject = [&] {
+        const auto bad = checkpoint(donor, legacy);
+        write(slot, bad);
+        rejects([&] { s.checkpoint(false); });
+        require(vm.save() == live && readGame(eeprom) == current && readGame(slot) == bad,
+                "Rejected static fields changed play, EEPROM or slot");
+    };
+    auto &fields = donor.state.statics[math];
+    fields.resize(2);
+    auto &other = donor.state.statics.at(vm.program.entry);
+    other.insert(other.end(), {37, 0x80007f20});
+    reject();
+    other.resize(other.size() - 2);
+    fields.push_back(37);
+    reject();
+    fields.insert(fields.end(), {0x80007f20, 1});
+    reject();
+    fields.pop_back();
+    for (Word period : {0u, 0x80000000u}) {
+        fields[2] = period;
+        reject();
+    }
+
+    std::cout << (legacy ? "EXP1" : "EXP2") << " Math defaults and five rejections passed\n";
+    write(slot, saved);
+    s.checkpoint(false);
+    require(checkpoint(vm, legacy) == saved && readGame(slot) == saved && readGame(eeprom) == original &&
+            vm.native(114, {}).lo == 37 && vm.native(121, {}).lo == 0x05985cca &&
+            vm.native(121, {}).lo == 0x000ae3b0 && vm.save() == continued,
+            "Math restore lost declared fields, period, RNG or EEPROM");
+    s.stop();
+    std::cout << (legacy ? "EXP1" : "EXP2") << " Math pair and following RNG passed\n";
+}
+
 void limitWrites(auto test) {
     // The soft limit affects this test process only. Force a short first
     // write followed by EFBIG while the previous slot still exists.
@@ -51,7 +128,7 @@ void limitWrites(auto test) {
     std::signal(SIGXFSZ, old);
 }
 
-void test(const Path &root, const Path &simulator) {
+void test(const Path &root, const Path &simulator, bool mathOnly) {
     const auto system = root / "system", a = root / "card-a", b = root / "card-b";
     require(fs::create_directory(root), "Use a new scratch directory");
     fs::create_directory(system);
@@ -61,6 +138,9 @@ void test(const Path &root, const Path &simulator) {
     const auto gameA = a / "game.exn", gameB = b / "game.exn";
     auto generated = fixture::synthetic();
     write(gameA, generated);
+    mathCheckpoints(gameA, system, root / "math-exp2", false);
+    mathCheckpoints(gameA, system, root / "math-exp1", true);
+    if (mathOnly) return;
     generated[0x4e] ^= 1; // a different edition with the same title and ID
     write(gameB, generated);
     const Buffer original{9, 8, 7};
@@ -188,8 +268,9 @@ void test(const Path &root, const Path &simulator) {
 
 int main(int argc, char **argv) {
     try {
-        require(argc == 3, "Usage: test-storage new-scratch-directory gensimu.exe");
-        test(argv[1], argv[2]);
+        const bool mathOnly = argc == 4 && std::string_view(argv[3]) == "--math";
+        require(argc == 3 || mathOnly, "Usage: test-storage new-scratch-directory gensimu.exe [--math]");
+        test(argv[1], argv[2], mathOnly);
     } catch (const std::exception &e) {
         std::cerr << e.what() << '\n';
         return 1;
