@@ -21,8 +21,10 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 The [live catalogue check](checks/2026-12-31-app-updates.md) verified
 revision 26 with both RC 11 offers. RC 12 has a new package and APK
 certificate. Its updater needs an offer for that identity in a higher
-revision. The local signing tool now checks feed separation and key
-continuity. Neither channel was updated.
+revision. On Retroid, RC 7 fetched tester revision 21 and downloaded the
+verified RC 11 tester from Nextcloud. Its 90 IDs include Siemens. The
+local signing tool now checks feed separation and key continuity.
+Neither channel was updated.
 
 ## Private tester inventory (2026-12-30)
 
@@ -49,7 +51,8 @@ matched their pins. The Linux builder client can reuse an owner-opened
 The 89-platform target still needs a real build, distribution review and
 device checks. No new private tester or feed was delivered. The last
 [recorded tester distribution](checks/2026-12-20-rc11.md) was RC 11
-(90 platforms, feed 21). Its current Nextcloud contents were not rechecked.
+(90 platforms, feed 21). The [31 December check](checks/2026-12-31-app-updates.md)
+confirmed the offer and download through the installed client.
 
 ## ARM64 RC 12 published (2026-12-30)
 

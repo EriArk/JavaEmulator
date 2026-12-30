@@ -16,7 +16,9 @@ combined builds; released experimental features are explicitly identified.
 **Local release tooling.** [Signing checks](docs/checks/2026-12-31-app-updates.md)
 reject mixed channels, wrong APK certificates and a catalogue key that
 installed clients would reject. The public endpoint still serves revision 26.
-No update was offered to RC 12 and no tester feed was published.
+No update was offered to RC 12. The RC 7 tester on Retroid retrieved
+revision 21 and downloaded the existing 90-platform RC 11 tester. The APK
+matched the signed offer. No installation or new feed publication followed.
 
 ## 2026-12-30 — Combined tester checks and ARM64 compilation
 
