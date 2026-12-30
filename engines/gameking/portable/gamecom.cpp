@@ -107,6 +107,9 @@ void resetAudio(Console &system) {
 // An old core ignores the inactive page and clears the tag on its next
 // save, so stale audio cannot be mistaken for a newly recorded phase.
 constexpr size_t tagOffset = 105;
+// The core admits the saved-data prompt once per boot, but CSP2 omits
+// that decision. Older saves have zero here, as on a fresh console.
+constexpr size_t promptSeenOffset = tagOffset + 4;
 constexpr size_t stateBytes = 66184;
 constexpr size_t audioOffset = stateBytes - sizeof(SM8521::display_buffer)
                                - sizeof(SM8521::committed_vram_page);
@@ -230,6 +233,7 @@ void resumeAudio(Console &system, const AudioState &s) {
 
 void save(uint8_t *out) {
     sm8521_serialize(&active->cpu, out, stateBytes);
+    out[promptSeenOffset] = !active->cpu.allow_data_found_prompt;
     if (active->saveAudio && active->cpu.vsync_enabled && !active->cpu.committed_vram_valid) {
         const auto sound = capture(*active);
         std::memcpy(out + tagOffset, audioTag, 4);
@@ -242,7 +246,7 @@ uint32_t le32(const uint8_t *p) {
 bool restore(const uint8_t *in) {
     // Pinned CSP2 layout. Bound counters before handing them to clock
     // loops. No host pointers, audio queue or ROMs are part of this state.
-    if (le32(in) != 0x43535032 || (in[25] != 1 && in[25] != 2) ||
+    if (le32(in) != 0x43535032 || (in[25] != 1 && in[25] != 2) || in[promptSeenOffset] > 1 ||
         (in[12] | (in[13] << 8)) >= SM8521_SCREEN_WIDTH + 16 ||
         le32(in+56) >= SM8521_CPU_CLOCK_HZ || le32(in+68) >= 1600 ||
         le32(in+40) >= 0x7fffffff) return false;
@@ -264,6 +268,7 @@ bool restore(const uint8_t *in) {
         }
     }
     if (!sm8521_unserialize(&active->cpu, in, stateBytes)) return false;
+    active->cpu.allow_data_found_prompt = !in[promptSeenOffset];
     resetAudio(*active);
     // Keep a legacy snapshot byte-identical until the guest runs again.
     active->saveAudio = hasAudio;

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Game.com saved-data prompt after restore
+
+Fixed skipped or repeated Game.com saved-data prompts after loading a checkpoint. [Generated two-slot cases](docs/checks/2026-12-30-gamecom-slots.md) cover SRAM, input, LCD and PCM across process restart. Older saves still load and allow the next prompt.
+
 ## 2026-12-30 — Windows Phone XNA on Android ART
 
 Ran [Tide Lights and Chimes](docs/checks/2026-12-30-wp7-android.md) on the Android XNA player in three separate processes. The saved puzzle reopened, solved and restarted. Mono and right-panned playback were accepted. The private test used Android 13 x86_64.

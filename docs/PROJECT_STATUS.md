@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Game.com saved-data prompt after restore (2026-12-30)
+
+The Game.com adapter preserves whether the guest has already seen its one-time saved-data prompt. The [Linux regression](checks/2026-12-30-gamecom-slots.md) matched two uninterrupted reference runs and six earlier snapshots. A zero slot before the first frame was a display indicator. Slot 2 remained selected. No hardware or retail game check.
+
 ## Windows Phone XNA on Android ART (2026-12-30)
 
 The [isolated Waydroid probe](checks/2026-12-30-wp7-android.md) drove the portable Player with Tide Lights, verified posted pixels and restored a save in another Android process. The Chimes diagnostic confirmed two audio starts. These original XAPs do not establish retail compatibility, physical controls or audible output.
