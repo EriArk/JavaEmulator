@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## ExEn restored a Crazy Cobra turn on Android (#60, #161) (2026-12-30)
+
+An isolated [x86-64 Android player](checks/2026-12-30-exen-android.md) imported the name and icon before launch, read level 002 from a copied guest record and restored a manual slot across two processes. Both runs and a Linux trace agreed on 12 observed displays. This used the independent internal player. The public engine selection is unchanged.
+
 ## Crazy Cobra Arena checkpoint recovery (#60, #161) (2026-12-30)
 
 On Linux the independent ExEn player [finished level 002 and opened Arena](checks/2026-12-30-exen-level.md). A valid save after the first Arena pickup exposed two unhandled Math fields. [The changed reader](checks/2026-12-30-exen-math.md) restored the next pickup with identical pixels, PCM and final state. Private player only.

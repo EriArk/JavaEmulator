@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — ExEn restored a Crazy Cobra turn on Android (#60, #161)
+
+Checked Crazy Cobra with the [production installer and game activity in a private host](docs/checks/2026-12-30-exen-android.md). Verified earlier progress stayed intact, A and Up worked, Show FPS appeared, and the manual slot survived exit and a cold launch. Inputs were injected on Android x86-64.
+
 ## 2026-12-30 — Crazy Cobra Arena checkpoint recovery (#60, #161)
 
 Fixed valid EXP1 and EXP2 checkpoints containing the ExEn Math period and random accumulator. [A focused test](docs/checks/2026-12-30-exen-math.md) covered their absence, the next random values, ten invalid layouts and a real [Crazy Cobra continuation](docs/checks/2026-12-30-exen-level.md). No save format or public backend change.
