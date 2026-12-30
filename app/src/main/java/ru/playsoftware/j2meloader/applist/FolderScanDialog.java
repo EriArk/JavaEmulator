@@ -3,97 +3,338 @@ package ru.playsoftware.j2meloader.applist;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.fragment.app.DialogFragment;
-import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
+import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import ru.playsoftware.j2meloader.R;
-import ru.playsoftware.j2meloader.appsdb.AppRepository;
-import ru.playsoftware.j2meloader.catalog.GameFolderIndexer;
+import ru.playsoftware.j2meloader.applist.FolderBatch.Item;
+import ru.playsoftware.j2meloader.applist.FolderBatch.State;
+import ru.playsoftware.j2meloader.applist.FolderJob.Page;
+import ru.playsoftware.j2meloader.applist.FolderJob.Work;
+import ru.playsoftware.j2meloader.appsdb.FolderCatalog;
+import ru.playsoftware.j2meloader.catalog.AdditionalGames;
 import ru.playsoftware.j2meloader.input.GameMenuDialog;
 
-/** Folder indexing is transactional, unlike a queue of independent shelf installs. */
+/** The library and settings share one picker, scan and install queue. */
 public final class FolderScanDialog extends DialogFragment {
-    private Scan scan;
+    public static final String CHANGED = "game-folders-changed";
+    private static final String TAG = "folder-scan";
+    private static final int PAGE_SIZE = 24;
+    private final ActivityResultLauncher<Uri> picker = registerForActivityResult(
+            new ActivityResultContracts.OpenDocumentTree(), this::picked);
+    private FolderJob job;
+    private Work progressPage;
+    private TextView progress;
+    private boolean pickingFirst;
 
-    static FolderScanDialog create(Uri folder) {
+    static int libraryLabel(Context context) {
+        return FolderCatalog.hasFolders(context) ? R.string.settings_game_folders : R.string.library_add_folder;
+    }
+
+    static void openLibrary(Context context, FragmentManager manager) {
+        open(manager, !FolderCatalog.hasFolders(context));
+    }
+
+    public static void open(FragmentManager manager) {
+        open(manager, false);
+    }
+
+    private static void open(FragmentManager manager, boolean add) {
+        if (manager.isStateSaved() || manager.findFragmentByTag(TAG) != null) return;
         FolderScanDialog dialog = new FolderScanDialog();
         Bundle args = new Bundle();
-        args.putParcelable("folder", folder);
+        args.putBoolean("add", add);
         dialog.setArguments(args);
-        return dialog;
+        dialog.show(manager, TAG);
     }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         setCancelable(false);
-        scan = new ViewModelProvider(this).get(Scan.class);
-        if (state == null) start();
-        else if (scan.thread == null) scan.message.setValue(getString(R.string.setup_interrupted));
-        scan.message.observe(this, text -> { if (isResumed()) render(); });
+        job = new ViewModelProvider(this).get(FolderJob.class);
+        pickingFirst = state == null ? requireArguments().getBoolean("add") : state.getBoolean("picking");
+        AppListModel model = new ViewModelProvider(requireActivity()).get(AppListModel.class);
+        job.start(requireActivity().getApplication(), model.getAppRepository(),
+                state != null && state.getBoolean("interrupted"), pickingFirst);
+        job.display.observe(this, page -> { if (isResumed()) render(); });
+        if (pickingFirst && state == null) picker.launch(null);
     }
 
-    private void start() {
-        AppRepository repository = new ViewModelProvider(requireActivity()).get(AppListModel.class).getAppRepository();
-        scan.start(requireContext().getApplicationContext(), repository, requireArguments().getParcelable("folder"));
+    @Override public void onSaveInstanceState(Bundle out) {
+        out.putBoolean("interrupted", job.work != null || job.batch != null);
+        out.putBoolean("picking", pickingFirst);
+        super.onSaveInstanceState(out);
+    }
+
+    private void picked(Uri folder) {
+        boolean first = pickingFirst;
+        pickingFirst = false;
+        if (folder == null) {
+            if (first) dismiss();
+            return;
+        }
+        try {
+            requireContext().getContentResolver().takePersistableUriPermission(folder,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        } catch (SecurityException temporaryGrant) {
+            // Use the current read grant. A lost grant can be renewed from the source list.
+        }
+        job.scan(folder, false);
     }
 
     @Override public Dialog onCreateDialog(Bundle state) {
-        GameMenuDialog menu = new GameMenuDialog(requireContext(), getString(R.string.library_add_folder));
+        GameMenuDialog menu = new GameMenuDialog(requireContext(), "");
         menu.useEdgePanel();
+        menu.setCanceledOnTouchOutside(false);
         return menu;
     }
 
-    @Override public void onResume() { super.onResume(); render(); }
+    @Override public void onResume() {
+        super.onResume();
+        render();
+    }
+
+    @Override public void onDestroyView() {
+        progress = null;
+        progressPage = null;
+        super.onDestroyView();
+    }
 
     private void render() {
         GameMenuDialog menu = (GameMenuDialog) requireDialog();
-        String text = scan.message.getValue();
-        menu.page(getString(text == null ? R.string.folders_scanning : R.string.library_add_folder));
-        if (text == null) {
-            Runnable cancel = () -> { scan.thread.interrupt(); dismiss(); };
-            menu.action(getString(android.R.string.cancel), android.R.drawable.ic_menu_close_clear_cancel, cancel);
-            menu.setBackAction(cancel);
+        if (job.work != null) {
+            working(menu);
             return;
         }
-        menu.message(text);
-        if (scan.retry) {
-            menu.action(getString(R.string.system_retry), android.R.drawable.ic_popup_sync, this::start);
-            menu.action(getString(R.string.library_add_folder), R.drawable.ic_setting_folder, () -> {
-                dismiss();
-                getParentFragmentManager().setFragmentResult("choose-folder", new Bundle());
+        progress = null;
+        progressPage = null;
+        if (job.notifySettings) {
+            getParentFragmentManager().setFragmentResult(CHANGED, new Bundle());
+            job.notifySettings = false;
+        }
+        if (job.notifyLibrary) {
+            getParentFragmentManager().setFragmentResult("setup-installed", new Bundle());
+            job.notifyLibrary = false;
+        }
+        menu.artwork();
+        switch (job.page) {
+            case LIST: list(menu); break;
+            case SOURCE: source(menu); break;
+            case CONFIRM: confirm(menu); break;
+            case SCAN: summary(menu, false); break;
+            case RESULTS: summary(menu, true); break;
+            case CHOOSE: games(menu, false); break;
+            case REVIEW: games(menu, true); break;
+            case ITEM: review(menu); break;
+            case ERROR:
+                menu.page(getString(R.string.settings_game_folders));
+                menu.message(job.status);
+                if (job.source != null) menu.action(getString(R.string.system_retry),
+                        R.drawable.ic_theme_update, () -> job.scan(job.source.uri, job.requestedInstall));
+                else menu.action(getString(R.string.system_retry), R.drawable.ic_theme_update, job::list);
+                add(menu);
+                menu.setBackAction(job.source == null ? this::dismiss : job::list);
+                break;
+        }
+    }
+
+    private void working(GameMenuDialog menu) {
+        boolean installing = job.work == Work.INSTALL;
+        if (progressPage != job.work) {
+            progressPage = job.work;
+            int label = installing ? R.string.setup_installing : job.work == Work.SCAN
+                    ? R.string.folders_scanning : job.work == Work.LIST
+                    ? R.string.settings_game_folders : R.string.folders_remove;
+            menu.page(getString(label));
+            progress = menu.statusMessage("");
+            progress.setMaxLines(3);
+            progress.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            if (job.work != Work.REMOVE) {
+                Runnable cancel = job.work == Work.LIST ? this::dismiss : job::stop;
+                menu.action(getString(installing ? R.string.setup_stop : android.R.string.cancel),
+                        R.drawable.ic_popup_close, cancel);
+                menu.setBackAction(cancel);
+            }
+        }
+        progress.setText(installing && job.stopping ? getString(R.string.folders_stopping) : job.status);
+    }
+
+    private void add(GameMenuDialog menu) {
+        menu.action(getString(R.string.library_add_folder), R.drawable.ic_library_plus, () -> picker.launch(null));
+    }
+
+    private void list(GameMenuDialog menu) {
+        menu.page(getString(R.string.settings_game_folders));
+        if (job.sources.isEmpty()) menu.message(getString(R.string.folders_none_selected));
+        add(menu);
+        if (!job.sources.isEmpty()) menu.divider();
+        for (FolderSource source : job.sources) {
+            String availability = getString(source.online ? R.string.folders_available : R.string.folders_offline);
+            String label = source.name + " · " + availability;
+            if (!source.path.isEmpty()) label += "\n" + source.path;
+            menu.action(label, R.drawable.ic_setting_folder, () -> {
+                job.source = source;
+                job.show(Page.SOURCE);
             });
         }
-        menu.action(getString(R.string.menu_close), android.R.drawable.ic_menu_close_clear_cancel, this::dismiss);
         menu.setBackAction(this::dismiss);
     }
 
-    public static final class Scan extends ViewModel {
-        final MutableLiveData<String> message = new MutableLiveData<>();
-        Thread thread;
-        boolean retry;
-
-        void start(Context context, AppRepository repository, Uri folder) {
-            thread = new Thread(() -> {
-                try {
-                    GameFolderIndexer.Result result = GameFolderIndexer.scan(context, folder);
-                    if (Thread.currentThread().isInterrupted()) return;
-                    int added = repository.indexGames(result.games);
-                    GameFolderIndexer.rememberFolder(context, folder);
-                    retry = result.skippedFolders > 0 || result.limited || result.games.isEmpty();
-                    message.postValue(result.summary(context, added));
-                } catch (Exception error) {
-                    if (Thread.currentThread().isInterrupted()) return;
-                    retry = true;
-                    message.postValue(context.getString(R.string.folders_add_failed, error.getMessage()));
-                }
-            }, "library-folder-scan");
-            message.setValue(null);
-            thread.start();
+    private void source(GameMenuDialog menu) {
+        FolderSource source = job.source;
+        menu.page(source.name);
+        if (!source.path.isEmpty()) menu.message(source.path);
+        if (source.online) {
+            menu.primaryAction(getString(R.string.folders_install), R.drawable.ic_theme_download,
+                    () -> job.scan(source.uri, true));
+        } else {
+            menu.message(getString(R.string.folders_offline_help));
+            menu.action(getString(R.string.library_add_folder), R.drawable.ic_setting_folder,
+                    () -> picker.launch(source.uri));
         }
+        menu.action(getString(R.string.folders_rescan), R.drawable.ic_theme_update,
+                () -> job.scan(source.uri, false));
+        menu.divider();
+        menu.action(getString(R.string.folders_remove), R.drawable.ic_popup_close, () -> job.remove(false));
+        menu.setBackAction(job::list);
+    }
 
-        @Override protected void onCleared() { if (thread != null) thread.interrupt(); }
+    private void confirm(GameMenuDialog menu) {
+        menu.confirmationPage(getString(R.string.folders_remove));
+        String count = job.removalCount == 0 ? getString(R.string.folders_no_loss)
+                : getResources().getQuantityString(R.plurals.folders_disappear, job.removalCount, job.removalCount);
+        menu.message(job.source.name + "\n" + (job.countsChanged ? getString(R.string.folders_changed) + "\n" : "")
+                + count + " " + getString(R.string.folders_keep));
+        Runnable cancel = () -> job.show(Page.SOURCE);
+        menu.focusSetting(getString(android.R.string.cancel));
+        menu.action(getString(android.R.string.cancel), R.drawable.ic_popup_back, cancel);
+        menu.action(getString(R.string.folders_remove), R.drawable.ic_popup_close, () -> job.remove(true));
+        menu.setBackAction(cancel);
+    }
+
+    private void summary(GameMenuDialog menu, boolean results) {
+        FolderBatch batch = job.batch;
+        int fresh = batch.count(State.NEW);
+        int installed = batch.count(State.INSTALLED);
+        int present = batch.count(State.PRESENT);
+        int attention = batch.count(State.REVIEW) + batch.count(State.FAILED);
+        int direct = batch.count(State.DIRECT);
+        String title = results ? getString(R.string.folders_results)
+                : job.requestedInstall ? getString(R.string.folders_install) : job.source.name;
+        menu.page(title);
+        String message = results
+                ? getString(R.string.folders_result_counts, installed, present, batch.count(State.FAILED))
+                : getString(R.string.folders_summary, fresh, present, attention);
+        if (batch.items.isEmpty()) message = getString(R.string.folders_no_games);
+        if (results && fresh > 0) message += "\n" + getString(R.string.folders_remaining, fresh);
+        if (direct > 0) message += "\n" + getString(R.string.folders_direct, direct);
+        if (batch.unreadable > 0) message += "\n" + getResources().getQuantityString(
+                R.plurals.folders_unreadable, batch.unreadable, batch.unreadable);
+        if (batch.limited) message += "\n" + getString(R.string.folders_scan_limit);
+        menu.message(message);
+        if (results && batch.retry.isEmpty()) menu.focusSetting(getString(R.string.transfer_done));
+        if (!batch.retry.isEmpty()) {
+            menu.primaryAction(getString(R.string.setup_retry, batch.retry.size()),
+                    R.drawable.ic_theme_update, () -> job.install(batch.retry));
+        }
+        if (fresh > 0) {
+            if (batch.retry.isEmpty()) menu.primaryAction(getString(R.string.folders_install_all),
+                    R.drawable.ic_theme_download, () -> job.install(batch.list(false)));
+            menu.action(getString(R.string.folders_choose), R.drawable.ic_library_list, () -> {
+                job.pageIndex = 0;
+                job.show(Page.CHOOSE);
+            });
+        }
+        if (attention > 0) menu.action(getString(R.string.folders_review, attention),
+                R.drawable.ic_library_search, () -> {
+                    job.pageIndex = 0;
+                    job.show(Page.REVIEW);
+                });
+        if (batch.unreadable > 0 || batch.limited || batch.items.isEmpty())
+            menu.action(getString(R.string.folders_rescan), R.drawable.ic_theme_update,
+                    () -> job.scan(job.source.uri, job.requestedInstall));
+        menu.action(getString(!results && fresh > 0 ? R.string.folders_scan_only : R.string.transfer_done),
+                R.drawable.ic_check, this::dismiss);
+        menu.setBackAction(job::list);
+    }
+
+    private void games(GameMenuDialog menu, boolean review) {
+        List<Item> items = job.batch.list(review);
+        int pages = (items.size() + PAGE_SIZE - 1) / PAGE_SIZE;
+        String heading = review ? getString(R.string.folders_review, items.size()) : getString(R.string.folders_choose);
+        int first = job.pageIndex * PAGE_SIZE;
+        int end = Math.min(items.size(), first + PAGE_SIZE);
+        menu.page(pages > 1 ? heading + "  " + (job.pageIndex + 1) + "/" + pages : heading);
+        if (!review) {
+            Button install = menu.primaryAction(getString(R.string.folders_install_selected, job.selected.size()),
+                    R.drawable.ic_theme_download, () -> job.install(new ArrayList<>(job.selected)));
+            refreshSelection(install);
+            if (first < end && job.selected.isEmpty()) menu.focusSetting(items.get(first).card.getTitle());
+            for (Item item : items.subList(first, end)) {
+                String label = item.card.getTitle();
+                menu.toggle(label, job.selected.contains(item), checked -> {
+                    if (checked) job.selected.add(item);
+                    else job.selected.remove(item);
+                    refreshSelection(install);
+                });
+            }
+        } else {
+            for (Item item : items.subList(first, end)) {
+                String label = item.card.getTitle() + "\n" + getString(item.reason);
+                menu.action(label, R.drawable.ic_setting_message, () -> {
+                    job.item = item;
+                    job.show(Page.ITEM);
+                });
+            }
+        }
+        if (end < items.size()) menu.action(getString(R.string.folders_next),
+                R.drawable.ic_theme_arrow, () -> { job.pageIndex++; job.show(job.page); });
+        if (first > 0) menu.action(getString(R.string.folders_previous),
+                R.drawable.ic_popup_back, () -> { job.pageIndex--; job.show(job.page); });
+        menu.setBackAction(() -> job.show(job.results ? Page.RESULTS : Page.SCAN));
+    }
+
+    private void refreshSelection(Button action) {
+        action.setText(getString(R.string.folders_install_selected, job.selected.size()));
+        action.setEnabled(!job.selected.isEmpty());
+        action.setAlpha(action.isEnabled() ? 1f : 0.5f);
+    }
+
+    private void review(GameMenuDialog menu) {
+        Item item = job.item;
+        menu.page(item.card.getTitle());
+        menu.artwork(item.card.getImagePathExt());
+        menu.message(item.source.displayName + "\n" + getString(item.reason));
+        Runnable back = () -> job.show(Page.REVIEW);
+        if (item.duplicate) {
+            menu.message(getString(R.string.transfer_duplicate_notice));
+            menu.action(getString(R.string.menu_back), R.drawable.ic_popup_back, back);
+            menu.action(getString(R.string.installer_separate), R.drawable.ic_theme_download, job::separateCopy);
+        } else if (item.reason == R.string.folders_ambiguous || item.reason == R.string.folders_manual) {
+            menu.action(getString(R.string.folders_review_one), R.drawable.ic_library_search, () -> {
+                AdditionalGames.install(requireContext(), getParentFragmentManager(), item.source.uri,
+                        false, false, item.source.platform);
+                dismiss();
+            });
+        } else if (item.state == State.FAILED) {
+            menu.action(getString(R.string.system_retry), R.drawable.ic_theme_update,
+                    () -> job.install(java.util.Collections.singletonList(item)));
+        } else {
+            menu.action(getString(R.string.folders_rescan), R.drawable.ic_theme_update,
+                    () -> job.scan(job.source.uri, false));
+        }
+        menu.setBackAction(back);
     }
 }

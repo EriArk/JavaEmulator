@@ -13,34 +13,24 @@ import ru.playsoftware.j2meloader.ui.AppPalette;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Toast;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
 import java.io.IOException;
 import java.util.Collections;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 import ru.playsoftware.j2meloader.R;
-import ru.playsoftware.j2meloader.applist.AppListModel;
-import ru.playsoftware.j2meloader.catalog.GameFolderIndexer;
+import ru.playsoftware.j2meloader.applist.FolderScanDialog;
 import ru.playsoftware.j2meloader.config.ProfilesActivity;
 import ru.playsoftware.j2meloader.info.AboutDialogFragment;
 import ru.playsoftware.j2meloader.util.LogUtils;
 
 public class SettingsFragment extends PreferenceFragmentCompat {
     private android.app.Dialog choiceDialog;
-	private final ExecutorService executor = Executors.newSingleThreadExecutor();
 	private Preference foldersPreference;
-	private final ActivityResultLauncher<Uri> folderLauncher = registerForActivityResult(
-			new ActivityResultContracts.OpenDocumentTree(), this::onFolderSelected);
 
 	@Override
 	public void onCreatePreferences(Bundle bundle, String rootKey) {
@@ -157,8 +147,10 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 				return true;
 			});
 		}
+		getParentFragmentManager().setFragmentResultListener(FolderScanDialog.CHANGED, this,
+				(key, result) -> updateFolderSummary());
 		if (foldersPreference != null) foldersPreference.setOnPreferenceClickListener(preference -> {
-			folderLauncher.launch(null);
+			FolderScanDialog.open(getParentFragmentManager());
 			return true;
 		});
 		Preference storage = findPreference("pref_library_storage");
@@ -423,47 +415,11 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         }
 	}
 
-	private void onFolderSelected(Uri uri) {
-		if (uri == null) return;
-		try {
-			requireContext().getContentResolver().takePersistableUriPermission(uri,
-					Intent.FLAG_GRANT_READ_URI_PERMISSION);
-		} catch (SecurityException ignored) {
-		}
-		AppListModel model = new ViewModelProvider(requireActivity()).get(AppListModel.class);
-		android.content.Context context = requireContext().getApplicationContext();
-		Toast.makeText(context, R.string.folders_scanning, Toast.LENGTH_SHORT).show();
-		executor.execute(() -> {
-			String message;
-			try {
-				GameFolderIndexer.Result result = GameFolderIndexer.scan(context, uri);
-				int added = model.getAppRepository().indexGames(result.games);
-				GameFolderIndexer.rememberFolder(context, uri);
-				message = result.summary(context, added);
-			} catch (Exception error) {
-				if (Thread.currentThread().isInterrupted()) return;
-				android.util.Log.e("GameFolders", "Folder scan failed", error);
-				message = context.getString(R.string.folders_add_failed, error.getMessage());
-			}
-			String status = message;
-			new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
-				Toast.makeText(context, status, Toast.LENGTH_LONG).show();
-				if (isAdded()) updateFolderSummary();
-			});
-		});
-	}
-
 	private void updateFolderSummary() {
 		if (foldersPreference == null) return;
 		int count = getPreferenceManager().getSharedPreferences()
 				.getStringSet("pref_game_folders", Collections.emptySet()).size();
 		foldersPreference.setSummary(count == 0 ? getString(R.string.folders_none_selected)
 				: getResources().getQuantityString(R.plurals.folders_selected, count, count));
-	}
-
-	@Override
-	public void onDestroy() {
-		executor.shutdownNow();
-		super.onDestroy();
 	}
 }

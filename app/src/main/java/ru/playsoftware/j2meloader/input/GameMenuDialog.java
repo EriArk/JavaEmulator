@@ -736,10 +736,15 @@ public final class GameMenuDialog extends Dialog {
     }
 
     public void message(String value) {
+        statusMessage(value);
+    }
+    /** Allows progress changes without rebuilding a focused action or resetting scroll. */
+    public TextView statusMessage(String value) {
         TextView text = new TextView(getContext());
         text.setText(value); text.setTextSize(14); text.setTextColor(ru.playsoftware.j2meloader.ui.AppPalette.color(getContext(), ru.playsoftware.j2meloader.R.color.text_secondary));
         text.setPadding(dp(4), dp(6), dp(4), dp(10));
         content.addView(text, new LinearLayout.LayoutParams(-1, -2));
+        return text;
     }
     public void divider() {
         if (popup == null || content.getChildCount() == 0) return;

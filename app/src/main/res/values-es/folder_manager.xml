@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folders_available">Disponible</string>
+    <string name="folders_offline">No disponible</string>
+    <string name="folders_offline_help">Vuelve a conectar la unidad o a seleccionar la carpeta para recuperar el acceso.</string>
+    <string name="folders_rescan">Explorar de nuevo</string>
+    <string name="folders_install">Instalar juegos</string>
+    <string name="folders_install_all">Instalar todos los juegos compatibles</string>
+    <string name="folders_choose">Seleccionar juegos</string>
+    <string name="folders_install_selected">Instalar seleccionados (%1$d)</string>
+    <string name="folders_scan_only">Mantener solo en la biblioteca</string>
+    <string name="folders_scan_progress">Comprobados (%1$d) · Encontrados (%2$d)</string>
+    <string name="folders_summary">Nuevos (%1$d) · Ya instalados (%2$d) · Por revisar (%3$d)</string>
+    <string name="folders_direct">Listos para jugar sin instalar (%1$d)</string>
+    <string name="folders_review">Revisar (%1$d)</string>
+    <string name="folders_review_one">Revisar paquete</string>
+    <string name="folders_stopping">Finalizando la instalación del juego actual…</string>
+    <string name="folders_progress">Instalando %1$d de %2$d</string>
+    <string name="folders_results">Resultados de la instalación</string>
+    <string name="folders_result_counts">Instalados (%1$d) · Omitidos (%2$d) · Fallidos (%3$d)</string>
+    <string name="folders_remaining">Por instalar (%1$d)</string>
+    <string name="folders_remove">Quitar de la biblioteca</string>
+    <plurals name="folders_disappear">
+        <item quantity="one">%1$d juego sin instalar desaparecerá de la biblioteca.</item>
+        <item quantity="many">%1$d juegos sin instalar desaparecerán de la biblioteca.</item>
+        <item quantity="other">%1$d juegos sin instalar desaparecerán de la biblioteca.</item>
+    </plurals>
+    <string name="folders_no_loss">Todos los juegos seguirán en la biblioteca.</string>
+    <string name="folders_keep">Se conservarán los archivos, los juegos instalados, las partidas guardadas y los ajustes.</string>
+    <string name="folders_changed">La biblioteca ha cambiado. Comprueba el nuevo número de juegos.</string>
+    <string name="folders_previous">Página anterior</string>
+    <string name="folders_next">Página siguiente</string>
+    <string name="folders_ambiguous">Elige un juego o una plataforma</string>
+    <string name="folders_dependency">Falta un archivo del juego</string>
+    <string name="folders_mismatch">Los datos del paquete no coinciden</string>
+    <string name="folders_conflict">Comprueba el juego existente</string>
+    <string name="folders_invalid">Paquete dañado o incompleto</string>
+    <string name="folders_manual">Abre el instalador para revisar el paquete</string>
+    <string name="folders_system_file">Se necesita un archivo del sistema</string>
+    <string name="folders_unreadable_file">No se puede leer el archivo</string>
+    <string name="folders_too_large">El paquete supera los límites de exploración</string>
+    <string name="folders_no_space">Espacio insuficiente</string>
+    <string name="folders_interrupted">Se interrumpió la operación. Vuelve a explorar la carpeta para ver qué queda por instalar.</string>
+</resources>

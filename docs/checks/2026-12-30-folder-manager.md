@@ -1,0 +1,117 @@
+# Library, remembered folders and installation on Android
+
+30 December 2026. Local changes for [#196](https://github.com/EriArk/JavaEmulator/issues/196).
+These APKs were private workflow probes on Waydroid x86_64, Android 13
+(API 33). No release, remote build, production APK or user library was involved.
+
+## What changed
+
+- Library menu → Add folder starts the document picker on the first use.
+  With remembered sources the same row becomes Game folders. The settings
+  preference opens that list even when empty. The plus button still opens
+  a single game. Both folder entry points use [FolderScanDialog](../../app/src/main/java/ru/playsoftware/j2meloader/applist/FolderScanDialog.java)
+  and the existing GameMenuDialog, palette, action icons and focus treatment.
+- The list shows the source label, readable location and availability.
+  Install games refreshes a remembered tree and offers the same choices as
+  a scan. Rescan refreshes previews. Keep in library only needs no second
+  confirmation. One removal confirmation shows how many uninstalled games
+  will disappear, with Cancel initially focused. Loss of access does not
+  block removal. See [membership and migration](2026-12-30-folder-catalog.md).
+- [The queue](../../app/src/main/java/ru/playsoftware/j2meloader/applist/FolderBatch.java)
+  classifies scan results. The user can install all compatible games,
+  select individual titles or review reasons. Stop completes the current
+  item. Retry starts with failed and unfinished items. Selected titles
+  persist across pages of 24 in the same job. Results focus Done after
+  success. A new process asks for a fresh scan after interrupted work.
+- [Java](2026-12-30-folder-install.md), [optional Mophun](2026-12-30-folder-mophun.md)
+  and [managed game providers](2026-12-30-folder-platforms.md) retain their
+  own package validation. Cases needing user input stay in review.
+  The reviewed native routes all need installation. The queue does not
+  assign a directly playable status to an unverified package type.
+
+## Test scope
+
+The isolated test host used the app's MainActivity library, AppsListFragment,
+adapter, appearance and menu code, actual indexer, Room 2.5.2, AppInstaller
+and dx. A test provider returned Android document URIs. The host supplied
+the picker result and test data. Bindings and unrelated destinations, the
+interactive installer dialog, import recovery, storage guard, game engines
+and settings activity were substituted in this run. The test host did not
+compose its own library or menu. Full-screen MenuLayout was applied in the
+second APK as in the application.
+
+All paths below are private directories under `build/test-runs` on the
+workstation. Each run retains evidence and input hashes. The package used
+an isolated test ID and was removed after testing.
+
+| Run | Result |
+| --- | --- |
+| `20261230-084906-16qdrkib` | [Original indexer](2026-12-30-folder-preview.md) reproduced six missing icons without opening a file and two identities for shared documents. |
+| `20261230-092333-c9_e5rxr` | 36 passed, 0 failed. Five migrations, two catalog tests, ten preview tests, fourteen indexer tests and five Java installer tests. Initial UI removal and simulated offline tests are described in the catalog record. |
+| `20261230-093554-lr2cm7yi` | Two catalog tests rechecked after title handling changes. One new queue test passed. Five UI sessions finished with the nine original documents unchanged and zero plays. |
+| `20261230-095505-zsd9zm5x` | One additional scenario ran across a real Android process boundary. The parent stayed unavailable throughout the second phase. See below. |
+
+[FolderBatchTest](../../app/src/androidTest/java/ru/playsoftware/j2meloader/applist/FolderBatchTest.java)
+uses the existing [MIT Sudoku sample](../../test-games/sudoku-j2me/README.md)
+with separate test names. The first case stops a two-game batch after one
+conversion. The second file becomes unreadable and its retry fails. Restoring
+access completes only the unfinished game. The first game's artwork survives.
+A corrupt JAR and a multi-game ZIP remain in review.
+
+### Surviving grant after restart
+
+The second case is `installViaRemainingTreeAfterRestartWithoutRescanning`.
+Its ordinary test path closes and reopens the library. For the local
+two-process run the test host invoked its preparation and verification
+methods separately. It saved only the private directory name, prior process
+ID, card IDs, expected installation path and DEX digest. It did not pass a
+document URI to the next process.
+
+1. `evidence/overlap-start.log`, PID 19855. Scan B, then A, so that the
+   last scan actually selects A. Install one game, write the user icon and
+   save markers and assert the other card uses A. Forget A and close Room.
+2. `evidence/overlap-finish.log`, PID 19904. Reopen with a provider that
+   rejects lookups and reads via A. Only B is remembered. Read the same
+   uninstalled card by ID. Pass its saved URI directly to FolderInstaller
+   without a scan or re-adding A. The recorded open was
+   `content://fixture.batch/tree/pack/document/34`.
+3. The second card became ready in its own directory with a nonempty DEX.
+   Exactly two rows remained. The first game's ID, path, DEX hash, custom
+   icon path and bytes, and test save bytes matched. Both play counts and
+   timestamps stayed zero. The test fails on any activity launch.
+
+APK SHA-256 for this case was
+`711adb37b592ac335873cbafd7caf3db6c90b7300ac01422b36be315499ff1dc`.
+The save is a byte marker. No running game loaded an RMS database.
+
+## Screens and input
+
+`20261230-093554-lr2cm7yi/evidence/ui/index.html` groups 20 original
+captures with hashes and links to session logs. The APK hash was
+`dbac0c093dc24322e7e271cc30663d447e78608d049ad759b23b2f627a9239d9`.
+The test data contained a JAD and JAR pair with MIDlet-Icon, a jar with
+MIDlet-1 artwork, one without an icon, corrupt input, two archives and the
+original Sudoku J2ME pair. This gave seven candidates.
+
+| Shape | Captures and observations |
+| --- | --- |
+| 540 × 960, 240 dpi, Modern AMOLED | `phone-list-before` and `phone-after` show the empty library and the reopened index before conversion. `phone-sources`, `phone-A`, `phone-scan`, `phone-choice` and `phone-result` show the overlapping trees, actions and D-pad selection of Cedar Spring and Sudoku J2ME. Both installed. Focus returned to Done. |
+| 640 × 640, 200 dpi, Classic | `square-before`, `square-scan`, `square-after` and `square-scan-icons` show the first scan and cached icons before installing. On return `square-sources`, `square-install`, `square-result` and `square-review` show two sources, three installed, two skipped and two decisions left to the user. |
+| 960 × 540, 240 dpi, Modern AMOLED | `landscape-ready`, `landscape-sources`, `landscape-A` and `landscape-install` show the right-hand menu. D-pad scrolling reached Game folders. The scan found five installed games and two review items. |
+
+Inspected the list against the [reference list](../../screenshots/releases/v0.7.0-beta.1-r1/list.png),
+[earlier menu](../../screenshots/releases/v0.6.0-beta.1/03-library-menu.png)
+and the owner-reviewed `square-first-count.png` in the initial run.
+The square menu retained Classic separators, amber focus and the existing
+confirmation style. Portrait used a bottom panel, landscape the side panel.
+Touch, injected D-pad, A, B and Back navigated the menus. All eight resource
+sets contain the same 37 names, types and format placeholders with nonempty
+plural forms. Screens were inspected in English.
+
+## Open checks
+
+Check Settings entry in an integrated activity, real persistent grants,
+removable media, larger collections and manual recovery decisions. Test
+the optional engine providers on Android and check the actual ARM64 app,
+an in-place Retroid upgrade, physical controller input and a real game
+save. No GitHub issue was closed or build distributed.

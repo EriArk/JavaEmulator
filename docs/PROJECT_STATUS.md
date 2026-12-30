@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Library folder workflow on Android (#196) (2026-12-30)
+
+A local manager in the Library and Settings source supports index-only, selected and bulk installs, review, retry and removing a source. On Waydroid, the app library showed icons before installation on a phone and in Classic on a square screen. Five titles installed without recording plays. A new Android process converted a shared card using the surviving child URI with the parent denied and no rescan. The other game's DEX, user icon and save marker matched. See [checks and boundaries](checks/2026-12-30-folder-manager.md). Settings navigation, physical media and the full ARM64 app still need checks.
+
 ## Folder installs on managed shelves (#196) (2026-12-30)
 
 The local worker recognizes selected package extensions on 23 shelf IDs. It rechecks the file, game identity, destination and platform with the existing provider. Cases needing a decision stay in review. [Twelve host tests](checks/2026-12-30-folder-platforms.md) include real provider code for a subset of these routes. This does not change the public shelf list or certify every engine.
@@ -42,7 +46,7 @@ An independent decoder now accepts caller-supplied tables in a Linux probe. Synt
 
 ## Game folder metadata before first play (#196) (2026-12-30)
 
-Local source. The old Android indexer reproduced six empty icons and duplicate tree identities on Waydroid. The new reader pairs local JAD and JAR files, extracts bounded artwork and identifies cases for review. Startup cleanup retains the preview cache and pending card art. The new reader passed 21 host tests. Android restart, merge and installation remain separate checks. [Evidence](checks/2026-12-30-folder-preview.md).
+Local source. The old Android indexer reproduced six empty icons and duplicate tree identities on Waydroid. The new reader pairs local JAD and JAR files, extracts bounded artwork and identifies cases for review. Startup cleanup retains the preview cache and pending card art. The new reader passed 21 host tests. See [initial checks](checks/2026-12-30-folder-preview.md) and the [subsequent Android workflow](checks/2026-12-30-folder-manager.md).
 
 ## Indexed draws in Samsung bada OSP (2026-12-30)
 

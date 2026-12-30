@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folders_available">利用可能</string>
+    <string name="folders_offline">利用不可</string>
+    <string name="folders_offline_help">再びアクセスするには、ドライブを接続し直すか、フォルダーを選び直してください。</string>
+    <string name="folders_rescan">再スキャン</string>
+    <string name="folders_install">ゲームをインストール</string>
+    <string name="folders_install_all">対応ゲームをすべてインストール</string>
+    <string name="folders_choose">ゲームを選択</string>
+    <string name="folders_install_selected">選択したゲームをインストール（%1$d件）</string>
+    <string name="folders_scan_only">ライブラリにのみ残す</string>
+    <string name="folders_scan_progress">確認済み %1$d件 · 検出 %2$d件</string>
+    <string name="folders_summary">新規 %1$d件 · インストール済み %2$d件 · 要確認 %3$d件</string>
+    <string name="folders_direct">インストールせずに遊べるゲーム（%1$d件）</string>
+    <string name="folders_review">確認する（%1$d件）</string>
+    <string name="folders_review_one">パッケージを確認</string>
+    <string name="folders_stopping">現在のゲームのインストールが終わるまでお待ちください…</string>
+    <string name="folders_progress">インストール中（%1$d/%2$d）</string>
+    <string name="folders_results">インストール結果</string>
+    <string name="folders_result_counts">インストール済み %1$d件 · スキップ %2$d件 · 失敗 %3$d件</string>
+    <string name="folders_remaining">インストール待ち（残り%1$d件）</string>
+    <string name="folders_remove">ライブラリから外す</string>
+    <plurals name="folders_disappear">
+        <item quantity="other">未インストールのゲーム%1$d件がライブラリに表示されなくなります。</item>
+    </plurals>
+    <string name="folders_no_loss">すべてのゲームがライブラリに残ります。</string>
+    <string name="folders_keep">ファイル、インストール済みのゲーム、セーブデータ、設定はそのまま残ります。</string>
+    <string name="folders_changed">ライブラリが変更されました。ゲームの件数をもう一度確認してください。</string>
+    <string name="folders_previous">前のページ</string>
+    <string name="folders_next">次のページ</string>
+    <string name="folders_ambiguous">ゲームまたはプラットフォームを選択</string>
+    <string name="folders_dependency">ゲームファイルが不足しています</string>
+    <string name="folders_mismatch">パッケージの情報が一致しません</string>
+    <string name="folders_conflict">既存のゲームを確認してください</string>
+    <string name="folders_invalid">パッケージが破損しているか不完全です</string>
+    <string name="folders_manual">インストーラーを開いて確認してください</string>
+    <string name="folders_system_file">システムファイルが必要です</string>
+    <string name="folders_unreadable_file">ファイルを読み取れません</string>
+    <string name="folders_too_large">パッケージがスキャンの上限を超えています</string>
+    <string name="folders_no_space">空き容量が不足しています</string>
+    <string name="folders_interrupted">処理が中断されました。再スキャンして残りのゲームを確認してください。</string>
+</resources>

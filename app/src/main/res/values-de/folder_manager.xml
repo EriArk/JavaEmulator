@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folders_available">Verfügbar</string>
+    <string name="folders_offline">Nicht verfügbar</string>
+    <string name="folders_offline_help">Schließe das Laufwerk wieder an oder wähle den Ordner erneut aus, um Zugriff zu erhalten.</string>
+    <string name="folders_rescan">Erneut durchsuchen</string>
+    <string name="folders_install">Spiele installieren</string>
+    <string name="folders_install_all">Alle kompatiblen Spiele installieren</string>
+    <string name="folders_choose">Spiele auswählen</string>
+    <string name="folders_install_selected">Auswahl installieren (%1$d)</string>
+    <string name="folders_scan_only">Nur in der Bibliothek behalten</string>
+    <string name="folders_scan_progress">%1$d geprüft · %2$d gefunden</string>
+    <string name="folders_summary">%1$d neu · %2$d bereits installiert · %3$d zu prüfen</string>
+    <string name="folders_direct">%1$d ohne Installation spielbar</string>
+    <string name="folders_review">Prüfen (%1$d)</string>
+    <string name="folders_review_one">Paket prüfen</string>
+    <string name="folders_stopping">Installation des aktuellen Spiels wird abgeschlossen…</string>
+    <string name="folders_progress">Spiel %1$d von %2$d wird installiert</string>
+    <string name="folders_results">Ergebnisse der Installation</string>
+    <string name="folders_result_counts">%1$d installiert · %2$d übersprungen · %3$d fehlgeschlagen</string>
+    <string name="folders_remaining">Noch zu installieren (%1$d)</string>
+    <string name="folders_remove">Aus Bibliothek entfernen</string>
+    <plurals name="folders_disappear">
+        <item quantity="one">%1$d nicht installiertes Spiel verschwindet aus der Bibliothek.</item>
+        <item quantity="other">%1$d nicht installierte Spiele verschwinden aus der Bibliothek.</item>
+    </plurals>
+    <string name="folders_no_loss">Alle Spiele bleiben in der Bibliothek.</string>
+    <string name="folders_keep">Dateien, installierte Spiele, Spielstände und Einstellungen bleiben erhalten.</string>
+    <string name="folders_changed">Die Bibliothek hat sich geändert. Prüfe die neue Anzahl der Spiele.</string>
+    <string name="folders_previous">Vorherige Seite</string>
+    <string name="folders_next">Nächste Seite</string>
+    <string name="folders_ambiguous">Spiel oder Plattform auswählen</string>
+    <string name="folders_dependency">Spieldatei fehlt</string>
+    <string name="folders_mismatch">Paketangaben stimmen nicht überein</string>
+    <string name="folders_conflict">Vorhandenes Spiel prüfen</string>
+    <string name="folders_invalid">Paket beschädigt oder unvollständig</string>
+    <string name="folders_manual">Im Installationsprogramm prüfen</string>
+    <string name="folders_system_file">Systemdatei erforderlich</string>
+    <string name="folders_unreadable_file">Datei kann nicht gelesen werden</string>
+    <string name="folders_too_large">Suchlimit für dieses Paket überschritten</string>
+    <string name="folders_no_space">Zu wenig Speicherplatz</string>
+    <string name="folders_interrupted">Vorgang unterbrochen. Durchsuche den Ordner erneut, um zu sehen, was noch fehlt.</string>
+</resources>

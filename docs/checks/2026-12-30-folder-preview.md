@@ -120,5 +120,6 @@ and gameplay were outside that reproduction. Local evidence is in
 
 The startup and lookup sweeps now keep the preview directory and pending
 card directories when no converted DEX exists. A failed directory listing
-no longer purges installed rows. These integration guards need the Android
-restart pass. The host reader tests do not exercise startup.
+no longer purges installed rows. The [later Android checks](2026-12-30-folder-manager.md)
+covered preview reuse in the library and preservation of a user icon across
+restart. The host reader tests do not exercise startup.

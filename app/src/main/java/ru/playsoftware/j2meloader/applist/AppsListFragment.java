@@ -368,8 +368,6 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         SetupDialog.batch(requireActivity(), pickerPlatform, pickingSystemFiles, pickerModel, files);
     }
 
-    private final ActivityResultLauncher<Uri> openFolderLauncher = registerForActivityResult(
-			new ActivityResultContracts.OpenDocumentTree(), this::onPickFolderResult);
 	private final ActivityResultLauncher<String> artworkLauncher = registerForActivityResult(
 			new ActivityResultContracts.GetContent(), this::onArtworkPicked);
     private String pendingLauncherLink;
@@ -440,8 +438,6 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	@Override
 	public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
 		super.onViewCreated(view, savedInstanceState);
-        getParentFragmentManager().setFragmentResultListener("choose-folder", getViewLifecycleOwner(),
-                (key, result) -> openFolderLauncher.launch(null));
         getParentFragmentManager().setFragmentResultListener("setup-trial-started", getViewLifecycleOwner(),
                 (key, result) -> { if (contextMenu != null) contextMenu.dismiss(); });
         getParentFragmentManager().setFragmentResultListener("setup-installed", getViewLifecycleOwner(),
@@ -869,8 +865,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
                 GameMenuDialog source = libraryDialog(getString(R.string.platform_add_games));
                 source.action(getString(R.string.library_add_game), R.drawable.ic_add_white,
                         () -> { source.dismiss(); openLastDirectory(); });
-                source.action(getString(R.string.library_add_folder), R.drawable.ic_setting_folder,
-                        () -> { source.dismiss(); openFolderLauncher.launch(null); });
+                source.action(getString(FolderScanDialog.libraryLabel(requireContext())), R.drawable.ic_setting_folder,
+                        () -> { source.dismiss(); FolderScanDialog.openLibrary(requireContext(), getParentFragmentManager()); });
             }
         });
         addSystemInstaller(dialog, id);
@@ -977,7 +973,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
         }
 		if (!platformHome) addGameViewActions(dialog);
 		dialog.action(getString(R.string.library_add_game), R.drawable.ic_add_white, () -> { dialog.dismiss(); openLastDirectory(); });
-		dialog.action(getString(R.string.library_add_folder), R.drawable.ic_setting_folder, () -> { dialog.dismiss(); openFolderLauncher.launch(null); });
+		dialog.action(getString(FolderScanDialog.libraryLabel(requireContext())), R.drawable.ic_setting_folder, () -> { dialog.dismiss(); FolderScanDialog.openLibrary(requireContext(), getParentFragmentManager()); });
 		dialog.divider();
 		dialog.action(getString(R.string.settings_fluxer_account), android.R.drawable.ic_menu_myplaces, () -> {
 			dialog.dismiss(); startActivity(new Intent(requireActivity(),
@@ -1390,18 +1386,6 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 				.putString(Constants.PREF_LAST_PATH, FilteredFilePickerFragment.getLastPath())
 				.apply();
 		ru.playsoftware.j2meloader.catalog.AdditionalGames.install(requireContext(), getParentFragmentManager(), uri, false, false, platform);
-	}
-
-	private void onPickFolderResult(Uri uri) {
-		if (uri == null) {
-			return;
-		}
-		try {
-			requireContext().getContentResolver().takePersistableUriPermission(uri,
-					Intent.FLAG_GRANT_READ_URI_PERMISSION);
-		} catch (SecurityException ignored) {
-		}
-        FolderScanDialog.create(uri).show(getParentFragmentManager(), "folder-scan");
 	}
 
 	private void selectArtworkTarget(AppItem item, boolean icon) throws IOException {

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folders_available">Доступна</string>
+    <string name="folders_offline">Недоступна</string>
+    <string name="folders_offline_help">Чтобы восстановить доступ, переподключите накопитель или выберите папку заново.</string>
+    <string name="folders_rescan">Сканировать снова</string>
+    <string name="folders_install">Установить игры</string>
+    <string name="folders_install_all">Установить все совместимые игры</string>
+    <string name="folders_choose">Выбрать игры</string>
+    <string name="folders_install_selected">Установить выбранные (%1$d)</string>
+    <string name="folders_scan_only">Оставить только в библиотеке</string>
+    <string name="folders_scan_progress">Проверено %1$d · Найдено %2$d</string>
+    <string name="folders_summary">Новые (%1$d) · Уже установлены (%2$d) · Проверить (%3$d)</string>
+    <string name="folders_direct">Можно играть без установки (%1$d)</string>
+    <string name="folders_review">Проверить (%1$d)</string>
+    <string name="folders_review_one">Проверить пакет</string>
+    <string name="folders_stopping">Завершается установка текущей игры…</string>
+    <string name="folders_progress">Установка игры %1$d из %2$d</string>
+    <string name="folders_results">Результаты установки</string>
+    <string name="folders_result_counts">Установлено %1$d · Пропущено %2$d · Ошибок %3$d</string>
+    <string name="folders_remaining">Осталось установить %1$d</string>
+    <string name="folders_remove">Убрать из библиотеки</string>
+    <plurals name="folders_disappear">
+        <item quantity="one">Из библиотеки исчезнет %1$d неустановленная игра.</item>
+        <item quantity="few">Из библиотеки исчезнут %1$d неустановленные игры.</item>
+        <item quantity="many">Из библиотеки исчезнет %1$d неустановленных игр.</item>
+        <item quantity="other">Из библиотеки исчезнет %1$d неустановленной игры.</item>
+    </plurals>
+    <string name="folders_no_loss">Все игры останутся в библиотеке.</string>
+    <string name="folders_keep">Файлы, установленные игры, сохранения и настройки останутся без изменений.</string>
+    <string name="folders_changed">Библиотека изменилась. Ещё раз проверьте количество игр.</string>
+    <string name="folders_previous">Предыдущая страница</string>
+    <string name="folders_next">Следующая страница</string>
+    <string name="folders_ambiguous">Выберите игру или платформу</string>
+    <string name="folders_dependency">Отсутствует файл игры</string>
+    <string name="folders_mismatch">Данные пакета не совпадают</string>
+    <string name="folders_conflict">Проверьте имеющуюся копию игры</string>
+    <string name="folders_invalid">Пакет повреждён или неполон</string>
+    <string name="folders_manual">Откройте установщик для проверки</string>
+    <string name="folders_system_file">Нужен системный файл</string>
+    <string name="folders_unreadable_file">Не удалось прочитать файл</string>
+    <string name="folders_too_large">Превышен лимит сканирования пакета</string>
+    <string name="folders_no_space">Недостаточно места</string>
+    <string name="folders_interrupted">Операция прервана. Повторите сканирование, чтобы узнать, что осталось установить.</string>
+</resources>

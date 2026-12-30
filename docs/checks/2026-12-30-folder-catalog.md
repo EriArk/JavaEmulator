@@ -51,6 +51,6 @@ no corresponding URI or link cannot be inferred from a display name.
   not open the child document after removing the parent.
 
 These checks used a local test provider and private data. See the separate
-manager workflow for the process restart and actual installation via the
+[manager workflow](2026-12-30-folder-manager.md) for the process restart and actual installation via the
 surviving child. Persisted picker grants, removable media and a Retroid
 upgrade still need device verification.

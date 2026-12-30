@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Library folder workflow on Android (#196)
+
+Added a shared [Game folders manager](docs/checks/2026-12-30-folder-manager.md) and eight resource sets locally. Tested controller and touch menus, queue interruption and retry, simulated offline removal and direct installation via the surviving grant across processes. The test-only APK did not run games or update a user installation.
+
 ## 2026-12-30 — Folder installs on managed shelves (#196)
 
 Added [guarded batch imports for managed games](docs/checks/2026-12-30-folder-platforms.md) locally. The worker reserves a new destination and publishes the card last. It leaves incomplete and occupied folders for review.
