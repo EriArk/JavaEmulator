@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Windows Phone save choice
+
+Portable Windows Phone players can cancel or start separately when a game has WPR data only. A [targeted JVM check](docs/checks/2026-12-30-wp7-saves.md) exercised both choices and save isolation. Local source only.
+
 ## 2026-12-30 — Record selected NDK archives and keep standalone notices
 
 Added per-library archive and object evidence to the portable debug build. Retained the four LLVM grants in smaller NDK selections. [Host LLD and fixture checks](docs/checks/2026-12-30-ndk-links.md) passed. No APK or release.

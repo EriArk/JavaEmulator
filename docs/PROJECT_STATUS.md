@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Windows Phone save choice (2026-12-30)
+
+For #77 and #161 the local portable player asks before starting a separate history for a card with existing WPR data. It remembers a successful choice per game and keeps both histories. [Host checks](checks/2026-12-30-wp7-saves.md) covered cancellation, re-entry, progress, audio and exit with generated games. No WPR conversion, Android dialog rendering, cross-process or device check. Public selection unchanged.
+
 ## Record selected NDK archives and keep standalone notices (2026-12-30)
 
 The portable debug builder now records archive hashes and members for 14 direct links and compares stripped outputs with the APK. Standalone NDK selections without GEOS retain the four pinned LLVM notices. [Seven host checks, four package checks and a simulated receipt](checks/2026-12-30-ndk-links.md) passed on Linux. CMake and rustc archive inventory, live r28c builds, PowerShell transfer and device verification remain open.

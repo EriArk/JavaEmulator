@@ -8,6 +8,7 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
@@ -18,12 +19,25 @@ import java.util.Map;
 /** A single private dictionary in the installed card. Guest keys are never filenames. */
 final class Settings {
     private static final int MAGIC = 0x57503701;
+    private static final String FILENAME = "portable-settings.bin";
     private final Path file;
     private final Map<String, Object> values = new LinkedHashMap<>();
     private boolean dirty;
 
+    static boolean hasOnlyWprData(File card) throws IOException {
+        Path root = card.toPath();
+        // Leave even an unknown portable file to the normal settings reader.
+        if (!Files.notExists(root.resolve(FILENAME), LinkOption.NOFOLLOW_LINKS)) return false;
+        Path saved = root.resolve("saved");
+        if (!Files.isDirectory(saved, LinkOption.NOFOLLOW_LINKS)) return false;
+        // WPR creates this directory at launch. Check for an entry without opening any files.
+        try (DirectoryStream<Path> entries = Files.newDirectoryStream(saved)) {
+            return entries.iterator().hasNext();
+        }
+    }
+
     Settings(File card) throws IOException {
-        file = card.toPath().resolve("portable-settings.bin");
+        file = card.toPath().resolve(FILENAME);
         if (Files.notExists(file, LinkOption.NOFOLLOW_LINKS)) return;
         if (!Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS) || Files.size(file) > 65536)
             throw new IOException("Cannot read portable XNA settings");

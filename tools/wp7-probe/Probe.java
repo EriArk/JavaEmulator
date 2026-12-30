@@ -102,8 +102,11 @@ public final class Probe implements Xna.Host {
 
     private void first() throws IOException {
         Path card = root.resolve("play");
+        check(!Settings.hasOnlyWprData(card.toFile()), "new card");
         Files.createDirectories(card.resolve("saved"));
+        check(!Settings.hasOnlyWprData(card.toFile()), "empty WPR directory");
         Files.write(card.resolve("saved/existing"), new byte[]{9, 3, 7});
+        check(Settings.hasOnlyWprData(card.toFile()), "WPR data needs a choice");
         Files.write(card.resolve("card.properties"), new byte[]{4, 1});
         try (Xna game = open("play")) {
             check(!game.frame(), "inactive game");
@@ -132,6 +135,7 @@ public final class Probe implements Xna.Host {
             pad.clear();
             check(game.frame() && sounds == 2, "release");
             check(Files.isRegularFile(card.resolve("portable-settings.bin")), "explicit settings save");
+            check(!Settings.hasOnlyWprData(card.toFile()), "portable progress takes precedence");
             tap(game, 640, 360);
             game.pause();
             check(!game.frame() && Long.getLong("abyssme.wp7.frames", -1) == 34L, "pause");

@@ -2,6 +2,8 @@
 package io.github.eriark.abyssme.wp7.runtime;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Rect;
@@ -29,6 +31,8 @@ public final class Player extends Activity implements PlayerSession.Output, Surf
     private volatile PlayerSession session;
     private volatile boolean playing;
     private boolean resumed, surfaceReady;
+    private File pendingGame;
+    private AlertDialog saveDialog;
     private Bitmap bitmap;
 
     @Override protected void onCreate(Bundle state) {
@@ -43,24 +47,56 @@ public final class Player extends Activity implements PlayerSession.Output, Surf
         display.getHolder().addCallback(this);
         String path = getIntent().getStringExtra("packagePath");
         String id = getIntent().getStringExtra("installed");
-        worker.post(() -> {
-            try {
-                File file = new File(path);
-                if (id == null || !id.matches("[a-f0-9]{64}") || !file.getName().equals("game.xap") ||
-                        !file.getParentFile().getName().equals(id))
-                    throw new IOException("Choose an installed Windows Phone game");
-                PlayerSession loaded = new PlayerSession(file, this);
+        File file = path == null ? null : new File(path);
+        if (id == null || !id.matches("[a-f0-9]{64}") || file == null || !file.getName().equals("game.xap") ||
+                file.getParentFile() == null || !file.getParentFile().getName().equals(id)) {
+            report(new IOException("Choose an installed Windows Phone game"));
+            return;
+        }
+        worker.post(() -> load(file, false));
+    }
+
+    private void load(File file, boolean confirmed) {
+        try {
+            File card = file.getParentFile();
+            String key = "separate-saves-" + card.getName();
+            if (!confirmed && Settings.hasOnlyWprData(card) && !getPreferences(MODE_PRIVATE).getBoolean(key, false)) {
                 runOnUiThread(() -> {
-                    if (isDestroyed() || isFinishing()) {
-                        closeGame(loaded);
-                        return;
-                    }
-                    session = loaded;
-                    display.requestLayout();
+                    if (isDestroyed() || isFinishing()) return;
+                    pendingGame = file;
                     sync();
                 });
-            } catch (IOException | RuntimeException error) { report(error); }
-        });
+                return;
+            }
+            PlayerSession loaded = new PlayerSession(file, this);
+            runOnUiThread(() -> {
+                if (isDestroyed() || isFinishing()) {
+                    closeGame(loaded);
+                    return;
+                }
+                // Games without settings should only ask once, without creating an empty save.
+                if (confirmed) getPreferences(MODE_PRIVATE).edit().putBoolean(key, true).apply();
+                session = loaded;
+                display.requestLayout();
+                sync();
+            });
+        } catch (IOException | RuntimeException error) { report(error); }
+    }
+
+    private void chooseSave(DialogInterface dialog, boolean start) {
+        if (dialog != saveDialog || !resumed || isFinishing() || isDestroyed()) return;
+        File file = pendingGame;
+        pendingGame = null;
+        saveDialog = null;
+        if (start) worker.post(() -> load(file, true));
+        else finish();
+    }
+
+    private void dismissSaveDialog() {
+        if (saveDialog != null) {
+            saveDialog.dismiss();
+            saveDialog = null;
+        }
     }
 
     private final class Display extends SurfaceView {
@@ -168,7 +204,18 @@ public final class Player extends Activity implements PlayerSession.Output, Surf
     }
 
     private void sync() {
-        boolean run = resumed && surfaceReady && hasWindowFocus() && session != null && !isFinishing();
+        boolean active = resumed && hasWindowFocus() && !isFinishing() && !isDestroyed();
+        if (active && pendingGame != null && saveDialog == null) {
+            saveDialog = new AlertDialog.Builder(this)
+                    .setTitle("Separate saves")
+                    .setMessage("This player can't load your WPR saves. Use WPR to resume your progress. " +
+                            "Starting here leaves your WPR data intact.")
+                    .setPositiveButton("Start separately", (dialog, which) -> chooseSave(dialog, true))
+                    .setNegativeButton("Cancel", (dialog, which) -> chooseSave(dialog, false))
+                    .setOnCancelListener(dialog -> chooseSave(dialog, false))
+                    .show();
+        }
+        boolean run = active && surfaceReady && session != null;
         if (playing == run) return;
         playing = run;
         if (run) {
@@ -200,7 +247,12 @@ public final class Player extends Activity implements PlayerSession.Output, Surf
     @Override public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {}
     @Override public void onWindowFocusChanged(boolean focus) { super.onWindowFocusChanged(focus); sync(); }
     @Override protected void onResume() { super.onResume(); resumed = true; sync(); }
-    @Override protected void onPause() { resumed = false; sync(); super.onPause(); }
+    @Override protected void onPause() {
+        resumed = false;
+        dismissSaveDialog();
+        sync();
+        super.onPause();
+    }
 
     private void closeGame(PlayerSession current) {
         try { current.close(); }
@@ -209,6 +261,7 @@ public final class Player extends Activity implements PlayerSession.Output, Surf
 
     @Override protected void onDestroy() {
         playing = false;
+        dismissSaveDialog();
         thread.quitSafely();
         if (session != null) closeGame(session);
         super.onDestroy();
