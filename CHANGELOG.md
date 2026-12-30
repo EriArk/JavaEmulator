@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Siemens device list agreement (#161)
+
+**Local tooling.** The [PMB configuration check](docs/checks/2026-12-30-pmb-delta.md) rejects a stale or inconsistent generated device header before building. No firmware, emulator build or device check.
+
 ## 2026-12-30 — Windows Phone touch order (#77, #161)
 
 **Unreleased.** Fixed lost double taps and accidental two-finger input after a delayed WP7 update. [PongTwo and Signal Dock](docs/checks/2026-12-30-wp7-guest.md) used unchanged guest code. Verified on the Linux JVM.

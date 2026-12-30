@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 
 TARGET = 'qemu-system-arm'
@@ -30,6 +31,34 @@ def configure(qemu, toolchain):
                             GIT_TERMINAL_PROMPT='0', GIT_ALLOW_PROTOCOL=''))
 
 
+def check_devices():
+    config = Path('arm-softmmu-config-devices.mak')
+    devices = set()
+    for line in config.read_text().splitlines():
+        match = re.fullmatch(r'(CONFIG_[A-Z0-9_]+)=y', line)
+        if not match or match[1] in devices:
+            raise ValueError(f'Invalid or duplicate device setting in {config}: {line}')
+        devices.add(match[1])
+    for key in ('PMB887X', 'CFI_FLASH', 'PCM_OUT', 'LCD', 'KEY_MATRIX', 'GSM_SIM'):
+        if f'CONFIG_{key}' not in devices:
+            raise ValueError(f'Missing device CONFIG_{key}')
+
+    # Ninja consumes Meson's C header. Check every definition against the
+    # Kconfig output, including options outside the required set above.
+    header = config.with_suffix('.h')
+    pending = {f'#define {name} 1' for name in devices}
+    for line in header.read_text().splitlines():
+        directive = ' '.join(line.split())
+        if not directive.startswith('#') or directive == '#pragma once':
+            continue
+        if directive not in pending:
+            raise ValueError(f'Unexpected or duplicate directive in {header}: {directive}')
+        pending.remove(directive)
+    if pending:
+        raise ValueError(f'Missing {min(pending)!r} in {header} ({len(pending)} missing)')
+    return len(devices)
+
+
 def check_options():
     options = {row['name']: row['value'] for row in
                json.loads(Path('meson-info/intro-buildoptions.json').read_text())}
@@ -52,11 +81,7 @@ def check_options():
     installed = json.loads(Path('meson-info/intro-installed.json').read_text())
     if any('/pc-bios/' in name or name.endswith('.desktop') for name in installed):
         raise ValueError('Unexpected firmware or desktop installation')
-    devices = set(Path('arm-softmmu-config-devices.mak').read_text().splitlines())
-    for key in ('PMB887X', 'CFI_FLASH', 'PCM_OUT', 'LCD', 'KEY_MATRIX', 'GSM_SIM'):
-        if f'CONFIG_{key}=y' not in devices:
-            raise ValueError(f'Missing device CONFIG_{key}')
-    return len(devices)
+    return check_devices()
 
 
 def check_sources(qemu, sources):
