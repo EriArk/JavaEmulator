@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Save an independent copy from the nested layout editor (2026-12-30)
+
+Local #190 and #194 fix. Confirming a template now marks the copy for saving even when it matches the selected profile. Copied fields survive the editor draft round trip. A regular resize keeps other fields inherited. [Phone and GP32 comparisons and three tests](checks/2026-12-30-touch-copy.md) passed on Linux. Android rotation remains unverified.
+
 ## Keep explicit empty touch overrides across default changes (2026-12-30)
 
 Local #190 and #194 validation. After disabling and reselecting a global touch profile, Gamebuino followed the new default and a linked phone kept its empty button list, mappings and own opacity. The selection did not rewrite either game file. [Three JVMs and a separate generated import](checks/2026-12-30-touch-lifecycle.md) passed without Android or a device.

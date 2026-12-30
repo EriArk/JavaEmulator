@@ -297,7 +297,7 @@ public final class SharedProfileDialog {
         ProfileModel copy=t.draft(game);
         if (editorLayouts) {
             confirm(menu.text(R.string.template_use),menu.text(R.string.template_replace),()-> {
-                ru.playsoftware.j2meloader.input.TouchLayoutEditor.copyLayout(copy,game);
+                TouchTemplate.apply(copy,game);
                 menu.dismiss();
             });
             return;

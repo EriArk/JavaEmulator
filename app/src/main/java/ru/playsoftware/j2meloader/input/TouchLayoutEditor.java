@@ -282,7 +282,11 @@ public final class TouchLayoutEditor extends Dialog {
         String json=state.getString("touchDraft");
         if(json!=null) {
             try { ProfileModel restored=new com.google.gson.Gson().fromJson(json,ProfileModel.class);
-                if(restored!=null) { copyLayout(restored,draft); copyHandle(restored,draft); }
+                if (restored != null) {
+                    if (!handleMode && edits != null) edits.restoreLayoutDraft(restored, draft);
+                    else copyLayout(restored, draft);
+                    copyHandle(restored, draft);
+                }
             } catch(RuntimeException ignored) { }
         }
         preview.deck.previewLayer(state.getBoolean("digitsOpen", preview.deck.digitsOpen()));

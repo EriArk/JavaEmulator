@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Save an independent copy from the nested layout editor
+
+A copied layout now remains independent when saved from the nested editor. Its explicit overrides survive draft restoration. [Tests and limits](docs/checks/2026-12-30-touch-copy.md).
+
 ## 2026-12-30 — Keep explicit empty touch overrides across default changes
 
 Added a regression test for disabling and restoring an imported touch default with a linked exception. [Host evidence](docs/checks/2026-12-30-touch-lifecycle.md).

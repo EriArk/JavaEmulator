@@ -45,12 +45,12 @@ public final class GameEdits {
         ProfilesManager.copyInto(updated, target);
     }
 
-    private ProfileModel candidate(Scope scope, ProfileModel editor) {
+    ProfileModel candidate(Scope scope, ProfileModel editor) {
         if (scope == Scope.PAGE) return editor;
         ProfileModel result = ProfilesManager.copy(entry);
         switch (scope) {
             case LAYOUT:
-                TouchLayoutEditor.copyLayout(editor, result);
+                restoreLayoutDraft(editor, result);
                 result.controlMode = editor.controlMode;
                 break;
             case HANDLE: TouchLayoutEditor.copyHandle(editor, result); break;
@@ -63,6 +63,22 @@ public final class GameEdits {
             case FEEDBACK: result.vkFeedback = editor.vkFeedback; break;
         }
         return result;
+    }
+
+    /** Copy the layout and explicit template choices, without unrelated parent edits. */
+    public void restoreLayoutDraft(ProfileModel editor, ProfileModel result) {
+        TouchLayoutEditor.copyLayout(editor, result);
+        // A confirmed template adds explicit overrides even for identical values.
+        // Ignore pending parent edits and the toolbar, which copyLayout leaves alone.
+        if (editor.sharedOverrides == null || editor.sharedOverrides.equals(draft.sharedOverrides)) return;
+        JsonObject layout = TouchTemplate.values(result);
+        for (String key : layout.keySet()) {
+            if (!editor.sharedOverrides.has(key) || draft.sharedOverrides != null && draft.sharedOverrides.has(key)
+                    || key.equals("compactGameBar") || key.equals("dockGameBar")) continue;
+            if (result.sharedOverrides == null) result.sharedOverrides = new JsonObject();
+            // The player may have edited the copied button again before saving.
+            result.sharedOverrides.add(key, layout.get(key));
+        }
     }
 
     public boolean dirty(Scope scope, ProfileModel editor) {
