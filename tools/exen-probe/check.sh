@@ -89,11 +89,19 @@ for mode in record replay continue; do
 done
 cmp "$out/record.log" "$out/replay.log"
 echo 'Cold replay matched. The separate guest save reached level 002.'
-for lcd in 128x128 101x80 128x160; do
-    mkdir "$out/data/$lcd"
+check_lcd() {
+    local mode=$1 lcd=$2
+    local saves="$out/data/$mode-$lcd"
+    mkdir "$saves"
     printf '[Manuf.003]\nEXEN_DISPLAY_WIDTH=%s\nEXEN_DISPLAY_HEIGHT=%s\n' \
-        "${lcd%x*}" "${lcd#*x}" >"$out/data/$lcd/display.ini"
-    run "$out/gameplay" display "$game" "$out/data/$lcd" "$out/system"
+        "${lcd%x*}" "${lcd#*x}" >"$saves/display.ini"
+    run "$out/gameplay" "$mode" "$game" "$saves" "$out/system"
+}
+for lcd in 128x128 101x80 128x160; do
+    check_lcd display "$lcd"
+done
+for lcd in 128x128 128x141; do
+    check_lcd instructions "$lcd"
 done
 
 jdk=${JAVA_HOME:?Set JAVA_HOME to a host JDK 17 or newer}

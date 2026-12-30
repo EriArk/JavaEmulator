@@ -143,6 +143,21 @@ int main() {
     assert(pixels[20 * 24 + 15] == 0 && pixels[35 * 24 + 9] == 0);
     call(102, {dialog, g, 24, 40, 1, 1});
     assert(pixels[10 * 24 + 15] == 0 && pixels[35 * 24 + 9] == 255);
+
+    // At 141 pixels the title and 13 body rows fit. The arrow only needs
+    // space before the last page. Check both edges of the final glyph.
+    vm.state.height = 141;
+    vm.program.system[0x54dd0 + 7 * 160 + 1] = 0x7f;
+    vm.object(label).text = std::string(13, '\n') + "\x01";
+    call(24, {screen, 24, 141, 8});
+    call(11, {g, 0, 0, 24, 141});
+    assert(call(101, {dialog, label, 24}) == 14);
+    call(102, {dialog, g, 24, 141, 0, 1});
+    assert(pixels[130 * 24 + 21] == 255 && pixels[136 * 24 + 9] == 0);
+    call(102, {dialog, g, 24, 141, 1, 1});
+    assert(pixels[130 * 24 + 21] == 0 && pixels[137 * 24 + 21] == 0);
+    assert(pixels[136 * 24 + 9] == 255);
+
     const Word list = make(20, 3), captions = vm.array(0x99, 5), properties = vm.array(0x59, 5);
     vm.arrayObject(captions).slots.assign(5, title);
     vm.arrayObject(properties).slots.assign(5, 1);

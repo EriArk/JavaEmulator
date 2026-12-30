@@ -86,8 +86,54 @@ struct Run {
     }
 };
 
+void instructions(Session &s) {
+    const auto &state = s.vm.state;
+    require(state.width == 128 && (state.height == 128 || state.height == 141),
+            "Unexpected ExEn instruction screen size");
+    Run play(s);
+    int tick = 0;
+    auto wait = [&](int count) {
+        while (count-- > 0) play.step(tick++);
+    };
+    auto press = [&](int button, int held, int released) {
+        s.button(button, true);
+        wait(held);
+        s.button(button, false);
+        wait(released);
+    };
+    wait(10);
+    press(0, 3, 21); // title to Play
+    press(5, 1, 2); // Scores
+    press(5, 1, 2); // Instructions
+    press(0, 1, 3);
+    press(5, 1, 3); // Game
+    press(5, 1, 3); // Special pills
+    press(0, 1, 3);
+
+    // V2 GameletEnhanced.m_displayable and DialogBox scroll fields.
+    const Word dialog = s.vm.slot(state.gamelet, 19, 0);
+    const Word last = state.height == 141 ? 12 : 14;
+    require(s.vm.slot(dialog, 17, 4) == last, "Unexpected Crazy Cobra scroll range");
+    for (Word i = 0; i < last; ++i) press(5, 1, 2);
+    const Word y = state.height == 141 ? 130 : 110;
+    auto line = [&](Word top) { return digest(Args(play.frame).subspan(top * 128, 8 * 128)); };
+    require(s.vm.slot(dialog, 17, 3) == last && line(y - 10) == 0x51e08a54,
+            "Did not reach the final Crazy Cobra instruction");
+    // Same font, width and words as the square LCD, two rows lower on the tall LCD.
+    std::cout << "ExEn 128 x " << state.height << " scroll " << last << " final row "
+              << std::hex << line(y) << std::dec << '\n';
+    require(line(y) == 0xb8d40dae, "Missing last line of Special pills");
+    press(4, 1, 2);
+    require(s.vm.slot(dialog, 17, 3) == last - 1 && line(y) != 0xb8d40dae,
+            "Last line remained after scrolling up");
+    press(5, 1, 2);
+    require(s.vm.slot(dialog, 17, 3) == last && line(y) == 0xb8d40dae,
+            "Last line missing after scrolling back");
+}
+
 void run(Session &s, std::string_view mode) {
     require(s.vm.program.title == "CrazyCobra.GameTopLevel", "Unexpected game");
+    if (mode == "instructions") return instructions(s);
     if (mode == "display" || mode == "continue") {
         Run load(s);
         const bool cold = mode == "continue";
@@ -150,7 +196,7 @@ void run(Session &s, std::string_view mode) {
 
 int main(int argc, char **argv) {
     try {
-        exn::require(argc == 5, "Usage: gameplay record|replay|continue|display game saves system");
+        exn::require(argc == 5, "Usage: gameplay record|replay|continue|display|instructions game saves system");
         Session session(argv[2], argv[3], argv[4]);
         run(session, argv[1]);
         session.stop();

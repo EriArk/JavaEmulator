@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Keep the final ExEn instruction line visible (2026-12-30)
+
+Local Linux checks for #60 and #161 recovered the final word of Crazy Cobra's Special pills page on the 128 × 141 display. All 104 square frames and four small-screen checkpoints stayed identical. The previously deferred session test also passed. No Android or distribution result. [Frame comparisons](checks/2026-12-30-exen-play.md)
+
 ## MRE track transitions within an audio block (2026-12-30)
 
 The independent MRE player now supplies the rest of a PCM block when a guest starts the next track or repeats the current one at EOF. [Linux checks](checks/2026-12-30-mre-playback.md) with ABookPlayer removed 1,159 zero frames from the transition. The v1 and v2 comparison slots round-tripped byte for byte. No Android playback result.

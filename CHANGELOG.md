@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep the final ExEn instruction line visible
+
+The independent ExEn V2 player now uses the last complete glyph row once a titled dialog has reached the bottom. The scroll indicator keeps its original space on earlier pages. Verified with generated text and local game data on Linux. [Evidence](docs/checks/2026-12-30-exen-play.md)
+
 ## 2026-12-30 — MRE track transitions within an audio block
 
 Fixed a 26.3 ms gap at a tested ABookPlayer transition. The [host tests](docs/checks/2026-12-30-mre-playback.md) cover next track, repeat, pause, stop and cold restore. At most four EOF callbacks run per block. Streaming, MIDI and device audio remain untested.

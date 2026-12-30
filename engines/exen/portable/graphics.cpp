@@ -12,6 +12,7 @@ constexpr Word graphicsClass = 1, imageClass = 2, textureClass = 3, paletteClass
 constexpr Word maxPixels = 1024 * 1024;
 constexpr size_t fontOffset = 0x54dd0;
 using Coord = std::int64_t;
+constexpr Coord glyphHeight = 8;
 
 Coord coord(Word w) { return static_cast<std::int32_t>(w); }
 
@@ -267,11 +268,11 @@ void triangle(VM &vm, const Canvas &out, Args a, bool textured) {
 
 template<class Text>
 void drawText(const VM &vm, const Canvas &out, Text text, Coord x, Coord y) {
-    const Bytes font = part(vm.program.system, fontOffset, 8 * 160);
+    const Bytes font = part(vm.program.system, fontOffset, glyphHeight * 160);
     for (size_t i = 0; i < text.size() && x < out.clip.right; ++i, x += 6) {
         const Byte ch = Byte(text[i]);
         if (ch == 255) break;
-        const Box box = out.clip.crop(x, y, 5, 8);
+        const Box box = out.clip.crop(x, y, 5, glyphHeight);
         for (Coord py = box.top; py < box.bottom; ++py) {
             for (Coord px = box.left; px < box.right; ++px) {
                 const Coord bit = ch * 5 + px - x;
@@ -379,14 +380,17 @@ Result display(VM &vm, Word index, Args a) {
     const Coord start = coord(box(5)), scroll = coord(a[4]);
     const auto lines = wrap(box(1) ? label(vm, box(1)) : std::string_view{}, width);
     const Coord skip = std::max<Coord>(0, scroll - start / 10);
+    const Coord last = std::max<Coord>(0, Coord(lines.size()) + extraLine + start / 10 - height / 10 + 1);
+    // V2 reserves a second title-height margin while the arrow can blink.
+    // On the last page this hides a complete row on the 128 x 141 LCD.
+    const Coord maxY = top && scroll == last ? height - glyphHeight : height - top - 2;
     Coord y = std::max(top, top + start - 10 * scroll);
-    for (Coord i = skip; i < Coord(lines.size()) && top + y + 1 < height && y < clip.bottom;
+    for (Coord i = skip; i < Coord(lines.size()) && y <= maxY && y < clip.bottom;
          ++i, y += 10) {
         const Coord spare = width - Coord(lines[i].size()) * 6;
         const Coord x = box(13) == 1 ? spare / 2 : box(13) == 2 ? spare : 0;
         drawText(vm, out, lines[i], x, y);
     }
-    const Coord last = std::max<Coord>(0, Coord(lines.size()) + extraLine + start / 10 - height / 10 + 1);
     if (scroll != last && a[5]) {
         const Coord x = (width - 6) / 2;
         out.fill(clip.crop(x, height - 5, 8, 4), 255);
