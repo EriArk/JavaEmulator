@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Retain original Thumby flash across reimports (2026-12-30)
+
+Reimporting the same original Thumby title and script content repairs a missing or damaged game ZIP and updates the source hash without changing the flash ID. [Six host stages](checks/2026-12-30-thumby-saves.md) used the licensed Donut Clicker 2.5 script and a sector marker. Its actual in-game score, the guest firmware and hardware still need checking.
+
 ## Review Tamagotchi and webOS files with the source sample (2026-12-30)
 
 The source review sample now includes four previously skipped tracked files. It checks three exact notice paths in the joint and standalone Siemens inventories. [Six tests and two Git archive samples](checks/2026-12-30-source-handoff.md) passed. No release artifact, license or distribution decision changed.

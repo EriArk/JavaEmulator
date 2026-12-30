@@ -29,6 +29,12 @@ public class ThumbyLibrary extends ManagedGameLibrary {
         ThumbyFirmware.install(context, uri);
     }
 
+    @Override protected boolean refreshContentOnImport(Properties info) {
+        // Original Thumby hashes every guest file. An equivalent script or ZIP can
+        // repair game.zip and update the source digest without changing the flash ID.
+        return !color;
+    }
+
     @Override protected String inspect(Context c, File file, String name, Properties info) throws IOException {
         if (color && !circuitEntry && name.toLowerCase(Locale.ROOT).endsWith(".zip")) {
             File unpacked = new File(file.getParentFile(), "native.uf2");

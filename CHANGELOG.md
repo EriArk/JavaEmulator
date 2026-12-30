@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Retain original Thumby flash across reimports
+
+**Local source** — A matching original Thumby reimport can now restore its game ZIP when card metadata survives. [The script and ZIP regression](docs/checks/2026-12-30-thumby-saves.md) preserved saved flash across a JVM restart and kept a different same-name game separate.
+
 ## 2026-12-30 — Review Tamagotchi and webOS files with the source sample
 
 **Local tooling** — Included the TamaLIB license, Tamagotchi notice and two webOS inputs in the source sample. [The #161 checks](docs/checks/2026-12-30-source-handoff.md) reject wrong notice paths and changed content. The complete archive and APK remain separate checks.
