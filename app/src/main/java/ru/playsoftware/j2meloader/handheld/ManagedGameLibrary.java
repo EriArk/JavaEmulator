@@ -30,6 +30,12 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
         this.activityClass = activityClass;
     }
     protected abstract String inspect(android.content.Context context, File content, String name, Properties info) throws IOException;
+    /** Reject unsupported folder requests before opening the document or staging artwork. */
+    protected boolean acceptsNewPackage(NewPackage expected) { return true; }
+    /** Providers that consult an existing card on reimport can inspect only the staged bytes here. */
+    protected String inspectNew(Context context, File content, String name, Properties info) throws IOException {
+        return inspect(context, content, name, info);
+    }
     protected abstract String platformName(Properties info);
     protected abstract int platformId(Properties info);
     protected abstract String variant(Properties info);
@@ -81,6 +87,7 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
     }
 
     @Override public final ExternalLibrary.Item installNew(Context context, Uri uri, NewPackage expected) throws IOException {
+        if (expected == null || !acceptsNewPackage(expected)) return null;
         try (InputStream in = context.getContentResolver().openInputStream(uri)) {
             if (in == null) throw new IOException("Could not open game file");
             return installStream(context, expected.displayName, SourceIdentity.key(uri), in, false, expected);
@@ -113,7 +120,8 @@ public abstract class ManagedGameLibrary implements ExternalLibrary.PackageProvi
                 try { GameArtwork.extractArchive(content, tmp, null, false); }
                 catch (IOException | IllegalArgumentException e) { android.util.Log.d("ManagedGameLibrary", "Archive artwork unavailable", e); }
             }
-            String id = inspect(context, content, name, info);
+            String id = expected == null ? inspect(context, content, name, info)
+                    : inspectNew(context, content, name, info);
             if (expected != null && (!expected.sha256.equals(id) || platformId(info) != expected.platform
                     || !Files.notExists(new File(root, id).toPath(), LinkOption.NOFOLLOW_LINKS))) return null;
             if (system && !isSystemImage(id, info))

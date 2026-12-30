@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — GP32 folder installs and concurrent reimports (#196, #161)
+
+**Unreleased.** Allow validated standalone GXB packages in portable GP32 folder installs. Preserve interactive FXE cards, metadata and saves during a competing import. Verified [host interleavings and a separate Android installation](docs/checks/2026-12-30-folder-gp32.md) with generated files.
+
 ## 2026-12-30 — Backup export constructor selection
 
 **Unreleased.** Fixed an ambiguous archive constructor during backup export. Verified the selected Android context overload and 13 class files from three sources in a [targeted compiler check](docs/checks/2026-12-30-joint-transfer-java.md).

@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import ru.playsoftware.j2meloader.BuildConfig;
 import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 
@@ -65,6 +66,21 @@ public class FolderPlatformsTest {
         assertNull(engine(85, "demo.g3a"));
         assertNull(engine(90, "demo.zcp"));
         assertNull(engine(17, null));
+    }
+
+    @Test public void gp32AllowsOnlyLoosePortableGxbWithoutSetup() {
+        String enabled = BuildConfig.GP32_PROBE && BuildConfig.GP32_PORTABLE ? "gp32" : null;
+        assertEquals(enabled, engine(9, "Program.GxB"));
+        assertEquals(enabled, engine(9, "demo.v1.gxb"));
+        assertEquals(OK, dependency(9, folder.getRoot()));
+        assertArrayEquals(new String[0], folder.getRoot().list());
+        for (String name : new String[]{".gxb", "demo.gxb.bak", "demo.gxb ", "demo.gxb.zip",
+                "games.zip/demo.gxb", "dir\\demo.gxb", "bios.bin", "raw.fxe", "game.fpk", "card.smc"}) {
+            assertNull(name, engine(9, name));
+        }
+        for (int id = 0; id < LibraryQuery.PLATFORMS.length; id++) {
+            if (id != 9) assertNull(engine(id, "demo.gxb"));
+        }
     }
 
     @Test public void archivesJavaFirmwareAndTargetChoicesNeverGetAnAutomaticRoute() {

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## GP32 folder installs and concurrent reimports (#196, #161) (2026-12-30)
+
+**Local source, portable option only.** Loose GXB becomes the 24th supported engine shelf for folder installation with both GP32 flags. A competing FXE cannot lend its name to a new GXB. The [GP32 report](checks/2026-12-30-folder-gp32.md) covers four flag pairs, 13 host tests, controlled concurrent imports and a separate Waydroid package check. Public flags are unchanged.
+
 ## Backup export constructor selection (2026-12-30)
 
 **Local source.** The exporter now passes an explicitly typed application to the archive. Three transfer classes compiled against the cached Android dependencies. The [compiler evidence](checks/2026-12-30-joint-transfer-java.md) covers the overload and separate provider inventory. A complete build and backup round trip remain open.

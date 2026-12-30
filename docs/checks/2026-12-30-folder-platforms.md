@@ -1,6 +1,7 @@
 # Folder imports on engine-owned shelves, 2026-12-30
 
 Local source on `main` for #196. Linux host checks only.
+For the subsequent 24th route in portable builds, see the [separate GP32 checks](2026-12-30-folder-gp32.md).
 
 ## Routing
 

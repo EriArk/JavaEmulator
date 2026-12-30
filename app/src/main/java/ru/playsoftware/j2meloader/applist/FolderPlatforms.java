@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.Set;
 
 import io.github.eriark.abyssme.storage.StoragePaths;
+import ru.playsoftware.j2meloader.BuildConfig;
 import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
 import ru.playsoftware.j2meloader.catalog.FolderPreview;
 import ru.playsoftware.j2meloader.catalog.HandheldFormat;
@@ -193,7 +194,7 @@ final class FolderPlatforms {
     /**
      * Only direct game packages whose provider validates a single target and uses the
      * unchanged document digest as its package ID. Never infer approval from a saved
-     * platform choice, a generic archive, a firmware-capable importer or a file picker hint.
+     * platform choice, a generic archive, a system image or a file picker hint.
      */
     static String engine(int platform, String name) {
         if (name == null) return null;
@@ -203,6 +204,10 @@ final class FolderPlatforms {
         switch (platform) {
             case 6: return ext.equals("app") ? "dingoo" : null;
             case 7: return ext.equals("cc") || ext.equals("c2s") || ext.equals("c3s") ? "dingoo" : null;
+            case 9:
+                // Standalone GXB boots without a BIOS. The provider validates the raw program.
+                return BuildConfig.GP32_PROBE && BuildConfig.GP32_PORTABLE && ext.equals("gxb")
+                        && name.indexOf('/') < 0 && name.indexOf('\\') < 0 ? "gp32" : null;
             case 10: return ext.equals("sv") ? "supervision" : null;
             case 11: return ext.equals("md1") || ext.equals("md2") || ext.equals("duck") ? "megaduck" : null;
             case 17: return ext.equals("vxp") ? "mre" : null;

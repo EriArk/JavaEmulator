@@ -11,6 +11,7 @@ import io.github.eriark.abyssme.storage.StoragePaths;
 import ru.playsoftware.j2meloader.BuildConfig;
 import ru.playsoftware.j2meloader.handheld.*;
 import ru.playsoftware.j2meloader.config.ProfileModel;
+import ru.playsoftware.j2meloader.catalog.ExternalLibrary.NewPackage;
 import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 
 import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
@@ -105,6 +106,27 @@ public final class Gp32Library extends ManagedGameLibrary {
             Files.deleteIfExists(staging);
         }
     }
+
+    @Override protected boolean acceptsNewPackage(NewPackage expected) {
+        String name = expected.displayName;
+        return BuildConfig.GP32_PROBE && BuildConfig.GP32_PORTABLE && expected.platform == 9
+                && name.length() > 4 && name.toLowerCase(Locale.ROOT).endsWith(".gxb")
+                && name.indexOf('/') < 0 && name.indexOf('\\') < 0;
+    }
+
+    @Override protected String inspectNew(Context context, File file, String name, Properties info) throws IOException {
+        // Never inherit a competing FXE filename or trigger AtomicFile recovery on its card.
+        checkRaw(header(file), file.length());
+        info.setProperty("format", "gxb");
+        return SourceIdentity.sha256(file);
+    }
+
+    private static ByteBuffer header(File file) throws IOException {
+        byte[] head = new byte[(int)Math.min(file.length(), 1124)];
+        try (DataInputStream in = new DataInputStream(new FileInputStream(file))) { in.readFully(head); }
+        return ByteBuffer.wrap(head).order(ByteOrder.LITTLE_ENDIAN);
+    }
+
     @Override protected String inspect(Context context, File file, String name, Properties info) throws IOException {
         if (name.toLowerCase(Locale.ROOT).endsWith(".zip")) {
             name = Gp32Archive.unpack(file, BuildConfig.GP32_PORTABLE);
@@ -112,9 +134,8 @@ public final class Gp32Library extends ManagedGameLibrary {
             if (dot > 0) info.setProperty("title", name.substring(0, dot));
         }
         String ext = name.substring(name.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
-        byte[] head = new byte[(int)Math.min(file.length(), 1124)];
-        try (DataInputStream in = new DataInputStream(new FileInputStream(file))) { in.readFully(head); }
-        ByteBuffer b = ByteBuffer.wrap(head).order(ByteOrder.LITTLE_ENDIAN);
+        ByteBuffer b = header(file);
+        byte[] head = b.array();
         switch (ext) {
             case "bin":
                 if (head.length < 32 || file.length() > 512 * 1024) throw new IOException("Invalid GP32 BIOS size");
