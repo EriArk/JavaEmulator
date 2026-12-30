@@ -100,7 +100,9 @@ public final class FpsCounter extends TextView implements Runnable {
 
     @Override public void run() {
         if (!isAttachedToWindow() || getVisibility() != VISIBLE) return;
-        long now = SystemClock.elapsedRealtime(), count = frames.getAsLong();
+        // A producer may hold a lock. Timestamp the returned count just as in begin().
+        long count = frames.getAsLong();
+        long now = SystemClock.elapsedRealtime();
         long delta = count - previousFrames;
         value = delta >= 0 && now > previousTime
                 ? Long.toString(Math.round(delta * 1000.0 / (now - previousTime))) : "…";

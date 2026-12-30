@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Keep FPS timings aligned with delayed frame reads
+
+Fixed a 21 then 19 FPS display for a steady 20 FPS when a frame counter read stalled after resume. The HUD samples elapsed time consistently. [Reproduction](docs/checks/2026-12-30-fps-review.md)
+
 ## 2026-12-30 — Check the selected Hiptop game before starting its player
 
 Hiptop Play now catches missing maps and invalid system packs before counting a game as played. The preflight reads the installed game header even on older cards. [Synthetic checks](docs/checks/2026-12-30-systems-play.md)

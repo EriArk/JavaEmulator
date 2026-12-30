@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Keep FPS timings aligned with delayed frame reads (2026-12-30)
+
+Show FPS timestamps the count after each read, including the first sampling interval after a pause. The Linux JVM model measured 20 and 20 FPS across a simulated 50 ms delay and checked timer cleanup. Android frame times remain unverified. [Shared HUD probe](checks/2026-12-30-fps-review.md)
+
 ## Check the selected Hiptop game before starting its player (2026-12-30)
 
 The launcher now requests a usable Hiptop system pack when a handset game has no matching LINK map. Simulator games keep their independent route. Two generated JVM imports and five JavaScript cases passed. Large manifests still require startup validation. [Local checks for #185](checks/2026-12-30-systems-play.md)
