@@ -6,6 +6,7 @@
 #include "mapper.h"
 #include "mouse.h"
 #include "video.h"
+#include <algorithm>
 #include <cstring>
 
 Bitu RDOSGFXwidth{}, RDOSGFXheight{}, RDOSGFXpitch{};
@@ -113,12 +114,32 @@ static KBD_KEYS key_for(unsigned symbol) {
     }
 }
 
+// The prepared AT keyboard can restart its delay without sending another make code.
+void GeosResumeRepeat(KBD_KEYS key);
+
 static void key_event(bool down, unsigned symbol, uint32_t, uint16_t) {
-    static bool held[KBD_LAST]{};
+    static KBD_KEYS held[KBD_LAST];
+    static unsigned count;
     KBD_KEYS key = key_for(symbol);
-    if (key != KBD_NONE && held[key] != down) {
-        held[key] = down;
-        KEYBOARD_AddKey(key, down);
+    if (key == KBD_NONE)
+        return;
+    auto end = held + count;
+    auto pos = std::find(held, end, key);
+    if (down == (pos != end))
+        return;
+    if (down)
+        held[count++] = key;
+    else {
+        std::move(pos + 1, end, pos);
+        --count;
+    }
+    KEYBOARD_AddKey(key, down);
+
+    // A tap can interrupt a held direction. Never restart an action or typed key.
+    if (!down && count) {
+        KBD_KEYS last = held[count - 1];
+        if (last == KBD_up || last == KBD_down || last == KBD_left || last == KBD_right)
+            GeosResumeRepeat(last);
     }
 }
 

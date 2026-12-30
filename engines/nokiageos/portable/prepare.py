@@ -164,6 +164,17 @@ def prepare(source, output):
                 'fseek(diskimg,bytenum,SEEK_SET)) return 0x04;')
     replace(disk, 'last_action=READ;\n\n\treturn 0x00;', 'last_action=READ;\n\treturn ret==sector_size ? 0 : 4;')
     replace(disk, 'return ((ret>0)?0x00:0x05);', 'return ret==sector_size && fflush(diskimg)==0 ? 0 : 5;')
+    # Use the guest's typematic settings and leave an active repeat untouched.
+    tick = 'static void KEYBOARD_TickHandler(void) {'
+    replace(dos / 'src/hardware/keyboard.cpp', tick, '''// AbyssME 2026-12-30
+void GeosResumeRepeat(KBD_KEYS key) {
+    if (keyb.repeat.key == KBD_NONE) {
+        keyb.repeat.key = key;
+        keyb.repeat.wait = keyb.repeat.pause;
+    }
+}
+
+''' + tick)
     # Keep the nonvolatile lower halves of v8-v15 across AAPCS64 coroutine switches.
     co = output / ARM_CO
     replace(co, 'ptr[0]  = 0;', 'memset(ptr + 22, 0, 8 * sizeof(*ptr));\n   ptr[0]  = 0;')

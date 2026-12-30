@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Resume the held direction on Nokia Communicator
+
+Nokia Communicator resumes held directions with the guest's repeat delay after another key is released. [Eight host checks for #103 and #161](docs/checks/2026-12-30-geos-interaction.md).
+
 ## 2026-12-30 — Require the WP7 session and close receiver in DEX
 
 WP7 package checks now reject references without the session or exit receiver implementation. [Real D8 output, host substitutions and tests](docs/checks/2026-12-30-wp7-dex.md).

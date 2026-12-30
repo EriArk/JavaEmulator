@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Resume the held direction on Nokia Communicator (2026-12-30)
+
+[Nokia GEOS input](checks/2026-12-30-geos-interaction.md) now continues a held arrow after releasing Enter, F2 or another arrow. The diagnostic improved from five to eight passing cases out of eight. Linux host only, no game or device result.
+
 ## Require the WP7 session and close receiver in DEX (2026-12-30)
 
 Two [local D8 outputs](checks/2026-12-30-wp7-dex.md) contained all 19 required classes. Three focused packaging tests passed. Some app dependencies used declaration substitutes. The joint APK has yet to be built.
