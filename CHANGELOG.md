@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Hartung homebrew level and cold restore (#110, #161)
+
+Added a [playable Hartung test level](docs/checks/2026-12-30-master-play.md) with a tide gate, three bells, undo, reset and a 32-move limit. Tested victory and a separate route on the existing portable Linux core. The cartridge and reset code are generated locally from original source. No public packaging change.
+
 ## 2026-12-30 — MRE pet progress in LittleDues (#58, #161)
 
 Added a [four-visit check](docs/checks/2026-12-30-mre-title.md) for the portable MRE player. The last visit recovered both remaining items and all 153,600 inventory bytes from the guest's save. The test controls wall time locally. No guest or runtime modification.

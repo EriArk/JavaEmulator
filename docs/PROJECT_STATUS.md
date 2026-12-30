@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Hartung homebrew level and cold restore (#110, #161) (2026-12-30)
+
+[Bellwake 1.0](checks/2026-12-30-master-play.md) reached port with all three bells on the final move. After saving during a tone with two keys held, a second Linux process matched the next 185 frames and 148,000 stereo pairs. This new homebrew uses a test reset stub. Original firmware startup, third-party games, Android and hardware remain open.
+
 ## MRE pet progress in LittleDues (#58, #161) (2026-12-30)
 
 In [LittleDues 0.2.4 on the Linux host](checks/2026-12-30-mre-title.md), two feeding actions left two items and a taller pink gauge. The next process read the game's own save and reproduced every inventory pixel. The six-hour interval used a test clock. Android and physical input remain untested here. No public selection change.
