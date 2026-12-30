@@ -88,6 +88,30 @@ pub mod sky;''')
     edit(CORE + 'src/lib.rs', ctor, ctor + '\n\n    #[cfg(feature = "sky")]\n' + sky)
 
     kernel = KERNEL + 'src/lib.rs'
+    # Keep the handlers' 16-bit key flags intact. ARM callers may compare the
+    # whole return register against zero without first narrowing to SHORT.
+    edit(kernel, 'impl Thunk {', '''fn arm_key_result(thunk: &Thunk, outcome: DispatchOutcome) -> DispatchOutcome {
+    let DispatchOutcome::ReturnedR0(value @ 0x8000..=0xffff) = outcome else {
+        return outcome;
+    };
+    let name = match (&thunk.binding, &thunk.friendly_name) {
+        (_, Some(name)) | (ImportBinding::Name(name), None) => name.as_str(),
+        _ => return outcome,
+    };
+    if cfg!(feature = "sky") && matches!(name, "GetAsyncKeyState" | "GetKeyState")
+        && thunk.dll.eq_ignore_ascii_case("coredll.dll")
+    {
+        return DispatchOutcome::ReturnedR0(value as i16 as u32);
+    }
+    outcome
+}
+
+impl Thunk {''')
+    states = ['state', '&mut process.state'] if profile == 'giz' else ['state']
+    for state in states:
+        call = f'dispatcher.dispatch(cpu, thunk, {state})'
+        edit(kernel, call, call + '.map(|result| arm_key_result(thunk, result))')
+
     check = '        if !matches!(\n            image.machine,\n            pocket_pe::machine::ARM'
     edit(kernel, check, '''        #[cfg(feature = "sky")]
         if !matches!(image.machine, pocket_pe::machine::ARM | pocket_pe::machine::THUMB) {
