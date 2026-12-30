@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — iPhone dependency graph for ARM64
+
+Added an opt-in archive cache and offline Cargo graph check for the retained iPhone source. Verified all 132 locked crates, the rust-sdl2 revision, two clean resolutions and six negative checks. The APK inputs are unchanged. [Evidence](docs/checks/2026-12-30-iphone-cargo.md)
+
 ## 2026-12-30 — GP32 audio stop and restart
 
 Stopped GP32 playback now returns silence, including after restoring a stopped game. Starting a new DMA stream clears the old sample without discarding a manually preloaded FIFO. [Linux checks](docs/checks/2026-12-30-gp32-audio.md)

@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPhone dependency graph for ARM64 (2026-12-30)
+
+Two clean offline Cargo resolutions agreed on all 124 Android ARM64 packages and the expected dynamic SDL and static OpenAL options. Nine workspace inputs match Beta 1. The locked archive cache and inventory are local. Native builds, alignment and distribution review remain open. [Reproduction and scope](checks/2026-12-30-iphone-cargo.md)
+
 ## GP32 audio stop and restart (2026-12-30)
 
 The local portable GP32 board silences stopped playback and starts a fresh DMA stream without the previous sample. Two generated audio programs and a ten-button test passed. An earlier stopped slot round-tripped byte for byte. Four local Gtris frames retained the same pixels, PCM and following state. No device or speaker check. [Evidence](checks/2026-12-30-gp32-audio.md)
