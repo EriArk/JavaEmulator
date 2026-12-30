@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Check the selected Hiptop game before starting its player (2026-12-30)
+
+The launcher now requests a usable Hiptop system pack when a handset game has no matching LINK map. Simulator games keep their independent route. Two generated JVM imports and five JavaScript cases passed. Large manifests still require startup validation. [Local checks for #185](checks/2026-12-30-systems-play.md)
+
 ## Keep keypad sizes when importing a shared phone layout (2026-12-30)
 
 A WIPI default now maps the positions and sizes of standard keys onto GNEX and BREW in portrait and landscape. Platform actions and individual settings stay local. Five JVM tests passed. Separate processes exercised assignment, local edits, reset and export on generated data. Android and physical play are pending. [Results](checks/2026-12-30-touch-import-review.md)

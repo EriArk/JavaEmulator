@@ -28,10 +28,13 @@ public final class HiptopLibrary extends ManagedGameLibrary {
             MessageDigest hash = MessageDigest.getInstance("SHA-256");
             byte[] buf = new byte[32768];
             for (int n; (n = stream.read(buf)) != -1;) hash.update(buf, 0, n);
-            StringBuilder hex = new StringBuilder();
-            for (byte b : hash.digest()) hex.append(String.format(Locale.ROOT,"%02x",b & 255));
-            return hex.toString();
+            return hex(hash.digest());
         } catch (NoSuchAlgorithmException impossible) { throw new AssertionError(impossible); }
+    }
+    private static String hex(byte[] bytes) {
+        StringBuilder hex = new StringBuilder();
+        for (byte b : bytes) hex.append(String.format(Locale.ROOT,"%02x",b & 255));
+        return hex.toString();
     }
     static String bundleName(InputStream input, long size, boolean handset) throws IOException {
         byte[] h = new byte[256];
@@ -77,26 +80,73 @@ public final class HiptopLibrary extends ManagedGameLibrary {
         try (InputStream in = new FileInputStream(file)) { return digest(in); }
     }
     static File system(Context c) { return new File(StoragePaths.library(c),"hiptop/system/runtime.zip"); }
+    private static String handsetMap(File game) {
+        // Match player.js even for older cards without format metadata. Simulator JARs use classes.
+        if (!game.isFile()) return null;
+        byte[] header = new byte[48];
+        try (DataInputStream in = new DataInputStream(new FileInputStream(game))) {
+            in.readFully(header);
+        } catch (IOException unavailable) {
+            return null; // Replacing the system pack cannot repair a missing game.
+        }
+        return header[0] == 'B' ? "maps/" + hex(Arrays.copyOfRange(header, 32, 48)) + ".json" : null;
+    }
     @Override protected String missingSystemFile(Context c, String id, String format) {
-        // Handset and simulator cards share the pack. Leave ZIP verification to import and startup.
+        String missing = "Hiptop system pack (.zip)";
         File pack = system(c);
-        return pack.isFile() && pack.length() > 0 ? null : "Hiptop system pack (.zip)";
+        if (!pack.isFile()) return missing;
+        try (ZipFile zip = new ZipFile(pack)) {
+            verifyEntries(zip);
+            String map = handsetMap(new File(new File(root(c), id), "game.pkg"));
+            if (map != null) {
+                ZipEntry entry = zip.getEntry(map);
+                if (entry == null || entry.isDirectory() || entry.getSize() <= 0) return missing;
+            }
+            // Bound work on the launcher thread. Startup still verifies large manifests and the worker.
+            ZipEntry manifest = zip.getEntry("hiptop.json");
+            if (manifest.getSize() <= 0) return missing;
+            if (manifest.getSize() <= 64 * 1024) {
+                try (DataInputStream in = new DataInputStream(zip.getInputStream(manifest))) {
+                    byte[] bytes = new byte[(int) manifest.getSize()];
+                    in.readFully(bytes);
+                    verifyManifest(zip, bytes, map);
+                }
+            }
+            return null;
+        } catch (IOException | IllegalArgumentException | SecurityException unavailable) {
+            return missing;
+        }
     }
     static Properties details(File dir) throws IOException { return load(dir); }
     static final String WORKER = "99c8af39df55ff5b1e61d67d10f8dd0df7d37ac676d0fc59ba4929c952cc07a3";
-    static void verify(ZipFile zip) throws IOException {
+    private static void verifyEntries(ZipFile zip) throws IOException {
         for (String name : new String[]{"hiptop.json","worker.js","library.jar","websim.jar","simulator.jar","rt-pack.dat","rt.json",
-                "jre-lib/tzdb.dat","jre-lib/currency.data","jre-lib/calendars.properties","state/FLASH.Settings.out","state/DangerM2SimulatorProperties"})
-            if (zip.getEntry(name) == null) throw new IOException("Incomplete Hiptop runtime: missing " + name);
+                "jre-lib/tzdb.dat","jre-lib/currency.data","jre-lib/calendars.properties","state/FLASH.Settings.out","state/DangerM2SimulatorProperties"}) {
+            ZipEntry entry = zip.getEntry(name);
+            if (entry == null || entry.isDirectory()) throw new IOException("Incomplete Hiptop runtime: missing " + name);
+        }
+    }
+    static void verify(ZipFile zip) throws IOException {
+        verifyEntries(zip);
         try (InputStream in = zip.getInputStream(zip.getEntry("worker.js"))) {
             if (!WORKER.equals(digest(in))) throw new IOException("Choose the Hiptop system pack for this AbyssME version");
         }
         try (InputStream in = zip.getInputStream(zip.getEntry("hiptop.json"))) {
-            JSONObject manifest = new JSONObject(new String(ru.playsoftware.j2meloader.util.IOUtils.toByteArray(in),StandardCharsets.UTF_8));
+            verifyManifest(zip, ru.playsoftware.j2meloader.util.IOUtils.toByteArray(in), null);
+        }
+    }
+    private static void verifyManifest(ZipFile zip, byte[] bytes, String map) throws IOException {
+        try {
+            JSONObject manifest = new JSONObject(new String(bytes,StandardCharsets.UTF_8));
             if (manifest.getInt("version") != 1) throw new IOException("Unsupported Hiptop system pack");
             JSONArray files = manifest.getJSONArray("files");
-            for(int i=0;i<files.length();i++)
-                if(zip.getEntry(files.getString(i)) == null) throw new IOException("Missing " + files.getString(i));
+            boolean matched = map == null;
+            for (int i = 0; i < files.length(); i++) {
+                String name = files.getString(i);
+                if (zip.getEntry(name) == null) throw new IOException("Missing " + name);
+                if (name.equals(map)) matched = true;
+            }
+            if (!matched) throw new IOException("Missing " + map);
         } catch(JSONException malformed) { throw new IOException("Invalid Hiptop system manifest",malformed); }
     }
     @Override public void installSystemFile(Context c, Uri uri, String model) throws IOException {

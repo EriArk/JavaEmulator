@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Check the selected Hiptop game before starting its player
+
+Hiptop Play now catches missing maps and invalid system packs before counting a game as played. The preflight reads the installed game header even on older cards. [Synthetic checks](docs/checks/2026-12-30-systems-play.md)
+
 ## 2026-12-30 — Keep keypad sizes when importing a shared phone layout
 
 Fixed numeric keys reverting to their original size when a shared touch profile crossed native phone layouts. Kept the target's remapped actions and special keys. A manual copy retains its own editing rules. [Checks for #190 and #194](docs/checks/2026-12-30-touch-import-review.md)

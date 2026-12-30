@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """JDK-only launcher checks. Run from a cool host with the shared CPU lock."""
 
+import argparse
 from hashlib import sha256
 import os
 from pathlib import Path
@@ -22,7 +23,7 @@ HOSTS = {
 }
 
 
-def sources(work, *, zaurus=False):
+def sources(work, *, zaurus=False, hiptop_only=False):
     files = [HERE / "ResourceProbe.java", JAVA / "applist/AppItem.java",
              JAVA / "handheld/ManagedGameLibrary.java", JAVA / "handheld/CartridgeLibrary.java",
              ROOT / "engines/hiptop/host/HiptopResources.java"]
@@ -43,7 +44,9 @@ public {kind} {short} {parent} {{
 """, encoding="utf-8")
         files.append(path)
 
-    hosts = dict(HOSTS)
+    hosts = {"hiptop": HOSTS["hiptop"]} if hiptop_only else dict(HOSTS)
+    if hiptop_only:
+        files = [p for p in files if p.stem not in ("CartridgeLibrary", "ExenPackage")]
     if zaurus:
         hosts["zaurus"] = ("ZaurusLibrary", "ZaurusActivity")
         files.extend(catalog / (name + ".java") for name in
@@ -163,18 +166,27 @@ public {kind} {short} {parent} {{
     stub("androidx.room.PrimaryKey", "boolean autoGenerate();", kind="@interface")
     stub(APP + ".util.IOUtils", "public static byte[] toByteArray(InputStream in) throws IOException { return in.readAllBytes(); }")
     stub("org.json.JSONException", parent="extends Exception")
-    stub("org.json.JSONObject", """
-    public JSONObject(String s) throws JSONException { throw new AssertionError(); }
-    public int getInt(String s) { throw new AssertionError(); }
-    public JSONArray getJSONArray(String s) { throw new AssertionError(); }""")
+    # Only the compact v1 manifest emitted by ResourceProbe, with plain ASCII paths.
+    stub("org.json.JSONObject", r"""
+    private final JSONArray files;
+    public JSONObject(String s) throws JSONException {
+        String prefix = "{\"version\":1,\"files\":[\"";
+        if (!s.startsWith(prefix) || !s.endsWith("\"]}")) throw new JSONException();
+        files = new JSONArray(s.substring(prefix.length(), s.length() - 3).split("\",\""));
+    }
+    public int getInt(String s) { if (!s.equals("version")) throw new AssertionError(); return 1; }
+    public JSONArray getJSONArray(String s) { if (!s.equals("files")) throw new AssertionError(); return files; }""")
     stub("org.json.JSONArray", """
-    public int length() { throw new AssertionError(); }
-    public String getString(int i) { throw new AssertionError(); }""")
+    private final String[] paths;
+    public JSONArray() { this(new String[0]); }
+    JSONArray(String[] paths) { this.paths = paths; }
+    public int length() { return paths.length; }
+    public String getString(int i) { return paths[i]; }""")
     return files
 
 
-def check(work):
-    files = sources(work)
+def check(work, *, hiptop_only=False):
+    files = sources(work, hiptop_only=hiptop_only)
     digest = sha256()
     for path in files:
         if work not in path.parents:
@@ -188,13 +200,20 @@ def check(work):
     subprocess.run([jdk / "javac", *("-J" + option for option in limits), "--release", "11",
                     "-proc:none", "-encoding", "UTF-8", "-classpath", classes, "-d", classes, *files],
                    check=True)
+    if hiptop_only:
+        subprocess.run([jdk / "java", *limits, "-ea", "-cp", classes,
+                        "ResourceProbe", work / "hiptop", "--hiptop"], check=True)
+        return
     for mode in ("false", "true"):
         subprocess.run([jdk / "java", *limits, "-ea", "-Dportable=" + mode, "-cp", classes,
                         "ResourceProbe", work / mode], check=True)
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--hiptop", action="store_true", help="only compile and check the Hiptop provider")
+    args = parser.parse_args()
     scratch = ROOT / "build/continuation-1229"
     scratch.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="resource-probe-", dir=scratch) as tmp:
-        check(Path(tmp))
+        check(Path(tmp), hiptop_only=args.hiptop)
