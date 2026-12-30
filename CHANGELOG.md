@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Blank SmartMedia for GP32 homebrew (#87, #161)
+
+Added a source-built, per-game GP32 homebrew card and [host checks](docs/checks/2026-12-30-gp32-blank.md) for FAT12, NAND geometry, refusing existing saves and reopening a new song. The generator has no caller in this change. Local only.
+
 ## 2026-12-30 — Filter unused buttons on inherited touch layouts
 
 Filter unused buttons and the empty digit layer on adapted defaults. [Checks and local edit limit](docs/checks/2026-12-30-touch-visibility.md) cover 41 host tests, 40 byte comparisons and 27 Android probe tests. Local only.

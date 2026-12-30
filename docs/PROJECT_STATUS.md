@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Blank SmartMedia for GP32 homebrew (#87, #161) (2026-12-30)
+
+The local GP32 helper builds a fresh FAT12 image for an empty per-game directory. [Linux checks](checks/2026-12-30-gp32-blank.md) exercised short writes, conflicting files, concurrent creation and a 34,236-byte yAnl song across processes. No ordinary launch path calls it in this change. Android storage and Retroid remain open.
+
 ## Filter unused buttons on inherited touch layouts (2026-12-30)
 
 Local source for #190 and #194 hides automatically empty gamepad controls during play and keeps every slot in the editor. Existing explicit layouts keep their bindings. [Host and Android controls checks](checks/2026-12-30-touch-visibility.md) include a remaining empty layer after a new local binding. No release or device claim.
