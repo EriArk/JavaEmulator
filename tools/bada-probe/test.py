@@ -84,6 +84,19 @@ class OspTests(unittest.TestCase):
         frames, _ = play(fixtures / 'hard.exe', self.res, home, 1, [])
         self.assertEqual([0xff00ff00], [c for c, _ in frames])
 
+    def test_draw_state(self):
+        home = self.root / 'home'
+        home.mkdir()
+        captures = self.root / 'draw'
+        frames, log = play(fixtures / 'draw.exe', self.res, home, 6, [], captures, range(5))
+        self.assertEqual(len(frames), 5)
+        self.assertIn('exit 5', log)
+        white, red, green, black, blue = 0xffffffff, 0xffff0000, 0xff00ff00, 0xff000000, 0xff0000ff
+        for i, (left, right) in enumerate([(white, white), (red, green), (red, black),
+                                           (blue, blue), (white, white)]):
+            line = struct.pack('<I', left) * 400 + struct.pack('<I', right) * 400
+            self.assertTrue((captures / f'{i}.xrgb').read_bytes() == line * 480, f'Wrong draw state at {i}')
+
     def test_keyboard_keycodes(self):
         home = self.root / 'home'
         home.mkdir()

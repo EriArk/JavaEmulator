@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Samsung bada OSP drawing overhead (2026-12-30)
+
+The local OSP renderer caches shader locations and uploads changed values. Eight BadaDoom title and menu frame checks matched, with 4 location queries instead of 448 and 106 parameter uploads instead of 448 over the same 112 draws. [Host evidence](checks/2026-12-30-osp-playback.md) covers call counts only. Audio, device performance and gameplay beyond the menu remain open.
+
 ## Early handheld slot preservation (2026-12-30)
 
 GM-218, GM-220, Hartung and Epoch now refuse to overwrite incompatible portable slots and avoid collisions with old temporary files. [JNI checks](checks/2026-12-30-early-handheld-saves.md) fixed 36 failures and preserved both files on a forced short write on each model. Local Linux diagnostics only. No user slots, real MAME conversion or upgrade tested.

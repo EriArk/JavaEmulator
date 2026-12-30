@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Samsung bada OSP drawing overhead
+
+Reduced repeated OSP shader calls and allocation of unused diagnostic strings. [A generated ARM program](docs/checks/2026-12-30-osp-playback.md) matched 1,920,000 pixels, and the BadaDoom title and menu checks retained their frame CRCs. No measured FPS claim, audio implementation, Marmalade or release change.
+
 ## 2026-12-30 — Early handheld slot preservation
 
 New saves for the four early handheld models validate the old portable slot without loading it and write to a unique temporary file. [Generated checks](docs/checks/2026-12-30-early-handheld-saves.md) preserved the original data on failure. The shared header keeps the previous default behavior for other engines.

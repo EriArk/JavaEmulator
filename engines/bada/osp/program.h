@@ -9,7 +9,8 @@ using u16 = uint16_t;
 using u32 = uint32_t;
 using u64 = uint64_t;
 
-inline void require(bool ok, const std::string& message) {
+// The service loop checks every guest call. Keep literal diagnostics allocation-free on success.
+inline void require(bool ok, const char* message) {
     if (!ok) throw std::runtime_error(message);
 }
 

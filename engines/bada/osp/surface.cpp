@@ -70,6 +70,11 @@ Surface::Surface() : rgba(width * height) {
         throw std::runtime_error("Could not prepare the OSP shader");
     }
     glUseProgram(program);
+    // This surface keeps one linked program for the lifetime of its context.
+    uniforms.scale = glGetUniformLocation(program, "scale");
+    uniforms.offset = glGetUniformLocation(program, "offset");
+    uniforms.tint = glGetUniformLocation(program, "tint");
+    uniforms.textured = glGetUniformLocation(program, "textured");
 }
 Surface::~Surface() { shutdown(); }
 void Surface::shutdown() {
@@ -119,7 +124,11 @@ u32 Surface::call(Phone& p, std::string_view name, const Args& a) {
     if (name == "glClearColor") glClearColor(f(0), f(1), f(2), f(3));
     else if (name == "glClear") glClear(a[0]);
     else if (name == "glColor4f") {
-        for (unsigned i = 0; i < 4; ++i) tint[i] = f(i);
+        for (unsigned i = 0; i < 4; ++i) {
+            float value = f(i);
+            if (tint[i] != value) tint_dirty = true;
+            tint[i] = value;
+        }
     }
     else if (name == "glLineWidth") glLineWidth(f(0));
     else if (name == "glBlendFunc") glBlendFunc(a[0], a[1]);
@@ -130,6 +139,7 @@ u32 Surface::call(Phone& p, std::string_view name, const Args& a) {
     } else if (name == "glLoadIdentity") {
         if (matrix == projection) {
             for (int i = 0; i < 3; ++i) { scale[i] = 1; offset[i] = 0; }
+            projection_dirty = true;
         }
     } else if (name == "glOrthof") {
         require(matrix == projection, "Unsupported OSP model view");
@@ -139,10 +149,13 @@ u32 Surface::call(Phone& p, std::string_view name, const Args& a) {
             offset[i] -= scale[i] * (hi + lo) / (hi - lo);
             scale[i] *= (i == 2 ? -2 : 2) / (hi - lo);
         }
+        projection_dirty = true;
     } else if (name == "glEnable" || name == "glDisable") {
         bool enabled = name == "glEnable";
-        if (a[0] == GL_TEXTURE_2D) textured = enabled;
-        else if (enabled) glEnable(a[0]);
+        if (a[0] == GL_TEXTURE_2D) {
+            if (textured != enabled) texture_dirty = true;
+            textured = enabled;
+        } else if (enabled) glEnable(a[0]);
         else glDisable(a[0]);
     }
     else if (name == "glGenTextures") {
@@ -178,15 +191,24 @@ u32 Surface::call(Phone& p, std::string_view name, const Args& a) {
             size_t step = arr.stride ? arr.stride : arr.count * 4;
             return p.memory(arr.address, (a[1] + a[2] - 1) * step + arr.count * 4);
         };
-        glUniform3fv(glGetUniformLocation(program, "scale"), 1, scale);
-        glUniform3fv(glGetUniformLocation(program, "offset"), 1, offset);
-        glUniform4fv(glGetUniformLocation(program, "tint"), 1, tint);
-        glUniform1i(glGetUniformLocation(program, "textured"), textured);
+        if (projection_dirty) {
+            glUniform3fv(uniforms.scale, 1, scale);
+            glUniform3fv(uniforms.offset, 1, offset);
+            projection_dirty = false;
+        }
+        if (tint_dirty) {
+            glUniform4fv(uniforms.tint, 1, tint);
+            tint_dirty = false;
+        }
+        if (texture_dirty) {
+            glUniform1i(uniforms.textured, textured);
+            texture_dirty = false;
+        }
         glVertexAttribPointer(0, position.count, position.type, GL_FALSE, position.stride, pointer(position));
         if (uv.enabled) glVertexAttribPointer(1, uv.count, uv.type, GL_FALSE, uv.stride, pointer(uv));
         glDrawArrays(a[0], a[1], a[2]);
     } else throw std::runtime_error("Unsupported OSP graphics call " + std::string(name));
-    require(!glGetError(), "OpenGL ES rejected " + std::string(name));
+    if (glGetError()) throw std::runtime_error("OpenGL ES rejected " + std::string(name));
     return 0;
 }
 } // namespace wave

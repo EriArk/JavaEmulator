@@ -18,6 +18,8 @@ private:
     Array position{}, uv{};
     std::vector<u32> rgba;
     u32 program = 0, matrix = 0x1700;
+    struct { int scale, offset, tint, textured; } uniforms{};
+    bool projection_dirty = true, tint_dirty = true, texture_dirty = true;
     bool textured = false;
     float tint[4] = {1, 1, 1, 1};
     float scale[3] = {1, 1, 1}, offset[3] = {};
