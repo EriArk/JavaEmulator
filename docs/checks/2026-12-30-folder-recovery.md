@@ -80,6 +80,28 @@ before cleanup. Removed only the test documents, temporary folders and test
 package. The isolated Android package list matched its starting state.
 
 Injected touch and controller input, emulated storage, game-created initial
-puzzle record. Interactive MIDlet play and resume after a move, physical
-media removal, Retroid, ARM64 and a complete APK remain separate checks.
+puzzle record. Physical media removal, Retroid, ARM64 and a complete APK remain separate checks.
 No distribution or issue closure.
+
+## One move in a separate MIDlet
+
+Sudoku 0.1 saves the initial puzzle but cannot serve as the move-resume
+fixture. In the [MIT release](../../test-games/sudoku-j2me/README.md),
+`Puzzle.java` lines 138–152 and the shipped `saveMove` bytecode at offsets
+17–37 request a four-byte record in a one-byte array at destination
+offset two. The game catches the exception before it can append the move.
+The upstream game and the app's RMS semantics remain unchanged.
+
+One separate Linux JVM check used an original, headless `LastMove`
+MIDlet, the app's MIDlet base and the same compiled RMS implementation
+as the Android check. Only the Android display, activity, unrelated
+services, logging and host file access were substituted. With an empty
+directory, PID 54037 started an empty nine-cell board, played X in
+zero-based cell 6, wrote the two-byte move to `Grid` and closed it.
+PID 54234 started a fresh instance, read record 1 into a correctly
+sized buffer and restored X at 6 with eight other cells empty.
+`Grid.rsh` and `Grid.1.rsr` were byte-identical across the two processes.
+The local source, driver, hashes and logs are in
+`build/continuation-1229/move-rms/` under `check-bvddly` and its parent.
+This exercised durable move storage once. It did not launch a MIDlet
+activity on a device or repeat any folder check.

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Move persistence in a separate MIDlet
+
+**Local test.** Verified [one move across a cold start](docs/checks/2026-12-30-folder-recovery.md#one-move-in-a-separate-midlet) with a separate MIDlet and real RMS classes. No changes to Sudoku or the app’s storage behavior.
+
 ## 2026-12-30 — Portable source sample coverage (#161)
 
 **Local tooling.** Included missing build and test inputs in the portable source sample. Checked all 14 iPhone recipe files, the archived recipe digest and the [committed GP32 folder pair](docs/checks/2026-12-30-archive-delta.md#after-integration). No source package was published.
