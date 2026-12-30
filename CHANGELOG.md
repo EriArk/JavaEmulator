@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Read Tiny Arcade button states at byte and halfword offsets
+
+Corrected false A and B presses in software that polls Tiny Arcade's input pins one byte at a time. A 16-frame generated guest checked 32-, 16- and 8-bit reads. [Evidence](docs/checks/2026-12-30-samd21-play.md)
+
 ## 2026-12-30 — Check Android launch classes against the compiled manifest
 
 The ARM64 preview now checks the Thumby and ESPboy process assignments and Android layout exchange. It compares the registered platform classes with the program definitions across DEX files. The host probe verified 158 classes together and rejected a missing player. [Checks and boundaries](docs/checks/2026-12-30-joint-providers.md#compiled-manifest-to-dex)

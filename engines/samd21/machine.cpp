@@ -344,7 +344,7 @@ u32 Machine::ioRead(u32 a, unsigned size) {
     if (a-port < 256) {
         unsigned i = (a-port)/128, off = a & 127;
         if (off < 32) return off < 16 ? dir[i] : out[i];
-        if (off == 32) {
+        if (off >= 0x20 && off + size <= 0x24) {
             u32 pins = out[i] | ~dir[i];
 #ifdef ABYSS_TINY_ARCADE
 #ifdef SAMD_TRACE
@@ -352,7 +352,10 @@ u32 Machine::ioRead(u32 a, unsigned size) {
 #endif
             pins &= tiny_inputs(i);
 #endif
-            return pins;
+            // PORT.IN is little-endian. Tiny Arcade's A and B are in
+            // the high byte of group A, even on a byte or halfword read.
+            pins >>= (off - 0x20) * 8;
+            return size == 1 ? u8(pins) : size == 2 ? u16(pins) : pins;
         }
     }
     if (a-spi < 6*1024) {

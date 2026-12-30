@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Read Tiny Arcade button states at byte and halfword offsets (2026-12-30)
+
+The independent SAMD21 player now reads the high byte containing A and B from the live pins. A generated Thumb probe verified 224 values through both port addresses, including simultaneous inputs and separate releases. Linux host only. [Trace](checks/2026-12-30-samd21-play.md)
+
 ## Check Android launch classes against the compiled manifest (2026-12-30)
 
 The joint debug builder checks private board processes, layout exchange and DEX definitions for registered platform classes. In a local selection at `8919ab03` all 80 providers and 78 manifest classes occurred once in a single DEX. Six newer Java files compiled and converted in isolation at `1242dde3`. Classpath projections remain. No new APK or device acceptance. [Evidence](checks/2026-12-30-joint-providers.md#one-android-dex-with-both-sets-of-players)
