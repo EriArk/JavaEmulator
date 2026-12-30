@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Portable source sample coverage (#161) (2026-12-30)
+
+**Local tooling.** The archive reader now checks 54 additional required paths and the pinned iPhone recipe, and screens GP32 program and card extensions. [Targeted Git archives](checks/2026-12-30-archive-delta.md) matched 150 requested files at the earlier revision and the two integrated GP32 files separately. Distribution rights and complete corresponding source remain open.
+
 ## Combined instrumentation inventory (#161) (2026-12-30)
 
 **Local Linux inputs only.** The [updated selection](checks/2026-12-30-joint-test-classes.md#expanded-selection-after-folder-touch-and-gp32-work) gave 213 distinct runtime-visible JUnit methods in 27 suites in one DEX. No test execution is implied. A [separate Symbian import check](checks/2026-12-30-joint-transfer-java.md#remaining-symbian-dialog) used an XML-derived binding substitute.

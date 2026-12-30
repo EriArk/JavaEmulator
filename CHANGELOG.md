@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Portable source sample coverage (#161)
+
+**Local tooling.** Included missing build and test inputs in the portable source sample. Checked all 14 iPhone recipe files, the archived recipe digest and the [committed GP32 folder pair](docs/checks/2026-12-30-archive-delta.md#after-integration). No source package was published.
+
 ## 2026-12-30 — Combined instrumentation inventory (#161)
 
 **Local integration.** Verified the expanded [Android test DEX](docs/checks/2026-12-30-joint-test-classes.md#expanded-selection-after-folder-touch-and-gp32-work) after folder, GP32 and touch edits. All 50 class inputs and 213 JUnit methods were retained. The app and generated bindings still need a complete build.

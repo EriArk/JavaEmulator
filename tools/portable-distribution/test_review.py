@@ -38,6 +38,71 @@ class Review(unittest.TestCase):
                      'engines/bada/osp/engine.apk', 'tools/local-probe/test.py'):
             self.assertFalse(review.recipe_source(path), path)
 
+    def test_joint_source_and_provider_inputs(self):
+        app = 'app/src/main/java/ru/playsoftware/j2meloader/catalog/'
+        required = {app + name + '.java' for name in (
+            'ExternalLibrary', 'LinuxPhoneDeb', 'MotoEzxPackage', 'MotoMagxPackage', 'SailfishRpm', 'SiemensFlash')}
+        required.update(('tools/portable-distribution/joint_sources.py',
+                         'tools/portable-distribution/test_joint_sources.py',
+                         'tools/restore-symbian-sources.py', 'tools/test_restore_symbian_sources.py',
+                         'app/src/fdroidDebug/AndroidManifest.xml', 'engines/blackberry/bridge/build.gradle',
+                         'engines/tamagotchi/bridge/build.gradle'))
+        self.assertFalse(required - review.inputs(set()))
+
+    def test_candidate_recipe_from_archive(self):
+        selector = 'tools/remote-build/iphone_candidate.py'
+        recipe = {path: path.encode() for path in review.IPHONE_RECIPE}
+        self.assertEqual(len(recipe), 14)
+        requested = {selector, *recipe}
+        self.assertFalse(requested - review.inputs(set()))
+        digest = sha256(b''.join(name.encode() + b'\0' + sha256(data).digest()
+                                 for name, data in sorted(recipe.items()))).hexdigest()
+        pin = f'RECIPE_SHA256 = "{digest}"\n'.encode()
+
+        def sample(code):
+            return review.read_sample(stream((selector, code), *recipe.items()), requested)
+
+        self.assertEqual(sample(b'raise AssertionError()\n' + pin).keys(), requested)
+        for invalid in (b'pass', pin * 2, b'RECIPE_SHA256 = compute()'):
+            with self.subTest(code=invalid), self.assertRaisesRegex(ValueError, 'recipe digest'):
+                sample(invalid)
+        recipe['engines/iphone/openal-archive.patch'] = b'changed'
+        with self.assertRaisesRegex(ValueError, 'recipe digest'):
+            sample(pin)
+
+    def test_gp32_tracked_probe_inputs(self):
+        app = 'app/src/main/java/ru/playsoftware/j2meloader/'
+        host = 'engines/gp32/host/io/github/eriark/abyssme/gp32/'
+        probe = 'tools/gp32-probe/'
+        selected = review.inputs({9})
+        for name in ('Gp32Library', 'Gp32SaveCard', 'Gp32SaveLock'):
+            self.assertTrue(review.recipe_source(host + name + '.java'))
+        for name in ('blank.py', 'song.py', 'yanl.py', 'test.py', 'setup_host.py', 'Reserve.java',
+                     'Gp32RestorePair.java', 'Gp32SaveCardTest.java', 'Gp32SetupTest.java'):
+            self.assertIn(probe + name, selected)
+        self.assertIn('tools/resource-probe/check.py', selected)
+        for name in ('applist/AppItem', 'applist/SaveCardAction', 'catalog/ExternalLibrary',
+                     'catalog/HandheldBackup', 'catalog/SourceIdentity', 'handheld/ManagedGameLibrary'):
+            self.assertIn(app + name + '.java', selected)
+        folder = probe + 'Gp32FolderTest.java'
+        self.assertNotIn(folder, selected)
+        self.assertTrue(review.recipe_source(folder))
+        self.assertFalse(review.recipe_source(probe + 'private/Other.java'))
+        for name in ('game.gxb', 'game.FXE', 'game.fpk', 'card.portable.smc'):
+            self.assertRegex(probe + name, review.PAYLOAD)
+            self.assertFalse(review.recipe_source(probe + name))
+
+    def test_separate_probe_inputs(self):
+        for shelf, names in (
+                (61, {'tools/pmb887x-probe/PhoneTest.java', 'tools/pmb887x-probe/PauseTest.java',
+                      'tools/remote-build/test_pmb_build.py'}),
+                (62, {'tools/nokiageos-probe/GeosProbe.java', 'tools/nokiageos-probe/GeosSetupProbe.java',
+                      'tools/nokiageos-probe/boot-probe.S', 'tools/nokiageos-probe/diagnostic.S',
+                      'tools/nokiageos-probe/interaction.S', 'app/src/main/res/values/nokiageos.xml'})):
+            with self.subTest(shelf=shelf):
+                self.assertFalse(names - review.inputs({shelf}))
+                self.assertFalse(names & review.inputs(set()))
+
     def test_reject_unexpected_members(self):
         entries = [('a', b'data')]
         for extra in [('A', b'other'), ('a', b'again'), ('b', b'unknown'), ('empty', b''),

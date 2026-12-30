@@ -32,25 +32,37 @@ for number, engine in [(69, 'picosystem'), (78, 'zaurus'), (79, 'didj')]:
 
 # Spot checks across directory boundaries. These do not describe a build graph.
 INPUTS = {
-    '': 'LICENSE app/src/main/assets/licenses/GPL-3.0.txt settings.gradle app/build.gradle',
+    '': 'LICENSE app/src/main/assets/licenses/GPL-3.0.txt settings.gradle app/build.gradle '
+        'app/src/fdroidDebug/AndroidManifest.xml',
     'app/src/main/assets/boards/common/': 'board.html screen.js worker.js',
     'app/src/main/java/ru/playsoftware/j2meloader/':
         'applist/LibraryNavigation.java applist/LibraryQuery.java catalog/EzplusPackages.java catalog/JskyPackages.java '
-        'catalog/BoardFirmware.java handheld/BoardRuntime.java handheld/BoardWebActivity.java',
+        'catalog/BoardFirmware.java handheld/BoardRuntime.java handheld/BoardWebActivity.java '
+        'applist/AppItem.java applist/SaveCardAction.java handheld/ManagedGameLibrary.java '
+        'catalog/HandheldBackup.java catalog/SourceIdentity.java',
+    # Both joint.provider_classes and the host fixture generator resolve the switch constants.
+    'app/src/main/java/ru/playsoftware/j2meloader/catalog/':
+        'ExternalLibrary.java LinuxPhoneDeb.java MotoEzxPackage.java MotoMagxPackage.java '
+        'SailfishRpm.java SiemensFlash.java',
     'tools/': 'portable_cores.py portable_matrix.py portable_dex.py platform_catalogue.py test_portable_cores.py '
-              'test_portable_matrix.py',
+              'test_portable_matrix.py restore-symbian-sources.py test_restore_symbian_sources.py',
+    'tools/resource-probe/': 'check.py',
+    'tools/gp32-probe/': 'blank.py song.py yanl.py test.py setup_host.py Reserve.java Gp32RestorePair.java '
+                         'Gp32SaveCardTest.java Gp32SetupTest.java',
     'tools/remote-build/': 'build-portable.sh container-build.sh portable_kit.py restore_platform.py '
                            'prepare_platform.py verify_platform.py platform-archives.sha256 test_portable_kit.py '
                            'test_prepare_platform.py test_restore_platform.py test_verify_platform.py joint.py test_joint.py joint-public.sha256 test_joint_driver.py '
                            'joint_apk.py test_joint_apk.py joint_linux.py test_joint_linux.py '
                            'Dockerfile Dockerfile.portable portable-rust.sha256 run.sh Invoke-RemoteBuild.ps1',
-    'tools/portable-distribution/': 'review.py test_review.py ndk.py test_ndk.py preview.groovy blackberry.groovy',
+    'tools/portable-distribution/': 'review.py test_review.py ndk.py test_ndk.py preview.groovy blackberry.groovy '
+                                   'joint_sources.py test_joint_sources.py',
     'tools/wince-probe/fonts/': 'verify.py sfnt.py checks.py rebuild.py',
     'tools/linux-guest-probe/': 'build.sh prepare.py check.py',
     'docs/catalogue/': 'published.json tester.properties shelves.tsv',
     'design-concepts/': 'game-genre-taxonomy.json',
     'engines/': 'handheld/portable.gradle handheld/preview.gradle handheld/native/frontend.h handheld/native/checkpoint.h '
                 'handheld/native/lz4-checkpoint.h symbian/source-lock.json '
+                'blackberry/bridge/build.gradle tamagotchi/bridge/build.gradle '
                 'webgames/assets/webgames/session.js boards/esp.sources boards/support/firmware.sources '
                 'boards/support/color.sources thumby/rp2040.sources '
                 'tinyarcade/native/tiny-board.h didj/native/host.cpp didj/native/android.patch '
@@ -87,6 +99,16 @@ INPUTS = {
     'engines/thumby/bridge/src/main/assets/': 'thumby/index.html thumby/runtime.js licenses/thumby-art.txt '
                                              'licenses/thumby-runtime.txt licenses/thumby-re15.txt',
 }
+# test_prepare_platform imports the optional candidate on Python 3.11+. Keep its Git
+# recipe explicit. Never import the archived selector or follow its paths into a checkout.
+IPHONE_CANDIDATE = 'tools/remote-build/iphone_candidate.py'
+IPHONE_RECIPE = {
+    'engines/iphone/' + name for name in (
+        'arguments.patch', 'compatibility.patch', 'sdl-host.patch', 'dynarmic.patch',
+        'openal-archive.patch', 'android_host.rs', 'build-core.sh', 'build-sdl.sh',
+        'offline.py', 'prepare.py', 'tests/check_sdl_rebuild.py')
+} | {'tools/iphone-probe/cargo-inputs.sha256', 'tools/iphone-probe/cargo_cache.py',
+     'tools/iphone-probe/cargo_graph.py'}
 NEW = {
     61: 'pmb887x/portable/sources.py pmb887x/portable/assets.sha256 pmb887x/portable/Dockerfile '
         'pmb887x/portable/rom.c gp2x/launch.c',
@@ -119,7 +141,7 @@ BRIDGES = ('gp32 gameking mre pocketpc gizmondo zodiac gp2x winphone bada picosy
            'didj gamebuinometa tinyarcade pmb887x nokiageos').split()
 PAYLOAD = re.compile(
     r'\.(?:apk|aab|aar|dex|jar|exe|dll|so(?:\.\d+)*|o|a|wasm|zip|7z|rar|gz|tgz|xz|tar|whl|crate|deb|'
-    r'bin|[bdp]?rom|uf2|img|fdpack|qcow2|sav|sram|tgc|gxb|gpe|gph|prc|pdb|armz|xap|vxp|exn|geo|'
+    r'bin|[bdp]?rom|uf2|img|fdpack|qcow2|sav|sram|tgc|gxb|fxe|fpk|smc|gpe|gph|prc|pdb|armz|xap|vxp|exn|geo|'
     r'vsmile|leapster|cab|mgx|mpkg|pep|jks|keystore|\w*state)$|'
     r'/(?:kernel|zImage|brom\.c|brom_data\.h|dsp_rom\.c|reference\.properties|keystore\.properties)$', re.I)
 
@@ -133,6 +155,9 @@ def recipe_source(name):
     """Only project source files in selected build areas. No private engines or cached binaries."""
     if PAYLOAD.search(name):
         return False
+    # Only select the folder regression once it exists in the requested Git tree.
+    if name == 'tools/gp32-probe/Gp32FolderTest.java':
+        return True
     if name.startswith('engines/'):
         parts = name.split('/')
         if len(parts) < 3:
@@ -169,7 +194,22 @@ def read_sample(data, requested):
             folded.add(name.casefold())
             contents[name] = tar.extractfile(entry).read()
     check_notices(contents)
+    check_iphone_recipe(contents)
     return contents
+
+
+def check_iphone_recipe(contents):
+    """Match the archived candidate's literal pin using engines/boards/runtime.py's digest."""
+    if IPHONE_CANDIDATE not in contents or not IPHONE_RECIPE <= contents.keys():
+        return  # Missing inputs are reported together by main.
+    pins = [node.value for node in ast.parse(contents[IPHONE_CANDIDATE]).body
+            if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'RECIPE_SHA256'
+                                                   for t in node.targets)]
+    digest = sha256()
+    for name in sorted(IPHONE_RECIPE):
+        digest.update(name.encode() + b'\0' + sha256(contents[name]).digest())
+    if len(pins) != 1 or not isinstance(pins[0], ast.Constant) or pins[0].value != digest.hexdigest():
+        raise ValueError(f'Wrong iPhone recipe digest in {IPHONE_CANDIDATE}')
 
 
 def check_notices(contents):
@@ -206,6 +246,8 @@ def save_sample(target, contents):
 
 def inputs(ids):
     paths = {base + name for base, names in INPUTS.items() for name in names.split()}
+    paths.add(IPHONE_CANDIDATE)
+    paths.update(IPHONE_RECIPE)
     paths.update(f'engines/{name}/bridge/build.gradle' for name in BRIDGES)
     paths.add(f'{ART}/README.md')
     paths.add('engines/patch-licenses/README.md')
@@ -229,8 +271,14 @@ def inputs(ids):
             paths.add(f'tools/{engine}-probe/check.py')
     if 61 in ids:
         paths.update('tools/pmb887x-probe/' + name for name in
-                     ('configure.py', 'collect.py', 'kit.py', 'receipt.py'))
-        paths.add('tools/remote-build/build-pmb.sh')
+                     ('configure.py', 'collect.py', 'kit.py', 'receipt.py', 'PhoneTest.java', 'PauseTest.java'))
+        paths.update(('tools/remote-build/build-pmb.sh', 'tools/remote-build/test_pmb_build.py'))
+    if 62 in ids:
+        paths.update('tools/nokiageos-probe/' + name for name in
+                     ('GeosProbe.java', 'GeosSetupProbe.java', 'boot-probe.S', 'diagnostic.S', 'interaction.S'))
+        paths.update(('app/src/main/res/values/nokiageos.xml',
+                      'app/src/main/java/ru/playsoftware/j2meloader/applist/SetupDialog.java',
+                      'app/src/main/java/ru/playsoftware/j2meloader/catalog/GeosPackage.java'))
     for manifest, sources in NOTICE_SOURCES.items():
         if manifest in paths:
             paths.update(sources)
