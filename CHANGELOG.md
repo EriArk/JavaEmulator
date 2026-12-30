@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Isolated provider checks after #196
+
+Updated [host reproduction instructions](docs/checks/2026-12-30-folder-builds.md) for the new package provider contract. Verified the affected classes with both older test environments.
+
 ## 2026-12-30 — Library folder workflow on Android (#196)
 
 Added a shared [Game folders manager](docs/checks/2026-12-30-folder-manager.md) and eight resource sets locally. Tested controller and touch menus, queue interruption and retry, simulated offline removal and direct installation via the surviving grant across processes. The test-only APK did not run games or update a user installation.

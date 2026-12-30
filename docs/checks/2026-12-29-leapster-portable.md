@@ -77,6 +77,11 @@ With Android services stubbed, the Linux Java harness ran 12 shelf, format and r
 
 ## Integration checks on Linux
 
+For reruns after the provider change on 30 December 2026, include the
+[current folder provider declarations](2026-12-30-folder-builds.md)
+in the isolated activity classpath. The later check covers compilation
+and managed storage. The original driver results below are unchanged.
+
 The focused link used GCC 13.3.0 and the previous host objects for the other boards and renderer. Only the six Leapster units, dispatcher, JNI frontend and targeted tests were compiled. No whole-core build ran. This does not retest the current Game.com sources. All compilation, links and probes ran serially at nice 18 with `build/continuation-1229/cpu.lock`. Jobs deferred at or above 68000 millidegrees, including after lock acquisition. Java used JDK 17, `--release 11` for compilation, a single active processor and a 144 MiB heap. The native runner, serialization and JNI calls were real. Android, audio output, logging, private core calls and UI widgets were host stand-ins.
 
 | Generated driver | Model | Outer state bytes | Next frame CRC32 | Stereo CRC32 |

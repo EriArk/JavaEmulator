@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Isolated provider checks after #196 (2026-12-30)
+
+Two older Thumby and Leapster host tests used a stale provider interface. Both corrected classpaths compiled the affected code and passed all four managed-storage tests each. [Commands and limits](checks/2026-12-30-folder-builds.md). No gameplay run was repeated.
+
 ## Library folder workflow on Android (#196) (2026-12-30)
 
 A local manager in the Library and Settings source supports index-only, selected and bulk installs, review, retry and removing a source. On Waydroid, the app library showed icons before installation on a phone and in Classic on a square screen. Five titles installed without recording plays. A new Android process converted a shared card using the surviving child URI with the parent denied and no rescan. The other game's DEX, user icon and save marker matched. See [checks and boundaries](checks/2026-12-30-folder-manager.md). Settings navigation, physical media and the full ARM64 app still need checks.

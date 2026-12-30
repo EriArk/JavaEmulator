@@ -72,6 +72,11 @@ No binary inputs, pins or save formats changed.
 
 ## Reproduction
 
+After #196 the common compile below also needs the current ExternalLibrary
+interface. The [classpath check](2026-12-30-folder-builds.md) exercised the
+changed provider types separately. The game save cases above used the
+earlier revision.
+
 Use Bash from the checkout root. The local run used Ubuntu OpenJDK 17.0.21.1
 targeting Java 11. The wrapper shares the lock at nice 18, starts bursts
 below 73,500 millidegrees and pauses at 77,000. It caps each invocation at
@@ -109,7 +114,7 @@ PY
 python3 -B "$d/gentle.py" javac -proc:none --release 11 -encoding UTF-8 -cp "$dep/classes" -d "$w/common" \
     "$w/src"/{org/json/*.java,android/webkit/JsPromptResult.java,android/util/{Base64,AtomicFile}.java} \
     "$w/src/$a/handheld/PackagedWebActivity.java" tools/espboy-probe/reimport/MediaMetadataRetriever.java \
-    "$j"/catalog/{ThumbyPackage,Rp2040Boot,Rp2040SystemImage,SourceIdentity}.java \
+    "$j"/catalog/{ThumbyPackage,Rp2040Boot,Rp2040SystemImage,SourceIdentity,ExternalLibrary}.java \
     "$j"/handheld/{ManagedGameLibrary,BoardRuntime}.java "$p"/{ThumbyFirmware,ThumbyGameActivity}.java
 python3 -B "$d/gentle.py" javac --release 11 -proc:none -encoding UTF-8 -cp "$w/common:$dep/classes" -d "$w/baseline" "$w/before/ThumbyLibrary.java"
 python3 -B "$d/gentle.py" javac --release 11 -proc:none -encoding UTF-8 -cp "$w/common:$dep/classes" -d "$w/after" "$p/ThumbyLibrary.java"
