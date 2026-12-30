@@ -37,7 +37,9 @@ public final class LcdEffect {
         canvas.translate(bounds.centerX(), bounds.centerY());
         canvas.rotate(angle);
         canvas.translate(-width / 2, -height / 2);
-        wash.setColor(Color.argb(Math.round((effect == 1 ? 8 : 17) * strength / 100f),128,128,128));
+        // A positive intensity must survive 8-bit rounding even when the grid fades out.
+        int washAlpha = Math.max(1, Math.round((effect == 1 ? 8 : 17) * strength / 100f));
+        wash.setColor(Color.argb(washAlpha, 128, 128, 128));
         canvas.drawRect(0, 0, width, height, wash);
         if (visibility > 0 && 4L * ((long) sourceWidth + sourceHeight) <= MAX_GRID_FLOATS) {
             prepare(width, height, sourceWidth, sourceHeight);

@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — LCD effect at low intensity
+
+Fixed the lowest positive LCD intensity values losing all opacity when the grid faded out. Off, zero, the default and full strength keep their existing behavior. [Paint checks for #191](docs/checks/2026-12-30-graphics-effects.md)
+
 ## 2026-12-30 — Joint Android test compilation
 
 Checked all 145 annotated methods in the selected joint Android test DEX against the source declarations. This local build check covers import, storage, profiles, boards and four engine test directories. [Limits](docs/checks/2026-12-30-joint-test-classes.md)
