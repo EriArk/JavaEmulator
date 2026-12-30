@@ -19,7 +19,7 @@ public final class GameChrome {
     private final FrameLayout root;
     private final ProfileModel profile;
     private final ImageButton handle;
-    private int safeLeft, safeRight;
+    private int safeLeft, safeRight, safeBottom;
     private final android.graphics.Rect overlayBounds = new android.graphics.Rect();
     private final View display, screenshot, menu, fastForward;
     private boolean available, expanded, displayEnabled, screenshotEnabled;
@@ -264,28 +264,34 @@ public final class GameChrome {
         return safe;
     }
 
-    /** Only move the label if it covers the picture and fits wholly in a free side margin. */
+    /** Prefer the side margins, then the gap below a wide picture between touch controls. */
     public void positionCounter(View counter, View screen, android.graphics.RectF picture, TouchDeck controls) {
         if (counter.getVisibility() != View.VISIBLE || counter.getWidth() == 0) return;
-        int offset = 0;
+        int dx = 0, dy = 0;
         int x = screen.getLeft(), y = screen.getTop();
         if (!picture.isEmpty() && picture.intersects(counter.getLeft() - x, counter.getTop() - y,
                 counter.getRight() - x, counter.getBottom() - y)) {
             int pad = counter.getPaddingLeft();
             int left = safeLeft + pad;
             int right = safeRight - pad - counter.getWidth();
+            int below = y + (int) Math.ceil(picture.bottom) + pad;
             if (left + counter.getWidth() + pad <= x + picture.left
-                    && freeMargin(left, counter, screen, controls)) {
-                offset = left - counter.getLeft();
-            } else if (right - pad >= x + picture.right && freeMargin(right, counter, screen, controls)) {
-                offset = right - counter.getLeft();
+                    && freeMargin(left, counter.getTop(), counter, screen, controls)) {
+                dx = left - counter.getLeft();
+            } else if (right - pad >= x + picture.right
+                    && freeMargin(right, counter.getTop(), counter, screen, controls)) {
+                dx = right - counter.getLeft();
+            } else if (below + counter.getHeight() + pad <= Math.min(safeBottom, screen.getBottom())
+                    && freeMargin(counter.getLeft(), below, counter, screen, controls)) {
+                dy = below - counter.getTop();
             }
         }
-        if (counter.getTranslationX() != offset) counter.setTranslationX(offset);
+        if (counter.getTranslationX() != dx) counter.setTranslationX(dx);
+        if (counter.getTranslationY() != dy) counter.setTranslationY(dy);
     }
 
-    private boolean freeMargin(int left, View counter, View screen, TouchDeck controls) {
-        int right = left + counter.getWidth(), top = counter.getTop(), bottom = counter.getBottom();
+    private boolean freeMargin(int left, int top, View counter, View screen, TouchDeck controls) {
+        int right = left + counter.getWidth(), bottom = top + counter.getHeight();
         // FpsCounter already avoids visible bars and cutouts vertically. A hidden bar
         // can still reserve the top gesture strip for buttons, but the label takes no input.
         if (left < safeLeft || right > safeRight) return false;
@@ -305,6 +311,7 @@ public final class GameChrome {
         android.graphics.RectF safe = safeBounds(root);
         safeLeft = (int) Math.ceil(safe.left);
         safeRight = (int) Math.floor(safe.right);
+        safeBottom = (int) Math.floor(safe.bottom);
         if (bar != null && bar.getParent() == root && profile.compactGameBar) {
             FrameLayout.LayoutParams barParams = (FrameLayout.LayoutParams) bar.getLayoutParams();
             int right = Math.max(0, Math.round(root.getWidth() - root.getPaddingRight() - safe.right));

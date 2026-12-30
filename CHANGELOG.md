@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Thumby game saves and the FPS label (#113, #161)
+
+**Local source and test APKs.** Keep the FPS label clear of the Thumby counter when the side margins are too small. Checked 13 placements, three screen sizes and two independent game saves on Waydroid. [Android sessions](docs/checks/2026-12-30-thumby-cards.md).
+
 ## 2026-12-30 — Siemens PMB887x link commands (#81, #161)
 
 **Local tooling.** Capture the Siemens linker arguments hidden in Ninja response files and check them against compiler output records. Four Ninja tests and 13 rejection cases covered the new evidence. No Siemens platform was enabled. [Checks](docs/checks/2026-12-30-pmb-lifecycle.md).

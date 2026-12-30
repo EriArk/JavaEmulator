@@ -11,7 +11,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.Arrays;
 import javax.microedition.lcdui.overlay.FpsCounter;
-import io.github.eriark.abyssme.espboy.EspboyActivity;
 
 /** Test process only. Read the same LCD samples and FPS label as the app. */
 public final class FormulaScreen implements Application.ActivityLifecycleCallbacks {
@@ -82,16 +81,16 @@ public final class FormulaScreen implements Application.ActivityLifecycleCallbac
     }
 
     @Override public void onActivityResumed(Activity a) {
-        if (a instanceof EspboyActivity) main.post(() -> sample(a));
+        if (a instanceof BoardWebActivity) main.post(() -> sample(a));
     }
     @Override public void onActivityPaused(Activity a) {
-        if (a instanceof EspboyActivity) {
+        if (a instanceof BoardWebActivity) {
             main.removeCallbacksAndMessages(null);
             Log.i("FormulaScreen", "paused at " + stamp[0] + " with " + changes + " changed samples");
         }
     }
     @Override public void onActivityDestroyed(Activity a) {
-        if (a instanceof EspboyActivity) {
+        if (a instanceof BoardWebActivity) {
             screen = null;
             fps = null;
             stamp[0] = -1;

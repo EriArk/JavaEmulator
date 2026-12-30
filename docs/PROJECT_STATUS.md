@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Thumby game saves and the FPS label (#113, #161) (2026-12-30)
+
+Private Android x86-64 player checks. Donut Clicker kept 1 through ZIP reimport and a cold launch. Thumby Color Formula 1 reopened at best 20 and current 0. Both cards recorded only the two launches each. The shared FPS label can use space below a wide game image. Verified the change on square, narrow and landscape displays. ARM64 and Retroid remain open. [Inputs, captures and limits](checks/2026-12-30-thumby-cards.md).
+
 ## Siemens PMB887x link commands (#81, #161) (2026-12-30)
 
 Local builder checks now retain the expanded Ninja archive and link commands. The saved QEMU plan accounted for 1,178 objects. Build records require version 2. Actual ARM64 linking, system library selection and guest execution remain open. [Scope and checks](checks/2026-12-30-pmb-lifecycle.md).

@@ -47,7 +47,10 @@ public final class CounterMargins {
         chrome.positionCounter(counter, screen, image, deck);
         expect(counter, 590);
         // A user button occupies the right margin in screen coordinates.
+        // Occupy the lower gap as well, so neither fallback can fit.
         TouchDeck.Key key = deck.getKeys().get(0);
+        TouchDeck.Key middle = deck.getKeys().get(1);
+        middle.bounds.set(290, 415, 360, 455);
         key.bounds.set(550, 5, 570, 40);
         chrome.positionCounter(counter, screen, image, deck);
         expect(counter, 310);
@@ -68,10 +71,38 @@ public final class CounterMargins {
         image.set(0, 0, 676, 720);
         chrome.positionCounter(counter, screen, image, deck);
         expect(counter, 310);
+
+        // Wide Thumby LCD. The gap starts just after the last fractional picture pixel.
+        for (TouchDeck.Key button : deck.getKeys()) button.bounds.setEmpty();
+        image.set(0, 16, 676, 402.5f);
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 310, 413);
+        middle.bounds.set(290, 440, 360, 470);
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 310);
+        middle.bounds.setEmpty();
+        shortcut.layout(390, 435, 440, 460);
+        shortcut.setVisibility(View.VISIBLE);
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 310);
+        shortcut.setVisibility(View.GONE);
+        screen.layout(24, 0, 700, 448);
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 310);
+        screen.layout(24, 0, 700, 720);
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 310, 413);
+        image.offset(0, 80);
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 310);
     }
 
     private static void expect(View counter, int left) {
-        if (counter.getX() != left || counter.getY() != 10)
-            throw new AssertionError("Expected " + left + ",10 but got " + counter.getX() + "," + counter.getY());
+        expect(counter, left, 10);
+    }
+
+    private static void expect(View counter, int left, int top) {
+        if (counter.getX() != left || counter.getY() != top)
+            throw new AssertionError("Expected " + left + "," + top + " but got " + counter.getX() + "," + counter.getY());
     }
 }

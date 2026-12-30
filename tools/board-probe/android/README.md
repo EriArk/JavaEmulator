@@ -119,3 +119,40 @@ Pass `phase` as a string extra to [FormulaCard](host/FormulaCard.java).
 The score comparison samples the LCD below the host overlay. Inspect
 uncropped Android screenshots as well. The counter can hide a digit even
 when all guest-side checks pass.
+
+## Two Thumby shelves in the same private library
+
+Use the same offline host protocol with the reviewed original Thumby,
+Thumby Color and RP2040 Thumby boot assets. Leave the optional PicoSystem
+guest and test games out of the APK. Register
+[DonutScreen](host/thumby/DonutScreen.java) only in the original Thumby
+player process and FormulaScreen in the Color process. Protect both test
+entry points with the same DUMP permission. Use an empty test library.
+
+1. Start [DonutCard](host/thumby/DonutCard.java) with `phase=prepare`.
+   Verify the private path. Stage the [catalogue game](../../../docs/checks/2026-12-30-thumby-donut.md)
+   as `DonutClicker.py` and the [Color release](../../../docs/checks/2026-12-10-native-boards.md)
+   as `ThumbyColor_Formula1.uf2` there. Verify hashes after transfer.
+2. `install` opens the new original Thumby card. Wait for the counter
+   to show 0, tap A once and wait for both the displayed 1 and the flash
+   marker with backup. Exit through the menu. The guest wrote its own save.
+3. `archive` wraps that script and imports the ZIP. Check for one play.
+   Stop all processes of this test package. Start `restore`, observe the
+   counter before any guest input, then exit and run `inspect`. Expect two
+   plays. Stop the test package.
+4. Follow the FormulaCard sequence above with the string extra `board=color`
+   on each step. Use the UF2 alone. The Color player has no ESPboy ROM
+   requirement. Stop the test package again. Start DonutCard with
+   `phase=shelves`. Expect two cards with two plays each.
+5. Save threadtime logs for this test UID, including both Card and Screen
+   tags and Android runtime errors. Check both guest records against them.
+
+```sh
+host=tools/board-probe/android/host
+python3 -B "$host/check-donut.py" "$log"
+python3 -B "$host/check-race.py" --color "$log"
+```
+
+Keep the original screenshots and logs private. Uninstall the dedicated
+test package and restore the display settings. [Observed behavior and
+limits](../../../docs/checks/2026-12-30-thumby-cards.md).
