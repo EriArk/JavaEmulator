@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Export touch layouts after remapping a shared button
+
+Fixed a failed `.abysslayout` export after a game overrode the first key of an inherited combination. The [host comparison](docs/checks/2026-12-30-touch-transfer.md) covers number keys, GP32 and extra buttons. Local source only.
+
 ## 2026-12-30 — Play setup for ESPboy and Apple Newton
 
 Added Play setup for [native ESPboy](docs/checks/2026-12-30-espboy-setup.md) and [Newton](docs/checks/2026-12-30-newton-setup.md), preserving the LGE path, existing flash and separate ROM sessions. Verified local host callbacks and eleven resource checks. Android UI and gameplay still need testing.

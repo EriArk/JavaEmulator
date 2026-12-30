@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Export touch layouts after remapping a shared button (2026-12-30)
+
+Local #190 and #194 follow-up. Sharing a game layout now drops a conflicting inherited chord from the exported copy when the user remapped that button. Stored defaults, local settings and file validation stay intact. [Three host tests](checks/2026-12-30-touch-transfer.md) passed with generated data after two pre-fix failures. No Android or physical controls tested in this pass.
+
 ## Play setup for ESPboy and Apple Newton (2026-12-30)
 
 [ESPboy](checks/2026-12-30-espboy-setup.md) requests a verified 64 KiB ROM for native images only when the APK has the board resources. LGE bypasses this step. [Newton](checks/2026-12-30-newton-setup.md) reuses a selected or single restored image and offers installed choices if needed. A digest check protects existing per-ROM sessions. The [resource audit](checks/2026-12-30-resource-audit.md) now covers 15 shared setup entries. Linux JVM checks used existing local ESPboy inputs and generated Newton data. No firmware execution, rendered dialog, APK or Retroid verification in this pass.

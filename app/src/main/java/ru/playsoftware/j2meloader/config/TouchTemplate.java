@@ -126,9 +126,24 @@ public final class TouchTemplate {
             if (source.extraTouchButtons.isEmpty()) source.extraTouchButtons = null;
         }
         if (source.touchChords != null)
-            source.touchChords.keySet().removeIf(slot -> !TouchChord.active(source,slot));
+            source.touchChords.entrySet().removeIf(e -> !activeChord(source, e.getKey(), e.getValue()));
         if (source.touchLayout != GAMEPAD && source.touchGamepadMappings != null)
             source.touchGamepadMappings.keySet().removeIf(k -> !k.startsWith("literal:") || nativeKeys(source));
+    }
+
+    // Bindings and chords inherit separately. Like TouchChord.resolve, ignore a chord
+    // when the button has been reassigned to a different first key.
+    private static boolean activeChord(ProfileModel p, String slot, int[] keys) {
+        if (!TouchChord.valid(keys)) return false;
+        if (slot.startsWith("extra:")) {
+            if (p.extraTouchButtons != null) for (ExtraTouchButton button : p.extraTouchButtons)
+                if (slot.equals("extra:" + button.id)) return button.code == keys[0];
+            return false;
+        }
+        if (!TouchChord.active(p, slot)) return false;
+        Map<String, Integer> bindings = nativeKeys(p) ? p.platformTouchMappings : p.touchGamepadMappings;
+        Integer first = bindings == null ? null : bindings.get(slot);
+        return first == null || first == keys[0];
     }
 
     boolean compatible(ProfileModel target) { return source.platformControls == target.platformControls; }
