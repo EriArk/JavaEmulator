@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## PicoSystem Formula 1 cold race (#112, #161) (2026-12-30)
+
+A fresh Linux probe read a saved high score of 20, started a new race at zero and steered right and back. All 4,100 flash bytes survived the flush. The earlier on-screen 50 had not reached the save file. [Local inputs and comparison](checks/2026-12-30-picosystem-session.md). No runtime change, Android or release test.
+
 ## Two independent native OSP contacts (2026-12-30)
 
 Local #75 and #161. [BadaDoom on the Linux host](checks/2026-12-30-osp-session.md)
