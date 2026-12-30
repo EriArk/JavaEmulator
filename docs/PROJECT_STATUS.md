@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Epoch sliding puzzle after a cold checkpoint (2026-12-30)
+
+With the locally supplied Epoch firmware, [a Linux replay](checks/2026-12-30-epoch-puzzle.md) preserved the shuffled board in a fresh process. Eighteen legal slides after restore reached the ordered board. All 1,640 continuation frames, generated audio and the final state matched. Short-tap behavior and physical input remain unverified.
+
 ## Caanoo analog controls in Xump (2026-12-30)
 
 Xump v1.00 cleared level 01 and reached 130 points on level 02 on the [Linux Caanoo player](checks/2026-12-30-linux-play.md). Six checkpoint continuations, including a turn under stick input, matched in a new process. Game files stayed private. No physical stick or Android validation.

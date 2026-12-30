@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Epoch sliding puzzle after a cold checkpoint
+
+Added a [guest-board check](docs/checks/2026-12-30-epoch-puzzle.md) for the built-in Game Pocket Computer sliding puzzle. It verifies each tile and the empty cell through a cold restore, two reverse moves, replay and completion of one shuffle. No engine or firmware change.
+
 ## 2026-12-30 — Caanoo analog controls in Xump
 
 Added two-axis holds and release to the [GamePark host replay](docs/checks/2026-12-30-linux-play.md). Six Xump comparisons matched displayed frames and PCM over 183 replay ticks. These are emulator checkpoints, with no in-game file save verified.
