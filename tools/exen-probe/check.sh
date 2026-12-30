@@ -89,6 +89,12 @@ for mode in record replay continue; do
 done
 cmp "$out/record.log" "$out/replay.log"
 echo 'Cold replay matched. The separate guest save reached level 002.'
+# Keep the level 002 card intact. Only the first process can load a slot.
+mkdir -p "$out"/data/{outcome,scores}/portable
+cp "$out"/data/cpp/portable/{eeprom.bin,slot.exnstate} "$out/data/outcome/portable/"
+run "$out/gameplay" outcome "$game" "$out/data/outcome" "$out/system"
+cp "$out/data/outcome/portable/eeprom.bin" "$out/data/scores/portable/"
+run "$out/gameplay" scores "$game" "$out/data/scores" "$out/system"
 check_lcd() {
     local mode=$1 lcd=$2
     local saves="$out/data/$mode-$lcd"

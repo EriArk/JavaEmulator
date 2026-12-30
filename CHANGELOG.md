@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — Crazy Cobra score after a guest quit (#60, #161)
+
+Extended [Crazy Cobra V2 gameplay coverage](docs/checks/2026-12-30-exen-outcome.md) to include confirming a quit and recording a score. The Linux replay verified the guest menu, on-disk write and cold score table, using separate save directories.
+
 ## 2026-12-30 — Offline Reborn dependency inventory (#84, #161)
 
 Recorded the [offline dependencies for checking the updated Gizmondo kernel](docs/checks/2026-12-30-reborn-meta.md). The existing cache lacks part of the required compression feature set. No library or packaged source was changed.

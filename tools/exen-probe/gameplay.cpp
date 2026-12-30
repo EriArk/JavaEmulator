@@ -131,6 +131,80 @@ void instructions(Session &s) {
             "Last line missing after scrolling back");
 }
 
+// Use a copy of the first pickup slot. The next process gets only the
+// resulting EEP1 file, so it cannot recover the score from a VM snapshot.
+void outcome(Session &s, bool cold) {
+    Run play(s);
+    const auto &state = s.vm.state;
+    const auto card = s.directory / "portable";
+    auto wait = [&](int ticks) {
+        while (ticks-- > 0) play.step(state.now / 125);
+    };
+    auto press = [&](int button, int held, int released) {
+        s.button(button, true);
+        wait(held);
+        s.button(button, false);
+        wait(released);
+    };
+    auto checkScore = [&] {
+        const auto stored = readGame(card / "eeprom.bin");
+        require(state.eeprom.at(state.context + 3) == 5 && stored.size() == 2064 &&
+                std::equal(state.eeprom.begin(), state.eeprom.end(), stored.begin() + 12),
+                "Missing Crazy Cobra score in the card EEPROM");
+    };
+    if (cold) {
+        require(!std::filesystem::exists(card / "slot.exnstate") && !state.now,
+                "Expected a fresh ExEn launch without a slot");
+        checkScore();
+        wait(10);
+        press(0, 3, 21); // Play
+        press(5, 1, 2);  // Scores
+        press(0, 1, 4);  // My scores
+        press(0, 1, 4);
+        const Word dialog = s.vm.slot(state.gamelet, 19, 0);
+        const auto &title = s.vm.object(s.vm.slot(dialog, 17, 0)).text;
+        const auto &table = s.vm.object(s.vm.slot(dialog, 17, 1)).text;
+        require(title == "My scores" && table.starts_with("\n1\nScore      5\nLevel      0\n"),
+                "Unexpected Crazy Cobra first score");
+        play.expect(0xfbdbbf9e);
+        checkScore();
+        std::cout << "Cold My scores: first score 5, level 0\n";
+    } else {
+        s.checkpoint(false);
+        require(state.now == 10912 && s.frame(play.frame) && !s.frame(play.frame),
+                "Expected the first pickup checkpoint");
+        play.expect(0x4d6867b9);
+        auto expected = state.eeprom;
+        require(!expected.at(state.context + 3), "Expected an empty first score");
+        s.button(2, true); // Clear opens Quit? with No selected.
+        play.step(split, 125 - partial);
+        s.button(2, false);
+        wait(8);
+        play.expect(0x3a7d2dd2);
+        press(6, 1, 2); // 4 selects Yes
+        play.expect(0x4588dd57);
+        press(0, 1, 1); // 5 confirms
+        play.expect(0x2a238ac9);
+        wait(12);
+        require(state.eeprom == expected && state.music.note,
+                "Expected a melody and the old score before dismissing the result");
+        press(0, 1, 1);
+        expected[state.context + 3] = 5;
+        require(state.eeprom == expected, "Unexpected Crazy Cobra result write");
+        checkScore();
+        wait(14);
+        play.expect(0x6537c559); // New game
+        press(0, 3, 11);
+        play.expect(0x2c4893f4); // Choose level 001
+        press(0, 3, 7);
+        press(4, 1, 3); // 2 during the banner
+        play.expect(0x1b119878);
+        checkScore();
+        std::cout << "Quit confirmed, score 5 retained in a new game on level 001\n";
+    }
+    play.report();
+}
+
 void run(Session &s, std::string_view mode) {
     require(s.vm.program.title == "CrazyCobra.GameTopLevel", "Unexpected game");
     if (mode == "instructions") return instructions(s);
@@ -162,6 +236,7 @@ void run(Session &s, std::string_view mode) {
         return;
     }
     require(s.vm.state.width == 132 && s.vm.state.height == 176, "Unexpected display");
+    if (mode == "outcome" || mode == "scores") return outcome(s, mode == "scores");
     Run resume(s);
     if (mode == "record") {
         Run play(s);
@@ -196,7 +271,7 @@ void run(Session &s, std::string_view mode) {
 
 int main(int argc, char **argv) {
     try {
-        exn::require(argc == 5, "Usage: gameplay record|replay|continue|display|instructions game saves system");
+        exn::require(argc == 5, "Usage: gameplay record|replay|continue|display|instructions|outcome|scores game saves system");
         Session session(argv[2], argv[3], argv[4]);
         run(session, argv[1]);
         session.stop();

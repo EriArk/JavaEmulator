@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Crazy Cobra score after a guest quit (#60, #161) (2026-12-30)
+
+In the independent ExEn player on Linux, confirming quit and dismissing the result wrote five points to EEPROM. After starting another game, a [fresh process without a VM slot](checks/2026-12-30-exen-outcome.md) showed the same score in My scores. No new title, APK or hardware result.
+
 ## Offline Reborn dependency inventory (#84, #161) (2026-12-30)
 
 [The Reborn kernel graph](checks/2026-12-30-reborn-meta.md) resolved offline. All 146 registry archives matched the lock. Thirty of 57 Linux dependencies have matching artifact candidates. The other 27 still need build work, including three with a different feature selection. This inventory gives no Android or full-kernel result.
