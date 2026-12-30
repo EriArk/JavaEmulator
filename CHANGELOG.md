@@ -11,6 +11,10 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-30 — ESPboy race and unobstructed frame-rate label
+
+Prevented Show FPS from obscuring scores on handhelds with unused side margins. Checked custom controls, rotation and an Android immersive-mode inset. The [ESPboy session](docs/checks/2026-12-30-esp-race.md) kept the high score and launch history across a cold start on Waydroid. All guest inputs stayed outside the APK.
+
 ## 2026-12-30 — Epoch sliding puzzle after a cold checkpoint
 
 Added a [guest-board check](docs/checks/2026-12-30-epoch-puzzle.md) for the built-in Game Pocket Computer sliding puzzle. It verifies each tile and the empty cell through a cold restore, two reverse moves, replay and completion of one shuffle. No engine or firmware change.

@@ -694,6 +694,15 @@ public final class TouchDeck {
         }
         keys.add(key);
     }
+    synchronized boolean overlapsKeys(float left, float top, float right, float bottom) {
+        if (!enabled) return false;
+        // The legacy keypad has its own geometry. Keep the original HUD position there.
+        if (legacy != null) return true;
+        for (int i = 0; i < keys.size(); ++i) {
+            if (keys.get(i).bounds.intersects(left, top, right, bottom)) return true;
+        }
+        return false;
+    }
     public synchronized boolean containsKey(float x, float y) { return legacy != null ? legacy.containsKey(x, y) : at(x,y) != null; }
     Key at(float x, float y) {
         for (int i=keys.size()-1;i>=0;i--) {

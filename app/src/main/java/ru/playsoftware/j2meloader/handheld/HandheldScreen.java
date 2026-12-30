@@ -20,6 +20,7 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
     private int[] pixels;
     private boolean pixelsStale, hasFrame;
     private final RectF dest = new RectF();
+    private final RectF picture = new RectF();
     private final Paint paint = new Paint();
     private final LcdEffect lcd = new LcdEffect();
     private volatile long serial;
@@ -272,6 +273,12 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
         stageToView.postRotate(rotation);
         stageToView.postTranslate(PictureScale.center(area.centerX(), quarter ? h : w, integer),
                 PictureScale.center(area.centerY(), quarter ? w : h, integer));
+        if (profile.showFps && !paused) {
+            picture.set(0, 0, W, H);
+            stageToView.mapRect(picture);
+            if (!picture.intersect(area)) picture.setEmpty();
+            host.positionFps(picture, touch.deck);
+        }
         paint.setFilterBitmap(profile.screenFilter);
         if (!enhanced) canvas.drawBitmap(bitmap, null, dest, paint);
         lcd.draw(canvas, dest, W, H, 0, profile.getRetroShader() == 0 ? profile.screenEffect : 0, profile.screenEffectIntensity);

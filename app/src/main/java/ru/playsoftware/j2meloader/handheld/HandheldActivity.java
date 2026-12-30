@@ -282,6 +282,9 @@ public abstract class HandheldActivity extends Activity {
         if (fast != null) fast.stop();
     }
     private final ru.playsoftware.j2meloader.util.RecentSession recentSession = new ru.playsoftware.j2meloader.util.RecentSession();
+    void positionFps(android.graphics.RectF picture, TouchDeck controls) {
+        chrome.positionCounter(fpsHud, screen, picture, controls);
+    }
     private void updateFps() {
         fpsHud.active(profile.showFps && !screen.paused, profile.frameInterpolation);
     }

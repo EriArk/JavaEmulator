@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package ru.playsoftware.j2meloader.input;
+
+import android.content.Context;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import javax.microedition.lcdui.overlay.FpsCounter;
+import ru.playsoftware.j2meloader.config.ProfileModel;
+
+/** Shared by the instrumentation suite and the private Android board probe. */
+public final class CounterMargins {
+    private CounterMargins() {}
+
+    public static void check(Context context) {
+        ProfileModel profile = new ProfileModel();
+        TouchDeck deck = new TouchDeck(profile, 1, new TouchDeck.Sink() {
+            public void press(int key) {}
+            public void release(int key) {}
+            public void repeat(int key) {}
+            public void feedback() {}
+            public void invalidate() {}
+        });
+        deck.layout(720, 720);
+        FrameLayout root = new FrameLayout(context);
+        root.setPadding(24, 0, 20, 0);
+        View screen = new View(context);
+        root.addView(screen);
+        FpsCounter counter = new FpsCounter(root, () -> 0L);
+        counter.setPadding(10, 0, 10, 0);
+        counter.setVisibility(View.VISIBLE);
+        GameChrome chrome = new GameChrome(root, profile);
+        View shortcut = new View(context);
+        shortcut.setVisibility(View.GONE);
+        root.addView(shortcut);
+        root.layout(0, 0, 720, 720);
+        screen.layout(24, 0, 700, 720);
+        counter.layout(310, 10, 410, 46);
+        shortcut.layout(32, 12, 70, 64);
+        chrome.render();
+
+        RectF image = new RectF(140, 16, 532, 408);
+        // Content starts 24 px into the root. Both sides have room.
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 34);
+        shortcut.setVisibility(View.VISIBLE);
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 590);
+        // A user button occupies the right margin in screen coordinates.
+        TouchDeck.Key key = deck.getKeys().get(0);
+        key.bounds.set(550, 5, 570, 40);
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 310);
+        shortcut.setVisibility(View.GONE);
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 34);
+
+        // Rotation can leave the middle clear above the picture.
+        image.offset(0, 48);
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 310);
+        // A longer counter must fit in full. A stretched frame has no spare width.
+        counter.layout(215, 10, 505, 46);
+        image.offset(0, -48);
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 215);
+        counter.layout(310, 10, 410, 46);
+        image.set(0, 0, 676, 720);
+        chrome.positionCounter(counter, screen, image, deck);
+        expect(counter, 310);
+    }
+
+    private static void expect(View counter, int left) {
+        if (counter.getX() != left || counter.getY() != 10)
+            throw new AssertionError("Expected " + left + ",10 but got " + counter.getX() + "," + counter.getY());
+    }
+}

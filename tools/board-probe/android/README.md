@@ -81,3 +81,41 @@ worker after checking the module. It cannot establish that a silicon ROM
 or real game will boot. Original Thumby stops before guest execution.
 These tests cover neither the library UI, virtual display, physical input,
 audio, FPS overlay, cold process restart, APK upgrade nor release acceptance.
+
+## Real Formula 1 session in a private Android library
+
+The [ESPboy check](../../../docs/checks/2026-12-30-esp-race.md) uses a
+different test application. The classes in `host/` are for the production
+handheld screen, installed-card and settings implementations. Do not
+combine them with the minimal WebView stubs in `src/`.
+
+Use a clean, offline, debuggable `android:testOnly` APK in a disposable
+Android instance. Keep the launcher protected by `android.permission.DUMP`
+and preserve the production private player process. Register
+`FormulaScreen` as an application activity callback in that player process.
+Include the real ESPboy module, common board scripts, settings, profiles
+and the [counter geometry test](../../../app/src/androidTest/java/ru/playsoftware/j2meloader/input/CounterMargins.java).
+Keep the guest and owner-supplied system file out of the package.
+Use the documented local test-build wrapper for APK work.
+
+Pass `phase` as a string extra to [FormulaCard](host/FormulaCard.java).
+
+1. `prepare` checks counter placement and reports the test-only external
+   files directory. Only on a fresh test install, stage the two matching
+   local files there. Both digests are pinned in the test.
+2. `install` installs the game and the system file separately, checks the
+   setup request, enables FPS on this card and opens the player. Start a
+   race. Use both touch and a direction key. Let all three collisions finish
+   with a positive score. Leave through the game menu.
+3. `inspect` checks the played card, installed files, profile and the
+   game's sector and CRC. Stop both processes of the test package.
+4. `restore` opens the same card. Start a new race while capturing the
+   first score change. Leave and run `inspect` once more.
+5. Use `python3 -B tools/board-probe/android/host/check-race.py LOG` on
+   threadtime logcat for this test UID with tags `FormulaCard`,
+   `FormulaScreen` and Android runtime errors. Keep the log and original
+   captures private. Remove only the test install and restore display settings.
+
+The score comparison samples the LCD below the host overlay. Inspect
+uncropped Android screenshots as well. The counter can hide a digit even
+when all guest-side checks pass.

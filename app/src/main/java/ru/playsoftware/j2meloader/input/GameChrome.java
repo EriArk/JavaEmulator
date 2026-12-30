@@ -19,6 +19,8 @@ public final class GameChrome {
     private final FrameLayout root;
     private final ProfileModel profile;
     private final ImageButton handle;
+    private int safeLeft, safeRight;
+    private final android.graphics.Rect overlayBounds = new android.graphics.Rect();
     private final View display, screenshot, menu, fastForward;
     private boolean available, expanded, displayEnabled, screenshotEnabled;
     private String labelLanguage;
@@ -262,9 +264,47 @@ public final class GameChrome {
         return safe;
     }
 
+    /** Only move the label if it covers the picture and fits wholly in a free side margin. */
+    public void positionCounter(View counter, View screen, android.graphics.RectF picture, TouchDeck controls) {
+        if (counter.getVisibility() != View.VISIBLE || counter.getWidth() == 0) return;
+        int offset = 0;
+        int x = screen.getLeft(), y = screen.getTop();
+        if (!picture.isEmpty() && picture.intersects(counter.getLeft() - x, counter.getTop() - y,
+                counter.getRight() - x, counter.getBottom() - y)) {
+            int pad = counter.getPaddingLeft();
+            int left = safeLeft + pad;
+            int right = safeRight - pad - counter.getWidth();
+            if (left + counter.getWidth() + pad <= x + picture.left
+                    && freeMargin(left, counter, screen, controls)) {
+                offset = left - counter.getLeft();
+            } else if (right - pad >= x + picture.right && freeMargin(right, counter, screen, controls)) {
+                offset = right - counter.getLeft();
+            }
+        }
+        if (counter.getTranslationX() != offset) counter.setTranslationX(offset);
+    }
+
+    private boolean freeMargin(int left, View counter, View screen, TouchDeck controls) {
+        int right = left + counter.getWidth(), top = counter.getTop(), bottom = counter.getBottom();
+        // FpsCounter already avoids visible bars and cutouts vertically. A hidden bar
+        // can still reserve the top gesture strip for buttons, but the label takes no input.
+        if (left < safeLeft || right > safeRight) return false;
+        // Children behind the screen include the native or WebView surface.
+        for (int i = root.indexOfChild(screen) + 1; i < root.getChildCount(); ++i) {
+            View child = root.getChildAt(i);
+            if (child == counter || child.getVisibility() != View.VISIBLE) continue;
+            child.getHitRect(overlayBounds);
+            if (overlayBounds.intersects(left, top, right, bottom)) return false;
+        }
+        return !controls.overlapsKeys(left - screen.getLeft(), top - screen.getTop(),
+                right - screen.getLeft(), bottom - screen.getTop());
+    }
+
     private void positionHandle() {
         if (root.getWidth() == 0 || root.getHeight() == 0) return;
         android.graphics.RectF safe = safeBounds(root);
+        safeLeft = (int) Math.ceil(safe.left);
+        safeRight = (int) Math.floor(safe.right);
         if (bar != null && bar.getParent() == root && profile.compactGameBar) {
             FrameLayout.LayoutParams barParams = (FrameLayout.LayoutParams) bar.getLayoutParams();
             int right = Math.max(0, Math.round(root.getWidth() - root.getPaddingRight() - safe.right));

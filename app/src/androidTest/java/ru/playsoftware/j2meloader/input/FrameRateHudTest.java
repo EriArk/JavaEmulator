@@ -15,6 +15,12 @@ import ru.playsoftware.j2meloader.MainActivity;
 import static org.junit.Assert.*;
 
 public class FrameRateHudTest {
+    @Test public void keepsThePictureAndCustomControlsClearWhenThereIsRoom() {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            scenario.onActivity(CounterMargins::check);
+        }
+    }
+
     @Test public void displayToggleCanBeKeptAndUndone() throws Exception {
         java.io.File dir = java.nio.file.Files.createTempDirectory(
                 androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()

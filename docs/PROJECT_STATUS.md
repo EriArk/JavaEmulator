@@ -16,6 +16,10 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## ESPboy race and unobstructed frame-rate label (2026-12-30)
+
+On the [isolated Android 13 player](checks/2026-12-30-esp-race.md) Formula 1 restored a best of 50 next to a fresh score of zero. The optional FPS counter moves into a free side margin when it covers the guest. Narrow, square and landscape screens were inspected in a single process. The test-only APK used the real ESPboy installer and worker with a separate local ROM. No hardware, audible sound or public build claim.
+
 ## Epoch sliding puzzle after a cold checkpoint (2026-12-30)
 
 With the locally supplied Epoch firmware, [a Linux replay](checks/2026-12-30-epoch-puzzle.md) preserved the shuffled board in a fresh process. Eighteen legal slides after restore reached the ordered board. All 1,640 continuation frames, generated audio and the final state matched. Short-tap behavior and physical input remain unverified.
