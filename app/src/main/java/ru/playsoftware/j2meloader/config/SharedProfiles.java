@@ -377,13 +377,13 @@ public final class SharedProfiles {
             if(!settings(p) || portable(p)==null)return;
             JsonObject portable=filtered(portable(p));validateValues(portable);Catalog c=read(root);
             Entry same=find(c,profileId(p));
-            if(same!=null && base(c,same.id).equals(portable))return;
-            if(profileId(p)==null && effective(c,p).equals(portable))return;
+            if(same!=null && sameValues(base(c,same.id),portable))return;
+            if(profileId(p)==null && sameValues(effective(c,p),portable))return;
             // Reuse an identical imported definition so a multi-game restore remains linked.
             String sourceId=profileId(p)==null?"global-default":profileId(p);
             for (Entry e : c.profiles) {
                 if (this == CONTROLS && sourceControls != null && !sourceControls.equals(e.controlSet)) continue;
-                if (sourceId.equals(e.importedFrom) && base(c,e.id).equals(portable)) {
+                if (sourceId.equals(e.importedFrom) && sameValues(base(c,e.id),portable)) {
                     setProfileId(p,e.id);
                     return;
                 }

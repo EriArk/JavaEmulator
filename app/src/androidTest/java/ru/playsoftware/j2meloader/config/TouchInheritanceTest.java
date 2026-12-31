@@ -337,6 +337,37 @@ public class TouchInheritanceTest {
         assertEquals(.34f, target.touchPlacements.get("portrait:0:0").x, 0);
     }
 
+    @Test public void restoreKeepsDefaultLinkAcrossDecimalButtonPositions() throws Exception {
+        ProfileModel source = layout(TouchDeck.PHONE);
+        source.buttonGeometry = new HashMap<>();
+        ButtonGeometry key = new ButtonGeometry();
+        key.x = -.005729995f;
+        key.y = -.375f;
+        source.buttonGeometry.put("wide:0:literal:-7", key);
+        choose(source, null);
+        ProfileModel game = open("phone");
+        CONTROLS.prepareSave(game);
+        Gson gson = new Gson();
+        String backup = gson.toJson(game);
+        File destination = new File(root, "restore");
+        assertTrue(destination.mkdir());
+        CONTROLS.importCatalog(CONTROLS.read(root), destination);
+        ProfileModel restored = gson.fromJson(backup, ProfileModel.class);
+        CONTROLS.importPortable(restored, destination);
+        assertNull(restored.sharedProfileId);
+        assertEquals(1, CONTROLS.read(destination).profiles.size());
+
+        // A real change still needs its own profile, reused across restored games.
+        restored.sharedPortable.getAsJsonObject("buttonGeometry")
+                .getAsJsonObject("wide:0:literal:-7").addProperty("x", -.006f);
+        ProfileModel another = gson.fromJson(gson.toJson(restored), ProfileModel.class);
+        CONTROLS.importPortable(restored, destination);
+        CONTROLS.importPortable(another, destination);
+        assertNotNull(restored.sharedProfileId);
+        assertEquals(restored.sharedProfileId, another.sharedProfileId);
+        assertEquals(2, CONTROLS.read(destination).profiles.size());
+    }
+
     @Test public void portableGameKeepsTargetActionsAndFollowsAMatchingCatalog() throws Exception {
         ProfileModel source = layout(TouchDeck.GAMEPAD);
         source.touchGamepadMappings = new HashMap<>();
