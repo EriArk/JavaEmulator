@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Check isolated ARM64 candidates and their reviewed third-party source inputs."""
 import argparse
+from copy import copy
 from hashlib import sha256
 from importlib import import_module
 import json
@@ -581,10 +582,75 @@ def check_linux_resources(archive, runners):
                 raise ValueError(f'Unexpected Linux guest input {path}')
 
 
-def check_apk(path, files, mixed, *, providers=()):
+class ReleaseResources:
+    """Expose optimized drawables by resource name without changing the APK.
+
+    AAPT2 shortens paths during release packaging. Resolve each sticker through
+    resources.arsc and retain all physical paths for private payload checks.
+    """
+    def __init__(self, archive, dump):
+        self.archive = archive
+        self.aliases = {}
+        self.targets = {}
+        entries = archive.namelist()
+        if entries.count('resources.arsc') != 1:
+            raise ValueError('Expected a single Android resource table')
+        seen = set()
+        name = None
+        for line in dump.splitlines():
+            if line.startswith('    resource '):
+                match = re.fullmatch(r'    resource 0x[0-9a-f]+ drawable/(sticker_[a-z0-9_]+)', line)
+                name = match[1] if match else None
+                if name and name in seen:
+                    raise ValueError(f'Repeated sticker resource {name}')
+                if name:
+                    seen.add(name)
+            elif name and line.strip():
+                item = re.fullmatch(r'      \((nodpi)?\) \(file\) (res/[^/\s]+\.(xml|webp))( type=XML)?', line)
+                if not item or name in self.aliases:
+                    raise ValueError(f'Unexpected release sticker configuration for {name}')
+                density, path, suffix, kind = item.groups()
+                if ((density, suffix, kind) not in [(None, 'xml', ' type=XML'), ('nodpi', 'webp', None)]
+                        or entries.count(path) != 1 or path in self.targets):
+                    raise ValueError(f'Invalid packaged sticker for {name}')
+                alias = f'res/drawable{"-nodpi" if density else ""}/{name}.{suffix}'
+                if alias in entries:
+                    raise ValueError(f'Physical and optimized sticker collision for {name}')
+                self.aliases[name] = alias
+                self.targets[path] = alias
+        if not seen or seen != self.aliases.keys():
+            raise ValueError('Missing optimized sticker files')
+        self.logical = {alias: path for path, alias in self.targets.items()}
+
+    def namelist(self):
+        return self.archive.namelist() + list(self.logical)
+
+    def infolist(self):
+        records = self.archive.infolist().copy()
+        for alias, path in self.logical.items():
+            item = copy(self.archive.getinfo(path))
+            item.filename = alias
+            records.append(item)
+        return records
+
+    def open(self, name):
+        if not isinstance(name, str):
+            name = name.filename
+        return self.archive.open(self.logical.get(name, name))
+
+    def read(self, name):
+        with self.open(name) as f:
+            return f.read()
+
+
+def check_apk(path, files, mixed, *, providers=(), optimized=False):
     check_paths(path, ('lib/', 'assets/licenses/', 'assets/rp2040/', 'assets/microvision/',
                        'assets/nokiageos/', 'assets/pmb887x/'))
-    with ZipFile(path) as z:
+    with ZipFile(path) as package:
+        z = package
+        if optimized:
+            dump = subprocess.check_output(['aapt2', 'dump', 'resources', path], text=True)
+            z = ReleaseResources(package, dump)
         entries = set(z.namelist())
         for entry in entries:
             if entry.casefold().startswith('assets/licenses/ndk-r28c-') and entry not in files:

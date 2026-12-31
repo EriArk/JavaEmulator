@@ -125,6 +125,30 @@ def report(core):
     ])
 
 
+class OptimizedResources(unittest.TestCase):
+    def test_stickers_resolve_to_real_payloads(self):
+        dump = ('    resource 0x7f080001 drawable/sticker_tigerlcd\n'
+                '      () (file) res/a.xml type=XML\n'
+                '    resource 0x7f080002 drawable/sticker_wp7\n'
+                '      (nodpi) (file) res/b.webp\n')
+        with TemporaryDirectory() as tmp, ZipFile(Path(tmp) / 'release.zip', 'w') as package:
+            package.writestr('resources.arsc', b'table')
+            package.writestr('res/a.xml', b'xml')
+            package.writestr('res/b.webp', b'art')
+            package.writestr('assets/unreviewed.rom', b'rom')
+            view = cores.ReleaseResources(package, dump)
+            self.assertEqual(view.read(view.infolist()[-1]), b'art')
+            self.assertEqual(view.read('res/drawable/sticker_tigerlcd.xml'), b'xml')
+            self.assertIn('assets/unreviewed.rom', view.namelist())
+            self.assertIn('res/a.xml', view.namelist())
+            self.assertEqual(len(package.infolist()), 4)
+            for broken in ('', dump * 2, dump.replace('b.webp', 'c.webp'),
+                           dump.replace('nodpi', 'hdpi'), dump.replace('res/a.xml', 'assets/a.xml'),
+                           dump + '      (nodpi) (file) res/b.webp\n'):
+                with self.assertRaises(ValueError):
+                    cores.ReleaseResources(package, broken)
+
+
 class PortablePackaging(unittest.TestCase):
     def setUp(self):
         stack = ExitStack()

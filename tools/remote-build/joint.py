@@ -224,7 +224,8 @@ def verify(inputs, inputs_pin, apk, config, symbian, readelf=None, strict_16k=Fa
     files = cores.staged(cores.selections() + ([cores.PMB] if candidate == 'tester' else []), readelf)
     if files.keys() & companions.keys():
         raise ValueError('Portable stage overlaps retained public components')
-    cores.check_apk(apk, {**files, **companions}, mixed=False, providers=providers.union(components))
+    cores.check_apk(apk, {**files, **companions}, mixed=False, providers=providers.union(components),
+                    optimized=candidate == 'public')
     print(f'Joint input and package checks passed for {len(enabled)} configured shelves and '
           f'{len(providers)} provider classes. No device or release acceptance.')
 
