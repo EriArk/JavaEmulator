@@ -16,12 +16,18 @@ signer=${ABYSSME_TEST_SIGNER:?Configure the isolated tester signing command}
 [[ "$signer" = /* && -f "$signer" && -x "$signer" ]]
 expected=423f8da5052f68305da02b329b7b67aafb8294bcdd08c6c1f4997a9779bca2db
 output="$ABYSSME_ARTIFACTS/AbyssME-testers-arm64.apk"
+engines="$(dirname "$0")/../../engines"
+
+verify_tester_runtimes() {
+    python3 -B "$engines/symbian/runtime_assets.py" "$1"
+    python3 -B "$engines/boards/runtime.py" verify --apk "$1"
+}
 
 "$bt/aapt" dump badging "$input" > "$ABYSSME_EVIDENCE/badging.txt"
 grep -Fq "package: name='io.github.eriark.abyssme.app.dingoocheck.debug' " "$ABYSSME_EVIDENCE/badging.txt"
 grep -Fxq "native-code: 'arm64-v8a'" "$ABYSSME_EVIDENCE/badging.txt"
 python3 -B "$(dirname "$0")/verify_tester.py" --for-signing "$input" > "$ABYSSME_EVIDENCE/tester-platforms.tsv"
-python3 -B "$(dirname "$0")/../../engines/symbian/runtime_assets.py" "$input"
+verify_tester_runtimes "$input"
 "$bt/zipalign" -f -p 4 "$input" aligned.apk
 "$signer" "$PWD/aligned.apk" "$output"
 "$bt/apksigner" verify --verbose --print-certs "$output" > "$ABYSSME_EVIDENCE/certificate.txt"
@@ -30,5 +36,5 @@ grep -Fxq "Signer #1 certificate SHA-256 digest: $expected" "$ABYSSME_EVIDENCE/c
 "$bt/zipalign" -c -p 4 "$output"
 "$bt/aapt" dump badging "$output" | cmp - "$ABYSSME_EVIDENCE/badging.txt"
 python3 -B "$(dirname "$0")/verify_tester.py" --for-signing "$output" | cmp - "$ABYSSME_EVIDENCE/tester-platforms.tsv"
-python3 -B "$(dirname "$0")/../../engines/symbian/runtime_assets.py" "$output"
+verify_tester_runtimes "$output"
 (cd "$ABYSSME_ARTIFACTS" && sha256sum "$(basename "$output")") > "$ABYSSME_EVIDENCE/SHA256SUMS"

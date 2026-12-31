@@ -34,11 +34,13 @@ verified RC 11 tester from Nextcloud. Its 90 IDs include Siemens. The
 local signing tool now checks feed separation and key continuity.
 Neither channel was updated.
 
-## Private tester inventory (2026-12-30)
+## Private tester inventory (2026-12-31)
 
 The [packaging check](checks/2026-12-30-tester-inventory.md) requires
 the full 90-platform set including Siemens, irrespective of the public
-ARM64 selection. The signed tester installed on Retroid was RC 7, build
+ARM64 selection. The [packager](../tools/remote-build/package-tester.sh)
+also checks ESPboy and Thumby Color runtime files before and after signing.
+The signed tester installed on Retroid was RC 7, build
 350. No new tester was signed, installed or delivered through Nextcloud.
 
 ## Symbian and N-Gage in RC 12 (2026-12-30)

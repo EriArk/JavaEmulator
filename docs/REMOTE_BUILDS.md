@@ -42,8 +42,11 @@ the [tester check](../tools/remote-build/verify_tester.py) reads the app's
 compiled DEX flags, compares the enabled shelves with the full tester
 inventory (currently 90, including Siemens) and checks that each external
 installer is defined once. Review `tester-platforms.tsv` in the evidence
-directory. All 48 Symbian runtime files must also match. The checks do
-not establish device compatibility or a right to distribute the package.
+directory. Before and after signing, the packager also checks all 48
+Symbian runtime files and the [native board payloads](../engines/boards/runtime.py)
+for ESPboy and Thumby Color, including their notices and shared scripts.
+These checks do not establish device compatibility or a right to distribute
+the package.
 
 ```bash
 bash tools/remote-build/package-tester.sh /path/to/prepared-tester.apk

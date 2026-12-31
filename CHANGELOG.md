@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-31 — Board checks for the combined tester
+
+**Local packaging.** The [tester checks](docs/checks/2026-12-30-tester-inventory.md#board-checks-on-31-december)
+now reject missing or changed ESPboy and Thumby Color modules, notices
+and shared scripts before and after signing. No tester was distributed.
+
 ## 2026-12-31 — First joint ARM64 debug APK
 
 **Private build.** The [completed package](docs/checks/2026-12-31-joint-apk.md)

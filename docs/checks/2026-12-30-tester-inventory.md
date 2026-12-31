@@ -28,3 +28,19 @@ replacement signer is authorized for an in-place tester update.
 The [RC 11 distribution report](2026-12-20-rc11.md) records the later
 private build 354 with tester feed 21. The current Nextcloud files
 were not accessed. The public and private signers are separate.
+
+## Board checks on 31 December
+
+A full shelf list alone cannot rule out the [missing board runtime](2026-12-26-board-runtimes.md)
+seen in public RC 11. The tester packaging script now runs the existing
+[board verifier](../../engines/boards/runtime.py) alongside the Symbian
+check on both the input and the signed output.
+
+Bash syntax passed. The runtime checks accepted the actual
+[89-ID debug package](2026-12-31-joint-apk.md) as a source of runtime
+assets only. The board verifier rejected four reduced ZIPs, each missing
+one file, respectively ESPboy core.js, ESPboy NOTICE.txt, Thumby Color
+core.wasm or the common worker. Check-only run
+`20261231-083151-5xcqyfmt/evidence/build.log` records the results.
+Its worker succeeded. The packaging wrapper returned 1 because the check
+produced no APK. No signing, 90-ID acceptance or transfer was attempted.
