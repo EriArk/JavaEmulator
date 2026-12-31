@@ -48,7 +48,7 @@ def release_gates(settings, app):
             | set(re.findall(r"'([A-Z0-9_]+_PROBE)'", extra)) | {'SYMBIAN_EXPERIMENT'})
 
 
-def matrix(config=None, pmb_config=None):
+def matrix(config=None, pmb_config=None, *, include_pmb=False):
     root = catalogue.ROOT
     data = root / catalogue.CATALOGUE
     flags = catalogue.tester_flags(data)
@@ -98,12 +98,12 @@ def matrix(config=None, pmb_config=None):
         # The isolated debug configuration need not include the public hosts.
         generated = catalogue.config_flags(config)
         _, built = catalogue.registry(generated)
-        catalogue.check_ids(shared, built - (public - owner.keys()),
+        catalogue.check_ids(set(owner) if include_pmb else shared, built - (public - owner.keys()),
                             'Portable debug selection')
         # A visible shelf alone cannot prove which host opens the game.
         for name, wanted in [('GP32_PORTABLE', True), ('GP2X_PORTABLE', True), ('ZODIAC_PORTABLE', True),
                              ('WP7_PORTABLE', True), ('NOKIAGEOS_PORTABLE', True),
-                             ('PMB887X_PORTABLE', False),
+                             ('PMB887X_PORTABLE', include_pmb),
                              ('MAME_HANDHELDS_PROBE', False)]:
             if generated.get(name) is not wanted:
                 raise ValueError(f'Expected {name}={wanted} in portable debug build')

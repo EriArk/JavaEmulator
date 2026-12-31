@@ -28,34 +28,44 @@ include ':storage-core'
 
 // Public ARM64 selection. The private laboratory switches below are independent.
 def publicSet = providers.gradleProperty('platformRelease').orNull == 'true'
-def preview = providers.gradleProperty('portablePreview').orNull == 'true'
+def candidate = providers.gradleProperty('portableCandidate').orNull
+def previewOnly = providers.gradleProperty('portablePreview').orNull == 'true'
+if (candidate != null && (previewOnly || !(candidate in ['public', 'tester'])))
+    throw new GradleException('Select exactly one portable candidate, public or tester')
+def preview = previewOnly || candidate != null
 if (preview) {
+    def tester = candidate == 'tester'
+    def production = candidate == 'public'
     if (publicSet || providers.gradleProperty('symbianRelease').orNull != 'true' ||
             providers.gradleProperty('m3gExperiment').orNull != null ||
-            providers.gradleProperty('pmbCore').orNull != null ||
-            ['armv7', 'unsignedRelease', 'symbianExperiment', 'symbianReleaseCheck', 'm3gReleaseCheck',
-             'pmb887xProbe', 'psionProbe', 'pewpewProbe', 'picopadProbe', 'thumbyColorProbe'].any {
+            (providers.gradleProperty('unsignedRelease').orNull == 'true') != production ||
+            (!tester && (providers.gradleProperty('pmbCore').orNull != null ||
+                    providers.gradleProperty('pmb887xProbe').orNull == 'true')) ||
+            ['armv7', 'symbianExperiment', 'symbianReleaseCheck', 'm3gReleaseCheck',
+             'psionProbe', 'pewpewProbe', 'picopadProbe', 'thumbyColorProbe'].any {
                 providers.gradleProperty(it).orNull == 'true'
-            }) throw new GradleException('Use portablePreview only with the ARM64 Symbian debug selection')
+            }) throw new GradleException('Expected ARM64 Symbian with unsignedRelease only for the public candidate')
 
     // ExEn replaces an existing bridge. Gizmondo shares Pocket PC, and the
-    // Linux phones share the GamePark bridge. Keep Siemens on its own target.
+    // Linux phones share the GamePark bridge. Only the tester adds Siemens.
     def probes = ['gp32', 'gameking', 'mre', 'gizmondo', 'zodiac', 'gp2x', 'nokiageos', 'wp7',
                   'bada', 'picosystem', 'exen', 'zaurus', 'didj', 'gamebuinometa', 'tinyarcade']
     def expected = ['nokiaCore': 'portable', 'motoCore': 'portable']
+    if (tester) probes.add('pmb887x')
     probes.each { name ->
-        def selector = [gizmondo: 'wince', nokiageos: 'geos'][name] ?: name
+        def selector = [gizmondo: 'wince', nokiageos: 'geos', pmb887x: 'pmb'][name] ?: name
         expected[name + 'Probe'] = 'true'
         expected[selector + 'Core'] = name == 'bada' ? 'osp' : 'portable'
     }
     expected.each { name, value ->
         if (providers.gradleProperty(name).orNull != value)
-            throw new GradleException("portablePreview requires $name=$value")
+            throw new GradleException("Portable selection requires $name=$value")
     }
     gradle.startParameter.projectProperties.each { name, value ->
         if ((name.endsWith('Probe') || name.endsWith('Core')) && !expected.containsKey(name))
-            throw new GradleException("Unexpected portablePreview option $name")
+            throw new GradleException("Unexpected portable option $name")
     }
+    gradle.ext.portableChannel = candidate ?: 'preview'
     gradle.ext.previewHosts = ((probes - 'exen') + 'pocketpc').collectEntries { name ->
         [(name): name == 'wp7' ? 'winphone' : name]
     }

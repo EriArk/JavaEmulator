@@ -240,6 +240,7 @@ def main():
     sub.add_parser('export').add_argument('dest', type=Path)
     verify = sub.add_parser('verify')
     verify.add_argument('--apk', type=Path)
+    verify.add_argument('--picosystem', action='store_true')
     verify.add_argument('--inputs', type=Path)
     verify.add_argument('--sources', type=Path)
     args = cli.parse_args()
@@ -250,7 +251,7 @@ def main():
         if bool(args.inputs) != bool(args.sources):
             cli.error('Supply both --inputs and --sources')
         if args.apk:
-            check_apk(args.apk)
+            check_apk(args.apk, picosystem=args.picosystem)
         if args.inputs:
             check_inputs(args.inputs)
             check_sources(args.sources)

@@ -101,17 +101,20 @@ def restore(directory, inputs_pin, sources_pin, portable, portable_pin, root=pla
         main.rename(target)
 
 
-def configured_ids(config):
-    report = portable_matrix.matrix(config=config)
+def configured_ids(config, candidate=None):
+    if candidate not in (None, 'public', 'tester'):
+        raise ValueError('Unknown candidate')
+    tester = candidate == 'tester'
+    report = portable_matrix.matrix(config=config, include_pmb=tester)
     published = json.loads((catalogue.ROOT / catalogue.CATALOGUE / 'published.json').read_text(encoding='utf-8'))
     expected = catalogue.inventory(published, 'arm64') | {
-        s['id'] for s in report['shelves'] if s['target'] == 'portable'}
+        s['id'] for s in report['shelves'] if s['target'] == 'portable' or (tester and s['target'] == 'pmb')}
     flags = catalogue.config_flags(config)
     # Shelf IDs alone cannot distinguish the OSP-only player or EPOC from SIBO.
-    for name, wanted in [('JOINT_PREVIEW', True), ('BADA_OSP', True),
+    for name, wanted in [('JOINT_PREVIEW', candidate is None), ('PMB887X_PROBE', tester), ('BADA_OSP', True),
                          ('BADA_MARMALADE', False), ('PSION_SIBO', False)]:
         if flags.get(name) is not wanted:
-            raise ValueError(f'Expected {name}={wanted} in joint debug build')
+            raise ValueError(f'Expected {name}={wanted} in joint build')
     _, actual = catalogue.registry(flags)
     catalogue.check_ids(expected, actual, 'Joint public and portable selection')
     return expected
@@ -201,8 +204,9 @@ class Retained:
         return self.entries
 
 
-def verify(inputs, inputs_pin, apk, config, symbian, readelf=None, strict_16k=False, components=()):
-    enabled = configured_ids(config.read_text(encoding='utf-8'))
+def verify(inputs, inputs_pin, apk, config, symbian, readelf=None, strict_16k=False, components=(),
+           candidate=None):
+    enabled = configured_ids(config.read_text(encoding='utf-8'), candidate)
     providers = provider_classes(enabled)
     platform.check_pin(inputs, inputs_pin)
     kit.check_paths(inputs, ('',))
@@ -217,7 +221,7 @@ def verify(inputs, inputs_pin, apk, config, symbian, readelf=None, strict_16k=Fa
         companions = public_companions(package)
     check_patch_sources(symbian, companions)
     kit.check_apk(apk, picosystem=True)
-    files = cores.staged(cores.selections(), readelf)
+    files = cores.staged(cores.selections() + ([cores.PMB] if candidate == 'tester' else []), readelf)
     if files.keys() & companions.keys():
         raise ValueError('Portable stage overlaps retained public components')
     cores.check_apk(apk, {**files, **companions}, mixed=False, providers=providers.union(components))
@@ -241,6 +245,7 @@ if __name__ == '__main__':
     check.add_argument('--config', type=Path, required=True)
     check.add_argument('--symbian', type=Path, required=True)
     check.add_argument('--component', action='append', default=[], help='Required manifest class in the AbyssME DEX namespace')
+    check.add_argument('--candidate', choices=('public', 'tester'))
     check.add_argument('--readelf')
     check.add_argument('--strict-16k', action='store_true')
     args = cli.parse_args()
@@ -249,6 +254,6 @@ if __name__ == '__main__':
             restore(args.directory, args.inputs_sha256, args.sources_sha256, args.portable, args.portable_sha256)
         else:
             verify(args.inputs, args.inputs_sha256, args.apk, args.config, args.symbian, args.readelf, args.strict_16k,
-                   args.component)
+                   args.component, args.candidate)
     except (BadZipFile, OSError, ValueError, subprocess.CalledProcessError) as exc:
         cli.error(str(exc))

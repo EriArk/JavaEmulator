@@ -1,24 +1,36 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Applied only to the ARM64 fdroidDebug integration preview. The public
+// Applied only to the pinned ARM64 integration selections. The public
 // hosts already include ExEn and the shared Sailfish / GamePark classes.
 if (!gradle.ext.has('releaseHandhelds') || !gradle.ext.has('previewHosts'))
     throw new GradleException('Use the portablePreview settings selection')
-android.buildTypes.debug.applicationIdSuffix = '.jointcheck.debug'
+def channel = gradle.ext.portableChannel
+def production = channel == 'public'
+def tester = channel == 'tester'
+def variant = production ? 'release' : 'debug'
+def fields = android.buildTypes[variant]
+def sources = android.sourceSets[variant]
+if (!production) fields.applicationIdSuffix = tester ? '.app.dingoocheck.debug' : '.jointcheck.debug'
+if (production) fields.proguardFile file('proguard-portable.pro')
 gradle.ext.previewHosts.each { name, dir ->
-    dependencies.add('debugImplementation', project(":$name-probe"))
-    if (name != 'gp2x') android.sourceSets.debug.java.srcDir rootProject.file("engines/$dir/host")
+    dependencies.add(variant + 'Implementation', project(":$name-probe"))
+    if (name != 'gp2x') sources.java.srcDir rootProject.file("engines/$dir/host")
 }
-android.sourceSets.debug.java.srcDirs rootProject.file('engines/gp2x/mobile/java'),
+sources.java.srcDirs rootProject.file('engines/gp2x/mobile/java'),
         rootProject.file('engines/gp2x/motorola-portable/java')
-android.sourceSets.debug.java.exclude 'io/github/eriark/abyssme/gameking/Ball*.java'
+sources.java.exclude 'io/github/eriark/abyssme/gameking/Ball*.java'
 for (name in ['gp32', 'gameking', 'mre', 'bada'])
     android.sourceSets.androidTest.java.srcDir rootProject.file("engines/$name/tests")
 
 // GP32, GameKing, MRE and both WinCE players use the default project checks.
-['JOINT_PREVIEW', 'GP2X_PROBE', 'GP2X_PORTABLE', 'WIZ_PROBE', 'CAANOO_PROBE',
+fields.buildConfigField 'boolean', 'JOINT_PREVIEW', (channel == 'preview').toString()
+if (tester) {
+    fields.buildConfigField 'boolean', 'PMB887X_PROBE', 'true'
+    fields.buildConfigField 'boolean', 'PMB887X_PORTABLE', 'true'
+}
+['GP2X_PROBE', 'GP2X_PORTABLE', 'WIZ_PROBE', 'CAANOO_PROBE',
  'LINUX_PHONE_PROBE', 'MOTOEZX_PROBE', 'MOTOMAGX_PROBE', 'PICOSYSTEM_PROBE',
  'GAMEBUINOMETA_PROBE', 'TINYARCADE_PROBE', 'ZODIAC_PROBE', 'ZODIAC_PORTABLE',
  'NOKIAGEOS_PROBE', 'NOKIAGEOS_PORTABLE', 'DIDJ_PROBE', 'ZAURUS_PROBE',
  'WP7_PROBE', 'WP7_PORTABLE', 'BADA_PROBE', 'BADA_OSP'].each { field ->
-    android.buildTypes.debug.buildConfigField 'boolean', field, 'true'
+    fields.buildConfigField 'boolean', field, 'true'
 }

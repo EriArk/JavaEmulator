@@ -13,6 +13,8 @@ android {
     }
     if (portable) {
         sourceSets.debug.manifest.srcFile 'src/portable/AndroidManifest.xml'
+        if (gradle.ext.has('portableChannel') && gradle.ext.portableChannel == 'public')
+            sourceSets.release.manifest.srcFile 'src/portable/AndroidManifest.xml'
         sourceSets.main.assets.setSrcDirs([new File(stage, 'assets')])
         sourceSets.main.jniLibs.setSrcDirs([new File(stage, 'jniLibs')])
     }

@@ -15,7 +15,11 @@ android {
     defaultConfig { minSdk 29 }
     if (portable) {
         sourceSets.main.manifest.srcFile 'src/portable/AndroidManifest.xml'
-        if (phones.contains('nokia')) sourceSets.debug.manifest.srcFile 'src/nokia/AndroidManifest.xml'
+        if (phones.contains('nokia')) {
+            sourceSets.debug.manifest.srcFile 'src/nokia/AndroidManifest.xml'
+            if (gradle.ext.has('portableChannel') && gradle.ext.portableChannel == 'public')
+                sourceSets.release.manifest.srcFile 'src/nokia/AndroidManifest.xml'
+        }
         sourceSets.main.jniLibs.setSrcDirs(stages.collect { new File(it, 'jniLibs') })
         sourceSets.main.assets.setSrcDirs(stages.collect { new File(it, 'assets') })
     } else {

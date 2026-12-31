@@ -173,6 +173,17 @@ class JointInputs(unittest.TestCase):
 
         full = preview(extra=release)
         self.assertEqual(joint.check_config(full), 89)
+        public = full.replace('JOINT_PREVIEW = true', 'JOINT_PREVIEW = false')
+        tester = preview(extra=release | {'PMB887X_PROBE', 'PMB887X_PORTABLE'}).replace(
+            'JOINT_PREVIEW = true', 'JOINT_PREVIEW = false')
+        ids = joint.configured_ids(public, 'public')
+        self.assertEqual(ids, joint.configured_ids(full))
+        self.assertEqual(joint.configured_ids(tester, 'tester'), ids | {61})
+        self.assertIn('pmb887x/PmbLibrary', joint.provider_classes(ids | {61}))
+        for value, candidate in [(public, 'tester'), (tester, 'public'), (full, 'public'), (public, None),
+                                 (tester.replace('PMB887X_PORTABLE = true', 'PMB887X_PORTABLE = false'), 'tester')]:
+            with self.subTest(candidate=candidate), self.assertRaises(ValueError):
+                joint.configured_ids(value, candidate)
         providers = joint.provider_classes(joint.configured_ids(full))
         self.assertEqual(len(providers), 80)
         self.assertTrue({'espboy/EspboyLibrary', 'thumby/ThumbyColorLibrary', 'gp2x/LinuxPhoneLibrary$Harmattan',

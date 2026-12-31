@@ -30,14 +30,18 @@ def check = tasks.register('verifyBoardRuntimes') {
 }
 tasks.named('preBuild').configure { dependsOn check }
 
-if (platforms && !gradle.ext.has('previewHosts')) {
+def expanded = gradle.ext.has('portableChannel') && gradle.ext.portableChannel == 'public'
+if (platforms && (!gradle.ext.has('previewHosts') || expanded)) {
     tasks.named('verifyProductionApks').configure {
         doLast {
             def dir = layout.buildDirectory.dir('outputs/apk/fdroid/release').get().asFile
             def metadata = new groovy.json.JsonSlurper().parse(new File(dir, 'output-metadata.json'))
             metadata.elements.each { element ->
                 def apk = new File(dir, element.outputFile)
-                project.exec { commandLine python, '-B', kit, 'verify', '--apk', apk }
+                project.exec {
+                    commandLine python, '-B', kit, 'verify', '--apk', apk
+                    if (expanded) args '--picosystem'
+                }
             }
         }
     }

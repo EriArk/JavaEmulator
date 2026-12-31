@@ -1,0 +1,18 @@
+# ARM64 candidate only. Preserve JNI callbacks and dynamically resolved player classes.
+-keep class com.pockethle.app.** { *; }
+-keep class io.github.eriark.abyssme.bada.** { *; }
+-keep class io.github.eriark.abyssme.didj.** { *; }
+-keep class io.github.eriark.abyssme.exen.** { *; }
+-keep class io.github.eriark.abyssme.gamebuinometa.** { *; }
+-keep class io.github.eriark.abyssme.gameking.** { *; }
+-keep class io.github.eriark.abyssme.gp2x.** { *; }
+-keep class io.github.eriark.abyssme.gp32.** { *; }
+-keep class io.github.eriark.abyssme.moto.** { *; }
+-keep class io.github.eriark.abyssme.mre.** { *; }
+-keep class io.github.eriark.abyssme.nokiageos.** { *; }
+-keep class io.github.eriark.abyssme.palm.** { *; }
+-keep class io.github.eriark.abyssme.picosystem.** { *; }
+-keep class io.github.eriark.abyssme.pocketpc.** { *; }
+-keep class io.github.eriark.abyssme.tinyarcade.** { *; }
+-keep class io.github.eriark.abyssme.wp7.** { *; }
+-keep class io.github.eriark.abyssme.zaurus.** { *; }
