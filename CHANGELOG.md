@@ -31,6 +31,8 @@ These fixes still need a device check in the next build.
 ARMv7 RC 11. [Download checks](docs/checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)
 verified the APKs and both signed feeds. Download manually this time.
 Back up the old app before transferring data.
+The [Discord announcement](https://discord.com/channels/1479953345388089457/1479953346453573696/1588113893304180737) shows four Retroid screenshots.
+The [development post](https://discord.com/channels/1479953345388089457/1557414047144738926/1588111591696760936) includes both ARM64 downloads.
 
 ## 2026-12-31 — Board checks for the combined tester
 

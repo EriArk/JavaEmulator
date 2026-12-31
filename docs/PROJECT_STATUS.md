@@ -27,6 +27,8 @@ for the catalogue key transition. Back up first. The public APK installs
 over RC 12. Keep older installations until transfer is confirmed.
 The website was updated in ten languages. Public catalogue 28 and tester
 feed 22 passed HTTPS verification. The new feeds still need an Android UI check.
+The [Discord release posts](checks/2026-12-31-rc13-candidates.md#discord-release-posts)
+are live. The development thread carries the tester link.
 
 The [follow-up fixes](checks/2026-12-31-rc13-candidates.md#after-the-signed-build)
 for duplicate profiles during restore, the game count and Siemens help

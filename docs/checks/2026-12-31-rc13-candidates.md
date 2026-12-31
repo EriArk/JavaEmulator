@@ -244,3 +244,17 @@ The [source and build details](../releases/v1.0.0-rc.13.md) and the
 [checksums](../releases/v1.0.0-rc.13/SHA256SUMS) accompany this report.
 The remaining hardware and independent build work is tracked separately
 from release availability.
+
+## Discord release posts
+
+On 31 December, the [AbyssME development post](https://discord.com/channels/1479953345388089457/1557414047144738926/1588111591696760936) linked to
+the public ARM64 release and the existing Nextcloud tester. It covered
+the ESPboy and Thumby Color runtimes, shared touch profiles, folder
+installation and the limits of the Retroid checks.
+
+The [announcement](https://discord.com/channels/1479953345388089457/1479953346453573696/1588113893304180737) linked to the product page and showed four
+[dark screenshots from the public APK](#retroid-pocket-classic). The
+platform grid, default layout, folder installation choices and home
+screen appeared together. Both posts asked players to download manually
+and keep their old installation until they checked their saves.
+We verified the rendered messages in Discord and copied their permalinks.
