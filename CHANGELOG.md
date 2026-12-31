@@ -16,6 +16,8 @@ combined builds; released experimental features are explicitly identified.
 **Private build.** The [completed package](docs/checks/2026-12-31-joint-apk.md)
 has 89 configured platform IDs and all 48 reviewed Symbian runtime assets.
 The build passed 532 JVM tests. Source staging verified 3,403 entries.
+On a Retroid Pocket Classic, GP32 Gtris restored a saved position and
+PicoSystem Formula 1 retained its high score across cold launches.
 Siemens remains separate. No public or tester release was made.
 
 ## 2026-12-31 — Replacement tester and catalogue keys

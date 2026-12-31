@@ -55,7 +55,10 @@ Symbian game check remain outstanding.
 verified 89 IDs and 80 installer classes in the actual APK. All 532 JVM
 tests passed. The [selection](../tools/portable_matrix.py) adds 30 IDs
 to the published 59. Siemens is separate. The debug build at `87eddba6`
-uses the previous catalogue. Device checks and distribution review remain.
+uses the previous catalogue. On a [Retroid Pocket Classic](checks/2026-12-31-joint-apk.md#retroid-pocket-classic),
+GP32 Gtris restored a manual state after a cold launch. PicoSystem
+Formula 1 retained a high score of 60. Other engines and the distribution
+review remain open.
 No new private tester or feed was delivered. The last
 [recorded tester distribution](checks/2026-12-20-rc11.md) was RC 11
 (90 platforms, feed 21). The [31 December check](checks/2026-12-31-app-updates.md)
