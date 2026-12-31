@@ -1,3 +1,3 @@
 <resources>
-    <string name="library_pmb_import_hint">Add a Siemens or BenQ-Siemens fullflash (.bin). You can also select a ZIP with the flash and its matching .cfi-otp0, .cfi-otp1 or .cfi-efa files. Open the phone to play the games installed in its firmware.</string>
+    <string name="library_pmb_import_hint">Add a Siemens or BenQ-Siemens fullflash (.bin). To start the portable emulator, put it in a ZIP with your matching boot and DSP files (.brom, .prom, .drom). Keep the full .bin filename as the prefix for each companion file. Include matching .cfi-otp0, .cfi-otp1 or .cfi-efa files if available.</string>
 </resources>

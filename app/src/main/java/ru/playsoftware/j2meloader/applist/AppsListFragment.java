@@ -698,7 +698,7 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
 	}
 
 	private GameMenuDialog libraryDialog(String title) {
-		int count = platformHome ? LibraryQuery.gameCount(databaseItems) + LibraryQuery.gameCount(externalItems) : adapter.gameCount();
+		int count = platformHome ? LibraryQuery.gameCount(homeGames) : adapter.gameCount();
 		GameMenuDialog dialog = new GameMenuDialog(requireContext(),
 				getResources().getQuantityString(R.plurals.library_games, count, count));
 		dialog.useEdgePanel();
@@ -852,7 +852,8 @@ public class AppsListFragment extends Fragment implements AppsListAdapter.Listen
     }
 
     private void showEmptyPlatform(int id) {
-        int hint = systemFilesHint(id);
+        int hint = id == ru.playsoftware.j2meloader.catalog.SiemensFlash.SHELF
+                ? R.string.library_pmb_import_hint : systemFilesHint(id);
         GameMenuDialog dialog = new GameMenuDialog(requireContext(), LibraryQuery.PLATFORMS[id]);
         dialog.useEdgePanel();
         dialog.show();
