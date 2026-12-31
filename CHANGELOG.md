@@ -11,6 +11,26 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2026-12-31 — Separate expanded ARM64 candidates
+
+**Signed candidates, local only.** The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)
+retain all 59 public platform IDs and add 30. The tester includes Siemens
+as its 90th platform. Both packages restore the missing Symbian assets.
+The public upgrade on Retroid kept a Java ME save, favorite and custom
+controls. Two games installed from a folder without starting. GP32
+restored a position and PicoSystem retained a score. The separate tester
+imported the same RC 12 backup and loaded the saved move.
+
+**Source after signing.** Fixed a restore issue that could copy the
+default touch profile and detach a game when button coordinates used
+fractional values. The library menu now counts installed folder games
+once. The Siemens import hint explains how to include boot and DSP files.
+These fixes still need a device check in the next build.
+
+**Website.** Updated the ten language pages for the live ARM64 RC 12
+and ARMv7 RC 11 downloads with manual transfer advice and the Symbian
+warning. Neither RC 13 candidate was published.
+
 ## 2026-12-31 — Board checks for the combined tester
 
 **Local packaging.** The [tester checks](docs/checks/2026-12-30-tester-inventory.md#board-checks-on-31-december)

@@ -16,6 +16,18 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## RC 13 ARM64 candidates (2026-12-31)
+
+**Signed locally, not distributed.** The [signed inventories](checks/2026-12-31-rc13-candidates.md#signed-arm64-artifacts)
+cover 89 public candidate IDs (59 retained and 30 added) and 90 tester
+IDs including Siemens. [Retroid checks](checks/2026-12-31-rc13-candidates.md#retroid-pocket-classic)
+covered a public RC 12 upgrade, two folder installs, GP32 state recovery,
+a PicoSystem high score and a separate import into the new tester.
+The [follow-up fixes](checks/2026-12-31-rc13-candidates.md#after-the-signed-build)
+for duplicate profiles during restore, the game count and Siemens help
+are in source only. Component review and hardware checks remain open.
+The ten website languages point to ARM64 RC 12 and ARMv7 RC 11.
+
 ## Replacement signing identities (2026-12-31)
 
 **Local preparation.** The [signing transition](checks/2026-12-31-signing.md)
@@ -40,16 +52,18 @@ The [packaging check](checks/2026-12-30-tester-inventory.md) requires
 the full 90-platform set including Siemens, irrespective of the public
 ARM64 selection. The [packager](../tools/remote-build/package-tester.sh)
 also checks ESPboy and Thumby Color runtime files before and after signing.
-The signed tester installed on Retroid was RC 7, build
-350. No new tester was signed, installed or delivered through Nextcloud.
+The owner installation on Retroid remains RC 7, build 350. The signed
+RC 13 tester was installed in a temporary guest and removed after the
+[transfer check](checks/2026-12-31-rc13-candidates.md#retroid-pocket-classic).
+Nextcloud still serves the previously checked RC 11 tester.
 
 ## Symbian and N-Gage in RC 12 (2026-12-30)
 
 **Known packaging regression.** The published RC 12 APK lacks 46 of 48
 [reviewed Symbian runtime assets](checks/2026-12-30-symbian-runtime.md).
 Keep RC 11 for these platforms. All 48 files passed verification in the
-[89-platform debug APK](checks/2026-12-31-joint-apk.md). A corrected release and a physical
-Symbian game check remain outstanding.
+[debug APK](checks/2026-12-31-joint-apk.md) and both [signed candidates](checks/2026-12-31-rc13-candidates.md).
+A corrected release and a physical Symbian game check remain outstanding.
 
 ## ARM64 integration after RC 12 (#161, 2026-12-31)
 
