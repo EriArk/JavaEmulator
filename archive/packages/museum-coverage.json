@@ -1,5 +1,5 @@
 {
-  "publicReference": "v1.0.0-rc.12",
+  "publicReference": "v1.0.0-rc.13",
   "revision": 27,
   "baselineSha256": "c41de8da1f966ed7bae5155c4455152f1cda61f1c3037202231502332d523a42",
   "platforms": [
@@ -71,7 +71,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L22",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L24",
       "unresolved": [],
       "system": "none",
       "dependency": "CLDC/MIDP handset APIs supplied by the Java ME runtime",
@@ -87,7 +87,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L23",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L25",
       "unresolved": [
         "D: [MoRePhun homebrew development](https://github.com/Luca1991/MoRePhun)",
         "N: Maze Courier / Paddle Rally"
@@ -106,7 +106,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L43",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L45",
       "unresolved": [
         "C: [Frozen Bubble (S60)](https://allaboutsymbian.com/features/item/S60_The_wonderful_world_of_unofficial_N-Gage_games.php)",
         "C: [Sqrxz S60](https://www.retroguru.com/sqrxz/)"
@@ -125,7 +125,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L44",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L46",
       "unresolved": [
         "C: Snakes ([historical author lead](https://allaboutsymbian.com/features/item/S60_The_wonderful_world_of_unofficial_N-Gage_games.php))",
         "N: original first-generation / 2.0-native games"
@@ -144,7 +144,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L24",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L26",
       "unresolved": [
         "L: [Heart Catch](https://github.com/RedMola/WIPI-Enhanced)",
         "L: [SKVM Slider](../../engines/wipi/fixtures/skvm/build.py)"
@@ -163,7 +163,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L96",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L98",
       "unresolved": [
         "C: [Digger native rev.6](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/dingoo-digger/digger_rev6_dingoo.zip)",
         "C: [Sqrxz OpenDingux](https://www.retroguru.com/sqrxz/)"
@@ -182,7 +182,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L97",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L99",
       "unresolved": [
         "C: [7 Days Salvation](https://github.com/minexew/Soft3D-RE/tree/master/Releases/Gemei%20A330)",
         "D: [MP4SDK](https://code.google.com/archive/p/mp4sdk/downloads)",
@@ -202,7 +202,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L98",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L100",
       "unresolved": [
         "C: [P.K.O.](https://github.com/zurachu/pko/releases/tag/v1.11)",
         "N: original PEX puzzle"
@@ -215,13 +215,13 @@
       "key": "9",
       "exhibit": "gp32",
       "name": "GamePark GP32",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L105",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L107",
       "unresolved": [
         "C: [Sqrxz](https://www.retroguru.com/sqrxz/)",
         "C: Crazy Jack ([device lead](../../docs/checks/2026-11-20-gp32.md))"
@@ -240,7 +240,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L99",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L101",
       "unresolved": [
         "C: [Jurl: Supervision Edition](https://tonsomo.itch.io/jurl-supervision-edition)",
         "N: original native SV paddle or puzzle"
@@ -259,7 +259,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L100",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L102",
       "unresolved": [
         "C: [Black Castle](https://github.com/untoxa/BlackCastle)",
         "C: [Max Pirate Mega Duck port](https://github.com/bbbbbr/MaxPirate_megaduck/tree/megaduck/build/duck)"
@@ -278,7 +278,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L101",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L103",
       "unresolved": [
         "C: Maze Dweller",
         "C: Snake Battle ([DevCybiko provenance](../../docs/checks/2026-11-20-cybiko.md))",
@@ -298,7 +298,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L25",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L27",
       "unresolved": [
         "C: Balloonatroid ([device evidence](../../docs/checks/2026-12-04-adobe-flash.md))",
         "N: Pocket Paddle / Star Collector"
@@ -317,7 +317,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L102",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L104",
       "unresolved": [
         "D: [Gamate engine](../../engines/gamate/README.md)",
         "N: original Maze Chips / Paddle Duel"
@@ -330,13 +330,13 @@
       "key": "15",
       "exhibit": "gameking",
       "name": "GameKing",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L106",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L108",
       "unresolved": [
         "D: [GameKing format/engine](../../engines/gameking/README.md)",
         "N: native LCD-style Maze / Star Catch"
@@ -355,7 +355,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L66",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L68",
       "unresolved": [
         "L: [Space Trader](https://palmdb.net/app/space-trader) ([original developer](https://www.spronck.net/))",
         "L: [Vexed](https://vexed.sourceforge.net/)"
@@ -368,13 +368,13 @@
       "key": "17",
       "exhibit": "mre",
       "name": "MediaTek MRE",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L37",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L39",
       "unresolved": [
         "C: [Flappy Bird VXP](https://github.com/ysdragon/flappybird.vxp/releases/tag/v1.0)",
         "N: Keypad Blocks"
@@ -432,7 +432,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L45",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L47",
       "unresolved": [
         "C: [Far Out Fowl](https://github.com/TerMeister/far-out-fowl)",
         "C: [Wordsel](https://github.com/codepoet80/webos-wordsel)"
@@ -490,7 +490,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L46",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L48",
       "unresolved": [
         "C: [Canada Goose](https://github.com/CMDann/canada-goose-firefoxos)",
         "C: [2048^0=1](https://github.com/anik123/2048-0-1---FirefoxOS-App---Javascript---CSS-)"
@@ -548,7 +548,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L47",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L49",
       "unresolved": [
         "C: [Falling Numbers](https://github.com/W4IT-Dev/Falling-Numbers)",
         "C: [Frogr](https://github.com/Tombarr/kaios-frogger/releases/tag/v1.0.1)"
@@ -567,7 +567,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L67",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L69",
       "unresolved": [
         "C: Adventure (adv.zip)",
         "C: CrashB (crashb.zip) ([historical catalogue with source indications](https://www.idealine.info/portfolio/library/pages/tx-games.html))"
@@ -580,13 +580,13 @@
       "key": "22",
       "exhibit": "pocket-pc",
       "name": "Pocket PC",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L70",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L72",
       "unresolved": [
         "C: [ScummVM](https://www.scummvm.org/downloads/) with explicitly freely distributable adventure data ([freeware games](https://www.scummvm.org/games/))",
         "C: Pocket City ([Palm/handheld source lead](https://palmopensource.com/palmdb.php?category=33))"
@@ -599,13 +599,13 @@
       "key": "23",
       "exhibit": "gizmondo",
       "name": "Gizmondo",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L107",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L109",
       "unresolved": [
         "D: [Gizmondo engine](../../engines/gizmondo/README.md)",
         "N: licensed WinCE port of an original maze / tile game"
@@ -624,7 +624,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L48",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L50",
       "unresolved": [
         "C: [Touch & Go](https://touchhle.org/app-archive/)",
         "N: original tilt maze / touch puzzle"
@@ -682,7 +682,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L139",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L141",
       "unresolved": [
         "C: ArduGolf",
         "C: Dazzle Dash ([source/package leads](https://github.com/tiberiusbrown/Ardens/tree/e811cc6be72c/bench), [tests](../../docs/checks/2026-11-21-arduboy.md))"
@@ -740,7 +740,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L140",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L142",
       "unresolved": [
         "C: Bomber",
         "C: BlocksBuino ([catalogue](https://github.com/joyrider3774/gamebuino_classic_games_compiled))"
@@ -798,7 +798,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L141",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L143",
       "unresolved": [
         "C: [MicroCity](https://github.com/jhhoward/MicroCity-Pokitto)",
         "C: Galaxy Fighter ([source leads](../../docs/checks/2026-11-21-maker-handhelds.md))"
@@ -811,13 +811,13 @@
       "key": "28",
       "exhibit": "hartung",
       "name": "Hartung Game Master",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L108",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L110",
       "unresolved": [
         "D: [Hardware/core test](../../docs/checks/2026-11-22-hartung.md)",
         "N: 64×64 native Maze / Paddle"
@@ -830,13 +830,13 @@
       "key": "29",
       "exhibit": "epoch",
       "name": "Epoch Game Pocket Computer",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L109",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L111",
       "unresolved": [
         "C: [1st Pokekon Demo](https://www.chrismcovell.com/GamePokekon/pokedemo.html)",
         "N: original pocket maze game"
@@ -894,7 +894,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L142",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L144",
       "unresolved": [
         "C: AlienInvasion ([official catalogue](https://github.com/TinyCircuits/TinyCircuits-Thumby-Games))"
       ],
@@ -951,7 +951,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L143",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L145",
       "unresolved": [
         "C: FroggyRoad",
         "C: BustAThumb ([author catalogue leads](../../docs/checks/2026-11-21-maker-handhelds.md), [device test](../../docs/checks/2026-11-22-thumby-color.md))"
@@ -970,7 +970,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L144",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L146",
       "unresolved": [
         "C: NinjaEscape",
         "C: FourInaRow ([SDK](https://github.com/corax89/game_engine_for_esp8266_with_compiler), [catalogue/source leads](../../docs/checks/2026-11-21-maker-handhelds.md))"
@@ -1028,7 +1028,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L26",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L28",
       "unresolved": [
         "C: [Sample2Db sprite racing game](https://www.itmedia.co.jp/mobile/0204/12/n_jjava_3.html)",
         "C: Kitty Tennis ([test](../../docs/checks/2026-12-10-jsky-kitty.md))"
@@ -1086,7 +1086,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L27",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L29",
       "unresolved": [
         "C: [1942 Clone for i-mode](https://github.com/hectormoralespiloni/DoJa-1942)",
         "C: Treasure Getter ([publisher reference](../../engines/doja/README.md))"
@@ -1144,7 +1144,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L49",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L51",
       "unresolved": [
         "C: PacMan ([tested engine](../../engines/tizen/README.md))"
       ],
@@ -1201,7 +1201,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L145",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L147",
       "unresolved": [],
       "system": "bundled",
       "dependency": "Pinned PXT 13.1.29, Arcade 4.1.32 and common packages 14.1.7",
@@ -1211,13 +1211,13 @@
       "key": "37",
       "exhibit": "microvision",
       "name": "Microvision",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L121",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L123",
       "unresolved": [
         "D: [MAME cartridge metadata](https://github.com/mamedev/mame/blob/master/hash/microvision.xml)",
         "N: original 16×16 Paddle / Maze"
@@ -1230,13 +1230,13 @@
       "key": "38",
       "exhibit": "brick",
       "name": "Brick Game",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L122",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L124",
       "unresolved": [
         "D: [E-23 Plus Mark II hardware check](../../docs/checks/2026-11-28-brick-game.md)",
         "N: original LCD block / racing gameplay"
@@ -1255,7 +1255,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L119",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L121",
       "unresolved": [
         "D: [P1/P2 test and supported firmware](../../docs/checks/2026-11-28-tamagotchi.md)",
         "N: original virtual pet / care challenge"
@@ -1274,7 +1274,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L120",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L122",
       "unresolved": [
         "D: [MGW simulator and hardware paths](../../engines/gamewatch/README.md)",
         "N: original dual-screen Catch / single-screen River Crossing"
@@ -1287,13 +1287,13 @@
       "key": "41",
       "exhibit": "tigerlcd",
       "name": "Tiger LCD",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L123",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L125",
       "unresolved": [
         "D: [Tiger LCD hardware check](../../docs/checks/2026-11-28-tiger-lcd.md)",
         "N: original segment-display Catch / Timing"
@@ -1306,13 +1306,13 @@
       "key": "42",
       "exhibit": "rzone",
       "name": "Tiger R-Zone",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L124",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L126",
       "unresolved": [
         "D: [R-Zone hardware check](../../docs/checks/2026-11-28-rzone.md)",
         "N: original monochrome action / timing game"
@@ -1325,13 +1325,13 @@
       "key": "43",
       "exhibit": "gamecom",
       "name": "Tiger Game.com",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L110",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L112",
       "unresolved": [
         "C: [Tetris_GameCOM](https://github.com/Tpot-SSL/Tetris_GameCOM)",
         "D: [GameComHDK](https://github.com/Tpot-SSL/GameComHDK)",
@@ -1390,7 +1390,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L103",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L105",
       "unresolved": [
         "C: [Root Bear developer/exhibit lead](../museum/playdate/crank.json)",
         "C: [Celeste Classic port](https://github.com/hteumeuleu/celeste)",
@@ -1449,7 +1449,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L146",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L148",
       "unresolved": [
         "C: Othello ([author organization](https://github.com/pypewpew))"
       ],
@@ -1506,7 +1506,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L147",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L149",
       "unresolved": [
         "C: DinoRun / Pixel Snake ([author tree](https://github.com/Pajenicko/Picopad))"
       ],
@@ -1524,7 +1524,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L68",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L70",
       "unresolved": [
         "C: Solitaire",
         "C: Minesweeper 1.2 ([tested packages](../../docs/checks/2026-11-29-psion.md))",
@@ -1544,7 +1544,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L69",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L71",
       "unresolved": [
         "C: [Attaxx 1.0](https://www.unna.org/unna/games/Attaxx1.0/)",
         "N: NewtonScript stylus puzzle"
@@ -1557,13 +1557,13 @@
       "key": "49",
       "exhibit": "zodiac",
       "name": "Tapwave Zodiac",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L71",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L73",
       "unresolved": [
         "C: Spout",
         "C: Thruster ([port author](https://www.pocketdimension.com/))"
@@ -1621,7 +1621,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L28",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L30",
       "unresolved": [
         "D: [DoJa/STAR provenance and runtime distinction](https://wakkatobakka.github.io/doja-archive/about/index.html)",
         "N: Star Courier / Tile Switch"
@@ -1679,7 +1679,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L29",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L31",
       "unresolved": [
         "C: NS-SHAFT",
         "C: NS-TOWER ([both on-device](../../docs/checks/2026-11-29-ezplus.md))"
@@ -1692,13 +1692,13 @@
       "key": "52",
       "exhibit": "vsmile",
       "name": "V.Smile Pocket",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L131",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L133",
       "unresolved": [
         "D: [V.Smile homebrew community](https://www.vsmilehomebrew.com/free-downloads/)",
         "N: original Shape Match / Color Trail"
@@ -1711,13 +1711,13 @@
       "key": "53",
       "exhibit": "leapster",
       "name": "Leapster",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L132",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L134",
       "unresolved": [
         "D: [ARC cartridge/firmware investigation](../../docs/checks/2026-11-29-leapster.md)",
         "N: original Number Match / Maze"
@@ -1736,7 +1736,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L30",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L32",
       "unresolved": [
         "L: [2048-BREW](https://github.com/EXL/BrewApps)",
         "L: [Spout](https://github.com/EXL/BrewApps/releases)"
@@ -1755,7 +1755,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L156",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L158",
       "unresolved": [
         "D: [Zeebo test and BREW context](../../docs/checks/2026-11-29-zeebo.md)",
         "N: original Zeebo-native puzzle / controller arcade game"
@@ -1768,13 +1768,13 @@
       "key": "56",
       "exhibit": "gp2x",
       "name": "GP2X",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L111",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L113",
       "unresolved": [
         "C: [Xump](https://www.retroguru.com/xump/)",
         "C: another native homebrew from [Retroguru](https://www.retroguru.com/)"
@@ -1787,13 +1787,13 @@
       "key": "57",
       "exhibit": "wiz",
       "name": "GP2X Wiz",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L112",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L114",
       "unresolved": [
         "C: [Xump](https://www.retroguru.com/xump/)",
         "C: [The Cheap Game Show: Car](https://www.fumi2kick.com/gp2xwiz/)"
@@ -1806,13 +1806,13 @@
       "key": "58",
       "exhibit": "caanoo",
       "name": "Caanoo",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L113",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L115",
       "unresolved": [
         "C: [Xump](https://www.retroguru.com/xump/)",
         "C: [Sqrxz](https://www.retroguru.com/sqrxz/)"
@@ -1831,7 +1831,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L31",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L33",
       "unresolved": [
         "C: [Push Stone](https://github.com/kosooyoul/gnex-push-stone)",
         "C: [AHYANET 10155](https://github.com/kosooyoul/gnex-dating-simulation-game)"
@@ -1850,7 +1850,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L50",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L52",
       "unresolved": [
         "D: [BlackBerry adapter](../../engines/blackberry/README.md)",
         "N: BlackBerry-native Trackball Maze / Keypad Tiles"
@@ -1869,7 +1869,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L54",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L56",
       "unresolved": [
         "D: [PMB887x development](https://github.com/Azq2/pmb887x-dev)",
         "N: Tiny Road / Mini Maze"
@@ -1882,13 +1882,13 @@
       "key": "62",
       "exhibit": "nokiageos",
       "name": "Nokia Communicator",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L72",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L74",
       "unresolved": [
         "C: SAME",
         "C: Geo Raycast ([author's Nokia page](https://www.mgroeber.de/nokia.html))"
@@ -1901,13 +1901,13 @@
       "key": "63",
       "exhibit": "maemo",
       "name": "Maemo 5",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L55",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L57",
       "unresolved": [
         "C: [Alien Blaster](https://maemo.plan9.de/apt-mirror/mirror/repository.maemo.org/extras/pool/fremantle-1.3/free/a/alienblaster/alienblaster_0.1-2_armel.deb)",
         "C: Numpty Physics (seek Fremantle package via [Maemo community](https://maemo.org/))"
@@ -1920,13 +1920,13 @@
       "key": "64",
       "exhibit": "meego",
       "name": "MeeGo Harmattan",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L56",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L58",
       "unresolved": [
         "C: [A Quest Too Far](https://openrepos.net/content/rzr/questtoofar)",
         "D: other N9 games in [OpenRepos](https://openrepos.net/)"
@@ -1945,7 +1945,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L51",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L53",
       "unresolved": [
         "L: [NetHack](https://sailfishos-chum.github.io/pkgs/index-category-games.html)",
         "L: [2048](https://openrepos.net/content/gscrul3z/2048)"
@@ -1958,13 +1958,13 @@
       "key": "66",
       "exhibit": "wp7",
       "name": "Windows Phone 7",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L57",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L59",
       "unresolved": [
         "C: [Astro Flare](https://github.com/JoeMarsh/Astro-Flare-Rampage)",
         "L: [Platformer XNA sample](https://github.com/SimonDarksideJ/XNAGameStudio/wiki/Platformer)",
@@ -1978,13 +1978,13 @@
       "key": "67",
       "exhibit": "bada",
       "name": "Samsung bada",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L58",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L60",
       "unresolved": [
         "D: [bada/Marmalade adapter](../../engines/bada/README.md)",
         "N: native Marmalade Maze / Paddle"
@@ -2003,7 +2003,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L52",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L54",
       "unresolved": [
         "C: LED Football",
         "C: Predictoball ([SDK example provenance](../../docs/checks/2026-11-30-hiptop.md))"
@@ -2016,7 +2016,7 @@
       "key": "69",
       "exhibit": "picosystem",
       "name": "Pimoroni PicoSystem",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 2,
@@ -2061,7 +2061,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L148",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L150",
       "unresolved": [
         "C: [Snake / Invader](https://github.com/pimoroni/picosystem/tree/main/examples)",
         "C: PiKart ([author provenance](../../docs/checks/2026-11-30-picosystem.md))"
@@ -2080,7 +2080,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L32",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L34",
       "unresolved": [
         "D: [SnowFishEmu](https://github.com/AloysHF/SnowFishEmu)",
         "N: Snow Maze / Step Runner"
@@ -2099,7 +2099,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L33",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L35",
       "unresolved": [
         "D: [SkyEngine v2](https://github.com/open-skyengine/skyengine-v2)",
         "N: Tile Merge / Pocket Rally"
@@ -2118,7 +2118,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L34",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L36",
       "unresolved": [
         "D: [CoolbarEmu](https://github.com/AloysHF/CoolbarEmu)",
         "N: Mole Tap / Gem Lines"
@@ -2137,7 +2137,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L35",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L37",
       "unresolved": [
         "D: [ExEn Reloaded](https://github.com/zdiemer/exen-reloaded)",
         "N: Coil Maze / Tiny Racers"
@@ -2156,7 +2156,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L104",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L106",
       "unresolved": [
         "C: xrick r15 ([port provenance](../../docs/checks/2026-11-30-spmp8000.md))",
         "N: clean NativeGE puzzle"
@@ -2175,7 +2175,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L79",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L81",
       "unresolved": [
         "D: [LavaX collection provenance](../../docs/checks/2026-11-30-lavax.md)",
         "N: Dictionary Maze / Falling Tiles"
@@ -2194,7 +2194,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L80",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L82",
       "unresolved": [
         "D: [BBK engine and device formats](../../engines/bbk/README.md)",
         "N: Word Grid / Logic Paths"
@@ -2213,7 +2213,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L81",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L83",
       "unresolved": [
         "D: [NC1020 format/test](../../docs/checks/2026-12-04-wqx.md)",
         "N: Pocket Labyrinth / Number Trail"
@@ -2226,13 +2226,13 @@
       "key": "78",
       "exhibit": "zaurus",
       "name": "Sharp Zaurus",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L73",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L75",
       "unresolved": [
         "D: [Zaurus User Group feed](https://www.zaurususergroup.org/feed/)",
         "C: [ScummVM](https://www.scummvm.org/downloads/) with separately licensed game data"
@@ -2245,13 +2245,13 @@
       "key": "79",
       "exhibit": "didj",
       "name": "LeapFrog Didj",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L133",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L135",
       "unresolved": [
         "D: [Didj engine and package scope](../../engines/didj/README.md)",
         "N: original spelling game / arithmetic runner"
@@ -2270,7 +2270,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L130",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L132",
       "unresolved": [
         "D: [Linux/SDL development notes](https://github.com/tinyclub/elinux/blob/master/en/dev_portals/Hardware_Hacking/Leapster_Explorer/Leapster_Explorer.md)",
         "N: original Number Trail / Word Match"
@@ -2328,7 +2328,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L53",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L55",
       "unresolved": [
         "C: [Yasminoku](https://github.com/jalbam/yasminoku)",
         "N: a WebWorks-native Tile Merge or Maze"
@@ -2341,7 +2341,7 @@
       "key": "82",
       "exhibit": "gamebuino-meta",
       "name": "Gamebuino META",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 2,
@@ -2386,7 +2386,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L149",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L151",
       "unresolved": [
         "C: [Gruniożerca META](https://github.com/arhneu/gruniozerca-meta)",
         "C: [EnGarde](https://github.com/ItsInsajd/EnGarde)"
@@ -2399,7 +2399,7 @@
       "key": "83",
       "exhibit": "tiny-arcade",
       "name": "Tiny Arcade",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 2,
@@ -2444,7 +2444,7 @@
           "delivery": "remote"
         }
       ],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L150",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L152",
       "unresolved": [
         "C: CutieCritters",
         "C: ColorMonster ([official SD catalogue](https://github.com/TinyCircuits/TinyCircuits-Tiny-Arcade-Games/tree/04ff85be1019dfe594d9ad67858d06cdb01158ef/Tiny-Arcade-All-Games))"
@@ -2463,7 +2463,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L36",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L38",
       "unresolved": [
         "C: [Mode](https://flixel.org/)",
         "C: [Canabalt](https://adamatomic.com/canabalt/)"
@@ -2482,7 +2482,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L82",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L84",
       "unresolved": [
         "C: [Pong](https://github.com/itisrazza/casio-pong/releases/tag/v1.0)",
         "C: [Laser Logic](https://www.planet-casio.com/Fr/programmes/programme4299-1-laser-logic-calamari-jeux-reflexion.html)"
@@ -2501,7 +2501,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L83",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L85",
       "unresolved": [
         "C: [Snake](https://www.cemetech.net/downloads/files/x885/download)",
         "C: [Laser Logic](https://www.planet-casio.com/Fr/programmes/programme4299-1-laser-logic-calamari-jeux-reflexion.html)"
@@ -2514,13 +2514,13 @@
       "key": "87",
       "exhibit": "motoezx",
       "name": "Motorola MotoEZX",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L59",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L61",
       "unresolved": [
         "C: [Color Lines](https://github.com/Limows/SDL-ColorLines/releases/tag/v1.5)",
         "C: [Magic Sushi](https://github.com/EXL/Magic-Sushi/releases/tag/v1.0.0)"
@@ -2533,13 +2533,13 @@
       "key": "88",
       "exhibit": "motomagx",
       "name": "Motorola MotoMAGX",
-      "arm64": false,
+      "arm64": true,
       "armv7": false,
       "tester": true,
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L60",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L62",
       "unresolved": [
         "L: Kobo Deluxe",
         "L: LBreakout2 ([original MGX/PEP provenance](../../docs/checks/2026-12-04-motomagx.md))",
@@ -2559,7 +2559,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L84",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L86",
       "unresolved": [
         "C: ActionSnake",
         "C: Pong 1.2.1 ([Lua game author index](https://www.ticalc.org/pub/nspire/lua/games/date.html))",
@@ -2579,7 +2579,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L90",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L92",
       "unresolved": [
         "C: Alien Blasting",
         "C: Retro Racing ([exact homebrew provenance](../../docs/checks/2026-12-04-zune.md), [later fixes](../../docs/checks/2026-12-10-zune.md))"
@@ -2598,7 +2598,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L162",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L164",
       "unresolved": [
         "D: [Click Wheel engine/media issue #120](https://github.com/EriArk/JavaEmulator/issues/120)",
         "N: compatible original click-wheel game if toolchain established"
@@ -2617,7 +2617,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L163",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L165",
       "unresolved": [
         "D: [Media and engine research](../../docs/checks/2026-12-04-rockit-twist.md)",
         "N: original rhythm / color-match game if supported"
@@ -2636,7 +2636,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L164",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L166",
       "unresolved": [
         "D: [PSM runtime issue #119](https://github.com/EriArk/JavaEmulator/issues/119)",
         "N: licensed managed PSM puzzle / arcade port"
@@ -2655,7 +2655,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L165",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L167",
       "unresolved": [
         "D: [Native WP8 check](../../docs/checks/2026-12-04-winphone8.md)",
         "N: native ARM Direct3D puzzle / original runner"
@@ -2674,7 +2674,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L166",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L168",
       "unresolved": [
         "C: [Sqrxz](https://www.retroguru.com/sqrxz/)",
         "D: [Retroguru](https://www.retroguru.com/) for another Pandora-native PND"
@@ -2693,7 +2693,7 @@
       "titles": 0,
       "needed": 2,
       "editions": [],
-      "candidates": "MUSEUM_GAME_CANDIDATES.md#L167",
+      "candidates": "MUSEUM_GAME_CANDIDATES.md#L169",
       "unresolved": [
         "D: [P2K platform research](../../docs/checks/2026-11-29-p2k.md)",
         "N: original native ELF puzzle / arcade game"
@@ -2704,10 +2704,10 @@
     }
   ],
   "arm64": {
-    "shelves": 59,
-    "atLeastTwo": 19,
-    "editions": 39,
-    "needed": 80
+    "shelves": 89,
+    "atLeastTwo": 22,
+    "editions": 45,
+    "needed": 134
   },
   "armv7": {
     "shelves": 2,

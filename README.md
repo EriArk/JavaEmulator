@@ -11,8 +11,8 @@ Explore the history of Java phones, early smartphones, Japanese carrier games, p
 <!-- release-summary:start -->
 | Public ARM64 | Combined ARM64 tester | Development roadmap |
 | :---: | :---: | :---: |
-| **59 platforms** | **90 platforms** | **96 planned platforms** |
-| 1.0.0 RC 12 | Experimental development build | 6 remaining |
+| **89 platforms** | **90 platforms** | **96 planned platforms** |
+| 1.0.0 RC 13 | Experimental development build | 6 remaining |
 <!-- release-summary:end -->
 
 <p align="center">
@@ -29,21 +29,21 @@ Explore the history of Java phones, early smartphones, Japanese carrier games, p
 
 ## Download
 
-**AbyssME 1.0.0 RC 12 for ARM64** requires Android 10 or newer. The ARMv7 download remains on RC 11.
+**AbyssME 1.0.0 RC 13 for ARM64** requires Android 10 or newer. The ARMv7 download remains on RC 11.
 
-**Keep RC 11 installed.** The signing key changed. Android installs RC 12 alongside the old app. [Back up and restore your library](docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12) and transfer Symbian / N-Gage phones separately. Check the restored saves and profiles before removing anything.
+**Download RC 13 manually. Skip the in-app updater this time.** Back up first. Install over public RC 12. If you use RC 11 or earlier, keep the old app installed. [Back up and restore your library](docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12) and transfer Symbian / N-Gage phones separately. Check the restored saves and profiles before removing anything.
 
 | Edition | Included platforms | Archive titles compatible with edition | Download |
 | --- | --- | ---: | --- |
-| Public ARM64 | 59 | 39 | [ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.12/AbyssME-1.0.0-rc.12.apk) |
+| Public ARM64 | 89 | 45 | [ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.13/AbyssME-1.0.0-rc.13.apk) |
 | Public ARMv7 | Java ME and Mophun | 3 | [ARMv7 APK (RC 11)](https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.11/AbyssME-1.0.0-rc.11-armv7.apk) |
 | Combined tester | 90 | 45 | [Join Discord for the tester](https://abysstail.art/discord) |
 
 The public ARM64 APK requires 64-bit ARM support; ARMv7 requires 32-bit ARM support. The **90-platform experimental tester is distributed separately through Discord**, not through the public GitHub release or website download buttons. Some additional engines still need compatibility, stability or redistribution work.
 
-In-app updates only offer compatible packages. To move from RC 11 to RC 12, use the manual transfer above.
+RC 13 restores the missing Symbian and N-Gage runtime files. The 30 additional platforms are experimental. Game compatibility varies.
 
-[Release notes](docs/releases/v1.0.0-rc.12.md) · [Release verification](docs/checks/2026-12-30-rc12-retroid.md) · [APK checksums](docs/releases/v1.0.0-rc.12/SHA256SUMS) · [Changelog](CHANGELOG.md)
+[Release notes](docs/releases/v1.0.0-rc.13.md) · [Release verification](docs/checks/2026-12-31-rc13-candidates.md) · [APK checksums](docs/releases/v1.0.0-rc.13/SHA256SUMS) · [Changelog](CHANGELOG.md)
 
 ## Explore the Museum
 
@@ -78,7 +78,7 @@ Historical photographs and illustrations carry source and artwork credits. Decor
 
 ## Discover the Archive
 
-The shared Archive makes the museum playable without requiring an existing game collection. The current signed catalogue contains **45 downloadable games across 22 platforms**, including open-source homebrew and original games developed for AbyssME. The public ARM64 edition has 39 compatible entries; the full tester can access all 45.
+The shared Archive makes the museum playable without requiring an existing game collection. The current signed catalogue contains **45 downloadable games across 22 platforms**, including open-source homebrew and original games developed for AbyssME. All 45 entries target platforms included in the ARM64 release and the full tester.
 
 - Open a Museum exhibit and select **Games** to see compatible catalogue entries and your existing installed games. Use the action beside a title to download or play it.
 - Browse the Archive for game artwork, screenshots, descriptions, editions, authors, licenses, source links and compatibility.
@@ -128,20 +128,20 @@ Not every engine supports every setting, input method or save-state feature. Com
 
 ## Platform catalogue
 
-A platform is a playable library shelf, not necessarily a separate emulator core or hardware model. The public ARM64 release includes the platforms in the middle column. The 90-platform experimental tester additionally includes the right column.
+A platform is a library shelf. Inclusion does not guarantee compatibility with every game. The public ARM64 release includes the platforms in the middle column. The 90-platform experimental tester additionally includes the right column.
 
 <!-- platform-catalog:start -->
-| Category | Public ARM64 (59) | Additional tester platforms (31) |
+| Category | Public ARM64 (89) | Additional tester platforms (1) |
 | --- | --- | --- |
-| **Mobile phone & browser runtimes** (16) | Java ME · Mophun · WIPI / SKVM · Flash Lite · J-SKY · DoJa / i-mode · Star i-appli · KDDI EZplus · Qualcomm BREW · GVM / GNEX · SnowFish / STEP · Mythroad / Sky-Mobi MRP · Coolbar / CBE · In-Fusio ExEn · Adobe Flash (browser games) | MediaTek MRE |
-| **Smartphones & mobile operating systems** (18) | Symbian · N-Gage / N-Gage 2.0 · Palm webOS · Firefox OS · KaiOS · Early iPhone OS · Tizen Mobile (web games) · BlackBerry OS (classic Java) · Sailfish OS (local web games) · Danger Hiptop / Sidekick · BlackBerry 10 (WebWorks) | Siemens / BenQ-Siemens · Maemo 5 · MeeGo Harmattan · Windows Phone 7 (XNA) · Samsung bada (Marmalade) · Motorola MotoEZX · Motorola MotoMAGX |
-| **Pocket computers & PDAs** (8) | Palm OS · Atari Portfolio · Psion · Apple Newton | Pocket PC · Tapwave Zodiac · Nokia Communicator · Sharp Zaurus |
+| **Mobile phone & browser runtimes** (16) | Java ME · Mophun · WIPI / SKVM · Flash Lite · J-SKY · DoJa / i-mode · Star i-appli · KDDI EZplus · Qualcomm BREW · GVM / GNEX · SnowFish / STEP · Mythroad / Sky-Mobi MRP · Coolbar / CBE · In-Fusio ExEn · Adobe Flash (browser games) · MediaTek MRE | — |
+| **Smartphones & mobile operating systems** (18) | Symbian · N-Gage / N-Gage 2.0 · Palm webOS · Firefox OS · KaiOS · Early iPhone OS · Tizen Mobile (web games) · BlackBerry OS (classic Java) · Sailfish OS (local web games) · Danger Hiptop / Sidekick · BlackBerry 10 (WebWorks) · Maemo 5 · MeeGo Harmattan · Windows Phone 7 (XNA) · Samsung bada (Marmalade) · Motorola MotoEZX · Motorola MotoMAGX | Siemens / BenQ-Siemens |
+| **Pocket computers & PDAs** (8) | Palm OS · Atari Portfolio · Psion · Apple Newton · Pocket PC · Tapwave Zodiac · Nokia Communicator · Sharp Zaurus | — |
 | **Electronic dictionaries & calculators** (6) | LavaX · BBK A-Series · Wenquxing NC1020 · Casio fx-9860G · Casio Prizm / fx-CG · TI-Nspire | — |
 | **Portable media players** (1) | Microsoft Zune HD (XNA homebrew) | — |
-| **Cartridge, multimedia & open handhelds** (18) | Dingoo A320 · Gemei A330 · Aquaplus P/ECE · Watara Supervision · Mega Duck · Cybiko · Gamate · Playdate · Letcool / SPMP8000 | GamePark GP32 · GameKing · Gizmondo · Hartung Game Master · Epoch Game Pocket Computer · Tiger Game.com · GP2X · GP2X Wiz · Caanoo |
-| **Early electronic games & LCD handhelds** (6) | Tamagotchi · Game & Watch | Microvision · Brick Game · Tiger LCD · Tiger R-Zone |
-| **Educational handhelds** (4) | Leapster Explorer | V.Smile Pocket · Leapster · LeapFrog Didj |
-| **Maker & programmable handhelds** (12) | Arduboy / FX · Gamebuino Classic · Pokitto · Thumby · Thumby Color · ESPboy · MakeCode Arcade · PewPew / Lite · PicoPad / picogame | Pimoroni PicoSystem · Gamebuino META · Tiny Arcade |
+| **Cartridge, multimedia & open handhelds** (18) | Dingoo A320 · Gemei A330 · Aquaplus P/ECE · Watara Supervision · Mega Duck · Cybiko · Gamate · Playdate · Letcool / SPMP8000 · GamePark GP32 · GameKing · Gizmondo · Hartung Game Master · Epoch Game Pocket Computer · Tiger Game.com · GP2X · GP2X Wiz · Caanoo | — |
+| **Early electronic games & LCD handhelds** (6) | Tamagotchi · Game & Watch · Microvision · Brick Game · Tiger LCD · Tiger R-Zone | — |
+| **Educational handhelds** (4) | Leapster Explorer · V.Smile Pocket · Leapster · LeapFrog Didj | — |
+| **Maker & programmable handhelds** (12) | Arduboy / FX · Gamebuino Classic · Pokitto · Thumby · Thumby Color · ESPboy · MakeCode Arcade · PewPew / Lite · PicoPad / picogame · Pimoroni PicoSystem · Gamebuino META · Tiny Arcade | — |
 | **Mobile-derived console exception** (1) | Zeebo | — |
 <!-- platform-catalog:end -->
 
@@ -211,7 +211,7 @@ For developers, the ordinary debug build includes Java ME and Mophun:
 ./gradlew :app:assembleFdroidDebug
 ```
 
-Combined ARM64 builds require additional pinned source trees, native dependencies, prepared inputs and build flags. Use the [release build instructions](docs/releases/v1.0.0-rc.12.md#build-materials), [build workflow](docs/REMOTE_BUILDS.md) and [Symbian preparation guide](engines/symbian/DISTRIBUTION.md). A compiled module or local probe is not a released engine.
+Combined ARM64 builds require additional pinned source trees, native dependencies, prepared inputs and build flags. Use the [release build instructions](docs/releases/v1.0.0-rc.13.md#build-inputs), [build workflow](docs/REMOTE_BUILDS.md) and [Symbian preparation guide](engines/symbian/DISTRIBUTION.md). A compiled module or local probe is not a released engine.
 
 ## Credits and licensing
 

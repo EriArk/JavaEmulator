@@ -11,9 +11,9 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
-## 2026-12-31 — Separate expanded ARM64 candidates
+## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
-**Signed candidates, local only.** The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)
+**Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)
 retain all 59 public platform IDs and add 30. The tester includes Siemens
 as its 90th platform. Both packages restore the missing Symbian assets.
 The public upgrade on Retroid kept a Java ME save, favorite and custom
@@ -27,9 +27,10 @@ fractional values. The library menu now counts installed folder games
 once. The Siemens import hint explains how to include boot and DSP files.
 These fixes still need a device check in the next build.
 
-**Website.** Updated the ten language pages for the live ARM64 RC 12
-and ARMv7 RC 11 downloads with manual transfer advice and the Symbian
-warning. Neither RC 13 candidate was published.
+**Distribution.** The ten language pages now link to ARM64 RC 13 and
+ARMv7 RC 11. [Download checks](docs/checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)
+verified the APKs and both signed feeds. Download manually this time.
+Back up the old app before transferring data.
 
 ## 2026-12-31 — Board checks for the combined tester
 

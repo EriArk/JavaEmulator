@@ -16,19 +16,28 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
-## RC 13 ARM64 candidates (2026-12-31)
+## RC 13 ARM64 published (2026-12-31)
 
-**Signed locally, not distributed.** The [signed inventories](checks/2026-12-31-rc13-candidates.md#signed-arm64-artifacts)
-cover 89 public candidate IDs (59 retained and 30 added) and 90 tester
-IDs including Siemens. [Retroid checks](checks/2026-12-31-rc13-candidates.md#retroid-pocket-classic)
-covered a public RC 12 upgrade, two folder installs, GP32 state recovery,
-a PicoSystem high score and a separate import into the new tester.
+[GitHub release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) · [Release notes](releases/v1.0.0-rc.13.md) · [Verified downloads](checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)
+
+The public build retains all 59 previous ARM64 platforms and adds 30
+experimental ones. The separate Nextcloud tester has 90 including Siemens.
+Both downloads are build 356. ARMv7 remains on RC 11. **Download manually**
+for the catalogue key transition. Back up first. The public APK installs
+over RC 12. Keep older installations until transfer is confirmed.
+The website was updated in ten languages. Public catalogue 28 and tester
+feed 22 passed HTTPS verification. The new feeds still need an Android UI check.
+
 The [follow-up fixes](checks/2026-12-31-rc13-candidates.md#after-the-signed-build)
 for duplicate profiles during restore, the game count and Siemens help
 are in source only. Component review and hardware checks remain open.
-The ten website languages point to ARM64 RC 12 and ARMv7 RC 11.
 
-## Replacement signing identities (2026-12-31)
+
+## Earlier signing and deployment checks (2026-12-31)
+
+The historical checks below predate RC 13. See the published downloads above for the current versions.
+
+### Replacement signing identities
 
 **Local preparation.** The [signing transition](checks/2026-12-31-signing.md)
 retains the RC 12 public APK signer and replaces the tester certificate
@@ -55,7 +64,7 @@ also checks ESPboy and Thumby Color runtime files before and after signing.
 The owner installation on Retroid remains RC 7, build 350. The signed
 RC 13 tester was installed in a temporary guest and removed after the
 [transfer check](checks/2026-12-31-rc13-candidates.md#retroid-pocket-classic).
-Nextcloud still serves the previously checked RC 11 tester.
+RC 11 was the tester available during this pre-release check.
 
 ## Symbian and N-Gage in RC 12 (2026-12-30)
 
@@ -63,7 +72,7 @@ Nextcloud still serves the previously checked RC 11 tester.
 [reviewed Symbian runtime assets](checks/2026-12-30-symbian-runtime.md).
 Keep RC 11 for these platforms. All 48 files passed verification in the
 [debug APK](checks/2026-12-31-joint-apk.md) and both [signed candidates](checks/2026-12-31-rc13-candidates.md).
-A corrected release and a physical Symbian game check remain outstanding.
+RC 13 restored the missing files. A physical Symbian game check is still outstanding.
 
 ## ARM64 integration after RC 12 (#161, 2026-12-31)
 

@@ -71,7 +71,7 @@ The offline install resolved FreeType 2.9.1, libjpeg 1.5.3 and Pillow.
 
 ## Signed ARM64 artifacts
 
-Private until release checks pass. Both builds use
+This section records the original private stage. See [publication](#publication-and-download-verification) for availability. Both builds use
 `3118bf033a527ce637c33dc74d1010c60cea936c`, version 1.0.0-rc.13 (356),
 minimum SDK 29 and target SDK 34. The builder ran one job at a time.
 Signing used the separate [identities](2026-12-31-signing.md). Both v3
@@ -199,15 +199,15 @@ and `retroid-IyV1oq/owner-check.log`.
   AAPT2 compiled the string. Neither correction was rebuilt or seen on
   the device.
 
-## Delivery boundary
+## Before publication
 
 The live [product page](https://abysstail.art/en/projects/abyssme)
-continues to link ARM64 RC 12 and ARMv7 RC 11. The ten language pages
+initially linked ARM64 RC 12 and ARMv7 RC 11. The ten language pages
 were checked after deployment, including both downloads, manual migration
 and the RC 12 Symbian warning. No RC 13 tag, GitHub release, Nextcloud
 replacement, catalogue update or Discord announcement was made.
 
-Before shipping, include the restore fix in the next pinned builds.
+Include the restore fix in the next pinned builds.
 Replay only the affected transfer and menu checks, then finish the
 [distribution review](2026-12-30-distribution-review.md) against the
 final archives and the [hardware checks](../PLATFORM_ISSUES.md). Physical
@@ -215,3 +215,32 @@ buttons, actual audio, the remaining replacements and real Symbian and
 Siemens sessions are outstanding. The two APK inventories alone do not
 establish playable platform counts. Both audiences will need manual
 downloads for the [key change](2026-12-31-signing.md).
+
+## Publication and download verification
+
+On 31 December 2026 the maintainer approved public testing of the signed
+snapshots described above. The [GitHub prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13)
+went live at 08:08:20 UTC. The tag points to `3118bf03`. All six asset
+names, sizes and GitHub SHA-256 digests matched the staged set before and
+after publication. A fresh public download matched the installed public
+APK. The three post-build corrections above are absent from both downloads.
+
+The tester download and its separate feed retained their existing Nextcloud
+file IDs. A fresh download from the established link matched the signed
+90-platform tester. The downloaded tester feed matched signed revision 22
+(SHA-256 `67646df12ef58580d1fec3335f2e4dfec6fa2e32ca39b0653297f80f6cfbd184`).
+The public catalogue moved from 26 to 28. Other than the revision and APK
+offers, its payload was unchanged. The live response matched the signed
+envelope (`dfd45733fd177dd443b356e20adbb806c464ac4dba6c922bcb455a501b44d3bf`).
+Both channels require a manual download for this transition. The new
+offers were checked over HTTPS. An in-app refresh against the new live feeds
+has not been exercised on Android.
+
+The [product page](https://abysstail.art/en/projects/abyssme) now lists
+89 ARM64 platforms. All ten localized pages passed isolated rendering
+and HTTP checks and the two public download routes selected ARM64 RC 13
+and ARMv7 RC 11 after deployment. No tester URL is on the website.
+The [source and build details](../releases/v1.0.0-rc.13.md) and the
+[checksums](../releases/v1.0.0-rc.13/SHA256SUMS) accompany this report.
+The remaining hardware and independent build work is tracked separately
+from release availability.
