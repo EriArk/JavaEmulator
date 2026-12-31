@@ -174,6 +174,12 @@ def patch(qemu, interfaces=False):
             "  install_data('qemu.desktop', install_dir: qemu_desktopdir)\nendif",
             '# AbyssME omits desktop installation')
     if not interfaces:
+        # The pinned fork lists the GICv5 CPU interface twice, once
+        # unconditionally. Keep its CONFIG_ARM_GICV5 rule. The PMB boards
+        # use their own VIC and have no GICv5 interrupt controller.
+        replace(qemu / 'target/arm/tcg/meson.build',
+                "  'cpregs-at.c',\n  'gicv5-cpuif.c',\n  'psci.c',",
+                "  'cpregs-at.c',\n  # AbyssME 2026-12-31: use the guarded GICv5 rule below.\n  'psci.c',")
         # The Linux block path adds this file unconditionally. Its header
         # imports libvhost-user even when the subproject is disabled.
         replace(qemu / 'util/meson.build',

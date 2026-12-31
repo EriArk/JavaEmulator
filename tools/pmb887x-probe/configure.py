@@ -102,7 +102,8 @@ def check_sources(qemu, sources):
                 required.add(name)
     if any((qemu / name).exists() for name in EMBEDDED):
         raise ValueError('Unexpected embedded ROM input')
-    forbidden = EMBEDDED | {'util/vhost-user-server.c', 'hw/arm/strongarm.c', 'hw/arm/virt.c'}
+    forbidden = EMBEDDED | {'util/vhost-user-server.c', 'hw/arm/strongarm.c', 'hw/arm/virt.c',
+                            'target/arm/tcg/gicv5-cpuif.c', 'hw/intc/arm_gicv5.c', 'hw/intc/arm_gicv5_common.c'}
     unexpected = {name for name in sources if name in forbidden or name.startswith(
         ('pc-bios/', 'roms/', 'rust/', 'tests/', PMB + 'dsp/tests/'))}
     if unexpected or required - sources:
