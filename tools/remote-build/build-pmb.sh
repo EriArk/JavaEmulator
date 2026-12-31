@@ -13,7 +13,7 @@ out=$5
 [[ -d $work && ! -L $work && -z $(find "$work" -mindepth 1 -print -quit) ]]
 [[ ! -e $out/PMB-BUILD.json && ! -e $out/PMB-IMAGE-ID.txt ]]
 [[ $(sha256sum < "$archive") == "$pin  -" ]] || { echo 'Wrong Siemens archive digest' >&2; exit 2; }
-image=abyssme-builder:pmb-linux-trixie-20261218
+image=abyssme-builder:pmb-linux-trixie-20261230
 docker build -t "$image" - < "$repo/engines/pmb887x/portable/Dockerfile"
 id=$(docker image inspect "$image" --format '{{.Id}}')
 [[ $id =~ ^sha256:[0-9a-f]{64}$ ]] || exit 2

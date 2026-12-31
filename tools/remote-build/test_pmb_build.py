@@ -27,7 +27,7 @@ class PmbBuild(unittest.TestCase):
         for command in 'bash cp date find flock id mkdir mktemp realpath rm sha256sum tee'.split():
             (self.tools / command).symlink_to(shutil.which(command))
         self.env = dict(PATH=str(self.tools), HOME=str(self.folder), ABYSSME_BUILD_ROOT=str(self.stage),
-                        TEST_ROOT=str(ROOT), DOCKER_LOG=str(self.log), IMAGE=IMAGE, LC_ALL='C')
+                        TEST_ROOT=str(ROOT), DOCKER_LOG=str(self.log), IMAGE=IMAGE, TEST_REV=REV, LC_ALL='C')
         self.stub('awk', 'echo 10000000')
         self.stub('git', r'''
 if [[ $1 == init ]]; then
@@ -35,6 +35,8 @@ if [[ $1 == init ]]; then
     for f in tools/remote-build/build-pmb.sh engines/pmb887x/portable/Dockerfile; do
         cp "$TEST_ROOT/$f" "$2/$f"
     done
+elif [[ $1 == -C && $3 == rev-parse && $4 == HEAD ]]; then
+    echo "$TEST_REV"
 else
     [[ $1 == -C && $3 =~ ^(remote|status|fetch|-c)$ ]]
 fi''')
@@ -99,6 +101,12 @@ esac''')
         self.assertFalse((self.stage / 'repo').exists())
         self.assertEqual(list(self.stage.glob('pmb.????????')), [])
         self.assertEqual(len(list((self.stage / 'pmb-work').glob('*/clean/stage'))), 1)
+
+    def test_wrong_checkout_blocks_image_build(self):
+        self.env['TEST_REV'] = 'a' * 40
+        result = self.run_script('run.sh', REV, 'debug', 'pmb', self.pin)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(self.log.exists())
 
     def test_wrong_pin_and_linux_failure_block_android(self):
         result = self.run_script('run.sh', REV, 'debug', 'pmb', 'e' * 64)
