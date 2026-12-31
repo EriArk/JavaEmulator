@@ -33,7 +33,7 @@ for number, engine in [(69, 'picosystem'), (78, 'zaurus'), (79, 'didj')]:
 # Spot checks across directory boundaries. These do not describe a build graph.
 INPUTS = {
     '': 'LICENSE app/src/main/assets/licenses/GPL-3.0.txt settings.gradle app/build.gradle '
-        'app/src/fdroidDebug/AndroidManifest.xml',
+        'app/proguard-portable.pro app/src/fdroidDebug/AndroidManifest.xml',
     'app/src/main/assets/boards/common/': 'board.html screen.js worker.js',
     'app/src/main/java/ru/playsoftware/j2meloader/':
         'applist/LibraryNavigation.java applist/LibraryQuery.java catalog/EzplusPackages.java catalog/JskyPackages.java '
@@ -56,6 +56,7 @@ INPUTS = {
                            'Dockerfile Dockerfile.portable portable-rust.sha256 run.sh Invoke-RemoteBuild.ps1',
     'tools/portable-distribution/': 'review.py test_review.py ndk.py indirect.py test_ndk.py preview.groovy blackberry.groovy '
                                    'joint_sources.py test_joint_sources.py',
+    'tools/wince-probe/': 'relink.py',
     'tools/wince-probe/fonts/': 'verify.py sfnt.py checks.py rebuild.py',
     'tools/linux-guest-probe/': 'build.sh prepare.py check.py',
     'docs/catalogue/': 'published.json tester.properties shelves.tsv',
@@ -88,7 +89,10 @@ INPUTS = {
                                     'main/assets/microvision/catalog.xml '
                                     'main/assets/vsmile-cart-crcs.txt main/assets/leapster-cart-crcs.txt',
     'engines/samd21/': 'bridge.gradle build.sh gamebuinometa.txt tinyarcade.txt',
-    'engines/wince-portable/': 'bridge.gradle build.py prepare.py workspace.py wince_sources.py notices.py '
+    # The replacement probe checks both JNI signatures, even if a bridge disappears from ls-tree.
+    'engines/pocketpc/host/': 'com/pockethle/app/NativeBridge.java',
+    'engines/gizmondo/host/': 'io/github/eriark/abyssme/pocketpc/GizmondoBridge.java',
+    'engines/wince-portable/': 'RELINK.md bridge.gradle build.py prepare.py workspace.py wince_sources.py notices.py '
                                'sky.c sky.h sky.rs '
                                'notices.sha256 inputs.sha256 sources.sha256 pc.lock giz.lock pc.registry giz.registry',
     'engines/rp2040-boot/': 'stage.py build.sh README.md guest.S math.S',
