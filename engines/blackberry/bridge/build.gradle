@@ -10,10 +10,26 @@ android {
         ndk { abiFilters 'arm64-v8a' }
     }
 }
+// Use the exact Pillow wheel from the RC 12 BlackBerry runtime in offline candidates.
+def offlinePillow = providers.gradleProperty('blackberryWheels').orNull
+def wheel = offlinePillow == null ? null : new File(rootProject.file(offlinePillow),
+        'pillow-11.0.0-0-cp312-cp312-android_24_arm64_v8a.whl')
+if (wheel != null) {
+    if (!wheel.isFile() || java.security.MessageDigest.getInstance('SHA-256')
+            .digest(wheel.bytes).encodeHex().toString() != '5695b83b7e46b68b099c82368196a5a891655f6f56908ccc6c57fb6ea2520416')
+        throw new GradleException('Missing or changed Chaquopy Pillow 11.0.0 ARM64 wheel')
+}
 chaquopy {
     defaultConfig {
         version = '3.12'
-        pip { install 'Pillow==11.0.0' }
+        pip {
+            if (offlinePillow != null) {
+                options '--no-index'
+                install wheel.absolutePath
+            } else {
+                install 'Pillow==11.0.0'
+            }
+        }
     }
 }
 def scripts = tasks.register('prepareCodRuntime', Sync) {
