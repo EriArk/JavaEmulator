@@ -10,22 +10,30 @@ android {
         ndk { abiFilters 'arm64-v8a' }
     }
 }
-// Use the exact Pillow wheel from the RC 12 BlackBerry runtime in offline candidates.
-def offlinePillow = providers.gradleProperty('blackberryWheels').orNull
-def wheel = offlinePillow == null ? null : new File(rootProject.file(offlinePillow),
-        'pillow-11.0.0-0-cp312-cp312-android_24_arm64_v8a.whl')
-if (wheel != null) {
+// RC 12 used the Chaquopy pypi-13.1 ARM64 wheels. Keep all three pinned
+// when the offline builder supplies them, including Pillow's dependencies.
+def offlineDir = providers.gradleProperty('blackberryWheels').orNull
+def wheels = offlineDir == null ? [] : [
+        'chaquopy_freetype-2.9.1-2-py3-none-android_21_arm64_v8a.whl':
+                '7a8262dc69d1bbf7209b3b7576744743670bd5a8cba48c7d8f08c151943ccbc7',
+        'chaquopy_libjpeg-1.5.3-1-py3-none-android_21_arm64_v8a.whl':
+                '5555be57a2633fb5a3c0c810e89c8b705c471e3dabd95aa596fc7fdd48322728',
+        'pillow-11.0.0-0-cp312-cp312-android_24_arm64_v8a.whl':
+                '5695b83b7e46b68b099c82368196a5a891655f6f56908ccc6c57fb6ea2520416'
+].collect { name, digest ->
+    def wheel = new File(rootProject.file(offlineDir), name)
     if (!wheel.isFile() || java.security.MessageDigest.getInstance('SHA-256')
-            .digest(wheel.bytes).encodeHex().toString() != '5695b83b7e46b68b099c82368196a5a891655f6f56908ccc6c57fb6ea2520416')
-        throw new GradleException('Missing or changed Chaquopy Pillow 11.0.0 ARM64 wheel')
+            .digest(wheel.bytes).encodeHex().toString() != digest)
+        throw new GradleException("Missing or changed Chaquopy wheel: $name")
+    wheel.absolutePath
 }
 chaquopy {
     defaultConfig {
         version = '3.12'
         pip {
-            if (offlinePillow != null) {
+            if (!wheels.isEmpty()) {
                 options '--no-index'
-                install wheel.absolutePath
+                wheels.each { path -> install path }
             } else {
                 install 'Pillow==11.0.0'
             }
