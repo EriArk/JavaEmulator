@@ -130,3 +130,14 @@ one imported game and no failures.
 
 The signed APK and signed revision 24 are staged for the existing
 private channel. Distribution and the on-device channel check are pending.
+
+## Development thread, 1 January at 21:26 UTC
+
+The [Discord report](https://discord.com/channels/1479953345388089457/1557414047144738926/1588669710747041921)
+links to the Public RC 15 and Tester RC 13 APKs. Before posting, both
+downloads returned an APK header on an HTTP range request. The Public
+feed offered RC 15 and the separate Tester feed still offered RC 13.
+We checked the posted message in the development thread, including
+the two download labels. The Bloodline 2 and frame rate observations
+describe diagnostics. The rendering optimizations and audio fixes
+were not in either download at the time.

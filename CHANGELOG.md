@@ -43,6 +43,8 @@ retains all 89 platforms. Update from public RC 13 or RC 14 through
 **Archive → App updates**. On Retroid Pocket Classic the live RC 13
 upgrade kept the library and resumed Infinity Blade 1.4.3 on the bridge.
 ARMv7 stays on RC 11. The separate 90-platform Tester is staged.
+The [Discord report](docs/checks/2027-01-01-rc15-candidates.md#development-thread-1-january-at-2126-utc)
+includes both downloads. Tester still served RC 13 at posting time.
 
 The [clean iPhone OS rebuild](docs/checks/2027-01-01-iphone-gles20.md#clean-android-arm64-rebuild)
 combines the ARMv7 guest changes with matching SDL and 16 KiB native

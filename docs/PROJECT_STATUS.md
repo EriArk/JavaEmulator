@@ -62,6 +62,8 @@ The [Retroid delivery check](checks/2027-01-01-rc15-candidates.md#public-deliver
 restored a game and its save in RC 13, installed RC 15 through the
 app and resumed at the bridge. The 90-platform Tester passed its
 direct installation check. Its Nextcloud update is pending.
+The [development report](checks/2027-01-01-rc15-candidates.md#development-thread-1-january-at-2126-utc)
+linked to Public RC 15 and Tester RC 13 as served at posting time.
 
 ## iPhone OS development (#67, 2027-01-01)
 
