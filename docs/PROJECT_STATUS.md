@@ -59,6 +59,14 @@ cache matched the published revision 22. **Local changes** route both
 manual and scheduled checks by edition and preserve explicit choices.
 Four routing tests passed. The new UI still needs an APK check.
 
+## ExEn folder titles (#196, 2027-01-01)
+
+[Signed RC 13 on Retroid](checks/2027-01-01-exen-folder-title.md#retroid-baseline)
+listed Crazy Cobra as `download1` before installation. The **local source**
+reads the game title from a validated EXN header for a file or one
+unambiguous ZIP member. Firmware requirements and ZIP review still apply.
+31 JVM tests passed.
+
 ## RC 13 ARM64 published (2026-12-31)
 
 [GitHub release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) · [Release notes](releases/v1.0.0-rc.13.md) · [Verified downloads](checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)

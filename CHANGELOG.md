@@ -51,6 +51,12 @@ and explains when a separate install is needed. Check now continues after
 the first tester address is entered. Changing the address clears its old
 check time. [Retroid reproduction and host checks](docs/checks/2027-01-01-update-channels.md).
 
+## 2027-01-01 — Show ExEn titles during folder indexing
+
+**Local source.** Supported ExEn V2 packages can show their internal name
+in the library and Review before installation. [Title checks](docs/checks/2027-01-01-exen-folder-title.md)
+cover existing labels, malformed input, ZIP limits and cancellation.
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)

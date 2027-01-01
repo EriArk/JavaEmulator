@@ -8,6 +8,7 @@ import org.apache.commons.compress.MemoryLimitException;
 import org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry;
 import org.apache.commons.compress.archivers.sevenz.SevenZFile;
 
+import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.File;
@@ -58,6 +59,10 @@ final class FolderPreviewReader {
 
         Uri detectionUri() { return file == null ? uri : Uri.fromFile(file); }
 
+        String exenTitle(String displayName) throws InterruptedIOException {
+            return failure == Reason.NONE ? FolderPreviewReader.exenTitle(file, displayName) : null;
+        }
+
         @Override public void close() {
             if (file != null) file.delete();
         }
@@ -87,8 +92,13 @@ final class FolderPreviewReader {
     }
 
     Source open(Uri uri, Kind kind) throws InterruptedIOException {
+        return open(uri, kind, "");
+    }
+
+    Source open(Uri uri, Kind kind, String displayName) throws InterruptedIOException {
         Source source = new Source(uri);
-        if (kind != Kind.JAR && kind != Kind.ZIP && kind != Kind.SEVEN_Z && kind != Kind.KJX) return source;
+        if (kind != Kind.JAR && kind != Kind.ZIP && kind != Kind.SEVEN_Z && kind != Kind.KJX
+                && !(kind == Kind.NATIVE && displayName.toLowerCase(Locale.ROOT).endsWith(".exn"))) return source;
         try (InputStream in = context.getContentResolver().openInputStream(uri)) {
             if (in == null) throw new IOException("Unavailable package");
             source.file = stage(in);
@@ -101,6 +111,59 @@ final class FolderPreviewReader {
             source.failure = Reason.UNREADABLE;
         }
         return source;
+    }
+
+    /** Only after native detection has selected ExEn. A title never authorizes installation. */
+    static String exenTitle(File staged, String displayName) throws InterruptedIOException {
+        GameFolderIndexer.checkCancelled();
+        if (staged == null) return null;
+        try {
+            String lower = displayName.toLowerCase(Locale.ROOT);
+            if (lower.endsWith(".exn")) return exenTitle(staged);
+            if (lower.endsWith(".zip") && staged.length() <= MAX_PACKAGE) return exenZipTitle(staged);
+            return null;
+        } catch (InterruptedIOException cancelled) {
+            throw cancelled;
+        } catch (IOException | RuntimeException invalid) {
+            return null;
+        }
+    }
+
+    private static String exenZipTitle(File file) throws IOException {
+        try (ZipFile archive = new ZipFile(file)) {
+            Listing listing = new Listing();
+            ZipEntry image = null;
+            for (Enumeration<? extends ZipEntry> entries = archive.entries(); entries.hasMoreElements();) {
+                ZipEntry entry = entries.nextElement();
+                listing.add(entry.getName(), entry.isDirectory(), entry.getSize());
+                if (entry.isDirectory() || !entry.getName().toLowerCase(Locale.ROOT).endsWith(".exn")) continue;
+                // CartridgeLibrary counts all matching names, even if one has a bad header.
+                if (image != null) return null;
+                image = entry;
+            }
+            if (listing.game != null || image == null || image.getSize() > ExenPackage.MAX_BYTES) return null;
+            try (CheckedInputStream in = new CheckedInputStream(archive.getInputStream(image), new CRC32())) {
+                File game = stage(in, file.getParentFile());
+                try {
+                    if (game.length() != image.getSize() || in.getChecksum().getValue() != image.getCrc()) return null;
+                    return exenTitle(game);
+                } finally {
+                    game.delete();
+                }
+            }
+        }
+    }
+
+    private static String exenTitle(File file) throws IOException {
+        try (InputStream in = new BufferedInputStream(new FileInputStream(file))) {
+            String name = ExenPackage.name(in, file.length());
+            if (name == null || name.trim().isEmpty()) return null;
+            for (int i = 0; i < name.length(); i++) {
+                if (Character.isISOControl(name.charAt(i))) return null;
+            }
+            // Match ExenLibrary.inspectImage without starting the native artwork provider.
+            return name.replaceAll("(?<=[a-z])(?=[A-Z])", " ");
+        }
     }
 
     Info inspect(Source source, Kind kind, FolderPreviewManifest jad) throws InterruptedIOException {
@@ -303,7 +366,11 @@ final class FolderPreviewReader {
 
     /** Temporary files permit central-directory reads without inflating unrelated entries. */
     private File stage(InputStream input) throws IOException {
-        File temp = File.createTempFile("folder-preview-", ".tmp", context.getCacheDir());
+        return stage(input, context.getCacheDir());
+    }
+
+    private static File stage(InputStream input, File cacheDir) throws IOException {
+        File temp = File.createTempFile("folder-preview-", ".tmp", cacheDir);
         try (OutputStream out = new FileOutputStream(temp)) {
             copy(input, out, MAX_PACKAGE);
             return temp;

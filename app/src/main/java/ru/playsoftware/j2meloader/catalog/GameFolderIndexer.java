@@ -204,7 +204,7 @@ public final class GameFolderIndexer {
 			Uri uri = entry.uri(tree);
 			String key = SourceIdentity.key(uri);
 			if (result.previews.containsKey(key)) continue;
-			try (FolderPreviewReader.Source source = reader.open(uri, kind)) {
+			try (FolderPreviewReader.Source source = reader.open(uri, kind, name)) {
 				checkCancelled();
 				index(entry, kind, pair, source, key);
 			}
@@ -264,6 +264,10 @@ public final class GameFolderIndexer {
 		if (reason == Reason.NONE) reason = info.reason;
 		String title = entry.stem().replace('_', ' ').trim();
 		String author = "", version = "";
+		if (kind == Kind.NATIVE && platform == 73) {
+			String exenTitle = source.exenTitle(name);
+			if (exenTitle != null) title = exenTitle;
+		}
 		if (info.metadata != null) {
 			if (!info.metadata.title.isEmpty()) title = info.metadata.title;
 			author = info.metadata.author;
