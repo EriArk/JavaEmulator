@@ -12,6 +12,9 @@ import androidx.core.content.FileProvider;
 import org.json.JSONObject;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Enumeration;
@@ -29,6 +32,31 @@ final class ArchiveUpdates {
 
     static boolean testerBuild(Context context) {
         return context.getPackageName().endsWith(".dingoocheck.debug");
+    }
+
+    static boolean validAddress(String address) {
+        try {
+            URI url = URI.create(address);
+            return "https".equals(url.getScheme()) && url.getHost() != null && url.getUserInfo() == null;
+        } catch (IllegalArgumentException invalid) {
+            return false;
+        }
+    }
+
+    // Delivered only in the separately packaged tester. Manual configuration
+    // remains available. Even an explicitly cleared address is a user choice.
+    static void configureTester(Context context, SharedPreferences prefs) {
+        if (!testerBuild(context) || prefs.contains("testerFeedUrl")) return;
+        try (InputStream in = context.getAssets().open("tester-feed.txt")) {
+            String address = new String(SignedCatalogue.read(in, 2048), StandardCharsets.UTF_8).trim();
+            applyDefaultAddress(prefs, address);
+        } catch (IOException absent) {
+            // Local test builds have no private asset and ask on first check.
+        }
+    }
+
+    static synchronized void applyDefaultAddress(SharedPreferences prefs, String address) {
+        if (!prefs.contains("testerFeedUrl") && validAddress(address)) saveTesterAddress(prefs, address);
     }
 
     // The Archive itself always refreshes the public catalogue. Only the App updates

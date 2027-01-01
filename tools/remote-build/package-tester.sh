@@ -26,7 +26,12 @@ verify_tester_runtimes() {
 "$bt/aapt" dump badging "$input" > "$ABYSSME_EVIDENCE/badging.txt"
 grep -Fq "package: name='io.github.eriark.abyssme.app.dingoocheck.debug' " "$ABYSSME_EVIDENCE/badging.txt"
 grep -Fxq "native-code: 'arm64-v8a'" "$ABYSSME_EVIDENCE/badging.txt"
-python3 -B "$(dirname "$0")/verify_tester.py" --for-signing "$input" > "$ABYSSME_EVIDENCE/tester-platforms.tsv"
+feed=()
+if [[ -n ${ABYSSME_TEST_FEED_FILE:-} ]]; then
+    [[ "$ABYSSME_TEST_FEED_FILE" = /* && -f "$ABYSSME_TEST_FEED_FILE" ]]
+    feed=(--feed-file "$ABYSSME_TEST_FEED_FILE")
+fi
+python3 -B "$(dirname "$0")/verify_tester.py" --for-signing "${feed[@]}" "$input" > "$ABYSSME_EVIDENCE/tester-platforms.tsv"
 verify_tester_runtimes "$input"
 "$bt/zipalign" -f -p 4 "$input" aligned.apk
 "$signer" "$PWD/aligned.apk" "$output"
@@ -35,6 +40,6 @@ grep -Fxq "Number of signers: 1" "$ABYSSME_EVIDENCE/certificate.txt"
 grep -Fxq "Signer #1 certificate SHA-256 digest: $expected" "$ABYSSME_EVIDENCE/certificate.txt"
 "$bt/zipalign" -c -p 4 "$output"
 "$bt/aapt" dump badging "$output" | cmp - "$ABYSSME_EVIDENCE/badging.txt"
-python3 -B "$(dirname "$0")/verify_tester.py" --for-signing "$output" | cmp - "$ABYSSME_EVIDENCE/tester-platforms.tsv"
+python3 -B "$(dirname "$0")/verify_tester.py" --for-signing "${feed[@]}" "$output" | cmp - "$ABYSSME_EVIDENCE/tester-platforms.tsv"
 verify_tester_runtimes "$output"
 (cd "$ABYSSME_ARTIFACTS" && sha256sum "$(basename "$output")") > "$ABYSSME_EVIDENCE/SHA256SUMS"

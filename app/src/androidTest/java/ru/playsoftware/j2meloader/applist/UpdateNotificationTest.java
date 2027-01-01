@@ -46,6 +46,50 @@ public class UpdateNotificationTest {
         } finally { prefs.edit().clear().apply(); }
     }
 
+    @Test public void bundledTesterAddressIsOnlyAnInitialDefault() {
+        SharedPreferences prefs = app.getSharedPreferences("tester-default-test", Context.MODE_PRIVATE);
+        String suggested = "https://example.org/testing";
+        prefs.edit().clear().putLong("lastCatalogueCheck", 123L).apply();
+        try {
+            for (String invalid : new String[]{"", "http://example.org", "https://", "https://a@b.test",
+                    "https://example.org/x\nhttps://example.org/y"}) {
+                ArchiveUpdates.applyDefaultAddress(prefs, invalid);
+                assertFalse(prefs.contains("testerFeedUrl"));
+            }
+            ArchiveUpdates.applyDefaultAddress(prefs, suggested);
+            assertEquals(suggested, prefs.getString("testerFeedUrl", ""));
+            assertFalse(prefs.contains("lastTesterCheck"));
+            assertFalse(prefs.contains("dailyCatalogue"));
+            assertTrue(ArchiveUpdates.recordTesterCheck(prefs, suggested));
+            ArchiveUpdates.applyDefaultAddress(prefs, "https://example.org/other");
+            assertEquals(suggested, prefs.getString("testerFeedUrl", ""));
+            assertTrue(prefs.contains("lastTesterCheck"));
+            assertTrue(ArchiveUpdates.saveTesterAddress(prefs, "https://example.org/custom"));
+            ArchiveUpdates.applyDefaultAddress(prefs, suggested);
+            assertEquals("https://example.org/custom", prefs.getString("testerFeedUrl", ""));
+            assertTrue(ArchiveUpdates.saveTesterAddress(prefs, ""));
+            ArchiveUpdates.applyDefaultAddress(prefs, suggested);
+            assertEquals("", prefs.getString("testerFeedUrl", null));
+            assertEquals(123L, prefs.getLong("lastCatalogueCheck", 0));
+        } finally { prefs.edit().clear().apply(); }
+    }
+
+    @Test public void onlyAnEquippedTesterCanConfigureTheDefault() throws Exception {
+        SharedPreferences prefs = app.getSharedPreferences("tester-asset-test", Context.MODE_PRIVATE);
+        boolean equipped = java.util.Arrays.asList(app.getAssets().list("")).contains("tester-feed.txt");
+        if (!ArchiveUpdates.testerBuild(app)) assertFalse(equipped);
+        prefs.edit().clear().apply();
+        try {
+            ArchiveUpdates.configureTester(app, prefs);
+            assertEquals(equipped, ArchiveUpdates.validAddress(prefs.getString("testerFeedUrl", "")));
+            assertFalse(prefs.contains("lastTesterCheck"));
+            assertFalse(prefs.contains("dailyCatalogue"));
+            prefs.edit().putString("testerFeedUrl", "").apply();
+            ArchiveUpdates.configureTester(app, prefs);
+            assertTrue(prefs.getString("testerFeedUrl", "missing").isEmpty());
+        } finally { prefs.edit().clear().apply(); }
+    }
+
     private JSONObject installedOffer() throws Exception {
         boolean tester = app.getPackageName().endsWith(".dingoocheck.debug");
         PackageInfo info = app.getPackageManager().getPackageInfo(app.getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);

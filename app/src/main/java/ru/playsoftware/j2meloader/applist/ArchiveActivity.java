@@ -220,7 +220,9 @@ public final class ArchiveActivity extends AppCompatActivity {
         super.onCreate(saved);
         if (ru.playsoftware.j2meloader.storage.StorageActivity.guard(this)) return;
         AppPalette.apply(this);
-        downloads = ArchiveDownloads.get(this, getPreferences(MODE_PRIVATE));
+        SharedPreferences preferences = getPreferences(MODE_PRIVATE);
+        ArchiveUpdates.configureTester(this, preferences);
+        downloads = ArchiveDownloads.get(this, preferences);
         if (saved == null) awaitingDownload = getIntent().getStringExtra("queuedInstall");
         featureSeed = saved == null ? new Random().nextLong() : saved.getLong("featureSeed");
         featuredTour = saved == null ? "" : saved.getString("featuredTour", "");
@@ -1388,14 +1390,10 @@ public final class ArchiveActivity extends AppCompatActivity {
         dialog.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String value = address.getText().toString().trim();
-            if (!value.isEmpty()) {
-                try {
-                    java.net.URI url = java.net.URI.create(value);
-                    if (!"https".equals(url.getScheme()) || url.getHost() == null || url.getUserInfo() != null)
-                        throw new IllegalArgumentException();
-                } catch (IllegalArgumentException invalid) { address.setError("https://…"); return; }
+            if ((checkAfterSave || !value.isEmpty()) && !ArchiveUpdates.validAddress(value)) {
+                address.setError("https://…");
+                return;
             }
-            if (checkAfterSave && value.isEmpty()) { address.setError("https://…"); return; }
             if (ArchiveUpdates.saveTesterAddress(prefs, value)) checkFailed = false;
             dialog.dismiss();
             if (checkAfterSave) refresh();

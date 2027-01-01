@@ -57,6 +57,7 @@ public final class ArchiveSyncJob extends JobService {
         running = params;
         task = worker.submit(() -> {
             boolean tester = ArchiveUpdates.testerBuild(this);
+            ArchiveUpdates.configureTester(this, prefs);
             String endpoint = prefs.getString("testerFeedUrl", "");
             ArchiveUpdates.Check route = ArchiveUpdates.checkFor(true, tester, prefs.getBoolean("testerUpdates", tester), endpoint);
             boolean publicCheck = prefs.getBoolean("dailyCatalogue", false) && route == ArchiveUpdates.Check.PUBLIC;

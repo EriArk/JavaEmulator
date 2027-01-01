@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
-from joint import catalogue, provider_classes
+from joint import catalogue, check_tester_feed, provider_classes
 import portable_dex
 
 
@@ -55,9 +55,11 @@ def verify(archive):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--for-signing', action='store_true')
+    parser.add_argument('--feed-file', type=Path, help='Require the reviewed private tester feed address file')
     parser.add_argument('apk', type=Path)
     args = parser.parse_args()
     with ZipFile(args.apk) as apk:
+        check_tester_feed(apk, 'tester', args.feed_file.read_bytes() if args.feed_file else None)
         if args.for_signing:
             verify_update_assets(apk)
         shelves, count = verify(apk)

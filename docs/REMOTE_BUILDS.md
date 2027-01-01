@@ -52,6 +52,21 @@ the package.
 bash tools/remote-build/package-tester.sh /path/to/prepared-tester.apk
 ```
 
+For a combined tester distribution, mount a private directory containing
+only `tester-feed.txt` read-only outside the checkout. It contains the
+reviewed HTTPS address of the signed **catalogue**, separate from the
+tester APK download. Use `-PtesterFeedAssets=/tester-feed` with
+`-PportableCandidate=tester` only. Keep the private job, its cache and
+output separate from the public checkout and source archives. Every tester
+recipient can read this address. Never include credentials or secrets.
+Local builds may omit the directory for manual setup.
+
+Set `ABYSSME_TEST_FEED_FILE` to the absolute local path of the reviewed
+address file when running the tester packager. It compares the exact
+asset before and after signing. The joint check rejects the asset in
+public and preview packages. Verify the resulting signed catalogue and
+the live offer independently as described in [RELEASING](RELEASING.md).
+
 For other build, download or repack recipes, pass the command and its arguments
 directly. Resolve input paths before invoking the launcher. For example, a
 server transfer can verify the expected digest before promoting the APK.

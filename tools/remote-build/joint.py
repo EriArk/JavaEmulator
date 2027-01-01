@@ -205,6 +205,22 @@ class Retained:
         return self.entries
 
 
+def check_tester_feed(package, candidate, expected=None):
+    """Do not echo a private address, even on an invalid package."""
+    path = 'assets/tester-feed.txt'
+    entries = [e for e in package.infolist() if e.filename == path]
+    if not entries and expected is None:
+        return
+    if candidate != 'tester' or len(entries) != 1 or not 1 <= entries[0].file_size <= 2048:
+        raise ValueError('Missing or unexpected private tester feed')
+    raw = package.read(entries[0])
+    if expected is not None and raw != expected:
+        raise ValueError('Private tester feed differs from the reviewed input')
+    # Match the single HTTPS share file used for tester distribution.
+    if not re.fullmatch(rb'https://cloud\.abysstail\.art/index\.php/s/[a-zA-Z0-9]+/download(?:\r?\n)?', raw):
+        raise ValueError('Invalid private tester feed address')
+
+
 def verify(inputs, inputs_pin, apk, config, symbian, readelf=None, strict_16k=False, components=(),
            candidate=None):
     enabled = configured_ids(config.read_text(encoding='utf-8'), candidate)
@@ -214,6 +230,7 @@ def verify(inputs, inputs_pin, apk, config, symbian, readelf=None, strict_16k=Fa
     kit.check_paths(apk, ('assets/', 'lib/'))
     kit.check_inputs(inputs)
     with ZipFile(inputs) as stage, ZipFile(apk) as package:
+        check_tester_feed(package, candidate)
         platform.check_inputs(stage)
         retained = Retained(stage)
         verify_platform.compare(retained, package, strict_16k)

@@ -91,6 +91,12 @@ A [private Retroid run](docs/checks/2027-01-01-gamepark-recovery.md#first-retroi
 confirmed the recovered value after reopening. The follow-up uses the
 same dialog for an unreadable journal and hides the waiting indicator.
 
+## 2027-01-01 — Supply the initial update address in the combined tester
+
+**Local source.** The [tester packaging option](docs/checks/2027-01-01-update-channels.md#initial-tester-address)
+lets a new Tester installation use the usual app updates screen without
+pasting a private address. Public updates and existing settings are unchanged.
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)

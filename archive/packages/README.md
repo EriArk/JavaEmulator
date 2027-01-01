@@ -83,6 +83,13 @@ The existing archive service serves GET /v1/packages/catalogue when ARCHIVE_SIGN
 
 ## Private updates and scheduled checks
 
+The [combined tester packager](../../docs/REMOTE_BUILDS.md#linux-workstation-test-apks)
+can supply the initial private catalogue address with the tester APK.
+Archive and the daily job use it only if this installation has never set
+an address. An edited or explicitly cleared address stays in effect.
+The asset does not enable scheduled checks or change the signing key.
+RC 13 and local builds without the asset need the address once.
+
 Use `tools/archive/sign-catalogue.py --tester` for the private feed. Omit
 `--tester` for the public catalogue. The signing tool checks the selected
 channel, package and APK certificate and compares the catalogue key with

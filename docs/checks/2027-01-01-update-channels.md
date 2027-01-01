@@ -85,3 +85,20 @@ permission was granted in the guest before this run.
 
 Local evidence is in the private 1 January guest run. No link or tester
 credential is part of this report. #183 remains open.
+
+## Initial tester address
+
+The distributed RC 13 tester has no initial address. A fresh installation
+cannot find its offer until a tester supplies it. The optional
+[tester-only input](../REMOTE_BUILDS.md#linux-workstation-test-apks) now
+provides that initial setting to the ordinary Archive screen and scheduled
+job. Both use the existing HTTPS download and signature checks. A manual
+address wins, including an explicit clear. Opt-in remains separate.
+
+The joint APK checker refuses the private asset on any other selection.
+The tester packager can require a byte match to the reviewed input before
+and after signing. Seven tester checks, eleven joint checks and four JVM
+route tests passed. AAPT2 compiled the eight Archive string sets. Both
+live RC 13 catalogue envelopes matched the retained signatures and
+revisions 28 (Public) and 22 (Tester). These local checks did not
+exercise the new asset on Android or publish a release.

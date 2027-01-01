@@ -40,6 +40,8 @@ captures/
 .externalNativeBuild
 .cxx
 keystore.properties
+# Supplied outside the checkout for the private combined tester only
+tester-feed.txt
 
 # Local Python tooling caches
 __pycache__/

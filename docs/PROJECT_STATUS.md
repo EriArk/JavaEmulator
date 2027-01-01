@@ -103,6 +103,13 @@ recovered committed data, protected a damaged image and exercised both
 empty-card choices. Original cards and QEMU checkpoints are retained.
 The revised dialog styling and actual user cards remain open.
 
+## Initial Tester setup (#183, 2027-01-01)
+
+**Local source.** The private tester can [start with its catalogue
+address](checks/2027-01-01-update-channels.md#initial-tester-address).
+Explicit choices and the opt-in daily schedule are preserved. The build
+check rejects the private asset in Public. Device and release checks follow.
+
 ## RC 13 ARM64 published (2026-12-31)
 
 [GitHub release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) · [Release notes](releases/v1.0.0-rc.13.md) · [Verified downloads](checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)

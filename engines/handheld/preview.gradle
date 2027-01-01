@@ -9,6 +9,19 @@ def tester = channel == 'tester'
 def variant = production ? 'release' : 'debug'
 def fields = android.buildTypes[variant]
 def sources = android.sourceSets[variant]
+// A private mount containing just the tester catalogue address. Never
+// include this directory in the public release, preview or source bundles.
+def feedAssets = providers.gradleProperty('testerFeedAssets').orNull
+if (feedAssets != null) {
+    if (!tester) throw new GradleException('A tester feed requires the combined tester selection')
+    File directory = new File(feedAssets)
+    File feed = new File(directory, 'tester-feed.txt')
+    if (!directory.isAbsolute() || directory.list()?.toList() != ['tester-feed.txt'] ||
+            !feed.isFile() || java.nio.file.Files.isSymbolicLink(feed.toPath()) ||
+            feed.length() < 1 || feed.length() > 2048)
+        throw new GradleException('Supply a private folder with only tester-feed.txt')
+    sources.assets.srcDir directory
+}
 if (!production) fields.applicationIdSuffix = tester ? '.app.dingoocheck.debug' : '.jointcheck.debug'
 if (production) fields.proguardFile file('proguard-portable.pro')
 gradle.ext.previewHosts.each { name, dir ->
