@@ -110,20 +110,31 @@ final class HandheldScreen extends View implements NativeFrame, ControllerZones.
         if (!move && !down && !up) return;
         Matrix inverse = new Matrix();
         if (!stageToView.invert(inverse)) return;
+        // Android batches the path into MOVE events. Keep fingers in time order
+        // and deliver the current sample last. Only direct guest input opts in.
+        if (move && host.useTouchHistory()) {
+            for (int sample = 0; sample < event.getHistorySize(); sample++)
+                routeSample(event, inverse, false, false, sample);
+        }
+        routeSample(event, inverse, down, up, -1);
+    }
+    private void routeSample(MotionEvent event, Matrix inverse, boolean down, boolean up, int sample) {
         for (int i=0; i<event.getPointerCount(); i++) {
-            if (!move && i != event.getActionIndex()) continue;
+            if ((down || up) && i != event.getActionIndex()) continue;
             int id = event.getPointerId(i);
-            float x = event.getX(i), y = event.getY(i);
-            if (down && touch.deck.containsKey(x,y)) continue;
             float[] point = fingers.get(id);
             if (point == null && !down) continue;
+            float x = sample < 0 ? event.getX(i) : event.getHistoricalX(i, sample);
+            float y = sample < 0 ? event.getY(i) : event.getHistoricalY(i, sample);
+            if (down && touch.deck.containsKey(x,y)) continue;
             if (point == null) point = new float[2];
             point[0] = x; point[1] = y; inverse.mapPoints(point);
             if (down && (point[0]<0 || point[1]<0 || point[0]>=W || point[1]>=H)) continue;
             point[0] = Math.max(0, Math.min(W-1, point[0]));
             point[1] = Math.max(0, Math.min(H-1, point[1]));
             host.guestTouch(id, down ? MotionEvent.ACTION_DOWN : up ? MotionEvent.ACTION_UP : MotionEvent.ACTION_MOVE, point[0],point[1]);
-            if (up) fingers.remove(id); else fingers.put(id,point);
+            if (up) fingers.remove(id);
+            else if (down) fingers.put(id,point);
         }
     }
     @Override protected void onSizeChanged(int w, int h, int oldW, int oldH) { touch.layout(w, h); }

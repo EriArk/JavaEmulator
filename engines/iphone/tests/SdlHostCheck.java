@@ -276,7 +276,7 @@ class SdlHostCheck {
         project(sdl.resolve("SDLSurface.java"), "<init>");
         project(Path.of("app/src/main/java/ru/playsoftware/j2meloader/handheld/HandheldActivity.java"),
                 lifecycle + " keys setSpeed pauseCore stopCore frame presentedFrames framebufferGeometry width height"
-                + " exited guestSurface directTouchFirst multiTouch guestTouch prepareSession sessionStarted fail");
+                + " exited guestSurface directTouchFirst multiTouch useTouchHistory guestTouch prepareSession sessionStarted fail");
         Path host = Path.of("engines/iphone/host/io/github/eriark/abyssme/iphone/IphoneActivity.java");
         sources.add(source("IphoneActivity.java", Files.readString(host)));
         sources.add(source("FrameCacheCheck.java", FRAME_CACHE_CHECK));

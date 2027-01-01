@@ -16,6 +16,16 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPhone OS gestures (2027-01-02)
+
+**Source after RC 16.** The [Retroid gesture check](checks/2027-01-02-iphone-gestures.md)
+now delivers all eight points of a quick return stroke. It also preserves
+the release point and distinguishes a swipe followed by a tap from a
+double tap. The other players keep their previous input policy. On a
+private build, Infinity Blade 1.4.3 accepted the healing gesture in
+combat and resumed the Feral Troll checkpoint after exit. Input came
+from ADB. This work is pending an APK release.
+
 ## RC 16 for Android ARM64 (2027-01-02)
 
 **Public release.** [GitHub](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.16) · [Release notes](releases/v1.0.0-rc.16.md) · [Checksums](releases/v1.0.0-rc.16/SHA256SUMS)

@@ -32,6 +32,7 @@ public final class IphoneActivity extends SDLActivity {
     private boolean legacyDisplay;
     private final Handler ui = new Handler(Looper.getMainLooper());
     private boolean ready, closing;
+    private int directFingers;
     private int width = 320, height = 480;
     private float x, y;
     private boolean left, right, up, down, pressed, cursor;
@@ -117,7 +118,21 @@ public final class IphoneActivity extends SDLActivity {
     @Override protected int height() { return height; }
     @Override protected boolean directTouchFirst() { return true; }
     @Override protected boolean multiTouch() { return true; }
+    @Override protected boolean useTouchHistory() { return true; }
     @Override protected void guestTouch(int id, int action, float px, float py) {
+        if (!ready || closing) return;
+        if (id >= 0 && id < 32) {
+            int bit = 1 << id;
+            if (action == MotionEvent.ACTION_DOWN) directFingers |= bit;
+            else if ((directFingers & bit) == 0) return;
+            if (action == MotionEvent.ACTION_UP) {
+                directFingers &= ~bit;
+                // SDL2 reports the last motion position on release. Supply the
+                // actual endpoint first. SDL drops unchanged moves, but would
+                // turn a move for an unknown finger into a new press.
+                touch(id, MotionEvent.ACTION_MOVE, px, py);
+            }
+        }
         cursor = false;
         touch(id,action,px,py);
     }

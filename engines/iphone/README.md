@@ -4,6 +4,13 @@ The ARM64 iPhone OS module imports an IPA into a managed library card. It runs i
 
 ## Frame-sampled input
 
+The Android host forwards historical coordinates in each
+[batched move](https://developer.android.com/reference/android/view/MotionEvent#batching).
+The iPhone window groups simultaneous fingers without merging two moves
+from the same finger. The final point goes to SDL2 before release, even
+if Android delivered it only with the lift. See the [gesture tests](../../docs/checks/2027-01-02-iphone-gestures.md)
+for a reproducible test of the path and tap count.
+
 UNO Free samples button state from its game loop and takes two updates to clear a release. Its bundled profile enables `--frame-sampled-touch`. It delivers the first press immediately, then gives the game an update with the finger down and two updates after release before the next press by that contact. Moves and independent contacts keep their input order. Overdue events drain without waiting for a frame when rendering stalls or input outpaces the game.
 
 For a comparison run, use `--no-frame-sampled-touch` on the game's line in its sandbox's `touchHLE_options.txt`. The optional `--trace-touch-frames` logs the presentation number and coordinates at dispatch. Other bundles use standard UIKit dispatch by default.

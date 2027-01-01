@@ -65,6 +65,7 @@ public abstract class HandheldActivity extends Activity {
     protected void refreshTouchControls() { screen.layoutControls(devices.connected()); }
     protected boolean directTouchFirst() { return false; }
     protected boolean multiTouch() { return false; }
+    protected boolean useTouchHistory() { return false; }
     protected void guestTouch(int id, int action, float x, float y) {}
     protected boolean usesStylus() { return false; }
     protected void stylus(float x, float y, boolean down) {}

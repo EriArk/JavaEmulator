@@ -193,10 +193,25 @@ index 175325f55f49c342288e57ae038237c0f682b508..32a78ae02ffa90f52b91c44155ad0ef6
          })
      }
 diff --git a/src/window.rs b/src/window.rs
-index de30d518360c6c33870d462e39410181b9af081a..0cb0fc2c83e8f09493b98685bd5c97a926677cb7 100644
+index de30d518360c6c33870d462e39410181b9af081a..9cc507420ce9269007b1a208f98dea5c21e0d3c6 100644
 --- a/src/window.rs
 +++ b/src/window.rs
-@@ -1318,6 +1318,8 @@ impl Window {
+@@ -811,7 +811,13 @@ impl Window {
+                                 x,
+                                 y,
+                                 ..
+-                            } if timestamp == curr_timestamp && next.is_same_kind_as(&event) => {
++                            } if timestamp == curr_timestamp
++                                && next.is_same_kind_as(&event)
++                                // Android can deliver a whole path in one millisecond.
++                                // Group distinct fingers, never replace a move by the same one.
++                                && (!matches!(next, E::FingerMotion { .. })
++                                    || !map.contains_key(&FingerId::Touch(finger_id))) =>
++                            {
+                                 let abs_coords = finger_absolute_coords(self, (x, y));
+                                 let coords = transform_input_coords(self, abs_coords, false);
+                                 map.insert(FingerId::Touch(finger_id), coords);
+@@ -1318,6 +1324,8 @@ impl Window {
          };
 
          self.window.gl_swap_window();
@@ -205,7 +220,7 @@ index de30d518360c6c33870d462e39410181b9af081a..0cb0fc2c83e8f09493b98685bd5c97a9
 
          // hold onto GL context so the image doesn't disappear, and hold
          // onto image so we can rotate later if necessary
-@@ -1328,6 +1330,8 @@ impl Window {
+@@ -1328,6 +1336,8 @@ impl Window {
      pub fn swap_window(&self) {
          self.window.gl_swap_window();
          #[cfg(target_os = "android")]

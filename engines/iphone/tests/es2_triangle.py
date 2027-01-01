@@ -8,8 +8,10 @@
     python3 es2_triangle.py --mode rgb565 ES2RGB565.ipa
     python3 es2_triangle.py --mode landscape-right GLRight.ipa
     python3 es2_triangle.py --mode landscape-left GLLeft.ipa
+    python3 es2_triangle.py --mode touch-path TouchPath.ipa
 
 Tap to switch between cyan and yellow. Check the guest log for PASS on each draw.
+Touch Path also reports UIKit phases, tap counts and all delivered view points.
 """
 
 import argparse
@@ -63,6 +65,7 @@ FIXTURES = {
     'rgb565': Fixture('ES2RGB565', 'ES2 RGB565', 'es2rgb565', 'RGB565'),
     'landscape-right': Fixture('GLRight', 'GL Landscape Right', 'glright', 'RIGHT'),
     'landscape-left': Fixture('GLLeft', 'GL Landscape Left', 'glleft', 'LEFT'),
+    'touch-path': Fixture('TouchPath', 'Touch Path', 'touchpath', 'PATH'),
 }
 
 # RGBA bytes as little-endian words in guest memory and NSLog.
@@ -259,7 +262,8 @@ def guest(mode='es2'):
     es1, msaa = mode == 'es1', mode in ('msaa', 'rgb565')
     rgb565 = mode == 'rgb565'
     # Controller-only launch, deliberately no orientation key in Info.plist.
-    orientation = {'landscape-right': 3, 'landscape-left': 4}.get(mode)
+    orientation = {'landscape-right': 3, 'landscape-left': 4, 'touch-path': 3}.get(mode)
+    trace = mode == 'touch-path'
     api = 1 if es1 else 2
     rb, fb = 0x8d41, 0x8d40
     render, frame, width, height, x, y = [slot() for _ in range(6)]
@@ -308,7 +312,19 @@ def guest(mode='es2'):
     load(0, host('CAEAGLLayer'))
     emit(0xe12fff1e)  # bx lr
 
+    if trace:
+        # Reuse the landscape conversion and check for all three callbacks.
+        phase, taps = slot(), slot()
+        for callback, value in (('move', 1), ('end', 2)):
+            begin(callback)
+            load(0, value)
+            store(phase)
+            branch('point')
     begin('tap')
+    if trace:
+        load(0, 0)
+        store(phase)
+        label('point')
     if orientation:
         touch = slot()
         wx, wy, vx, vy = [slot() for _ in range(4)]
@@ -325,7 +341,12 @@ def guest(mode='es2'):
         for component in (wx, wy, vx, vy):
             call('lroundf', component)
             store(component)
-        note('window=(%d,%d) view=(%d,%d)', wx, wy, vx, vy)
+        if trace:
+            msg(touch, 'tapCount')
+            store(taps)
+            note('phase=%u taps=%u view=(%d,%d)', phase, taps, vx, vy)
+        else:
+            note('window=(%d,%d) view=(%d,%d)', wx, wy, vx, vy)
         # One axis is unchanged, the other is reflected about the window center.
         if orientation == 3:
             check('view x', vx, wy)
@@ -337,6 +358,10 @@ def guest(mode='es2'):
             load(1, vx)
         emit(0xe0800001)  # add r0,r0,r1
         check('reflected axis', expected=height if orientation == 3 else width)
+        if trace:
+            load(0, phase)
+            emit(0xe3500000)  # cmp r0,#0
+            branch('done', 1)  # Only change color on touchesBegan.
         load(0, colors)
     load(1, cyan)
     emit(0xe1500001)
@@ -348,6 +373,9 @@ def guest(mode='es2'):
     branch('draw')
 
     methods = [('touchesBegan:withEvent:', 'v16@0:4@8@12', 'tap')]
+    if trace:
+        methods.extend([('touchesMoved:withEvent:', 'v16@0:4@8@12', 'move'),
+                        ('touchesEnded:withEvent:', 'v16@0:4@8@12', 'end')])
     if orientation:
         # Snapshot the geometry a guest would use to allocate during layout.
         receiver = slot()

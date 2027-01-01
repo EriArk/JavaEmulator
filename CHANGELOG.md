@@ -11,6 +11,15 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-02 — Keep turns and endpoints in iPhone OS swipes
+
+**Source after RC 16.** Quick strokes can return to their starting point
+without turning the next tap into a double tap. The iPhone player now
+keeps batched motion, repeated points in the same millisecond and a
+changed release position. [Retroid checks](docs/checks/2027-01-02-iphone-gestures.md)
+covered an original test app, the Infinity Blade inventory, healing and
+restoring a checkpoint.
+
 ## 2027-01-02 — AbyssME 1.0.0 RC 16 for ARM64
 
 **Released.** [Public RC 16](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.16)
