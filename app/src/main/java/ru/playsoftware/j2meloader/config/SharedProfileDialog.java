@@ -12,6 +12,7 @@ import java.io.File;
 import java.util.*;
 import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.input.GameMenuDialog;
+import ru.playsoftware.j2meloader.catalog.ProfileGameLabels;
 
 /** Shared profile management and per-game inheritance use the existing controls editor. */
 public final class SharedProfileDialog {
@@ -24,6 +25,7 @@ public final class SharedProfileDialog {
     private SharedProfiles.Catalog catalog;
     private final Set<String> pending = new HashSet<>();
     private List<File> prepared = new ArrayList<>();
+    private Map<File, String> gameLabels = Collections.emptyMap();
     private final Map<String,Integer> usages = new HashMap<>();
     private boolean busy;
     private int platformChoice;
@@ -359,7 +361,11 @@ public final class SharedProfileDialog {
             }
         }));
         if(game!=null)createFromGame(this::home);
-        action(context.getString(R.string.shared_profiles_assign),this::bulk);
+        action(context.getString(R.string.shared_profiles_assign), () ->
+                run(menu.text(R.string.shared_profiles_loading), () -> {
+                    File phones = io.github.eriark.abyssme.storage.StoragePaths.phones(context);
+                    gameLabels = ProfileGameLabels.load(root, phones, configs());
+                }, this::bulk));
         menu.message(context.getString(R.string.shared_profiles_help));
         menu.setBackAction(game==null?menu::dismiss:this::game);
     }
@@ -680,23 +686,17 @@ public final class SharedProfileDialog {
         int count = usages.getOrDefault(id,0);
         return id != null && id.equals(catalog.touchDefaultId) ? count + usages.getOrDefault(null,0) : count;
     }
-    private String gameLabel(File dir){
-        if("configs".equals(dir.getParentFile().getName()))return dir.getName();
-        File parent=dir.getParentFile();String id="profiles".equals(parent.getName())?parent.getParentFile().getName():parent.getName();
-        String title="App "+dir.getName(),phone=id.substring(0,Math.min(8,id.length()));
-        File system=new File(io.github.eriark.abyssme.storage.StoragePaths.phones(context),"symbian-systems/"+id);
-        try{
-            File metadata=new File(system,"set.json");
-            if(metadata.length()<65536){org.json.JSONObject json=new org.json.JSONObject(new String(java.nio.file.Files.readAllBytes(metadata.toPath()),java.nio.charset.StandardCharsets.UTF_8));phone=json.optString("model",phone);}
-            File names=new File(system,"library-titles.json");
-            if(names.length()<1024*1024){org.json.JSONObject json=new org.json.JSONObject(new String(java.nio.file.Files.readAllBytes(names.toPath()),java.nio.charset.StandardCharsets.UTF_8));org.json.JSONObject titles=json.optJSONObject("titles");if(titles!=null)title=titles.optString(dir.getName(),title);}
-        }catch(Exception ignored){/* Keep a distinct fallback for each virtual phone. */}
-        return title+" · "+phone+" ("+id.substring(0,Math.min(8,id.length()))+")";
-    }
     private void bulk(){
-        List<File> games=configs();menu.page(menu.text(R.string.shared_profiles_assign));
+        List<File> games = new ArrayList<>(configs());
+        games.sort(Comparator.comparing(gameLabels::get, String.CASE_INSENSITIVE_ORDER));
+        menu.page(menu.text(R.string.shared_profiles_assign));
         menu.message(menu.text(R.string.manage_bulk_help));
-        for(File dir:games)menu.toggle(gameLabel(dir),pending.contains(dir.getAbsolutePath()),yes->{if(yes)pending.add(dir.getAbsolutePath());else pending.remove(dir.getAbsolutePath());});
+        for (File dir : games) {
+            String path = dir.getAbsolutePath();
+            menu.toggle(gameLabels.get(dir), pending.contains(path), yes -> {
+                if (yes) pending.add(path); else pending.remove(path);
+            });
+        }
         action(menu.text(R.string.manage_choose),()->{
             menu.page(menu.text(R.string.manage_count, pending.size()));
             action(context.getString(R.string.shared_profiles_default),()->bulkConfirm(null));
