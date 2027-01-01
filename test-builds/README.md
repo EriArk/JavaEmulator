@@ -5,9 +5,9 @@ not one of the old experimental APKs in this directory.
 
 ## Current release candidate
 
-[AbyssME 1.0.0 RC 15](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.15) ships an ARM64 APK for Android 10 and newer (build 358, 89 platforms). On public RC 13 or RC 14 use **Archive → App updates**. On public RC 12 install the downloaded APK over your existing app. Keep RC 11 installed if migrating from the old signing identity. [Transfer your library](../docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12) before removing anything. For ARMv7, use [RC 11](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.11) for Java ME and Mophun.
+[AbyssME 1.0.0 RC 16](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.16) ships an ARM64 APK for Android 10 and newer (build 359, 89 platforms). On public RC 13, RC 14 or RC 15 use **Archive → App updates**. On public RC 12 install the downloaded APK over your existing app. Keep RC 11 installed if migrating from the old signing identity. [Transfer your library](../docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12) before removing anything. For ARMv7, use [RC 11](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.11) for Java ME and Mophun.
 
-[Release notes](../docs/releases/v1.0.0-rc.15.md) · [SHA-256 checksums](../docs/releases/v1.0.0-rc.15/SHA256SUMS)
+[Release notes](../docs/releases/v1.0.0-rc.16.md) · [SHA-256 checksums](../docs/releases/v1.0.0-rc.16/SHA256SUMS)
 
 ## Historical files
 

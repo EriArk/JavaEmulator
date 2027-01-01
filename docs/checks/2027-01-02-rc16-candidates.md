@@ -108,3 +108,43 @@ Local evidence includes `rc16-tt-before.sha`, `rc16-tt-after.sha`,
 `dev40-survival-armor`, `dev40-arena-second` and `dev40-arena-returned`.
 The tests do not cover the whole campaign, multiplayer, physical input,
 other handsets or every listed platform.
+
+## Public delivery
+
+GitHub published [the RC 16 prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.16)
+at 22:40:05 UTC on 1 January (2 January in Israel). We matched the tag
+to the Public build commit and checked all six filenames, sizes and
+SHA-256 digests in the draft and the published release. A complete
+independent download of the APK matched the tested file. At 22:40:40
+UTC, signed revision 31 replaced 30, preserving the 45 catalogue entries.
+The served envelope matched the signed bytes and passed verification
+against the bundled key. We checked the ARM64 and ARMv7 links in all
+ten website languages. They resolved to the RC 16 and RC 11 assets
+respectively. The site change replaced only the web container.
+
+For the separate delivery test we restored the test game's earlier
+library export including saves in Public RC 15 in the temporary user.
+
+1. We enabled daily notifications, granted notification permission and
+   asked Android to run the scheduled job. It produced one notification.
+   The old RC 15 page still required re-entry to show the new offer.
+   We selected the [RC 16 offer](../../screenshots/development/2027-01-02-rc16/public-offer.png)
+   in **Archive → App updates**. We did not check opening a notification
+   from the system shade.
+2. D-pad events selected [Download and verify](../../screenshots/development/2027-01-02-rc16/public-focus.png).
+   The A button started the download. After allowing the app as an
+   installation source in the test user, we confirmed **Update** in
+   Android's installer.
+3. The UID stayed the same and the installed APK matched the signed
+   Public digest. The game opened from **Continue playing** and returned
+   to the Horned Guardian on the bridge with 540/540 health. We exited
+   through the menu. [App updates](../../screenshots/development/2027-01-02-rc16/public-current.png)
+   recognized the installed version. The primary user's package list
+   remained unchanged.
+
+## Tester delivery
+
+The signed RC 16 Tester with revision 25 was staged separately.
+At 22:46 UTC on 1 January, the existing online Tester feed still
+served revision 22 for RC 13. The RC 16 Tester checks above were direct
+installations. The Public download never provides the Tester package.

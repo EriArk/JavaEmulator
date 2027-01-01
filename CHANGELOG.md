@@ -11,6 +11,16 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-02 — AbyssME 1.0.0 RC 16 for ARM64
+
+**Released.** [Public RC 16](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.16)
+reduces iPhone OS rendering work, pauses audio with the game menu and
+refreshes the open updates page after a scheduled check. On Retroid we
+[updated RC 15 through the app](docs/checks/2027-01-02-rc16-candidates.md#public-delivery)
+and reopened the existing Infinity Blade 1.4.3 checkpoint. All ten
+website languages link to the new ARM64 APK. ARMv7 remains on RC 11.
+The signed Tester candidate was still awaiting delivery at that time.
+
 ## 2027-01-02 — Verify both signed RC 16 candidates on Retroid
 
 **Local builds.** Public and Tester upgraded from RC 15 in place.

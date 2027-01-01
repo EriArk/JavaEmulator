@@ -16,6 +16,21 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## RC 16 for Android ARM64 (2027-01-02)
+
+**Public release.** [GitHub](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.16) · [Release notes](releases/v1.0.0-rc.16.md) · [Checksums](releases/v1.0.0-rc.16/SHA256SUMS)
+
+Public revision 31 offers build 359 through **Archive → App updates**.
+All 89 Public platforms and 45 catalogue games remain. The [Retroid
+update from RC 15](checks/2027-01-02-rc16-candidates.md#public-delivery)
+kept the library and reopened the Infinity Blade bridge save. The
+previously reported iPhone graphics, playback and update page changes
+now ship in Public. The [website](https://abysstail.art/en/projects/abyssme)
+links to RC 16 for ARM64 and RC 11 for ARMv7.
+
+**Tester.** The 90-platform RC 16 APK passed a direct signed upgrade.
+[Distribution](checks/2027-01-02-rc16-candidates.md#tester-delivery) was pending at the Public launch.
+
 ## RC 16 ARM64 candidates (2027-01-02)
 
 **Signed candidates.** [Package and device checks](checks/2027-01-02-rc16-candidates.md)
