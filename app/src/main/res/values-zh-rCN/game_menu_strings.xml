@@ -230,4 +230,8 @@
         <item>清晰像素</item>
         <item>平滑</item>
     </string-array>
+    <string name="gamepark_empty_title">未找到游戏内存档</string>
+    <string name="gamepark_empty_detail">原虚拟 SD 卡将保持不变。要从 QEMU 快照继续游戏，请使用之前的应用。要在这里开始新游戏吗？</string>
+    <string name="gamepark_start_new">开始新游戏</string>
+    <string name="gamepark_journal_failed">无法安全读取存档。虚拟 SD 卡未被更改。请保留原卡，并尝试在之前的应用中使用游戏内的存档功能。</string>
 </resources>

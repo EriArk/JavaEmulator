@@ -93,6 +93,14 @@ is checked against its Cargo lock digest when present in the combined source
 bundle. Eleven tests and a small export and verification passed. The current
 archive pins and the shipped SDL2 library are unchanged.
 
+## Caanoo virtual SD recovery (#88, 2027-01-01)
+
+**Local source.** Reproduced the offline journal error on Retroid with a
+generated card. GP2X, Wiz and Caanoo now [recover supported journals in
+memory](checks/2027-01-01-gamepark-recovery.md). All 28 Linux JNI cases
+matched expectations. Original cards and QEMU checkpoints are retained.
+Android verification of the fix and actual user cards remain open.
+
 ## RC 13 ARM64 published (2026-12-31)
 
 [GitHub release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) · [Release notes](releases/v1.0.0-rc.13.md) · [Verified downloads](checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)

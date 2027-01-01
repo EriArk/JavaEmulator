@@ -81,6 +81,13 @@ one decision per platform in each edition. [Results and limitations](docs/checks
 now recognizes the exact WASI archive name required by the planned iPhone
 runtime rebuild. A full new source bundle and 16 KiB support remain pending.
 
+## 2027-01-01 — Recover GamePark saves when opening a game
+
+**Local source.** Caanoo, GP2X and Wiz can [read supported pending
+saves](docs/checks/2027-01-01-gamepark-recovery.md) without changing the
+virtual card. If there are no in-game saves, choose whether to go back or
+start a new game. Only the previous engine can resume a QEMU checkpoint.
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)

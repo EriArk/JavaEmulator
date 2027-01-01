@@ -231,4 +231,8 @@
         <item>Сглаживание</item>
     </string-array>
     <string name="game_source_fps">FPS до интерполяции</string>
+    <string name="gamepark_empty_title">Сохранений в игре нет</string>
+    <string name="gamepark_empty_detail">Исходная виртуальная SD-карта останется без изменений. Чтобы загрузить снимок QEMU, открой прежнюю версию приложения. Начать игру заново здесь?</string>
+    <string name="gamepark_start_new">Начать новую игру</string>
+    <string name="gamepark_journal_failed">Не удалось безопасно прочитать сохранения. Виртуальная SD-карта не изменена. Сохрани исходную карту и попробуй сохраниться в самой игре через прежнюю версию приложения.</string>
 </resources>

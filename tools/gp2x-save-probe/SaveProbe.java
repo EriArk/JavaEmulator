@@ -76,7 +76,7 @@ final class SaveProbe {
     private void check(Path saves, String marker) throws IOException {
         File image = Gp2xProgram.create(source, meta, work.toFile());
         byte[] pack = Files.readAllBytes(image.toPath());
-        expect(Gp2xLegacySaves.prepare(saves, source, meta, image, null), "Ignored the card");
+        expect(Gp2xLegacySaves.prepare(saves, source, meta, image), "Ignored the card");
         byte[] data = Files.readAllBytes(saves.resolve("gph.files"));
         ByteBuffer b = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN);
         expect(b.getInt() == 0x31465347 && b.getInt() == pack[4] &&
@@ -147,10 +147,60 @@ final class SaveProbe {
         for (String name : new String[]{"link", "hardlink", "outside", "unsafe", "opaque", "whiteout"})
             reject(copy(name), "overlay");
         for (String name : new String[]{"too-large", "too-many"}) reject(copy(name), "limits");
-        reject(copy("dirty"), "journal recovery");
         reject(copy("program"), "conflicts");
         reject(copy("empty"), "QEMU checkpoint");
-        System.out.println("Malformed images, unsupported files, overlay, journal, limits and checkpoint-only cases passed");
+        System.out.println("Malformed images, unsupported files, overlay, limits and checkpoint-only cases passed");
+    }
+
+    private void journal() throws Exception {
+        for (String machine : new String[]{"gp2x", "wiz", "caanoo"}) {
+            game(machine);
+            Path saves = copy("dirty");
+            check(saves, "new!");
+            Map<String, byte[]> before = contents(saves);
+            byte[] original = Files.readAllBytes(root.resolve("dirty/sd.qcow2"));
+            expect(Arrays.equals(original, before.get("sd.qcow2")), "Changed legacy card");
+            expect(Arrays.equals(MessageDigest.getInstance("SHA-256").digest(original),
+                    before.get("gph.legacy")), "Receipt does not match the unmodified original");
+            check(saves, "new!");
+            unchanged(saves, before);
+        }
+        System.out.println("Three GamePark players recovered committed data with the original card intact");
+    }
+
+    private void empty() throws Exception {
+        game("caanoo");
+        Path saves = copy("empty");
+        File image = Gp2xProgram.create(source, meta, work.toFile());
+        Map<String, byte[]> before = contents(saves);
+        byte[] digest;
+        try {
+            Gp2xLegacySaves.prepare(saves, source, meta, image);
+            throw new AssertionError("Started without asking");
+        } catch (Gp2xLegacySaves.EmptyCard e) {
+            digest = e.digest;
+        }
+        unchanged(saves, before);
+        byte[] stale = digest.clone();
+        stale[0] ^= 1;
+        try {
+            Gp2xLegacySaves.prepareGame(saves, source, meta, image, stale);
+            throw new AssertionError("Accepted stale confirmation");
+        } catch (IOException e) {
+            expect(e.getMessage().contains("changed"), e.getMessage());
+        }
+        unchanged(saves, before);
+        expect(Gp2xLegacySaves.prepareGame(saves, source, meta, image, digest), "Could not start fresh");
+        Map<String, byte[]> after = contents(saves);
+        expect(Arrays.equals(before.get("sd.qcow2"), after.get("sd.qcow2")), "Changed the checkpoint");
+        expect(Arrays.equals(after.get("gph.legacy"), digest), "Wrong empty-card receipt");
+        byte[] data = after.get("gph.files");
+        ByteBuffer b = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN);
+        expect(data.length == 20 && b.getInt(0) == 0x31465347 && b.getInt(12) == 0 &&
+                b.getInt(16) == crc(data, 16), "Wrong empty GSF1");
+        expect(Gp2xLegacySaves.prepare(saves, source, meta, image), "Asked again on restart");
+        unchanged(saves, after);
+        System.out.println("Empty card cancellation, stale confirmation, start and reopen passed");
     }
 
     private void conflicts() throws Exception {
@@ -240,6 +290,8 @@ final class SaveProbe {
         SaveProbe test = new SaveProbe(Paths.get(args[0]));
         switch (args[1]) {
             case "valid": test.valid(); break;
+            case "journal": test.journal(); break;
+            case "empty": test.empty(); break;
             case "invalid": test.invalid(); break;
             case "conflicts": test.conflicts(); break;
             case "recovered":

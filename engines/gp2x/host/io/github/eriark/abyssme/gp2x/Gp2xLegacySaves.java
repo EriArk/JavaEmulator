@@ -82,15 +82,39 @@ final class Gp2xLegacySaves {
             throw new IOException("This game package does not match the virtual SD save directory.");
     }
 
-    // The app never replays a journal. The explicit offline tool can recover a private copy.
+    // Recovery receives the decoded in-memory disk, never a writable handle to the card.
     interface Recovery { void recover(byte[] disk) throws IOException; }
 
-    static synchronized boolean prepare(Path saves, File source, Properties meta, File image,
-                                        Recovery recovery) throws IOException {
+    static final class EmptyCard extends IOException {
+        private static final long serialVersionUID = 1L;
+        final byte[] digest;
+        EmptyCard(byte[] hash) {
+            super("No in-game saves were found on the virtual SD. Only the original build can load a QEMU checkpoint.");
+            digest = hash.clone();
+        }
+    }
+
+    static boolean prepare(Path saves, File source, Properties meta, File image) throws IOException {
+        return prepareGame(saves, source, meta, image, null);
+    }
+
+    static boolean prepareGame(Path saves, File source, Properties meta, File image, byte[] confirmedEmpty)
+            throws IOException {
+        return prepare(saves, source, meta, image, Gp2xLegacyJournal::recover, confirmedEmpty);
+    }
+
+    static boolean prepare(Path saves, File source, Properties meta, File image, Recovery recovery)
+            throws IOException {
+        return prepare(saves, source, meta, image, recovery, null);
+    }
+
+    private static synchronized boolean prepare(Path saves, File source, Properties meta, File image,
+                                                Recovery recovery, byte[] confirmedEmpty) throws IOException {
         Path sd = saves.resolve("sd.qcow2"), record = saves.resolve("gph.legacy");
         Path target = saves.resolve("gph.files"), slot = saves.resolve("slot.gphstate");
         if (Files.isSymbolicLink(saves) || present(saves.resolve("sd.new"))) throw new IOException(INCOMPLETE);
         boolean imported = present(record);
+        if (confirmedEmpty != null && (imported || !present(sd))) throw new IOException(CHANGED);
         if (!present(sd)) {
             if (imported) throw new IOException(INCOMPLETE);
             return false;
@@ -104,6 +128,7 @@ final class Gp2xLegacySaves {
         try (FileChannel card = open(sd); FileLock lock = card.tryLock(0, Long.MAX_VALUE, true)) {
             if (lock == null) throw new IOException("The virtual SD is busy. Close the original GamePark player.");
             byte[] hash = digest(card);
+            if (confirmedEmpty != null && !Arrays.equals(confirmedEmpty, hash)) throw new IOException(CHANGED);
             if (imported) {
                 try (FileChannel receipt = open(record)) {
                     ByteBuffer buffer = ByteBuffer.allocate(hash.length);
@@ -125,7 +150,8 @@ final class Gp2xLegacySaves {
                 volume = new Gp2xLegacyExt4(disk);
             }
             String entry = meta.getProperty("entry");
-            Map<String, byte[]> files = volume.saves(entry);
+            Map<String, byte[]> files = volume.gameFiles(entry);
+            if (files.isEmpty() && confirmedEmpty == null) throw new EmptyCard(hash);
             long identity = identify(image, entry.substring(entry.lastIndexOf('/') + 1), files);
             try (FileChannel current = open(sd)) {
                 if (!Arrays.equals(hash, digest(current))) throw new IOException(CHANGED);

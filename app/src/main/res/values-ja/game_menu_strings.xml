@@ -130,4 +130,8 @@
     <string-array name="game_display_native_presets"><item>元の映像</item><item>LCD ソフト</item><item>LCD クラシック</item></string-array>
     <string-array name="game_display_gpu_presets"><item>元の映像</item><item>くっきりピクセル</item><item>なめらか</item><item>FSR</item><item>xBRZ</item><item>CRT</item></string-array>
     <string-array name="game_display_software_presets"><item>元の映像</item><item>くっきりピクセル</item><item>なめらか</item></string-array>
+    <string name="gamepark_empty_title">ゲーム内セーブがありません</string>
+    <string name="gamepark_empty_detail">元の仮想 SD カードは変更されません。QEMU の中断状態から再開するには以前のアプリを使ってください。ここで新しくゲームを始めますか？</string>
+    <string name="gamepark_start_new">新しくゲームを始める</string>
+    <string name="gamepark_journal_failed">セーブデータを安全に読み取れませんでした。仮想 SD カードは変更されていません。元のカードは保管し、以前のアプリでゲーム内のセーブを試してください。</string>
 </resources>

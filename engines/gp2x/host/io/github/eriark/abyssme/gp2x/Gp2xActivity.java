@@ -2,6 +2,7 @@
 package io.github.eriark.abyssme.gp2x;
 
 import ru.playsoftware.j2meloader.BuildConfig;
+import ru.playsoftware.j2meloader.R;
 
 import android.os.Bundle;
 import android.view.MotionEvent;
@@ -25,6 +26,7 @@ import java.util.Properties;
 
 public final class Gp2xActivity extends HandheldActivity {
     private Gp2xPlayer session;
+    private GameMenuDialog emptyCard;
     private int mask;
     private boolean caanoo, touchscreen, phone, terminal;
     private boolean pdk, ezx, magx;
@@ -79,30 +81,73 @@ public final class Gp2xActivity extends HandheldActivity {
                 try (InputStream in = directionSetting.openRead()) { alternateDirections = in.read() == 1; }
                 catch (FileNotFoundException ignored) {}
             }
-            new Thread(()->{
-                try {
-                    File card=new File(dir,(ezx || magx) ? "payload.zip" : pdk ? "game.ipk" : "card.pkg");
-                    Gp2xPlayer started;
-                    if (!portable) started = new Gp2xSession(this,card,meta,saves);
-                    else if (phone) started = Gp2xPhones.open(getCacheDir(),card,meta,saves);
-                    else started = new Gp2xPortable(getCacheDir(),card,meta,saves);
-                    runOnUiThread(()->{
-                        if (isDestroyed() || isFinishing()) { started.close(); return; }
-                        session=started;
-                        sessionStarted(meta.getProperty("title"));
-                        if (phone) {
-                            bootProgress = new ProgressBar(this);
-                            bootProgress.setContentDescription("Starting " + machineName);
-                            FrameLayout content = findViewById(android.R.id.content);
-                            content.addView(bootProgress,new FrameLayout.LayoutParams(-2,-2,Gravity.CENTER));
-                        }
-                    });
-                    // The guest receives a parent-death signal when its launching thread exits.
-                    started.awaitExit();
-                } catch (IOException e) { runOnUiThread(()->{ if (!isDestroyed() && !isFinishing()) fail(e.getMessage()); }); }
-            },"Starting GP2X").start();
+            startPlayer(dir, meta, saves, null);
         } catch (IOException e) { fail(e.getMessage()); }
     }
+
+    private void startPlayer(File dir, Properties meta, File saves, byte[] confirmedEmpty) {
+        new Thread(()->{
+            try {
+                File card=new File(dir,(ezx || magx) ? "payload.zip" : pdk ? "game.ipk" : "card.pkg");
+                Gp2xPlayer started;
+                if (!BuildConfig.GP2X_PORTABLE) started = new Gp2xSession(this,card,meta,saves);
+                else if (phone) started = Gp2xPhones.open(getCacheDir(),card,meta,saves);
+                else started = new Gp2xPortable(getCacheDir(),card,meta,saves,confirmedEmpty);
+                runOnUiThread(()->{
+                    if (isDestroyed() || isFinishing()) { started.close(); return; }
+                    session=started;
+                    sessionStarted(meta.getProperty("title"));
+                    if (phone) {
+                        bootProgress = new ProgressBar(this);
+                        bootProgress.setContentDescription("Starting " + machineName);
+                        FrameLayout content = findViewById(android.R.id.content);
+                        content.addView(bootProgress,new FrameLayout.LayoutParams(-2,-2,Gravity.CENTER));
+                    }
+                });
+                // The guest receives a parent-death signal when its launching thread exits.
+                started.awaitExit();
+            } catch (IOException e) {
+                runOnUiThread(() -> {
+                    if (isDestroyed() || isFinishing()) return;
+                    if (!phone && confirmedEmpty == null && e instanceof Gp2xLegacySaves.EmptyCard) {
+                        askToStart(dir, meta, saves, ((Gp2xLegacySaves.EmptyCard)e).digest);
+                    } else if (e instanceof Gp2xLegacyJournal.Unverified) {
+                        fail(getString(R.string.gamepark_journal_failed));
+                    } else fail(e.getMessage());
+                });
+            }
+        }, "Starting GP2X").start();
+    }
+
+    private void askToStart(File dir, Properties meta, File saves, byte[] digest) {
+        GameMenuDialog dialog = new GameMenuDialog(this, machineName);
+        emptyCard = dialog;
+        dialog.setOnDismissListener(ignored -> {
+            if (emptyCard != dialog) return;
+            emptyCard = null;
+            if (!isDestroyed() && !isFinishing()) finish();
+        });
+        dialog.show();
+        dialog.page(getString(R.string.gamepark_empty_title));
+        dialog.message(getString(R.string.gamepark_empty_detail));
+        dialog.action(getString(R.string.system_back_library), android.R.drawable.ic_menu_revert, dialog::dismiss);
+        dialog.action(getString(R.string.gamepark_start_new), android.R.drawable.ic_media_play, () -> {
+            if (emptyCard != dialog || !dialog.isShowing() || isDestroyed() || isFinishing()) return;
+            emptyCard = null;
+            dialog.dismiss();
+            startPlayer(dir, meta, saves, digest);
+        });
+    }
+
+    @Override public void onDestroy() {
+        if (emptyCard != null) {
+            emptyCard.setOnDismissListener(null);
+            emptyCard.dismiss();
+            emptyCard = null;
+        }
+        super.onDestroy();
+    }
+
     @Override protected boolean usesStylus() { return touchscreen && !terminal && !magx; }
     @Override protected void stylus(float x, float y, boolean down) {
         if (session != null && touchscreen) session.touch((int)x, (int)y, down);

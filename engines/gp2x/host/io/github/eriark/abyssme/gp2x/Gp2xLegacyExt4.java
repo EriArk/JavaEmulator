@@ -19,6 +19,7 @@ final class Gp2xLegacyExt4 {
     private static final String LIMIT = "The virtual SD files exceed standalone save limits.";
     private final ByteBuffer data;
     private final int block, first, blocks, perGroup, inodesPerGroup, seed;
+    private final int[] journalBlocks;
     private final BitSet used = new BitSet();
     private final Set<Integer> visited = new HashSet<>();
     private final Map<String, byte[]> files = new LinkedHashMap<>();
@@ -45,7 +46,11 @@ final class Gp2xLegacyExt4 {
     }
 
     private int crc(int initial, int p, int size) {
-        while (size-- > 0) initial = update(initial, u8(p++));
+        return checksum(initial, data.array(), p, size);
+    }
+
+    static int checksum(int initial, byte[] bytes, int p, int size) {
+        while (size-- > 0) initial = update(initial, bytes[p++]);
         return initial;
     }
 
@@ -59,6 +64,16 @@ final class Gp2xLegacyExt4 {
     }
 
     Gp2xLegacyExt4(byte[] disk) throws IOException {
+        this(disk, false);
+    }
+
+    // Locate a pending journal through the same bounded inode and allocation checks.
+    // Never hand an unrecovered filesystem to either of the file readers.
+    static int[] pendingJournal(byte[] disk) throws IOException {
+        return new Gp2xLegacyExt4(disk, true).journalBlocks;
+    }
+
+    private Gp2xLegacyExt4(byte[] disk, boolean pending) throws IOException {
         check(disk.length == Gp2xLegacyCard.DISK);
         data = ByteBuffer.wrap(disk).order(ByteOrder.LITTLE_ENDIAN);
         int s = SUPER;
@@ -80,18 +95,23 @@ final class Gp2xLegacyExt4 {
                 word(s + 84) == 11 && u16(s + 88) == INODE && u16(s + 254) == 64 &&
                 word(s + 92) == 0x3c && (word(s + 96) & ~4) == 0x2c2 && word(s + 100) == 0x46b &&
                 data.getLong(s + 208) == 0 && data.getLong(s + 216) == 0 &&
-                word(s + 224) == 8 && word(s + 228) == 0 && word(s + 232) == 0);
-        if ((word(s + 96) & 4) != 0) throw new NeedsRecovery();
+                word(s + 224) == 8 && word(s + 228) == 0);
+        if (pending) check((word(s + 96) & 4) != 0);
+        else if ((word(s + 96) & 4) != 0) throw new NeedsRecovery();
+        // A committed transaction may finish removing the last orphan. We
+        // do not implement orphan cleanup and require a clean list on reopen.
+        if (!pending) check(word(s + 232) == 0);
         seed = crc(-1, s + 104, 16);
-        for (int g = 0; g < groups; g++) group(g);
+        for (int g = 0; g < groups; g++) group(g, pending);
         int journal = inode(8, false);
         check(word(journal + 4) == (4 << 20));
-        int start = extents(journal, 4 << 20)[0];
+        journalBlocks = extents(journal, 4 << 20);
+        int start = journalBlocks[0];
         // JBD2 is big-endian even on the little-endian ARM guest.
         ByteBuffer log = data.duplicate().order(ByteOrder.BIG_ENDIAN);
         check(log.getInt(start) == 0xc03b3998 && log.getInt(start + 4) == 4 &&
                 log.getInt(start + 12) == block && log.getInt(start + 16) == (4 << 20) / block &&
-                word(start + 28) == 0 && word(start + 32) == 0 &&
+                (pending || word(start + 28) == 0) && word(start + 32) == 0 &&
                 data.getLong(start + 48) == data.getLong(s + 104) &&
                 data.getLong(start + 56) == data.getLong(s + 112));
         if ((log.getInt(start + 40) & 0x18) != 0) {
@@ -109,7 +129,7 @@ final class Gp2xLegacyExt4 {
         used.set(start, start + n);
     }
 
-    private void group(int g) throws IOException {
+    private void group(int g, boolean pending) throws IOException {
         int d = descriptor(g);
         int sum = crc(number(seed, g), d, 30);
         check((crc(zeroShort(sum), d + 32, 32) & 65535) == u16(d + 30));
@@ -119,6 +139,10 @@ final class Gp2xLegacyExt4 {
         reserve(word(d), 1);
         reserve(word(d + 4), 1);
         reserve(word(d + 8), inodesPerGroup * INODE / block);
+        // Descriptors and bitmaps can reach the card at different times.
+        // Still verify the journal inode, allocations and ranges now. Check
+        // every bitmap CRC before reading any files from the replayed copy.
+        if (pending) return;
         if ((u16(d + 18) & 2) == 0)
             check(crc(seed, word(d) * block, block) == (u16(d + 24) | u16(d + 56) << 16));
         if ((u16(d + 18) & 1) == 0)
@@ -196,10 +220,15 @@ final class Gp2xLegacyExt4 {
     }
 
     Map<String, byte[]> saves(String entry) throws IOException {
+        Map<String, byte[]> result = gameFiles(entry);
+        if (result.isEmpty())
+            throw new IOException("No in-game saves were found on the virtual SD. Only the original build can load a QEMU checkpoint.");
+        return result;
+    }
+
+    Map<String, byte[]> gameFiles(String entry) throws IOException {
         String base = "upper/" + entry.substring(0, entry.lastIndexOf('/') + 1);
         directory(2, 2, "", base, 0);
-        if (files.isEmpty())
-            throw new IOException("No in-game saves were found on the virtual SD. Only the original build can load a QEMU checkpoint.");
         return files;
     }
 

@@ -25,10 +25,15 @@ The portable player stores files in `gph.files` and a manual checkpoint in
 `slot.gphstate`. A supported `sd.qcow2` can supply in-game files once.
 The player keeps the original card intact and records its digest in
 `gph.legacy`. Keep those files together when backing up. Later card
-changes or conflicting saves stop the launch. A QEMU checkpoint still
-requires the original engine. See the [transfer limits and recovery
-procedure](../../docs/checks/2026-12-30-gamepark-saves.md) for unsupported
-cards and journal recovery on a separate copy.
+changes or conflicting saves stop the launch.
+
+On first open the standalone GamePark player can [recover a supported
+ext4 journal](../../docs/checks/2027-01-01-gamepark-recovery.md) on a
+private copy in memory. If no in-game files are present, **Back to library**
+leaves the save set alone. **Start a new game** starts a separate portable
+save after checking the original again. Only the original engine can
+resume a QEMU checkpoint. The [transfer limits and offline procedure](../../docs/checks/2026-12-30-gamepark-saves.md)
+still apply to unsupported cards. Never attempt a repair on the original.
 
 For **Xump v1.00 on Wiz**, confirm **EXIT** in the game's own menu after
 entering a high score or changing options. The game writes its files at

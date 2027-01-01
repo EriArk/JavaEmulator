@@ -137,4 +137,8 @@
     <string-array name="game_display_gpu_presets"><item>Original</item><item>Pixel sharp</item><item>Smooth</item><item>FSR</item><item>xBRZ</item><item>CRT</item></string-array>
     <string-array name="game_display_software_presets"><item>Original</item><item>Pixel sharp</item><item>Smooth</item></string-array>
     <string name="game_source_fps">source FPS</string>
+    <string name="gamepark_empty_title">No in-game saves found</string>
+    <string name="gamepark_empty_detail">The original virtual SD will stay intact. To resume a QEMU checkpoint, use the previous app. Start a new game here?</string>
+    <string name="gamepark_start_new">Start a new game</string>
+    <string name="gamepark_journal_failed">AbyssME could not safely read the saves. The virtual SD is unchanged. Keep the original card and try saving in the game using the previous app.</string>
 </resources>

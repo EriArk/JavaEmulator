@@ -13,10 +13,13 @@ final class Gp2xPortable extends Gp2xPlayer {
     private int previous;
 
     Gp2xPortable(File cache, File card, Properties meta, File saves) throws IOException {
+        this(cache, card, meta, saves, null);
+    }
+    Gp2xPortable(File cache, File card, Properties meta, File saves, byte[] confirmedEmpty) throws IOException {
         Files.createDirectories(saves.toPath());
         File image=Gp2xProgram.create(card,meta,cache);
         try {
-            imported=Gp2xLegacySaves.prepare(saves.toPath(),card,meta,image,null);
+            imported=Gp2xLegacySaves.prepareGame(saves.toPath(),card,meta,image,confirmedEmpty);
             if (!Gp2xCore.start(image.getPath(),saves.getPath())) {
                 String error=Gp2xCore.error();
                 throw new IOException(error!=null ? error : "Could not open the GamePark program");

@@ -174,7 +174,7 @@ for name in ["Gp2xProgram", "MotoProgram"]:
         return File.createTempFile("probe-", ".tmp", cache);
     }
 """)
-stub(ENGINE + ".gp2x.Gp2xLegacySaves", "static boolean prepare(Object... args){return false;}")
+stub(ENGINE + ".gp2x.Gp2xLegacySaves", "static boolean prepareGame(Object... args){return false;}")
 stub(ENGINE + ".gp2x.Gp2xPhoneSaves", """
     static boolean prepareNokia(Object... args) {return false;}
     static boolean prepareMotorola(Object... args) {return false;}

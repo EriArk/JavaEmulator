@@ -133,4 +133,8 @@
     <string-array name="game_display_native_presets"><item>Original</item><item>LCD weich</item><item>LCD klassisch</item></string-array>
     <string-array name="game_display_gpu_presets"><item>Original</item><item>Pixelscharf</item><item>Glatt</item><item>FSR</item><item>xBRZ</item><item>CRT</item></string-array>
     <string-array name="game_display_software_presets"><item>Original</item><item>Pixelscharf</item><item>Glatt</item></string-array>
+    <string name="gamepark_empty_title">Keine Spielstände gefunden</string>
+    <string name="gamepark_empty_detail">Die virtuelle SD-Karte bleibt unverändert. Einen QEMU-Speicherstand kannst du nur mit der bisherigen App laden. Hier ein neues Spiel starten?</string>
+    <string name="gamepark_start_new">Neues Spiel starten</string>
+    <string name="gamepark_journal_failed">Die Spielstände konnten nicht sicher gelesen werden. Die virtuelle SD-Karte ist unverändert. Behalte das Original und versuche, in der bisherigen App im Spiel zu speichern.</string>
 </resources>

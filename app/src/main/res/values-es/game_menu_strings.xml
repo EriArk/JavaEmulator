@@ -130,4 +130,8 @@
     <string-array name="game_display_native_presets"><item>Original</item><item>LCD suave</item><item>LCD clásico</item></string-array>
     <string-array name="game_display_gpu_presets"><item>Original</item><item>Píxeles nítidos</item><item>Suave</item><item>FSR</item><item>xBRZ</item><item>CRT</item></string-array>
     <string-array name="game_display_software_presets"><item>Original</item><item>Píxeles nítidos</item><item>Suave</item></string-array>
+    <string name="gamepark_empty_title">Sin partidas guardadas</string>
+    <string name="gamepark_empty_detail">La tarjeta SD virtual original se conservará intacta. Usa la aplicación anterior para reanudar un estado de QEMU. ¿Quieres empezar una partida nueva aquí?</string>
+    <string name="gamepark_start_new">Empezar una partida nueva</string>
+    <string name="gamepark_journal_failed">No se pudieron leer las partidas de forma segura. La tarjeta SD virtual no ha cambiado. Conserva la original e intenta guardar desde el juego en la aplicación anterior.</string>
 </resources>
