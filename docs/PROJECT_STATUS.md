@@ -16,6 +16,16 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## App updates during a scheduled check (2027-01-01)
+
+**Local source after RC 15.** App updates reads the signed results for
+the installed edition when a scheduled check finishes. On a Retroid
+diagnostic build, both Modern and Classic updated the visible time
+without disturbing checkbox focus. Modern also accepts the D-pad
+immediately after opening an empty page by touch. [Tests and limits](checks/2027-01-01-live-archive.md)
+include the host-only offer tests. The new arrow still needs a compatible
+offer on a signed build.
+
 ## ARM64 download links (2027-01-01)
 
 **Maintainer tooling.** The [catalogue check](../tools/platform_catalogue.py)

@@ -56,6 +56,19 @@ final class ArchiveCatalogue {
         }
     }
 
+    // Read one signed feed without rebuilding the rest of the Archive. A failed
+    // read keeps the displayed result, while an empty list removes old offers.
+    List<JSONObject> cachedUpdates(Context context, boolean tester) {
+        try {
+            JSONObject current = (tester ? ArchiveFeed.tester(context) : feed).current();
+            List<JSONObject> offers = new ArrayList<>();
+            if (current.has("updates")) load(offers, current.getJSONArray("updates"));
+            return offers;
+        } catch (IOException | JSONException unavailable) {
+            return null;
+        }
+    }
+
     // Re-read signed offers at install time. A download or permission dialog can
     // outlive a catalogue refresh, and tester offers have their own revision.
     JSONObject currentUpdate(Context context, String digest) throws IOException, JSONException {

@@ -64,7 +64,7 @@ public final class ArchiveSyncJob extends JobService {
             if (publicCheck || prefs.getBoolean("dailyMuseum", false)) try {
                 ArchiveFeed feed = new ArchiveFeed(this);
                 feed.refresh();
-                prefs.edit().putLong("lastCatalogueCheck", System.currentTimeMillis()).apply();
+                ArchiveUpdates.recordPublicCheck(prefs);
                 if (!Thread.currentThread().isInterrupted() && publicCheck)
                     UpdateNotification.check(this, prefs, false, feed.current());
             } catch (IOException e) { Log.i("Archive", "Scheduled public catalogue check unavailable"); }

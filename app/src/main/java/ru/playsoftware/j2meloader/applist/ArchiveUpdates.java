@@ -28,7 +28,14 @@ import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 final class ArchiveUpdates {
     private ArchiveUpdates() {}
 
-    enum Check { PUBLIC, TESTER, NEEDS_ADDRESS, OTHER_EDITION }
+    enum Check {
+        PUBLIC("lastCatalogueCheck"), TESTER("lastTesterCheck"), NEEDS_ADDRESS(null), OTHER_EDITION(null);
+
+        final String timeKey;
+        Check(String timeKey) { this.timeKey = timeKey; }
+
+        boolean observes(String key) { return timeKey != null && timeKey.equals(key); }
+    }
 
     static boolean testerBuild(Context context) {
         return context.getPackageName().endsWith(".dingoocheck.debug");
@@ -72,13 +79,17 @@ final class ArchiveUpdates {
     // Keep the signed revision floor, but never show a previous address as checked.
     static synchronized boolean saveTesterAddress(SharedPreferences prefs, String address) {
         if (address.equals(prefs.getString("testerFeedUrl", ""))) return false;
-        prefs.edit().putString("testerFeedUrl", address).remove("lastTesterCheck").apply();
+        prefs.edit().putString("testerFeedUrl", address).remove(Check.TESTER.timeKey).apply();
         return true;
+    }
+
+    static synchronized void recordPublicCheck(SharedPreferences prefs) {
+        prefs.edit().putLong(Check.PUBLIC.timeKey, System.currentTimeMillis()).apply();
     }
 
     static synchronized boolean recordTesterCheck(SharedPreferences prefs, String address) {
         if (address.isEmpty() || !address.equals(prefs.getString("testerFeedUrl", ""))) return false;
-        prefs.edit().putLong("lastTesterCheck", System.currentTimeMillis()).apply();
+        prefs.edit().putLong(Check.TESTER.timeKey, System.currentTimeMillis()).apply();
         return true;
     }
 

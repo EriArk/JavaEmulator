@@ -11,6 +11,14 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-01 — Refresh App updates when a scheduled check finishes
+
+**Unreleased.** An open update page can now pick up a completed check
+without leaving and returning. The D-pad reaches the first action after
+a touch launch in Modern. The download icon follows the text color.
+[Checks](docs/checks/2027-01-01-live-archive.md) cover Retroid focus and
+check times and simulated Public and Tester offers.
+
 ## 2027-01-01 — Check both Public ARM64 download links
 
 **Maintainer tooling.** The [catalogue check](tools/platform_catalogue.py)

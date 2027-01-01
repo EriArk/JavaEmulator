@@ -4,6 +4,7 @@ package ru.playsoftware.j2meloader.applist;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static ru.playsoftware.j2meloader.applist.ArchiveUpdates.Check.*;
 import static ru.playsoftware.j2meloader.applist.ArchiveUpdates.checkFor;
 
@@ -33,5 +34,18 @@ public class ArchiveUpdateCheckTest {
         assertEquals(NEEDS_ADDRESS, checkFor(true, true, true, ""));
         assertEquals(NEEDS_ADDRESS, checkFor(true, true, true, "  "));
         assertEquals(TESTER, checkFor(true, true, true, FEED));
+    }
+
+    @Test public void onlyTheSelectedEditionObservesItsSuccessfulCheck() {
+        for (ArchiveUpdates.Check route : ArchiveUpdates.Check.values()) {
+            assertEquals(route == PUBLIC, route.observes("lastCatalogueCheck"));
+            assertEquals(route == TESTER, route.observes("lastTesterCheck"));
+        }
+    }
+
+    @Test public void notificationsAndSettingsDoNotSignalNewOffers() {
+        for (ArchiveUpdates.Check route : ArchiveUpdates.Check.values())
+            for (String key : new String[] {"lastNotifiedBuild", "testerUpdates", "testerFeedUrl", "dailyCatalogue", null})
+                assertFalse(route.observes(key));
     }
 }

@@ -67,6 +67,9 @@ public final class ArchiveActivity extends AppCompatActivity {
             registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
                     granted -> refreshNotificationSettings());
     private boolean checkFailed;
+    private long loadedCheck;
+    private boolean readingOffers;
+    private SharedPreferences.OnSharedPreferenceChangeListener checkObserver;
     private GuidedTours guidedTours;
     private long featureSeed;
     private String featuredTour;
@@ -328,6 +331,13 @@ public final class ArchiveActivity extends AppCompatActivity {
         } else root.addView(search);
         if (UPDATES.equals(page)) {
             UpdateNotification.cancel(this);
+            // A scheduled check can finish while the initial catalogue is loading.
+            ArchiveUpdates.Check edition = ArchiveUpdates.testerBuild(this)
+                    ? ArchiveUpdates.Check.TESTER : ArchiveUpdates.Check.PUBLIC;
+            loadedCheck = preferences.getLong(edition.timeKey, 0);
+            checkObserver = (prefs, key) -> {
+                if (edition.observes(key)) readCheckedOffers();
+            };
             LinearLayout summary = new LinearLayout(this);
             summary.setPadding(dp(16), dp(4), dp(12), dp(4));
             summary.setGravity(Gravity.CENTER_VERTICAL);
@@ -1062,8 +1072,7 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     private void renderUpdates() {
         SharedPreferences prefs = getPreferences(MODE_PRIVATE);
-        ArchiveUpdates.Check check = ArchiveUpdates.checkFor(true, ArchiveUpdates.testerBuild(this),
-                tester, prefs.getString("testerFeedUrl", ""));
+        ArchiveUpdates.Check check = updateRoute(prefs);
         boolean compatible = check != ArchiveUpdates.Check.OTHER_EDITION;
         boolean idle = !preparing && requestedUpdate == null;
         updateChannel.setEnabled(idle);
@@ -1083,7 +1092,12 @@ public final class ArchiveActivity extends AppCompatActivity {
                             ? R.string.archive_tester : R.string.archive_public)));
             return;
         }
-        long last = prefs.getLong(tester ? "lastTesterCheck" : "lastCatalogueCheck", 0);
+        long last = prefs.getLong(check.timeKey, 0);
+        if (last != 0 && last != loadedCheck) {
+            // Also catch a completion during initial loading or while another channel was selected.
+            readCheckedOffers();
+            last = tester ? 0 : loadedCheck;
+        }
         String checked = last == 0 ? "" : getString(R.string.archive_checked_at,
                 java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(new Date(last)));
         updateStatus.setText(version + (checkFailed ? "\n" + getString(R.string.archive_check_failed) :
@@ -1100,12 +1114,55 @@ public final class ArchiveActivity extends AppCompatActivity {
                         && ArchiveUpdates.matches(this, update)) installed = true;
                 if (!ArchiveUpdates.available(this, update, tester, current)) continue;
                 add(update.optString("version"), update.optString("abi") + " · "
-                        + android.text.format.Formatter.formatFileSize(this, update.optLong("size")), android.R.drawable.stat_sys_download,
+                        + android.text.format.Formatter.formatFileSize(this, update.optLong("size")), R.drawable.ic_theme_download,
                         () -> updateDialog(update));
             }
             empty.setText(installed ? R.string.archive_version_current :
                     last == 0 ? R.string.archive_refresh : R.string.archive_no_update);
         } catch (android.content.pm.PackageManager.NameNotFoundException e) { fail(e); }
+    }
+
+    private ArchiveUpdates.Check updateRoute(SharedPreferences prefs) {
+        return ArchiveUpdates.checkFor(true, ArchiveUpdates.testerBuild(this),
+                tester, prefs.getString("testerFeedUrl", ""));
+    }
+
+    private void readCheckedOffers() {
+        if (!foreground || catalogue == null || preparing || isFinishing() || isDestroyed()) return;
+        SharedPreferences prefs = getPreferences(MODE_PRIVATE);
+        ArchiveUpdates.Check check = updateRoute(prefs);
+        if (check == ArchiveUpdates.Check.OTHER_EDITION) return;
+        long checked = check == ArchiveUpdates.Check.NEEDS_ADDRESS ? 0 : prefs.getLong(check.timeKey, 0);
+        if (checked == loadedCheck) return;
+        if (checked == 0) {
+            // The tester address was changed or cleared, possibly while we were away.
+            loadedCheck = 0;
+            checkFailed = false;
+            render();
+            return;
+        }
+        if (readingOffers) return;
+        ArchiveCatalogue source = catalogue;
+        readingOffers = true;
+        worker.execute(() -> {
+            List<JSONObject> offers = source.cachedUpdates(this, check == ArchiveUpdates.Check.TESTER);
+            runOnUiThread(() -> {
+                readingOffers = false;
+                if (!foreground || preparing || isFinishing() || isDestroyed() || source != catalogue) return;
+                if (check != updateRoute(prefs) || checked != prefs.getLong(check.timeKey, 0)) {
+                    readCheckedOffers();
+                    return;
+                }
+                if (offers == null) return;
+                catalogue.updates.clear();
+                catalogue.updates.addAll(offers);
+                loadedCheck = checked;
+                checkFailed = false;
+                // A first offer arriving in the background must not take focus from a control.
+                initialListFocus = false;
+                render();
+            });
+        });
     }
 
     private void refreshNotificationSettings() {
@@ -1414,12 +1471,22 @@ public final class ArchiveActivity extends AppCompatActivity {
         worker.execute(() -> {
             try {
                 boolean changed = privateCheck ? ArchiveFeed.tester(this).refresh(new java.net.URL(endpoint)) : catalogue.feed.refresh();
+                long beforeLoad = prefs.getLong(check.timeKey, 0);
                 ArchiveCatalogue updated = new ArchiveCatalogue(this);
-                boolean relevant = !privateCheck || ArchiveUpdates.recordTesterCheck(prefs, endpoint);
-                if (!privateCheck) prefs.edit().putLong("lastCatalogueCheck", System.currentTimeMillis()).apply();
+                boolean relevant;
+                long checked;
+                // A job that finished during loading may have saved newer offers.
+                // In that case let the page read just those offers again.
+                synchronized (ArchiveUpdates.class) {
+                    boolean current = beforeLoad == prefs.getLong(check.timeKey, 0);
+                    relevant = !privateCheck || ArchiveUpdates.recordTesterCheck(prefs, endpoint);
+                    if (!privateCheck) ArchiveUpdates.recordPublicCheck(prefs);
+                    checked = current && relevant ? prefs.getLong(check.timeKey, 0) : 0;
+                }
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     checkFailed = false;
+                    loadedCheck = checked;
                     catalogue = updated;
                     preparing = false;
                     render();
@@ -1683,6 +1750,10 @@ public final class ArchiveActivity extends AppCompatActivity {
     @Override protected void onPostResume() {
         super.onPostResume();
         foreground = true;
+        if (checkObserver != null) {
+            getPreferences(MODE_PRIVATE).registerOnSharedPreferenceChangeListener(checkObserver);
+            readCheckedOffers();
+        }
         if (networkSetting != null) networkSetting.setChecked(getPreferences(MODE_PRIVATE).getBoolean("unmetered", true));
         if (downloads != null) downloads.observe(downloadObserver);
         continueUpdateInstall();
@@ -1692,6 +1763,8 @@ public final class ArchiveActivity extends AppCompatActivity {
 
     @Override protected void onPause() {
         foreground = false;
+        if (checkObserver != null)
+            getPreferences(MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(checkObserver);
         if (downloads != null) downloads.detach(downloadObserver);
         super.onPause();
     }
@@ -1784,6 +1857,19 @@ public final class ArchiveActivity extends AppCompatActivity {
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
         int button = event.getKeyCode();
         if (modern && modeKeys.key(event, MUSEUM.equals(page))) return true;
+        // After a touch launch the full-screen root can own focus. Android
+        // cannot find a directionally adjacent child from those bounds.
+        if (modern && UPDATES.equals(page) && (root.isFocused() || getCurrentFocus() == null)
+                && event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0
+                && (button == KeyEvent.KEYCODE_DPAD_UP || button == KeyEvent.KEYCODE_DPAD_DOWN
+                || button == KeyEvent.KEYCODE_DPAD_LEFT || button == KeyEvent.KEYCODE_DPAD_RIGHT)) {
+            if (!rows.isEmpty() && list.isShown() && list.requestFocusFromTouch()) {
+                list.setSelection(0);
+                return true;
+            }
+            View target = checkUpdates.isEnabled() ? checkUpdates : updateChannel;
+            if (target.isEnabled() && target.requestFocusFromTouch()) return true;
+        }
         if (DOWNLOADS.equals(page) && list.hasFocus() && (button == KeyEvent.KEYCODE_BUTTON_X
                 || button == KeyEvent.KEYCODE_MENU)) {
             int index = list.getSelectedItemPosition();
@@ -1894,6 +1980,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                 row.setPadding(dp(modern ? 12 : 8), dp(6), dp(modern ? 12 : 8), dp(6));
                 ImageView image = new ImageView(ArchiveActivity.this);
                 image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                if (UPDATES.equals(page)) image.setColorFilter(color(R.color.text_primary));
                 row.addView(image, dp(featured ? 108 : 64), dp(featured ? 100 : 56));
                 LinearLayout copy = new LinearLayout(ArchiveActivity.this);
                 copy.setOrientation(LinearLayout.VERTICAL);
