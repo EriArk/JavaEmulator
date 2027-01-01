@@ -109,7 +109,7 @@ IPHONE_CANDIDATE = 'tools/remote-build/iphone_candidate.py'
 IPHONE_RECIPE = {
     'engines/iphone/' + name for name in (
         'arguments.patch', 'compatibility.patch', 'sdl-host.patch', 'dynarmic.patch',
-        'armv7.patch', 'arm64-halt.patch',
+        'armv7.patch', 'arm64-halt.patch', 'playback.patch', 'opensl-pause.patch',
         'openal-archive.patch', 'android_host.rs', 'build-core.sh', 'build-sdl.sh',
         'offline.py', 'prepare.py', 'tests/check_sdl_rebuild.py')
 } | {'tools/iphone-probe/cargo-inputs.sha256', 'tools/iphone-probe/cargo_cache.py',

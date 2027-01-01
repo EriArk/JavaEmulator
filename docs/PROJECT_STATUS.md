@@ -29,7 +29,8 @@ a complete playthrough remain unverified. Input came from ADB.
 clock and output advancing during pause and a crash after repeated
 AudioQueue disposal. The fixes passed the standalone Retroid checks and
 both active game mixers held during a pause. Volume stayed muted.
-A signed release containing these changes still needs separate verification.
+The server snapshot now includes both patches and matched the pinned
+18-file recipe. A signed release still needs separate verification.
 
 ## App updates during a scheduled check (2027-01-01)
 

@@ -20,6 +20,7 @@ the associated sources and buffers. [Five original test guests](docs/checks/2027
 cover output, guest pause and 800 disposal cycles. A Retroid diagnostic
 build [started Bloodline 2](docs/checks/2027-01-01-iphone-armv7.md#bloodline-2-on-the-handheld)
 after the first defeat by the king and reloaded the inherited inventory.
+The server snapshot and the source export now include both playback patches.
 
 ## 2027-01-01 — Refresh App updates when a scheduled check finishes
 

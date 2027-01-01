@@ -19,7 +19,7 @@ snapshot() {
         tools/portable-distribution/ndk.py tools/iphone-probe/{cargo-inputs.sha256,cargo_cache.py,cargo_graph.py} \
         engines/boards/{kit,runtime,support}.py engines/thumby/{prepare.py,rp2040.sources} \
         engines/{picopad/runtime-files.sha256,symbian/source-lock.json} \
-        engines/iphone/{arguments,compatibility,sdl-host,dynarmic,armv7,arm64-halt,openal-archive}.patch \
+        engines/iphone/{arguments,compatibility,sdl-host,dynarmic,armv7,arm64-halt,playback,opensl-pause,openal-archive}.patch \
         engines/iphone/{android_host.rs,build-sdl.sh,build-core.sh,offline.py,prepare.py} \
         engines/iphone/tests/{check_sdl_rebuild.py,SdlHostCheck.java} \
         engines/iphone/host/io/github/eriark/abyssme/iphone/Iphone{Activity,Library}.java \

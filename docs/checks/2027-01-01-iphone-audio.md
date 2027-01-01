@@ -114,5 +114,8 @@ and the 18-file recipe digest was
 Three offline tests passed. Six of 22 platform tests initially used
 a temporary path outside the credit writer's build directory. The
 fixture now supplies its own build root and all 22 passed. Production
-credit checks were unchanged. Signed APK testing for this revision
-remains separate.
+credit checks were unchanged. The initial offline test missed separate
+file lists in the Linux snapshot and the distribution review tool. Both
+now include the two audio patches. A new snapshot of commit c74b81d4
+using the revised launcher matched the 18-file digest. The ten offline
+distribution review tests passed. Signed APK testing remains separate.
