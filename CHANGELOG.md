@@ -17,6 +17,14 @@ combined builds; released experimental features are explicitly identified.
 Review and still use **Retry remaining files** for the others. Successful
 installs are skipped. [Host checks and limits](docs/checks/2027-01-01-folder-retry.md).
 
+## 2027-01-01 — PicoSystem instruction timing
+
+**Local source.** The portable engine skips a full SysTick dispatch when
+the current core's counter is disabled or cannot expire in this instruction.
+[Host comparisons](docs/checks/2027-01-01-picosystem-systick.md) covered
+two cores, timer boundaries, Formula 1, InkTide and OrbitStop. Device
+performance has yet to be measured with this change.
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)

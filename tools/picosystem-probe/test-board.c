@@ -12,6 +12,7 @@ set root to the checkout and use the C units from portable/build.sh:
 #include "../../engines/picosystem/portable/board.h"
 #include "emulator.h"
 #include "gpio.h"
+#include "nvic.h"
 #include "pio.h"
 #include "pwm.h"
 #include "rom.h"
@@ -100,6 +101,42 @@ static void timer(void) {
     step(0);
     assert(timer_state.time_us >= 15990 && timer_state.time_us <= 16010);
     assert(timer_read32(TIMER_INTR) & 1);
+}
+
+// Compare instruction timing against the full NVIC path on each core.
+// A branch to itself takes two cycles. Keep interrupts pending for inspection.
+static void systick(void) {
+    uint8_t *data = pico_reset(boot);
+    const uint16_t branch = 0xe7fe;
+    memcpy(data + 0x108, &branch, sizeof(branch));
+    cpu.primask = 1;
+    cpu.r[15] = FLASH_BASE + 0x108;
+    num_active_cores = 2;
+    const systick_state_t cases[] = {
+        {.csr = 0, .rvr = 9, .cvr = 5}, // disabled
+        {.csr = 7, .rvr = 9, .cvr = 3}, // one cycle left
+        {.csr = 7, .rvr = 9, .cvr = 2}, // exact expiry
+        {.csr = 1, .rvr = 9, .cvr = 1}, // reload without interrupt
+        {.csr = 3, .rvr = 1, .cvr = 0}, // multiple expiries
+        {.csr = 3, .rvr = 0, .cvr = 0}, // fire once
+        {.csr = 3, .zero_fired = 1},
+        {.csr = 0x10007, .rvr = 9, .cvr = 8, .pending = 1},
+    };
+    for (int core = 0; core < NUM_CORES; ++core) {
+        set_active_core(core);
+        for (unsigned i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
+            systick_states[core ^ 1] = cases[1];
+            systick_states[core] = cases[i];
+            systick_tick(2);
+            const systick_state_t expected = systick_states[core];
+            systick_states[core] = cases[i];
+            cpu_step();
+            assert(!memcmp(&systick_states[core], &expected, sizeof(expected)));
+            assert(!memcmp(&systick_states[core ^ 1], &cases[1], sizeof(expected)));
+        }
+    }
+    set_active_core(CORE0);
+    num_active_cores = 1;
 }
 
 static void controls(void) {
@@ -244,6 +281,7 @@ int main(void) {
     controls();
     flash();
     timer();
+    systick();
     display();
     audio();
     puts("PicoSystem board checks passed");

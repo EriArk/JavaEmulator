@@ -37,7 +37,19 @@
          cpu.r[15] = 0xFFFFFFFF;
          return;
      }
-@@ -1680,6 +1672,7 @@
+@@ -1372,5 +1364,10 @@
+         }
+     }
+     /* SysTick counts in CPU cycles, not microseconds (per-core on real RP2040) */
+-    systick_tick(cycles);
++    /* Most instructions only decrement this core's counter. Reaching zero
++     * fires on that same cycle, so leave equality and reloads to the NVIC. */
++    systick_state_t *st = &systick_states[owner_core];
++    if (!(st->csr & 1u)) return;
++    if (cycles < st->cvr) st->cvr -= cycles;
++    else systick_tick(cycles);
+ }
+@@ -1680,6 +1677,7 @@
 
  /* Guest-time of the last bootrom readiness push (see below). */
  static uint64_t bootrom_last_push_us = 0;
@@ -45,7 +57,7 @@
 
  void dual_core_init(void) {
      /* Reset core states; firmware (re-)launches Core 1 through the FIFO
-@@ -1732,8 +1725,10 @@
+@@ -1732,8 +1730,10 @@
      memset(spinlocks, 0, sizeof(spinlocks));
      memset(shared_ram, 0, sizeof(shared_ram));
 
@@ -58,7 +70,7 @@
 +    wfe_wake_acc_us = 0;
 
      /* Initialize dispatch table if needed */
-@@ -1954,9 +1949,6 @@
+@@ -1954,9 +1954,6 @@
 
  void dual_core_step(void) {
      static int current = 0;
@@ -68,7 +80,7 @@
 
      for (int i = 0; i < num_active_cores; i++) {
          int c = current % num_active_cores;
-@@ -1972,8 +1964,8 @@
+@@ -1972,8 +1969,8 @@
              if (c == CORE0 &&
                  (num_active_cores == 1 || cores[CORE1].is_wfi || cores[CORE1].is_halted)) {
                  uint32_t chunk_us = timer_next_wakeup_us();
@@ -79,7 +91,7 @@
                  /* ND address-resolution wait: while a guest NS is
                   * unanswered, freeze fast-forward (0-length quanta) so
                   * 1s nd6 timers can't outrun wall-ms peer answers. Host
-@@ -2041,7 +2033,12 @@
+@@ -2041,7 +2038,12 @@
          /* Use bind/unbind to avoid double save/restore overhead of cpu_step_core */
          cpu_bind_context_t ctx;
          if (!cpu_bind_core_context(c, &ctx)) continue;

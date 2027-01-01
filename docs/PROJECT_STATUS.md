@@ -23,6 +23,13 @@ now keeps other failures and unstarted selections available in the same
 dialog. Three regression tests and 212 host combinations passed. The
 installed RC 13 still has the old behavior.
 
+## PicoSystem timer cost (#112, #161, 2027-01-01)
+
+**Local source only.** [Paired portable-core checks](checks/2027-01-01-picosystem-systick.md)
+measured a 2.7% reduction in median CPU time across four Formula 1 pairs on
+Linux x86-64. One pair was slower. Execution traces, video, PCM and the
+tested save matched. ARM64 frame rate and physical input remain open.
+
 ## RC 13 ARM64 published (2026-12-31)
 
 [GitHub release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) · [Release notes](releases/v1.0.0-rc.13.md) · [Verified downloads](checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)
