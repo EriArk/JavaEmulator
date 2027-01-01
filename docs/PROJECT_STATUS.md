@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2027-01-01.** Verification dates are recorded per section.
+**Last updated: 2027-01-02.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -15,6 +15,16 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
+
+## RC 16 ARM64 candidates (2027-01-02)
+
+**Signed candidates.** [Package and device checks](checks/2027-01-02-rc16-candidates.md)
+cover Public (89 platforms) and Tester (90). Both updated existing RC 15
+installs in a separate Retroid user, kept their library cards and
+reopened different saves in Infinity Blade 1.4.3. The open updates page
+refreshed on both editions. Public retained controller focus. A separate
+development build reached Survival round two and returned to the story
+character. These checks used ADB input. Distribution is recorded separately.
 
 ## RC 16 ARM64 preparation (2027-01-01)
 

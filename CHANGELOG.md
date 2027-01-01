@@ -1,7 +1,7 @@
 # AbyssME Changelog
 
 User-facing development history, reconstructed from commits, release notes and
-local/private build records through **2027-01-01**. This is not a claim that all
+local/private build records through **2027-01-02**. This is not a claim that all
 listed work is in a public APK. See [current status](docs/PROJECT_STATUS.md) for
 availability, verification, known limits and screenshot guidance.
 
@@ -10,6 +10,14 @@ stated otherwise. **Experimental** in older checkpoints means local/private
 combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
+
+## 2027-01-02 — Verify both signed RC 16 candidates on Retroid
+
+**Local builds.** Public and Tester upgraded from RC 15 in place.
+[Retroid checks](docs/checks/2027-01-02-rc16-candidates.md) covered
+existing saves, restarting the iPhone player and the scheduled update
+job. Both APKs retained their previous platform sets and license files.
+The museum coverage report now points at the published RC 15 version.
 
 ## 2027-01-01 — Prepare RC 16 for ARM64
 
