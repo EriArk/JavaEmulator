@@ -11,6 +11,13 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-01 — iPhone OS rendering and input
+
+**Local development.** Three [ARMv7 guest checks](docs/checks/2027-01-01-iphone-armv7.md)
+rendered and changed color on touch on Retroid. An authorized copy of
+Infinity Blade 1.4.3 reached its first combat tutorial in a private build.
+The first two save attempts exposed separate missing system calls.
+
 ## 2027-01-01 — AbyssME 1.0.0 RC 14 for ARM64
 
 **Released.** [Public RC 14](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.14)

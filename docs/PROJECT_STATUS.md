@@ -16,6 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPhone OS development (#67, 2027-01-01)
+
+**Private Retroid checks.** [Three original rendering tests and an authorized
+game](checks/2027-01-01-iphone-armv7.md) reached ES 1.1 and ES 2.0 output.
+Infinity Blade 1.4.3 accepted shield holds and attack swipes in the tutorial.
+Saving remains under investigation. No new public compatibility rating.
+
 ## RC 14 ARM64 (2027-01-01)
 
 **Public release.** [GitHub](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.14) · [Release notes](releases/v1.0.0-rc.14.md) · [Downloads and in-app update](checks/2027-01-01-rc14-candidates.md#public-delivery-and-in-app-update)
