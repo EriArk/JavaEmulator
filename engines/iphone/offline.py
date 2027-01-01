@@ -95,7 +95,7 @@ def restore(archive, upstream, dest, boost=None):
         # treat patch paths as relative to the outer project.
         env = dict(os.environ, GIT_CEILING_DIRECTORIES=str(root.parent))
         for folder, patch in [(".", "arguments"), (".", "compatibility"), (".", "armv7"),
-                              (".", "playback"),
+                              (".", "playback"), (".", "display"),
                               ("vendor/SDL", "sdl-host"), ("vendor/dynarmic", "dynarmic"),
                               ("vendor/dynarmic", "arm64-halt"),
                               ("vendor/openal-soft", "opensl-pause"),

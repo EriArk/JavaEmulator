@@ -14,6 +14,15 @@ The Android menu suspends the player and the audio clock while preserving
 each guest source state. See [the playback checks](../../docs/checks/2027-01-01-iphone-audio.md)
 for five standalone test guests and the limits of the device measurements.
 
+## Display updates
+
+On Android each OpenGL context now keeps its function addresses until it
+is destroyed. Switching contexts still restores the matching ES1 or ES2
+entry points. The compositor can reuse one opaque EAGL layer if its
+contents and plain ancestors have not changed. A new frame, animation,
+cursor or geometry change triggers a redraw. The host counts SDL swaps
+for copying. Show FPS continues to count guest presentations.
+
 ## Preparing the module
 
 Use an external checkout of [touchHLE v0.3.0](https://github.com/touchHLE/touchHLE/releases/tag/v0.3.0) at `8eb3418b3343bc1e3d1a330b55cb1d708a015721` with its recursive submodules. Use the Android AArch64 ZIP from that release. The patches in this directory target that revision and its pinned SDL, Dynarmic and OpenAL Soft submodules. Keep the checkout, generated assets, game files and native libraries outside source control.
@@ -21,7 +30,7 @@ Use an external checkout of [touchHLE v0.3.0](https://github.com/touchHLE/touchH
 1. Set `frontend` to this directory's absolute path. In a fresh touchHLE checkout, apply the Android changes in order.
 
    ```sh
-   git apply "$frontend/arguments.patch" "$frontend/compatibility.patch" "$frontend/armv7.patch" "$frontend/playback.patch"
+   git apply "$frontend/arguments.patch" "$frontend/compatibility.patch" "$frontend/armv7.patch" "$frontend/playback.patch" "$frontend/display.patch"
    git -C vendor/SDL apply "$frontend/sdl-host.patch"
    git -C vendor/dynarmic apply "$frontend/dynarmic.patch" "$frontend/arm64-halt.patch"
    git -C vendor/openal-soft apply "$frontend/opensl-pause.patch"

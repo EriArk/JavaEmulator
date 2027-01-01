@@ -622,6 +622,7 @@ class IphoneCandidateTest(unittest.TestCase):
         for path in [self.boost, self.cargo / self.crate, self.cargo / cargo_cache.SDL,
                      self.root / 'engines/iphone/openal-archive.patch',
                      self.root / 'engines/iphone/playback.patch',
+                     self.root / 'engines/iphone/display.patch',
                      self.root / 'engines/iphone/opensl-pause.patch', self.src / 'Cargo.lock',
                      *(self.src / name for name in offline.TEMPLATES)]:
             with self.subTest(path=path):

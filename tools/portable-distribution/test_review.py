@@ -52,7 +52,8 @@ class Review(unittest.TestCase):
     def test_candidate_recipe_from_archive(self):
         selector = 'tools/remote-build/iphone_candidate.py'
         recipe = {path: path.encode() for path in review.IPHONE_RECIPE}
-        self.assertEqual(len(recipe), 18)
+        self.assertEqual(len(recipe), 19)
+        self.assertIn('engines/iphone/display.patch', recipe)
         self.assertIn('engines/iphone/playback.patch', recipe)
         self.assertIn('engines/iphone/opensl-pause.patch', recipe)
         self.assertIn('engines/iphone/armv7.patch', recipe)

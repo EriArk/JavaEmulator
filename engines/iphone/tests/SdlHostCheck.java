@@ -3,14 +3,16 @@
 import com.sun.source.tree.*;
 import com.sun.source.util.JavacTask;
 import com.sun.source.util.Trees;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 import javax.tools.*;
 
-/** Type-check the real iPhone activity against staged SDL declarations without an Android SDK. */
+/** Compile the real iPhone activity against staged SDL declarations and exercise its frame cache. */
 class SdlHostCheck {
     private static final JavaCompiler COMPILER = ToolProvider.getSystemJavaCompiler();
     private static final DiagnosticCollector<JavaFileObject> ERRORS = new DiagnosticCollector<>();
@@ -23,8 +25,38 @@ class SdlHostCheck {
         };
     }
 
-    private static JavacTask task(List<JavaFileObject> files) {
-        return (JavacTask) COMPILER.getTask(null, null, ERRORS, List.of("-proc:none"), null, files);
+    private static JavacTask task(JavaFileManager manager, List<JavaFileObject> files) {
+        return (JavacTask) COMPILER.getTask(null, manager, ERRORS, List.of("-proc:none"), null, files);
+    }
+
+    // The staged checkout can be read-only. Load only this compilation's host and test classes.
+    private static ClassLoader compile() throws IOException {
+        Map<String, ByteArrayOutputStream> classes = new HashMap<>();
+        try (var files = new ForwardingJavaFileManager<>(COMPILER.getStandardFileManager(ERRORS, null, null)) {
+            @Override public JavaFileObject getJavaFileForOutput(Location location, String name,
+                    JavaFileObject.Kind kind, FileObject sibling) {
+                var bytes = new ByteArrayOutputStream();
+                classes.put(name, bytes);
+                URI uri = URI.create("mem:///" + name.replace('.', '/') + kind.extension);
+                return new SimpleJavaFileObject(uri, kind) {
+                    @Override public OutputStream openOutputStream() { return bytes; }
+                };
+            }
+        }) {
+            boolean compiled = task(files, sources).call();
+            for (var diagnostic : ERRORS.getDiagnostics()) {
+                if (diagnostic.getKind() == Diagnostic.Kind.ERROR) throw new IllegalStateException(diagnostic.toString());
+            }
+            if (!compiled) throw new IllegalStateException("iPhone host compilation failed");
+        }
+        return new ClassLoader(ClassLoader.getPlatformClassLoader()) {
+            @Override protected Class<?> findClass(String name) throws ClassNotFoundException {
+                var output = classes.get(name);
+                if (output == null) throw new ClassNotFoundException(name);
+                byte[] bytes = output.toByteArray();
+                return defineClass(name, bytes, 0, bytes.length);
+            }
+        };
     }
 
     // Keep the declared types, visibility, overrides and inheritance. Omit implementation bodies
@@ -32,7 +64,7 @@ class SdlHostCheck {
     private static void project(Path file, String members) throws IOException {
         String name = file.getFileName().toString();
         String text = Files.readString(file);
-        JavacTask parser = task(List.of(source(name, text)));
+        JavacTask parser = task(null, List.of(source(name, text)));
         CompilationUnitTree unit = parser.parse().iterator().next();
         var positions = Trees.instance(parser).getSourcePositions();
         ClassTree type = (ClassTree) unit.getTypeDecls().get(0);
@@ -101,7 +133,15 @@ class SdlHostCheck {
                   public native void setLayoutParams(ViewGroup.LayoutParams params); }""");
         stub("android.view.ViewGroup", "extends View { public static class LayoutParams { public int width, height; } }");
         stub("android.view.SurfaceView", "extends View { public native SurfaceHolder getHolder(); }");
-        stub("android.view.SurfaceHolder", "{ public native Surface getSurface(); }");
+        stub("android.view.SurfaceHolder", """
+                { public native Surface getSurface();
+                  public native void addCallback(Callback callback);
+                  public interface Callback {
+                    void surfaceCreated(SurfaceHolder holder);
+                    void surfaceDestroyed(SurfaceHolder holder);
+                    void surfaceChanged(SurfaceHolder holder, int format, int width, int height);
+                  }
+                }""");
         stub("android.view.Surface", "{ public native boolean isValid(); }");
         stub("android.view.PixelCopy", """
                 { public static final int SUCCESS=0;
@@ -121,7 +161,112 @@ class SdlHostCheck {
                   public native java.util.Properties metadata(java.io.File dir); }""");
     }
 
-    public static void main(String[] args) throws IOException {
+    // The staged snapshot carries this single test file. Compile a same-package test alongside
+    // the complete activity so javac checks each call to the production nested class.
+    private static final String FRAME_CACHE_CHECK = """
+            package io.github.eriark.abyssme.iphone;
+            import io.github.eriark.abyssme.iphone.IphoneActivity.FrameCache;
+
+            public final class FrameCacheCheck implements Runnable {
+                private static void check(boolean condition, String message) {
+                    if (!condition) throw new AssertionError("IphoneActivity.FrameCache " + message);
+                }
+
+                private static FrameCache withFrame() {
+                    var cache = new FrameCache();
+                    check(cache.begin(1), "refused the first copy");
+                    check(cache.complete(true), "rejected the first successful copy");
+                    check(cache.draw(-1), "skipped the first completed frame");
+                    return cache;
+                }
+
+                private static void failedCopy() {
+                    var cache = new FrameCache();
+                    check(!cache.draw(-1), "drew before the first copy");
+                    check(cache.begin(1), "refused the initial copy before a failure");
+                    check(!cache.complete(false), "accepted a failed copy");
+                    check(!cache.draw(10), "drew the cursor over a failed first frame");
+                    check(cache.begin(1), "could not retry the failed serial");
+                    check(cache.complete(true), "rejected a successful retry");
+                    check(cache.draw(-1), "skipped the retried frame");
+                    check(cache.begin(2), "refused the next swap after retry");
+                    check(!cache.complete(false), "accepted a failed replacement");
+                    check(!cache.draw(-1), "marked the frame dirty on failure");
+                    check(cache.draw(10), "lost the previous frame on failure");
+                }
+
+                private static void swapDuringCopy() {
+                    var cache = new FrameCache();
+                    check(cache.begin(2), "refused the copy for swap 2");
+                    check(!cache.begin(3), "started a second copy while swap 2 was pending");
+                    check(cache.complete(true), "discarded swap 2 when swap 3 arrived");
+                    check(!cache.begin(2), "copied the completed serial again");
+                    check(cache.begin(3), "acknowledged swap 3 before copying it");
+                    check(cache.draw(-1), "lost swap 2 while copying swap 3");
+                    check(!cache.draw(-1), "drew swap 2 twice while waiting for swap 3");
+                    check(cache.complete(true), "rejected the completion for swap 3");
+                    check(cache.draw(-1), "skipped swap 3 with an unchanged cursor");
+                }
+
+                private static void holderChange() {
+                    var cache = withFrame();
+                    check(cache.begin(2), "refused the copy on the old holder");
+                    cache.invalidate(false);
+                    check(!cache.begin(3), "reused the target before the old holder callback");
+                    check(!cache.complete(true), "accepted a stale holder callback");
+                    check(!cache.draw(-1), "redrew after a stale holder callback");
+                    check(cache.draw(30), "lost the last good frame on holder change");
+                    check(cache.begin(1), "suppressed the same serial on a new holder");
+                    check(cache.complete(true), "rejected the new holder's first copy");
+                    check(cache.draw(30), "skipped the new holder's frame");
+                }
+
+                private static void resize() {
+                    var cache = withFrame();
+                    check(cache.begin(2), "refused the copy before resize");
+                    cache.invalidate(true);
+                    check(!cache.draw(48), "drew old dimensions on cursor movement after resize");
+                    check(!cache.complete(true), "accepted a pre-resize callback");
+                    check(!cache.draw(-1), "restored the old frame after resize");
+                    check(cache.begin(2), "could not retry the interrupted serial after resize");
+                    check(cache.complete(true), "rejected the resized copy");
+                    check(cache.draw(-1), "skipped the first resized frame");
+                }
+
+                private static void cursorOnly() {
+                    var cache = withFrame();
+                    check(!cache.draw(-1), "redrew an unchanged frame");
+                    check(cache.draw(0), "skipped showing the cursor at the origin");
+                    check(!cache.draw(0), "redrew a stationary cursor");
+                    check(cache.draw(102), "skipped cursor movement");
+                    check(cache.draw(-1), "did not erase the cursor");
+                    check(!cache.draw(-1), "redrew the hidden cursor");
+                    check(!cache.begin(1), "cursor changes triggered a redundant copy");
+                }
+
+                private static void legacyCore() {
+                    var cache = new FrameCache();
+                    for (int pass = 1; pass <= 2; pass++) {
+                        check(cache.begin(0), "suppressed serial zero on legacy pass " + pass);
+                        check(!cache.begin(0), "overlapped legacy copies on pass " + pass);
+                        check(cache.complete(true), "rejected legacy copy " + pass);
+                        check(cache.draw(-1), "skipped legacy frame " + pass);
+                        check(!cache.draw(-1), "drew legacy frame twice on pass " + pass);
+                    }
+                }
+
+                @Override public void run() {
+                    failedCopy();
+                    swapDuringCopy();
+                    holderChange();
+                    resize();
+                    cursorOnly();
+                    legacyCore();
+                }
+            }
+            """;
+
+    public static void main(String[] args) throws IOException, ReflectiveOperationException {
         if (args.length != 1) throw new IllegalArgumentException("Expected the restored build/iphone directory");
         Path sdl = Path.of(args[0], "sdl-java/org/libsdl/app");
         dependencies();
@@ -134,10 +279,11 @@ class SdlHostCheck {
                 + " exited guestSurface directTouchFirst multiTouch guestTouch prepareSession sessionStarted fail");
         Path host = Path.of("engines/iphone/host/io/github/eriark/abyssme/iphone/IphoneActivity.java");
         sources.add(source("IphoneActivity.java", Files.readString(host)));
-        task(sources).analyze();
-        for (var diagnostic : ERRORS.getDiagnostics()) {
-            if (diagnostic.getKind() == Diagnostic.Kind.ERROR) throw new IllegalStateException(diagnostic.toString());
-        }
+        sources.add(source("FrameCacheCheck.java", FRAME_CACHE_CHECK));
+        ClassLoader loader = compile();
         System.out.println("IphoneActivity type-check passed against staged SDL and shared host declarations");
+        Class<?> check = loader.loadClass("io.github.eriark.abyssme.iphone.FrameCacheCheck");
+        ((Runnable) check.getConstructor().newInstance()).run();
+        System.out.println("IphoneActivity.FrameCache regression checks passed");
     }
 }

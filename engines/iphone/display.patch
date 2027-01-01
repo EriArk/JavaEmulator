@@ -1,0 +1,216 @@
+diff --git a/src/frameworks/core_animation/composition.rs b/src/frameworks/core_animation/composition.rs
+index a9a38e7cd6256f071de7b08a2d457543f232a491..1a2b2bb93edfe4efc1965b8d9f2e681bc14ccccd 100644
+--- a/src/frameworks/core_animation/composition.rs
++++ b/src/frameworks/core_animation/composition.rs
+@@ -32,6 +32,106 @@ pub(super) struct State {
+     recomposite_next: Option<Instant>,
+     fps_counter: Option<FpsCounter>,
+     misc_gl_objects: Option<MiscGlObjects>,
++    #[cfg(target_os = "android")]
++    last_frame: Option<(PlainFrame, Instant)>,
++}
++
++// Android may need to keep the last surface buffer for several display
++// refreshes. Only reuse an unchanged, opaque EAGL picture with plain
++// ancestors. Still run displayIfNeeded, the run loop and animation checks.
++#[cfg(target_os = "android")]
++#[derive(PartialEq)]
++struct PlainLayer {
++    layer: id,
++    children: usize,
++    bounds: CGRect,
++    position: crate::frameworks::core_graphics::CGPoint,
++    anchor: crate::frameworks::core_graphics::CGPoint,
++    transform: crate::frameworks::core_graphics::cg_affine_transform::CGAffineTransform,
++    background: Option<[CGFloat; 4]>,
++    radius: CGFloat,
++    drawable: bool,
++}
++
++#[cfg(target_os = "android")]
++#[derive(PartialEq)]
++struct PlainFrame {
++    layers: Vec<PlainLayer>,
++    screen: CGRect,
++    viewport: (u32, u32, u32, u32),
++    rotation: Matrix<2>,
++    scale: u32,
++}
++
++#[cfg(target_os = "android")]
++impl PlainFrame {
++    fn sample_layer(&mut self, objc: &ObjC, layer: id, dirty: &mut bool) -> bool {
++        let current = objc.borrow::<CALayerHostObject>(layer);
++        if !current.animations.is_empty()
++            || !current.anonymous_animations.is_empty()
++            || current.needs_display
++            || current.hidden
++            || !current.opaque
++            || current.opacity != 1.0
++            || current.contents != nil
++            || current.cg_context.is_some()
++            || current.gradient.is_some()
++        {
++            return false;
++        }
++
++        let drawable = current.presented_pixels.is_some();
++        if drawable && !current.gles_texture_is_up_to_date {
++            *dirty = true;
++        }
++        self.layers.push(PlainLayer {
++            layer,
++            children: current.sublayers.len(),
++            bounds: current.bounds,
++            position: current.position,
++            anchor: current.anchor_point,
++            transform: current.affine_transform,
++            background: current.background_color.map(|c| [c.r, c.g, c.b, c.a]),
++            radius: current.corner_radius,
++            drawable,
++        });
++        current.sublayers.iter().all(|&child| self.sample_layer(objc, child, dirty))
++    }
++
++    fn unchanged(
++        env: &mut Environment,
++        roots: &[id],
++        screen: CGRect,
++        viewport: (u32, u32, u32, u32),
++        rotation: Matrix<2>,
++    ) -> bool {
++        let mut frame = Self {
++            layers: Vec::with_capacity(4),
++            screen,
++            viewport,
++            rotation,
++            scale: env.options.scale_hack.get(),
++        };
++        let mut dirty = false;
++        let simple = roots.iter().all(|&root| frame.sample_layer(&env.objc, root, &mut dirty))
++            && frame.layers.iter().filter(|l| l.drawable).count() == 1;
++        let previous = &mut env.framework_state.core_animation.composition.last_frame;
++        if !simple {
++            *previous = None;
++            return false;
++        }
++        // Retain a periodic full present for surface restoration even if a
++        // static app makes no new EAGL submissions. Never delay new pixels.
++        // Restoration is a host deadline, independent of guest speed.
++        let now = Instant::now();
++        if !dirty && previous.as_ref().is_some_and(|(old, last)| {
++            *old == frame && now.saturating_duration_since(*last) < Duration::from_millis(100)
++        }) {
++            return true;
++        }
++        *previous = Some((frame, now));
++        false
++    }
+ }
+
+ struct MiscGlObjects {
+@@ -66,11 +166,19 @@ pub fn recomposite_if_necessary(env: &mut Environment, force: bool) -> Option<In
+     let mut animation_state = animation::State::default();
+     let windows = env.framework_state.uikit.ui_view.ui_window.windows.clone();
+     if !windows.iter().any(|&window| !msg![env; window isHidden]) {
++        #[cfg(target_os = "android")]
++        {
++            env.framework_state.core_animation.composition.last_frame = None;
++        }
+         log_dbg!("No visible windows, skipping composition");
+         return None;
+     }
+
+     if find_fullscreen_eagl_layer(env) != nil {
++        #[cfg(target_os = "android")]
++        {
++            env.framework_state.core_animation.composition.last_frame = None;
++        }
+         // No composition done, EAGLContext will present directly.
+         log_dbg!("Using CAEAGLLayer fast path, skipping composition");
+         return None;
+@@ -143,6 +251,17 @@ pub fn recomposite_if_necessary(env: &mut Environment, force: bool) -> Option<In
+         env.window().virtual_cursor_visible_at(),
+     );
+
++    #[cfg(target_os = "android")]
++    if force || env.options.force_composition || present_frame_args.2.is_some()
++        || !env.framework_state.opengles.needs_composition()
++    {
++        env.framework_state.core_animation.composition.last_frame = None;
++    } else if PlainFrame::unchanged(
++        env, &window_layers, screen_bounds, present_frame_args.0, present_frame_args.1,
++    ) {
++        return new_recomposite_next;
++    }
++
+     // TODO: draw status bar if it's not hidden
+
+     // Initial state for layer tree traversal (see composite_layer_recursive)
+diff --git a/src/gles/gles1_native.rs b/src/gles/gles1_native.rs
+index 175325f55f49c342288e57ae038237c0f682b508..32a78ae02ffa90f52b91c44155ad0ef6bb8a75d5 100644
+--- a/src/gles/gles1_native.rs
++++ b/src/gles/gles1_native.rs
+@@ -25,6 +25,8 @@ pub struct GLES1NativeContext {
+     gl_ctx: GLContext,
+     programmable: bool,
+     is_loaded: bool,
++    #[cfg(target_os = "android")]
++    functions: std::collections::HashMap<&'static str, *const std::ffi::c_void>,
+     matrix_palette: bool,
+ }
+ unsafe fn matrix_palette_available() -> bool {
+@@ -47,11 +49,22 @@ impl GLES1NativeContext {
+             gl_ctx: window.create_gl_context(GLVersion::GLES20)?,
+             programmable: true,
+             is_loaded: false,
++            #[cfg(target_os = "android")]
++            functions: Default::default(),
+             matrix_palette: false,
+         })
+     }
+
+     fn load(&mut self, mut get: impl FnMut(&'static str) -> *const std::ffi::c_void) {
++        // The generated tables are shared. Reinstall them on every context
++        // switch so ES1 extension names and ES2 core aliases stay distinct.
++        // Keep lookup results only for the lifetime of this Android context.
++        #[cfg(target_os = "android")]
++        let mut get = {
++            let functions = &mut self.functions;
++            move |name: &'static str| *functions.entry(name).or_insert_with(|| get(name))
++        };
++
+         if self.programmable {
+             touchHLE_gl_bindings::gles20::load_with(&mut get);
+             // ES2 promotes OES_framebuffer_object to core. The common
+@@ -84,6 +97,8 @@ impl GLESContext for GLES1NativeContext {
+             gl_ctx: window.create_gl_context(GLVersion::GLES11)?,
+             programmable: false,
+             is_loaded: false,
++            #[cfg(target_os = "android")]
++            functions: Default::default(),
+             matrix_palette: false,
+         })
+     }
+diff --git a/src/window.rs b/src/window.rs
+index de30d518360c6c33870d462e39410181b9af081a..0cb0fc2c83e8f09493b98685bd5c97a926677cb7 100644
+--- a/src/window.rs
++++ b/src/window.rs
+@@ -1318,6 +1318,8 @@ impl Window {
+         };
+
+         self.window.gl_swap_window();
++        #[cfg(target_os = "android")]
++        crate::abyss_android::swapped();
+
+         // hold onto GL context so the image doesn't disappear, and hold
+         // onto image so we can rotate later if necessary
+@@ -1328,6 +1330,8 @@ impl Window {
+     pub fn swap_window(&self) {
+         self.window.gl_swap_window();
+         #[cfg(target_os = "android")]
++        crate::abyss_android::swapped();
++        #[cfg(target_os = "android")]
+         if !self.counts_eagl_frames {
+             // UIKit-only apps have no EAGL presents.
+             crate::abyss_android::presented();

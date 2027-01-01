@@ -11,6 +11,14 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-01 — Reduce iPhone OS rendering overhead on Android
+
+**Unreleased.** The iPhone player reuses OpenGL functions within a
+context and avoids copying the same surface repeatedly. A moving cursor
+or new game image still redraws. [Retroid tests](docs/checks/2027-01-01-iphone-display.md)
+covered the bridge in Infinity Blade 1.4.3, a switch to Android Settings
+and back, a fight in Bloodline 2 and a restart at level 5.
+
 ## 2027-01-01 — Pause iPhone playback with the player and release audio queues
 
 **Unreleased.** Opening the menu pauses iPhone audio without advancing

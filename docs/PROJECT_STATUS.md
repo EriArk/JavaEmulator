@@ -16,6 +16,16 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPhone OS display performance (2027-01-01)
+
+**Local source after RC 15.** Caching GLES entry points per context
+raised Infinity Blade 1.4.3 from 13.46 to 27.57 guest FPS on average
+in one [Retroid bridge comparison](checks/2027-01-01-iphone-display.md).
+A second optimization cut duplicate copies without a measurable FPS
+gain. With both changes and the measurement code removed, the player
+won the first Bloodline 2 fight and [reopened level 5](checks/2027-01-01-iphone-display.md#second-bloodline-on-the-uninstrumented-core)
+after a process restart. These are diagnostic results on one device.
+
 ## iPhone OS audio and Infinity Blade succession (2027-01-01)
 
 **Local source and Retroid diagnostics after RC 15.** Infinity Blade

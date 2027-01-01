@@ -6,6 +6,7 @@ import android.graphics.Bitmap;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.PixelCopy;
+import android.view.SurfaceHolder;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.MotionEvent;
@@ -27,7 +28,8 @@ public final class IphoneActivity extends SDLActivity {
     private SDLSurface surface;
     private Bitmap capture;
     private int[] completedFrame;
-    private boolean copying, hasFrame;
+    private final FrameCache frames = new FrameCache();
+    private boolean legacyDisplay;
     private final Handler ui = new Handler(Looper.getMainLooper());
     private boolean ready, closing;
     private int width = 320, height = 480;
@@ -35,6 +37,19 @@ public final class IphoneActivity extends SDLActivity {
     private boolean left, right, up, down, pressed, cursor;
     private long lastFrame;
     private static native long presentations();
+    private static native long surfaceSwaps();
+
+    private long displaySerial() {
+        if (!legacyDisplay) {
+            try {
+                return surfaceSwaps();
+            } catch (UnsatisfiedLinkError legacyCore) {
+                legacyDisplay = true;
+            }
+        }
+        return 0; // Historical platform bundles have no swap counter.
+    }
+
     @Override protected long presentedFrames() { return presentations(); }
     private static native void pauseGuest(boolean value);
     private static native void wakeForQuit();
@@ -64,6 +79,13 @@ public final class IphoneActivity extends SDLActivity {
     @Override protected String[] getArguments() { return new String[]{game.getAbsolutePath()}; }
     @Override protected SDLSurface createSDLSurface(Context c) {
         surface = new SDLSurface(c);
+        surface.getHolder().addCallback(new SurfaceHolder.Callback() {
+            @Override public void surfaceCreated(SurfaceHolder holder) { frames.invalidate(false); }
+            @Override public void surfaceDestroyed(SurfaceHolder holder) { frames.invalidate(false); }
+            @Override public void surfaceChanged(SurfaceHolder holder, int format, int w, int h) {
+                frames.invalidate(false);
+            }
+        });
         return surface;
     }
     @Override protected View guestSurface() { return mLayout; }
@@ -80,7 +102,7 @@ public final class IphoneActivity extends SDLActivity {
             y = y * newHeight / height;
             width = newWidth;
             height = newHeight;
-            hasFrame = false;
+            frames.invalidate(true);
             capture = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
             android.view.ViewGroup.LayoutParams layout = mLayout.getLayoutParams();
             layout.width = width;
@@ -136,19 +158,21 @@ public final class IphoneActivity extends SDLActivity {
     }
     @Override protected boolean frame(int[] pixels) {
         moveCursor();
-        if (!copying && surface.getWidth() == width && surface.getHeight() == height
-                && surface.getHolder().getSurface().isValid()) {
-            copying = true;
+        if (!closing && surface.getWidth() == width && surface.getHeight() == height
+                && surface.getHolder().getSurface().isValid() && frames.begin(displaySerial())) {
             Bitmap target = capture;
-            PixelCopy.request(surface, target, status -> {
-                copying = false;
-                if (status == PixelCopy.SUCCESS && target == capture && !closing) {
-                    capture.getPixels(completedFrame, 0, width, 0, 0, width, height);
-                    hasFrame = true;
-                }
-            }, ui);
+            try {
+                PixelCopy.request(surface, target, status -> {
+                    if (frames.complete(status == PixelCopy.SUCCESS && target == capture && !closing)) {
+                        target.getPixels(completedFrame, 0, width, 0, 0, width, height);
+                    }
+                }, ui);
+            } catch (IllegalArgumentException lostSurface) {
+                // The producer may disappear after isValid() but before the request.
+                frames.complete(false);
+            }
         }
-        if (!hasFrame) return false;
+        if (!frames.draw(cursor ? (int)y * width + (int)x : -1)) return false;
         System.arraycopy(completedFrame, 0, pixels, 0, pixels.length);
         if (cursor) {
             int cx = (int)x, cy = (int)y;
@@ -160,6 +184,45 @@ public final class IphoneActivity extends SDLActivity {
         }
         return true;
     }
+    // Only the UI thread calls these methods. Keep the last good frame
+    // visible until the replacement is ready, except across a resize.
+    static final class FrameCache {
+        private long captured, requested;
+        private boolean copying, hasFrame, dirty;
+        private int generation, requestGeneration, lastCursor;
+
+        void invalidate(boolean resize) {
+            generation++;
+            captured = 0;
+            if (resize) hasFrame = dirty = false;
+        }
+
+        boolean begin(long swaps) {
+            if (copying || (swaps != 0 && captured == swaps)) return false;
+            requested = swaps;
+            requestGeneration = generation;
+            copying = true;
+            return true;
+        }
+
+        boolean complete(boolean success) {
+            copying = false;
+            if (!success || generation != requestGeneration) return false;
+            // A swap during PixelCopy still requires another copy. Never
+            // acknowledge a newer serial than the one we requested.
+            captured = requested;
+            hasFrame = dirty = true;
+            return true;
+        }
+
+        boolean draw(int cursorPosition) {
+            if (!hasFrame || (!dirty && lastCursor == cursorPosition)) return false;
+            lastCursor = cursorPosition;
+            dirty = false;
+            return true;
+        }
+    }
+
     @Override protected void pauseCore(boolean paused) { if (ready && !closing) pauseGuest(paused); }
     private static native void setGuestSpeed(int percent);
     @Override protected void setSpeed(int percent) { setGuestSpeed(percent); }

@@ -151,3 +151,16 @@ pub extern "system" fn Java_io_github_eriark_abyssme_iphone_IphoneActivity_prese
 ) -> i64 {
     PRESENTATIONS.load(Ordering::Relaxed) as i64
 }
+
+// Count actual SDL buffer submissions, including the launch image and
+// UIKit composites. EAGL presents remain a separate guest FPS metric.
+static SWAPS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub fn swapped() {
+    SWAPS.fetch_add(1, Ordering::Relaxed);
+}
+#[no_mangle]
+pub extern "system" fn Java_io_github_eriark_abyssme_iphone_IphoneActivity_surfaceSwaps(
+    _: *mut c_void, _: *mut c_void,
+) -> i64 {
+    SWAPS.load(Ordering::Relaxed) as i64
+}
