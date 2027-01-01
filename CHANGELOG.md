@@ -87,6 +87,9 @@ runtime rebuild. A full new source bundle and 16 KiB support remain pending.
 saves](docs/checks/2027-01-01-gamepark-recovery.md) without changing the
 virtual card. If there are no in-game saves, choose whether to go back or
 start a new game. Only the previous engine can resume a QEMU checkpoint.
+A [private Retroid run](docs/checks/2027-01-01-gamepark-recovery.md#first-retroid-run)
+confirmed the recovered value after reopening. The follow-up uses the
+same dialog for an unreadable journal and hides the waiting indicator.
 
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 

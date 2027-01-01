@@ -235,4 +235,5 @@
     <string name="gamepark_empty_detail">La carte SD virtuelle restera intacte. Pour reprendre un état QEMU, utilise l’ancienne application. Commencer une nouvelle partie ici ?</string>
     <string name="gamepark_start_new">Nouvelle partie</string>
     <string name="gamepark_journal_failed">Impossible de lire les sauvegardes en toute sécurité. La carte SD virtuelle est intacte. Garde l’original et essaie de sauvegarder dans le jeu avec l’ancienne application.</string>
+    <string name="gamepark_card_title">Sauvegardes indisponibles</string>
 </resources>

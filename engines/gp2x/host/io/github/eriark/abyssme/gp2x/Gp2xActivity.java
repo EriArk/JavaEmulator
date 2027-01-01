@@ -26,7 +26,7 @@ import java.util.Properties;
 
 public final class Gp2xActivity extends HandheldActivity {
     private Gp2xPlayer session;
-    private GameMenuDialog emptyCard;
+    private GameMenuDialog cardDialog;
     private int mask;
     private boolean caanoo, touchscreen, phone, terminal;
     private boolean pdk, ezx, magx;
@@ -81,11 +81,12 @@ public final class Gp2xActivity extends HandheldActivity {
                 try (InputStream in = directionSetting.openRead()) { alternateDirections = in.read() == 1; }
                 catch (FileNotFoundException ignored) {}
             }
-            startPlayer(dir, meta, saves, null);
+            startPlayer(dir, meta, saves, spinner, null);
         } catch (IOException e) { fail(e.getMessage()); }
     }
 
-    private void startPlayer(File dir, Properties meta, File saves, byte[] confirmedEmpty) {
+    private void startPlayer(File dir, Properties meta, File saves, ProgressBar spinner, byte[] confirmedEmpty) {
+        spinner.setVisibility(android.view.View.VISIBLE);
         new Thread(()->{
             try {
                 File card=new File(dir,(ezx || magx) ? "payload.zip" : pdk ? "game.ipk" : "card.pkg");
@@ -110,40 +111,44 @@ public final class Gp2xActivity extends HandheldActivity {
                 runOnUiThread(() -> {
                     if (isDestroyed() || isFinishing()) return;
                     if (!phone && confirmedEmpty == null && e instanceof Gp2xLegacySaves.EmptyCard) {
-                        askToStart(dir, meta, saves, ((Gp2xLegacySaves.EmptyCard)e).digest);
+                        byte[] digest = ((Gp2xLegacySaves.EmptyCard)e).digest;
+                        showCardDialog(spinner, () -> startPlayer(dir, meta, saves, spinner, digest));
                     } else if (e instanceof Gp2xLegacyJournal.Unverified) {
-                        fail(getString(R.string.gamepark_journal_failed));
+                        android.util.Log.w("AbyssGP2X", e.getMessage());
+                        showCardDialog(spinner, null);
                     } else fail(e.getMessage());
                 });
             }
         }, "Starting GP2X").start();
     }
 
-    private void askToStart(File dir, Properties meta, File saves, byte[] digest) {
+    private void showCardDialog(ProgressBar spinner, Runnable startFresh) {
+        spinner.setVisibility(android.view.View.INVISIBLE);
         GameMenuDialog dialog = new GameMenuDialog(this, machineName);
-        emptyCard = dialog;
+        cardDialog = dialog;
         dialog.setOnDismissListener(ignored -> {
-            if (emptyCard != dialog) return;
-            emptyCard = null;
+            if (cardDialog != dialog) return;
+            cardDialog = null;
             if (!isDestroyed() && !isFinishing()) finish();
         });
         dialog.show();
-        dialog.page(getString(R.string.gamepark_empty_title));
-        dialog.message(getString(R.string.gamepark_empty_detail));
+        dialog.page(getString(startFresh == null ? R.string.gamepark_card_title : R.string.gamepark_empty_title));
+        dialog.message(getString(startFresh == null ? R.string.gamepark_journal_failed : R.string.gamepark_empty_detail));
         dialog.action(getString(R.string.system_back_library), android.R.drawable.ic_menu_revert, dialog::dismiss);
+        if (startFresh == null) return;
         dialog.action(getString(R.string.gamepark_start_new), android.R.drawable.ic_media_play, () -> {
-            if (emptyCard != dialog || !dialog.isShowing() || isDestroyed() || isFinishing()) return;
-            emptyCard = null;
+            if (cardDialog != dialog || !dialog.isShowing() || isDestroyed() || isFinishing()) return;
+            cardDialog = null;
             dialog.dismiss();
-            startPlayer(dir, meta, saves, digest);
+            startFresh.run();
         });
     }
 
     @Override public void onDestroy() {
-        if (emptyCard != null) {
-            emptyCard.setOnDismissListener(null);
-            emptyCard.dismiss();
-            emptyCard = null;
+        if (cardDialog != null) {
+            cardDialog.setOnDismissListener(null);
+            cardDialog.dismiss();
+            cardDialog = null;
         }
         super.onDestroy();
     }

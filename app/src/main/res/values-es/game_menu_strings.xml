@@ -134,4 +134,5 @@
     <string name="gamepark_empty_detail">La tarjeta SD virtual original se conservará intacta. Usa la aplicación anterior para reanudar un estado de QEMU. ¿Quieres empezar una partida nueva aquí?</string>
     <string name="gamepark_start_new">Empezar una partida nueva</string>
     <string name="gamepark_journal_failed">No se pudieron leer las partidas de forma segura. La tarjeta SD virtual no ha cambiado. Conserva la original e intenta guardar desde el juego en la aplicación anterior.</string>
+    <string name="gamepark_card_title">Partidas no disponibles</string>
 </resources>

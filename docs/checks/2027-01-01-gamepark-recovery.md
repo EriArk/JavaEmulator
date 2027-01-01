@@ -82,3 +82,33 @@ empty flags, wrong confirmation digests, conflicts, unchanged cards, a
 guest write and a standalone checkpoint. Local logs are under
 `build/continue-0101/caanoo/`. These runs establish neither compatibility
 with every QEMU snapshot nor a complete game or Android update result.
+
+## First Retroid run
+
+The private 90-platform ARM64 tester at `ef8be8f4` was installed in place
+in the same Android 14 guest. SHA-256
+`688e404fe7fa88926c92f301c472e2c3d8803377198409fb0026cf057f681768`.
+The original failing game started and reopened after a force-stop.
+The original digest and portable receipt matched. A separate diagnostic
+on `linux-v3` displayed green, indicating the committed `new!` rather
+than the active `old!` or the snapshot's `cccc`. Instrumentation read
+the actual saved value, checked its file CRC and compared the receipt
+and card before and after reopening. The shared Show FPS overlay read
+52, then 50 on reopen. This is a diagnostic program.
+
+The damaged payload stopped without creating portable output. The
+empty card focused **Back to library**. A returned to the shelf without
+creating either output. Opening it again, moving down and tapping
+**Start a new game** launched the diagnostic with no marker. A cold
+start skipped the prompt. Its portable save had zero files and the
+original card and receipt hashes matched. The restored Java game retained
+its profile inheritance, individual geometry and title.
+
+ADB supplied touch and key events. Inspected native 1240 × 1080, temporary
+640 × 1400, 1400 × 640 and 900 × 900 renderings, then restored the native
+display. The spinner remained visible behind the portrait prompt and the
+failure path still used a different dialog style. The follow-up hides the
+spinner while asking and uses the same game menu with only a return action
+on failure. It needs a subsequent Android check. Evidence is private under
+`build/continue-0101/device/dev3-*`. No original user card or physical
+button test was involved.

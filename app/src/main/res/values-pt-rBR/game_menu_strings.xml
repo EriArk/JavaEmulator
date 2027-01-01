@@ -234,4 +234,5 @@
     <string name="gamepark_empty_detail">O cartão SD virtual original ficará intacto. Para retomar um estado do QEMU, use o aplicativo anterior. Começar um novo jogo aqui?</string>
     <string name="gamepark_start_new">Começar um novo jogo</string>
     <string name="gamepark_journal_failed">Não foi possível ler os dados salvos com segurança. O cartão SD virtual não foi alterado. Guarde o original e tente salvar dentro do jogo no aplicativo anterior.</string>
+    <string name="gamepark_card_title">Dados salvos indisponíveis</string>
 </resources>

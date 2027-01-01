@@ -134,4 +134,5 @@
     <string name="gamepark_empty_detail">元の仮想 SD カードは変更されません。QEMU の中断状態から再開するには以前のアプリを使ってください。ここで新しくゲームを始めますか？</string>
     <string name="gamepark_start_new">新しくゲームを始める</string>
     <string name="gamepark_journal_failed">セーブデータを安全に読み取れませんでした。仮想 SD カードは変更されていません。元のカードは保管し、以前のアプリでゲーム内のセーブを試してください。</string>
+    <string name="gamepark_card_title">セーブデータを読めません</string>
 </resources>

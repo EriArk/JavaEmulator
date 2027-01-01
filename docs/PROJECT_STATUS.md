@@ -98,8 +98,10 @@ archive pins and the shipped SDL2 library are unchanged.
 **Local source.** Reproduced the offline journal error on Retroid with a
 generated card. GP2X, Wiz and Caanoo now [recover supported journals in
 memory](checks/2027-01-01-gamepark-recovery.md). All 28 Linux JNI cases
-matched expectations. Original cards and QEMU checkpoints are retained.
-Android verification of the fix and actual user cards remain open.
+matched expectations. A [private Retroid run](checks/2027-01-01-gamepark-recovery.md#first-retroid-run)
+recovered committed data, protected a damaged image and exercised both
+empty-card choices. Original cards and QEMU checkpoints are retained.
+The revised dialog styling and actual user cards remain open.
 
 ## RC 13 ARM64 published (2026-12-31)
 

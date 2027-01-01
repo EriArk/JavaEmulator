@@ -141,4 +141,5 @@
     <string name="gamepark_empty_detail">The original virtual SD will stay intact. To resume a QEMU checkpoint, use the previous app. Start a new game here?</string>
     <string name="gamepark_start_new">Start a new game</string>
     <string name="gamepark_journal_failed">AbyssME could not safely read the saves. The virtual SD is unchanged. Keep the original card and try saving in the game using the previous app.</string>
+    <string name="gamepark_card_title">Previous saves unavailable</string>
 </resources>

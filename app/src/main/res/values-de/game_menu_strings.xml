@@ -137,4 +137,5 @@
     <string name="gamepark_empty_detail">Die virtuelle SD-Karte bleibt unverändert. Einen QEMU-Speicherstand kannst du nur mit der bisherigen App laden. Hier ein neues Spiel starten?</string>
     <string name="gamepark_start_new">Neues Spiel starten</string>
     <string name="gamepark_journal_failed">Die Spielstände konnten nicht sicher gelesen werden. Die virtuelle SD-Karte ist unverändert. Behalte das Original und versuche, in der bisherigen App im Spiel zu speichern.</string>
+    <string name="gamepark_card_title">Spielstände nicht lesbar</string>
 </resources>
