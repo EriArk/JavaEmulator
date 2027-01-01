@@ -4,6 +4,36 @@ from unittest.mock import patch
 import platform_catalogue as cat
 
 
+class Arm64DownloadTest(unittest.TestCase):
+    tag = "v1.2.3-rc.20"
+    releases = "https://github.com/EriArk/JavaEmulator/releases"
+    apk = f"{releases}/download/{tag}/AbyssME-1.2.3-rc.20.apk"
+    prefix = "| Public ARM64 | 89 | 45 | "
+    row = prefix + f"[ARM64 APK]({apk}) |"
+    action = f"[Download AbyssME RC 20 for ARM64]({apk})"
+
+    def test_other_releases_and_assets_are_independent(self):
+        other = (f"[ARMv7]({self.releases}/download/v1.0.0-rc.11/AbyssME-1.0.0-rc.11-armv7.apk)\n"
+                 f"[Prerelease]({self.releases}/tag/v1.2.3-rc.19)\n"
+                 f"[Compare ARM64]({self.releases}/download/v1.2.3-rc.19/AbyssME-1.2.3-rc.19.apk)\n"
+                 f"[Sources]({self.releases}/download/v1.2.3-rc.19/AbyssME-1.2.3-rc.19-platform-sources.zip)\n")
+        cat.check_arm64_downloads(self.tag, other + self.row + "\r\n", other + self.action)
+
+    def test_stale_or_missing_apk_in_either_document(self):
+        for replacement in (self.apk.replace(self.tag, "v1.2.3-rc.19"),
+                            self.apk.replace("20.apk", "19.apk"),
+                            self.apk.replace("rc.20", "rc.19"),
+                            self.apk + ".sha256", None):
+            with self.subTest(replacement=replacement):
+                row = self.row.replace(self.apk, replacement) if replacement else self.prefix + "— |"
+                guide = self.action.replace(self.apk, replacement) if replacement else ""
+                # A matching URL elsewhere must not mask a broken download action.
+                with self.assertRaisesRegex(ValueError, "README.md"):
+                    cat.check_arm64_downloads(self.tag, row + "\n" + self.action, self.action)
+                with self.assertRaisesRegex(ValueError, "docs/releases/"):
+                    cat.check_arm64_downloads(self.tag, self.row, guide + f"\n[Comparison]({self.apk})")
+
+
 class CatalogueTest(unittest.TestCase):
     def test_standalone_handhelds_do_not_require_legacy_mame(self):
         flags = {line.split("=")[0]: False for line in

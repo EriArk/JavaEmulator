@@ -16,6 +16,16 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## ARM64 download links (2027-01-01)
+
+**Maintainer tooling.** The [catalogue check](../tools/platform_catalogue.py)
+now compares the Public ARM64 download in the README and the release
+guide with the published tag and its expected APK filename. It passed
+on RC 15 and rejected an RC 14 filename under the RC 15 tag in either
+document. [Eight offline tests](../tools/test_platform_catalogue.py) and
+20 edits to in-memory copies of the two documents passed. This checks
+the link text in source. See the [separate live download checks](checks/2027-01-01-rc15-candidates.md#public-delivery-and-in-app-upgrade).
+
 ## RC 15 ARM64 (2027-01-01)
 
 **Public release.** [GitHub](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.15) · [Release notes](releases/v1.0.0-rc.15.md) · [Checksums](releases/v1.0.0-rc.15/SHA256SUMS)

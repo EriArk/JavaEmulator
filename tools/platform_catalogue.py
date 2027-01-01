@@ -178,6 +178,16 @@ def tester_flags(data):
     return flags
 
 
+def check_arm64_downloads(tag, download, guide):
+    apk = f"https://github.com/EriArk/JavaEmulator/releases/download/{tag}/AbyssME-{tag[1:]}.apk"
+    # Only the public row and the guide's download action advertise the current APK.
+    row = match(r"(?m)^\| Public ARM64 \| ([^\r\n]*)", download, "Public ARM64 download row")
+    if not re.search(rf"\[[^\]\n]+\]\({re.escape(apk)}\)", row):
+        raise ValueError(f"Expected the README.md Public ARM64 download link to point to {apk}")
+    if not re.search(rf"\[Download\b[^\]\n]*\bARM64\b[^\]\n]*\]\({re.escape(apk)}\)", guide):
+        raise ValueError(f"Expected the Public ARM64 download link in docs/releases/{tag}.md to point to {apk}")
+
+
 def run(args):
     data = ROOT / CATALOGUE
     published = json.loads((data / "published.json").read_text(encoding="utf-8"))
@@ -219,8 +229,10 @@ def run(args):
                          ("Public ARMv7", " and ".join(labels[i] for i in sorted(armv7)))):
         if not re.search(rf'^\| {row} \| {re.escape(content)}(?:,| \|)', download, re.M):
             raise ValueError(f"Review the authored {row} download row; expected {content}")
-    if f"(docs/releases/{published['tag']}.md)" not in download:
+    guide = f"docs/releases/{published['tag']}.md"
+    if f"({guide})" not in download:
         raise ValueError("Review the release notes link in the Download section")
+    check_arm64_downloads(published["tag"], download, (ROOT / guide).read_text(encoding="utf-8"))
     print(f"{published['tag']}: {len(public)} public ARM64, {len(armv7)} ARMv7; "
           f"{len(tester-public)} additional tester shelves, {len(tester)} total.")
 

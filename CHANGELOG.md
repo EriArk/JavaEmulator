@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-01 — Check both Public ARM64 download links
+
+**Maintainer tooling.** The [catalogue check](tools/platform_catalogue.py)
+rejects a missing or outdated APK link in the README or current release
+guide. The older ARMv7 channel keeps its own version. No APK change.
+
 ## 2027-01-01 — AbyssME 1.0.0 RC 15 for ARM64
 
 **Released.** [Public RC 15](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.15)
