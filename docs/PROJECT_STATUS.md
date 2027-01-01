@@ -18,7 +18,7 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## iPhone OS development (#67, 2027-01-01)
 
-**Unreleased RC 15 source and private Retroid checks.** [Eleven original ARMv7 probes and a closed
+**Signed RC 15 candidates and private Retroid checks.** [Eleven original ARMv7 probes and a closed
 game test](checks/2027-01-01-iphone-armv7.md) cover ES 1.1 and 2.0,
 landscape touch, saves, exit, text conversion and Android provider calls.
 Infinity Blade 1.4.3 resumed at the castle gates after two victories and
@@ -28,8 +28,10 @@ recipe](checks/2027-01-01-iphone-gles20.md) now restores the tested
 source changes. These changes are absent from RC 14. Full playability
 is unconfirmed. Two additional dungeon victories reached level 3.
 A [clean rebuild](checks/2027-01-01-iphone-gles20.md#clean-android-arm64-rebuild)
-supplied both libraries for the fourth fight. The public and tester
-platform selections remain 89 and 90, respectively.
+supplied both libraries for the last three fights. Six victories
+reached level 4 in the diagnostic build. [Both signed candidates](checks/2027-01-01-rc15-candidates.md)
+reached the tutorial after in-place upgrades. The 90-platform Tester
+also reloaded the gate checkpoint. Public retains 89 platforms.
 
 ## RC 14 ARM64 (2027-01-01)
 

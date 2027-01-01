@@ -18,7 +18,10 @@ combines the ARMv7 guest changes with matching SDL and 16 KiB native
 alignment. A Retroid diagnostic reopened the dungeon checkpoint in
 Infinity Blade 1.4.3 and reached level 3 after a fourth fight. The
 platform supplement now includes the rebuild recipe and corresponding
-source inputs. No games are bundled.
+source inputs. The same diagnostic reached level 4 after six victories.
+[Signed install checks](docs/checks/2027-01-01-rc15-candidates.md)
+covered Public RC 14 and Tester RC 13 upgrades. Both played the tutorial
+and Tester reloaded the gate checkpoint. No games are bundled.
 
 ## 2027-01-01 — iPhone OS rendering, input and saves
 

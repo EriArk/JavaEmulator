@@ -2,7 +2,7 @@
 
 ## Scope
 
-Private development builds on a Retroid Pocket Classic running Android 14,
+The diagnostic runs used a Retroid Pocket Classic running Android 14,
 in a separate Android user. Input came from ADB. The emulator ran the
 original app's ARMv7 slice with an ES 2.0 context. The installed diagnostic
 package had its own sandbox, a debug signature and a subset of platforms.
@@ -253,3 +253,24 @@ results above come from the AbyssME host and its own touchHLE changes.
 No complete playthrough, physical button test or listening check. A
 SurfaceFlinger presentation rate measures Android composition. It does not
 establish the frame rate of the guest game.
+
+## From the dungeon to the tower
+
+The same dev31 session reached a fifth victory, with 303 XP shown and a
+balance of 1,486 gold. Equipping the Rusty Ring with in-game gold brought
+magic to 5. Against the level 5 Iron Golem, the healing gesture lit the
+on-screen symbol and health rose from 35 to 405. The sixth victory brought
+the character to level 4 with 1,553 gold. Two attack points raised the
+displayed total from 9 to 11. At the spiral stairs, the save digest matched
+before and after a normal exit from the player. Retained private checks
+include `dev31-xp5`, `dev31-heal3`, `dev31-supersix`, `dev31-sixrewards`,
+`dev31-stats6` and `ib-dev31-spire-exit.sha`. A fourth-level save was
+kept separately from the release packages.
+
+## Signed RC 15 on the same handheld
+
+The [separate package checks](2027-01-01-rc15-candidates.md#retroid-pocket-classic)
+start with the old library cards in Public RC 14 and Tester RC 13. Both
+signed RC 15 packages ran the same tutorial. In Tester we also won the
+bridge fight and reloaded the checkpoint at the gate, with one potion.
+The six victories above describe a separate diagnostic installation.
