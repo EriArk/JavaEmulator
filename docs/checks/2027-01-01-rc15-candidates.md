@@ -90,3 +90,43 @@ tests. The in-app delivery checks are recorded separately.
 The [longer run](2027-01-01-iphone-armv7.md#from-the-dungeon-to-the-tower)
 used a diagnostic build. No full campaign, physical controller or
 listening result is claimed. Issue #67 remains open.
+
+## Public delivery and in-app upgrade
+
+Published the [ARM64 prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.15)
+on 1 January. All six GitHub asset lengths and digests matched.
+The APK downloaded over HTTPS matched the installed APK by SHA-256.
+See [the five file checksums](../releases/v1.0.0-rc.15/SHA256SUMS).
+Signed public revision **30** offered only build 358 and retained the
+45 catalogue games. The public response matched the signed envelope.
+The download page passed 43 focused checks and ten isolated HTTP
+requests before deployment. Ten production languages passed the
+version, notes, download and metadata checks. The unified, phone and
+handheld routes returned the ARM64 RC 15 APK. ARMv7 still pointed
+to RC 11. We did not build or install an ARMv7 package in this pass.
+
+For the delivery test, **Library transfer** exported one public game
+with its saves and settings. We installed the verified public RC 13
+in the temporary Android user and restored that backup. It reported
+one imported game and no failures.
+
+1. Enabled daily notifications in RC 13 and used ADB to run Android's
+   registered job once. Android recorded the RC 15 notification. The
+   already open updates screen in RC 13 showed its previous result.
+   We reopened **Archive → App updates** to see the [176 MB offer](../../screenshots/development/2027-01-01-rc15/public-offer.png).
+   A notification tap was not tested.
+2. Selected [Download and verify](../../screenshots/development/2027-01-01-rc15/public-focus.png)
+   with injected D-pad and A events. Allowed installation from this
+   source in the test user and confirmed Android's update prompt.
+   Build 358 replaced 356 with the same application UID. The installed
+   APK digest matched the published RC 15 above.
+3. Opened the restored library card from Home. The game resumed
+   facing the Horned Guardian on the bridge with 540 health.
+   The [updated screen](../../screenshots/development/2027-01-01-rc15/public-current.png)
+   kept daily notifications and unmetered downloads enabled. No further
+   update was offered.
+
+## Tester delivery
+
+The signed APK and signed revision 24 are staged for the existing
+private channel. Distribution and the on-device channel check are pending.

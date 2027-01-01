@@ -11,9 +11,15 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
-## 2027-01-01 — ARM64 RC 15 candidate
+## 2027-01-01 — AbyssME 1.0.0 RC 15 for ARM64
 
-**Unreleased.** The [clean iPhone OS rebuild](docs/checks/2027-01-01-iphone-gles20.md#clean-android-arm64-rebuild)
+**Released.** [Public RC 15](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.15)
+retains all 89 platforms. Update from public RC 13 or RC 14 through
+**Archive → App updates**. On Retroid Pocket Classic the live RC 13
+upgrade kept the library and resumed Infinity Blade 1.4.3 on the bridge.
+ARMv7 stays on RC 11. The separate 90-platform Tester is staged.
+
+The [clean iPhone OS rebuild](docs/checks/2027-01-01-iphone-gles20.md#clean-android-arm64-rebuild)
 combines the ARMv7 guest changes with matching SDL and 16 KiB native
 alignment. A Retroid diagnostic reopened the dungeon checkpoint in
 Infinity Blade 1.4.3 and reached level 3 after a fourth fight. The
@@ -25,7 +31,7 @@ and Tester reloaded the gate checkpoint. No games are bundled.
 
 ## 2027-01-01 — iPhone OS rendering, input and saves
 
-**Local development.** [Retroid checks](docs/checks/2027-01-01-iphone-armv7.md)
+**RC 15.** [Retroid checks](docs/checks/2027-01-01-iphone-armv7.md)
 now cover both landscape directions, save replacement and reopening,
 and nine CommonCrypto calls through Android. A private build resumed
 Infinity Blade 1.4.3 after winning the bridge fight. The iPhone OS

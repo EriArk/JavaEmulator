@@ -16,9 +16,20 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## RC 15 ARM64 (2027-01-01)
+
+**Public release.** [GitHub](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.15) · [Release notes](releases/v1.0.0-rc.15.md) · [Checksums](releases/v1.0.0-rc.15/SHA256SUMS)
+
+Public revision 30 offers build 358 through **Archive → App updates**.
+Public retains all 89 platforms. ARMv7 stays on RC 11.
+The [Retroid delivery check](checks/2027-01-01-rc15-candidates.md#public-delivery-and-in-app-upgrade)
+restored a game and its save in RC 13, installed RC 15 through the
+app and resumed at the bridge. The 90-platform Tester passed its
+direct installation check. Its Nextcloud update is pending.
+
 ## iPhone OS development (#67, 2027-01-01)
 
-**Signed RC 15 candidates and private Retroid checks.** [Eleven original ARMv7 probes and a closed
+**RC 15 and private Retroid checks.** [Eleven original ARMv7 probes and a closed
 game test](checks/2027-01-01-iphone-armv7.md) cover ES 1.1 and 2.0,
 landscape touch, saves, exit, text conversion and Android provider calls.
 Infinity Blade 1.4.3 resumed at the castle gates after two victories and
@@ -37,12 +48,12 @@ also reloaded the gate checkpoint. Public retains 89 platforms.
 
 **Public release.** [GitHub](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.14) · [Release notes](releases/v1.0.0-rc.14.md) · [Downloads and in-app update](checks/2027-01-01-rc14-candidates.md#public-delivery-and-in-app-update)
 
-Public revision 29 offers build 357 through **Archive → App updates**.
+Public revision 29 offered build 357 through **Archive → App updates**.
 A Retroid Pocket Classic downloaded and installed this update from public
 RC 13. The [build and save checks](checks/2027-01-01-rc14-candidates.md)
 at `8debde73` cover both signed editions. Public retains 89 platforms.
 ARMv7 stays on RC 11. The separate 90-platform Tester passed its signed
-installation check. Nextcloud distribution is still pending.
+installation check. The RC 14 Tester was staged but never published.
 
 The same generated Caanoo card reproduced the reported error on RC 13
 and read its committed save on RC 14. No player card, physical controls

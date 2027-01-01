@@ -12,7 +12,7 @@ Explore the history of Java phones, early smartphones, Japanese carrier games, p
 | Public ARM64 | Combined ARM64 tester | Development roadmap |
 | :---: | :---: | :---: |
 | **89 platforms** | **90 platforms** | **96 planned platforms** |
-| 1.0.0 RC 14 | Experimental development build | 6 remaining |
+| 1.0.0 RC 15 | Experimental development build | 6 remaining |
 <!-- release-summary:end -->
 
 <p align="center">
@@ -29,21 +29,21 @@ Explore the history of Java phones, early smartphones, Japanese carrier games, p
 
 ## Download
 
-**AbyssME 1.0.0 RC 14 for ARM64** requires Android 10 or newer. The ARMv7 download remains on RC 11.
+**AbyssME 1.0.0 RC 15 for ARM64** requires Android 10 or newer. The ARMv7 download remains on RC 11.
 
-**On public RC 13?** Back up first. In **Archive → App updates**, choose RC 14, then **Download and verify**. Confirm the update in Android. Daily notifications are optional. On public RC 12, download the APK below and install over your current app. If you use RC 11 or earlier, keep the old app installed. [Back up and restore your library](docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12) and transfer Symbian / N-Gage phones separately. Check the restored saves and profiles before removing anything.
+**On public RC 13 or RC 14?** Back up first. In **Archive → App updates**, choose RC 15, then **Download and verify**. Confirm the update in Android. Daily notifications are optional. On public RC 12, download the APK below and install over your current app. If you use RC 11 or earlier, keep the old app installed. [Back up and restore your library](docs/LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12) and transfer Symbian / N-Gage phones separately. Check the restored saves and profiles before removing anything.
 
 | Edition | Included platforms | Archive titles compatible with edition | Download |
 | --- | --- | ---: | --- |
-| Public ARM64 | 89 | 45 | [ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.14/AbyssME-1.0.0-rc.14.apk) |
+| Public ARM64 | 89 | 45 | [ARM64 APK](https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.15/AbyssME-1.0.0-rc.15.apk) |
 | Public ARMv7 | Java ME and Mophun | 3 | [ARMv7 APK (RC 11)](https://github.com/EriArk/JavaEmulator/releases/download/v1.0.0-rc.11/AbyssME-1.0.0-rc.11-armv7.apk) |
 | Combined tester | 90 | 45 | [Join Discord for the tester](https://abysstail.art/discord) |
 
 The public ARM64 APK requires 64-bit ARM support; ARMv7 requires 32-bit ARM support. The **90-platform experimental tester is distributed separately through Discord**, not through the public GitHub release or website download buttons. Some additional engines still need compatibility, stability or redistribution work.
 
-RC 14 can recover supported pending saves on Caanoo, GP2X and Wiz while keeping the original virtual card. It also improves shared button layouts, folder installs and GP32 previews. The 30 platforms added in RC 13 are experimental. Game compatibility varies.
+RC 15 improves iPhone OS graphics, landscape touch and saves. On Retroid Pocket Classic, Infinity Blade 1.4.3 resumed at the bridge after the public in-app update. The game is not included. The 30 platforms added in RC 13 are experimental. Game compatibility varies.
 
-[Release notes](docs/releases/v1.0.0-rc.14.md) · [Release verification](docs/checks/2027-01-01-rc14-candidates.md) · [APK checksums](docs/releases/v1.0.0-rc.14/SHA256SUMS) · [Changelog](CHANGELOG.md)
+[Release notes](docs/releases/v1.0.0-rc.15.md) · [Release verification](docs/checks/2027-01-01-rc15-candidates.md) · [APK checksums](docs/releases/v1.0.0-rc.15/SHA256SUMS) · [Changelog](CHANGELOG.md)
 
 ## Explore the Museum
 
@@ -211,7 +211,7 @@ For developers, the ordinary debug build includes Java ME and Mophun:
 ./gradlew :app:assembleFdroidDebug
 ```
 
-Combined ARM64 builds require additional pinned source trees, native dependencies, prepared inputs and build flags. Use the [release build instructions](docs/releases/v1.0.0-rc.14.md#build-inputs), [build workflow](docs/REMOTE_BUILDS.md) and [Symbian preparation guide](engines/symbian/DISTRIBUTION.md). A compiled module or local probe is not a released engine.
+Combined ARM64 builds require additional pinned source trees, native dependencies, prepared inputs and build flags. Use the [release build instructions](docs/releases/v1.0.0-rc.15.md#build-inputs), [build workflow](docs/REMOTE_BUILDS.md) and [Symbian preparation guide](engines/symbian/DISTRIBUTION.md). A compiled module or local probe is not a released engine.
 
 ## Credits and licensing
 
