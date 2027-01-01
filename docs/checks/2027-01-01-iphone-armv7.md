@@ -22,7 +22,7 @@ python3 es2_triangle.py --mode msaa ES2MSAA.ipa
 
 | Test | IPA SHA-256 | Private check |
 | --- | --- | --- |
-| ES 1.1 indexed arrays | `420e6959e4e95f581a4c2f03d0ce859fc00328adf7c5819d62af5b266fc2fd2d` | dev13 |
+| ES 1.1 client arrays | `420e6959e4e95f581a4c2f03d0ce859fc00328adf7c5819d62af5b266fc2fd2d` | dev13 |
 | ES 2.0 triangle | `6e9564a9018edb8f223bc3774091e4ab99f98bd1274ab67ba703f941d66eb083` | dev01 |
 | ES 2.0 multisample resolve | `0ae92cdb203d87d53e18adb4bb2f755fd240ba5c0f33588ad53e0abd48453b0f` | dev13 |
 
@@ -142,6 +142,81 @@ Private records include `fx-dev25-cc`, `fx-dev25-save1`,
 and dev26 diagnostic package SHA-256 values were
 `34b1315bbbfae3aa21065cd088214db92686ac3a3f10941b367accf486ca03e3`
 and `a31f9af8e9c212c350328d102e75aa84c1bf6b567fc523eeafbd7ef52cd802eb`.
+
+## Two fights, equipment and settings
+
+The optimized dev27 stopped copying the EAGL color buffer for Core
+Animation geometry queries. The two-sample readback still passed on
+three frames with two touches. After a cold start the game resumed at
+the Marrow Fiend. A potion restored 540 health. Directional parries,
+blocks and swipes reached the finishing bonus and level 2. The HUD
+showed 16–20 FPS at several points during this encounter. Those are
+spot readings, not a sustained rate. Spending two skill points raised
+attack from 5 to 7. At the castle gates the wallet showed 317 gold.
+
+In dev29 a cold start restored the gates and matched the previous
+`SwordSave.bin` digest. Character showed level 2, attack 3 + 4 and
+317 gold. Inventory showed 103 XP on the steel sword. Store and Options
+opened. The player enlarged the dodge controls, opened the chest and
+equipped a bronze axe. After updating the diagnostic APK again, dev30
+restored the same game record, kept the new slider position and showed
+the axe equipped. Private records include `dev27-upgrade`,
+`dev27-confirm`, `dev29-char`, `dev29-inventory`, `dev29-equipped`,
+`dev30-dodge` and `dev30-bronze2`.
+
+## Four more original probes
+
+From [engines/iphone/tests](../../engines/iphone/tests), create each
+guest in a separate Python process. Use a fresh sandbox for the first
+save run and keep the same installation for the second.
+
+```sh
+python3 es2_triangle.py --mode rgb565 ES2RGB565.ipa
+python3 save_edges.py SaveEdges.ipa
+python3 quit_save.py QuitSave.ipa
+python3 wide_values.py WideValues.ipa
+```
+
+| Guest | IPA SHA-256 | Retroid |
+| --- | --- | --- |
+| RGB565 | `09f7e4062c80a71f4df8856839c6ad83a17f315d098db11aae34b22fe8f76fd6` | dev28 |
+| Save Edges | `aae552f93a517f39a98f38adb8955c368dd86dc5efe2aeb1e7e2ebd8f580c460` | dev29 |
+| Quit Save | `6edbfc61e8462bc22905c0a8d8c144a4dcfa35ade4b95770f54e4bc0cbbf4046` | dev30 |
+| Wide Values | `04f5e0bf8d00297586357d5d0bb13bc288656f705c28d47857d3e80c0c359866` | dev30 |
+
+* RGB565 caught an incorrect multisampling advertisement in dev27.
+  In dev28 the ES 1.1 → ES 2.0 → ES 1.1 checks passed. The indexed
+  resolve presented cyan and then yellow with a black corner and no GL
+  error. See the [binding input review](2027-01-01-iphone-gles20.md).
+* Save Edges matched all 14 log messages. Atomic replacement of a
+  timestamped filename kept an open handle readable. POSIX rename
+  replaced an existing file. A Foundation move to an existing name
+  returned an NSError and preserved both files. Two invalid removal
+  paths preserved their directories. A nonempty directory kept its
+  child, returned Darwin error 66 and supplied a description.
+* Quit Save opened and truncated its own file after a requested
+  2,050 ms delay in the termination delegate. It waited a further 650 ms,
+  wrote and closed the new record and requested a ten-second sleep.
+  The runtime logged the idle timeout and returned to the shelf. A fresh
+  process verified all 15 bytes, printed PASS and took the quick exit.
+  These are programmed delays. The logs did not measure wall time.
+  Only the isolated Android iPhone process has the 2.5 second scheduler
+  deadline, with a one-second grace period for recent writes up to four
+  seconds total. This cannot protect arbitrary non-atomic saves or
+  interrupt a blocking host call.
+* Wide Values read 4096 before the comma in `4096,LODBias=1` and
+  reported 16 guest bytes consumed. Negative overflow returned the
+  unsigned maximum and error 34. The signed hexadecimal zero, both wide
+  scan counts and seven UTF-32LE cases passed. The latter include a
+  length query, bounded buffers, a surrogate pair, a split pair and
+  an embedded NUL. No texture quality comparison follows from this test.
+
+The retained diagnostics include `fx-dev28-tap`, `fx-dev29-edges`,
+`fx-dev30-quit-exited`, `fx-dev30-quit-again` and `fx-dev30-wide`.
+The dev30 APK SHA-256 was
+`e344f9842f758f6cc6b02238feb3097d7fd29dddbd1d160c4e8cb3556e52043c`.
+The probe generators are original 0BSD test sources. The authorized
+game, screenshots and saves are excluded from distribution.
 
 ## Independent checks and limits
 

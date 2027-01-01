@@ -8,10 +8,13 @@ import re
 import sys
 import unittest
 
-from cargo_cache import checked
 from notice_inventory import NOTICE, ROOT, declaration, graph
 
-INVENTORY = 'c0dfea876c0b3865a7644aae75fd5f88b1e8bcd90ca2fdb45b0784a771abb874'
+INVENTORIES = {
+    # Original review, then the ES2 generator and binding include.
+    'c0dfea876c0b3865a7644aae75fd5f88b1e8bcd90ca2fdb45b0784a771abb874',
+    'e70b6440790b063706700d4a759c43ebf0c62c623bc51c3df7612148cf7f7107',
+}
 
 
 class NoticeTests(unittest.TestCase):
@@ -83,7 +86,9 @@ class EvidenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         data = (review / 'inventory.json').read_bytes()
-        cls.data = json.loads(checked(data, INVENTORY, 'inventory.json'))
+        if sha256(data).hexdigest() not in INVENTORIES:
+            raise ValueError('Unreviewed notice inventory')
+        cls.data = json.loads(data)
         cls.files = {name: (review / name).read_bytes() for name in cls.data['files']}
 
     def test_retained_bytes(self):

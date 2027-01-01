@@ -19,7 +19,12 @@ and nine CommonCrypto calls through Android. A private build resumed
 Infinity Blade 1.4.3 after winning the bridge fight. The iPhone OS
 FPS overlay counts guest submissions when rendering with EAGL.
 Exiting a game stuck in a termination callback now releases the guest
-process at a scheduler boundary.
+process at a scheduler boundary. The next private build kept level 2,
+equipment and the dodge button setting after another fight. Further
+fixes cover RGB565 framebuffers, wide number parsing, Foundation move
+conflicts and a bounded grace period for saves during exit. The
+[offline recipe](docs/checks/2027-01-01-iphone-gles20.md) includes
+the source patches and a check of the two final Android links.
 
 ## 2027-01-01 — AbyssME 1.0.0 RC 14 for ARM64
 

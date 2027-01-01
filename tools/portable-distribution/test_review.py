@@ -52,7 +52,9 @@ class Review(unittest.TestCase):
     def test_candidate_recipe_from_archive(self):
         selector = 'tools/remote-build/iphone_candidate.py'
         recipe = {path: path.encode() for path in review.IPHONE_RECIPE}
-        self.assertEqual(len(recipe), 14)
+        self.assertEqual(len(recipe), 16)
+        self.assertIn('engines/iphone/armv7.patch', recipe)
+        self.assertIn('engines/iphone/arm64-halt.patch', recipe)
         requested = {selector, *recipe}
         self.assertFalse(requested - review.inputs(set()))
         digest = sha256(b''.join(name.encode() + b'\0' + sha256(data).digest()

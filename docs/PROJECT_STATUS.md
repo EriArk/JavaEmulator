@@ -18,13 +18,15 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## iPhone OS development (#67, 2027-01-01)
 
-**Private Retroid checks.** [Seven original ARMv7 probes and a closed
+**Private Retroid checks.** [Eleven original ARMv7 probes and a closed
 game test](checks/2027-01-01-iphone-armv7.md) cover ES 1.1 and 2.0,
-landscape touch coordinates, save replacement and Android provider calls.
-Infinity Blade 1.4.3 resumed after the bridge fight with the earned gold
-and sword XP. A later build reopened the Marrow Fiend encounter. Input
-came from ADB. These changes are absent from RC 14. Full playability is
-unconfirmed.
+landscape touch, saves, exit, text conversion and Android provider calls.
+Infinity Blade 1.4.3 resumed at the castle gates after two victories and
+retained level 2, a newly equipped weapon and a changed dodge control
+size across diagnostic builds. Input came from ADB. The [offline
+recipe](checks/2027-01-01-iphone-gles20.md) now restores the tested
+source changes. These changes are absent from RC 14. Full playability
+is unconfirmed.
 
 ## RC 14 ARM64 (2027-01-01)
 

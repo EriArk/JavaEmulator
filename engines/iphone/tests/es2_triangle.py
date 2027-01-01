@@ -5,6 +5,7 @@
     python3 es2_triangle.py Triangle.ipa
     python3 es2_triangle.py --mode es1 ES1Arrays.ipa
     python3 es2_triangle.py --mode msaa ES2MSAA.ipa
+    python3 es2_triangle.py --mode rgb565 ES2RGB565.ipa
     python3 es2_triangle.py --mode landscape-right GLRight.ipa
     python3 es2_triangle.py --mode landscape-left GLLeft.ipa
 
@@ -59,6 +60,7 @@ FIXTURES = {
     'es2': Fixture('Triangle', 'ES2 Triangle', 'es2triangle', 'ES2'),
     'es1': Fixture('ES1Arrays', 'ES1.1 Arrays', 'es1arrays', 'ES1'),
     'msaa': Fixture('ES2MSAA', 'ES2 MSAA', 'es2msaa', 'MSAA'),
+    'rgb565': Fixture('ES2RGB565', 'ES2 RGB565', 'es2rgb565', 'RGB565'),
     'landscape-right': Fixture('GLRight', 'GL Landscape Right', 'glright', 'RIGHT'),
     'landscape-left': Fixture('GLLeft', 'GL Landscape Left', 'glleft', 'LEFT'),
 }
@@ -254,7 +256,8 @@ def link_program(program, status):
 
 
 def guest(mode='es2'):
-    es1, msaa = mode == 'es1', mode == 'msaa'
+    es1, msaa = mode == 'es1', mode in ('msaa', 'rgb565')
+    rgb565 = mode == 'rgb565'
     # Controller-only launch, deliberately no orientation key in Info.plist.
     orientation = {'landscape-right': 3, 'landscape-left': 4}.get(mode)
     api = 1 if es1 else 2
@@ -408,6 +411,28 @@ def guest(mode='es2'):
     check('API', expected=api)
     note('context API=%d' % api)
 
+    if rgb565:
+        # Do not advertise ES2-only multisampling to an ES1 context.
+        extension = string('GL_APPLE_framebuffer_multisample')
+        alt, props, internal = slot(), slot(), slot()
+        msg(host('EAGLContext'), 'alloc')
+        msg(R0, 'initWithAPI:', 1)
+        nonzero('ES1 context')
+        store(alt)
+        for ctx, name in ((alt, 'ES1'), (context, 'ES2'), (alt, 'ES1 again')):
+            msg(host('EAGLContext'), 'setCurrentContext:', ctx)
+            check('switch ' + name)
+            call('glGetString', 0x1f03)  # GL_EXTENSIONS
+            nonzero('extensions ' + name)
+            call('strstr', R0, extension)
+            if ctx is alt:
+                check(name + ' MSAA', expected=0)
+            else:
+                nonzero(name + ' MSAA')
+        msg(host('EAGLContext'), 'setCurrentContext:', context)
+        check('restore ES2')
+        note('ES1 ES2 ES1 capabilities OK')
+
     fbo('glGenRenderbuffers', 1, render.addr)
     nonzero('renderbuffer', render)
     fbo('glBindRenderbuffer', rb, render)
@@ -415,6 +440,17 @@ def guest(mode='es2'):
     drawable = slot()
     store(drawable)
     nonzero('layer')
+    if rgb565:
+        def constant(text):
+            obj = formats.put(0, 0x7c8, string(text), len(text))
+            relocations[obj] = '___CFConstantStringClassReference'
+            return obj
+
+        msg(host('NSDictionary'), 'dictionaryWithObject:forKey:',
+            constant('RGB565'), constant('ColorFormat'))
+        nonzero('properties')
+        store(props)
+        msg(drawable, 'setDrawableProperties:', props)
     if orientation:
         rect = [slot() for _ in range(4)]
         for target, name in ((view, 'view'), (drawable, 'layer')):
@@ -423,6 +459,9 @@ def guest(mode='es2'):
             check(name + ' height', rect[3], bounds[2])
     msg(context, 'renderbufferStorage:fromDrawable:', rb, drawable)
     check('storage')
+    if rgb565:
+        fbo('glGetRenderbufferParameteriv', rb, 0x8d44, internal.addr)
+        check('drawable format', internal, 0x8d62)
     for size, half, key in [(width, x, 0x8d42), (height, y, 0x8d43)]:
         fbo('glGetRenderbufferParameteriv', rb, key, size.addr)
         if mode == 'es2':
@@ -443,8 +482,8 @@ def guest(mode='es2'):
         call('glGenRenderbuffers', 1, ms_render.addr)
         nonzero('MSAA renderbuffer', ms_render)
         call('glBindRenderbuffer', rb, ms_render)
-        # RGBA8 matches the drawable. Drivers may round the requested count up.
-        call('glRenderbufferStorageMultisampleAPPLE', rb, 2, 0x8058, width, height)
+        # Match the drawable format. Drivers may round the requested count up.
+        call('glRenderbufferStorageMultisampleAPPLE', rb, 2, 0x8d62 if rgb565 else 0x8058, width, height)
         call('glGetError')
         check('MSAA storage', expected=0)
         call('glGetRenderbufferParameteriv', rb, 0x8cab, samples.addr)
@@ -548,6 +587,12 @@ def guest(mode='es2'):
 def macho(mode='es2'):
     code = (text, strings)
     writable = (data, selectors, classes, objects, classlist, formats, functions)
+    # The RGB565 guest also switches contexts three times. Give the extra
+    # assertions a page without changing the other probe images.
+    text_size = 0x3000 if mode == 'rgb565' else 0x2000
+    strings.base = 0x3000 if mode == 'rgb565' else 0x2800
+    for section in writable:
+        section.base = 0x1000 + text_size + (section.base & 0xfff)
     # A caller can generate several independent archives in the same interpreter.
     for section in code + writable:
         section.raw.clear()
@@ -559,7 +604,7 @@ def macho(mode='es2'):
     # The first segment is __PAGEZERO. External relocation offsets are thus
     # absolute addresses. Functions instead use LC_DYSYMTAB indirect indices.
     names = ['_' + f for f in imports] + sorted(set(relocations.values()))
-    link = Section('__LINKEDIT', 0x3000)  # file offsets
+    link = Section('__LINKEDIT', text_size + 0x1000)  # file offsets
     symoff = link.put()
     pool = bytearray(b' \0')
     for name in names:
@@ -583,9 +628,9 @@ def macho(mode='es2'):
         commands.append(cmd)
 
     segment('__PAGEZERO', 0, 4096, 0, 0, 0)
-    segment('__TEXT', 0x1000, 8192, 0, 8192, 5, code)
-    segment('__DATA', 0x3000, 4096, 8192, 4096, 3, writable)
-    segment('__LINKEDIT', 0x4000, 4096, link.base, len(link.raw), 1)
+    segment('__TEXT', 0x1000, text_size, 0, text_size, 5, code)
+    segment('__DATA', data.base, 4096, text_size, 4096, 3, writable)
+    segment('__LINKEDIT', data.base + 4096, 4096, link.base, len(link.raw), 1)
     commands.append(words(2, 24, symoff, len(names), stroff, len(pool)))
     commands.append(words(11, 80, 0, 0, 0, 0, 0, len(names), 0, 0, 0, 0, 0, 0,
                           indirect, len(imports), extrel, len(relocations), 0, 0))

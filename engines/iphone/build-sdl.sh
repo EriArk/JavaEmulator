@@ -38,6 +38,23 @@ case $# in
     *) echo "Usage: sh $0 [platform-source-zip]" >&2; exit 2 ;;
 esac
 
+# The pinned NDK no longer declares ALooper_pollAll for new builds. SDL polls
+# once per update without blocking. A wake or callback simply defers the
+# queue until the next update. Patch only this pinned disposable copy.
+python3 -B - "$src/src/sensor/android/SDL_androidsensor.c" <<'PY'
+import hashlib
+from pathlib import Path
+import sys
+
+sensor = Path(sys.argv[1])
+data = sensor.read_bytes()
+old = b'ALooper_pollAll(0, NULL, &events, (void**)&source)'
+if (hashlib.sha256(data).hexdigest() != 'a38304c6567eb3ee8fe1efa94f87cf4ebad99e276345b6f0235ce22469b854f2'
+        or data.count(old) != 1):
+    raise SystemExit('Unexpected SDL Android sensor source')
+sensor.write_bytes(data.replace(old, old.replace(b'pollAll', b'pollOnce')))
+PY
+
 # Preserve SDL_GetRevision() when building outside Git. Build no other targets.
 cmake -S "$src" -B "$work/obj" -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \

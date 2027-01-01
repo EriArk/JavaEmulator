@@ -22,8 +22,15 @@ set(ANDROID_STL c++_shared CACHE STRING "")
 set(ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES ON CACHE BOOL "")
 include("$ENV{ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake")
 EOF
+# Use the platform JCA provider on Android. Name the JNI object by its
+# source digest so Cargo also relinks when only the C bridge changed.
+mkdir -p target
+bridge_sha=$(sha256sum src/android_cipher.c)
+bridge="$PWD/target/abyss-cipher-${bridge_sha%% *}.o"
+"$CC_aarch64_linux_android" -std=c11 -fPIC -fvisibility=hidden -O2 -Wall -Wextra -Werror \
+    -c src/android_cipher.c -o "$bridge"
 # The final cdylib link is performed by Rust outside CMake. Keep the page
 # size request on the target library, without changing host build scripts.
 cargo rustc --locked --release --target aarch64-linux-android --lib \
     --no-default-features --features touchHLE_openal_soft_wrapper/static \
-    -- -C link-arg=-Wl,-z,max-page-size=16384
+    -- -C "link-arg=$bridge" -C link-arg=-Wl,-z,max-page-size=16384

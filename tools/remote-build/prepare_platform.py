@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Consolidate the public ARM64 release layers with a newly reviewed board kit, offline."""
+"""Prepare a public ARM64 platform pair from release layers or a pinned iPhone rebuild base."""
 import argparse
 from contextlib import ExitStack
 from hashlib import sha256
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
@@ -93,6 +94,32 @@ def layers(paths, boards, stack):
     return inputs, sources
 
 
+def premerged_pair(stack, directory, inputs_sha256, sources_sha256):
+    """Keep both pinned ZIPs open for the selector and the streaming writers."""
+    data = Path(directory) / 'platform-inputs.zip'
+    code = Path(directory) / 'platform-sources.zip'
+    for path, pin in ((data, inputs_sha256), (code, sources_sha256)):
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f'Expected a regular platform archive: {path}')
+        platform.check_pin(path, pin)
+
+    def members(path):
+        # Check the full namespace before a dict can hide a duplicate or case alias.
+        kit.check_paths(path, ('',))
+        archive = stack.enter_context(ZipFile(path))
+        files = {}
+        for entry in archive.infolist():
+            if (entry.is_dir() or ':' in entry.filename or
+                    stat.S_IFMT(entry.external_attr >> 16) not in (0, stat.S_IFREG)):
+                raise ValueError(f'Unexpected platform member in {path.name}: {entry.filename}')
+            files[entry.filename] = (archive, entry)
+        if path == data:
+            platform.check_inputs(archive)
+        return files
+
+    return members(data), members(code)
+
+
 def write(path, files):
     with ZipFile(path, 'x') as out:
         for name, value in sorted(files.items()):
@@ -114,19 +141,30 @@ def write(path, files):
     return f'{digest.hexdigest()}  {path.name}'
 
 
-def prepare(directories, boards, target, *, iphone_candidate=None, iphone_credits=None):
+def prepare(directories, boards, target, *, iphone_candidate=None, iphone_credits=None, premerged=None):
     if iphone_credits is not None and iphone_candidate is None:
         raise ValueError('--iphone-credits requires --iphone-candidate')
     if target.exists() or target.is_symlink():
         raise ValueError(f'Use a new destination: {target}')
-    paths = archives(directories)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with ExitStack() as stack, TemporaryDirectory(dir=target.parent) as temp:
-        inputs, sources = layers(paths, boards, stack)
+    with ExitStack() as stack:
+        if premerged is None:
+            if not directories or boards is None:
+                raise ValueError('Provide --archives and --boards together')
+            inputs, sources = layers(archives(directories), boards, stack)
+        else:
+            if directories or boards is not None:
+                raise ValueError('--premerged cannot be combined with --archives or --boards')
+            if iphone_candidate is None:
+                raise ValueError('--premerged requires --iphone-candidate')
+            inputs, sources = premerged_pair(stack, *premerged)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temp = stack.enter_context(TemporaryDirectory(dir=target.parent))
         if iphone_candidate is not None:
             # Only the opt-in path needs the iPhone checks and Python 3.11 Cargo reader.
             # No historical layer can run after this selection.
             import iphone_candidate as iphone
+            if premerged is not None and any((name.casefold() + '/').startswith(iphone.PREFIX) for name in sources):
+                raise ValueError('Premerged pair already contains the iPhone 16 KiB supplement')
             review = iphone.select(inputs, sources, Path(temp) / 'iphone', *iphone_candidate,
                                    credit_bundle=iphone_credits)
         work = Path(temp) / 'pair'
@@ -151,9 +189,12 @@ def prepare(directories, boards, target, *, iphone_candidate=None, iphone_credit
 
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--archives', action='append', type=Path, required=True,
-                     help='Directory with historical release archives. Repeat to search several directories.')
-    cli.add_argument('--boards', type=Path, required=True, help='Directory from engines/boards/kit.py export')
+    base = cli.add_mutually_exclusive_group(required=True)
+    base.add_argument('--archives', action='append', type=Path,
+                      help='Directory with historical release archives. Repeat to search several directories.')
+    base.add_argument('--premerged', nargs=3, metavar=('DIR', 'INPUTS_SHA256', 'SOURCES_SHA256'),
+                      help='Use a reviewed platform pair for --iphone-candidate without reloading layers')
+    cli.add_argument('--boards', type=Path, help='Directory from engines/boards/kit.py export (with --archives)')
     cli.add_argument('--iphone-candidate', type=Path, nargs=4,
                      metavar=('STAGE', 'CHECKOUT', 'BOOST_ZIP', 'CARGO_ARCHIVES'),
                      help='Select a separate offline.py build/iphone tree and its verified build sources')
@@ -164,7 +205,7 @@ def main(argv=None):
     args = cli.parse_args(argv)
     try:
         prepare(args.archives, args.boards, args.output, iphone_candidate=args.iphone_candidate,
-                iphone_credits=args.iphone_credits)
+                iphone_credits=args.iphone_credits, premerged=args.premerged)
     except (OSError, BadZipFile, ValueError, subprocess.CalledProcessError) as error:
         cli.error(str(error))
 

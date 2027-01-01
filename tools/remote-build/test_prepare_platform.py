@@ -305,6 +305,121 @@ class IphoneCandidateTest(unittest.TestCase):
         self.check_credit_pair()
         self.extract.assert_called_once_with(self.src, self.cargo)
 
+    def premerged_fixture(self):
+        self.pair = self.root / 'reviewed'
+        self.pair.mkdir()
+        self.data = self.pair / 'platform-inputs.zip'
+        self.code = self.pair / 'platform-sources.zip'
+        write_zip(self.data, {**self.old, OVERLAY: b'keep\x00\xff'})
+        write_zip(self.code, {iphone.BASE: (self.root / offline.SUPPLEMENT).read_bytes(),
+                              'boards/test.c': b'board', 'supplements/other.zip': b'\xff\x00other'})
+
+    def pair_pins(self):
+        return self.pair, digest(self.data.read_bytes()), digest(self.code.read_bytes())
+
+    def select_premerged(self, pins=None):
+        prepare.prepare(None, None, self.out, premerged=pins or self.pair_pins(), iphone_candidate=self.args)
+
+    def test_premerged_matches_layer_selection_without_credits(self):
+        original = self.root / 'original'
+        prepare.prepare([self.root], self.root, original)
+        self.build()
+        replay = self.root / 'replay'
+        names = ('platform-inputs.zip', 'platform-sources.zip')
+        pins = (original, *(digest((original / name).read_bytes()) for name in names))
+        prepare.prepare(None, None, replay, premerged=pins, iphone_candidate=self.args)
+        for name in names:
+            self.assertEqual(kit.runtime.read_zip(replay / name, ''), kit.runtime.read_zip(self.out / name, ''))
+
+    def test_premerged_candidate_preserves_other_members_and_checks_written_pair(self):
+        self.credit_fixture()
+        self.premerged_fixture()
+        before = kit.runtime.read_tree(self.pair)
+        with patch.object(prepare, 'archives', side_effect=AssertionError), \
+                patch.object(prepare, 'layers', side_effect=AssertionError):
+            prepare.main(['--premerged', *map(str, self.pair_pins()), '--iphone-candidate', *map(str, self.args),
+                          '--iphone-credits', str(self.bundle), str(self.out)])
+        self.assertEqual(kit.runtime.read_tree(self.pair), before)
+        self.sdl.assert_called_once()
+        self.core.assert_called_once()
+        self.extract.assert_called_once_with(self.src, self.cargo)
+        kit.check_inputs.assert_called_once()
+        kit.check_sources.assert_called_once()
+        data, code = self.out / self.data.name, self.out / self.code.name
+        inputs = kit.runtime.read_zip(data, '')
+        selected = {check.PREFIX + k: v for k, v in self.new.items()}
+        self.assertEqual(inputs, {**selected, **self.additions, OVERLAY: b'keep\x00\xff'})
+        sources = kit.runtime.read_zip(code, '')
+        self.assertEqual({k: v for k, v in sources.items() if not k.startswith(iphone.PREFIX)},
+                         kit.runtime.read_zip(self.code, ''))
+        review = json.loads(sources[iphone.REPORT])
+        self.assertEqual(review['platform_inputs_sha256'], digest(data.read_bytes()))
+        self.assertEqual(review['inputs'], {k: digest(v) for k, v in {**selected, **self.additions}.items()})
+        self.assertEqual((self.out / 'SHA256SUMS').read_text(), checksum(data) + checksum(code))
+        with self.assertRaisesRegex(ValueError, 'new destination'):
+            self.select_premerged()
+
+    def test_premerged_requires_both_pins_and_exclusive_candidate_mode(self):
+        base = ['--premerged', 'dir', 'a' * 64, 'b' * 64]
+        candidate = ['--iphone-candidate', *map(str, self.args)]
+        for args in (base, base[:-1] + candidate, base + candidate + ['--boards', 'dir'],
+                     base + candidate + ['--archives', 'dir'], ['--archives', 'dir']):
+            with self.subTest(args=args), patch.object(prepare, 'premerged_pair') as load, \
+                    redirect_stderr(StringIO()), self.assertRaises(SystemExit) as error:
+                prepare.main([*args, str(self.out)])
+            self.assertEqual(error.exception.code, 2)
+            load.assert_not_called()
+        self.assertFalse(self.out.exists())
+
+    def test_premerged_missing_linked_or_changed_archive_fails_before_selection(self):
+        self.premerged_fixture()
+        pins = self.pair_pins()
+        for path in (self.data, self.code):
+            saved = path.rename(self.root / path.name)
+            for state in ('missing', 'link', 'changed'):
+                if state == 'link':
+                    path.symlink_to(saved)
+                elif state == 'changed':
+                    path.unlink()
+                    path.write_bytes(saved.read_bytes() + b'changed')
+                with self.subTest(path=path.name, state=state), self.assertRaisesRegex(ValueError, path.name):
+                    self.select_premerged(pins)
+                self.assertFalse(self.out.exists())
+            saved.replace(path)
+        self.sdl.assert_not_called()
+
+    def test_premerged_rejects_unsafe_members_in_either_zip(self):
+        self.premerged_fixture()
+        for path, existing in ((self.data, OVERLAY), (self.code, 'boards/test.c')):
+            files = kit.runtime.read_zip(path, '')
+            special = ZipInfo(existing + '.fifo')
+            special.external_attr = 0o010644 << 16
+            for name in (existing.upper(), '../escape', 'C:/path', special):
+                write_zip(path, {**files, name: b'bad'})
+                with self.subTest(path=path.name, name=name), self.assertRaises(ValueError):
+                    self.select_premerged()
+                self.assertFalse(self.out.exists())
+            write_zip(path, files)
+        self.sdl.assert_not_called()
+
+    def test_premerged_requires_original_source_supplement_only(self):
+        self.premerged_fixture()
+        files = kit.runtime.read_zip(self.code, '')
+        for name in (iphone.REPORT, iphone.PREFIX.upper() + 'old', iphone.PREFIX.rstrip('/')):
+            write_zip(self.code, {**files, name: b'old'})
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, 'already contains'):
+                self.select_premerged()
+        write_zip(self.code, {'boards/test.c': b'no base'})
+        with self.assertRaisesRegex(ValueError, 'Missing Beta 1'):
+            self.select_premerged()
+        self.sdl.assert_not_called()
+        # Whole-ZIP pins do not replace the selector's independent nested source pin.
+        write_zip(self.code, {**files, iphone.BASE: b'changed'})
+        with self.assertRaisesRegex(ValueError, 'Changed iPhone member'):
+            self.select_premerged()
+        self.sdl.assert_called_once()
+        self.assertFalse(self.out.exists())
+
     def check_credit_pair(self):
         baseline = self.root / 'without-credits'
         prepare.prepare([self.root], self.root, baseline, iphone_candidate=self.args)
