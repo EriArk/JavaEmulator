@@ -16,7 +16,7 @@ ids	route	player	entry	evidence	scope
 16	base	required	shelf	PalmGameActivity#romId.isEmpty()|PalmLibrary#device.rom	Select a device ROM. E2 also needs matching NAND. Retain the ROM-specific session.
 17	base	none	-	MreGameActivity#MreCore.assets(|engines/mre/bridge/build.gradle#generaluser-gs.sf2	The original core uses app assets including the shared MIDI bank.
 18	base	none	-	WebOsLibrary#WEBOS_PDK_PROBE	Web apps use WebView. Native PDK has a separate build gate.
-18	tester	none	-	engines/gp2x/host/io/github/eriark/abyssme/gp2x/GuestBoot.java#gp2x/pdk-lib	WEBOS_PDK_PROBE needs the Linux guest and libpdl at build time. No player rootfs picker.
+18	extra	none	-	WebOsLibrary#if (!ru.playsoftware.j2meloader.BuildConfig.WEBOS_PDK_PROBE)|engines/gp2x/host/io/github/eriark/abyssme/gp2x/GuestBoot.java#gp2x/pdk-lib	WEBOS_PDK_PROBE needs the Linux guest and libpdl at build time. No player rootfs picker.
 19,20	base	none	-	B2gGameActivity#b2g/keys.js	Android WebView and local key bridge. Packaged web apps supply their own assets.
 21	base	required	shelf	PortfolioFirmware#NAMES|PortfolioGameActivity#PortfolioFirmware.missing(	Check the complete DIP-DOS and display ROM set. The player can request missing parts.
 22	base	none	-	PocketPcActivity#nativeStartGame(	The game library directory is a runtime work area. No Windows CE ROM input identified.
@@ -37,14 +37,14 @@ ids	route	player	entry	evidence	scope
 37,38,42	base	none	-	engines/gameking/bridge/build.gradle#gamekingCore	MCU program, melody or display data belong to the game set. No shared console BIOS identified.
 39	base	none	-	app/build.gradle#TAMAGOTCHI_PROBE	P1 and P2 images are pet programs. A separate module can enable this shelf without MAME.
 40	base	none	-	WatchLibrary#MAME_HANDHELDS_PROBE	MGW packages supply the game and cabinet.
-40	tester	none	-	WatchLibrary#BallActivity	Ball requires its machine set and MAME. Portable GameKing alone does not enable this path.
+40	extra	none	-	WatchLibrary#BuildConfig.MAME_HANDHELDS_PROBE && BallSet.region(path)|WatchLibrary#isBall(p) && BuildConfig.MAME_HANDHELDS_PROBE	Ball requires its machine set and MAME. Portable GameKing alone does not enable this path.
 41	base	none	artwork	TigerLibrary#artworkDir(	Optional background ZIP uses the system action. The display and program set belongs to the game.
 43	base	required	setup	GameComLibrary#importFirmware(|GameComActivity#portableCommand(	Both internal and external ROMs are required before starting either cartridge slot.
 44	base	companion	android	PlaydateActivity#hasSigningCertificate(|PlaydateActivity#v0.3.0-beta.1	Android companion with publisher certificate check. The release link does not prove a version check.
 45	base	none	-	PewActivity#pew.py	The board API comes from assets shared with the Python host.
 46	base	none	-	PicoLibrary#picogame Python	Python VM and its board helpers are build inputs. Individual grants still need review.
 47	base	required	player	PsionLibrary#PSION_SIBO|EpocActivity#psion/firmware|EpocActivity#firmwareKey(|app/build.gradle#exclude '**/PsionGuest.java'	EPOC32 SIS uses the player ROM picker. The visible menu lists 5mx and 7. Confirm Series 5 separately.
-47	tester	none	-	PsionLibrary#SiboPackage.install(|app/build.gradle#'PSION_SIBO'	SIBO OPL is a separate psionProbe path. Only EPOC needs the in-player ROM.
+47	extra	none	-	PsionLibrary#SiboPackage.install(|app/build.gradle#'PSION_SIBO', (providers.gradleProperty('psionProbe').orNull == 'true')	SIBO OPL is a separate psionProbe path. Only EPOC needs the in-player ROM.
 48	base	required	setup	NewtonLibrary#newton/firmware|NewtonLibrary#missingSystemFile(|NewtonLibrary#installSystemFile(	Import an 8 MiB Newton ROM if none is installed. Keep the player choice for existing ROMs and sessions.
 49	base	conditional	shelf	ZodiacLibrary#zodiac/firmware|ZodiacActivity#skipFirmware|ZodiacLibrary#installSystemFile(	Ecliptic allows skipping the updater. Verify title-specific database use and generated table provenance.
 51	base	none	-	catalog/EzplusPackages.java#SHELF = 51	KJX uses the Java carrier loader.
@@ -57,8 +57,8 @@ ids	route	player	entry	evidence	scope
 61	base	image	image	PmbLibrary#SiemensFlash.model(|PmbImages#.cfi-otp0	The fullflash is the card. Include matching sidecars as needed. Private boot and DSP tables need provenance review.
 62	base	required	setup	GeosDisk#base.img|GeosLibrary#GeosDisk.install(|GeosDisk#needsSystem(	SDK target plus DOS drivers. Replacing the base leaves existing writable phone disks separate.
 63,64	base	none	-	GuestBoot#gp2x/phones.img	Guest kernel and library overlays staged by the builder. Check ABI and shared object sources.
-65	base	none	-	SailfishLibrary#GP2X_PROBE	Web route only without the guest.
-65	tester	none	-	GuestBoot#gp2x/sailfish-qt.img	Native terminal and Qt require staged Linux images. Qt needs its own overlay.
+65	base	none	-	SailfishLibrary#NATIVE_GUEST = BuildConfig.GP2X_PROBE && !BuildConfig.GP2X_PORTABLE|SailfishLibrary#SailfishWebActivity.class.getName()	The portable GamePark build selects local web games only.
+65	extra	none	-	SailfishLibrary#NATIVE_GUEST && nativeGame(info)|GuestBoot#gp2x/sailfish-qt.img	Native terminal and Qt require staged Linux images. Qt needs its own overlay.
 66	base	none	-	engines/winphone/bridge/build.gradle#build/wp7/assets	Private WPR engine payload is a build input. Review FNA and prebuilt dependencies.
 67	base	none	-	BadaLibrary#HAS_MARMALADE	Private S3E stack. A native OSP package needs a different host.
 68	base	required	setup	HiptopLibrary#WORKER.equals|HiptopActivity#pack.isFile()	Simulator JARs also need runtime.zip. Check v1 manifest and worker identity. Handset games need matching link maps.
@@ -66,7 +66,7 @@ ids	route	player	entry	evidence	scope
 70	base	none	-	SnowFishActivity#SnowFishCore.start(	The host starts the game with its save folder. Check font and codec notices separately.
 71	base	optional	shelf	MythroadActivity#preparePlugins(|MythroadActivity#gb16.uc2	Built-in VM and fonts. Game companions and optional runtime plug-ins have separate import paths.
 72	base	none	-	CoolbarActivity#CoolbarCore.start(	The native runner takes the game and save path. Check embedded font notices.
-73	base	required	setup	ExenLibrary#equals(SIMULATOR)|ExenActivity#exen/system/gensimu.exe	The loader pins the V2 simulator hash. Optional EEPROM is a seed, separate from progress.
+73	base	required	setup	ExenLibrary#equals(SIMULATOR)|ExenActivity#exen/system/gensimu.exe|ExenLibrary#size >= HANDYPLAY_FONT_END	Legacy Handyplay uses the V2 simulator. Optional EEPROM is a seed, separate from progress.
 74	base	optional	shelf	SpmpLibrary#tonelib.bin	Optional instrument bank for the built-in synthesizer.
 75	base	none	-	LavaActivity#LavaCore.start(|engines/lavax/build-core.sh#build-font.py	The recipe regenerates LVM.bin from font inputs. No dictionary ROM picker.
 76	base	required	setup	app/src/main/java/ru/playsoftware/j2meloader/applist/AppsListFragment.java#pickHandheldFiles(76, true, model)|app/src/main/java/ru/playsoftware/j2meloader/applist/SetupDialog.java#provider.installSystemFile(context, file, model)|BbkLibrary#completePair(|BbkGameActivity#BbkLibrary.selectedModel(this)|app/src/main/java/ru/playsoftware/j2meloader/applist/SetupDialog.java#bbkModels(menu, model ->|app/src/main/java/ru/playsoftware/j2meloader/applist/SetupDialog.java#job.pickerModel = model;|BbkLibrary#missingSystemFile(	Choose A4980 or A4988 from the shelf or at Play. Both require a 2 MiB font and OS in the same directory. A damaged selection needs explicit repair. Sizes cannot authenticate a pair.
@@ -81,19 +81,19 @@ ids	route	player	entry	evidence	scope
 87,88	base	none	-	GuestBoot#gp2x/motoezx.img|GuestBoot#gp2x/motomagx.img	Old Linux OABI and EABI environments depend on staged libraries, with source correspondence open.
 89	base	required	setup	NspireLibrary#missingSystemFile(|NspireLibrary#started(session)|NspireActivity#NspireLibrary.prepare(|engines/nspire/frontend/main.cpp#usblink_queue_send_os	Reuse each game's boot ROM and writable NAND. Supply a missing boot ROM or seed a new NAND. Never reseed a saved calculator. A blank CX II CAS needs .tcc2 for guest OS installation. Sizes cannot verify model pairing.
 90	base	none	-	ZuneActivity#new ZuneServer(|engines/zune/bridge/build.gradle#Zune HD runtime	The local server hosts managed homebrew in WebView. No separate Zune OS input identified.
-9	gp32Core=portable	=	=	Gp32Library#checkRaw(|Gp32Library#checkCard(|docs/checks/2026-12-26-gp32-portable.md	Direct raw GXB or raw FXE can avoid BIOS. SmartMedia still needs firmware. Retain legacy packaged FXE and FPK route.
-15,28,29,37,38,41,42,43,52,53	gamekingCore=portable	=	=	PocketCore#abyssgameking_portable|docs/checks/2026-12-26-standalone-handhelds.md|docs/checks/2026-12-29-tiger-portable.md|docs/checks/2026-12-29-gamecom-portable.md|docs/checks/2026-12-29-vsmile-portable.md|docs/checks/2026-12-29-leapster-portable.md	Shared importers remain. Keep old states and test the dual-mode choice per game and console.
+9	gp32Core=portable	=	=	Gp32Library#checkRaw(|Gp32Library#checkCard(|Gp32Library#FPK packages require the original GP32 core|docs/checks/2026-12-26-gp32-portable.md	Direct raw GXB or raw FXE can avoid BIOS. SmartMedia still needs firmware. FPK requires the original core.
+15,28,29,37,38,41,42,43,52,53	gamekingCore=portable	=	=	PocketCore#abyssgameking_portable|GameKingGameActivity#return !BuildConfig.HAS_MAME|docs/checks/2026-12-26-standalone-handhelds.md|docs/checks/2026-12-29-tiger-portable.md|docs/checks/2026-12-29-gamecom-portable.md|docs/checks/2026-12-29-vsmile-portable.md|docs/checks/2026-12-29-leapster-portable.md	Shared importers retain their system checks. MAME states require the original engine.
 17	mreCore=portable	=	=	engines/mre/bridge/build.gradle#mreCore|docs/checks/2026-12-26-mre-portable.md	ARM VXP subset with interpreter, decoder and font inputs. Check Unifont and audio coverage.
 22,23	winceCore=portable	=	=	engines/wince-portable/bridge.gradle#WINCE_LIBRARY|docs/checks/2026-12-29-wince-portable.md	Replaces the CPU only. Review PocketHLE components and relinking. Test real applications.
-49	zodiacCore=portable	none	-	ZodiacActivity#BuildConfig.PORTABLE|ZodiacLaunch#--headless|docs/checks/2026-12-29-zodiac-portable.md	Selected native ARM modules run without a Palm ROM. No general 68k or security services. Preserve private RAM and card.
+49	zodiacCore=portable	none	-	ZodiacActivity#if (BuildConfig.PORTABLE) return;|ZodiacLaunch#if (!portable && rom.isFile())|docs/checks/2026-12-29-zodiac-portable.md	The portable path skips the Palm ROM for supported native ARM modules. No general 68k or security services. Preserve private RAM and card.
 56,57,58	gp2xCore=portable	=	=	Gp2xActivity#new Gp2xPortable(|Gp2xPortable#Gp2xProgram.create(|docs/checks/2026-12-29-gamepark-portable.md|docs/checks/2026-12-30-gamepark-saves.md	Interpreter and services avoid Linux and SDK overlays for supported games. Preserve virtual cards and original checkpoints.
-61	pmbCore=portable	required	image	PmbImages#pmb8875-r5.brom|PmbImages#pmb8876-r16.brom|PmbSession#requireRoms(|docs/checks/2026-12-29-pmb-portable.md	Reimport fullflash ZIP with matching BROM, PROM and DROM. Profiles are 8875 r5 with 0602 or 8876 r16 with 0801. Full build open.
+61	pmbCore=portable	required	image	PmbImages#pmb8875-r5.brom|PmbImages#pmb8876-r16.brom|PmbSession#BuildConfig.PORTABLE ? PmbImages.requireRoms(|docs/checks/2026-12-31-rc13-candidates.md	Launch requires matching BROM, PROM and DROM alongside the fullflash. Reimport the phone ZIP if needed. Profiles are 8875 r5 with 0602 or 8876 r16 with 0801.
 62	geosCore=portable	=	=	GeosPortable#DOS_FILES|GeosDisk#BuildConfig.PORTABLE|docs/checks/2026-12-29-geos-portable.md	DOSBox and FAT16 replace the old template. Reinstall SDK and drivers. Some targets also need all three FreeDOS files. Keep old disks.
 63,64	nokiaCore=portable	=	=	Gp2xPhones#NokiaPlayer|engines/gp2x/mobile/java/io/github/eriark/abyssme/gp2x/NokiaPlayer.java#Gp2xPhoneSaves.prepareNokia|Gp2xPhoneSaves#sd.qcow2|docs/checks/2026-12-30-phone-saves.md	Requires portable GP2X. Supports one-time home file transfer from matching virtual cards. Original guest required for QEMU checkpoints.
 66	wp7Core=portable	=	=	engines/winphone/bridge/build.gradle#src/portable/java|docs/checks/2026-12-29-wp7-portable.md	Java XNA subset omits WPR and .NET. Verify the selected loader and real XAP compatibility before switching.
-67	badaCore=osp	=	=	BadaLibrary#HAS_OSP|docs/checks/2026-12-26-bada-osp.md	OSP HLE handles another ABI. Keep Marmalade for S3E games. Check both modes independently.
+67	badaCore=osp	=	=	BadaLibrary#if (!BuildConfig.HAS_OSP)|engines/bada/bridge/build.gradle#def marmalade = core != 'osp'|docs/checks/2026-12-26-bada-osp.md	Native OSP only. S3E games require the separate Marmalade player.
 69	picosystemCore=portable	=	=	engines/picosystem/bridge/build.gradle#abysspicosystem_portable|docs/checks/2026-12-26-board-runtimes.md	Replace DERP while retaining the source-built guest, source archive and optional override.
-73	exenCore=portable	=	=	engines/exen/bridge/build.gradle#exenCore|docs/checks/2026-12-29-exen-runtime.md	Independent VM retains the simulator input for framework and fonts. Keep portable EEPROM and slots separate.
+73	exenCore=portable	=	=	ExenCore#BuildConfig.PORTABLE ? "abyssexen_portable" : "abyssexen"|ExenLibrary#BuildConfig.PORTABLE ? size == SIMULATOR_SIZE|docs/checks/2026-12-29-exen-runtime.md	The independent VM requires the V2 simulator for framework and fonts. Keep portable EEPROM and slots separate.
 78	zaurusCore=portable	=	=	engines/zaurus/bridge/build.gradle#zaurusCore|docs/checks/2026-12-29-linux-portable.md	Source-built Spitz runner retains player NAND and HDD1.
 79	didjCore=portable	=	=	engines/didj/bridge/build.gradle#didjCore|docs/checks/2026-12-29-linux-portable.md	SkyEmu replaces Unicorn. Keep the LF1000 inputs and writable overlay.
 82	gamebuinometaCore=portable	=	=	engines/samd21/bridge.gradle#def portable|docs/checks/2026-12-29-samd21-portable.md	Independent SAMD21 guests avoid gm0. Check SD and existing saves for each board.

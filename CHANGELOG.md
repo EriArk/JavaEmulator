@@ -69,6 +69,12 @@ provider classes and 48 Symbian assets. [Matrix and on-device test results](docs
 the signed catalogue. Selecting the other edition displayed the required
 channel after restart. [Retroid screens, scheduling and test limits](docs/checks/2027-01-01-update-channels.md#changed-apk-on-retroid).
 
+## 2027-01-01 — Count system requirements by selected engine
+
+**Local tooling.** Separate the RC 13 engines from earlier and additional
+private routes when reporting required files. The audit checks exactly
+one decision per platform in each edition. [Results and limitations](docs/checks/2027-01-01-resource-routes.md).
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)

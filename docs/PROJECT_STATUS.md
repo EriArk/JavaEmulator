@@ -78,6 +78,14 @@ exclusive to Tester. The same **private debug APK** passed verification
 for 90 platforms, with 15 targeted tests on Retroid and 28 host tests.
 SDL2 still needs 16 KiB alignment work. No new release.
 
+## System file inventory by edition (#185, 2027-01-01)
+
+[Source audit](checks/2027-01-01-resource-routes.md) counts 23 required
+system input routes on Public ARM64 and 24 on Tester. Both have four
+conditional routes. The portable Zodiac player omits the ROM argument.
+The Siemens tester needs companion images. All 23 local checks passed.
+This describes configuration, without granting rights to any firmware.
+
 ## RC 13 ARM64 published (2026-12-31)
 
 [GitHub release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) · [Release notes](releases/v1.0.0-rc.13.md) · [Verified downloads](checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)
