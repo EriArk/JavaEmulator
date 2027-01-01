@@ -23,6 +23,9 @@
     <string name="archive_updates">Обновления приложения</string>
     <string name="archive_public">Публичный</string>
     <string name="archive_tester">Тестерский</string>
+    <string name="archive_choose_channel">Для обновления этого приложения нужен канал «%1$s». Другая версия устанавливается отдельно.</string>
+    <string name="archive_tester_address_needed">Для проверки обновлений нужен адрес тестерского каталога.</string>
+    <string name="archive_version_current">Версия из этого каталога уже установлена.</string>
     <string name="archive_no_update">В каталоге нет совместимого обновления</string>
     <string name="archive_notes">Что нового</string>
     <string name="archive_download">Скачать и проверить</string>

@@ -26,6 +26,7 @@ import ru.playsoftware.j2meloader.config.Config;
 import ru.playsoftware.j2meloader.catalog.AdditionalGames;
 import ru.playsoftware.j2meloader.catalog.ExternalLibrary;
 import ru.playsoftware.j2meloader.ui.AppPalette;
+import ru.playsoftware.j2meloader.ui.ModernPopup;
 
 /** Offline browsing surfaces share the library's actual game records and import pipeline. */
 public final class ArchiveActivity extends AppCompatActivity {
@@ -57,7 +58,10 @@ public final class ArchiveActivity extends AppCompatActivity {
     private boolean tester;
     private CheckBox networkSetting;
     private TextView updateStatus;
+    private Spinner updateChannel;
     private Button checkUpdates;
+    private Button testerFeed;
+    private CheckBox dailyCheck;
     private Button notificationSettings;
     private final androidx.activity.result.ActivityResultLauncher<String> notificationPermission =
             registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
@@ -200,7 +204,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         if ("fdroid".equals(ru.playsoftware.j2meloader.BuildConfig.FLAVOR))
             menu.action(getString(R.string.archive_updates), R.drawable.ic_modern_update,
                     () -> { menu.dismiss(); openPage(intent(this, UPDATES)); });
-        if (catalogue != null)
+        if (catalogue != null && !UPDATES.equals(page))
             menu.action(getString(R.string.archive_refresh), R.drawable.ic_modern_update,
                     () -> { menu.dismiss(); refresh(); });
     }
@@ -226,7 +230,7 @@ public final class ArchiveActivity extends AppCompatActivity {
         hall = getIntent().getStringExtra("hall");
         region = getIntent().getStringExtra("region");
         decade = getIntent().getStringExtra("decade");
-        tester = getPreferences(MODE_PRIVATE).getBoolean("testerUpdates", getPackageName().endsWith(".dingoocheck.debug"));
+        tester = getPreferences(MODE_PRIVATE).getBoolean("testerUpdates", ArchiveUpdates.testerBuild(this));
         edition = GAMES.equals(page) ? getIntent().getStringExtra("edition") : null;
         shelfFilter = getIntent().getIntExtra("shelf", 0);
         root = new LinearLayout(this);
@@ -323,46 +327,50 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (UPDATES.equals(page)) {
             UpdateNotification.cancel(this);
             LinearLayout summary = new LinearLayout(this);
-            summary.setPadding(dp(12), dp(4), dp(12), 0);
+            summary.setPadding(dp(16), dp(4), dp(12), dp(4));
             summary.setGravity(Gravity.CENTER_VERTICAL);
             updateStatus = label("", 15, false);
             updateStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
             summary.addView(updateStatus, new LinearLayout.LayoutParams(0, -2, 1));
-            checkUpdates = new Button(this);
-            checkUpdates.setText(R.string.archive_check_now);
+            checkUpdates = updateButton(R.string.archive_check_now, true);
             checkUpdates.setEnabled(false);
             checkUpdates.setOnClickListener(v -> refresh());
             summary.addView(checkUpdates);
             root.addView(summary);
             LinearLayout options = new LinearLayout(this);
-            Spinner channel = new Spinner(this);
+            options.setGravity(Gravity.CENTER_VERTICAL);
+            options.setPadding(dp(12), dp(4), dp(12), dp(4));
+            updateChannel = new Spinner(this);
             String[] feeds = {getString(R.string.archive_public), getString(R.string.archive_tester)};
-            if (modern) ru.playsoftware.j2meloader.input.GameMenuDialog.styleChoices(channel, feeds, true);
-            else channel.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, feeds));
-            channel.setSelection(tester ? 1 : 0);
-            channel.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            if (modern) ru.playsoftware.j2meloader.input.GameMenuDialog.styleChoices(updateChannel, feeds, true);
+            else updateChannel.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, feeds));
+            updateChannel.setMinimumWidth(dp(120));
+            updateChannel.setSelection(tester ? 1 : 0);
+            updateChannel.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 public void onNothingSelected(AdapterView<?> parent) {}
                 public void onItemSelected(AdapterView<?> parent, View v, int position, long id) {
+                    if (tester == (position == 1)) return;
                     tester = position == 1;
+                    checkFailed = false;
                     getPreferences(MODE_PRIVATE).edit().putBoolean("testerUpdates", tester).apply();
                     render();
                 }
             });
-            options.addView(channel);
-            if (getPackageName().endsWith(".dingoocheck.debug")) {
-                Button feed = new Button(this);
-                feed.setText(R.string.archive_tester_feed);
-                feed.setOnClickListener(v -> testerFeedDialog());
-                options.addView(feed);
+            options.addView(updateChannel);
+            if (ArchiveUpdates.testerBuild(this)) {
+                testerFeed = updateButton(R.string.archive_tester_feed, false);
+                testerFeed.setOnClickListener(v -> testerFeedDialog(false));
+                options.addView(testerFeed);
             }
             root.addView(options);
             LinearLayout checks = new LinearLayout(this);
+            checks.setPadding(dp(8), 0, dp(12), 0);
             if (getResources().getConfiguration().screenWidthDp < 480) checks.setOrientation(LinearLayout.VERTICAL);
             addNetworkSetting(checks);
-            CheckBox daily = new CheckBox(this);
-            daily.setText(R.string.archive_daily_check);
-            daily.setChecked(getPreferences(MODE_PRIVATE).getBoolean("dailyCatalogue", false));
-            daily.setOnCheckedChangeListener((button, enabled) -> {
+            dailyCheck = new CheckBox(this);
+            dailyCheck.setText(R.string.archive_daily_check);
+            dailyCheck.setChecked(getPreferences(MODE_PRIVATE).getBoolean("dailyCatalogue", false));
+            dailyCheck.setOnCheckedChangeListener((button, enabled) -> {
                 SharedPreferences prefs = getPreferences(MODE_PRIVATE);
                 prefs.edit().putBoolean("dailyCatalogue", enabled).apply();
                 ArchiveSyncJob.configure(this, prefs);
@@ -371,12 +379,11 @@ public final class ArchiveActivity extends AppCompatActivity {
                         && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
                                 != android.content.pm.PackageManager.PERMISSION_GRANTED)
                     notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS);
-                refreshNotificationSettings();
+                render();
             });
-            checks.addView(daily);
+            checks.addView(dailyCheck);
             root.addView(checks);
-            notificationSettings = new Button(this);
-            notificationSettings.setText(R.string.archive_notifications_off);
+            notificationSettings = updateButton(R.string.archive_notifications_off, false);
             notificationSettings.setOnClickListener(v -> {
                 Intent settings = new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                         .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName());
@@ -566,23 +573,7 @@ public final class ArchiveActivity extends AppCompatActivity {
                 rows.add(new Row(item.title, downloadStatus(item), icon, () -> downloadDialog(item), game, playable));
             }
         } else if (UPDATES.equals(page)) {
-            checkUpdates.setEnabled(!preparing && requestedUpdate == null);
-            long last = getPreferences(MODE_PRIVATE).getLong(tester ? "lastTesterCheck" : "lastCatalogueCheck", 0);
-            String version = getString(R.string.archive_installed_version, ru.playsoftware.j2meloader.BuildConfig.VERSION_NAME);
-            String checked = last == 0 ? "" : getString(R.string.archive_checked_at,
-                    java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(new Date(last)));
-            updateStatus.setText(version + (checkFailed ? "\n" + getString(R.string.archive_check_failed) :
-                    checked.isEmpty() ? "" : "\n" + checked));
-            try {
-                long current = getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode();
-                for (JSONObject update : catalogue.updates) {
-                    if (!ArchiveUpdates.available(this, update, tester, current)) continue;
-                    add(update.optString("version"), update.optString("abi") + " · "
-                            + android.text.format.Formatter.formatFileSize(this, update.optLong("size")), android.R.drawable.stat_sys_download,
-                            () -> updateDialog(update));
-                }
-                empty.setText(R.string.archive_no_update);
-            } catch (android.content.pm.PackageManager.NameNotFoundException e) { fail(e); }
+            renderUpdates();
         } else if (TOURS.equals(page)) {
             for (int i = 0; i < ROUTES.length; i++) {
                 final int route = i;
@@ -1055,9 +1046,69 @@ public final class ArchiveActivity extends AppCompatActivity {
         if (GAMES.equals(page) || DOWNLOADS.equals(page)) readExternal();
     }
 
+    private Button updateButton(int title, boolean primary) {
+        Button button = new Button(this);
+        button.setText(title);
+        if (modern) {
+            new ModernPopup(this).action(button, primary);
+            button.setAllCaps(false);
+            button.setMinHeight(dp(48));
+            button.setPadding(dp(12), dp(6), dp(12), dp(6));
+        }
+        return button;
+    }
+
+    private void renderUpdates() {
+        SharedPreferences prefs = getPreferences(MODE_PRIVATE);
+        ArchiveUpdates.Check check = ArchiveUpdates.checkFor(true, ArchiveUpdates.testerBuild(this),
+                tester, prefs.getString("testerFeedUrl", ""));
+        boolean compatible = check != ArchiveUpdates.Check.OTHER_EDITION;
+        boolean idle = !preparing && requestedUpdate == null;
+        updateChannel.setEnabled(idle);
+        checkUpdates.setEnabled(compatible && idle);
+        if (modern) checkUpdates.setAlpha(checkUpdates.isEnabled() ? 1f : .5f);
+        if (testerFeed != null) {
+            testerFeed.setVisibility(tester ? View.VISIBLE : View.GONE);
+            testerFeed.setEnabled(idle);
+        }
+        dailyCheck.setEnabled(dailyCheck.isChecked() || (compatible && check != ArchiveUpdates.Check.NEEDS_ADDRESS));
+        refreshNotificationSettings();
+        String version = getString(R.string.archive_installed_version, ru.playsoftware.j2meloader.BuildConfig.VERSION_NAME);
+        if (!compatible || check == ArchiveUpdates.Check.NEEDS_ADDRESS) {
+            updateStatus.setText(version);
+            empty.setText(compatible ? getString(R.string.archive_tester_address_needed) :
+                    getString(R.string.archive_choose_channel, getString(ArchiveUpdates.testerBuild(this)
+                            ? R.string.archive_tester : R.string.archive_public)));
+            return;
+        }
+        long last = prefs.getLong(tester ? "lastTesterCheck" : "lastCatalogueCheck", 0);
+        String checked = last == 0 ? "" : getString(R.string.archive_checked_at,
+                java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(new Date(last)));
+        updateStatus.setText(version + (checkFailed ? "\n" + getString(R.string.archive_check_failed) :
+                checked.isEmpty() ? "" : "\n" + checked));
+        if (tester && last == 0) {
+            empty.setText(R.string.archive_refresh);
+            return;
+        }
+        try {
+            long current = getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode();
+            boolean installed = false;
+            for (JSONObject update : catalogue.updates) {
+                if (last != 0 && !checkFailed && update.optLong("versionCode") == current
+                        && ArchiveUpdates.matches(this, update)) installed = true;
+                if (!ArchiveUpdates.available(this, update, tester, current)) continue;
+                add(update.optString("version"), update.optString("abi") + " · "
+                        + android.text.format.Formatter.formatFileSize(this, update.optLong("size")), android.R.drawable.stat_sys_download,
+                        () -> updateDialog(update));
+            }
+            empty.setText(installed ? R.string.archive_version_current :
+                    last == 0 ? R.string.archive_refresh : R.string.archive_no_update);
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) { fail(e); }
+    }
+
     private void refreshNotificationSettings() {
         if (notificationSettings != null) notificationSettings.setVisibility(
-                getPreferences(MODE_PRIVATE).getBoolean("dailyCatalogue", false)
+                dailyCheck.isEnabled() && dailyCheck.isChecked()
                         && !UpdateNotification.allowed(this) ? View.VISIBLE : View.GONE);
     }
 
@@ -1323,15 +1374,17 @@ public final class ArchiveActivity extends AppCompatActivity {
         });
     }
 
-    private void testerFeedDialog() {
+    private void testerFeedDialog(boolean checkAfterSave) {
+        SharedPreferences prefs = getPreferences(MODE_PRIVATE);
         EditText address = new EditText(this);
         address.setSingleLine(true);
         address.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        address.setImeOptions(android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         address.setHint("https://…");
-        address.setText(getPreferences(MODE_PRIVATE).getString("testerFeedUrl",""));
+        address.setText(prefs.getString("testerFeedUrl", ""));
         AlertDialog dialog = new ru.playsoftware.j2meloader.ui.MenuAlertBuilder(this).setTitle(R.string.archive_tester_feed)
                 .setView(address).setNegativeButton(android.R.string.cancel,null)
-                .setPositiveButton(android.R.string.ok,null).create();
+                .setPositiveButton(checkAfterSave ? R.string.archive_check_now : android.R.string.ok,null).create();
         dialog.show();
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String value = address.getText().toString().trim();
@@ -1342,35 +1395,41 @@ public final class ArchiveActivity extends AppCompatActivity {
                         throw new IllegalArgumentException();
                 } catch (IllegalArgumentException invalid) { address.setError("https://…"); return; }
             }
-            getPreferences(MODE_PRIVATE).edit().putString("testerFeedUrl",value).apply();
-            dialog.dismiss(); render();
+            if (checkAfterSave && value.isEmpty()) { address.setError("https://…"); return; }
+            if (ArchiveUpdates.saveTesterAddress(prefs, value)) checkFailed = false;
+            dialog.dismiss();
+            if (checkAfterSave) refresh();
+            else render();
         });
     }
 
     private void refresh() {
         if (preparing) return;
+        SharedPreferences prefs = getPreferences(MODE_PRIVATE);
+        String endpoint = prefs.getString("testerFeedUrl", "");
+        ArchiveUpdates.Check check = ArchiveUpdates.checkFor(UPDATES.equals(page), ArchiveUpdates.testerBuild(this), tester, endpoint);
+        if (check == ArchiveUpdates.Check.OTHER_EDITION) return;
+        if (check == ArchiveUpdates.Check.NEEDS_ADDRESS) { testerFeedDialog(true); return; }
+        boolean privateCheck = check == ArchiveUpdates.Check.TESTER;
         preparing = true;
         render();
-        boolean privateCheck = tester && UPDATES.equals(page) && getPackageName().endsWith(".dingoocheck.debug");
-        String endpoint = getPreferences(MODE_PRIVATE).getString("testerFeedUrl","");
-        if (privateCheck && endpoint.isEmpty()) {
-            preparing = false; render(); testerFeedDialog(); return;
-        }
         worker.execute(() -> {
             try {
                 boolean changed = privateCheck ? ArchiveFeed.tester(this).refresh(new java.net.URL(endpoint)) : catalogue.feed.refresh();
                 ArchiveCatalogue updated = new ArchiveCatalogue(this);
-                getPreferences(MODE_PRIVATE).edit().putLong(privateCheck ? "lastTesterCheck" : "lastCatalogueCheck", System.currentTimeMillis()).apply();
+                boolean relevant = !privateCheck || ArchiveUpdates.recordTesterCheck(prefs, endpoint);
+                if (!privateCheck) prefs.edit().putLong("lastCatalogueCheck", System.currentTimeMillis()).apply();
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     checkFailed = false;
                     catalogue = updated;
                     preparing = false;
                     render();
-                    Toast.makeText(this, changed ? R.string.archive_refreshed : R.string.archive_current, Toast.LENGTH_SHORT).show();
+                    if (relevant) Toast.makeText(this, changed ? R.string.archive_refreshed : R.string.archive_current, Toast.LENGTH_SHORT).show();
                 });
             } catch (Exception e) {
-                android.util.Log.w("Archive", "Catalogue check failed", e);
+                if (privateCheck) android.util.Log.w("Archive", "Tester catalogue check failed");
+                else android.util.Log.w("Archive", "Catalogue check failed", e);
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     preparing = false;

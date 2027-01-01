@@ -23,6 +23,9 @@
     <string name="archive_updates">应用更新</string>
     <string name="archive_public">公开版</string>
     <string name="archive_tester">测试版</string>
+    <string name="archive_choose_channel">请选择“%1$s”来检查此应用的更新。另一版本需要单独安装。</string>
+    <string name="archive_tester_address_needed">请输入测试版目录地址以检查更新。</string>
+    <string name="archive_version_current">已安装此目录中的版本。</string>
     <string name="archive_no_update">当前目录没有兼容的更新</string>
     <string name="archive_notes">更新说明</string>
     <string name="archive_download">下载并验证</string>

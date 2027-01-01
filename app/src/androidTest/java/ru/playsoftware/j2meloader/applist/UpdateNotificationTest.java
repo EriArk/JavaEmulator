@@ -23,17 +23,57 @@ public class UpdateNotificationTest {
         return null;
     }
 
-    @Test public void onlyCompatibleNewBuildNotifiesOnce() throws Exception {
-        org.junit.Assume.assumeTrue(UpdateNotification.allowed(app) && active() == null);
+    @Test public void changingAddressInvalidatesOnlyItsOwnCheckAndIgnoresLateResults() {
+        SharedPreferences prefs = app.getSharedPreferences("tester-address-test", Context.MODE_PRIVATE);
+        String first = "https://example.org/first";
+        String second = "https://example.org/second";
+        prefs.edit().clear().putLong("lastCatalogueCheck", 123L).putBoolean("dailyCatalogue", true).apply();
+        try {
+            assertTrue(ArchiveUpdates.saveTesterAddress(prefs, first));
+            assertTrue(ArchiveUpdates.recordTesterCheck(prefs, first));
+            assertFalse(ArchiveUpdates.saveTesterAddress(prefs, first));
+            assertTrue(prefs.getLong("lastTesterCheck", 0) > 0);
+            assertTrue(ArchiveUpdates.saveTesterAddress(prefs, second));
+            assertFalse(ArchiveUpdates.recordTesterCheck(prefs, first));
+            assertFalse(prefs.contains("lastTesterCheck"));
+            assertTrue(ArchiveUpdates.recordTesterCheck(prefs, second));
+            assertTrue(ArchiveUpdates.saveTesterAddress(prefs, ""));
+            assertFalse(ArchiveUpdates.recordTesterCheck(prefs, second));
+            assertFalse(ArchiveUpdates.recordTesterCheck(prefs, ""));
+            assertFalse(prefs.contains("lastTesterCheck"));
+            assertEquals(123L, prefs.getLong("lastCatalogueCheck", 0));
+            assertTrue(prefs.getBoolean("dailyCatalogue", false));
+        } finally { prefs.edit().clear().apply(); }
+    }
+
+    private JSONObject installedOffer() throws Exception {
         boolean tester = app.getPackageName().endsWith(".dingoocheck.debug");
         PackageInfo info = app.getPackageManager().getPackageInfo(app.getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
         StringBuilder cert = new StringBuilder();
         for (byte b : MessageDigest.getInstance("SHA-256").digest(info.signingInfo.getApkContentsSigners()[0].toByteArray()))
             cert.append(String.format(java.util.Locale.ROOT, "%02x", b & 255));
         String abi = (android.os.Process.is64Bit() ? android.os.Build.SUPPORTED_64_BIT_ABIS : android.os.Build.SUPPORTED_32_BIT_ABIS)[0];
-        JSONObject offer = new JSONObject().put("package", app.getPackageName()).put("abi", abi)
+        return new JSONObject().put("package", app.getPackageName()).put("abi", abi)
                 .put("version", "1.0 QA").put("versionCode", info.getLongVersionCode()).put("minSdk", 29)
                 .put("channel", tester ? "tester" : "public").put("certificate", cert.toString());
+    }
+
+    @Test public void matchingSignerPackageAndAbiCannotOverrideTheInstalledChannel() throws Exception {
+        JSONObject offer = installedOffer();
+        boolean tester = ArchiveUpdates.testerBuild(app);
+        long installed = offer.getLong("versionCode");
+        offer.put("versionCode", installed + 1);
+        assertTrue(ArchiveUpdates.available(app, offer, tester, installed));
+        offer.put("channel", tester ? "public" : "tester");
+        assertFalse(ArchiveUpdates.matches(app, offer));
+        assertFalse(ArchiveUpdates.available(app, offer, !tester, installed));
+    }
+
+    @Test public void onlyCompatibleNewBuildNotifiesOnce() throws Exception {
+        org.junit.Assume.assumeTrue(UpdateNotification.allowed(app) && active() == null);
+        boolean tester = ArchiveUpdates.testerBuild(app);
+        PackageInfo info = app.getPackageManager().getPackageInfo(app.getPackageName(), 0);
+        JSONObject offer = installedOffer();
         JSONObject catalogue = new JSONObject().put("updates", new JSONArray().put(offer));
         SharedPreferences prefs = app.getSharedPreferences("notification-test", Context.MODE_PRIVATE);
         prefs.edit().clear().putBoolean("dailyCatalogue", true).apply();

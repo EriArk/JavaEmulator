@@ -56,12 +56,15 @@ public final class ArchiveSyncJob extends JobService {
         if (!enabled(prefs)) return false;
         running = params;
         task = worker.submit(() -> {
-            try {
+            boolean tester = ArchiveUpdates.testerBuild(this);
+            String endpoint = prefs.getString("testerFeedUrl", "");
+            ArchiveUpdates.Check route = ArchiveUpdates.checkFor(true, tester, prefs.getBoolean("testerUpdates", tester), endpoint);
+            boolean publicCheck = prefs.getBoolean("dailyCatalogue", false) && route == ArchiveUpdates.Check.PUBLIC;
+            if (publicCheck || prefs.getBoolean("dailyMuseum", false)) try {
                 ArchiveFeed feed = new ArchiveFeed(this);
                 feed.refresh();
                 prefs.edit().putLong("lastCatalogueCheck", System.currentTimeMillis()).apply();
-                if (!Thread.currentThread().isInterrupted() && prefs.getBoolean("dailyCatalogue", false)
-                        && !getPackageName().endsWith(".dingoocheck.debug"))
+                if (!Thread.currentThread().isInterrupted() && publicCheck)
                     UpdateNotification.check(this, prefs, false, feed.current());
             } catch (IOException e) { Log.i("Archive", "Scheduled public catalogue check unavailable"); }
             if (!Thread.currentThread().isInterrupted() && prefs.getBoolean("dailyMuseum", false)) {
@@ -76,16 +79,15 @@ public final class ArchiveSyncJob extends JobService {
                     Log.i("Archive", "Scheduled Museum refresh unavailable", e);
                 }
             }
-            String endpoint = prefs.getString("testerFeedUrl", "");
             if (!Thread.currentThread().isInterrupted() && prefs.getBoolean("dailyCatalogue", false)
-                    && getPackageName().endsWith(".dingoocheck.debug")
-                    && prefs.getBoolean("testerUpdates", true) && !endpoint.isEmpty()) {
+                    && route == ArchiveUpdates.Check.TESTER && prefs.getBoolean("testerUpdates", true)
+                    && endpoint.equals(prefs.getString("testerFeedUrl", ""))) {
                 try {
                     ArchiveFeed feed = ArchiveFeed.tester(this);
                     feed.refresh(new URL(endpoint));
-                    prefs.edit().putLong("lastTesterCheck", System.currentTimeMillis()).apply();
-                    if (!Thread.currentThread().isInterrupted() && endpoint.equals(prefs.getString("testerFeedUrl", "")))
+                    if (!Thread.currentThread().isInterrupted() && ArchiveUpdates.recordTesterCheck(prefs, endpoint)) {
                         UpdateNotification.check(this, prefs, true, feed.current());
+                    }
                 } catch (IOException e) { Log.i("Archive", "Scheduled tester catalogue check unavailable"); }
             }
             main.post(() -> {

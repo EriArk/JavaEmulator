@@ -71,7 +71,7 @@ final class ArchiveCatalogue {
     private static void loadUpdates(Context context, JSONObject current, List<JSONObject> out)
             throws IOException, JSONException {
         if (current.has("updates")) load(out, current.getJSONArray("updates"));
-        if (context.getPackageName().endsWith(".dingoocheck.debug")) {
+        if (ArchiveUpdates.testerBuild(context)) {
             JSONArray offers = ArchiveFeed.tester(context).current().optJSONArray("updates");
             if (offers != null) load(out, offers);
         }

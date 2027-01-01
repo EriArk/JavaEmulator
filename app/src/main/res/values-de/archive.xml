@@ -23,6 +23,9 @@
     <string name="archive_updates">App-Updates</string>
     <string name="archive_public">Öffentlich</string>
     <string name="archive_tester">Test</string>
+    <string name="archive_choose_channel">Wähle „%1$s“, um nach Updates für diese App zu suchen. Die andere Ausgabe wird separat installiert.</string>
+    <string name="archive_tester_address_needed">Gib die Adresse des Testkatalogs ein, um nach Updates zu suchen.</string>
+    <string name="archive_version_current">Die Version aus diesem Katalog ist bereits installiert.</string>
     <string name="archive_no_update">Kein kompatibles Update in diesem Katalog</string>
     <string name="archive_notes">Versionshinweise</string>
     <string name="archive_download">Herunterladen und prüfen</string>

@@ -37,7 +37,7 @@ final class UpdateNotification {
 
     static void check(Context context, SharedPreferences prefs, boolean tester, JSONObject catalogue) {
         if (!"fdroid".equals(BuildConfig.FLAVOR) || !prefs.getBoolean("dailyCatalogue", false)
-                || tester != prefs.getBoolean("testerUpdates", context.getPackageName().endsWith(".dingoocheck.debug")))
+                || tester != prefs.getBoolean("testerUpdates", ArchiveUpdates.testerBuild(context)))
             return;
         try {
             long installed = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).getLongVersionCode();

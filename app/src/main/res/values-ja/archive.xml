@@ -23,6 +23,9 @@
     <string name="archive_updates">アプリの更新</string>
     <string name="archive_public">公開版</string>
     <string name="archive_tester">テスト版</string>
+    <string name="archive_choose_channel">このアプリの更新を確認するには「%1$s」を選んでください。もう一方の版は別のアプリとしてインストールされます。</string>
+    <string name="archive_tester_address_needed">更新を確認するにはテスター用カタログのアドレスを入力してください。</string>
+    <string name="archive_version_current">このカタログのバージョンはインストール済みです。</string>
     <string name="archive_no_update">このカタログに互換性のある更新はありません</string>
     <string name="archive_notes">更新内容</string>
     <string name="archive_download">ダウンロードして検証</string>

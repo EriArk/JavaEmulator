@@ -50,6 +50,15 @@ The host probe covered three screen shapes.
 notice against its recorded digest. [Source and package evidence](checks/2027-01-01-thumby-re15.md)
 documents both ports, their different inputs and four regression cases.
 
+## App update channel selection (#183, 2027-01-01)
+
+[Retroid reproduction](checks/2027-01-01-update-channels.md) confirmed
+that signed RC 13 Public refreshed its own catalogue under Tester and
+that first-time Tester setup needed a second press. The signed Tester
+cache matched the published revision 22. **Local changes** route both
+manual and scheduled checks by edition and preserve explicit choices.
+Four routing tests passed. The new UI still needs an APK check.
+
 ## RC 13 ARM64 published (2026-12-31)
 
 [GitHub release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) · [Release notes](releases/v1.0.0-rc.13.md) · [Verified downloads](checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)

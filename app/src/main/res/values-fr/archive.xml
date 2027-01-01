@@ -23,6 +23,9 @@
     <string name="archive_updates">Mises à jour</string>
     <string name="archive_public">Public</string>
     <string name="archive_tester">Test</string>
+    <string name="archive_choose_channel">Choisissez « %1$s » pour rechercher les mises à jour de cette application. L’autre édition s’installe séparément.</string>
+    <string name="archive_tester_address_needed">Saisissez l’adresse du catalogue de test pour rechercher les mises à jour.</string>
+    <string name="archive_version_current">La version de ce catalogue est déjà installée.</string>
     <string name="archive_no_update">Aucune mise à jour compatible dans ce catalogue</string>
     <string name="archive_notes">Notes de version</string>
     <string name="archive_download">Télécharger et vérifier</string>

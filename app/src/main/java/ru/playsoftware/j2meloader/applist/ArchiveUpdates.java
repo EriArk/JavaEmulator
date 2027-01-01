@@ -3,6 +3,7 @@ package ru.playsoftware.j2meloader.applist;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -24,6 +25,35 @@ import ru.playsoftware.j2meloader.catalog.SourceIdentity;
 final class ArchiveUpdates {
     private ArchiveUpdates() {}
 
+    enum Check { PUBLIC, TESTER, NEEDS_ADDRESS, OTHER_EDITION }
+
+    static boolean testerBuild(Context context) {
+        return context.getPackageName().endsWith(".dingoocheck.debug");
+    }
+
+    // The Archive itself always refreshes the public catalogue. Only the App updates
+    // page can request the separate tester feed, and only from a tester installation.
+    static Check checkFor(boolean updatesPage, boolean testerBuild, boolean testerSelected, String endpoint) {
+        if (!updatesPage) return Check.PUBLIC;
+        if (testerBuild != testerSelected) return Check.OTHER_EDITION;
+        if (!testerBuild) return Check.PUBLIC;
+        return endpoint.trim().isEmpty() ? Check.NEEDS_ADDRESS : Check.TESTER;
+    }
+
+    // The job and the activity can finish in either order, including after rotation.
+    // Keep the signed revision floor, but never show a previous address as checked.
+    static synchronized boolean saveTesterAddress(SharedPreferences prefs, String address) {
+        if (address.equals(prefs.getString("testerFeedUrl", ""))) return false;
+        prefs.edit().putString("testerFeedUrl", address).remove("lastTesterCheck").apply();
+        return true;
+    }
+
+    static synchronized boolean recordTesterCheck(SharedPreferences prefs, String address) {
+        if (address.isEmpty() || !address.equals(prefs.getString("testerFeedUrl", ""))) return false;
+        prefs.edit().putLong("lastTesterCheck", System.currentTimeMillis()).apply();
+        return true;
+    }
+
     static boolean available(Context context, JSONObject update, boolean tester, long installed)
             throws PackageManager.NameNotFoundException {
         return (tester ? "tester" : "public").equals(update.optString("channel"))
@@ -31,6 +61,7 @@ final class ArchiveUpdates {
     }
 
     static boolean matches(Context context, JSONObject update) throws PackageManager.NameNotFoundException {
+        if (!(testerBuild(context) ? "tester" : "public").equals(update.optString("channel"))) return false;
         PackageInfo current = context.getPackageManager().getPackageInfo(context.getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
         String[] abis = Process.is64Bit() ? Build.SUPPORTED_64_BIT_ABIS : Build.SUPPORTED_32_BIT_ABIS;
         return current.packageName.equals(update.optString("package"))

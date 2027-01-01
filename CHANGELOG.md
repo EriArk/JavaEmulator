@@ -44,6 +44,13 @@ for one game leaves the saved layout intact. [Checks and limits](docs/checks/202
 rejects a missing or changed notice even if the checkout and staged copy
 are identical. The original license text and RC 13 artifacts are unchanged.
 
+## 2027-01-01 — Explain compatible update channels
+
+**Local source.** App updates names the channel for the installed edition
+and explains when a separate install is needed. Check now continues after
+the first tester address is entered. Changing the address clears its old
+check time. [Retroid reproduction and host checks](docs/checks/2027-01-01-update-channels.md).
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)

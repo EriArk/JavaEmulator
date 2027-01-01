@@ -24,6 +24,9 @@
     <string name="archive_updates">App updates</string>
     <string name="archive_public">Public</string>
     <string name="archive_tester">Tester</string>
+    <string name="archive_choose_channel">Choose “%1$s” to check for updates to this app. The other edition installs separately.</string>
+    <string name="archive_tester_address_needed">Enter the tester feed address to check for updates.</string>
+    <string name="archive_version_current">The version in this catalogue is already installed.</string>
     <string name="archive_no_update">No compatible update in this catalogue</string>
     <string name="archive_notes">Release notes</string>
     <string name="archive_download">Download and verify</string>
