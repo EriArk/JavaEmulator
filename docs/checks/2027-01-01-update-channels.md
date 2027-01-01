@@ -52,8 +52,36 @@ uses the same routing. Museum downloads can still refresh Public independently.
   notification, catalogue and
   [instrumented cases](../../app/src/androidTest/java/ru/playsoftware/j2meloader/applist/UpdateNotificationTest.java)
   compiled against the Android 34 API and the previous dependency set.
-  The activity, final resources, channel change and notifications still
-  require integration checks with the changed APK.
+
+## Changed APK on Retroid
+
+Used the [private ARM64 debug build](2027-01-01-arm64-matrix.md)
+at `172ef2b6` on the same handheld in the guest. The debug certificate
+differs from both production certificates. The system notification
+permission was granted in the guest before this run.
+
+1. Opened App updates in the dark theme. A fresh install selected Tester.
+   Public disabled Check now and explained which edition to choose. The
+   explicit selection and explanation survived a process stop and restart.
+   [Opposite channel](../../screenshots/development/2027-01-01-archive/wrong-edition.png).
+2. Switched back to Tester. Check now opened the empty feed prompt with
+   **Check now** as its confirmation. Entered the maintainer's feed address
+   and confirmed once. After the network response, the cache matched
+   revision 22 byte-for-byte, Last checked appeared and the daily option
+   became available. [Completed check](../../screenshots/development/2027-01-01-archive/first-check.png).
+   The production offer was correctly unavailable to this debug build.
+3. Opted in. Android JobScheduler reported a persisted daily ArchiveSyncJob
+   with the unmetered constraint. Invoked the registered job through
+   `cmd jobscheduler run` in this guest. The tester timestamp advanced
+   and a public timestamp was absent. Selected Public with daily checks
+   still on. Running the job again left the tester timestamp unchanged and
+   still created no public timestamp. Turning off daily checks removed
+   the job. Returned to Tester. This tests dispatch directly, without
+   simulating a day of elapsed time.
+4. Three notification and two related catalogue tests passed on-device.
+   The compatible higher-version offer was generated in the test. It
+   produced one notification, with no repeat after cancellation. No real
+   update was downloaded, tapped or installed.
 
 Local evidence is in the private 1 January guest run. No link or tester
 credential is part of this report. #183 remains open.

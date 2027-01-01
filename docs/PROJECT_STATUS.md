@@ -57,7 +57,10 @@ that signed RC 13 Public refreshed its own catalogue under Tester and
 that first-time Tester setup needed a second press. The signed Tester
 cache matched the published revision 22. **Local changes** route both
 manual and scheduled checks by edition and preserve explicit choices.
-Four routing tests passed. The new UI still needs an APK check.
+Four routing tests passed. On the [private ARM64 build](checks/2027-01-01-update-channels.md#changed-apk-on-retroid)
+the first confirmation retrieved revision 22. Switching editions persisted
+across restart and blocked the wrong check. The daily job advanced only
+the matching timestamp. A real higher-version update remains untested.
 
 ## ExEn folder titles (#196, 2027-01-01)
 
@@ -85,7 +88,9 @@ Both downloads are build 356. ARMv7 remains on RC 11. **Download manually**
 for the catalogue key transition. Back up first. The public APK installs
 over RC 12. Keep older installations until transfer is confirmed.
 The website was updated in ten languages. Public catalogue 28 and tester
-feed 22 passed HTTPS verification. The new feeds still need an Android UI check.
+feed 22 passed HTTPS verification. Both [signed apps reached their own
+catalogues on Retroid](checks/2027-01-01-update-channels.md) on 1 January.
+See the follow-up above for channel selection and first-time setup.
 The [Discord release posts](checks/2026-12-31-rc13-candidates.md#discord-release-posts)
 are live. The development thread carries the tester link.
 

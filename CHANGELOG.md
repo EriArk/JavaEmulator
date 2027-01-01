@@ -63,6 +63,12 @@ cover existing labels, malformed input, ZIP limits and cancellation.
 shortfall in the build checks. Verified the existing APK, including 81
 provider classes and 48 Symbian assets. [Matrix and on-device test results](docs/checks/2027-01-01-arm64-matrix.md).
 
+## 2027-01-01 — Check the first Tester refresh on a handheld
+
+**Private ARM64 build.** A single confirmation of the feed address reached
+the signed catalogue. Selecting the other edition displayed the required
+channel after restart. [Retroid screens, scheduling and test limits](docs/checks/2027-01-01-update-channels.md#changed-apk-on-retroid).
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)
