@@ -22,8 +22,8 @@ PLATFORM = ('platform-sources.zip', 'fb5bcad91a9b56f749a8d4928dfadd37a11ce2da154
 # Historical internal pair, docs/checks/2026-12-30-joint-stage.md. Only the rebuild reads inputs.
 BASE_INPUTS_SHA256 = '82a97f85649d8effee21eaf7e06287f01b1e01603a95cd3b31f00cdea40893e1'
 # The two ZIPs from the same reviewed RC 15 iPhone selection.
-IPHONE_PLATFORM = ('platform-sources.zip', '5304c2f647df69094691dee329d272d98358fb27e582a1799f3428d2a0e4a459', 1923)
-IPHONE_INPUTS_SHA256 = 'fe0e09a7a8bedea442fe82e252b3bc93bc1c846c8c32a83e7495bb5ddc926862'
+IPHONE_PLATFORM = ('platform-sources.zip', '1e7a78df53ef5f8d648dfa8c7a1eecc9a48e9375e0fc4222368fee9825ab5030', 1926)
+IPHONE_INPUTS_SHA256 = '3f0bb6a77eadd152c5b31737865693e4498bb465b03dd5e3dfefcd211109128e'
 PORTABLE = ('portable-sources.zip', '580755369a8b54ad0a7ed74803484f2f222740852c2cdd745810a14864565fc5', 1636)
 BETA2 = 'supplements/AbyssME-0.9.0-beta.2-platform-sources/'
 OLD_VM = BETA2 + 'exen-vm.tar.gz'

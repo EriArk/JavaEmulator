@@ -315,7 +315,9 @@ class IphoneRebuild(SourceFixtures):
         return log.getvalue()
 
     def test_explicit_cli_round_trip_and_default_isolation(self):
-        self.assertEqual(len(self.sources) - joint.PLATFORM[2], 156)
+        self.assertEqual(len(self.sources) - joint.PLATFORM[2], 159)
+        for name in ('playback.patch', 'opensl-pause.patch', 'display.patch'):
+            self.assertIn(self.iphone.PREFIX + 'engines/iphone/' + name, self.sources)
         args = ['--revision', REVISION, str(self.platform), str(self.portable), str(self.output)]
         with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
             joint.main(['stage', *args])
@@ -323,7 +325,7 @@ class IphoneRebuild(SourceFixtures):
         for action in ('stage', 'verify'):
             with redirect_stdout(StringIO()) as log:
                 joint.main([action, '--iphone-rebuild', str(self.base), *args])
-            self.assertIn('161 platform + 2 portable + 1 correction = 164', log.getvalue())
+            self.assertIn('164 platform + 2 portable + 1 correction = 167', log.getvalue())
         with ZipFile(self.output) as archive:
             expected = {**self.sources, **PORTABLE}
             del expected[joint.OLD_VM]
@@ -363,7 +365,7 @@ class IphoneRebuild(SourceFixtures):
                 ('IPHONE_PLATFORM', (name, 'pending', count), 'not been reviewed'),
                 ('IPHONE_INPUTS_SHA256', 'pending', 'not been reviewed'),
                 ('IPHONE_PLATFORM', (name, '0' * 64, count), 'SHA-256 mismatch'),
-                ('IPHONE_PLATFORM', (name, digest, count + 1), 'Expected 163 entries'),
+                ('IPHONE_PLATFORM', (name, digest, count + 1), f'Expected {count + 1} entries'),
                 ('IPHONE_INPUTS_SHA256', '0' * 64, 'SHA-256 mismatch'),
                 ('BASE_INPUTS_SHA256', '0' * 64, 'SHA-256 mismatch'),
                 ('PLATFORM', (name, '0' * 64, joint.PLATFORM[2]), 'SHA-256 mismatch')):

@@ -16,6 +16,8 @@ combined builds; released experimental features are explicitly identified.
 **Local source.** Select Android version code 359 for the next update.
 Five [Retroid display checks](docs/checks/2027-01-01-iphone-display.md#other-display-paths-on-retroid)
 covered older iPhone OS graphics paths alongside Infinity Blade.
+The platform source exporter now uses the clean iPhone rebuild with the
+two playback patches and the display patch.
 
 ## 2027-01-01 — Reduce iPhone OS rendering overhead on Android
 

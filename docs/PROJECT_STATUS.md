@@ -21,7 +21,9 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 **Local source.** Android build 359 is reserved for RC 16. The same
 iPhone display path passed [five additional Retroid checks](checks/2027-01-01-iphone-display.md#other-display-paths-on-retroid)
 for static frames, ES1 and ES2 switching, antialiasing, RGB565 and
-both landscape directions. Signed packages and delivery are separate.
+both landscape directions. The [clean ARM64 rebuild](checks/2027-01-01-iphone-display.md#clean-arm64-rebuild)
+passed link and host checks. The exporter selects 1,926 platform source
+entries for this build. Signed packages and delivery are separate.
 
 ## iPhone OS display performance (2027-01-01)
 

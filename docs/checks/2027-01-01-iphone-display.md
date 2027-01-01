@@ -111,3 +111,27 @@ center color, zero GL error and a successful presentation.
 These are test programs. ADB delivered button and touch events. Local
 evidence includes the five `qa40-*.log` files and the matching handheld
 captures. No physical controller or device rotation claim.
+
+## Clean ARM64 rebuild
+
+An offline one-worker build in the [isolated builder](../REMOTE_BUILDS.md)
+restored the source and compiled both libraries independently of dev40.
+The source snapshot came from `9790e115f872c436a55d821a701c47e17d5e1826`
+and had SHA-256
+`8ae1743327776f914df720954d9276324fd4c40035706e39af3f97bf820c9c88`.
+The clean stage passed the native link check, the actual SDL declaration
+check, the compiled frame cache regression, GLES registry review and the
+five source notice checks. The two compiled libraries are separate from
+the incremental diagnostic. Build paths include unique SDL working
+directories. Matching source does not imply a byte-identical library.
+
+| File | SHA-256 |
+|---|---|
+| libtouchHLE.so | `71a7ad6e088ab08dc939d9c789a7869fe54327859b99fb9c2939984ac3216f7d` |
+| libSDL2.so | `b28791fea7304cdc7632fa40a656d12b76111a0a1bf36059bef12c844e407fbd` |
+| Intermediate platform inputs, 2,489 entries | `3f0bb6a77eadd152c5b31737865693e4498bb465b03dd5e3dfefcd211109128e` |
+| Intermediate platform sources, 1,926 entries | `1e7a78df53ef5f8d648dfa8c7a1eecc9a48e9375e0fc4222368fee9825ab5030` |
+
+The last two digests select the pair for the joint source export. The
+downloadable platform supplement also contains portable sources and has
+its own release checksum.
