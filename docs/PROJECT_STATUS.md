@@ -16,6 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## RC 16 ARM64 preparation (2027-01-01)
+
+**Local source.** Android build 359 is reserved for RC 16. The same
+iPhone display path passed [five additional Retroid checks](checks/2027-01-01-iphone-display.md#other-display-paths-on-retroid)
+for static frames, ES1 and ES2 switching, antialiasing, RGB565 and
+both landscape directions. Signed packages and delivery are separate.
+
 ## iPhone OS display performance (2027-01-01)
 
 **Local source after RC 15.** Caching GLES entry points per context

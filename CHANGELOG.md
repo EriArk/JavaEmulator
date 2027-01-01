@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-01 — Prepare RC 16 for ARM64
+
+**Local source.** Select Android version code 359 for the next update.
+Five [Retroid display checks](docs/checks/2027-01-01-iphone-display.md#other-display-paths-on-retroid)
+covered older iPhone OS graphics paths alongside Infinity Blade.
+
 ## 2027-01-01 — Reduce iPhone OS rendering overhead on Android
 
 **Unreleased.** The iPhone player reuses OpenGL functions within a
