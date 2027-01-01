@@ -253,6 +253,14 @@ def inputs(ids):
     paths = {base + name for base, names in INPUTS.items() for name in names.split()}
     paths.add(IPHONE_CANDIDATE)
     paths.update(IPHONE_RECIPE)
+    paths.update('tools/iphone-probe/' + name for name in (
+        'credits.py', 'bindings_notices.py', 'notice-inputs.sha256', 'check_gles20.py'))
+    paths.update('tools/remote-build/' + name for name in (
+        'iphone-pair.sh', 'iphone_pair.py', 'iphone_link.py', 'prepare_platform.py'))
+    paths.update('engines/iphone/' + name for name in (
+        'bridge/build.gradle', 'bridge/src/main/AndroidManifest.xml',
+        'host/io/github/eriark/abyssme/iphone/IphoneActivity.java',
+        'host/io/github/eriark/abyssme/iphone/IphoneLibrary.java'))
     paths.update(f'engines/{name}/bridge/build.gradle' for name in BRIDGES)
     paths.add(f'{ART}/README.md')
     paths.add('engines/patch-licenses/README.md')

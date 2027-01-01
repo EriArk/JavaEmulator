@@ -56,7 +56,12 @@ class Review(unittest.TestCase):
         self.assertIn('engines/iphone/armv7.patch', recipe)
         self.assertIn('engines/iphone/arm64-halt.patch', recipe)
         requested = {selector, *recipe}
-        self.assertFalse(requested - review.inputs(set()))
+        packaging = {'tools/iphone-probe/notice-inputs.sha256',
+                     'tools/iphone-probe/credits.py', 'tools/iphone-probe/bindings_notices.py',
+                     'tools/remote-build/iphone_link.py', 'tools/remote-build/iphone-pair.sh',
+                     'engines/iphone/bridge/build.gradle',
+                     'engines/iphone/host/io/github/eriark/abyssme/iphone/IphoneActivity.java'}
+        self.assertFalse((requested | packaging) - review.inputs(set()))
         digest = sha256(b''.join(name.encode() + b'\0' + sha256(data).digest()
                                  for name, data in sorted(recipe.items()))).hexdigest()
         pin = f'RECIPE_SHA256 = "{digest}"\n'.encode()

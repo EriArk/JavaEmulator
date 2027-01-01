@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Tiny generated source archives only. No local kits, Git checkout export or network."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from hashlib import sha256
 from io import StringIO
+import json
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -25,7 +27,7 @@ PUBLIC = {
     'supplements/prior-sources.zip': b'opaque source archive\x00',
 }
 PORTABLE = {HEADER: b'int cpu(void);', 'portable/gp32/LICENSE': b'fixture license'}
-# Future iphone_candidate.select path only. Neither current input requires this crate.
+# Only the rebuilt iPhone supplement requires this crate.
 WASI = 'supplements/iphone-16k/cargo/wasi-0.11.1+wasi-snapshot-preview1.crate'
 CRATE = b'generated WASI fixture'
 
@@ -34,7 +36,7 @@ def pin(path, count):
     return path.name, sha256(path.read_bytes()).hexdigest(), count
 
 
-class JointSources(unittest.TestCase):
+class SourceFixtures(unittest.TestCase):
     def setUp(self):
         folder = TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -64,6 +66,8 @@ class JointSources(unittest.TestCase):
             joint.run(self.platform, self.portable, self.output, revision, verify=verify)
         return log.getvalue()
 
+
+class JointSources(SourceFixtures):
     def test_exact_round_trip_and_reproducible_order(self):
         receipt = self.stage()
         self.boards.assert_called_once_with(self.platform)
@@ -239,6 +243,188 @@ class JointSources(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'new output'):
             self.stage()
         self.assertEqual(self.output.read_bytes(), b'prior result')
+
+
+def checksums(files):
+    return {k: sha256(v).hexdigest() for k, v in files.items()}
+
+
+@unittest.skipUnless(sys.version_info >= (3, 11), 'iPhone selector requires Python 3.11')
+class IphoneRebuild(SourceFixtures):
+    def setUp(self):
+        super().setUp()
+        import iphone_candidate as iphone
+        self.iphone = iphone
+        self.base = self.root / 'historical'
+        self.base.mkdir()
+        historical = {**PUBLIC, iphone.BASE: b'Beta 1'}
+        prior = self.base / self.platform.name
+        joint.kit.write_zip(prior, historical)
+        self.replace(joint, 'PLATFORM', pin(prior, len(historical)))
+        self.platform.unlink()
+        self.data = self.root / 'platform-inputs.zip'
+        self.replace(iphone.platform, 'REQUIRED', {'iphone/jniLibs', 'iphone/assets', 'iphone/sdl-java'})
+        self.replace(iphone.platform, 'PICOPAD', {})
+        prefix = iphone.check.PREFIX
+        self.core = prefix + iphone.check.CORE
+        self.options = prefix + iphone.check.OPTIONS
+        self.other = 'build/brew/assets/retained'
+        self.notice = prefix + 'assets/licenses/iphone/SDL.txt'
+        original = {self.other: b'other', self.notice: b'SDL', prefix + 'sdl-java/Host.java': b'java',
+                    **{prefix + k: b'old' for k in iphone.check.OUTPUTS},
+                    **{prefix + 'assets/file-' + str(i): b'asset' for i in range(38)}}
+        old = self.base / self.data.name
+        joint.kit.write_zip(old, original)
+        self.replace(joint, 'BASE_INPUTS_SHA256', pin(old, len(original))[1])
+        credits = {k: k.encode() for k in iphone.CREDIT_INPUTS}
+        self.replace(iphone, 'CREDIT_INPUTS', checksums(credits))
+        self.inputs = {**original, **credits, self.core: b'core', prefix + iphone.check.SDL: b'sdl',
+                       self.options: b'old\n# Games that poll contact state once per displayed frame.\n'
+                                     b'com.gameloft.UNOFree: --frame-sampled-touch\n'}
+        joint.kit.write_zip(self.data, self.inputs)
+        self.replace(joint, 'IPHONE_INPUTS_SHA256', pin(self.data, len(self.inputs))[1])
+
+        recipe = {k: k.encode() for k in iphone.RECIPE}
+        tools = {k: k.encode() for k in iphone.CREDIT_RECIPE}
+        templates = {k: k.encode() for k in iphone.offline.TEMPLATES}
+        self.replace(iphone, 'RECIPE_SHA256', joint.kit.runtime.digest(recipe))
+        self.replace(iphone, 'CREDIT_RECIPE', checksums(tools))
+        self.replace(iphone.offline, 'TEMPLATES', checksums(templates))
+        self.replace(iphone.cargo_cache, 'SDL_SHA256', sha256(b'rust-sdl').hexdigest())
+        self.replace(joint, 'IPHONE_WASI_SHA256', sha256(CRATE).hexdigest())
+        self.replace(iphone, 'ROOT', self.root)
+        lock = self.root / 'engines/symbian/source-lock.json'
+        lock.parent.mkdir(parents=True)
+        boost = {'path': 'src/external/ext-boost', 'archive': 'boost.zip', 'sha256': sha256(b'boost').hexdigest()}
+        lock.write_text(json.dumps({'components': [boost]}))
+        extras = {**recipe, **tools, 'boost.zip': b'boost', 'cargo/' + iphone.cargo_cache.SDL: b'rust-sdl',
+                  **{'templates/' + k: v for k, v in templates.items()},
+                  **{f'cargo/test-{i}.crate': b'crate' for i in range(131)}}
+        self.sources = {**historical, WASI: CRATE, **{iphone.PREFIX + k: v for k, v in extras.items()}}
+        review = {'checkout_sha256': iphone.CHECKOUT_SHA256,
+                  'inputs': checksums({k: v for k, v in self.inputs.items() if k.startswith(prefix)}),
+                  'sources': checksums({k: v for k, v in self.sources.items()
+                                        if k == iphone.BASE or k.startswith(iphone.PREFIX)})}
+        iphone.record(review, self.sources, self.data, joint.IPHONE_INPUTS_SHA256)
+        joint.kit.write_zip(self.platform, self.sources)
+        self.replace(joint, 'IPHONE_PLATFORM', pin(self.platform, len(self.sources)))
+
+    def run_pair(self, *, verify=False):
+        with redirect_stdout(StringIO()) as log:
+            joint.run(self.platform, self.portable, self.output, REVISION, verify=verify, iphone_rebuild=self.base)
+        return log.getvalue()
+
+    def test_explicit_cli_round_trip_and_default_isolation(self):
+        self.assertEqual(len(self.sources) - joint.PLATFORM[2], 156)
+        args = ['--revision', REVISION, str(self.platform), str(self.portable), str(self.output)]
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+            joint.main(['stage', *args])
+        self.assertFalse(self.output.exists())
+        for action in ('stage', 'verify'):
+            with redirect_stdout(StringIO()) as log:
+                joint.main([action, '--iphone-rebuild', str(self.base), *args])
+            self.assertIn('161 platform + 2 portable + 1 correction = 164', log.getvalue())
+        with ZipFile(self.output) as archive:
+            expected = {**self.sources, **PORTABLE}
+            del expected[joint.OLD_VM]
+            self.assertEqual(archive.namelist(), sorted([*expected, joint.CORRECTION]))
+            for name, value in expected.items():
+                self.assertEqual(archive.read(name), value)
+            note = archive.read(joint.CORRECTION).decode()
+            self.assertIn(joint.IPHONE_PLATFORM[1], note)
+            self.assertNotIn(joint.PLATFORM[1], note)
+            self.assertIn(REVISION, note)
+        with self.assertRaisesRegex(ValueError, 'new output'):
+            self.run_pair()
+        with patch.object(joint, 'IPHONE_INPUTS_SHA256', '0' * 64), self.assertRaisesRegex(ValueError, 'SHA-256'):
+            self.run_pair(verify=True)
+
+    def test_private_input_is_regular_and_stable_through_readback(self):
+        moved = self.data.rename(self.root / 'moved')
+        self.data.symlink_to(moved)
+        with self.assertRaisesRegex(ValueError, 'regular file'):
+            self.run_pair()
+        self.data.unlink()
+        moved.rename(self.data)
+        verify = joint.verify_output
+
+        def replace_after_readback(path, expected):
+            verify(path, expected)
+            self.data.write_bytes(b'changed')
+
+        with patch.object(joint, 'verify_output', side_effect=replace_after_readback):
+            with self.assertRaisesRegex(ValueError, 'changed during verification'):
+                self.run_pair()
+        self.assertFalse(self.output.exists())
+
+    def test_each_outer_pin_and_count_are_mandatory(self):
+        name, digest, count = joint.IPHONE_PLATFORM
+        for field, value, reason in (
+                ('IPHONE_PLATFORM', (name, 'pending', count), 'not been reviewed'),
+                ('IPHONE_INPUTS_SHA256', 'pending', 'not been reviewed'),
+                ('IPHONE_PLATFORM', (name, '0' * 64, count), 'SHA-256 mismatch'),
+                ('IPHONE_PLATFORM', (name, digest, count + 1), 'Expected 163 entries'),
+                ('IPHONE_INPUTS_SHA256', '0' * 64, 'SHA-256 mismatch'),
+                ('BASE_INPUTS_SHA256', '0' * 64, 'SHA-256 mismatch'),
+                ('PLATFORM', (name, '0' * 64, joint.PLATFORM[2]), 'SHA-256 mismatch')):
+            with self.subTest(field=field, reason=reason), patch.object(joint, field, value):
+                with self.assertRaisesRegex(ValueError, reason):
+                    self.run_pair()
+        self.assertFalse(self.output.exists())
+
+    def reject_sources(self, files, reason):
+        self.platform.unlink()
+        joint.kit.write_zip(self.platform, files)
+        with patch.object(joint, 'IPHONE_PLATFORM', pin(self.platform, len(self.sources))):
+            with self.assertRaisesRegex(ValueError, reason):
+                self.run_pair()
+        self.assertFalse(self.output.exists())
+
+    def test_inventory_matches_all_fields_and_both_complete_maps(self):
+        iphone = self.iphone
+        for field, key in (('checkout_sha256', None), ('platform_inputs_sha256', None),
+                           ('inputs', self.core), ('sources', iphone.BASE),
+                           ('sources', iphone.PREFIX + 'cargo/test-0.crate')):
+            with self.subTest(field=field, key=key):
+                review = json.loads(self.sources[iphone.REPORT])
+                if key is None:
+                    review[field] = '0' * 64
+                else:
+                    del review[field][key]
+                modified = (json.dumps(review, sort_keys=True, indent=2) + '\n').encode()
+                self.reject_sources({**self.sources, iphone.REPORT: modified}, 'inventory.json')
+        self.reject_sources({**self.sources, iphone.REPORT: b'{}'}, 'inventory.json')
+
+    def test_repin_does_not_authorize_source_edits_or_substitution(self):
+        iphone = self.iphone
+        for key, reason in ((iphone.BASE, 'historical'), (WASI, 'Cargo.lock'),
+                            (iphone.PREFIX + iphone.RECIPE[0], 'recipe'),
+                            (iphone.PREFIX + next(iter(iphone.CREDIT_RECIPE)), 'credit tools'),
+                            (iphone.PREFIX + 'boost.zip', 'Boost'),
+                            (iphone.PREFIX + 'cargo/test-1.crate', 'inventory.json')):
+            with self.subTest(key=key):
+                self.reject_sources({**self.sources, key: b'changed'}, reason)
+        self.reject_sources({**self.sources, NOTICE: OLD}, 'duplicate ExEn')
+        for key, reason in ((NOTICE, 'historical'), (WASI, 'WASI'), (iphone.REPORT, 'inventory')):
+            files = self.sources.copy()
+            files[iphone.PREFIX + 'cargo/other.crate'] = files.pop(key)
+            self.reject_sources(files, reason)
+
+    def test_repin_does_not_authorize_input_edits(self):
+        for key, value, reason in ((self.other, None, 'input paths'), (self.notice, b'changed', 'notices'),
+                                   (self.options, b'wrong', 'options'), (self.core, b'old', 'inputs'),
+                                   (self.core, b'different', 'inventory.json'),
+                                   (next(iter(self.iphone.CREDIT_INPUTS)), b'changed', 'notices')):
+            with self.subTest(key=key, value=value):
+                items = {**self.inputs, key: value}
+                if value is None:
+                    del items[key]
+                self.data.unlink()
+                joint.kit.write_zip(self.data, items)
+                with patch.object(joint, 'IPHONE_INPUTS_SHA256', pin(self.data, len(items))[1]):
+                    with self.assertRaisesRegex(ValueError, reason):
+                        self.run_pair()
+        self.assertFalse(self.output.exists())
 
 
 if __name__ == '__main__':

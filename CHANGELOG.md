@@ -11,6 +11,15 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-01 — ARM64 RC 15 candidate
+
+**Unreleased.** The [clean iPhone OS rebuild](docs/checks/2027-01-01-iphone-gles20.md#clean-android-arm64-rebuild)
+combines the ARMv7 guest changes with matching SDL and 16 KiB native
+alignment. A Retroid diagnostic reopened the dungeon checkpoint in
+Infinity Blade 1.4.3 and reached level 3 after a fourth fight. The
+platform supplement now includes the rebuild recipe and corresponding
+source inputs. No games are bundled.
+
 ## 2027-01-01 — iPhone OS rendering, input and saves
 
 **Local development.** [Retroid checks](docs/checks/2027-01-01-iphone-armv7.md)

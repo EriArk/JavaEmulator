@@ -218,6 +218,30 @@ The dev30 APK SHA-256 was
 The probe generators are original 0BSD test sources. The authorized
 game, screenshots and saves are excluded from distribution.
 
+## Dungeon and a clean native rebuild
+
+In dev30 the player took the lower path, triggered the Warden's super
+attack tutorial and won the third fight. The game awarded 272 XP and
+384 gold. The balance became 701. `dev30-super1`, `dev30-supercut`,
+`warden-v19` and `dev30-rewards` are private records. This incremental
+diagnostic ran slowly, including spot readings of 4–7 FPS during combat.
+
+In dev31 a diagnostic APK with both libraries from the [clean
+rebuild](2027-01-01-iphone-gles20.md#clean-android-arm64-rebuild)
+reopened the checkpoint facing the next opponent. The previous file
+digest still matched. The second dungeon fight showed 18–21 FPS at
+several points and dipped during the super attack. These are different
+encounters. Drawing the Ice 1 gesture in the magic tutorial lit the
+on-screen symbol. The fourth victory raised the character to level 3
+with 1,179 gold. Two attack points and one health point produced an
+attack total of 9 and maximum health of 600. The player reached the
+next room. Private records include `dev31-return`, `dev31-rival`,
+`dev31-magic`, `dev31-ice`, `dev31-confirm` and `dev31-after4b`.
+Diagnostic APK SHA-256
+`0dadf66c474191e529403ffa76427579c500258b0fbf0f3520d4476741938280`.
+This package used the diagnostic host and does not show release upgrade
+compatibility.
+
 ## Independent checks and limits
 
 [HyperHLE-Reborn](https://github.com/KlugKlugTG/HyperHLE-Reborn/tree/95550db8d34721506edba87ff43b574bf75eb5c1)
