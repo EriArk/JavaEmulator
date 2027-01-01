@@ -102,3 +102,13 @@ route tests passed. AAPT2 compiled the eight Archive string sets. Both
 live RC 13 catalogue envelopes matched the retained signatures and
 revisions 28 (Public) and 22 (Tester). These local checks did not
 exercise the new asset on Android or publish a release.
+
+### Retroid address check
+
+The private ARM64 debug build at `9b02de2c` passed the packaging comparison
+against the configured Tester address. Three on-device tests in
+`UpdateNotificationTest` passed on Android 14 using separate preferences.
+They exercised the actual asset as an initial default, eligibility,
+manual overrides and clearing, unchanged opt-in and a late result after
+an address change. They did not download a newer APK. The existing
+guest settings were left intact.

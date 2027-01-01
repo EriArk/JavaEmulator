@@ -97,6 +97,15 @@ same dialog for an unreadable journal and hides the waiting indicator.
 lets a new Tester installation use the usual app updates screen without
 pasting a private address. Public updates and existing settings are unchanged.
 
+## 2027-01-01 — Retroid save, library and update checks
+
+**Private development build.** The [Caanoo dialogs](docs/checks/2027-01-01-gamepark-recovery.md#retroid-follow-up)
+kept the safe return action visible on all three display shapes.
+[Tester setup](docs/checks/2027-01-01-update-channels.md#retroid-address-check)
+respected manual address choices. [Retroid checks](docs/checks/2027-01-01-retroid-library.md)
+covered restored Java progress and controls, profile names and EXN folder
+review. Separate RC 13 Public runs restored Calculator and Crazy Cobra.
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)

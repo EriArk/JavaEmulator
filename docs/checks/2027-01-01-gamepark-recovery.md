@@ -109,6 +109,28 @@ ADB supplied touch and key events. Inspected native 1240 × 1080, temporary
 display. The spinner remained visible behind the portrait prompt and the
 failure path still used a different dialog style. The follow-up hides the
 spinner while asking and uses the same game menu with only a return action
-on failure. It needs a subsequent Android check. Evidence is private under
+on failure. Evidence is private under
 `build/continue-0101/device/dev3-*`. No original user card or physical
 button test was involved.
+
+## Retroid follow-up
+
+Installed the private ARM64 build at `9b02de2c` over that copy in the
+same guest. The [old error](../../screenshots/development/2027-01-01-caanoo/before.png)
+and [committed marker after recovery](../../screenshots/development/2027-01-01-caanoo/recovered.png)
+above used different generated diagnostics. The green frame means the
+second diagnostic read its committed save. It is not a game screenshot.
+
+| Actual game menu | Narrow | Square | Landscape |
+| --- | --- | --- | --- |
+| Damaged transaction | [Back](../../screenshots/development/2027-01-01-caanoo/damaged-phone.png) | [Back](../../screenshots/development/2027-01-01-caanoo/damaged-square.png) | [Back](../../screenshots/development/2027-01-01-caanoo/damaged-wide.png) |
+| Verified empty card | [Choice](../../screenshots/development/2027-01-01-caanoo/empty-phone.png) | [Choice](../../screenshots/development/2027-01-01-caanoo/empty-square.png) | [Choice](../../screenshots/development/2027-01-01-caanoo/empty-wide.png) |
+
+Both dialogs wrapped within each view with no spinner behind the text.
+The damaged card offered only **Back to library**. A returned to the shelf.
+On a newly staged empty card, tapping **Back to library** left no output.
+After reopening, Down and A selected **Start a new game**. The program
+drew its expected missing-marker frame. Five on-device assertions across
+the two runs covered cancellation, the new empty save and receipt, the
+unchanged damaged card twice and the restored Java library. The native
+display size was restored after both sets. Input was injected with ADB.

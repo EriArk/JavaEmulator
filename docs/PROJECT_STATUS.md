@@ -68,7 +68,8 @@ the matching timestamp. A real higher-version update remains untested.
 listed Crazy Cobra as `download1` before installation. The **local source**
 reads the game title from a validated EXN header for a file or one
 unambiguous ZIP member. Firmware requirements and ZIP review still apply.
-31 JVM tests passed.
+31 JVM tests passed. On the [private Retroid build](checks/2027-01-01-retroid-library.md#private-arm64-development-builds)
+the title appeared before installation with the system file warning intact.
 
 ## Private ARM64 integration (#161, 2027-01-01)
 
@@ -101,14 +102,24 @@ memory](checks/2027-01-01-gamepark-recovery.md). All 28 Linux JNI cases
 matched expectations. A [private Retroid run](checks/2027-01-01-gamepark-recovery.md#first-retroid-run)
 recovered committed data, protected a damaged image and exercised both
 empty-card choices. Original cards and QEMU checkpoints are retained.
-The revised dialog styling and actual user cards remain open.
+The [updated dialogs](checks/2027-01-01-gamepark-recovery.md#retroid-follow-up)
+passed the narrow, square and landscape check. No original user card was tested.
 
 ## Initial Tester setup (#183, 2027-01-01)
 
 **Local source.** The private tester can [start with its catalogue
 address](checks/2027-01-01-update-channels.md#initial-tester-address).
 Explicit choices and the opt-in daily schedule are preserved. The build
-check rejects the private asset in Public. Device and release checks follow.
+check rejects the private asset in Public. Three Android address tests
+passed on the private build. Signed upgrade verification is pending.
+
+## Library and games on Retroid (2027-01-01)
+
+[RC 13 Public](checks/2027-01-01-retroid-library.md) reloaded Calculator
+and Crazy Cobra after process stops. On the **private development APK**,
+restoring Last Move preserved RMS, its favorite, the default profile and
+individual geometry. Profile assignment showed the game title. Inputs
+were injected. No audio listening or Symbian gameplay check.
 
 ## RC 13 ARM64 published (2026-12-31)
 

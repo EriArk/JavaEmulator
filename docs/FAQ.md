@@ -369,9 +369,34 @@ Use **Symbian / N-Gage phone backups**. A virtual-phone backup is separate from 
 
 Yes: **Settings → Library → Library transfer → Import from J2ME Loader**. You can choose the **whole library** or select an individual game and its saves/settings. Android may ask you to grant access to multiple source folders. Review the import results and verify the transferred saves before deleting the old installation.
 
+### Caanoo asks for offline ext4 journal recovery. What should I do?
+
+Keep the original virtual SD and the game together. **Do not delete the
+card or reinstall the game.** Back up your library first. From RC 14,
+open the same game again. Caanoo, GP2X and Wiz try to read a pending
+save from a copy in memory. The original card stays intact.
+
+If you see **No in-game saves found**, choose **Back to library** unless
+you want to start over. A paused QEMU session needs the previous player.
+If you see **Previous saves unavailable**, keep your backup. If you still
+have the previous player, try opening the original there and saving from
+the game's own menu. Report the game, platform, app version and message
+if the problem persists. Keep your personal files private.
+
 ### How do I update without losing my games?
 
-Install a newer **officially signed unified AbyssME APK over the existing unified app**. **Do not uninstall first.** Make backups beforehand, especially for important game progress.
+**Back up first and keep your app installed.** On ARM64 from RC 13,
+open **Archive → App updates** and use the channel for your installed
+edition. When a newer version is offered, choose **Download and verify**
+and confirm the update in Android. You can opt in to daily checks here.
+If RC 13 Tester asks for a feed address, use the address supplied with
+the tester build and check again. Fresh RC 14 Tester installs include it.
+
+Public RC 12 needs a manual download of the new Public APK once for
+the [catalogue key change](checks/2026-12-31-signing.md). Public RC 11
+and the original tester use different app identities. Keep them until
+you have [transferred your library](LIBRARY_TRANSFER.md#moving-from-rc-11-to-rc-12)
+and checked the games and saves. Back up virtual phones separately.
 
 The old, separately installed **AbyssME Phone** app has a different package identity. Move its content with **Library transfer → Move from AbyssME Phone**, then confirm your games and saves before removing the old app.
 

@@ -91,9 +91,16 @@ is a separate debug package. Neither establishes public availability.
 
 ### In-app delivery
 
-For the [signing transition](checks/2026-12-31-signing.md), ask both
-audiences to **download the new APK manually**. A previous installation
-cannot authenticate the new catalogue key. Keep the RC 12 public package
+For ordinary ARM64 releases after RC 13 use the existing in-app updates
+for both editions. Preserve the respective APK identities, signing
+certificates and catalogue key. Advance the Android version code for
+every new installable pair. Check both populated RC 13 installations
+and verify each delivered update through its own channel. Keep the
+private Tester feed out of Public, Git and public release assets.
+
+The [RC 13 signing transition](checks/2026-12-31-signing.md) required
+a **one-time manual download**. Older installations
+cannot authenticate that catalogue key. Keep the RC 12 public package
 and APK signer. Verify an Android installation over RC 12 with the
 library and saves intact. The replacement tester uses a distinct package,
 so keep the old installation until a transfer and its saved data have
