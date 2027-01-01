@@ -37,6 +37,13 @@ covered both sideways RC 13 images, rotations and artwork precedence.
 Home can orient the old JPEG using the saved angle. The shelf refreshes
 the generated PNG during play. A device check of the new code is pending.
 
+## Native touch defaults (#194, #190, 2027-01-01)
+
+**Local source.** [Cross-platform inheritance checks](checks/2027-01-01-native-touch-bindings.md)
+reproduced lost Playdate chords and unbound controls under a GP32 default.
+The fix preserves target bindings, game overrides and layout geometry.
+The host probe covered three screen shapes.
+
 ## RC 13 ARM64 published (2026-12-31)
 
 [GitHub release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) · [Release notes](releases/v1.0.0-rc.13.md) · [Verified downloads](checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)

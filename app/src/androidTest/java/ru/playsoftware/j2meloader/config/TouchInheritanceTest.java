@@ -171,6 +171,40 @@ public class TouchInheritanceTest {
         }
     }
 
+    @Test public void foreignNativeDefaultKeepsTargetBindingsAfterGameReset() throws Exception {
+        String a = "platform:playdate:-5", dock = "platform:playdate:55";
+        ProfileModel fallback = layout(TouchDeck.PHONE);
+        fallback.platformTouchMappings = new HashMap<>();
+        fallback.platformTouchMappings.put(a, -7);
+        fallback.platformTouchMappings.put(dock, ControllerInput.UNBOUND);
+        fallback.touchChords = new HashMap<>();
+        fallback.touchChords.put(a, new int[]{-7, -5});
+
+        ProfileModel source = layout(TouchDeck.PHONE);
+        source.platformControls = PlatformControls.forEngine("gp32");
+        source.platformTouchMappings = new HashMap<>();
+        source.platformTouchMappings.put("platform:gp32:-5", (int) '7');
+        choose(source, fallback);
+
+        ProfileModel game = open("playdate");
+        TouchDeck deck = deck(game, new ArrayList<>());
+        deck.layout(480, 480);
+        assertArrayEquals(new int[]{-7, -5}, key(deck, a).codes);
+        assertArrayEquals(new int[0], key(deck, dock).codes);
+        assertEquals("Global default", CONTROLS.source(game, "platformTouchMappings", CONTROLS.read(root)));
+        assertEquals(Integer.valueOf('7'), open("gp32").platformTouchMappings.get("platform:gp32:-5"));
+
+        game.platformTouchMappings.put(dock, (int) '9');
+        assertTrue(ProfilesManager.saveConfig(game));
+        game = open("playdate");
+        assertEquals(Integer.valueOf('9'), game.platformTouchMappings.get(dock));
+        CONTROLS.clear(game, "platformTouchMappings", CONTROLS.read(root));
+        assertFalse(game.sharedOverrides.has("platformTouchMappings"));
+        ProfileModel copy = exchange(game).source;
+        assertEquals(fallback.platformTouchMappings, copy.platformTouchMappings);
+        assertArrayEquals(new int[]{-7, -5}, copy.touchChords.get(a));
+    }
+
     @Test public void automaticGamepadKeepsPlaydateCrank() throws Exception {
         choose(layout(TouchDeck.GAMEPAD), null);
         ProfileModel game = open("playdate");

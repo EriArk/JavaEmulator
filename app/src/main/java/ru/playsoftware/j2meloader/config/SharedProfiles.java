@@ -259,7 +259,11 @@ public final class SharedProfiles {
             ProfileModel source = editor(c,entry.id);
             source.platformControls = PlatformControls.forEngine(entry.controlSet);
             Set<String> slots = new TreeSet<>();
-            JsonObject layout = new TouchTemplate(entry.name, source).defaultsFor(target, slots);
+            TouchTemplate template = new TouchTemplate(entry.name, source);
+            JsonObject layout = template.defaultsFor(target, slots);
+            // A foreign layout can supply positions, but its native button table cannot
+            // replace the target's remaps, chord starters or deliberate unbinds.
+            if (!template.compatible(target)) layout.remove("platformTouchMappings");
             return withSlots(layout, slots);
         }
 

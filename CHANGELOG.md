@@ -32,6 +32,12 @@ the GP32 display rotation. Imported artwork and explicit overrides take
 priority. The [host report](docs/checks/2027-01-01-gp32-preview.md)
 covers old pictures, custom covers and save isolation.
 
+## 2027-01-01 — Keep native bindings under shared touch layouts
+
+**Local source.** Choosing a GP32 layout as the default now preserves
+Playdate combinations and deliberately unbound buttons. An edit or reset
+for one game leaves the saved layout intact. [Checks and limits](docs/checks/2027-01-01-native-touch-bindings.md).
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)
