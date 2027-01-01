@@ -86,6 +86,13 @@ conditional routes. The portable Zodiac player omits the ROM argument.
 The Siemens tester needs companion images. All 23 local checks passed.
 This describes configuration, without granting rights to any firmware.
 
+## iPhone build source packaging (#161, 2027-01-01)
+
+**Local tooling.** [The optional WASI source](checks/2027-01-01-joint-wasi.md)
+is checked against its Cargo lock digest when present in the combined source
+bundle. Eleven tests and a small export and verification passed. The current
+archive pins and the shipped SDL2 library are unchanged.
+
 ## RC 13 ARM64 published (2026-12-31)
 
 [GitHub release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) · [Release notes](releases/v1.0.0-rc.13.md) · [Verified downloads](checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)

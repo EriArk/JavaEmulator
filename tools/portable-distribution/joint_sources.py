@@ -22,6 +22,10 @@ PORTABLE = ('portable-sources.zip', '580755369a8b54ad0a7ed74803484f2f222740852c2
 BETA2 = 'supplements/AbyssME-0.9.0-beta.2-platform-sources/'
 OLD_VM = BETA2 + 'exen-vm.tar.gz'
 OLD_SHA256 = '3b74ebe5b69a88b5ade480ddc7936fb4def9511032ea30d332a663b5de318e26'
+# Only this touchHLE Cargo.lock entry needs '+' in the optional 16 KiB supplement.
+# The current platform archive predates it. Keep the lock checksum independent of the ZIP.
+IPHONE_WASI = 'supplements/iphone-16k/cargo/wasi-0.11.1+wasi-snapshot-preview1.crate'
+IPHONE_WASI_SHA256 = 'ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b'
 CORRECTION = 'JOINT-SOURCES.txt'
 DEVICE_NAME = re.compile(r'con|nul|prn|aux|com[1-9]|lpt[1-9]', re.I)
 
@@ -68,6 +72,14 @@ def digest(stream):
     return result.hexdigest()
 
 
+def member_digest(archive, entry):
+    with archive.open(entry) as stream:
+        checksum = digest(stream)
+    if entry.filename == IPHONE_WASI and checksum != IPHONE_WASI_SHA256:
+        raise ValueError(f'Wrong Cargo.lock SHA-256 for {entry.filename}')
+    return checksum
+
+
 def regular(path):
     info = path.lstat()
     if not stat.S_ISREG(info.st_mode):
@@ -82,7 +94,8 @@ def check_entries(path, archive):
         name = entry.filename
         if (entry.is_dir() or not stat.S_ISREG(entry.external_attr >> 16)
                 or entry.external_attr & 0x18 or entry.flag_bits & 1
-                or entry.orig_filename != name or not re.fullmatch(r'[a-zA-Z0-9_./-]+', name)
+                or entry.orig_filename != name
+                or (name != IPHONE_WASI and not re.fullmatch(r'[a-zA-Z0-9_./-]+', name))
                 or any(part.endswith('.') or DEVICE_NAME.fullmatch(part.split('.')[0]) for part in name.split('/'))):
             raise ValueError(f'Unsafe or non-regular ZIP member: {name!r}')
 
@@ -115,8 +128,7 @@ def read_sources(stack, path, pin):
     if pin == PLATFORM:
         for entry in archive.infolist():
             if entry.filename.startswith('supplements/'):
-                with archive.open(entry) as stream:
-                    expected[entry.filename] = digest(stream)
+                expected[entry.filename] = member_digest(archive, entry)
         if expected.pop(OLD_VM) != OLD_SHA256:
             raise ValueError('Wrong SHA-256 for the superseded ExEn source')
     members = {entry.filename: (archive, entry) for entry in archive.infolist() if entry.filename != OLD_VM}
@@ -139,9 +151,8 @@ def verify_output(path, expected):
             raise ValueError('Expected sorted joint source entries')
         for entry in archive.infolist():
             size, checksum = expected[entry.filename]
-            with archive.open(entry) as stream:
-                if entry.file_size != size or digest(stream) != checksum:
-                    raise ValueError(f'Joint source mismatch: {entry.filename}')
+            if entry.file_size != size or member_digest(archive, entry) != checksum:
+                raise ValueError(f'Joint source mismatch: {entry.filename}')
 
 
 def run(platform, portable, output, revision, *, verify=False):

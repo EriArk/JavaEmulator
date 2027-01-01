@@ -25,6 +25,9 @@ PUBLIC = {
     'supplements/prior-sources.zip': b'opaque source archive\x00',
 }
 PORTABLE = {HEADER: b'int cpu(void);', 'portable/gp32/LICENSE': b'fixture license'}
+# Future iphone_candidate.select path only. Neither current input requires this crate.
+WASI = 'supplements/iphone-16k/cargo/wasi-0.11.1+wasi-snapshot-preview1.crate'
+CRATE = b'generated WASI fixture'
 
 
 def pin(path, count):
@@ -98,6 +101,56 @@ class JointSources(unittest.TestCase):
             original.replace(path)
         self.assertFalse(self.output.exists())
 
+    def test_future_wasi_round_trip_needs_a_separate_platform_pin(self):
+        future = {**PUBLIC, WASI: CRATE}
+        self.platform.unlink()
+        joint.kit.write_zip(self.platform, future)
+        self.replace(joint, 'IPHONE_WASI_SHA256', sha256(CRATE).hexdigest())
+        with self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):
+            self.stage()
+        self.replace(joint, 'PLATFORM', pin(self.platform, len(future)))
+        receipt = self.stage()
+        self.assertEqual(receipt, self.stage(verify=True))
+        expected = (set(future) | set(PORTABLE) | {joint.CORRECTION}) - {joint.OLD_VM}
+        with ZipFile(self.output) as result:
+            self.assertEqual(result.namelist(), sorted(expected))
+            files = {key: result.read(key) for key in result.namelist()}
+        self.assertEqual(files[WASI], CRATE)
+        self.output.unlink()
+        joint.kit.write_zip(self.output, {**files, WASI: CRATE.upper()})
+        with self.assertRaisesRegex(ValueError, 'Cargo.lock SHA-256'):
+            self.stage(verify=True)
+
+    def test_wasi_lock_is_independent_of_archive_and_inventory_digests(self):
+        self.assertEqual(joint.IPHONE_WASI_SHA256,
+                         'ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b')
+        # Even a matching outer ZIP pin or expected output hash cannot vouch for this payload.
+        self.reject_input(self.platform, {**PUBLIC, WASI: CRATE}, 'Cargo.lock SHA-256')
+        joint.kit.write_zip(self.output, {WASI: CRATE})
+        with self.assertRaisesRegex(ValueError, 'Cargo.lock SHA-256'):
+            joint.verify_output(self.output, {WASI: (len(CRATE), sha256(CRATE).hexdigest())})
+
+    def test_only_the_exact_future_wasi_path_can_contain_plus(self):
+        self.replace(joint, 'IPHONE_WASI_SHA256', sha256(CRATE).hexdigest())
+        for name in (WASI.upper(), WASI.replace('0.11.1', '0.11.2'), WASI.replace('+', '++'),
+                     WASI.replace('cargo/', ''), WASI.replace('iphone-16k', 'other'),
+                     WASI + '.bak', WASI + '/child', 'supplements/a+b', 'supplements/a+b/c',
+                     'supplements/iphone-16k/cargo/other-1+metadata.crate'):
+            with self.subTest(name=name):
+                self.reject_input(self.platform, {**PUBLIC, name: CRATE}, 'Unsafe or non-regular')
+        self.reject_input(self.portable, {**PORTABLE, WASI: CRATE}, 'Unexpected source path')
+        self.reject_input(self.platform, {**PUBLIC, WASI: CRATE, WASI.upper(): CRATE}, 'Duplicate')
+
+    def test_exact_wasi_name_does_not_bypass_zip_metadata_checks(self):
+        joint.kit.write_zip(self.output, {WASI: CRATE})
+        with ZipFile(self.output) as archive:
+            entry = archive.getinfo(WASI)
+            for attr, value in (('external_attr', 0o120777 << 16), ('external_attr', entry.external_attr | 0x10),
+                                ('flag_bits', 1), ('orig_filename', WASI + '\0hidden')):
+                with self.subTest(attr=attr, value=value), patch.object(entry, attr, value):
+                    with self.assertRaisesRegex(ValueError, 'Unsafe or non-regular'):
+                        joint.check_entries(self.output, archive)
+
     def test_superseded_vm_and_historical_readme_are_mandatory(self):
         for remove, add, reason in (
                 (joint.OLD_VM, {}, 'Missing historical'), (README, {}, 'Missing historical'),
@@ -161,6 +214,7 @@ class JointSources(unittest.TestCase):
         with ZipFile(self.output) as result:
             prior = {key: result.read(key) for key in result.namelist()}
         for remove, add in ((NOTICE, {}), (None, {joint.OLD_VM: OLD}), (None, {'new': b'extra'}),
+                            (None, {WASI: CRATE}),
                             (HEADER, {'portable/gp32/other.h': PORTABLE[HEADER]}),
                             (None, {README: PUBLIC[README].upper()}), (None, {joint.CORRECTION: b'changed'})):
             files = {k: v for k, v in prior.items() if k != remove}

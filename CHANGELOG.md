@@ -75,6 +75,12 @@ channel after restart. [Retroid screens, scheduling and test limits](docs/checks
 private routes when reporting required files. The audit checks exactly
 one decision per platform in each edition. [Results and limitations](docs/checks/2027-01-01-resource-routes.md).
 
+## 2027-01-01 — Verify the optional WASI source
+
+**Local tooling.** The [source export check](docs/checks/2027-01-01-joint-wasi.md)
+now recognizes the exact WASI archive name required by the planned iPhone
+runtime rebuild. A full new source bundle and 16 KiB support remain pending.
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)
