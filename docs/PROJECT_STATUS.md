@@ -1,6 +1,6 @@
 # AbyssME - Current Product and Development Status
 
-**Last updated: 2026-12-31.** Verification dates are recorded per section.
+**Last updated: 2027-01-01.** Verification dates are recorded per section.
 This is the starting point for website copy,
 announcements, progress posts and project handoffs. It includes work that exists
 only in local experiments or private test builds. Describing that work here
@@ -15,6 +15,13 @@ attribute its results to the dated maintainer record below; do not infer a pass.
 The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to the maintainer roadmap, including the initial integration order and scope decisions.
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
+
+## Folder installation retries (#196, 2027-01-01)
+
+**Local source only.** [Retrying one failed game](checks/2027-01-01-folder-retry.md)
+now keeps other failures and unstarted selections available in the same
+dialog. Three regression tests and 212 host combinations passed. The
+installed RC 13 still has the old behavior.
 
 ## RC 13 ARM64 published (2026-12-31)
 

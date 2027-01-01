@@ -10,6 +10,7 @@ import androidx.annotation.WorkerThread;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -232,23 +233,33 @@ final class FolderBatch {
     @WorkerThread
     void install(Application app, AppRepository repository, List<Item> selected, BooleanSupplier stop,
                  Progress progress) {
-        List<Item> queue = new ArrayList<>(selected);
-        retry.clear();
-        for (int i = 0; i < queue.size(); i++) {
-            Item item = queue.get(i);
-            if (!item.canInstall()) continue;
-            if (stop.getAsBoolean()) {
-                retry.addAll(queue.subList(i, queue.size()));
-                return;
-            }
+        runQueue(selected, retry, stop, (item, current, total) -> {
             if (!workDir.equals(Config.getEmulatorDir())
                     || !repository.folders().folders().contains(folder.toString()))
                 throw new IllegalStateException("Library changed");
-            progress.installing(i + 1, queue.size(), item.card.getTitle());
+            progress.installing(current, total, item.card.getTitle());
             item.install(app, repository, platforms);
-            if (item.state == State.FAILED) retry.add(item);
             if (item.source.kind == FolderPreview.Kind.NATIVE && item.state != State.FAILED)
                 changedShelves = true;
+        });
+    }
+
+    interface Attempt { void install(Item item, int current, int total); }
+
+    static void runQueue(List<Item> selected, List<Item> retry, BooleanSupplier stop, Attempt attempt) {
+        Set<Item> queue = new LinkedHashSet<>(selected);
+        queue.removeIf(item -> !item.canInstall());
+        int current = 0;
+        for (Item item : queue) {
+            if (stop.getAsBoolean()) break;
+            attempt.install(item, ++current, queue.size());
         }
+
+        // A single retry from Review or a new selection can leave earlier work outstanding.
+        // Keep the original order and only retry games the player has already selected.
+        Set<Item> pending = new LinkedHashSet<>(retry);
+        pending.addAll(queue);
+        retry.clear();
+        for (Item item : pending) if (item.canInstall()) retry.add(item);
     }
 }
