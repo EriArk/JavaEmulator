@@ -1,0 +1,47 @@
+--- a/alc/backends/opensl.cpp
++++ b/alc/backends/opensl.cpp
+@@ -29,6 +29,7 @@
+ #include <new>
+ #include <array>
+ #include <cstring>
++#include <chrono>
+ #include <thread>
+ #include <functional>
+
+@@ -45,6 +46,9 @@
+ #include <SLES/OpenSLES_Android.h>
+ #include <SLES/OpenSLES_AndroidConfiguration.h>
+
++
++// AbyssME, 2027-01-01. The Android host owns the pause flag.
++extern "C" bool abyss_android_audio_paused() noexcept;
+
+ namespace {
+
+@@ -249,6 +253,26 @@
+     while(SL_RESULT_SUCCESS == result && !mKillNow.load(std::memory_order_acquire)
+         && mDevice->Connected.load(std::memory_order_acquire))
+     {
++        // Keep the queued samples and all guest source states intact. Calling
++        // stop() here would discard the playback ring. Only this thread changes
++        // the player state while mixing. Shutdown must still reach join().
++        if(abyss_android_audio_paused())
++        {
++            result = VCALL(player,SetPlayState)(SL_PLAYSTATE_PAUSED);
++            PRINTERR(result, "player->SetPlayState(PAUSED)");
++            if(SL_RESULT_SUCCESS != result)
++            {
++                mDevice->handleDisconnect("Failed to pause playback: 0x%08x", result);
++                break;
++            }
++            while(!mKillNow.load(std::memory_order_acquire)
++                && mDevice->Connected.load(std::memory_order_acquire)
++                && abyss_android_audio_paused())
++                std::this_thread::sleep_for(std::chrono::milliseconds{16});
++            // The normal queue-fill path below restarts the player.
++            continue;
++        }
++
+         if(mRing->writeSpace() == 0)
+         {
+             SLuint32 state{0};

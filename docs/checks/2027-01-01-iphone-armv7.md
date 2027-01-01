@@ -274,3 +274,27 @@ start with the old library cards in Public RC 14 and Tester RC 13. Both
 signed RC 15 packages ran the same tutorial. In Tester we also won the
 bridge fight and reloaded the checkpoint at the gate, with one potion.
 The six victories above describe a separate diagnostic installation.
+
+## Bloodline 2 on the handheld
+
+After RC 15, dev33 resumed the diagnostic save at the spiral stairs
+on a Retroid Pocket Classic. ADB taps and swipes opened the chest and
+reached the lift and throne room. The seventh victory included parries,
+a healing cast and a super attack. The guard awarded 1,512 gold, bringing
+the balance to 3,303. Equipping the Titanium Horn and buying Slither for
+2,850 earned gold left 453. The player also found FireBrand. These were
+in-game rewards and purchases with earned currency.
+
+The level 50 God King defeated the player. The cutscene, time jump and
+Start Bloodline 2 led to the next character on the bridge. After a normal
+exit and complete player process restart the character still had the horn,
+Slither equipped, 453 gold, level 4, attack 14, health 480, shield 10 and
+magic 5. The SwordSave.bin digest matched at exit, after relaunch and on
+upgrading the same diagnostic installation to dev34. This confirms
+succession after defeat. Defeating the king, alternate endings, the entire
+campaign, physical input and audible sound remain unverified here.
+
+Private evidence includes `dev33-ib-{throne,guard-won,slither,king0,born,b2waiting}`,
+`dev33-ib2-{ready,stat,slither}`, `dev34-b2` and the three corresponding
+save digest records. See [playback checks and build identifiers](2027-01-01-iphone-audio.md).
+No game data or saves are part of these test sources.

@@ -1,0 +1,164 @@
+diff --git a/src/frameworks/audio_toolbox/audio_queue.rs b/src/frameworks/audio_toolbox/audio_queue.rs
+index 14e2208077c3e65a851a20b71ade71fb1aa24d02..6f4a0d7da56cae6a59d74f0473449b598966c2ea 100644
+--- a/src/frameworks/audio_toolbox/audio_queue.rs
++++ b/src/frameworks/audio_toolbox/audio_queue.rs
+@@ -73,6 +73,9 @@ struct AudioQueueHostObject {
+     paused_sample: u64,
+     is_running: AudioQueueIsRunning,
+     al_source: Option<ALuint>,
++    // Keep ownership separate from the processed-buffer queue. A primed
++    // source can be disposed of before OpenAL processes its first buffer.
++    al_buffers: Vec<ALuint>,
+     al_unused_buffers: Vec<ALuint>,
+     aq_is_running_proc: Option<AudioQueuePropertyListenerProc>,
+     aq_is_running_user_data: Option<MutVoidPtr>,
+@@ -81,7 +84,9 @@ struct AudioQueueHostObject {
+
+ impl AudioQueueHostObject {
+     fn playback_sample(&self) -> u64 {
+-        let elapsed = self.resumed_at.map_or(0.0, |t| t.elapsed().as_secs_f64());
++        let elapsed = self.resumed_at.map_or(0.0, |t| {
++            crate::guest_clock::audio_now().duration_since(t).as_secs_f64()
++        });
+         self.paused_sample
+             .saturating_add((elapsed * self.format.sample_rate) as u64)
+     }
+@@ -202,6 +207,7 @@ pub fn AudioQueueNewOutput(
+         paused_sample: 0,
+         is_running: AudioQueueIsRunning::Stopped,
+         al_source: None,
++        al_buffers: Vec::new(),
+         al_unused_buffers: Vec::new(),
+         aq_is_running_proc: None,
+         aq_is_running_user_data: None,
+@@ -792,6 +798,7 @@ fn prime_audio_queue(env: &mut Environment, in_aq: AudioQueueRef) -> Result<(),
+             let mut al_buffer = 0;
+             unsafe { context.GenBuffers(1, &mut al_buffer) };
+             assert!(unsafe { context.GetError() } == 0);
++            host_object.al_buffers.push(al_buffer);
+             al_buffer
+         });
+
+@@ -996,7 +1003,9 @@ pub fn AudioQueueStart(
+
+     let host_object = state.audio_queues.get_mut(&in_aq).unwrap();
+
+-    host_object.resumed_at.get_or_insert_with(Instant::now);
++    host_object
++        .resumed_at
++        .get_or_insert_with(crate::guest_clock::audio_now);
+     host_object.is_running = AudioQueueIsRunning::Running;
+
+     if is_supported_audio_format(&host_object.format) {
+@@ -1103,18 +1112,20 @@ fn AudioQueueReset(env: &mut Environment, in_aq: AudioQueueRef) -> OSStatus {
+                 context.SourceStop(al_source);
+                 assert!(context.GetError() == 0);
+             }
++            // Stop alone need not mark a never-started source as processed.
++            // Detach the whole queue before returning its buffers to the pool.
++            context.Sourcei(al_source, al::AL_BUFFER, 0);
++            assert!(context.GetError() == 0);
+         }
+-
+-        unqueue_buffers(al_source, &context, |al_buffer| {
+-            host_object.al_unused_buffers.push(al_buffer);
+-            host_object.buffer_queue.pop_front().unwrap();
+-        });
++        host_object
++            .al_unused_buffers
++            .clone_from(&host_object.al_buffers);
+     }
+
+     host_object.buffer_queue.clear();
+     host_object.next_sample = 0;
+     host_object.paused_sample = 0;
+-    host_object.resumed_at = host_object.resumed_at.map(|_| Instant::now());
++    host_object.resumed_at = host_object.resumed_at.map(|_| crate::guest_clock::audio_now());
+
+     0 // success
+ }
+@@ -1168,7 +1179,7 @@ pub fn AudioQueueDispose(
+     let (state, context) =
+         State::get_with_context(&mut env.framework_state, &mut env.openal_manager);
+
+-    let mut host_object = state.audio_queues.remove(&in_aq).unwrap();
++    let host_object = state.audio_queues.remove(&in_aq).unwrap();
+     log_dbg!("Disposing of audio queue {:?}", in_aq);
+
+     env.mem.free(in_aq.cast());
+@@ -1181,18 +1192,13 @@ pub fn AudioQueueDispose(
+
+     if let Some(al_source) = host_object.al_source {
+         unsafe {
+-            context.SourceStop(al_source);
++            // Deleting a source stops it and releases its references to all
++            // queued buffers, including pending ones on a primed queue.
++            context.DeleteSources(1, &al_source);
+             assert!(context.GetError() == 0);
+-        }
+-
+-        unqueue_buffers(al_source, &context, |al_buffer| {
+-            host_object.al_unused_buffers.push(al_buffer)
+-        });
+-
+-        unsafe {
+             context.DeleteBuffers(
+-                host_object.al_unused_buffers.len().try_into().unwrap(),
+-                host_object.al_unused_buffers.as_ptr(),
++                host_object.al_buffers.len().try_into().unwrap(),
++                host_object.al_buffers.as_ptr(),
+             );
+             assert!(context.GetError() == 0);
+         }
+diff --git a/src/frameworks/audio_toolbox/audio_unit.rs b/src/frameworks/audio_toolbox/audio_unit.rs
+index ea88f560f69a0f4fb128a40d18239158483b3cb9..5260a5fffe51a9d6b5814abbc6e41aa86ba87f1b 100644
+--- a/src/frameworks/audio_toolbox/audio_unit.rs
++++ b/src/frameworks/audio_toolbox/audio_unit.rs
+@@ -7,7 +7,7 @@
+ //!
+ //! [Audio Unit Programming Guide](https://developer.apple.com/library/archive/documentation/MusicAudio/Conceptual/AudioUnitProgrammingGuide/TheAudioUnit/TheAudioUnit.html)
+
+-use std::time::Instant;
++use crate::guest_clock::audio_now;
+
+ use crate::audio::openal::al_types::{ALuint, ALvoid};
+ use crate::audio::openal::{AL_BUFFERS_PROCESSED, AL_PLAYING, AL_SOURCE_STATE};
+@@ -216,7 +216,7 @@ fn AudioOutputUnitStart(env: &mut Environment, ci: AudioUnit) -> OSStatus {
+         .get_mut(&ci)
+         .unwrap();
+     audio_unit_state.al_source = Some(source);
+-    audio_unit_state.last_render_time = Some(Instant::now());
++    audio_unit_state.last_render_time = Some(audio_now());
+     audio_unit_state.started = true;
+
+     let result = 0; // Success
+@@ -327,7 +327,7 @@ pub fn render_audio_unit(env: &mut Environment, audio_unit: AudioUnit) {
+         assert_eq!(context.GetError(), 0);
+     }
+
+-    let now = Instant::now();
++    let now = audio_now();
+
+     // Calculate number of frames by checking how much time passed since
+     // the last render. Limit to 100ms to prevent delay from adding up
+diff --git a/src/lib.rs b/src/lib.rs
+index 80a3ac567f279c2541921626b9a01be5c395da6d..89cab679c2ead6cb930d60a76802eeb2244f1ab4 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -61,11 +61,13 @@ use environment::{Environment, MutexId, MutexType, ThreadId, PTHREAD_MUTEX_DEFAU
+ #[cfg(target_os = "android")]
+ mod abyss_android;
+
+-// Keep host input polling and audio output on the real clock. Guest scheduling,
+-// animation and monotonic system calls share the configurable emulation clock.
++// Audio has an unscaled clock which stops with the playback device. Guest
++// scheduling, animation and monotonic system calls share the speed setting.
+ mod guest_clock {
+     #[cfg(target_os = "android")]
+-    pub use crate::abyss_android::{now, sleep};
++    pub use crate::abyss_android::{audio_now, now, sleep};
++    #[cfg(not(target_os = "android"))]
++    pub use self::now as audio_now;
+     #[cfg(not(target_os = "android"))]
+     pub use std::thread::sleep;
+     #[cfg(not(target_os = "android"))]

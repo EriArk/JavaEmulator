@@ -2,12 +2,23 @@
 use std::ffi::c_void;
 use std::io::{Read, Write};
 use std::os::fd::{BorrowedFd, RawFd};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicU8, Ordering};
 
-static PAUSED: AtomicBool = AtomicBool::new(false);
+// During shutdown the guest must run to finish writes and handle SDL quit,
+// while both playback devices stay paused. Publish that as one transition.
+const RUNNING: u8 = 0;
+const PAUSED: u8 = 1;
+const QUITTING: u8 = 2;
+static STATE: AtomicU8 = AtomicU8::new(RUNNING);
+
+// Playback threads never enter the guest or borrow its OpenAL contexts.
+#[no_mangle]
+pub extern "C" fn abyss_android_audio_paused() -> bool {
+    STATE.load(Ordering::Relaxed) != RUNNING
+}
 
 pub fn wait_if_paused() {
-    while PAUSED.load(Ordering::Relaxed) {
+    while STATE.load(Ordering::Relaxed) == PAUSED {
         std::thread::sleep(std::time::Duration::from_millis(8));
     }
 }
@@ -16,10 +27,21 @@ pub fn wait_if_paused() {
 pub extern "system" fn Java_io_github_eriark_abyssme_iphone_IphoneActivity_pauseGuest(
     _: *mut c_void, _: *mut c_void, paused: u8,
 ) {
+    set_state(if paused != 0 { PAUSED } else { RUNNING });
+}
+
+#[no_mangle]
+pub extern "system" fn Java_io_github_eriark_abyssme_iphone_IphoneActivity_wakeForQuit(
+    _: *mut c_void, _: *mut c_void,
+) {
+    set_state(QUITTING);
+}
+
+fn set_state(state: u8) {
     let mut clock = CLOCK.lock().unwrap();
     clock.anchor();
-    clock.paused = paused != 0;
-    PAUSED.store(paused != 0, Ordering::Relaxed);
+    clock.paused = state == PAUSED;
+    STATE.store(state, Ordering::Relaxed);
 }
 
 // Java owns the original file descriptors for the duration of this call.
@@ -63,6 +85,7 @@ use std::time::{Duration, Instant};
 struct Clock {
     anchor: Instant,
     guest: Instant,
+    audio: Instant,
     percent: u32,
     paused: bool,
 }
@@ -72,20 +95,29 @@ impl Clock {
         if self.paused { return self.guest; }
         self.guest + (now - self.anchor).mul_f64(f64::from(self.percent) / 100.0)
     }
+    fn audio_at(&self, now: Instant) -> Instant {
+        if self.paused { self.audio } else { self.audio + (now - self.anchor) }
+    }
     fn anchor(&mut self) {
         let now = Instant::now();
         self.guest = self.at(now);
+        self.audio = self.audio_at(now);
         self.anchor = now;
     }
 }
 
 static CLOCK: LazyLock<Mutex<Clock>> = LazyLock::new(|| {
     let now = Instant::now();
-    Mutex::new(Clock { anchor: now, guest: now, percent: 100, paused: false })
+    Mutex::new(Clock { anchor: now, guest: now, audio: now, percent: 100, paused: false })
 });
 
 pub fn now() -> Instant {
     CLOCK.lock().unwrap().at(Instant::now())
+}
+
+// Audio buffers run at the hardware rate, even at a different guest speed.
+pub fn audio_now() -> Instant {
+    CLOCK.lock().unwrap().audio_at(Instant::now())
 }
 
 pub fn sleep(duration: Duration) {

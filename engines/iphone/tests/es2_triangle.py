@@ -584,7 +584,7 @@ def guest(mode='es2'):
         text.raw[offset:offset + 3] = words(distance & 0xffffff)[:3]
 
 
-def macho(mode='es2'):
+def macho(mode='es2', *, framework='OpenGLES', emit_guest=None):
     code = (text, strings)
     writable = (data, selectors, classes, objects, classlist, formats, functions)
     # The RGB565 guest also switches contexts three times. Give the extra
@@ -600,7 +600,7 @@ def macho(mode='es2'):
         table.clear()
     for lookup in (string, selector, host):
         lookup.cache_clear()
-    guest(mode)
+    (emit_guest or guest)(mode)
     # The first segment is __PAGEZERO. External relocation offsets are thus
     # absolute addresses. Functions instead use LC_DYSYMTAB indirect indices.
     names = ['_' + f for f in imports] + sorted(set(relocations.values()))
@@ -636,7 +636,7 @@ def macho(mode='es2'):
                           indirect, len(imports), extrel, len(relocations), 0, 0))
     commands.append(words(14, 28, 12) + b'/usr/lib/dyld'.ljust(16, b'\0'))
     libs = ['/usr/lib/libSystem.B.dylib', '/usr/lib/libobjc.A.dylib']
-    for lib in ('CoreFoundation', 'Foundation', 'UIKit', 'QuartzCore', 'OpenGLES'):
+    for lib in ('CoreFoundation', 'Foundation', 'UIKit', 'QuartzCore', framework):
         libs.append('/System/Library/Frameworks/%s.framework/%s' % (lib, lib))
     for lib in libs:
         path = lib.encode('ascii') + bytes(4 - len(lib) % 4)
@@ -654,13 +654,16 @@ def macho(mode='es2'):
 
 
 def build(path, mode='es2'):
-    fixture = FIXTURES[mode]
+    write_ipa(path, FIXTURES[mode], macho(mode), LICENSE)
+
+
+def write_ipa(path, fixture, executable, license_text):
     info = dict(CFBundleExecutable=fixture.executable, CFBundleName=fixture.title,
                 CFBundleDisplayName=fixture.title, CFBundlePackageType='APPL',
                 CFBundleIdentifier='art.abysstail.runtimecheck.' + fixture.bundle_suffix,
                 CFBundleVersion='1', MinimumOSVersion='3.0', UIStatusBarHidden=True)
-    files = {'Info.plist': plistlib.dumps(info), fixture.executable: macho(mode),
-             'LICENSE.txt': LICENSE.encode()}
+    files = {'Info.plist': plistlib.dumps(info), fixture.executable: executable,
+             'LICENSE.txt': license_text.encode()}
     with zipfile.ZipFile(path, 'w') as archive:
         for name, contents in files.items():
             entry = zipfile.ZipInfo('Payload/%s.app/%s' % (fixture.executable, name))

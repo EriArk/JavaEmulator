@@ -1,6 +1,6 @@
 # Early iPhone OS on Android ARM64
 
-The optional debug module imports an IPA into a managed library card. It runs its ARM executable inside the combined app using touchHLE and SDL2. No system firmware is required. Compatibility depends on the game's CPU, frameworks and device requirements. The guest sandbox is under `iphone/data/<card SHA-256>`.
+The ARM64 iPhone OS module imports an IPA into a managed library card. It runs its ARM executable inside the combined app using touchHLE and SDL2. No system firmware is required. Compatibility depends on the game's CPU, frameworks and device requirements. The guest sandbox is under `iphone/data/<card SHA-256>`.
 
 ## Frame-sampled input
 
@@ -8,11 +8,26 @@ UNO Free samples button state from its game loop and takes two updates to clear 
 
 For a comparison run, use `--no-frame-sampled-touch` on the game's line in its sandbox's `touchHLE_options.txt`. The optional `--trace-touch-frames` logs the presentation number and coordinates at dispatch. Other bundles use standard UIKit dispatch by default.
 
+## Playback and suspension
+
+The Android menu suspends the player and the audio clock while preserving
+each guest source state. See [the playback checks](../../docs/checks/2027-01-01-iphone-audio.md)
+for five standalone test guests and the limits of the device measurements.
+
 ## Preparing the module
 
-Use an external checkout of [touchHLE v0.3.0](https://github.com/touchHLE/touchHLE/releases/tag/v0.3.0) at `8eb3418b3343bc1e3d1a330b55cb1d708a015721` with its recursive submodules. Use the Android AArch64 ZIP from that release. The patches in this directory target that revision and its pinned SDL and Dynarmic submodules. Keep the checkout, generated assets, game files and native libraries outside source control.
+Use an external checkout of [touchHLE v0.3.0](https://github.com/touchHLE/touchHLE/releases/tag/v0.3.0) at `8eb3418b3343bc1e3d1a330b55cb1d708a015721` with its recursive submodules. Use the Android AArch64 ZIP from that release. The patches in this directory target that revision and its pinned SDL, Dynarmic and OpenAL Soft submodules. Keep the checkout, generated assets, game files and native libraries outside source control.
 
-1. Set `frontend` to this directory's absolute path and switch to the touchHLE checkout. Run `git apply "$frontend/arguments.patch" "$frontend/compatibility.patch"`, `git -C vendor/SDL apply "$frontend/sdl-host.patch"`, `git -C vendor/dynarmic apply "$frontend/dynarmic.patch"` and `cp "$frontend/android_host.rs" src/abyss_android.rs`.
+1. Set `frontend` to this directory's absolute path. In a fresh touchHLE checkout, apply the Android changes in order.
+
+   ```sh
+   git apply "$frontend/arguments.patch" "$frontend/compatibility.patch" "$frontend/armv7.patch" "$frontend/playback.patch"
+   git -C vendor/SDL apply "$frontend/sdl-host.patch"
+   git -C vendor/dynarmic apply "$frontend/dynarmic.patch" "$frontend/arm64-halt.patch"
+   git -C vendor/openal-soft apply "$frontend/opensl-pause.patch"
+   cp "$frontend/android_host.rs" src/abyss_android.rs
+   ```
+
 2. Provide Boost headers at `vendor/boost/boost` as described in upstream's build instructions. By default, extract `lib/arm64-v8a/libSDL2.so` from the official APK into `android-sdl/libSDL2.so` in the checkout. For the optional source build, follow [the SDL instructions below](#optional-16-kib-sdl2-build) for steps 2–4.
 3. Set `ANDROID_NDK_HOME` (tested with 28.2.13676358). Install the Rust target `aarch64-linux-android` and upstream's CMake and native build prerequisites. Run `sh "$frontend/build-core.sh"` from the checkout.
 4. Run `python3 "$frontend/prepare.py" "$PWD" /path/to/official-Android-AArch64.zip /path/to/AbyssME`. This stages the native core, matching SDL Java and binary, guest libraries, fonts, upstream configuration and notices under the project's ignored build directory.
@@ -37,7 +52,10 @@ For an offline build from the [pinned source supplement](../../tools/remote-buil
 
 Before replacing `android-sdl/libSDL2.so`, the script checks the ARM64 ELF type, SONAME, every load segment, revision string and JNI exports. With `--sdl-lib`, preparation repeats those checks and verifies the patched Java files and the core's SDL imports using the NDK's `llvm-readelf` or host `readelf`. Without the flag, preparation always stages the official library. Use the same library for linking and staging.
 
-Only host checks with mock builds have run for this option. A server build, final package alignment and runtime checks on 4 KiB and 16 KiB devices remain open. This option leaves platform selection and the existing release inputs unchanged.
+The [RC 15 server rebuild](../../docs/checks/2027-01-01-iphone-gles20.md) and
+[signed APK checks](../../docs/checks/2027-01-01-rc15-candidates.md) cover
+the selected pair on Retroid. ELF alignment alone cannot establish runtime
+compatibility on a 16 KiB page device.
 
 ### Offline source and asset preparation
 
@@ -47,8 +65,8 @@ text files used by Rust at compile time. Obtain
 [touchHLE_apps/README.txt](https://github.com/touchHLE/touchHLE/blob/8eb3418b3343bc1e3d1a330b55cb1d708a015721/touchHLE_apps/README.txt)
 and [touchHLE_options.txt](https://github.com/touchHLE/touchHLE/blob/8eb3418b3343bc1e3d1a330b55cb1d708a015721/touchHLE_options.txt)
 from that revision in a separate directory `templates` with both relative
-paths intact. The restorer checks their hashes, applies the four engine
-patches and copies the Android host. For this archive it also
+paths intact. The restorer checks their hashes, applies the engine
+patches above and copies the Android host. For this archive it also
 [guards the OpenAL example helper](openal-archive.patch) with the existing
 examples option. The archive omits those example sources. The optional Boost archive comes from the
 [locked Symbian bundle](../symbian/source-lock.json). Without it, provide

@@ -37,6 +37,7 @@ public final class IphoneActivity extends SDLActivity {
     private static native long presentations();
     @Override protected long presentedFrames() { return presentations(); }
     private static native void pauseGuest(boolean value);
+    private static native void wakeForQuit();
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -163,12 +164,20 @@ public final class IphoneActivity extends SDLActivity {
     private static native void setGuestSpeed(int percent);
     @Override protected void setSpeed(int percent) { setGuestSpeed(percent); }
     @Override protected boolean exited() { return false; }
-    @Override protected void stopCore() { if (ready) pauseGuest(false); }
-    @Override public void onDestroy() {
+    @Override protected void stopCore() {
+        if (!ready || closing) return;
         closing = true;
-        if (ready) pauseGuest(false);
+        try {
+            wakeForQuit();
+        } catch (UnsatisfiedLinkError legacyCore) {
+            // The historical platform bundle predates separate audio suspension.
+            pauseGuest(false);
+        }
+    }
+    @Override public void onDestroy() {
+        // SDL waits for its thread before calling HandheldActivity.onDestroy().
+        stopCore();
         super.onDestroy();
         ready = false;
-
     }
 }

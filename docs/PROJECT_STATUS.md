@@ -16,6 +16,21 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPhone OS audio and Infinity Blade succession (2027-01-01)
+
+**Local source and Retroid diagnostics after RC 15.** Infinity Blade
+1.4.3 reached the throne room. Losing to the God King led to
+[Bloodline 2](checks/2027-01-01-iphone-armv7.md#bloodline-2-on-the-handheld).
+The next character kept equipment and earned currency through a player
+restart and a diagnostic APK replacement. A win against the king and
+a complete playthrough remain unverified. Input came from ADB.
+
+[Playback tests](checks/2027-01-01-iphone-audio.md) found the audio
+clock and output advancing during pause and a crash after repeated
+AudioQueue disposal. The fixes passed the standalone Retroid checks and
+both active game mixers held during a pause. Volume stayed muted.
+A signed release containing these changes still needs separate verification.
+
 ## App updates during a scheduled check (2027-01-01)
 
 **Local source after RC 15.** App updates reads the signed results for

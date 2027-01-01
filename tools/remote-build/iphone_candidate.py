@@ -22,19 +22,19 @@ from offline import check
 PREFIX = 'supplements/iphone-16k/'
 REPORT = PREFIX + 'inventory.json'
 BASE = 'supplements/' + offline.SUPPLEMENT
-# Restored Beta 1, the two templates, seven patches, Android host and locked Boost.
+# Restored Beta 1, the two templates, nine patches, Android host and locked Boost.
 # Hash the entire freshly restored source tree before native compilation.
-CHECKOUT_SHA256 = 'a040d54880e234c26a5b245c65f0fc66e6a858cb220f3096e77f2ea7c17c579f'
+CHECKOUT_SHA256 = 'de1ef8ab43201c2bc3d550a67ac0308240b11c7ad5fbd0ebb2628f30c8b5e419'
 RECIPE = (
     *('engines/iphone/' + name for name in (
         'arguments.patch', 'compatibility.patch', 'sdl-host.patch', 'dynarmic.patch',
-        'armv7.patch', 'arm64-halt.patch',
+        'armv7.patch', 'arm64-halt.patch', 'playback.patch', 'opensl-pause.patch',
         'openal-archive.patch', 'android_host.rs', 'build-core.sh', 'build-sdl.sh',
         'offline.py', 'prepare.py', 'tests/check_sdl_rebuild.py')),
     'tools/iphone-probe/cargo-inputs.sha256', 'tools/iphone-probe/cargo_cache.py',
     'tools/iphone-probe/cargo_graph.py',
 )
-RECIPE_SHA256 = '8dfb7a2ad47e3123cd8d40f1d138658329aa23d93a2603eda7f3b526bba9e2fc'
+RECIPE_SHA256 = '2deafba8e8dc645c4b0afe9ae819b454d7bfcce402b7e6f2d4f157764c98355d'
 # The optional bundle extends the written pair only after the unchanged stage checks.
 CREDIT_RECIPE = {
     'tools/iphone-probe/credits.py': '123d79bee6e2f3dc37d5f36c905b115150318c0a2a0b24f8433e856062ec135a',

@@ -286,9 +286,11 @@ class IphoneCandidateTest(unittest.TestCase):
             for name, data in originals.items():
                 archive.writestr('touchHLE/' + name, data)
         prepare.LOCK.write_text(''.join(map(checksum, [self.root / BASE, supplement, self.root / UPDATE])))
-        self.bundle = bundle if bundle is not None else self.root / 'credits'
+        self.bundle = bundle if bundle is not None else self.root / 'build' / 'credits'
         if bundle is None:
-            credits.create(self.src, self.bundle)
+            # Use the fixture's ignored build directory even when TMPDIR is outside the repo.
+            with patch.object(credits, 'ROOT', self.root):
+                credits.create(self.src, self.bundle)
 
     def test_credits_require_candidate_before_archive_access(self):
         with patch.object(prepare, 'archives') as archives, redirect_stderr(StringIO()) as error:
@@ -618,7 +620,9 @@ class IphoneCandidateTest(unittest.TestCase):
 
     def test_source_drift_or_omission_blocks_both_archives(self):
         for path in [self.boost, self.cargo / self.crate, self.cargo / cargo_cache.SDL,
-                     self.root / 'engines/iphone/openal-archive.patch', self.src / 'Cargo.lock',
+                     self.root / 'engines/iphone/openal-archive.patch',
+                     self.root / 'engines/iphone/playback.patch',
+                     self.root / 'engines/iphone/opensl-pause.patch', self.src / 'Cargo.lock',
                      *(self.src / name for name in offline.TEMPLATES)]:
             with self.subTest(path=path):
                 saved = path.read_bytes()

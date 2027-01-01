@@ -11,6 +11,16 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-01 — Pause iPhone playback with the player and release audio queues
+
+**Unreleased.** Opening the menu pauses iPhone audio without advancing
+the sample clock. Leaving the player lets the game finish saving with
+the audio output still paused. Repeated AudioQueue disposal frees
+the associated sources and buffers. [Five original test guests](docs/checks/2027-01-01-iphone-audio.md)
+cover output, guest pause and 800 disposal cycles. A Retroid diagnostic
+build [started Bloodline 2](docs/checks/2027-01-01-iphone-armv7.md#bloodline-2-on-the-handheld)
+after the first defeat by the king and reloaded the inherited inventory.
+
 ## 2027-01-01 — Refresh App updates when a scheduled check finishes
 
 **Unreleased.** An open update page can now pick up a completed check
