@@ -7,15 +7,19 @@ import io.github.eriark.abyssme.storage.StoragePaths;
 import java.io.*;
 import java.nio.file.Files;
 import ru.playsoftware.j2meloader.config.Config;
+import ru.playsoftware.j2meloader.config.ProfileModel;
 import ru.playsoftware.j2meloader.handheld.HandheldActivity;
 import ru.playsoftware.j2meloader.input.ControllerInput;
 import ru.playsoftware.j2meloader.storage.StorageActivity;
+import ru.playsoftware.j2meloader.util.Gp32Preview;
 
-public final class Gp32GameActivity extends HandheldActivity {
+public final class Gp32GameActivity extends HandheldActivity implements Gp32Preview.Source {
     private static final String SLOT = BuildConfig.GP32_PORTABLE ? "slot.gp32portable" : "slot.gp32st";
     private File saves;
     private boolean saving;
     private Gp32SaveLock saveLock;
+    private ProfileModel display;
+    private Gp32Preview artwork;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -23,6 +27,8 @@ public final class Gp32GameActivity extends HandheldActivity {
         try {
             String id = getIntent().getStringExtra("installed");
             File game = new Gp32Library().installed(this,id);
+            if ("gp32".equals(getIntent().getStringExtra("artworkEngine")))
+                artwork = new Gp32Preview(game.getParentFile(), artworkWarmupFrames());
             saves = new File(StoragePaths.library(this),"gp32/data/" + id);
             // Direct boot and raw images both have mutable media and a paired checkpoint.
             String name = game.getName();
@@ -83,8 +89,12 @@ public final class Gp32GameActivity extends HandheldActivity {
     @Override protected ControllerInput.Sink keys() { return new ru.playsoftware.j2meloader.handheld.LibretroKeys() {
         @Override protected void button(int id, boolean down) { Gp32Core.button(id, down); }
     }; }
-    @Override protected void configureProfile(ru.playsoftware.j2meloader.config.ProfileModel profile) {
+    @Override protected void configureProfile(ProfileModel profile) {
+        display = profile;
         ru.playsoftware.j2meloader.handheld.LibretroKeys.defaultMappings(profile);
+    }
+    @Override public int previewRotation() {
+        return Math.floorMod(display.screenRotation + nativeDisplayRotation(), 360);
     }
     @Override protected void setSpeed(int percent) { Gp32Core.speed(percent); }
     @Override protected void pauseCore(boolean paused) { Gp32Core.pause(paused); }
@@ -98,7 +108,13 @@ public final class Gp32GameActivity extends HandheldActivity {
         catch (IOException e) { android.util.Log.w("Gp32GameActivity", "Could not close GP32 save lock", e); }
         finally { saveLock = null; }
     }
-    @Override protected boolean frame(int[] pixels) { return Gp32Core.frame(pixels); }
+    // Own the generated PNG for GP32 so the generic raw writer cannot race it.
+    @Override protected boolean artworkReady() { return false; }
+    @Override protected boolean frame(int[] pixels) {
+        if (!Gp32Core.frame(pixels)) return false;
+        if (artwork != null) artwork.offer(pixels, previewRotation());
+        return true;
+    }
     @Override protected int width() { return 320; }
     @Override protected int height() { return 240; }
     @Override protected boolean exited() { return Gp32Core.exited(); }

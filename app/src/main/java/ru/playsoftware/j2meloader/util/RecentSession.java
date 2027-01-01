@@ -11,6 +11,8 @@ import java.util.function.Supplier;
 
 /** One private, replaceable thumbnail. No gallery entry or save-state side effects. */
 public final class RecentSession {
+    // Only the replaceable picture is tagged. Keep the play timer and game identity unchanged.
+    private static final String DISPLAY_FRAME = "display-v1:";
     private long start = -1;
     private long total = -1;
     private String game;
@@ -29,7 +31,10 @@ public final class RecentSession {
     }
     public static Bitmap frame(Context c, String key) {
         try (DataInputStream in = new DataInputStream(picture(c).openRead())) {
-            return key.equals(in.readUTF()) ? BitmapFactory.decodeStream(in) : null;
+            String stored = in.readUTF();
+            if (key.equals(stored)) return Gp32Preview.legacy(c, BitmapFactory.decodeStream(in), key);
+            return stored.equals(DISPLAY_FRAME + key) && Gp32Preview.isGame(key)
+                    ? BitmapFactory.decodeStream(in) : null;
         } catch (IOException ignored) { return null; }
     }
     public void active(Context c, String key, boolean playing, Supplier<Bitmap> frame) {
@@ -54,12 +59,17 @@ public final class RecentSession {
             stream = null;
             Bitmap source = frame.get();
             if (source == null) return;
+            String pictureKey = game;
+            if (c instanceof Gp32Preview.Source && Gp32Preview.isGame(game)) {
+                source = Gp32Preview.rotate(source, ((Gp32Preview.Source) c).previewRotation());
+                pictureKey = DISPLAY_FRAME + game;
+            }
             float scale = Math.min(1f, 384f / Math.max(source.getWidth(), source.getHeight()));
             Bitmap thumb = Bitmap.createScaledBitmap(source, Math.max(1, Math.round(source.getWidth()*scale)),
                     Math.max(1, Math.round(source.getHeight()*scale)), true);
             file = picture(c);
             stream = file.startWrite();
-            new DataOutputStream(stream).writeUTF(game);
+            new DataOutputStream(stream).writeUTF(pictureKey);
             if (!thumb.compress(Bitmap.CompressFormat.JPEG, 87, stream)) throw new IOException("thumbnail");
             file.finishWrite(stream);
         } catch (IOException | RuntimeException failure) {

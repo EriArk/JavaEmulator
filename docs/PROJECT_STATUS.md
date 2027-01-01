@@ -30,6 +30,13 @@ measured a 2.7% reduction in median CPU time across four Formula 1 pairs on
 Linux x86-64. One pair was slower. Execution traces, video, PCM and the
 tested save matched. ARM64 frame rate and physical input remain open.
 
+## GP32 library images (#87, #161, 2027-01-01)
+
+**Local source.** [GP32 preview checks](checks/2027-01-01-gp32-preview.md)
+covered both sideways RC 13 images, rotations and artwork precedence.
+Home can orient the old JPEG using the saved angle. The shelf refreshes
+the generated PNG during play. A device check of the new code is pending.
+
 ## RC 13 ARM64 published (2026-12-31)
 
 [GitHub release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) · [Release notes](releases/v1.0.0-rc.13.md) · [Verified downloads](checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)

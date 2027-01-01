@@ -25,6 +25,13 @@ the current core's counter is disabled or cannot expire in this instruction.
 two cores, timer boundaries, Formula 1, InkTide and OrbitStop. Device
 performance has yet to be measured with this change.
 
+## 2027-01-01 — Rotate GP32 previews with the game
+
+**Local source.** Continue playing and generated shelf artwork now follow
+the GP32 display rotation. Imported artwork and explicit overrides take
+priority. The [host report](docs/checks/2027-01-01-gp32-preview.md)
+covers old pictures, custom covers and save isolation.
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)

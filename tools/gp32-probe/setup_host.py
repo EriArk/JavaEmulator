@@ -38,6 +38,12 @@ def prepare(work):
         extend(app + ".BuildConfig", flag)
     extend("android.content.Context", 'public File getFilesDir() { return new File(root.getParentFile(), "files"); }')
     extend(app + ".applist.GameArtwork", "public static void writeBitmap(Object... args) { throw new AssertionError(); }")
+    extend(app + ".config.ProfileModel", "public int screenRotation;")
+    stub(app + ".util.Gp32Preview", """class Gp32Preview {
+        public interface Source { int previewRotation(); }
+        public Gp32Preview(File dir, int warmup) {}
+        public void offer(int[] pixels, int rotation) { throw new AssertionError(); }
+    }""")
     stub(engine + ".storage.StoragePaths", """class StoragePaths {
         public static boolean online = true, moving;
         public static File library(android.content.Context c) { return c.root; }
@@ -107,6 +113,9 @@ def prepare(work):
         protected abstract void pauseCore(boolean paused);
         protected abstract void stopCore();
         protected abstract boolean frame(int[] pixels);
+        protected int nativeDisplayRotation() { return 0; }
+        protected int artworkWarmupFrames() { return 240; }
+        protected boolean artworkReady() { return true; }
         protected abstract int width();
         protected abstract int height();
         protected abstract boolean exited();
