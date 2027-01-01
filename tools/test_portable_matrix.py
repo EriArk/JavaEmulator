@@ -29,9 +29,27 @@ class Matrix(unittest.TestCase):
         self.assertNotIn(73, ids)
         self.assertEqual(totals['additional'], totals['tester'] - totals['public'])
         self.assertEqual(totals['candidates'] + totals['remaining'], len(ids))
-        self.assertEqual([s['id'] for s in totals['shelves'] if s['module'] == 'gp2x'], [56, 57, 58])
-        for shelf in (52, 53):
-            self.assertEqual([s['module'] for s in totals['shelves'] if s['id'] == shelf], ['gameking'])
+        self.assertEqual((totals['platform_release'], totals['public'], totals['tester']), (59, 89, 90))
+        self.assertEqual((totals['additional'], totals['shared_candidates'], totals['remaining']), (1, 0, 0))
+        self.assertEqual(ids, [61])
+        self.assertEqual(len(totals['portable_ids']), 31)
+        self.assertTrue({52, 53, 56, 57, 58, 73} <= set(totals['portable_ids']))
+        self.assertNotIn(61, totals['portable_ids'])
+
+    def test_public_projection_rejects_a_missing_or_tester_only_published_shelf(self):
+        ids = set(range(1, 91)) - {61}
+        for inventory in (ids - {9}, ids | {61}, (ids - {9}) | {61}):
+            with self.subTest(inventory=inventory), patch.object(audit.catalogue, 'inventory', return_value=inventory):
+                with self.assertRaisesRegex(ValueError, 'ARM64 public selection'):
+                    audit.matrix()
+
+    def test_projection_cannot_hide_a_changed_base_behind_the_portable_set(self):
+        root = audit.catalogue.ROOT
+        flags = audit.release_gates((root / 'settings.gradle').read_text(), (root / 'app/build.gradle').read_text())
+        for changed in (flags - {'EXEN_PROBE'}, flags | {'GP32_PROBE'}, flags | {'PMB887X_PROBE'}):
+            with self.subTest(gates=changed), patch.object(audit, 'release_gates', return_value=changed):
+                with self.assertRaisesRegex(ValueError, 'Replaced platformRelease routes'):
+                    audit.matrix()
 
     def test_dedicated_siemens_selection(self):
         counts = audit.matrix(build_config(), build_config(pmb=True))

@@ -303,7 +303,7 @@ def main():
                and any(isinstance(t, ast.Name) and t.id == 'SELECTIONS' for t in n.targets)]
     ids = set().union(*(numbers for _, numbers in matrix.values()))
     public = set(json.loads(git('cat-file', 'blob', rev + ':docs/catalogue/published.json'))['arm64'])
-    print(rev, len(matrix), 'modules,', len(ids - public), 'additional shelves, replacements', sorted(ids & public))
+    print(rev, len(matrix), 'modules,', len(ids - public), 'additional shelves, already published IDs', sorted(ids & public))
     files = inputs(ids)
     roots = [f'engines/{n}' for n in BRIDGES + ['samd21', 'arm', 'handheld', 'wince-portable', 'rp2040-boot', 'boards']]
     roots += ['tools/remote-build', 'tools/portable-distribution', ART]

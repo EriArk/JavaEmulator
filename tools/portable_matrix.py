@@ -59,7 +59,9 @@ def matrix(config=None, pmb_config=None, *, include_pmb=False):
     expected = release_gates((root / 'settings.gradle').read_text(encoding='utf-8'),
                              (root / 'app/build.gradle').read_text(encoding='utf-8'))
     release = {key: key in expected for key in flags}
-    catalogue.check_ids(public, catalogue.registry(release)[1], 'ARM64 public selection')
+    # platformRelease is the legacy source set. RC 13's public ARM64
+    # candidate joins it with the reviewed portable set below.
+    platform_release = catalogue.registry(release)[1]
     if not public <= tester:
         raise ValueError(f'Public shelves absent from tester: {sorted(public-tester)}')
     separate = portable_cores.PMB
@@ -81,12 +83,15 @@ def matrix(config=None, pmb_config=None, *, include_pmb=False):
             raise ValueError(f'Duplicate module coverage for {core}')
         owner.update(dict.fromkeys(ids, core))
         combined.update(selected)
-    union = public.union(owner)
-    catalogue.check_ids(union, catalogue.registry(combined)[1], 'Public plus portable projection')
-    # The public projection above counts distinct shelves across both targets.
-    # No single shipping APK is inferred from this union.
     separate_ids = SELECTIONS[separate][1]
     shared = set(owner) - separate_ids
+    # ExEn replaces a legacy player in place. Do not let a new overlap hide
+    # a missing portable module or a Siemens route in the base selection.
+    replacements = platform_release & owner.keys()
+    catalogue.check_ids(SELECTIONS['exen'][1], replacements, 'Replaced platformRelease routes')
+    catalogue.check_ids(public, platform_release | shared, 'ARM64 public selection')
+    union = platform_release.union(owner)
+    catalogue.check_ids(union, catalogue.registry(combined)[1], 'Combined source projection')
     if pmb_config is not None:
         generated = catalogue.config_flags(pmb_config)
         catalogue.check_ids(base | separate_ids, catalogue.registry(generated)[1], 'Siemens debug selection')
@@ -98,7 +103,7 @@ def matrix(config=None, pmb_config=None, *, include_pmb=False):
         # The isolated debug configuration need not include the public hosts.
         generated = catalogue.config_flags(config)
         _, built = catalogue.registry(generated)
-        catalogue.check_ids(set(owner) if include_pmb else shared, built - (public - owner.keys()),
+        catalogue.check_ids(set(owner) if include_pmb else shared, built - (platform_release - owner.keys()),
                             'Portable debug selection')
         # A visible shelf alone cannot prove which host opens the game.
         for name, wanted in [('GP32_PORTABLE', True), ('GP2X_PORTABLE', True), ('ZODIAC_PORTABLE', True),
@@ -108,9 +113,10 @@ def matrix(config=None, pmb_config=None, *, include_pmb=False):
             if generated.get(name) is not wanted:
                 raise ValueError(f'Expected {name}={wanted} in portable debug build')
     return dict(tag=published['tag'], public=len(public), tester=len(tester),
+                platform_release=len(platform_release), portable_ids=sorted(shared),
                 additional=len(tester-public), candidates=len(union-public),
                 shared_candidates=len(shared-public), separate_candidates=sorted(separate_ids-public),
-                remaining=len(tester-union), replacements=sorted(owner.keys() & public),
+                remaining=len(tester-union), replacements=sorted(replacements),
                 shelves=[dict(id=i, name=labels[i], module=owner.get(i),
                               target='pmb' if i in separate_ids else 'portable' if i in shared else None)
                          for i in sorted(tester-public)])
@@ -131,7 +137,8 @@ if __name__ == '__main__':
               'local source candidates {candidates}, remaining {remaining}'.format(**result))
         print('Shared portable additions:', result['shared_candidates'],
               'Separate Siemens IDs:', *result['separate_candidates'])
-        print('Already public replacement IDs:', *result['replacements'])
+        print('Base shelves:', result['platform_release'], 'shared portable IDs:', len(result['portable_ids']),
+              'overlapping IDs:', *result['replacements'])
         for shelf in result['shelves']:
             print(f"{shelf['id']:2}  {shelf['module'] or '-':16} {shelf['name']}")
         print('Source selections only. Check packaging, licenses and devices separately.')

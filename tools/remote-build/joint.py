@@ -107,8 +107,9 @@ def configured_ids(config, candidate=None):
     tester = candidate == 'tester'
     report = portable_matrix.matrix(config=config, include_pmb=tester)
     published = json.loads((catalogue.ROOT / catalogue.CATALOGUE / 'published.json').read_text(encoding='utf-8'))
-    expected = catalogue.inventory(published, 'arm64') | {
-        s['id'] for s in report['shelves'] if s['target'] == 'portable' or (tester and s['target'] == 'pmb')}
+    expected = catalogue.inventory(published, 'arm64')
+    if tester:
+        expected.update(report['separate_candidates'])
     flags = catalogue.config_flags(config)
     # Shelf IDs alone cannot distinguish the OSP-only player or EPOC from SIBO.
     for name, wanted in [('JOINT_PREVIEW', candidate is None), ('PMB887X_PROBE', tester), ('BADA_OSP', True),
