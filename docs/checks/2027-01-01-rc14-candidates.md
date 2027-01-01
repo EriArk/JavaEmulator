@@ -96,3 +96,39 @@ Symbian gameplay, full-game or entire-platform acceptance. The guest
 limits installation from other apps. These in-place checks used ADB.
 Local records are under `build/continue-0101/device/` and the private
 `rc14/` run directory. The checks above precede catalogue publication.
+
+## Public delivery and in-app update
+
+Published the [ARM64 prerelease](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.14)
+at the build commit. The downloaded APK matched the tested file byte
+for byte by SHA-256. All six asset lengths and GitHub SHA-256 digests
+matched. Signed public revision **29** contains the single build 357
+offer, preserving all 45 baseline games. The HTTPS response matched the
+locally verified envelope. The app keeps the offline revision 27.
+
+The public site passed 43 focused tests and a separate HTTP preview in
+ten languages. After deploying the web container, all ten HTTPS pages
+passed download, notes and metadata checks. Unified, phone and handheld
+routes redirected to the RC 14 ARM64 asset. ARMv7 still redirected to
+RC 11. No new ARMv7 APK or installation test.
+
+On the same Retroid, a fresh temporary Android 14 test user installed
+the signed, hash-verified public RC 13. Enabled daily notifications and
+unmetered downloads. Forced the registered JobScheduler job once through
+ADB instead of waiting a day. Android recorded the notification for
+1.0.0-rc.14. Opened **Archive → App updates** from the library.
+The notification tap itself was not exercised.
+
+1. [Selected the 176 MB offer](../../screenshots/development/2027-01-01-rc14/public-offer.png)
+   and activated [Download and verify](../../screenshots/development/2027-01-01-rc14/public-focus.png)
+   with injected D-pad and A events.
+2. Allowed this app as an installation source inside the disposable user
+   and [confirmed the Android update](../../screenshots/development/2027-01-01-rc14/public-consent.png).
+   Android reported success. The UID did not change. The installed version
+   was 357 and the base APK SHA-256 matched the public release.
+3. Opened the app, forced the same scheduled check again and saw
+   [already installed](../../screenshots/development/2027-01-01-rc14/public-current.png).
+   Both preferences and the job remained enabled. No duplicate notification.
+   The previous populated guest had been removed after its ADB upgrades.
+   The owner's package, file list, sampled save and configuration hashes
+   and night setting matched their starting records after that cleanup.

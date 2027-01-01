@@ -11,15 +11,24 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-01 — AbyssME 1.0.0 RC 14 for ARM64
+
+**Released.** [Public RC 14](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.14)
+retains all 89 platforms and restores the ordinary update path from public
+RC 13. Use **Archive → App updates** and confirm installation in Android.
+The [Retroid checks](docs/checks/2027-01-01-rc14-candidates.md) covered
+the live public update and separate installations over populated RC 13
+libraries in both editions. ARMv7 remains on RC 11.
+
 ## 2027-01-01 — Retry unfinished folder installations
 
-**Local source.** After stopping a batch, you can retry one game in
+**RC 14.** After stopping a batch, you can retry one game in
 Review and still use **Retry remaining files** for the others. Successful
 installs are skipped. [Host checks and limits](docs/checks/2027-01-01-folder-retry.md).
 
 ## 2027-01-01 — PicoSystem instruction timing
 
-**Local source.** The portable engine skips a full SysTick dispatch when
+**RC 14.** The portable engine skips a full SysTick dispatch when
 the current core's counter is disabled or cannot expire in this instruction.
 [Host comparisons](docs/checks/2027-01-01-picosystem-systick.md) covered
 two cores, timer boundaries, Formula 1, InkTide and OrbitStop. Device
@@ -27,14 +36,14 @@ performance has yet to be measured with this change.
 
 ## 2027-01-01 — Rotate GP32 previews with the game
 
-**Local source.** Continue playing and generated shelf artwork now follow
+**RC 14.** Continue playing and generated shelf artwork now follow
 the GP32 display rotation. Imported artwork and explicit overrides take
 priority. The [host report](docs/checks/2027-01-01-gp32-preview.md)
 covers old pictures, custom covers and save isolation.
 
 ## 2027-01-01 — Keep native bindings under shared touch layouts
 
-**Local source.** Choosing a GP32 layout as the default now preserves
+**RC 14.** Choosing a GP32 layout as the default now preserves
 Playdate combinations and deliberately unbound buttons. An edit or reset
 for one game leaves the saved layout intact. [Checks and limits](docs/checks/2027-01-01-native-touch-bindings.md).
 
@@ -46,14 +55,14 @@ are identical. The original license text and RC 13 artifacts are unchanged.
 
 ## 2027-01-01 — Explain compatible update channels
 
-**Local source.** App updates names the channel for the installed edition
+**RC 14.** App updates names the channel for the installed edition
 and explains when a separate install is needed. Check now continues after
 the first tester address is entered. Changing the address clears its old
 check time. [Retroid reproduction and host checks](docs/checks/2027-01-01-update-channels.md).
 
 ## 2027-01-01 — Show ExEn titles during folder indexing
 
-**Local source.** Supported ExEn V2 packages can show their internal name
+**RC 14.** Supported ExEn V2 packages can show their internal name
 in the library and Review before installation. [Title checks](docs/checks/2027-01-01-exen-folder-title.md)
 cover existing labels, malformed input, ZIP limits and cancellation.
 
@@ -83,7 +92,7 @@ runtime rebuild. A full new source bundle and 16 KiB support remain pending.
 
 ## 2027-01-01 — Recover GamePark saves when opening a game
 
-**Local source.** Caanoo, GP2X and Wiz can [read supported pending
+**RC 14.** Caanoo, GP2X and Wiz can [read supported pending
 saves](docs/checks/2027-01-01-gamepark-recovery.md) without changing the
 virtual card. If there are no in-game saves, choose whether to go back or
 start a new game. Only the previous engine can resume a QEMU checkpoint.
@@ -93,7 +102,7 @@ same dialog for an unreadable journal and hides the waiting indicator.
 
 ## 2027-01-01 — Supply the initial update address in the combined tester
 
-**Local source.** The [tester packaging option](docs/checks/2027-01-01-update-channels.md#initial-tester-address)
+**Private candidate.** The [tester packaging option](docs/checks/2027-01-01-update-channels.md#initial-tester-address)
 lets a new Tester installation use the usual app updates screen without
 pasting a private address. Public updates and existing settings are unchanged.
 
@@ -105,14 +114,6 @@ kept the safe return action visible on all three display shapes.
 respected manual address choices. [Retroid checks](docs/checks/2027-01-01-retroid-library.md)
 covered restored Java progress and controls, profile names and EXN folder
 review. Separate RC 13 Public runs restored Calculator and Crazy Cobra.
-
-## 2027-01-01 — RC 14 signed upgrade checks
-
-**Local candidates.** [Both ARM64 editions](docs/checks/2027-01-01-rc14-candidates.md)
-retained progress after installing over RC 13 on a Retroid Pocket Classic.
-The Caanoo diagnostic recovered a pending save. GP32 previews were upright
-after playing and PicoSystem Formula 1 retained 150 after restart. The
-installations used ADB. Neither update feed has been promoted in this check.
 
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 

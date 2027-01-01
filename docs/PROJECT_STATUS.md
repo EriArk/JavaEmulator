@@ -16,30 +16,45 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## RC 14 ARM64 (2027-01-01)
+
+**Public release.** [GitHub](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.14) · [Release notes](releases/v1.0.0-rc.14.md) · [Downloads and in-app update](checks/2027-01-01-rc14-candidates.md#public-delivery-and-in-app-update)
+
+Public revision 29 offers build 357 through **Archive → App updates**.
+A Retroid Pocket Classic downloaded and installed this update from public
+RC 13. The [build and save checks](checks/2027-01-01-rc14-candidates.md)
+at `8debde73` cover both signed editions. Public retains 89 platforms.
+ARMv7 stays on RC 11. The separate 90-platform Tester passed its signed
+installation check. Nextcloud distribution is still pending.
+
+The same generated Caanoo card reproduced the reported error on RC 13
+and read its committed save on RC 14. No player card, physical controls
+or full compatibility check.
+
 ## Folder installation retries (#196, 2027-01-01)
 
-**Local source only.** [Retrying one failed game](checks/2027-01-01-folder-retry.md)
+**RC 14.** [Retrying one failed game](checks/2027-01-01-folder-retry.md)
 now keeps other failures and unstarted selections available in the same
 dialog. Three regression tests and 212 host combinations passed. The
 installed RC 13 still has the old behavior.
 
 ## PicoSystem timer cost (#112, #161, 2027-01-01)
 
-**Local source only.** [Paired portable-core checks](checks/2027-01-01-picosystem-systick.md)
+**RC 14.** [Paired portable-core checks](checks/2027-01-01-picosystem-systick.md)
 measured a 2.7% reduction in median CPU time across four Formula 1 pairs on
 Linux x86-64. One pair was slower. Execution traces, video, PCM and the
 tested save matched. ARM64 frame rate and physical input remain open.
 
 ## GP32 library images (#87, #161, 2027-01-01)
 
-**Local source.** [GP32 preview checks](checks/2027-01-01-gp32-preview.md)
+**RC 14.** [GP32 preview checks](checks/2027-01-01-gp32-preview.md)
 covered both sideways RC 13 images, rotations and artwork precedence.
 Home can orient the old JPEG using the saved angle. The shelf refreshes
-the generated PNG during play. A device check of the new code is pending.
+the generated PNG during play. Retroid showed upright images in both places after playing.
 
 ## Native touch defaults (#194, #190, 2027-01-01)
 
-**Local source.** [Cross-platform inheritance checks](checks/2027-01-01-native-touch-bindings.md)
+**RC 14.** [Cross-platform inheritance checks](checks/2027-01-01-native-touch-bindings.md)
 reproduced lost Playdate chords and unbound controls under a GP32 default.
 The fix preserves target bindings, game overrides and layout geometry.
 The host probe covered three screen shapes.
@@ -55,17 +70,17 @@ documents both ports, their different inputs and four regression cases.
 [Retroid reproduction](checks/2027-01-01-update-channels.md) confirmed
 that signed RC 13 Public refreshed its own catalogue under Tester and
 that first-time Tester setup needed a second press. The signed Tester
-cache matched the published revision 22. **Local changes** route both
-manual and scheduled checks by edition and preserve explicit choices.
+cache matched the published revision 22. **RC 14** routes both
+manual and scheduled checks by edition and preserves explicit choices.
 Four routing tests passed. On the [private ARM64 build](checks/2027-01-01-update-channels.md#changed-apk-on-retroid)
 the first confirmation retrieved revision 22. Switching editions persisted
 across restart and blocked the wrong check. The daily job advanced only
-the matching timestamp. A real higher-version update remains untested.
+the matching timestamp. Public RC 13 then updated to RC 14 through the app.
 
 ## ExEn folder titles (#196, 2027-01-01)
 
 [Signed RC 13 on Retroid](checks/2027-01-01-exen-folder-title.md#retroid-baseline)
-listed Crazy Cobra as `download1` before installation. The **local source**
+listed Crazy Cobra as `download1` before installation. **RC 14**
 reads the game title from a validated EXN header for a file or one
 unambiguous ZIP member. Firmware requirements and ZIP review still apply.
 31 JVM tests passed. On the [private Retroid build](checks/2027-01-01-retroid-library.md#private-arm64-development-builds)
@@ -77,7 +92,7 @@ the title appeared before installation with the system file warning intact.
 published IDs against the base plus the portable modules and keeps Siemens
 exclusive to Tester. The same **private debug APK** passed verification
 for 90 platforms, with 15 targeted tests on Retroid and 28 host tests.
-SDL2 still needs 16 KiB alignment work. No new release.
+SDL2 still needs 16 KiB alignment work. These debug checks preceded signing.
 
 ## System file inventory by edition (#185, 2027-01-01)
 
@@ -96,7 +111,7 @@ archive pins and the shipped SDL2 library are unchanged.
 
 ## Caanoo virtual SD recovery (#88, 2027-01-01)
 
-**Local source.** Reproduced the offline journal error on Retroid with a
+**RC 14.** Reproduced the offline journal error on Retroid with a
 generated card. GP2X, Wiz and Caanoo now [recover supported journals in
 memory](checks/2027-01-01-gamepark-recovery.md). All 28 Linux JNI cases
 matched expectations. A [private Retroid run](checks/2027-01-01-gamepark-recovery.md#first-retroid-run)
@@ -107,11 +122,11 @@ passed the narrow, square and landscape check. No original user card was tested.
 
 ## Initial Tester setup (#183, 2027-01-01)
 
-**Local source.** The private tester can [start with its catalogue
+**Private candidate.** The tester can [start with its catalogue
 address](checks/2027-01-01-update-channels.md#initial-tester-address).
 Explicit choices and the opt-in daily schedule are preserved. The build
 check rejects the private asset in Public. Three Android address tests
-passed on the private build. Signed upgrade verification is pending.
+passed on the private build. A signed RC 13 upgrade kept the configured channel.
 
 ## Library and games on Retroid (2027-01-01)
 
@@ -120,15 +135,6 @@ and Crazy Cobra after process stops. On the **private development APK**,
 restoring Last Move preserved RMS, its favorite, the default profile and
 individual geometry. Profile assignment showed the game title. Inputs
 were injected. No audio listening or Symbian gameplay check.
-
-## RC 14 signed ARM64 candidates (2027-01-01)
-
-**Staged, pending distribution.** [Build and handheld evidence](checks/2027-01-01-rc14-candidates.md)
-covers the changes above at `8debde73`. Both signed editions kept the
-RC 13 package, signer, library and saved move after installing over RC 13.
-Public retains 89 platforms and Tester 90. The same generated Caanoo
-card reproduced the reported error on RC 13 and read its committed save
-on RC 14. No user card or physical controls were tested.
 
 ## RC 13 ARM64 published (2026-12-31)
 
