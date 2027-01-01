@@ -18,10 +18,13 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## iPhone OS development (#67, 2027-01-01)
 
-**Private Retroid checks.** [Three original rendering tests and an authorized
-game](checks/2027-01-01-iphone-armv7.md) reached ES 1.1 and ES 2.0 output.
-Infinity Blade 1.4.3 accepted shield holds and attack swipes in the tutorial.
-Saving remains under investigation. No new public compatibility rating.
+**Private Retroid checks.** [Seven original ARMv7 probes and a closed
+game test](checks/2027-01-01-iphone-armv7.md) cover ES 1.1 and 2.0,
+landscape touch coordinates, save replacement and Android provider calls.
+Infinity Blade 1.4.3 resumed after the bridge fight with the earned gold
+and sword XP. A later build reopened the Marrow Fiend encounter. Input
+came from ADB. These changes are absent from RC 14. Full playability is
+unconfirmed.
 
 ## RC 14 ARM64 (2027-01-01)
 

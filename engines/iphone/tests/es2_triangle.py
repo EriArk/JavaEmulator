@@ -5,6 +5,8 @@
     python3 es2_triangle.py Triangle.ipa
     python3 es2_triangle.py --mode es1 ES1Arrays.ipa
     python3 es2_triangle.py --mode msaa ES2MSAA.ipa
+    python3 es2_triangle.py --mode landscape-right GLRight.ipa
+    python3 es2_triangle.py --mode landscape-left GLLeft.ipa
 
 Tap to switch between cyan and yellow. Check the guest log for PASS on each draw.
 """
@@ -57,6 +59,8 @@ FIXTURES = {
     'es2': Fixture('Triangle', 'ES2 Triangle', 'es2triangle', 'ES2'),
     'es1': Fixture('ES1Arrays', 'ES1.1 Arrays', 'es1arrays', 'ES1'),
     'msaa': Fixture('ES2MSAA', 'ES2 MSAA', 'es2msaa', 'MSAA'),
+    'landscape-right': Fixture('GLRight', 'GL Landscape Right', 'glright', 'RIGHT'),
+    'landscape-left': Fixture('GLLeft', 'GL Landscape Left', 'glleft', 'LEFT'),
 }
 
 # RGBA bytes as little-endian words in guest memory and NSLog.
@@ -251,6 +255,8 @@ def link_program(program, status):
 
 def guest(mode='es2'):
     es1, msaa = mode == 'es1', mode == 'msaa'
+    # Controller-only launch, deliberately no orientation key in Info.plist.
+    orientation = {'landscape-right': 3, 'landscape-left': 4}.get(mode)
     api = 1 if es1 else 2
     rb, fb = 0x8d41, 0x8d40
     render, frame, width, height, x, y = [slot() for _ in range(6)]
@@ -300,9 +306,35 @@ def guest(mode='es2'):
     emit(0xe12fff1e)  # bx lr
 
     begin('tap')
+    if orientation:
+        touch = slot()
+        wx, wy, vx, vy = [slot() for _ in range(4)]
+        emit(0xe1a00002)  # mov r0,r2 (touch set)
+        msg(R0, 'anyObject')
+        nonzero('touch')
+        store(touch)
     load(0, colors)
     emit(0xe3500000)
     branch('done', 0)  # initialization failed
+    if orientation:
+        for target, point in ((0, wx), (view, vx)):
+            call('objc_msgSend_stret', point.addr, touch, selector('locationInView:'), target)
+        for component in (wx, wy, vx, vy):
+            call('lroundf', component)
+            store(component)
+        note('window=(%d,%d) view=(%d,%d)', wx, wy, vx, vy)
+        # One axis is unchanged, the other is reflected about the window center.
+        if orientation == 3:
+            check('view x', vx, wy)
+            load(0, wx)
+            load(1, vy)
+        else:
+            check('view y', vy, wx)
+            load(0, wy)
+            load(1, vx)
+        emit(0xe0800001)  # add r0,r0,r1
+        check('reflected axis', expected=height if orientation == 3 else width)
+        load(0, colors)
     load(1, cyan)
     emit(0xe1500001)
     branch('cyan', 1)
@@ -312,9 +344,30 @@ def guest(mode='es2'):
     store(expected)
     branch('draw')
 
-    triangle = objc_class('TriangleView', 'UIView',
-                          [('touchesBegan:withEvent:', 'v16@0:4@8@12', 'tap')],
+    methods = [('touchesBegan:withEvent:', 'v16@0:4@8@12', 'tap')]
+    if orientation:
+        # Snapshot the geometry a guest would use to allocate during layout.
+        receiver = slot()
+        layout = [slot() for _ in range(4)]
+        begin('layout')
+        store(receiver)
+        call('objc_msgSend_stret', layout[0].addr, receiver, selector('bounds'))
+        branch('done')
+        methods.append(('layoutSubviews', 'v8@0:4', 'layout'))
+    triangle = objc_class('TriangleView', 'UIView', methods,
                           [('layerClass', '#8@0:4', 'layer')])
+    if orientation:
+        controller = slot()
+        label('supports')
+        emit(0xe3520000 | orientation)  # cmp r2,#orientation
+        movw(0, 0)
+        movw(0, 1, 0)  # movweq
+        emit(0xe12fff1e)
+        label('appeared')
+        branch('setup')
+        rotation = objc_class('TriangleController', 'UIViewController', [
+            ('shouldAutorotateToInterfaceOrientation:', 'c12@0:4i8', 'supports'),
+            ('viewDidAppear:', 'v12@0:4c8', 'appeared')])
     begin('launch')
     msg(host('UIScreen'), 'mainScreen')
     store(view)
@@ -326,8 +379,24 @@ def guest(mode='es2'):
     msg(R0, 'initWithFrame:', *bounds)
     store(view)
     msg(view, 'setOpaque:', 1)
-    msg(window, 'addSubview:', view)
-    msg(window, 'makeKeyAndVisible')
+    if orientation:
+        msg(rotation, 'new')
+        store(controller)
+        msg(controller, 'setView:', view)
+        msg(window, 'makeKeyAndVisible')
+        if orientation == 3:
+            msg(window, 'setRootViewController:', controller)
+        else:
+            msg(window, 'addSubview:', view)
+        branch('done')
+        begin('setup')  # Allocate inside viewDidAppear:, before attachment returns.
+        msg(controller, 'interfaceOrientation')
+        check('orientation', expected=orientation)
+        check('layout width', layout[2], bounds[3])
+        check('layout height', layout[3], bounds[2])
+    else:
+        msg(window, 'addSubview:', view)
+        msg(window, 'makeKeyAndVisible')
 
     msg(host('EAGLContext'), 'alloc')
     msg(R0, 'initWithAPI:', api)
@@ -346,6 +415,12 @@ def guest(mode='es2'):
     drawable = slot()
     store(drawable)
     nonzero('layer')
+    if orientation:
+        rect = [slot() for _ in range(4)]
+        for target, name in ((view, 'view'), (drawable, 'layer')):
+            call('objc_msgSend_stret', rect[0].addr, target, selector('bounds'))
+            check(name + ' width', rect[2], bounds[3])
+            check(name + ' height', rect[3], bounds[2])
     msg(context, 'renderbufferStorage:fromDrawable:', rb, drawable)
     check('storage')
     for size, half, key in [(width, x, 0x8d42), (height, y, 0x8d43)]:
@@ -356,6 +431,10 @@ def guest(mode='es2'):
             nonzero('size', size)
     attach(frame, render)
     note('drawable %ux%u', width, height)
+    if orientation:
+        for extent, dimension, name in ((rect[2], width, 'width'), (rect[3], height, 'height')):
+            call('lroundf', extent)
+            check('drawable ' + name, expected=dimension)
 
     if msaa:
         maximum, samples, ms_render, ms_frame = slot(), slot(), slot(), slot()

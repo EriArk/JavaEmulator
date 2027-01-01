@@ -11,12 +11,15 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
-## 2027-01-01 — iPhone OS rendering and input
+## 2027-01-01 — iPhone OS rendering, input and saves
 
-**Local development.** Three [ARMv7 guest checks](docs/checks/2027-01-01-iphone-armv7.md)
-rendered and changed color on touch on Retroid. An authorized copy of
-Infinity Blade 1.4.3 reached its first combat tutorial in a private build.
-The first two save attempts exposed separate missing system calls.
+**Local development.** [Retroid checks](docs/checks/2027-01-01-iphone-armv7.md)
+now cover both landscape directions, save replacement and reopening,
+and nine CommonCrypto calls through Android. A private build resumed
+Infinity Blade 1.4.3 after winning the bridge fight. The iPhone OS
+FPS overlay counts guest submissions when rendering with EAGL.
+Exiting a game stuck in a termination callback now releases the guest
+process at a scheduler boundary.
 
 ## 2027-01-01 — AbyssME 1.0.0 RC 14 for ARM64
 
