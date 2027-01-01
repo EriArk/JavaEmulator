@@ -19,6 +19,8 @@ EDITOR = '5b3710cc100a5e9aefeb627bb5b4e166abebc879'
 TSC = '2f65d8ccc209308d4c5f797ff221cd983b03d3c844a5a9ea80e32055ae82a480'
 SOURCE_HASH = '5fe32862eae9bba914eef010ed0a321d956f334a9d2aea043336c0c4016ec35f'
 RUNTIME_HASH = 'a500c4272c08a0b66abdd842bdb3118463e69aa6646ff0393ec8ba641c7bc215'
+RE15_NOTICE = 'licenses/thumby-re15.txt'
+RE15_HASH = '9026d3fc2016c4c3b65d9084c163f2ed33c6a7249d0aeb971237260f97f213b0'
 UNITS = (HERE / 'rp2040.sources').read_text().splitlines()
 LIB = ('font3x5.bin font5x7.bin font8x8.bin ssd1306.py thumby.py thumbyAudio.py '
        'thumbyButton.py thumbyGraphics.py thumbyHardware.py thumbyLink.py '
@@ -66,6 +68,11 @@ def read(path, prefix='', include=lambda name: True):
 def verify_runtime(files):
     if digest(files) != RUNTIME_HASH:
         raise ValueError('Unexpected or missing original Thumby assets. Run engines/thumby/prepare.py.')
+    # Both MicroPython ports use this host notice. The generated assets omit it,
+    # and comparing the APK with the checkout alone accepts matching edits.
+    notice = HOST / RE15_NOTICE
+    if notice.is_symlink() or not notice.is_file() or sha256(notice.read_bytes()).hexdigest() != RE15_HASH:
+        raise ValueError(f'Missing or changed shared MicroPython notice {RE15_NOTICE}')
 
 
 def verify_sources(path):

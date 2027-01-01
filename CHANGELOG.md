@@ -38,6 +38,12 @@ covers old pictures, custom covers and save isolation.
 Playdate combinations and deliberately unbound buttons. An edit or reset
 for one game leaves the saved layout intact. [Checks and limits](docs/checks/2027-01-01-native-touch-bindings.md).
 
+## 2027-01-01 — Check the Thumby and Thumby Color shared notice
+
+**Local tooling.** The [re1.5 check](docs/checks/2027-01-01-thumby-re15.md)
+rejects a missing or changed notice even if the checkout and staged copy
+are identical. The original license text and RC 13 artifacts are unchanged.
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)

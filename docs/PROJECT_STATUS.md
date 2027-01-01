@@ -44,6 +44,12 @@ reproduced lost Playdate chords and unbound controls under a GP32 default.
 The fix preserves target bindings, game overrides and layout geometry.
 The host probe covered three screen shapes.
 
+## Shared MicroPython notice (#113, #161, 2027-01-01)
+
+**Local checks.** The Thumby host verifier now checks the shared re1.5
+notice against its recorded digest. [Source and package evidence](checks/2027-01-01-thumby-re15.md)
+documents both ports, their different inputs and four regression cases.
+
 ## RC 13 ARM64 published (2026-12-31)
 
 [GitHub release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) · [Release notes](releases/v1.0.0-rc.13.md) · [Verified downloads](checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)

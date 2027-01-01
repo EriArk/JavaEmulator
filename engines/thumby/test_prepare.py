@@ -72,6 +72,24 @@ class OriginalThumby(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.verify()
 
+    def test_shared_re15_notice_cannot_drift_in_both_host_and_package(self):
+        name = 'licenses/thumby-re15.txt'
+        host = self.root / 'host'
+        prepare.write(host, prepare.read(prepare.HOST))
+        notice = self.files[name]
+        with patch.object(prepare, 'HOST', host):
+            self.verify()
+            for case, changed in (
+                    ('credit year', notice.replace(b'2014 Paul', b'2015 Paul')),
+                    ('missing disclaimer', notice.split(b'// THIS SOFTWARE IS PROVIDED')[0])):
+                self.assertTrue(changed)
+                self.assertNotEqual(notice, changed)
+                (host / name).write_bytes(changed)
+                self.pack(self.apk, 'assets/', {**self.files, name: changed})
+                for path in (self.assets, self.apk):
+                    with self.subTest(case=case, path=path.name), self.assertRaisesRegex(ValueError, 'thumby-re15'):
+                        prepare.verify(path)
+
     def test_source_and_input_archives(self):
         self.verify()
         self.pack(self.sources, 'thumby-editor/', {**self.editor, 'logo.bin': b'unreviewed'})
