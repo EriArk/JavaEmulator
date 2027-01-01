@@ -121,6 +121,15 @@ restoring Last Move preserved RMS, its favorite, the default profile and
 individual geometry. Profile assignment showed the game title. Inputs
 were injected. No audio listening or Symbian gameplay check.
 
+## RC 14 signed ARM64 candidates (2027-01-01)
+
+**Staged, pending distribution.** [Build and handheld evidence](checks/2027-01-01-rc14-candidates.md)
+covers the changes above at `8debde73`. Both signed editions kept the
+RC 13 package, signer, library and saved move after installing over RC 13.
+Public retains 89 platforms and Tester 90. The same generated Caanoo
+card reproduced the reported error on RC 13 and read its committed save
+on RC 14. No user card or physical controls were tested.
+
 ## RC 13 ARM64 published (2026-12-31)
 
 [GitHub release](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) · [Release notes](releases/v1.0.0-rc.13.md) · [Verified downloads](checks/2026-12-31-rc13-candidates.md#publication-and-download-verification)

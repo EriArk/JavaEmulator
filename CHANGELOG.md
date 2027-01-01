@@ -106,6 +106,14 @@ respected manual address choices. [Retroid checks](docs/checks/2027-01-01-retroi
 covered restored Java progress and controls, profile names and EXN folder
 review. Separate RC 13 Public runs restored Calculator and Crazy Cobra.
 
+## 2027-01-01 — RC 14 signed upgrade checks
+
+**Local candidates.** [Both ARM64 editions](docs/checks/2027-01-01-rc14-candidates.md)
+retained progress after installing over RC 13 on a Retroid Pocket Classic.
+The Caanoo diagnostic recovered a pending save. GP32 previews were upright
+after playing and PicoSystem Formula 1 retained 150 after restart. The
+installations used ADB. Neither update feed has been promoted in this check.
+
 ## 2026-12-31 — AbyssME 1.0.0 RC 13 for ARM64
 
 **Released.** [Public RC 13](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.13) and the separate Nextcloud tester are available for testing. The [ARM64 builds](docs/checks/2026-12-31-rc13-candidates.md)
