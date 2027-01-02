@@ -199,6 +199,15 @@ U Guest::video(Name name, const U *a) {
         return 0;
     }
     if (name=="SDL_GetAppState") return 7;
+    if (name=="SDL_WM_GrabInput") {
+        // Only the guest window is visible to SDL. Never grab Android input.
+        if (a[0]<=1) write(cursor+8,a[0]);
+        return read(cursor+8)&1;
+    }
+    if (name=="SDL_WarpMouse") {
+        s.mouse=(s.mouse&0x80000000u) | std::min(a[0],Width-1) | (std::min(a[1],Height-1)<<16);
+        return 0;
+    }
     if (name=="SDL_Init" || name=="SDL_InitSubSystem" || name=="SDL_Quit" || name=="SDL_WM_SetCaption" ||
             name=="SDL_ShowCursor" || name=="SDL_LockSurface" || name=="SDL_UnlockSurface" ||
             name=="SDL_JoystickClose" || name=="SDL_JoystickUpdate" ||

@@ -133,6 +133,20 @@ U Guest::library(Name name, const U *a) {
         return 0;
     }
     if (name == "getenv") return 0; // No host process environment in the guest.
+    if (name == "strspn" || name == "strcspn") {
+        auto text=stringAt(a[0],8193), chars=stringAt(a[1]);
+        auto n=name=="strspn" ? text.find_first_not_of(chars) : text.find_first_of(chars);
+        return n==text.npos ? text.size() : n;
+    }
+    if (name == "memcmp") {
+        if (!valid(a[0],a[2]) || !valid(a[1],a[2])) return ~0u;
+        return std::memcmp(at(a[0]),at(a[1]),a[2]);
+    }
+    if (name == "setvbuf") {
+        // Guest transfers already go directly to the package or save overlay.
+        // Never retain a caller buffer or attach a host stream.
+        return a[2]<=2 && (a[0]<3 || (a[0]<64 && s.files[a[0]].index)) ? 0 : ~0u;
+    }
     if (name == "isatty") return 0;
     if (name == "sync") return flush() ? 0 : ~0u;
     if (name == "__errno_location") return Input+7000+4*s.current;
@@ -249,6 +263,10 @@ U Guest::library(Name name, const U *a) {
     if (name == "__divsi3" || name == "__modsi3") {
         int64_t x = int32_t(a[0]), y = int32_t(a[1]);
         return !y ? 0 : name == "__divsi3" ? U(x / y) : U(x % y);
+    }
+    if (name == "__udivsi3" || name == "__umodsi3") {
+        if (!a[1]) return 0;
+        return name == "__udivsi3" ? a[0]/a[1] : a[0]%a[1];
     }
     if (name == "__mulsf3") return asWord(asFloat(a[0])*asFloat(a[1]));
     if (name == "__eqsf2") return asFloat(a[0]) != asFloat(a[1]);
