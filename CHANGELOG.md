@@ -11,6 +11,15 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-02 — AbyssME 1.0.0 RC 19 for ARM64
+
+**Signed RC 19 candidates.** [Device and save checks](docs/checks/2027-01-02-rc19-wiz.md) · [Release notes](docs/releases/v1.0.0-rc.19.md)
+
+- Fix an ARM guest memory error on the first button press in Sqrxz 3 v1.05
+  for GP2X Wiz. Press Up when the game asks. Sqrxz 4 still uses Down.
+- Preserve the existing checkpoint layout while correcting the event size
+  used by the portable GamePark runtime.
+
 ## 2027-01-02 — AbyssME 1.0.0 RC 18 for ARM64
 
 **Released.** [Public RC 18](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.18) · [GP2X Wiz checks on Retroid](docs/checks/2027-01-02-rc18-wiz.md) · [Release notes](docs/releases/v1.0.0-rc.18.md)

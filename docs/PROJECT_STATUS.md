@@ -16,6 +16,16 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## RC 19 for Android ARM64 (2027-01-02)
+
+**Signed RC 19 candidates.** [Release notes](releases/v1.0.0-rc.19.md) · [Checksums](releases/v1.0.0-rc.19/SHA256SUMS) · [Retroid checks](checks/2027-01-02-rc19-wiz.md)
+
+Sqrxz 3 v1.05 on GP2X Wiz now accepts Up at its first prompt. The fix
+preserves the save state layout. An RC 18 checkpoint loaded on the host
+and matched a fresh run after input. See the device checks for the exact
+scope. [GPFCE and the two PC ports](checks/2027-01-02-rc18-wiz.md) remain
+unverified for gameplay.
+
 ## RC 18 for Android ARM64 (2027-01-02)
 
 **Released.** [Public RC 18](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.18) · [Release notes](releases/v1.0.0-rc.18.md) · [Checksums](releases/v1.0.0-rc.18/SHA256SUMS) · [Retroid checks](checks/2027-01-02-rc18-wiz.md)
