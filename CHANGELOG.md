@@ -11,13 +11,20 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
-## 2027-01-02 — Sign and check both RC 17 APKs
+## 2027-01-02 — AbyssME 1.0.0 RC 17 for ARM64
 
-**Signed candidates.** Both ARM64 packages updated existing RC 16 installs
-and reopened different Infinity Blade saves on Retroid Pocket Classic.
-The [device report](docs/checks/2027-01-02-rc17-candidates.md) covers
-the audio and thread examples, Android touch tests, IPA previews and
-the two platform inventories. Distribution is pending at this checkpoint.
+**Released.** [Public RC 17](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.17)
+and the private Tester now offer build 360 through **Archive → ⋮ → App updates**.
+Public retains 89 platforms. Tester retains all 90 and uses the same
+download link. ARMv7 stays on RC 11.
+
+Quick iPhone OS swipes keep their turns. Short clips can replay after
+completion, and waiting for a detached worker no longer stalls the
+game. Renamed IPAs can show a title and icon in folder previews.
+Custom touch switches stay held between taps. Both RC 16 installs
+kept their game cards on Retroid. The [delivery report](docs/checks/2027-01-02-rc17-candidates.md#live-delivery)
+covers the signed feeds, Tester in-app upgrade, website and development
+post. These results supersede the earlier preparation notes below.
 
 ## 2027-01-02 — Prepare Android version 1.0.0 RC 17
 

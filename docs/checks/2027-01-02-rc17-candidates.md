@@ -101,3 +101,64 @@ See also the development reports for [gestures](2027-01-02-iphone-gestures.md),
 [folder previews](2027-01-02-ipa-previews.md). These tests used ADB
 input. They do not establish full game compatibility, sound quality,
 physical control behavior or Siemens firmware boot.
+
+## Live delivery
+
+All times below are UTC on 2 January 2027.
+
+- **03:10.** [GitHub RC 17](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.17)
+  went live as a prerelease. The anonymous release response and the
+  authenticated record agreed on the tag, release text, APK, four source
+  archives and checksum file. All six sizes and SHA-256 digests matched
+  the staged files. A separate full APK download matched the signed file.
+- **03:11.** Public catalogue revision 32 offered build 360 with the
+  existing 45 games. The served envelope matched the signed file and
+  verified with the key in the app. We ran the scheduled Android job in
+  the temporary user. [Public App updates](../../screenshots/development/2027-01-02-rc17/public-current.png)
+  reported RC 17 installed. The Public RC 16 to RC 17 installation above
+  used ADB. We did not repeat that installation through the Public updater.
+- **03:11.** The [website](https://abysstail.art/en/projects/abyssme) passed
+  43 tests and an isolated preview in ten languages before replacing the
+  web container. The database container ID stayed unchanged. Live pages
+  in all ten languages passed the release, migration and link checks.
+  The two routes pointed to Public ARM64 RC 17 and ARMv7 RC 11. We did
+  not rebuild or retest ARMv7.
+- **03:13.** Tester advanced directly from RC 13 (revision 22) to RC 17
+  (revision 26). The first APK upload received HTTP 413. We switched
+  the publisher's authenticated writes to the local Nextcloud WebDAV
+  endpoint on the same host. Nineteen isolated publisher tests passed.
+  The publisher verified the entire new APK through the original HTTPS
+  download before replacing the signed feed. Both file IDs and
+  read-only links stayed the same. The original feed download verified
+  against the bundled catalogue key. No private link is included here.
+
+## Tester update on Retroid
+
+We put the signed debuggable RC 16 Tester back on the temporary Android
+user without clearing its data. To exercise the normal update route,
+we asked Android to run the existing scheduled job with the updates
+page open. The [RC 17 offer](../../screenshots/development/2027-01-02-rc17/tester-offer.png)
+appeared without leaving that page. We selected it, used D-pad events
+to focus [Download and verify](../../screenshots/development/2027-01-02-rc17/tester-focus.png)
+and pressed A to [start the download](../../screenshots/development/2027-01-02-rc17/tester-download.png).
+
+We allowed the installation source in the test user, accepted Android's
+update prompt and turned that permission off again afterwards. The
+installed APK and cached feed matched the served SHA-256 values. The UID
+was unchanged. The three test apps and the original game card remained.
+Opening Infinity Blade restored the Marrow Fiend encounter with 70/540
+health, 163 gold and one potion. Show FPS remained enabled. We exited
+through the game menu and [Tester App updates](../../screenshots/development/2027-01-02-rc17/tester-current.png)
+reported that the offered version was installed. This was an in-app
+upgrade from the signed RC 16 candidate. A direct RC 13 to RC 17 device
+upgrade and waiting for the daily timer were not tested.
+
+We returned to the primary Android user. The temporary user was gone.
+The primary package list and version, internal and external file path
+lists, selected save and configuration digest, night mode and user list
+matched their pre-test values. The comparison covered selected files
+and settings. It did not include a full backup.
+
+At 03:21 the AbyssME development thread received one report about
+RC 16 and RC 17. Both download links returned APK data before posting.
+We checked the posted message and both link labels in Discord.

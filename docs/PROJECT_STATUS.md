@@ -16,33 +16,43 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
-## ARM64 RC 17 candidates (2027-01-02)
+## RC 17 for Android ARM64 (2027-01-02)
 
-**Signed candidates.** Both APKs use [build 360](checks/2027-01-02-rc17-source.md).
-The [package and Retroid checks](checks/2027-01-02-rc17-candidates.md)
-confirmed all 89 Public platforms and the additional Siemens platform
-in Tester. Both installed over RC 16 in a temporary Android user,
-preserved the library cards and reopened separate Infinity Blade
-saves. At this checkpoint, distribution was still pending.
+**Released.** [Public RC 17](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.17) · [Release notes](releases/v1.0.0-rc.17.md) · [Checksums](releases/v1.0.0-rc.17/SHA256SUMS) · [Delivery checks](checks/2027-01-02-rc17-candidates.md#live-delivery)
+
+Both signed channels now offer build 360. Use **Archive → ⋮ → App updates**
+on the current channel. Public revision 32 retains 89 platforms and 45
+catalogue games. Private Tester revision 26 retains all 90 platforms,
+including Siemens. Its previous links still work. Siemens firmware
+boot remains unverified. The [website](https://abysstail.art/en/projects/abyssme)
+offers ARM64 RC 17 and ARMv7 RC 11 in all ten languages.
+
+Both editions installed over RC 16 and reopened separate Infinity Blade
+saves on Retroid Pocket Classic. Public used a direct APK install.
+[Tester also updated through the app](checks/2027-01-02-rc17-candidates.md#tester-update-on-retroid).
+Input came from ADB. The full campaign, sound quality and physical
+controls still need testing. The development thread has both APK links.
 
 ## iPhone OS folder previews (2027-01-02)
 
-**RC 17 candidates.** A renamed IPA can now show its title,
+**RC 17.** A renamed IPA can now show its title,
 version and icon before installation. A [host scan and six Retroid
 reader checks](checks/2027-01-02-ipa-previews.md) covered large files
-and invalid artwork. A separate Android test confirmed that the title, icon path and zero play count survived a database reopen.
+and invalid artwork. A separate Android test confirmed that the title, icon path
+and zero play count survived a database reopen.
 
 ## Custom touch switches (2027-01-02)
 
-**RC 17 candidates.** A switch in a shared layout or a game's
+**RC 17.** A switch in a shared layout or a game's
 own layout now stays down after the last finger lifts. Tap the same
 button to release it. Cancelling a gesture still clears held controls.
 [Host checks](checks/2027-01-02-touch-switches.md) cover the handheld and
-Symbian touch handlers. Both shared and per-game switches passed Android input tests on Retroid. Full Symbian gameplay remains unverified.
+Symbian touch handlers. Both shared and per-game switches passed Android
+input tests on Retroid. Full Symbian gameplay remains unverified.
 
 ## iPhone OS audio completion and game saves (2027-01-02)
 
-**RC 17 candidates.** The [Retroid playback checks](checks/2027-01-02-iphone-player.md)
+**RC 17.** The [Retroid playback checks](checks/2027-01-02-iphone-player.md)
 showed a short sound completing and replaying from its callback. A
 stalled run loop still lost one replay in the first diagnostic. The
 delayed replay test subsequently passed on signed Tester RC 17. Infinity Blade 1.4.3
@@ -53,7 +63,7 @@ reproduced this. The detached worker test passed on signed Tester RC 17.
 
 ## iPhone OS gestures (2027-01-02)
 
-**RC 17 candidates.** The [Retroid gesture check](checks/2027-01-02-iphone-gestures.md)
+**RC 17.** The [Retroid gesture check](checks/2027-01-02-iphone-gestures.md)
 now delivers all eight points of a quick return stroke. It also preserves
 the release point and distinguishes a swipe followed by a tap from a
 double tap. The other players keep their previous input policy. On a
@@ -65,13 +75,13 @@ from ADB.
 
 **Public release.** [GitHub](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.16) · [Release notes](releases/v1.0.0-rc.16.md) · [Checksums](releases/v1.0.0-rc.16/SHA256SUMS)
 
-Public revision 31 offers build 359 through **Archive → App updates**.
+Public revision 31 offered build 359 through **Archive → App updates**.
 All 89 Public platforms and 45 catalogue games remain. The [Retroid
 update from RC 15](checks/2027-01-02-rc16-candidates.md#public-delivery)
 kept the library and reopened the Infinity Blade bridge save. The
 previously reported iPhone graphics, playback and update page changes
 now ship in Public. The [website](https://abysstail.art/en/projects/abyssme)
-links to RC 16 for ARM64 and RC 11 for ARMv7.
+linked to RC 16 for ARM64 and RC 11 for ARMv7 at release.
 
 **Tester.** The 90-platform RC 16 APK passed a direct signed upgrade.
 The [live feed check](checks/2027-01-02-rc16-candidates.md#tester-delivery)
@@ -153,7 +163,7 @@ Public retains all 89 platforms. ARMv7 stays on RC 11.
 The [Retroid delivery check](checks/2027-01-01-rc15-candidates.md#public-delivery-and-in-app-upgrade)
 restored a game and its save in RC 13, installed RC 15 through the
 app and resumed at the bridge. The 90-platform Tester passed its
-direct installation check. Its Nextcloud update is pending.
+direct installation check. Nextcloud later moved from RC 13 to RC 17.
 The [development report](checks/2027-01-01-rc15-candidates.md#development-thread-1-january-at-2126-utc)
 linked to Public RC 15 and Tester RC 13 as served at posting time.
 
