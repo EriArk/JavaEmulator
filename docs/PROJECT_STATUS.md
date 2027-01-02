@@ -16,6 +16,17 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## RC 18 for Android ARM64 (2027-01-02)
+
+**Signed candidates.** [Release notes](releases/v1.0.0-rc.18.md) · [Checksums](releases/v1.0.0-rc.18/SHA256SUMS) · [Retroid checks](checks/2027-01-02-rc18-wiz.md)
+
+Both editions of build 361 installed over RC 17 on a Retroid Pocket Classic
+and kept the existing Sqrxz 4 card. Using ADB gamepad input on Tester, we
+collected an item in Sqrxz 4 and reached level 02 in Xump. The reported
+Albion and Warcraft archives lack the original PC data. The app now explains
+what to add. Gameplay for those two ports remains unverified. Physical buttons,
+listening quality and full playthroughs remain untested in this pass.
+
 ## RC 17 for Android ARM64 (2027-01-02)
 
 **Released.** [Public RC 17](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.17) · [Release notes](releases/v1.0.0-rc.17.md) · [Checksums](releases/v1.0.0-rc.17/SHA256SUMS) · [Delivery checks](checks/2027-01-02-rc17-candidates.md#live-delivery)

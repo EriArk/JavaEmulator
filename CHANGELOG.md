@@ -11,6 +11,19 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-02 — AbyssME 1.0.0 RC 18 for ARM64
+
+**Signed candidates.** [GP2X Wiz checks on Retroid](docs/checks/2027-01-02-rc18-wiz.md) · [Release notes](docs/releases/v1.0.0-rc.18.md)
+
+- Read literal program names from more GP2X launch scripts without executing
+  the script. Use matching Wiz menu titles and icons on import.
+- Support additional ARM Linux and SDL calls for file access, configuration,
+  game threads, input and audio.
+- Explain which PC files Albion and Warcraft need before installation.
+  Neither supplied archive contains those files. Gameplay is unverified.
+- Document how to pass the opening notices in Sqrxz 4. This worked on RC 17
+  too. On RC 18, Xump reached level 02 and Sqrxz 4 registered a pickup.
+
 ## 2027-01-02 — AbyssME 1.0.0 RC 17 for ARM64
 
 **Released.** [Public RC 17](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.17)
