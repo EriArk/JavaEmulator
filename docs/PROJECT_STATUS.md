@@ -18,7 +18,12 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## RC 18 for Android ARM64 (2027-01-02)
 
-**Signed candidates.** [Release notes](releases/v1.0.0-rc.18.md) · [Checksums](releases/v1.0.0-rc.18/SHA256SUMS) · [Retroid checks](checks/2027-01-02-rc18-wiz.md)
+**Released.** [Public RC 18](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.18) · [Release notes](releases/v1.0.0-rc.18.md) · [Checksums](releases/v1.0.0-rc.18/SHA256SUMS) · [Retroid checks](checks/2027-01-02-rc18-wiz.md)
+
+Public revision 33 offers 89 platforms and 45 Archive games. Private Tester
+revision 27 retains all 90 platforms including Siemens. Use **Archive → ⋮ →
+App updates** on your existing channel. The [website](https://abysstail.art/en/projects/abyssme)
+links to ARM64 RC 18 and ARMv7 RC 11. See [delivery checks](checks/2027-01-02-rc18-wiz.md#live-delivery).
 
 Both editions of build 361 installed over RC 17 on a Retroid Pocket Classic
 and kept the existing Sqrxz 4 card. Using ADB gamepad input on Tester, we
@@ -31,12 +36,12 @@ listening quality and full playthroughs remain untested in this pass.
 
 **Released.** [Public RC 17](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.17) · [Release notes](releases/v1.0.0-rc.17.md) · [Checksums](releases/v1.0.0-rc.17/SHA256SUMS) · [Delivery checks](checks/2027-01-02-rc17-candidates.md#live-delivery)
 
-Both signed channels now offer build 360. Use **Archive → ⋮ → App updates**
+Both signed channels offered build 360. Use **Archive → ⋮ → App updates**
 on the current channel. Public revision 32 retains 89 platforms and 45
 catalogue games. Private Tester revision 26 retains all 90 platforms,
 including Siemens. Its previous links still work. Siemens firmware
 boot remains unverified. The [website](https://abysstail.art/en/projects/abyssme)
-offers ARM64 RC 17 and ARMv7 RC 11 in all ten languages.
+offered ARM64 RC 17 and ARMv7 RC 11 in all ten languages.
 
 Both editions installed over RC 16 and reopened separate Infinity Blade
 saves on Retroid Pocket Classic. Public used a direct APK install.

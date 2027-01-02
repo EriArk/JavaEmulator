@@ -13,7 +13,10 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2027-01-02 — AbyssME 1.0.0 RC 18 for ARM64
 
-**Signed candidates.** [GP2X Wiz checks on Retroid](docs/checks/2027-01-02-rc18-wiz.md) · [Release notes](docs/releases/v1.0.0-rc.18.md)
+**Released.** [Public RC 18](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.18) · [GP2X Wiz checks on Retroid](docs/checks/2027-01-02-rc18-wiz.md) · [Release notes](docs/releases/v1.0.0-rc.18.md)
+
+Build 361 is available through **Archive → ⋮ → App updates** for Public
+(89 platforms) and Tester (90 platforms). ARMv7 remains on RC 11.
 
 - Read literal program names from more GP2X launch scripts without executing
   the script. Use matching Wiz menu titles and icons on import.
@@ -27,7 +30,7 @@ combined builds; released experimental features are explicitly identified.
 ## 2027-01-02 — AbyssME 1.0.0 RC 17 for ARM64
 
 **Released.** [Public RC 17](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.17)
-and the private Tester now offer build 360 through **Archive → ⋮ → App updates**.
+and the private Tester offered build 360 through **Archive → ⋮ → App updates**.
 Public retains 89 platforms. Tester retains all 90 and uses the same
 download link. ARMv7 stays on RC 11.
 
