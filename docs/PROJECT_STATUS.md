@@ -58,7 +58,10 @@ now ship in Public. The [website](https://abysstail.art/en/projects/abyssme)
 links to RC 16 for ARM64 and RC 11 for ARMv7.
 
 **Tester.** The 90-platform RC 16 APK passed a direct signed upgrade.
-[Distribution](checks/2027-01-02-rc16-candidates.md#tester-delivery) was pending at the Public launch.
+The [live feed check](checks/2027-01-02-rc16-candidates.md#tester-delivery)
+at 02:04 UTC on 2 January still offered RC 13. [Siemens](../engines/pmb887x/README.md)
+remains exclusive to Tester. Its portable emulator reached the file
+picker on Retroid and still needs a verified firmware boot.
 
 ## RC 16 ARM64 candidates (2027-01-02)
 

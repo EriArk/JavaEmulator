@@ -45,7 +45,9 @@ refreshes the open updates page after a scheduled check. On Retroid we
 [updated RC 15 through the app](docs/checks/2027-01-02-rc16-candidates.md#public-delivery)
 and reopened the existing Infinity Blade 1.4.3 checkpoint. All ten
 website languages link to the new ARM64 APK. ARMv7 remains on RC 11.
-The signed Tester candidate was still awaiting delivery at that time.
+The [Tester feed](docs/checks/2027-01-02-rc16-candidates.md#tester-delivery)
+still offered RC 13 at 02:04 UTC on 2 January. The signed RC 16 Tester
+includes the portable Siemens runtime. Its firmware boot remains unverified.
 
 ## 2027-01-02 — Verify both signed RC 16 candidates on Retroid
 

@@ -12,8 +12,19 @@ three authorized raw ROM inputs from the installed phone at launch. It has no
 embedded PMB boot image, DSP program, DSP data, serial diagnostic guest code
 or launcher reference profile. The portable recipe uses no phone dump at build
 time. The [host evidence](../../docs/checks/2026-12-29-pmb-portable.md) covers
-the file reader and process interface. A complete server build and real phone
-boot remain open.
+the file reader and process interface.
+
+The [RC 13 incremental QEMU relink](../../docs/checks/2026-12-31-rc13-candidates.md#siemens-process-for-the-tester)
+produced 11 ARM64 binaries and 52 assets. [Signed RC 16 Tester](../../docs/checks/2027-01-02-rc16-candidates.md#packages-and-sources)
+packaged all 63 files for Siemens (shelf 61), its 90th platform. Public retained 89.
+The [launcher rebuild](../../docs/checks/2026-12-31-rc13-candidates.md#signed-arm64-artifacts)
+matched byte for byte. An independent clean build of the full emulator remains open.
+
+On Retroid, [RC 13 Tester reached the file picker](../../docs/checks/2026-12-31-rc13-candidates.md#retroid-pocket-classic).
+The [November CX70 boot](../../docs/checks/2026-11-30-siemens.md) used the older
+private engine. A portable firmware boot remains unverified. In Tester on
+Retroid, reimport an authorized CX70 fullflash with the three companions below,
+cold-start the phone and check [gameplay and Show FPS](../../docs/PLATFORM_ISSUES.md#checking-a-platform-with-a-real-game).
 
 Put the files in the same ZIP directory. Keep the complete fullflash filename
 including its extension as the prefix. For `phone.bin`, the following names

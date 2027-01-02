@@ -148,3 +148,10 @@ The signed RC 16 Tester with revision 25 was staged separately.
 At 22:46 UTC on 1 January, the existing online Tester feed still
 served revision 22 for RC 13. The RC 16 Tester checks above were direct
 installations. The Public download never provides the Tester package.
+
+On 2 January at 02:04 UTC, both online envelopes matched the signed
+records byte for byte. The catalogue public key verified both signatures.
+Public revision 31 offered RC 16 (359) with 45 catalogue games. Tester
+revision 22 offered RC 13 (356) from the original private link. Each
+offer matched its own package, signing certificate and ARM64 ABI.
+This rechecked the feeds only. Neither APK was downloaded again.
