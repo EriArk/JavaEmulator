@@ -12,7 +12,7 @@ SLOTS = 0x400
 DATA = 0x800
 
 
-def elf(model, bad_name=False, formatted=False):
+def elf(model, bad_name=False, formatted=False, worker=False, copy_symbol=None):
     image = bytearray(4096)
     names, ops, literals = [], [], []
     data = BASE + DATA
@@ -42,6 +42,23 @@ def elf(model, bad_name=False, formatted=False):
         image[DATA+at:DATA+at+len(text)] = text
     call('SDL_SetVideoMode', 40, 30, 16, 0)
     emit(0xe1a04000)  # r4 is the screen
+    if worker:
+        # Wait before a second interpreted ARM task posts the event.
+        call('SDL_CreateThread', BASE+0x300, data+160)
+        emit(0xe1a08000)  # r8 = handle
+        call('SDL_WaitEvent', data+192)
+        call('SDL_WaitThread', 'r8', data+224)
+        load(0, DATA+192)
+        emit(0xe3500018)  # SDL_USEREVENT
+        emit(0x1afffffe)  # trap on incorrect event
+        load(0, DATA+224)
+        emit(0xe350002a)
+        emit(0x1afffffe)
+        pack_into('<I', image, DATA+160, 24)
+        names.append('SDL_PushEvent')
+        # Preserve LR, call SDL_PushEvent(r0) and return 42.
+        pack_into('<6I', image, 0x300, 0xe92d4010, 0xe59fc000 | (SLOTS+4*(len(names)-1)-0x30c),
+                  0xe12fff3c, 0xe3a0002a, 0xe8bd8010, 0)
     call('fopen', data + 16, data + 32)
     emit(0xe3500000)
     emit(0x03a0501f)  # idle RGB565 blue
@@ -100,6 +117,12 @@ def elf(model, bad_name=False, formatted=False):
         pack_into('<II', image, 0xc00 + (i - 1) * 8, BASE + SLOTS + (i - 1) * 4, i << 8 | 22)
     if bad_name:
         strings[1] = 255
+    if copy_symbol:
+        i=len(names)+1
+        pack_into('<IIIBBH', image, 0xa00+i*16, len(strings), data+240, 4, 0x11, 0, 1)
+        pack_into('<II', image, 0xc00+(i-1)*8, data+240, i << 8 | 20)
+        strings += copy_symbol.encode('ascii') + b'\0'
+        names.append(copy_symbol)
     image[0xd00:0xd00+len(strings)] = strings
     tags = [(5, BASE+0xd00), (6, BASE+0xa00), (10, len(strings)), (11, 16),
             (17, BASE+0xc00), (18, 8 * len(names)), (19, 8), (0, 0)]

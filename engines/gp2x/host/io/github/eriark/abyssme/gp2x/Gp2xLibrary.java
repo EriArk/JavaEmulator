@@ -69,6 +69,10 @@ public class Gp2xLibrary extends ManagedGameLibrary {
                 ("gp2x".equals(machine) || "wiz".equals(machine) ||
                 ("caanoo".equals(machine) && !"true".equals(info.getProperty("archive")))))
             Gp2xProgram.validate(input,info,machine);
+        // Wiz launchers can carry the same [info] artwork as Caanoo. Never
+        // redirect an already validated Wiz entry through an unrelated INI.
+        if ("wiz".equals(machine) && "true".equals(info.getProperty("archive")))
+            CaanooLibrary.readManifest(input,info,true);
         return SourceIdentity.sha256(input);
     }
     File installed(Context c, String id) throws IOException {

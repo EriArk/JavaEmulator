@@ -69,6 +69,7 @@ U Guest::seekFile(U fd, int64_t offset, U whence) {
 
 // Formatted output and writes from guest RAM share the same overlay limits.
 U writeFile(Guest &game, U fd, const void *data, U count) {
+    if (fd == 1 || fd == 2) return data || !count ? count : U(-14);
     if (fd>=64) return U(-9);
     auto &f = game.s.files[fd];
     if (!(f.flags & Writable) || f.index<=MaxFiles || f.index>MaxFiles+game.changes.size()) return U(-9);
@@ -91,6 +92,7 @@ U writeFile(Guest &game, U fd, const void *data, U count) {
 
 U Guest::transfer(U fd, U data, U count, bool storing) {
     if (storing) return writeFile(*this,fd,valid(data,count) ? at(data) : nullptr,count);
+    if (!fd) return 0; // No console input.
     if (fd>=64) return U(-9);
     auto &f = s.files[fd];
     if (!f.index || !(f.flags & Readable)) return U(-9);
@@ -113,6 +115,89 @@ U Guest::transfer(U fd, U data, U count, bool storing) {
 }
 
 U Guest::fileCall(Name name, const U *a) {
+    if (name=="__xstat") {
+        // GP2X glibc's ARM stat32 layout, distinct from the kernel fstat ABI.
+        if (a[0]!=3 || !valid(a[2],88)) return ~0u;
+        auto path=stringAt(a[1]);
+        if (path.empty()) return ~0u;
+        Name leaf=path;
+        if (leaf.front()=='/') leaf.remove_prefix(1);
+        while (starts(leaf,"./")) leaf.remove_prefix(2);
+        if (!leaf.empty() && leaf.back()=='/') leaf.remove_suffix(1);
+        U index=fileIndex(leaf);
+        if (!index && !leaf.empty() && leaf!=".") {
+            if (!pathOk(leaf)) return ~0u;
+            std::string prefix=std::string(leaf)+"/";
+            auto it=directory.lower_bound(prefix);
+            if ((it==directory.end() || !starts(it->first,prefix)) &&
+                    std::none_of(changes.begin(),changes.end(),[&](const auto &v){return starts(v.first,prefix);}))
+                return ~0u;
+        }
+        U size=fileSize(index);
+        std::memset(at(a[2]),0,88);
+        write(a[2]+12,index ? index : 1);
+        write(a[2]+16,index ? 0100644 : 0040755);
+        write(a[2]+20,1);
+        write(a[2]+44,size);
+        write(a[2]+48,4096);
+        write(a[2]+52,(size+511)/512);
+        return 0;
+    }
+    // Snapshot direct children in guest RAM. Directory cursors then survive
+    // save/load with the heap, independent of the host filesystem.
+    constexpr U record=268, header=8, magic=0x52494447;
+    if (name=="opendir") {
+        std::string path=stringAt(a[0]);
+        if (path.empty()) return 0;
+        Name prefix=path;
+        if (prefix.front()=='/') prefix.remove_prefix(1);
+        while (starts(prefix,"./")) prefix.remove_prefix(2);
+        if (prefix==".") prefix={};
+        if (!prefix.empty() && prefix.back()=='/') prefix.remove_suffix(1);
+        if (!prefix.empty() && !pathOk(prefix)) return 0;
+        std::map<std::string,U> children;
+        auto add=[&](Name file) {
+            if (!prefix.empty()) {
+                if (file.size()<=prefix.size() || !starts(file,prefix) || file[prefix.size()]!='/') return;
+                file.remove_prefix(prefix.size()+1);
+            }
+            size_t slash=file.find('/');
+            Name leaf=file.substr(0,slash);
+            if (!leaf.empty() && leaf.size()<=255)
+                children.emplace(leaf,slash==file.npos ? 8 : 4); // DT_REG / DT_DIR
+        };
+        for (const auto &item: directory) add(item.first);
+        for (const auto &item: changes) add(item.first);
+        if (!prefix.empty() && children.empty()) return 0;
+        children.emplace(".",4);
+        children.emplace("..",4);
+        U dir=alloc(header+record*children.size());
+        if (!dir) return 0;
+        write(dir,magic);
+        U i=0;
+        for (auto &item: children) {
+            U entry=dir+header+record*i++;
+            write(entry,i);
+            write(entry+4,i*record);
+            write(entry+8,record,2);
+            write(entry+10,item.second,1);
+            copyString(entry+11,item.first,256);
+        }
+        return dir;
+    }
+    if (name=="readdir" || name=="closedir") {
+        U dir=a[0];
+        for (U i=0;i<s.blockCount;++i) {
+            const Block &b=s.blocks[i];
+            if (b.address!=dir || b.bytes<header || read(dir)!=magic) continue;
+            if (name=="closedir") { release(dir); return 0; }
+            U next=read(dir+4);
+            if (next>=(b.bytes-header)/record) return 0;
+            write(dir+4,next+1);
+            return dir+header+next*record;
+        }
+        return name=="closedir" ? ~0u : 0;
+    }
     if (name=="open" || name=="fopen") {
         U flags=a[1];
         if (name=="fopen") {
@@ -124,8 +209,24 @@ U Guest::fileCall(Name name, const U *a) {
         }
         auto path=stringAt(a[0]);
         U fd=openFile(path,flags);
-        if (fd>=U(-4095)) return name=="fopen" ? 0 : ~0u;
+        if (fd>=U(-4095)) {
+            write(Input+7000+4*s.current,0u-fd);
+            return name=="fopen" ? 0 : ~0u;
+        }
         return fd;
+    }
+    if (name=="fileno") return a[0]<3 || (a[0]<64 && s.files[a[0]].index) ? a[0] : ~0u;
+    if (name=="fcloseall") {
+        for (U i=3;i<64;++i) s.files[i]={};
+        return 0;
+    }
+    if (name=="fputs") {
+        auto text=stringAt(a[0]);
+        return writeFile(*this,a[1],text.data(),text.size())==text.size() ? 0 : ~0u;
+    }
+    if (name=="fputc") {
+        uint8_t c=a[0];
+        return writeFile(*this,a[1],&c,1)==1 ? c : ~0u;
     }
     if (name=="close" || name=="fclose") {
         if (a[0]<64) s.files[a[0]]={};
@@ -157,6 +258,46 @@ U Guest::fileCall(Name name, const U *a) {
         p[n]=0;
         return a[0];
     }
+    if (name=="fscanf") {
+        // Read a single width-limited scanset from an INI/CFG file. Read
+        // ahead in guest scratch space, then put unmatched bytes back.
+        auto fmt=stringAt(a[1]);
+        U i=1, width=0;
+        if (a[0]>=64 || fmt.empty() || fmt[0]!='%') return ~0u;
+        while (i<fmt.size() && fmt[i]>='0' && fmt[i]<='9') {
+            width=width*10+fmt[i++]-'0';
+            if (width>8192) return ~0u;
+        }
+        if (!width || i>=fmt.size() || fmt[i++]!='[') return ~0u;
+        bool invert=fmt[i]=='^';
+        if (invert) ++i;
+        size_t end=fmt.find(']',i);
+        if (end==fmt.npos || end==i || fmt.find_first_not_of(" \t\r\n",end+1)!=fmt.npos) return ~0u;
+        Name set=Name(fmt).substr(i,end-i);
+        auto &fd=s.files[a[0]];
+        U scratch=alloc(width);
+        if (!scratch) return ~0u;
+        U n=transfer(a[0],scratch,width,false);
+        if (!n || n>width) { release(scratch); return ~0u; }
+        U got=0;
+        while (got<n && (set.find(char(at(scratch)[got]))!=set.npos)!=invert) ++got;
+        if (got<n) { fd.position-=n-got; fd.flags&=~Eof; }
+        if (got && valid(a[2],got+1)) {
+            std::memmove(at(a[2]),at(scratch),got);
+            at(a[2])[got]=0;
+        } else if (got) { release(scratch); return ~0u; }
+        release(scratch);
+        if (got && end+1<fmt.size()) {
+            while (transfer(a[0],Input+7100,1,false)==1) {
+                if (!std::strchr(" \t\r\n\v\f",*at(Input+7100)) || !*at(Input+7100)) {
+                    --fd.position;
+                    break;
+                }
+            }
+        }
+        return got ? 1 : 0;
+    }
+    if (name=="fgetc") return transfer(a[0],Input+7100,1,false)==1 ? *at(Input+7100) : ~0u;
     if (name=="feof") return a[0]>=64 || (s.files[a[0]].flags & Eof);
     if (name=="ftell") return a[0]>=64 ? ~0u : s.files[a[0]].position;
     if (name=="rewind") return seekFile(a[0],0,0);

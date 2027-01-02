@@ -77,6 +77,9 @@ U Guest::library(Name name, const U *a) {
     }
     if (name == "exit" || name == "_exit" || name == "execl") { stopped = true; arm_suspend(); return 0; }
     if (name == "abort") { fail("ARM program aborted"); return 0; }
+    if (name=="SDL_CreateSemaphore" || name=="SDL_DestroySemaphore" ||
+            name=="SDL_SemWait" || name=="SDL_SemPost") return semaphore(name,a[0]);
+    if (name=="SDL_CreateThread" || name=="SDL_WaitThread") return sdlThread(name,a);
     if (starts(name,"Mix_")) return sound(name,a);
     if (starts(name,"SDL_") || starts(name,"IMG_")) return video(name,a);
     if (name == "malloc" || name == "_Znaj" || name == "_Znwj") return alloc(a[0]);
@@ -86,18 +89,68 @@ U Guest::library(Name name, const U *a) {
     }
     if (name == "__cxa_atexit" || name == "__aeabi_atexit" ||
             name == "_Unwind_SjLj_Register" || name == "_Unwind_SjLj_Unregister" || name == "munmap" ||
-            name == "printf" || name == "puts") return 0;
+            name == "printf" || name == "vprintf" || name == "puts") return 0;
     if (name == "time") {
         U seconds = 946684800 + s.ticks/1000;
         if (a[0]) write(a[0],seconds);
         return seconds;
     }
-    if (name == "strchr") {
+    if (name=="ftime" || name=="gettimeofday") {
+        bool millis=name=="ftime";
+        if (!valid(a[0],millis ? 12 : 8)) return ~0u;
+        write(a[0],946684800+s.ticks/1000);
+        write(a[0]+4,(s.ticks%1000)*(millis ? 1 : 1000));
+        if (millis) write(a[0]+8,0);
+        return 0;
+    }
+    if (name=="signal") {
+        if (a[0]-1>=64 || a[0]==9 || a[0]==19) return ~0u;
+        U &handler=s.actions[a[0]-1][0], old=handler;
+        handler=a[1];
+        return old;
+    }
+    if (name == "__strdup" || name == "strdup") {
+        if (!valid(a[0],1)) return 0;
+        auto src = stringAt(a[0]);
+        if (src.empty() && *at(a[0])) return 0;
+        U dest = alloc(src.size()+1);
+        if (dest) copyString(dest,src,src.size()+1);
+        return dest;
+    }
+    if (name == "strchr" || name == "strrchr") {
         auto str = stringAt(a[0]);
-        auto pos = str.find(char(a[1]));
+        auto pos = name == "strchr" ? str.find(char(a[1])) : str.rfind(char(a[1]));
         return a[1] == 0 ? a[0]+str.size() : pos==str.npos ? 0 : a[0]+pos;
     }
     if (name == "strncmp") return stringAt(a[0]).substr(0,a[2]).compare(stringAt(a[1]).substr(0,a[2]));
+    if (name == "strcasecmp" || name == "strncasecmp") {
+        auto left = stringAt(a[0]), right = stringAt(a[1]);
+        auto lower = [](unsigned char c) { return c >= 'A' && c <= 'Z' ? c + 32 : int(c); };
+        for (U i=0; name == "strcasecmp" || i<a[2]; ++i) {
+            int l=lower(left[i]), r=lower(right[i]);
+            if (!l || l!=r) return l-r;
+        }
+        return 0;
+    }
+    if (name == "getenv") return 0; // No host process environment in the guest.
+    if (name == "isatty") return 0;
+    if (name == "sync") return flush() ? 0 : ~0u;
+    if (name == "__errno_location") return Input+7000+4*s.current;
+    if (name == "getcwd") {
+        if (a[1]<2 || !valid(a[0],2)) return 0;
+        copyString(a[0],"/",2);
+        return a[0];
+    }
+    if (name == "sscanf") {
+        auto text=stringAt(a[0]), fmt=stringAt(a[1]);
+        if (fmt!="%d" && fmt!="%i" && fmt!="%u" && fmt!="%x") return 0;
+        if (text.empty()) return ~0u;
+        char *end=nullptr;
+        long n=std::strtol(text.c_str(),&end,fmt=="%i" ? 0 : fmt=="%x" ? 16 : 10);
+        if (end==text.c_str() || !valid(a[2],4)) return 0;
+        write(a[2],U(n));
+        return 1;
+    }
     if (name == "strtol" || name == "__strtol_internal") {
         if (a[2]==1 || a[2]>36) return 0;
         auto value = stringAt(a[0]);
@@ -125,14 +178,15 @@ U Guest::library(Name name, const U *a) {
         arm_registers()[1] = words[1];
         return words[0];
     }
-    if (name == "__ctype_toupper_loc" || name == "__ctype_b_loc") {
-        U root = Input + (name == "__ctype_b_loc" ? 1024 : 2048);
+    if (name == "__ctype_toupper_loc" || name == "__ctype_tolower_loc" || name == "__ctype_b_loc") {
+        bool toLower = name == "__ctype_tolower_loc";
+        U root = Input + (name == "__ctype_b_loc" ? 1024 : toLower ? 5120 : 2048);
         if (!read(root)) {
             U base = root + 8, bytes = name == "__ctype_b_loc" ? 2 : 4;
             write(root,base+128*bytes);
             for (int c=-128; c<=255; ++c) {
                 bool lower=c>='a' && c<='z', upper=c>='A' && c<='Z', digit=c>='0' && c<='9';
-                U value = bytes==4 ? U(lower ? c-32 : c) :
+                U value = bytes==4 ? U(toLower ? (upper ? c+32 : c) : (lower ? c-32 : c)) :
                     U((upper?256:0)|(lower?512:0)|((lower||upper)?1024:0)|(digit?2048:0)|
                     ((digit||upper||lower)?8:0)|((c==32||(c>=9&&c<=13))?8192:0));
                 write(base + (c+128)*bytes,value,bytes);
@@ -149,6 +203,12 @@ U Guest::library(Name name, const U *a) {
         return a[0];
     }
     if (name == "strlen") return stringAt(a[0]).size();
+    if (name == "strcat") {
+        auto dest=stringAt(a[0]), src=stringAt(a[1]);
+        if (!valid(a[0],dest.size()+src.size()+1)) return 0;
+        copyString(a[0]+dest.size(),src,src.size()+1);
+        return a[0];
+    }
     if (name == "strcpy" || name == "strncpy") {
         auto src = stringAt(a[1]);
         U n = name == "strcpy" ? src.size()+1 : a[2];
@@ -158,12 +218,24 @@ U Guest::library(Name name, const U *a) {
         return a[0];
     }
     if (name == "strcmp") return stringAt(a[0]).compare(stringAt(a[1]));
-    if (name == "fprintf" || name == "snprintf" || name == "sprintf") {
-        bool bounded = name == "snprintf";
+    if (name == "fprintf" || name == "snprintf" || name == "sprintf" ||
+            name == "vfprintf" || name == "vsnprintf" || name == "vsprintf") {
+        bool bounded = name == "snprintf" || name == "vsnprintf";
         U first = bounded ? 3 : 2;
+        const U *args=a+first;
+        U values[12], count=12-first;
+        if (name.front()=='v') {
+            // ARM va_list points at successive guest words.
+            count=0;
+            while (count<12 && valid(a[first],(count+1)*4)) {
+                values[count]=read(a[first]+count*4);
+                ++count;
+            }
+            args=values;
+        }
         std::string text;
-        bool complete = formatText(*this,text,a[first-1],a+first,12-first);
-        if (name == "fprintf") {
+        bool complete = formatText(*this,text,a[first-1],args,count);
+        if (name == "fprintf" || name == "vfprintf") {
             // Reject unsupported or incomplete records before changing the file.
             if (!complete || writeFile(*this,a[0],text.data(),text.size()) != text.size()) return ~0u;
             return text.size();
@@ -187,6 +259,7 @@ U Guest::library(Name name, const U *a) {
     if (name == "mmap") return mapDevice(a[4],a[5],a[1]);
     if (name == "ioctl") return deviceCommand(a[0],a[1],a[2]);
     if (name=="open" || name=="close" || name=="read" || name=="write" || name=="lseek" ||
+            name=="opendir" || name=="readdir" || name=="closedir" || name=="__xstat" ||
             name=="rewind" || starts(name,"f")) return fileCall(name,a);
     fail("Unsupported library call: " + std::string(name));
     return 0;

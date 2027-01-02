@@ -28,6 +28,10 @@ final class Gp2xProgram {
     private static final int MAX_ELF = 16 << 20, MAX_BYTES = 256 << 20, MAX_FILES = 2048;
     private static final Pattern START = Pattern.compile("(?:exec[ \\t]+)?\\./([A-Za-z0-9_+./-]+)");
 
+    private static final Pattern ASSIGN = Pattern.compile("([A-Za-z_][A-Za-z_0-9]*)=(.*)");
+    private static final Pattern LOCAL = Pattern.compile("\\./([A-Za-z0-9_+./-]+)");
+    private static final Pattern INVOKE = Pattern.compile("(?:exec[ \\t]+)?\\$([A-Za-z_][A-Za-z_0-9]*)");
+
     private static void valid(String name) throws IOException {
         if (name.isEmpty() || name.getBytes(StandardCharsets.UTF_8).length > 1024 || name.indexOf('\\') >= 0)
             throw new IOException("Invalid GamePark file name");
@@ -64,10 +68,30 @@ final class Gp2xProgram {
             if (in.read()!=-1) throw new IOException("Invalid launcher size");
         }
         String selected=null;
+        Map<String,String> locals=new LinkedHashMap<>();
         for (String line:new String(script,StandardCharsets.ISO_8859_1).split("\n")) {
-            Matcher command=START.matcher(line.trim());
-            if (!command.matches()) continue;
-            String path=command.group(1);
+            line=line.trim();
+            Matcher assignment=ASSIGN.matcher(line);
+            if (assignment.matches()) {
+                // Only retain literal paths. Never interpret shell code or invoke helpers.
+                String key=assignment.group(1);
+                Matcher local=LOCAL.matcher(assignment.group(2));
+                if (local.matches()) locals.put(key,local.group(1));
+                else locals.remove(key);
+                continue;
+            }
+            Matcher command=START.matcher(line), variable=INVOKE.matcher(line);
+            String path;
+            if (command.matches()) path=command.group(1);
+            else if (variable.matches()) path=locals.get(variable.group(1));
+            else if (line.equals("$ALBION --config-file=$ALBION_CFG") &&
+                    "Albion.cfg".equals(locals.get("ALBION_CFG")) &&
+                    "SR-Main.exe".equals(locals.get("ALBION"))) {
+                // SR-Main already defaults to Albion.cfg. Alternate configs
+                // require argument support and must not silently use this one.
+                path=locals.get("ALBION");
+            } else continue;
+            if (path==null) continue;
             valid(path);
             if (!executable(zip,files.get(path))) continue;
             if (selected!=null && !selected.equals(path))
@@ -75,7 +99,19 @@ final class Gp2xProgram {
             selected=path;
         }
         if (selected==null) throw new IOException("Choose a 32-bit ARM game or a ZIP with a simple GPE launcher");
+        if (selected.equalsIgnoreCase("SR-War.exe") && !hasData(files,"FDATA/DATA.WAR"))
+            throw new IOException("Warcraft needs the original 1.21 game files. Add FDATA/DATA.WAR beside Warcraft.gpe in the ZIP. For the CD edition, rename DATA to FDATA.");
+        if (selected.equalsIgnoreCase("SR-Main.exe") && (!hasData(files,"SETUP.INI") ||
+                files.entrySet().stream().noneMatch(e -> e.getValue().getSize()>0 &&
+                        e.getKey().matches("(?i)XLDLIBS/[^/]+[.]XLD"))))
+            throw new IOException("Albion needs the original 1.38 game files. Add SETUP.INI, XLDLIBS and the CD data beside Albion.gpe in the ZIP. Set SOURCE_PATH to the copied CD folder.");
         return selected;
+    }
+
+    private static boolean hasData(Map<String,ZipEntry> files,String path) {
+        for (Map.Entry<String,ZipEntry> file:files.entrySet())
+            if (file.getKey().equalsIgnoreCase(path) && file.getValue().getSize()>0) return true;
+        return false;
     }
 
     private static void word(DataOutputStream out,int value) throws IOException {

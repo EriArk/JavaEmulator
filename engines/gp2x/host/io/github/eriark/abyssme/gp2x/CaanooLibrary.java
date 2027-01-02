@@ -24,6 +24,13 @@ public final class CaanooLibrary extends Gp2xLibrary {
     @Override protected String inspect(Context context, File input, String name, Properties info) throws IOException {
         String id = super.inspect(context, input, name, info);
         if (!"true".equals(info.getProperty("archive"))) return id;
+        readManifest(input,info,false);
+        if (ru.playsoftware.j2meloader.BuildConfig.GP2X_PORTABLE)
+            Gp2xProgram.validate(input,info,"caanoo");
+        return id;
+    }
+
+    static void readManifest(File input, Properties info, boolean matchEntry) throws IOException {
         try (ZipFile zip = new ZipFile(input, StandardCharsets.ISO_8859_1)) {
             for (ZipEntry entry : Collections.list(zip.entries())) {
                 if (!entry.getName().toLowerCase(Locale.ROOT).endsWith(".ini") || entry.getSize() > 65536) continue;
@@ -44,7 +51,7 @@ public final class CaanooLibrary extends Gp2xLibrary {
                     }
                 }
                 String launcher = resolve(zip, entry, fields.getProperty("path", ""));
-                if (launcher == null) continue;
+                if (launcher == null || (matchEntry && !launcher.equals(info.getProperty("entry")))) continue;
                 info.setProperty("entry", launcher);
                 String title = fields.getProperty("name", "").trim();
                 if (!title.isEmpty() && !title.equalsIgnoreCase(info.getProperty("title")))
@@ -52,14 +59,11 @@ public final class CaanooLibrary extends Gp2xLibrary {
                 String icon = resolve(zip, entry, fields.getProperty("icon", ""));
                 if (icon != null) {
                     try { GameArtwork.extractArchive(input, input.getParentFile(), icon, false); }
-                    catch (IOException | IllegalArgumentException e) { android.util.Log.d("Caanoo", "Optional icon unavailable", e); }
+                    catch (IOException | IllegalArgumentException e) { android.util.Log.d("GamePark", "Optional icon unavailable", e); }
                 }
                 break;
             }
         }
-        if (ru.playsoftware.j2meloader.BuildConfig.GP2X_PORTABLE)
-            Gp2xProgram.validate(input,info,"caanoo");
-        return id;
     }
 
     private static String resolve(ZipFile zip, ZipEntry manifest, String path) {

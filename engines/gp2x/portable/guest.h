@@ -42,6 +42,7 @@ struct Block { U address, bytes; };
 struct Member { U index, offset, bytes; };
 struct OpenFile { U index, position, flags; };
 constexpr U MaxThreads=8, MaxPipes=4, PipeFd=80;
+constexpr U ThreadHandles=Input+7168, FinishedHook=Input+7200, ThreadReturn=MaxSymbols+2;
 struct Task {
     ArmState cpu, interrupted;
     U active, resume, wake, suspended, signals[2], deliver, returning, interruptedPc;
@@ -117,6 +118,8 @@ struct Guest {
     U seekFile(U fd, int64_t offset, U whence);
     U transfer(U fd, U data, U count, bool storing);
     U fileCall(Name name, const U *args);
+    U semaphore(Name name,U arg);
+    U sdlThread(Name name,const U *args);
     bool flush();
     bool mount();
     bool checkpoint(bool save);

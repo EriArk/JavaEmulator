@@ -2,6 +2,64 @@
 #include "guest.h"
 
 namespace gph {
+// SDL 1.2 workers run on the same bounded interpreter as LinuxThreads.
+// Keep a completed worker's status until the guest joins it.
+U Guest::sdlThread(Name name,const U *a) {
+    if (inCallback) return 0;
+    for (U i=1;i<MaxThreads;++i) {
+        if (i==s.current) continue;
+        U slot=ThreadHandles+i*4;
+        auto &task=s.tasks[i];
+        if (name=="SDL_CreateThread") {
+            if (task.active || read(slot)) continue;
+            if (!valid(a[0]&~1u,4)) return 0;
+            constexpr U bytes=256*1024;
+            U handle=alloc(bytes);
+            if (!handle) return 0;
+            write(slot,handle);
+            write(Gate+8*ThreadReturn,0xef000000|(Service+ThreadReturn));
+            task={};
+            arm_save(&task.cpu);
+            task.cpu.reg[0]=a[1];
+            task.cpu.reg[13]=handle+bytes;
+            task.cpu.reg[14]=Gate+8*ThreadReturn;
+            task.resume=a[0];
+            task.active=1;
+            return handle;
+        }
+        if (a[0] && read(slot)==a[0]) {
+            if (task.active) { suspend(1,true); return a[0]; }
+            if (a[1]) write(a[1],read(a[0]));
+            write(slot,0);
+            release(a[0]);
+            return 0;
+        }
+    }
+    return 0;
+}
+
+U Guest::semaphore(Name name,U arg) {
+    constexpr U magic=0x4d455347;
+    if (name=="SDL_CreateSemaphore") {
+        U sem=alloc(8);
+        if (sem) { write(sem,magic); write(sem+4,arg); }
+        return sem;
+    }
+    if (!valid(arg,8) || read(arg)!=magic) return ~0u;
+    if (name=="SDL_DestroySemaphore") { write(arg,0); release(arg); return 0; }
+    U count=read(arg+4);
+    if (name=="SDL_SemPost") {
+        if (count==~0u) return ~0u;
+        write(arg+4,count+1);
+    } else if (count) write(arg+4,count-1);
+    else {
+        if (inCallback) return ~0u;
+        suspend(1,true);
+        return arg; // Retry the service with the original guest r0.
+    }
+    return 0;
+}
+
 // Old statically linked SDL titles use LinuxThreads for the audio pump.
 // Schedule bounded ARM contexts sharing one guest bus. No host thread,
 // host pipes, signals or guest-native calls are involved.

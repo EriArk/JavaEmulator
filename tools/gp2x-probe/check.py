@@ -87,6 +87,19 @@ class Board(unittest.TestCase):
         self.show(BLUE)
         self.assertEqual(frame, bytes(self.pcm))
 
+    def test_wiz_thread_and_copy_relocation(self):
+        self.enter(57, worker=True, copy_symbol='stderr')
+        for _ in range(8):
+            if lib.gph_frame(0, self.screen, self.pcm):
+                break
+        else:
+            self.fail(lib.gph_error() or 'Worker did not return its event and status')
+        self.assertEqual(self.screen[0], BLUE)
+
+    def test_unknown_copy_relocation(self):
+        self.pack.write_bytes(game(57, files(57, copy_symbol='unrelated')))
+        self.assertFalse(lib.gph_open(bytes(self.pack), bytes(self.work)))
+
     def test_formatted_file(self):
         self.enter(formatted=True)
         self.show(BLUE)

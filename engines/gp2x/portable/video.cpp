@@ -172,6 +172,33 @@ void Guest::display(U surface) {
 }
 
 U Guest::video(Name name, const U *a) {
+    // A touch screen has no hardware cursor. Keep SDL's opaque cursor
+    // selection in guest RAM for ports that save and restore it.
+    constexpr U cursor=Input+4096;
+    if (name=="SDL_CreateCursor") {
+        U w=a[2], h=a[3];
+        if (!w || w>256 || w%8 || !h || h>256 || a[4]>=w || a[5]>=h) return 0;
+        U bytes=w*h/8;
+        if (!valid(a[0],bytes) || !valid(a[1],bytes)) return 0;
+        U id=alloc(8+2*bytes);
+        if (!id) return 0;
+        write(id,w|(h<<16));
+        write(id+4,a[4]|(a[5]<<16));
+        std::memcpy(at(id+8),at(a[0]),bytes);
+        std::memcpy(at(id+8+bytes),at(a[1]),bytes);
+        return id;
+    }
+    if (name=="SDL_GetCursor") return read(cursor) ? read(cursor) : cursor+4;
+    if (name=="SDL_SetCursor") {
+        if (a[0]) write(cursor,a[0]);
+        return 0;
+    }
+    if (name=="SDL_FreeCursor") {
+        if (a[0]==read(cursor)) write(cursor,0);
+        release(a[0]);
+        return 0;
+    }
+    if (name=="SDL_GetAppState") return 7;
     if (name=="SDL_Init" || name=="SDL_InitSubSystem" || name=="SDL_Quit" || name=="SDL_WM_SetCaption" ||
             name=="SDL_ShowCursor" || name=="SDL_LockSurface" || name=="SDL_UnlockSurface" ||
             name=="SDL_JoystickClose" || name=="SDL_JoystickUpdate" ||
@@ -269,8 +296,17 @@ U Guest::video(Name name, const U *a) {
         if (a[1]) write(a[1],(position>>16)&32767);
         return position>>31;
     }
-    if (name=="SDL_PollEvent") {
-        if (!s.eventCount) return 0;
+    if (name=="SDL_PushEvent") {
+        if (!valid(a[0],sizeof(Event)) || s.eventCount>=64) return ~0u;
+        std::memcpy(s.events[s.eventCount++].bytes,at(a[0]),sizeof(Event));
+        return 0;
+    }
+    if (name=="SDL_PollEvent" || name=="SDL_WaitEvent") {
+        if (!s.eventCount) {
+            if (name=="SDL_PollEvent" || inCallback) return 0;
+            suspend(1,true);
+            return a[0];
+        }
         if (valid(a[0],24)) {
             std::memcpy(at(a[0]),s.events[0].bytes,24);
             std::memmove(s.events,s.events+1,--s.eventCount*sizeof(Event));

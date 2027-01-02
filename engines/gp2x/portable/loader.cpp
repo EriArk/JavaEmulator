@@ -158,12 +158,24 @@ bool Guest::relocate(U dynamic, U length, U bias) {
             if (!kind) continue;
             if (!valid(target, 4) || target >= Gate) return false;
             if (kind == 23 && !sym) { write(target, read(target) + bias); continue; }
-            if (kind != 21 && kind != 22 && kind != 2) return false;
+            if (kind != 20 && kind != 21 && kind != 22 && kind != 2) return false;
             U slot = symbols + 16 * sym;
             if (!valid(slot, 16) || !valid(strings, strsz)) return false;
             U offset = read(slot);
             if (offset >= strsz) return false;
             U value = read(slot + 4) + bias;
+            if (kind == 20) {
+                // Old GP2X glibc ports copy the three FILE* objects into .bss.
+                // The guest stdio ABI uses descriptor numbers, never host pointers.
+                if (!sym || value != target || (target & 3) || read(slot + 8) != 4 ||
+                        (read(slot + 12, 1) & 15) != 1 || !read(slot + 14, 2)) return false;
+                auto name = stringAt(strings + offset, std::min<U>(strsz - offset, 256));
+                if (name == "stdin") write(target, 0);
+                else if (name == "stdout") write(target, 1);
+                else if (name == "stderr") write(target, 2);
+                else return false;
+                continue;
+            }
             if (!read(slot + 14, 2)) {
                 auto name = stringAt(strings + offset, std::min<U>(strsz - offset, 256));
                 if (!symbolOk(name) || imports.size() >= MaxSymbols) return false;
@@ -218,7 +230,12 @@ void Guest::initStack(U entry, U headers, U count) {
                      [](U a, U v, unsigned n){guest->write(a,v,n);},
                      [](U id, U *r) {
         U gate = id - Service;
-        if (gate==MaxSymbols+1 && r[15]==Gate+8*gate+4 &&
+        if (gate==ThreadReturn && r[15]==Gate+8*gate+4 && guest->s.current &&
+                guest->read(ThreadHandles+4*guest->s.current)) {
+            guest->write(guest->read(ThreadHandles+4*guest->s.current),r[0]);
+            guest->s.tasks[guest->s.current].active=0;
+            arm_suspend();
+        } else if (gate==MaxSymbols+1 && r[15]==Gate+8*gate+4 &&
                 guest->s.tasks[guest->s.current].interruptedPc) {
             guest->s.tasks[guest->s.current].returning=1;
             arm_suspend();

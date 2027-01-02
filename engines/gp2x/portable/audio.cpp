@@ -76,6 +76,10 @@ bool decodeSample(std::map<U,Sample> &bank, U id, Bytes raw) {
 
 U Guest::sound(Name name, const U *a) {
     constexpr U Music=16;
+    if (name=="Mix_ChannelFinished") {
+        if (!a[0] || valid(a[0]&~1u,4)) write(FinishedHook,a[0]);
+        return 0;
+    }
     if (name=="Mix_OpenAudio") {
         if (!validRate(a[0]) || a[1]!=0x8010 || (a[2]!=1 && a[2]!=2)) return ~0u;
         s.mixRate=a[0];
@@ -84,7 +88,15 @@ U Guest::sound(Name name, const U *a) {
         for (auto &channel:s.channels) channel={0,0,0,128};
         return 0;
     }
+    if (name=="Mix_QuerySpec") {
+        if (!s.mixRate) return 0;
+        if (a[0]) write(a[0],s.mixRate);
+        if (a[1]) write(a[1],0x8010,2);
+        if (a[2]) write(a[2],s.mixChannels);
+        return 1;
+    }
     if (name=="Mix_CloseAudio") {
+        write(FinishedHook,0);
         s.mixRate=s.hook=0;
         for (auto &channel:s.channels) channel.clip=0;
         return 0;
@@ -170,50 +182,59 @@ void Guest::mix(int16_t *pcm) {
         return;
     }
     int accum[Frames*2]{};
+    auto call=[&](U hook,U arg,U bytes) {
+        ArmState saved;
+        arm_save(&saved);
+        U *r=arm_registers();
+        write(Callback,0xef000000|(Service+MaxSymbols));
+        r[0]=arg;
+        r[1]=Buffer;
+        r[2]=bytes;
+        r[13]=0x03f00000;
+        r[14]=Callback;
+        inCallback=true;
+        arm_jump(hook);
+        arm_step(750000,false);
+        bool finished=!inCallback;
+        inCallback=false;
+        if (!arm_restore(&saved) || !finished) {
+            fail("ARM audio callback did not return");
+        }
+    };
     if (s.hook) {
         U n=(s.mixRate+s.hookRemainder)/60;
         U channels=s.mixChannels;
         s.hookRemainder=(s.mixRate+s.hookRemainder)%60;
         U bytes=n*channels*2;
         std::memset(at(Buffer),0,bytes);
-        // Execute the guest's own music routine. Its code, output buffer,
-        // pointers and separate stack all stay inside the interpreted RAM.
-        ArmState saved;
-        arm_save(&saved);
-        U *r=arm_registers();
-        write(Callback,0xef000000|(Service+MaxSymbols));
-        r[0]=s.hookData;
-        r[1]=Buffer;
-        r[2]=bytes;
-        r[13]=0x03f00000;
-        r[14]=Callback;
-        inCallback=true;
-        arm_jump(s.hook);
-        arm_step(750000,false);
-        bool finished=!inCallback;
-        inCallback=false;
-        if (!arm_restore(&saved) || !finished) {
-            fail("ARM music callback did not return");
-            return;
-        }
+        call(s.hook,s.hookData,bytes);
+        if (stopped) return;
         for (U i=0; i<Frames; ++i) for (U c=0; c<2; ++c) {
             U source=(i*n/Frames)*channels+(channels==1 ? 0 : c);
             accum[2*i+c]=int16_t(read(Buffer+source*2,2));
         }
     }
+    U finishedChannels=0;
     for (auto &ch:s.channels) {
         if (!ch.clip) continue;
         const auto &clip=samples.at(ch.clip);
         for (U i=0; i<Frames; ++i) {
             size_t pos=uint64_t(ch.position)*clip.rate/Rate;
             if (pos>=clip.stereo.size()/2) {
-                if (!ch.loops) { ch.clip=0; break; }
+                if (!ch.loops) {
+                    ch.clip=0;
+                    if (&ch!=&s.channels[16]) finishedChannels|=1u<<(&ch-s.channels);
+                    break;
+                }
                 if (ch.loops!=~0u) --ch.loops;
                 pos=ch.position=0;
             }
             for (U c=0; c<2; ++c) accum[2*i+c]+=clip.stereo[2*pos+c]*int(ch.volume)/128;
             ++ch.position;
         }
+    }
+    for (U i=0; finishedChannels && i<16 && !stopped; ++i) {
+        if ((finishedChannels&(1u<<i)) && read(FinishedHook)) call(read(FinishedHook),i,0);
     }
     for (U i=0; i<Frames*2; ++i) pcm[i]=int16_t(std::clamp(accum[i],-32768,32767));
 }
