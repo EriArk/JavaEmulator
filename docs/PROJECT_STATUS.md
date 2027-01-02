@@ -16,6 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPhone OS folder previews (2027-01-02)
+
+**Local source after RC 16.** A renamed IPA can now show its title,
+version and icon before installation. A [host scan and six Retroid
+reader checks](checks/2027-01-02-ipa-previews.md) covered large files
+and invalid artwork. The full Android library and database test is pending.
+
 ## Custom touch switches (2027-01-02)
 
 **Local source after RC 16.** A switch in a shared layout or a game's

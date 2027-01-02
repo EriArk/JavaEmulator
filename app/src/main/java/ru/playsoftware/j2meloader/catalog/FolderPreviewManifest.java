@@ -85,7 +85,7 @@ final class FolderPreviewManifest {
         }
     }
 
-    private static String label(String value) {
+    static String label(String value) {
         if (value.length() > 256) return "";
         for (int i = 0; i < value.length(); i++) {
             if (Character.isISOControl(value.charAt(i))) return "";

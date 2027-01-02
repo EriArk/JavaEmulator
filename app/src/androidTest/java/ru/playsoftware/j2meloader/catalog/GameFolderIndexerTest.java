@@ -105,6 +105,69 @@ public class GameFolderIndexerTest {
         return info;
     }
 
+    @Test public void looseIpaKeepsBundlePreviewAcrossDatabaseReopen() throws Exception {
+        org.junit.Assume.assumeTrue(ru.playsoftware.j2meloader.BuildConfig.IPHONE_PROBE);
+        String app = "Payload/Cedar.app/";
+        String fields = "<?xml version=\"1.0\"?><plist version=\"1.0\"><dict>"
+                + "<key>CFBundleName</key><string>Cedar Orbit</string>"
+                + "<key>CFBundleDisplayName</key><string>Other</string>"
+                + "<key>CFBundleIdentifier</key><string>invalid.example.cedar</string>"
+                + "<key>CFBundleExecutable</key><string>Stub</string>"
+                + "<key>CFBundleShortVersionString</key><string>1.23</string>";
+        byte[] plist = (fields + "<key>CFBundleIconFile</key><string>Badge</string></dict></plist>")
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        byte[] modern = (fields + "<key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict>"
+                + "<key>CFBundleIconFiles</key><array><string>Badge</string><string>Missing</string></array>"
+                + "</dict></dict></dict></plist>").getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        byte[] badge = png(24, 24);
+        byte[] ipa = FolderPreviewTest.zip(app + "Info.plist", plist, app + "Stub", new byte[0],
+                app + "Badge.png", badge, app + "assets/game.bin", new byte[]{1});
+        source("one", "download_01.IPA", ipa);
+        source("two", "two_apps.ipa", FolderPreviewTest.zip(app + "Info.plist", plist,
+                app + "Stub", new byte[0], "Payload/Fir.app/Info.plist", new byte[0]));
+        source("pack", "pair.zip", FolderPreviewTest.zip("a.ipa", ipa, "b.IPA", ipa));
+        source("broken", "no_art.ipa", FolderPreviewTest.zip(app + "Info.plist", plist,
+                app + "Stub", new byte[0], app + "Badge.png", new byte[]{1}));
+        source("modern", "retina.ipa", FolderPreviewTest.zip(app + "Info.plist", modern,
+                app + "Stub", new byte[0], app + "Badge@2x.png", badge));
+        source("missing", "no_executable.ipa", FolderPreviewTest.zip(app + "Info.plist", plist,
+                app + "Badge.png", badge));
+
+        GameFolderIndexer.Result scan = GameFolderIndexer.scan(context, TREE, null, root);
+        assertEquals(6, scan.games.size());
+        assertEquals(24, preview(scan, 0).platform);
+        assertEquals(Kind.NATIVE, preview(scan, 0).kind);
+        AppItem card = scan.games.get(0);
+        assertEquals("Cedar Orbit", card.getTitle());
+        assertEquals("1.23", card.getVersion());
+        assertNotNull(card.getImagePath());
+        assertTrue(card.getImagePath().startsWith(FolderPreviewCache.PREFIX));
+        assertEquals("two apps", scan.games.get(1).getTitle());
+        assertEquals("pair", scan.games.get(2).getTitle());
+        for (int i = 1; i <= 2; i++) {
+            assertNull(scan.games.get(i).getImagePath());
+            assertNull(preview(scan, i).archiveEntry);
+        }
+
+        assertEquals("Cedar Orbit", scan.games.get(3).getTitle());
+        assertNull(scan.games.get(3).getImagePath());
+        assertEquals(preview(scan, 0).reason, preview(scan, 3).reason);
+        assertEquals(card.getImagePath(), scan.games.get(4).getImagePath());
+        assertEquals("no executable", scan.games.get(5).getTitle());
+        assertNull(scan.games.get(5).getImagePath());
+        assertTrue(db.appItemDao().insertIndexed(card) > 0);
+        db.close();
+        db = AppDatabase.open(context, root.getPath());
+        AppItem saved = db.appItemDao().getBySourceKey(card.getSourceKey());
+        assertNotNull(saved);
+        assertEquals("indexed", saved.getPreparationState());
+        assertEquals(0, saved.getPlayCount());
+        assertEquals(card.getTitle(), saved.getTitle());
+        assertEquals(card.getImagePath(), saved.getImagePath());
+        assertTrue(new File(root, saved.getImagePath()).isFile());
+        assertArrayEquals(ipa, Files.readAllBytes(sources.get("one").toPath()));
+    }
+
     @Test public void localJadIconAndMetadataUseOneStableJarSourceBeforeInstallation() throws Exception {
         byte[] game = jar("", png(32, 32));
         byte[] descriptor = jad("game.jar", game.length, "MIDlet-Icon: /images/green.png");

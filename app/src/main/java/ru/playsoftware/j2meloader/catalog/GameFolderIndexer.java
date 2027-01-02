@@ -268,6 +268,9 @@ public final class GameFolderIndexer {
 			String exenTitle = source.exenTitle(name);
 			if (exenTitle != null) title = exenTitle;
 		}
+		if (kind == Kind.NATIVE && platform == 24 && name.toLowerCase(Locale.ROOT).endsWith(".ipa")) {
+			reader.iphone(uri, info);
+		}
 		if (info.metadata != null) {
 			if (!info.metadata.title.isEmpty()) title = info.metadata.title;
 			author = info.metadata.author;

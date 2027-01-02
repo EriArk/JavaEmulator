@@ -35,6 +35,12 @@ public final class ExternalLibrary {
             this.isCurrent = Objects.requireNonNull(isCurrent);
         }
     }
+    /** Optional bundle inspection. The scanner supplies a bounded descriptor and file names only. */
+    public interface BundleMetadata {
+        boolean isManifest(String path);
+        void readManifest(String path, java.io.InputStream stream,
+                          java.util.function.Predicate<String> hasFile, Properties info) throws IOException;
+    }
     public interface PackageProvider extends Provider {
         /** Optional exclusion with a separate game process during a backup or restore. */
         default java.io.Closeable reserveSaveData(Context context) throws IOException { return null; }

@@ -2,13 +2,16 @@
 package ru.playsoftware.j2meloader.catalog;
 
 import android.content.Context;
+import android.content.res.AssetFileDescriptor;
 import android.net.Uri;
 
 import org.apache.commons.compress.MemoryLimitException;
 import org.apache.commons.compress.archivers.sevenz.SevenZArchiveEntry;
 import org.apache.commons.compress.archivers.sevenz.SevenZFile;
+import org.apache.commons.compress.archivers.zip.ZipArchiveEntry;
 
 import java.io.BufferedInputStream;
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.File;
@@ -18,12 +21,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InterruptedIOException;
 import java.io.OutputStream;
+import java.nio.channels.FileChannel;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.Enumeration;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.Locale;
+import java.util.Properties;
 import java.util.Set;
 import java.util.jar.JarFile;
 import java.util.zip.CRC32;
@@ -111,6 +116,70 @@ final class FolderPreviewReader {
             source.failure = Reason.UNREADABLE;
         }
         return source;
+    }
+
+    /** Only for a loose IPA. Never extract a nested application or stage the full game. */
+    void iphone(Uri uri, Info info) throws InterruptedIOException {
+        GameFolderIndexer.checkCancelled();
+        try (AssetFileDescriptor fd = context.getContentResolver().openAssetFileDescriptor(uri, "r")) {
+            if (fd == null || fd.getStartOffset() != 0 || fd.getLength() <= 0) return;
+            try (FileInputStream in = fd.createInputStream()) {
+                FileChannel file = in.getChannel();
+                if (file.size() != fd.getLength()) return;
+                ExternalLibrary.PackageProvider provider = ExternalLibrary.packageProvider(24);
+                if (provider instanceof ExternalLibrary.BundleMetadata) {
+                    iphone(file, (ExternalLibrary.BundleMetadata) provider, info);
+                }
+            }
+        } catch (InterruptedIOException cancelled) {
+            throw cancelled;
+        } catch (IOException | RuntimeException | LinkageError unavailable) {
+            // A streaming provider or missing artwork must not prevent installation.
+            GameFolderIndexer.checkCancelled();
+        }
+    }
+
+    private void iphone(FileChannel file, ExternalLibrary.BundleMetadata provider, Info info) throws IOException {
+        // Read the central directory, then seek only to the manifest and selected icon.
+        try (org.apache.commons.compress.archivers.zip.ZipFile zip =
+                     org.apache.commons.compress.archivers.zip.ZipFile.builder()
+                             .setSeekableByteChannel(new FolderPreviewChannel(file, 2 << 20, MAX_ENTRIES * 8))
+                             .setIgnoreLocalFileHeader(true).get()) {
+            Listing listing = new Listing();
+            Set<String> files = new HashSet<>();
+            ZipArchiveEntry plist = null;
+            for (Enumeration<ZipArchiveEntry> entries = zip.getEntries(); entries.hasMoreElements();) {
+                ZipArchiveEntry entry = entries.nextElement();
+                String name = entry.getName();
+                listing.add(name, entry.isDirectory(), entry.getSize());
+                if (entry.isDirectory()) continue;
+                if (entry.isUnixSymlink() || name.toLowerCase(Locale.ROOT).endsWith(".ipa")) return;
+                files.add(name);
+                if (!provider.isManifest(name)) continue;
+                if (plist != null) return;
+                plist = entry;
+            }
+            if (plist == null) return;
+            Properties metadata = new Properties();
+            provider.readManifest(plist.getName(), new ByteArrayInputStream(read(zip, plist, MAX_DESCRIPTOR)),
+                    files::contains, metadata);
+            String title = FolderPreviewManifest.label(metadata.getProperty("title", "").trim());
+            if (title.isEmpty()) return;
+            info.metadata = new FolderPreviewManifest();
+            info.metadata.title = title;
+            String version = metadata.getProperty("version", "");
+            if (!"IPA".equals(version)) info.metadata.version = FolderPreviewManifest.label(version);
+            String path = metadata.getProperty("icon");
+            if (files.contains(path)) info.imagePath = cache.store(read(zip, zip.getEntry(path), MAX_ICON));
+        }
+    }
+
+    private static byte[] read(org.apache.commons.compress.archivers.zip.ZipFile zip, ZipArchiveEntry entry,
+                               int limit) throws IOException {
+        if (entry == null || entry.getSize() > limit || entry.getCompressedSize() > limit
+                || (entry.getMethod() != ZipEntry.STORED && entry.getMethod() != ZipEntry.DEFLATED)
+                || !zip.canReadEntryData(entry)) throw new Limit();
+        return checked(zip.getInputStream(entry), entry, limit);
     }
 
     /** Only after native detection has selected ExEn. A title never authorizes installation. */
@@ -382,7 +451,11 @@ final class FolderPreviewReader {
 
     private static byte[] read(ZipFile zip, ZipEntry entry, int limit) throws IOException {
         if (entry.getSize() > limit) throw new Limit();
-        try (CheckedInputStream in = new CheckedInputStream(zip.getInputStream(entry), new CRC32())) {
+        return checked(zip.getInputStream(entry), entry, limit);
+    }
+
+    private static byte[] checked(InputStream input, ZipEntry entry, int limit) throws IOException {
+        try (CheckedInputStream in = new CheckedInputStream(input, new CRC32())) {
             byte[] bytes = read(in, limit);
             if (entry.getSize() != bytes.length || entry.getCrc() != in.getChecksum().getValue())
                 throw new IOException("Damaged ZIP entry");

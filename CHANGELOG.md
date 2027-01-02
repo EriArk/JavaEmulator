@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-02 — Preview iPhone OS games in a folder
+
+**Local development after RC 16.** The scanner can look up the app
+name and icon without copying the whole IPA. The importer also
+recognizes primary icon lists and Retina images. [Checks and limits](docs/checks/2027-01-02-ipa-previews.md).
+
 ## 2027-01-02 — Keep a custom touch button held between taps
 
 **Local development after RC 16.** Fixed an immediate release in the
