@@ -16,6 +16,13 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## ARM64 RC 17 source checkpoint (2027-01-02)
+
+**Local source only.** [Build 360](checks/2027-01-02-rc17-source.md)
+brings together the iPhone OS, folder and touch changes below. A new
+ARM64 pair has not been built or published. The signed services still
+offered Public RC 16 and Tester RC 13 at 02:04 UTC.
+
 ## iPhone OS folder previews (2027-01-02)
 
 **Local source after RC 16.** A renamed IPA can now show its title,

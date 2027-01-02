@@ -11,6 +11,12 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-02 — Prepare Android version 1.0.0 RC 17
+
+**Local source only.** Selected version code 360 for both ARM64 editions.
+[Source handoff](docs/checks/2027-01-02-rc17-source.md) lists the focused
+checks and remaining build and delivery work.
+
 ## 2027-01-02 — Preview iPhone OS games in a folder
 
 **Local development after RC 16.** The scanner can look up the app
