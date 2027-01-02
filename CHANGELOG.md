@@ -13,7 +13,10 @@ combined builds; released experimental features are explicitly identified.
 
 ## 2027-01-02 — AbyssME 1.0.0 RC 19 for ARM64
 
-**Signed RC 19 candidates.** [Device and save checks](docs/checks/2027-01-02-rc19-wiz.md) · [Release notes](docs/releases/v1.0.0-rc.19.md)
+**Released.** [Public RC 19](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.19) · [Device and save checks](docs/checks/2027-01-02-rc19-wiz.md) · [Release notes](docs/releases/v1.0.0-rc.19.md)
+
+Build 362 is available through **Archive → ⋮ → App updates** on Public
+(89 platforms) and Tester (90 platforms). ARMv7 remains on RC 11.
 
 - Fix an ARM guest memory error on the first button press in Sqrxz 3 v1.05
   for GP2X Wiz. Press Up when the game asks. Sqrxz 4 still uses Down.
@@ -24,7 +27,7 @@ combined builds; released experimental features are explicitly identified.
 
 **Released.** [Public RC 18](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.18) · [GP2X Wiz checks on Retroid](docs/checks/2027-01-02-rc18-wiz.md) · [Release notes](docs/releases/v1.0.0-rc.18.md)
 
-Build 361 is available through **Archive → ⋮ → App updates** for Public
+Build 361 was available through **Archive → ⋮ → App updates** for Public
 (89 platforms) and Tester (90 platforms). ARMv7 remains on RC 11.
 
 - Read literal program names from more GP2X launch scripts without executing

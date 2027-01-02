@@ -18,7 +18,12 @@ The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six a
 
 ## RC 19 for Android ARM64 (2027-01-02)
 
-**Signed RC 19 candidates.** [Release notes](releases/v1.0.0-rc.19.md) · [Checksums](releases/v1.0.0-rc.19/SHA256SUMS) · [Retroid checks](checks/2027-01-02-rc19-wiz.md)
+**Released.** [Public RC 19](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.19) · [Release notes](releases/v1.0.0-rc.19.md) · [Checksums](releases/v1.0.0-rc.19/SHA256SUMS) · [Retroid checks](checks/2027-01-02-rc19-wiz.md)
+
+Build 362 is available through **Archive → ⋮ → App updates**. Public revision
+34 retains 89 platforms and 45 Archive games. Private Tester revision 28
+retains all 90 platforms including Siemens. The [website](https://abysstail.art/en/projects/abyssme)
+offers ARM64 RC 19 and ARMv7 RC 11. See [live delivery](checks/2027-01-02-rc19-wiz.md#live-delivery).
 
 Sqrxz 3 v1.05 on GP2X Wiz now accepts Up at its first prompt. The fix
 preserves the save state layout. An RC 18 checkpoint loaded on the host
@@ -30,10 +35,10 @@ unverified for gameplay.
 
 **Released.** [Public RC 18](https://github.com/EriArk/JavaEmulator/releases/tag/v1.0.0-rc.18) · [Release notes](releases/v1.0.0-rc.18.md) · [Checksums](releases/v1.0.0-rc.18/SHA256SUMS) · [Retroid checks](checks/2027-01-02-rc18-wiz.md)
 
-Public revision 33 offers 89 platforms and 45 Archive games. Private Tester
-revision 27 retains all 90 platforms including Siemens. Use **Archive → ⋮ →
+Public revision 33 offered 89 platforms and 45 Archive games. Private Tester
+revision 27 retained all 90 platforms including Siemens. Use **Archive → ⋮ →
 App updates** on your existing channel. The [website](https://abysstail.art/en/projects/abyssme)
-links to ARM64 RC 18 and ARMv7 RC 11. See [delivery checks](checks/2027-01-02-rc18-wiz.md#live-delivery).
+linked to ARM64 RC 18 and ARMv7 RC 11. See [delivery checks](checks/2027-01-02-rc18-wiz.md#live-delivery).
 
 Both editions of build 361 installed over RC 17 on a Retroid Pocket Classic
 and kept the existing Sqrxz 4 card. Using ADB gamepad input on Tester, we
