@@ -5375,6 +5375,39 @@ index 27f8ff863ef4b436095e0c022d14440262bbad17..486327a06fbd18df90fdc13877c6d3ea
      export_c_func!(getcwd(_, _)),
      export_c_func!(chdir(_)),
      export_c_func!(fcntl(_, _, _)),
+diff --git a/src/libc/pthread/thread.rs b/src/libc/pthread/thread.rs
+index 8ef36b45edacccba97368017d63473e359e0c383..96c7fd18bb9a35d64082ad6db4d7c4c3d3af865e 100644
+--- a/src/libc/pthread/thread.rs
++++ b/src/libc/pthread/thread.rs
+@@ -308,10 +308,10 @@ fn pthread_join(env: &mut Environment, thread: pthread_t, retval: MutPtr<MutVoid
+         }
+     }
+
+-    // Deattached threads cannot be joined with.
++    // Detached threads cannot be joined.
+     let host_obj_joinee = State::get(env).threads.get_mut(&thread).unwrap();
+     if host_obj_joinee.attr.detachstate == PTHREAD_CREATE_DETACHED {
+-        log_dbg!("Thread attempted join with deattached thread, returning EINVAL!");
++        log_dbg!("Cannot join a detached thread, returning EINVAL");
+         return EINVAL;
+     }
+
+@@ -330,11 +330,13 @@ fn pthread_detach(env: &mut Environment, thread: pthread_t) -> i32 {
+     };
+
+     if host_obj_joinee.attr.detachstate == PTHREAD_CREATE_DETACHED {
+-        log_dbg!("Thread attempted detach with deattached thread, returning EINVAL!");
++        log_dbg!("Cannot detach an already detached thread, returning EINVAL");
+         return EINVAL;
+     }
+
+-    log!("TODO: pthread_detach({:?})", thread);
++    // Keep the worker running, but reject a later join just as if it
++    // had been created with pthread_attr_setdetachstate.
++    host_obj_joinee.attr.detachstate = PTHREAD_CREATE_DETACHED;
+     0
+ }
+
 diff --git a/src/libc/stdio/printf.rs b/src/libc/stdio/printf.rs
 index 6d8a5b24bbc9f4f3793d6a362735ead2752b02c7..92b0543ae10ef83255d8a19d98909f64c15800d8 100644
 --- a/src/libc/stdio/printf.rs

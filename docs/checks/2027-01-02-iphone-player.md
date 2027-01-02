@@ -85,3 +85,33 @@ Local records include `av-finish43.log`, `av-finish44.log`,
 `av-delayed44.log`, `dev44-recycle.log`, `dev44-tone-paused.log`,
 `dev44-tone-resumed.log`, `dev44-reward4`, `dev44-return-after`,
 `dev44-return-second-slot-active` and `dev44-return-slot1-after-reload`.
+
+## Waiting on detached workers
+
+Infinity Blade issued two detach calls on the same thread handle during
+startup. The old implementation returned success without updating the
+worker. To isolate this from the game, generate a small test guest
+with `python3 -B engines/iphone/tests/pthread_detach.py Detach.ipa`.
+The IPA SHA-256 is
+`8aa1befe406a38d85fa0c1cead0da975db5113ecc5c8152b211b920e0cbbab85`.
+
+On dev44, `detach-44.log` recorded
+`first=0 repeat=0 join=0 gate=2 control=0 value=51a7`. The main thread
+waited until the detached worker timed out. A separate joinable thread
+returned the expected value. This demonstrates a guest API failure.
+There is no evidence that it caused a particular game slowdown.
+
+The change records the same detached state as a worker created detached.
+Expect `first=0 repeat=22 join=22 gate=1 control=0 value=51a7`. A
+[join](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/pthread_join.3.html)
+on a worker identified as detached should return EINVAL. The
+[detach manual](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/pthread_detach.3.html)
+leaves repeated detach unspecified. The second 22 tests the local runtime's
+existing policy. This does not change worker lifetime or reclaim handles.
+
+The offline source restoration changed only `src/libc/pthread/thread.rs`
+among the same 6,720 files. Source tree
+`1271b71208acdb93c8ef651b670e34d30f14e4cff706b3db70276f3003c7796e`,
+recipe `1965a8d8f1ee3f51ea7f16f8f90e0013c2bd7576812d3136dacfee3ee881eb68`.
+Two source selection tests passed. Compilation and a repeat device trial
+of this change are pending.

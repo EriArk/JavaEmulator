@@ -17,7 +17,9 @@ combined builds; released experimental features are explicitly identified.
 through to completion and lets the game replay it from a callback.
 [Device evidence](docs/checks/2027-01-02-iphone-player.md) covers
 immediate replay and switching between two saved Infinity Blade characters.
-The additional change for delayed playback is awaiting a device test.
+A detached iPhone worker now retains its status so a later join can
+return an error immediately. The delayed replay and thread changes
+are awaiting device tests.
 
 ## 2027-01-02 — Keep turns and endpoints in iPhone OS swipes
 

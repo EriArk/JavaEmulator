@@ -23,6 +23,9 @@ showed a short sound completing and replaying from its callback. A
 stalled run loop still lost one replay in the first diagnostic. The
 follow-up compiled and awaits a device test. Infinity Blade 1.4.3
 restored two independent characters on the same card after a restart.
+The same player could wait on a detached worker. A [separate guest
+test](checks/2027-01-02-iphone-player.md#waiting-on-detached-workers)
+reproduced this. The source correction awaits a device test.
 
 ## iPhone OS gestures (2027-01-02)
 
