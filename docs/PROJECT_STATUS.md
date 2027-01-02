@@ -16,6 +16,14 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## Custom touch switches (2027-01-02)
+
+**Local source after RC 16.** A switch in a shared layout or a game's
+own layout now stays down after the last finger lifts. Tap the same
+button to release it. Cancelling a gesture still clears held controls.
+[Host checks](checks/2027-01-02-touch-switches.md) cover the handheld and
+Symbian touch handlers. Android and device checks are pending.
+
 ## iPhone OS audio completion and game saves (2027-01-02)
 
 **Local development after RC 16.** The [Retroid playback checks](checks/2027-01-02-iphone-player.md)

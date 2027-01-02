@@ -40,11 +40,16 @@ public final class NativeTouchControls {
     public void draw(Canvas canvas) { deck.draw(canvas); }
     public void cancel() { tapPointer = -1; deck.cancel(); }
 
+    private void finishGesture() {
+        tapPointer = -1;
+        deck.finishGesture();
+    }
+
     public boolean touch(MotionEvent event) {
         int index = event.getActionIndex(), id = event.getPointerId(index);
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
-                cancel();
+                finishGesture();
                 downX = event.getX(); downY = event.getY();
                 if (!deck.down(id, downX, downY) && gameArea().contains(downX, downY)) tapPointer = id;
                 break;
@@ -72,7 +77,7 @@ public final class NativeTouchControls {
                 deck.up(id);
                 boolean click = tapPointer == id && gameArea().contains(event.getX(), event.getY()) &&
                         Math.hypot(event.getX() - downX, event.getY() - downY) <= slop;
-                cancel();
+                finishGesture();
                 if (click) gameTap.run();
                 break;
             case MotionEvent.ACTION_CANCEL:

@@ -11,6 +11,13 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-02 — Keep a custom touch button held between taps
+
+**Local development after RC 16.** Fixed an immediate release in the
+handheld and Symbian controls. Other buttons can be tapped while a
+switch stays on. No edits to saved layouts are needed.
+[Reproduction and limits](docs/checks/2027-01-02-touch-switches.md).
+
 ## 2027-01-02 — Short audio clips and iPhone OS character slots
 
 **Local development after RC 16.** The player now tracks queued sound

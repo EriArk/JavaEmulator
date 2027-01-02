@@ -832,6 +832,12 @@ public final class TouchDeck {
         if (held.size() == 0) handler.removeCallbacks(repeat);
         else if (wasEmpty) handler.postDelayed(repeat,400);
     }
+
+    /** Keep toggles across completed taps. A leftover pointer means the stream was interrupted. */
+    public synchronized void finishGesture() {
+        if (latched.isEmpty() || !pointers.isEmpty()) cancel();
+    }
+
     public synchronized void cancel() {
         if (legacy != null) legacy.detach();
         handler.removeCallbacks(repeat);

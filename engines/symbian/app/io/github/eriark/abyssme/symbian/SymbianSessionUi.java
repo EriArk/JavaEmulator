@@ -424,9 +424,9 @@ final class SymbianSessionUi {
         }
         void layoutDeck(int w,int h) { cancel(); if (!BuildConfig.HANDHELD_MODE) deck.layout(w,h); }
         void cancel() { touch.cancel(); deck.cancel(); }
-        void cancelScreen() {
+        private void liftScreenFingers() {
+            // Controller zones use IDs starting at 32 and outlive screen taps.
             for (int id = 0; id < 32; id++) touch.up(id);
-            deck.cancel();
         }
         private void point(MotionEvent event, int index) {
             point[0] = event.getX(index) - surface.getLeft();
@@ -466,7 +466,7 @@ final class SymbianSessionUi {
             int index = event.getActionIndex();
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
-                    cancelScreen(); down(event,index); break;
+                    liftScreenFingers(); deck.finishGesture(); down(event,index); break;
                 case MotionEvent.ACTION_POINTER_DOWN: down(event,index); break;
                 case MotionEvent.ACTION_MOVE:
                     for (int i=0;i<event.getPointerCount();i++) {
@@ -476,8 +476,8 @@ final class SymbianSessionUi {
                     }
                     break;
                 case MotionEvent.ACTION_POINTER_UP: up(event, index); break;
-                case MotionEvent.ACTION_UP: up(event, index); cancelScreen(); break;
-                case MotionEvent.ACTION_CANCEL: cancelScreen(); break;
+                case MotionEvent.ACTION_UP: up(event, index); liftScreenFingers(); deck.finishGesture(); break;
+                case MotionEvent.ACTION_CANCEL: liftScreenFingers(); deck.cancel(); break;
             }
             return true;
         }
