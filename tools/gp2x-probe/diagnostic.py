@@ -48,6 +48,14 @@ def elf(model, bad_name=False, formatted=False, worker=False, copy_symbol=None):
         emit(0xe1a08000)  # r8 = handle
         call('SDL_WaitEvent', data+192)
         call('SDL_WaitThread', 'r8', data+224)
+        # Preserve the last word in a 20-byte ARM SDL_Event and the
+        # caller's first word after it. Sqrxz 3 saves a register there.
+        pack_into('<I', image, DATA+160+16, 73)
+        pack_into('<I', image, DATA+192+20, 91)
+        for offset, expected in [(16, 73), (20, 91)]:
+            load(0, DATA+192+offset)
+            emit(0xe3500000 | expected)
+            emit(0x1afffffe)
         load(0, DATA+192)
         emit(0xe3500018)  # SDL_USEREVENT
         emit(0x1afffffe)  # trap on incorrect event
@@ -101,6 +109,11 @@ def elf(model, bad_name=False, formatted=False, worker=False, copy_symbol=None):
     emit(0x03570005)  # SDL_MOUSEBUTTONDOWN
     load(7, 0x60c)
     emit(0x01a06007)  # pen is white
+    # Button, touch and axis events must not overwrite the next word.
+    pack_into('<I', image, DATA+64+20, 91)
+    load(7, DATA+64+20)
+    emit(0xe357005b)
+    emit(0x1afffffe)
     call('SDL_FillRect', 'r4', 0, 'r6')
     call('SDL_Flip', 'r4')
     emit(0xea000000 | ((loop - len(ops) - 2) & 0xffffff))

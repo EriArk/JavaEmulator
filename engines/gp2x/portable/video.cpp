@@ -9,6 +9,11 @@
 
 namespace gph {
 namespace {
+// In the 32-bit SDL 1.2 ABI the largest union member is the keyboard
+// event (4 bytes plus a 16-byte keysym). The 24-byte queue slot belongs
+// to the checkpoint format. Its padding never belongs to the caller.
+constexpr U SdlEventBytes = 20;
+static_assert(SdlEventBytes <= sizeof(Event));
 constexpr U Key = 0x1000, Alpha = 0x10000;
 struct Rect { int x, y, w, h; };
 Rect rectangle(Guest &g, U p, int w, int h) {
@@ -306,8 +311,10 @@ U Guest::video(Name name, const U *a) {
         return position>>31;
     }
     if (name=="SDL_PushEvent") {
-        if (!valid(a[0],sizeof(Event)) || s.eventCount>=64) return ~0u;
-        std::memcpy(s.events[s.eventCount++].bytes,at(a[0]),sizeof(Event));
+        if (!valid(a[0],SdlEventBytes) || s.eventCount>=64) return ~0u;
+        auto &event = s.events[s.eventCount++];
+        event = {};
+        std::memcpy(event.bytes,at(a[0]),SdlEventBytes);
         return 0;
     }
     if (name=="SDL_PollEvent" || name=="SDL_WaitEvent") {
@@ -316,8 +323,8 @@ U Guest::video(Name name, const U *a) {
             suspend(1,true);
             return a[0];
         }
-        if (valid(a[0],24)) {
-            std::memcpy(at(a[0]),s.events[0].bytes,24);
+        if (valid(a[0],SdlEventBytes)) {
+            std::memcpy(at(a[0]),s.events[0].bytes,SdlEventBytes);
             std::memmove(s.events,s.events+1,--s.eventCount*sizeof(Event));
         }
         return 1;
