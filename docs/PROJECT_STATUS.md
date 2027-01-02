@@ -16,48 +16,50 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
-## ARM64 RC 17 source checkpoint (2027-01-02)
+## ARM64 RC 17 candidates (2027-01-02)
 
-**Local source only.** [Build 360](checks/2027-01-02-rc17-source.md)
-brings together the iPhone OS, folder and touch changes below. A new
-ARM64 pair has not been built or published. The signed services still
-offered Public RC 16 and Tester RC 13 at 02:04 UTC.
+**Signed candidates.** Both APKs use [build 360](checks/2027-01-02-rc17-source.md).
+The [package and Retroid checks](checks/2027-01-02-rc17-candidates.md)
+confirmed all 89 Public platforms and the additional Siemens platform
+in Tester. Both installed over RC 16 in a temporary Android user,
+preserved the library cards and reopened separate Infinity Blade
+saves. At this checkpoint, distribution was still pending.
 
 ## iPhone OS folder previews (2027-01-02)
 
-**Local source after RC 16.** A renamed IPA can now show its title,
+**RC 17 candidates.** A renamed IPA can now show its title,
 version and icon before installation. A [host scan and six Retroid
 reader checks](checks/2027-01-02-ipa-previews.md) covered large files
-and invalid artwork. The full Android library and database test is pending.
+and invalid artwork. A separate Android test confirmed that the title, icon path and zero play count survived a database reopen.
 
 ## Custom touch switches (2027-01-02)
 
-**Local source after RC 16.** A switch in a shared layout or a game's
+**RC 17 candidates.** A switch in a shared layout or a game's
 own layout now stays down after the last finger lifts. Tap the same
 button to release it. Cancelling a gesture still clears held controls.
 [Host checks](checks/2027-01-02-touch-switches.md) cover the handheld and
-Symbian touch handlers. Android and device checks are pending.
+Symbian touch handlers. Both shared and per-game switches passed Android input tests on Retroid. Full Symbian gameplay remains unverified.
 
 ## iPhone OS audio completion and game saves (2027-01-02)
 
-**Local development after RC 16.** The [Retroid playback checks](checks/2027-01-02-iphone-player.md)
+**RC 17 candidates.** The [Retroid playback checks](checks/2027-01-02-iphone-player.md)
 showed a short sound completing and replaying from its callback. A
 stalled run loop still lost one replay in the first diagnostic. The
-follow-up compiled and awaits a device test. Infinity Blade 1.4.3
+delayed replay test subsequently passed on signed Tester RC 17. Infinity Blade 1.4.3
 restored two independent characters on the same card after a restart.
 The same player could wait on a detached worker. A [separate guest
 test](checks/2027-01-02-iphone-player.md#waiting-on-detached-workers)
-reproduced this. The source correction awaits a device test.
+reproduced this. The detached worker test passed on signed Tester RC 17.
 
 ## iPhone OS gestures (2027-01-02)
 
-**Source after RC 16.** The [Retroid gesture check](checks/2027-01-02-iphone-gestures.md)
+**RC 17 candidates.** The [Retroid gesture check](checks/2027-01-02-iphone-gestures.md)
 now delivers all eight points of a quick return stroke. It also preserves
 the release point and distinguishes a swipe followed by a tap from a
 double tap. The other players keep their previous input policy. On a
 private build, Infinity Blade 1.4.3 accepted the healing gesture in
 combat and resumed the Feral Troll checkpoint after exit. Input came
-from ADB. This work is pending an APK release.
+from ADB.
 
 ## RC 16 for Android ARM64 (2027-01-02)
 

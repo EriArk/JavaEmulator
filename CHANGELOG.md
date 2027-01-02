@@ -11,6 +11,14 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-02 — Sign and check both RC 17 APKs
+
+**Signed candidates.** Both ARM64 packages updated existing RC 16 installs
+and reopened different Infinity Blade saves on Retroid Pocket Classic.
+The [device report](docs/checks/2027-01-02-rc17-candidates.md) covers
+the audio and thread examples, Android touch tests, IPA previews and
+the two platform inventories. Distribution is pending at this checkpoint.
+
 ## 2027-01-02 — Prepare Android version 1.0.0 RC 17
 
 **Local source only.** Selected version code 360 for both ARM64 editions.
