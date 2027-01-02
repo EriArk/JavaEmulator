@@ -11,6 +11,14 @@ combined builds; released experimental features are explicitly identified.
 **Released** means an actual GitHub release asset.
 
 
+## 2027-01-02 — Short audio clips and iPhone OS character slots
+
+**Local development after RC 16.** The player now tracks queued sound
+through to completion and lets the game replay it from a callback.
+[Device evidence](docs/checks/2027-01-02-iphone-player.md) covers
+immediate replay and switching between two saved Infinity Blade characters.
+The additional change for delayed playback is awaiting a device test.
+
 ## 2027-01-02 — Keep turns and endpoints in iPhone OS swipes
 
 **Source after RC 16.** Quick strokes can return to their starting point

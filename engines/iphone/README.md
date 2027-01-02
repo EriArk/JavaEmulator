@@ -21,6 +21,12 @@ The Android menu suspends the player and the audio clock while preserving
 each guest source state. See [the playback checks](../../docs/checks/2027-01-01-iphone-audio.md)
 for five standalone test guests and the limits of the device measurements.
 
+For AVAudioPlayer the decoder can reach the end of a short clip before
+the mixer even starts. The host waits for the submitted audio, then
+retires the queue before sending the delegate its completion message.
+The [completion and replay tests](../../docs/checks/2027-01-02-iphone-player.md)
+include a blocked guest run loop and a seek during a finite repeat.
+
 ## Display updates
 
 On Android each OpenGL context now keeps its function addresses until it

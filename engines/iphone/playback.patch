@@ -1,8 +1,15 @@
 diff --git a/src/frameworks/audio_toolbox/audio_queue.rs b/src/frameworks/audio_toolbox/audio_queue.rs
-index 14e2208077c3e65a851a20b71ade71fb1aa24d02..6f4a0d7da56cae6a59d74f0473449b598966c2ea 100644
+index 14e2208077c3e65a851a20b71ade71fb1aa24d02..1c743b9549d977a01cd3473b7076978b19b6e075 100644
 --- a/src/frameworks/audio_toolbox/audio_queue.rs
 +++ b/src/frameworks/audio_toolbox/audio_queue.rs
-@@ -73,6 +73,9 @@ struct AudioQueueHostObject {
+@@ -69,19 +69,63 @@ struct AudioQueueHostObject {
+     buffer_queue: VecDeque<AudioQueueBufferRef>,
+     // FIFO tail and playback clock, in sample frames since the last reset.
+     next_sample: u64,
++    // Frames removed from this player's OpenAL queue, independent of the
++    // scheduling clock used by AudioQueueEnqueueBufferWithParameters.
++    consumed: u64,
+     resumed_at: Option<Instant>,
      paused_sample: u64,
      is_running: AudioQueueIsRunning,
      al_source: Option<ALuint>,
@@ -12,8 +19,45 @@ index 14e2208077c3e65a851a20b71ade71fb1aa24d02..6f4a0d7da56cae6a59d74f0473449b59
      al_unused_buffers: Vec<ALuint>,
      aq_is_running_proc: Option<AudioQueuePropertyListenerProc>,
      aq_is_running_user_data: Option<MutVoidPtr>,
-@@ -81,7 +84,9 @@ struct AudioQueueHostObject {
++    // Only host-managed queues can opt in. Ordinary AudioQueue clients may
++    // refill an empty queue later and never receive this notification.
++    on_drain: Option<DrainHandler>,
+     is_running_handler: bool,
+ }
 
++pub(crate) type DrainHandler = fn(&mut Environment, MutVoidPtr, AudioQueueRef);
++
++pub(crate) fn on_drain(env: &mut Environment, queue: AudioQueueRef, handler: DrainHandler) {
++    let state = State::get(&mut env.framework_state);
++    state.audio_queues.get_mut(&queue).unwrap().on_drain = Some(handler);
++}
++
++/// AVAudioPlayer needs the actual mixer position even while its run loop
++/// cannot refill the hardware queue. The offset is relative to ALL buffers
++/// still attached to the source, including processed ones.
++pub(crate) fn consumed_frames(env: &mut Environment, aq: AudioQueueRef) -> u64 {
++    const AL_SAMPLE_OFFSET: ALenum = 0x1025;
++    let (state, context) =
++        State::get_with_context(&mut env.framework_state, &mut env.openal_manager);
++    let queue = &state.audio_queues[&aq];
++    let Some(source) = queue.al_source else {
++        return queue.consumed;
++    };
++    let mut offset = 0;
++    let mut processed = 0;
++    unsafe {
++        context.GetSourcei(source, AL_SAMPLE_OFFSET, &mut offset);
++        context.GetSourcei(source, al::AL_BUFFERS_PROCESSED, &mut processed);
++        assert_eq!(context.GetError(), 0);
++    }
++    // The offset returns to zero when the source runs dry, before the
++    // processed buffers have necessarily been detached.
++    let completed: u64 = queue.buffer_queue.iter().take(processed as usize)
++        .map(|&b| buffer_frames(&queue.format, env.mem.read(b).audio_data_byte_size).unwrap_or(0))
++        .sum();
++    queue.consumed.saturating_add(completed.max(offset.max(0) as u64))
++}
++
  impl AudioQueueHostObject {
      fn playback_sample(&self) -> u64 {
 -        let elapsed = self.resumed_at.map_or(0.0, |t| t.elapsed().as_secs_f64());
@@ -23,7 +67,12 @@ index 14e2208077c3e65a851a20b71ade71fb1aa24d02..6f4a0d7da56cae6a59d74f0473449b59
          self.paused_sample
              .saturating_add((elapsed * self.format.sample_rate) as u64)
      }
-@@ -202,6 +207,7 @@ pub fn AudioQueueNewOutput(
+@@ -198,13 +242,16 @@ pub fn AudioQueueNewOutput(
+         buffers: Vec::new(),
+         buffer_queue: VecDeque::new(),
+         next_sample: 0,
++        consumed: 0,
+         resumed_at: None,
          paused_sample: 0,
          is_running: AudioQueueIsRunning::Stopped,
          al_source: None,
@@ -31,7 +80,49 @@ index 14e2208077c3e65a851a20b71ade71fb1aa24d02..6f4a0d7da56cae6a59d74f0473449b59
          al_unused_buffers: Vec::new(),
          aq_is_running_proc: None,
          aq_is_running_user_data: None,
-@@ -792,6 +798,7 @@ fn prime_audio_queue(env: &mut Environment, in_aq: AudioQueueRef) -> Result<(),
++        on_drain: None,
+         is_running_handler: false,
+     };
+
+@@ -373,6 +420,18 @@ pub fn AudioQueueEnqueueBuffer(
+     enqueue_buffer(env, in_aq, in_buffer, Ptr::null())
+ }
+
++fn buffer_frames(format: &AudioStreamBasicDescription, bytes: u32) -> Option<u64> {
++    match format.format_id {
++        kAudioFormatLinearPCM => bytes.checked_div(format.bytes_per_frame).map(u64::from),
++        kAudioFormatAppleIMA4 => format
++            .channels_per_frame
++            .checked_mul(34)
++            .and_then(|packet| bytes.checked_div(packet))
++            .map(|packets| u64::from(packets) * 64),
++        _ => None,
++    }
++}
++
+ fn enqueue_buffer(
+     env: &mut Environment,
+     in_aq: AudioQueueRef,
+@@ -394,17 +453,8 @@ fn enqueue_buffer(
+         return kAudioQueueErr_InvalidBuffer;
+     }
+
+-    let format = &host_object.format;
+     let bytes = env.mem.read(in_buffer).audio_data_byte_size;
+-    let frames = match format.format_id {
+-        kAudioFormatLinearPCM => bytes.checked_div(format.bytes_per_frame).map(u64::from),
+-        kAudioFormatAppleIMA4 => format
+-            .channels_per_frame
+-            .checked_mul(34)
+-            .and_then(|packet| bytes.checked_div(packet))
+-            .map(|packets| u64::from(packets) * 64),
+-        _ => None,
+-    };
++    let frames = buffer_frames(&host_object.format, bytes);
+     let start = host_object.next_sample.max(host_object.playback_sample());
+     if !out_start.is_null() {
+         if frames.is_none() {
+@@ -792,6 +842,7 @@ fn prime_audio_queue(env: &mut Environment, in_aq: AudioQueueRef) -> Result<(),
              let mut al_buffer = 0;
              unsafe { context.GenBuffers(1, &mut al_buffer) };
              assert!(unsafe { context.GetError() } == 0);
@@ -39,7 +130,64 @@ index 14e2208077c3e65a851a20b71ade71fb1aa24d02..6f4a0d7da56cae6a59d74f0473449b59
              al_buffer
          });
 
-@@ -996,7 +1003,9 @@ pub fn AudioQueueStart(
+@@ -850,7 +901,11 @@ pub fn handle_audio_queue(env: &mut Environment, in_aq: AudioQueueRef) {
+     let (state, context) =
+         State::get_with_context(&mut env.framework_state, &mut env.openal_manager);
+
+-    let host_object = state.audio_queues.get_mut(&in_aq).unwrap();
++    // A completion callback can dispose another player from the run loop's
++    // snapshot before its turn.
++    let Some(host_object) = state.audio_queues.get_mut(&in_aq) else {
++        return;
++    };
+     let Some(al_source) = host_object.al_source else {
+         return;
+     };
+@@ -869,13 +924,18 @@ pub fn handle_audio_queue(env: &mut Environment, in_aq: AudioQueueRef) {
+     unqueue_buffers(al_source, &context, |al_buffer| {
+         host_object.al_unused_buffers.push(al_buffer);
+         let buffer_ref = host_object.buffer_queue.pop_front().unwrap();
++        if host_object.on_drain.is_some() {
++            let bytes = env.mem.read(buffer_ref).audio_data_byte_size;
++            host_object.consumed = host_object.consumed.saturating_add(
++                buffer_frames(&host_object.format, bytes).unwrap_or(0),
++            );
++        }
+         buffers_to_reuse.push(buffer_ref);
+     });
+
+     let &mut AudioQueueHostObject {
+         callback_proc,
+         callback_user_data,
+-        is_running,
+         ..
+     } = host_object;
+
+@@ -889,6 +949,23 @@ pub fn handle_audio_queue(env: &mut Environment, in_aq: AudioQueueRef) {
+         );
+
+         let () = callback_proc.call_from_host(env, (callback_user_data, in_aq, buffer_ref));
++        if !State::get(&mut env.framework_state).audio_queues.get(&in_aq)
++            .is_some_and(|queue| queue.is_running_handler)
++        {
++            // This callback retired the queue. A new queue may even be
++            // allocated at the old address.
++            return;
++        }
++    }
++
++    let queue = State::get(&mut env.framework_state).audio_queues.get_mut(&in_aq).unwrap();
++    let is_running = queue.is_running;
++    if is_running == AudioQueueIsRunning::Running && queue.buffer_queue.is_empty() {
++        if let Some(done) = queue.on_drain.take() {
++            queue.is_running_handler = false;
++            done(env, callback_user_data, in_aq);
++            return;
++        }
+     }
+
+     // Push new buffers etc.
+@@ -996,7 +1073,9 @@ pub fn AudioQueueStart(
 
      let host_object = state.audio_queues.get_mut(&in_aq).unwrap();
 
@@ -50,7 +198,7 @@ index 14e2208077c3e65a851a20b71ade71fb1aa24d02..6f4a0d7da56cae6a59d74f0473449b59
      host_object.is_running = AudioQueueIsRunning::Running;
 
      if is_supported_audio_format(&host_object.format) {
-@@ -1103,18 +1112,20 @@ fn AudioQueueReset(env: &mut Environment, in_aq: AudioQueueRef) -> OSStatus {
+@@ -1103,18 +1182,21 @@ fn AudioQueueReset(env: &mut Environment, in_aq: AudioQueueRef) -> OSStatus {
                  context.SourceStop(al_source);
                  assert!(context.GetError() == 0);
              }
@@ -71,13 +219,14 @@ index 14e2208077c3e65a851a20b71ade71fb1aa24d02..6f4a0d7da56cae6a59d74f0473449b59
 
      host_object.buffer_queue.clear();
      host_object.next_sample = 0;
++    host_object.consumed = 0;
      host_object.paused_sample = 0;
 -    host_object.resumed_at = host_object.resumed_at.map(|_| Instant::now());
 +    host_object.resumed_at = host_object.resumed_at.map(|_| crate::guest_clock::audio_now());
 
      0 // success
  }
-@@ -1168,7 +1179,7 @@ pub fn AudioQueueDispose(
+@@ -1168,7 +1250,7 @@ pub fn AudioQueueDispose(
      let (state, context) =
          State::get_with_context(&mut env.framework_state, &mut env.openal_manager);
 
@@ -86,7 +235,7 @@ index 14e2208077c3e65a851a20b71ade71fb1aa24d02..6f4a0d7da56cae6a59d74f0473449b59
      log_dbg!("Disposing of audio queue {:?}", in_aq);
 
      env.mem.free(in_aq.cast());
-@@ -1181,18 +1192,13 @@ pub fn AudioQueueDispose(
+@@ -1181,18 +1263,13 @@ pub fn AudioQueueDispose(
 
      if let Some(al_source) = host_object.al_source {
          unsafe {
@@ -141,6 +290,489 @@ index ea88f560f69a0f4fb128a40d18239158483b3cb9..5260a5fffe51a9d6b5814abbc6e41aa8
 
      // Calculate number of frames by checking how much time passed since
      // the last render. Limit to 100ms to prevent delay from adding up
+diff --git a/src/frameworks/avfoundation/av_audio_player.rs b/src/frameworks/avfoundation/av_audio_player.rs
+index 61c0da3181cbd7b6c62da46887433ecf92aa0643..121898049f1be0b0adcaf1bb888268b8255dc74e 100644
+--- a/src/frameworks/avfoundation/av_audio_player.rs
++++ b/src/frameworks/avfoundation/av_audio_player.rs
+@@ -14,9 +14,9 @@ use crate::frameworks::audio_toolbox::audio_file::{
+     AudioFileGetProperty, AudioFileID, AudioFileOpenURL, AudioFileReadPackets,
+ };
+ use crate::frameworks::audio_toolbox::audio_queue::{
+-    kAudioQueueParam_Volume, AudioQueueAllocateBuffer, AudioQueueBufferRef, AudioQueueDispose,
++    self, kAudioQueueParam_Volume, AudioQueueAllocateBuffer, AudioQueueBufferRef, AudioQueueDispose,
+     AudioQueueEnqueueBuffer, AudioQueueGetParameter, AudioQueueNewOutput, AudioQueueOutputCallback,
+-    AudioQueuePause, AudioQueueRef, AudioQueueSetParameter, AudioQueueStart, AudioQueueStop,
++    AudioQueuePause, AudioQueueRef, AudioQueueSetParameter, AudioQueueStart,
+ };
+ use crate::frameworks::carbon_core::eofErr;
+ use crate::frameworks::core_audio_types::AudioStreamBasicDescription;
+@@ -26,27 +26,31 @@ use crate::frameworks::foundation::{ns_string, NSInteger, NSTimeInterval, NSUInt
+ use crate::mem::{guest_size_of, ConstVoidPtr, GuestUSize, MutPtr, MutVoidPtr, Ptr};
+ use crate::objc::{
+     autorelease, id, msg, msg_class, nil, objc_classes, release, retain, todo_objc_setter, Class,
+-    ClassExports, HostObject, NSZonePtr,
++    ClassExports, HostObject, NSZonePtr, SEL,
+ };
+ use crate::Environment;
+
+ const kNumberBuffers: usize = 3;
+
+ struct AVAudioPlayerHostObject {
++    delegate: id,
+     audio_file_url: id,
+     output_callback: AudioQueueOutputCallback,
+     audio_file_id: Option<AudioFileID>,
+-    audio_desc: Option<AudioStreamBasicDescription>,
+     audio_queue: Option<AudioQueueRef>,
+     audio_queue_buffers: Option<MutPtr<AudioQueueBufferRef>>,
+     num_packets_to_read: u32,
+     current_packet: i64,
+-    // The time set by calling setCurrentTime is stored here in case it's set
+-    // before prepareToPlay is called; so it can be applied when it's called
++    // Playback starts here. The packet cursor includes preloaded audio and
++    // must never be mistaken for the playhead.
+     set_current_time: NSTimeInterval,
+     volume: f32,
+     is_playing: bool,
++    // Configured repeats, repeats from this seek point, and repeats the
++    // decoder still needs to enqueue. Preloading advances only the last.
+     num_of_loops: NSInteger,
++    start_loops: NSInteger,
++    remaining_loops: NSInteger,
+ }
+ impl HostObject for AVAudioPlayerHostObject {}
+
+@@ -64,10 +68,10 @@ pub const CLASSES: ClassExports = objc_classes! {
+         .create_guest_function(&mut env.mem, symb, hf);
+
+     let host_object = Box::new(AVAudioPlayerHostObject {
++        delegate: nil,
+         audio_file_url: nil,
+         output_callback: callback,
+         audio_file_id: None,
+-        audio_desc: None,
+         audio_queue: None,
+         audio_queue_buffers: None,
+         num_packets_to_read: 0,
+@@ -75,7 +79,9 @@ pub const CLASSES: ClassExports = objc_classes! {
+         set_current_time: 0.0,
+         volume: 1.0,
+         is_playing: false,
+-        num_of_loops: 0
++        num_of_loops: 0,
++        start_loops: 0,
++        remaining_loops: 0,
+     });
+     env.objc.alloc_object(this, host_object, &mut env.mem)
+ }
+@@ -92,8 +98,10 @@ pub const CLASSES: ClassExports = objc_classes! {
+     // Check for errors. Return nil and write them to error if there are
+     let tmp_afi_ptr: MutPtr<AudioFileID> = env.mem.alloc(guest_size_of::<AudioFileID>()).cast();
+     let status = AudioFileOpenURL(env, url, kAudioFileReadPermission, 0, tmp_afi_ptr) as NSInteger;
+-    let audio_file_id = env.mem.read(tmp_afi_ptr);
+-    env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).audio_file_id = Some(audio_file_id);
++    if status == 0 {
++        let audio_file_id = env.mem.read(tmp_afi_ptr);
++        env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).audio_file_id = Some(audio_file_id);
++    }
+     env.mem.free(tmp_afi_ptr.cast());
+     if status != 0 {
+         if !out_error.is_null() {
+@@ -128,12 +136,14 @@ pub const CLASSES: ClassExports = objc_classes! {
+             this
+         }
+         Err(_) => {
+-            let domain = ns_string::get_static_str(env, NSOSStatusErrorDomain);
+-            let error = msg_class![env; NSError alloc];
+-            let code = -1; // TODO: set a proper code
+-            let error = msg![env; error initWithDomain:domain code:code userInfo:nil];
+-            autorelease(env, error);
+-            env.mem.write(out_error, error);
++            if !out_error.is_null() {
++                let domain = ns_string::get_static_str(env, NSOSStatusErrorDomain);
++                let error = msg_class![env; NSError alloc];
++                let code = -1;
++                let error = msg![env; error initWithDomain:domain code:code userInfo:nil];
++                autorelease(env, error);
++                env.mem.write(out_error, error);
++            }
+
+             release(env, this);
+             nil
+@@ -142,7 +152,11 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+
+ - (())setDelegate:(id)delegate {
+-    todo_objc_setter!(this, delegate);
++    env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).delegate = delegate;
++}
++- (id)delegate {
++    let delegate = env.objc.borrow::<AVAudioPlayerHostObject>(this).delegate;
++    if env.objc.get_host_object(delegate).is_some() { delegate } else { nil }
+ }
+ - (())setMeteringEnabled:(bool)enabled {
+     todo_objc_setter!(this, enabled);
+@@ -171,13 +185,15 @@ pub const CLASSES: ClassExports = objc_classes! {
+     }
+ }
+
+-- (())prepareToPlay {
++- (bool)prepareToPlay {
+     let audio_queue = env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).audio_queue;
+     if audio_queue.is_some() {
+-        return;
++        return true;
+     }
+
+-    let audio_file_id = env.objc.borrow::<AVAudioPlayerHostObject>(this).audio_file_id.unwrap();
++    let Some(audio_file_id) = env.objc.borrow::<AVAudioPlayerHostObject>(this).audio_file_id else {
++        return false;
++    };
+     let callback = env.objc.borrow::<AVAudioPlayerHostObject>(this).output_callback;
+
+     let size = guest_size_of::<AudioStreamBasicDescription>();
+@@ -191,7 +207,22 @@ pub const CLASSES: ClassExports = objc_classes! {
+     assert_eq!(size, env.mem.read(tmp_size_ptr));
+     let audio_desc = env.mem.read(tmp_data_ptr);
+     log_dbg!("audio_desc {:?}", audio_desc);
+-    env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).audio_desc = Some(audio_desc);
++    let file = &audio_file::State::get(&mut env.framework_state).audio_files[&audio_file_id].audio_file;
++    if !audio_queue::is_supported_audio_format(&audio_desc) || audio_desc.frames_per_packet == 0
++        || audio_desc.bytes_per_packet == 0 || audio_desc.sample_rate <= 0.0 || file.packet_count() == 0
++    {
++        env.mem.free(tmp_size_ptr.cast());
++        env.mem.free(tmp_data_ptr.cast());
++        return false;
++    }
++    let player = env.objc.borrow_mut::<AVAudioPlayerHostObject>(this);
++    player.remaining_loops = player.start_loops;
++    player.current_packet = (player.set_current_time * audio_desc.sample_rate
++        / f64::from(audio_desc.frames_per_packet)) as i64;
++    if player.current_packet as u64 >= file.packet_count() {
++        player.current_packet = 0;
++        player.set_current_time = 0.0;
++    }
+
+     let aq_ref_ptr: MutPtr<AudioQueueRef> = env.mem.alloc(guest_size_of::<AudioQueueRef>()).cast();
+     let common_modes = ns_string::get_static_str(env, kCFRunLoopCommonModes);
+@@ -202,13 +233,11 @@ pub const CLASSES: ClassExports = objc_classes! {
+     assert_eq!(status, 0);
+     let aq_ref = env.mem.read(aq_ref_ptr);
+     env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).audio_queue = Some(aq_ref);
++    audio_queue::on_drain(env, aq_ref, finished);
+
+-    // Reapply the previously set current time and volume in case
+-    // setVolume/setCurrentTime were called before prepareToPlay
++    // Preserve settings across stop, seek and natural completion.
+     let volume = env.objc.borrow::<AVAudioPlayerHostObject>(this).volume;
+     () = msg![env; this setVolume:volume];
+-    let set_current_time = env.objc.borrow::<AVAudioPlayerHostObject>(this).set_current_time;
+-    () = msg![env; this setCurrentTime:set_current_time];
+
+     let size = guest_size_of::<u32>();
+     env.mem.write(tmp_size_ptr, size);
+@@ -219,6 +248,7 @@ pub const CLASSES: ClassExports = objc_classes! {
+     assert_eq!(status, 0);
+     assert_eq!(size, env.mem.read(tmp_size_ptr));
+     let prop_size = env.mem.read(prop_size_ptr);
++    env.mem.free(prop_size_ptr.cast());
+
+     let (buffer_byte_size, num_packets_to_read) = derive_buffer_size(audio_desc, prop_size, 0.5);
+     env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).num_packets_to_read = num_packets_to_read;
+@@ -226,18 +256,16 @@ pub const CLASSES: ClassExports = objc_classes! {
+     let buffers: MutPtr<AudioQueueBufferRef> = env.mem.alloc(kNumberBuffers as GuestUSize * guest_size_of::<AudioQueueBufferRef>()).cast();
+     env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).audio_queue_buffers = Some(buffers);
+
+-    env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).is_playing = true;
+     for i in 0..kNumberBuffers {
+         let status = AudioQueueAllocateBuffer(env, aq_ref, buffer_byte_size, buffers + i as u32);
+         assert_eq!(status, 0);
+
+         _touchHLE_AVAudioPlayerOutputBufferHelper(env, this.cast(), aq_ref, env.mem.read(buffers + i as u32));
+     }
+-    env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).is_playing = false;
+-
+     env.mem.free(tmp_size_ptr.cast());
+     env.mem.free(aq_ref_ptr.cast());
+     env.mem.free(tmp_data_ptr.cast());
++    true
+ }
+
+ - (bool)isPlaying {
+@@ -245,16 +273,22 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+
+ - (bool)play {
+-    () = msg![env; this prepareToPlay];
+-
+-    let aq_ref = env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).audio_queue.unwrap();
+-
+-    env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).is_playing = true;
+-
+-    let status = AudioQueueStart(env, aq_ref, Ptr::null());
+-    assert_eq!(status, 0);
+-
+-    true
++    let player = env.objc.borrow::<AVAudioPlayerHostObject>(this);
++    if player.is_playing {
++        let aq = player.audio_queue.unwrap();
++        if !playhead(env, this).finished {
++            return true;
++        }
++        // A short clip can finish while the run loop is busy. Settle its
++        // notification before starting a replay. The delegate may already
++        // have replayed or released the same player during the callback.
++        retain(env, this);
++        audio_queue::handle_audio_queue(env, aq);
++        let ok = env.objc.borrow::<AVAudioPlayerHostObject>(this).is_playing || start(env, this);
++        release(env, this);
++        return ok;
++    }
++    start(env, this)
+ }
+
+ - (())pause {
+@@ -265,42 +299,27 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+
+ - (())stop {
+-    let &mut AVAudioPlayerHostObject {
+-        audio_queue,
+-        audio_queue_buffers,
+-        ..
+-    } = env.objc.borrow_mut::<AVAudioPlayerHostObject>(this);
+-    if audio_queue.is_none() {
+-        // already being stopped
+-        return;
++    if env.objc.borrow::<AVAudioPlayerHostObject>(this).audio_queue.is_some() {
++        let position = playhead(env, this).seconds;
++        dispose_playback(env, this, position);
+     }
+-    AudioQueueDispose(env, audio_queue.unwrap(), true);
+-    env.mem.free(audio_queue_buffers.unwrap().cast());
+-
+-    let &AVAudioPlayerHostObject { audio_file_url, output_callback, num_of_loops, audio_file_id, .. } = env.objc.borrow(this);
+-    *env.objc.borrow_mut::<AVAudioPlayerHostObject>(this) = AVAudioPlayerHostObject {
+-        audio_file_url,
+-        output_callback,
+-        num_of_loops,
+-        audio_file_id,
+-        audio_desc: None,
+-        audio_queue: None,
+-        audio_queue_buffers: None,
+-        num_packets_to_read: 0,
+-        current_packet: 0,
+-        set_current_time: 0.0,
+-        volume: 1.0,
+-        is_playing: false
+-    };
++}
++
++- (NSInteger)numberOfLoops {
++    env.objc.borrow::<AVAudioPlayerHostObject>(this).num_of_loops
+ }
+
+ - (())setNumberOfLoops:(NSInteger)numberOfLoops {
+-    log_dbg!("[(AVAudioPlayer *) {:?} setNumberOfLoops:{:?}]", this, numberOfLoops);
+-    env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).num_of_loops = numberOfLoops;
++    let player = env.objc.borrow_mut::<AVAudioPlayerHostObject>(this);
++    if player.num_of_loops != numberOfLoops {
++        let position = playhead(env, this).seconds;
++        env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).num_of_loops = numberOfLoops;
++        seek(env, this, position, numberOfLoops);
++    }
+ }
+
+ - (())dealloc {
+-    () = msg![env; this stop];
++    dispose_playback(env, this, 0.0);
+     let &AVAudioPlayerHostObject {audio_file_url, audio_file_id, ..} = env.objc.borrow(this);
+     release(env, audio_file_url);
+     if let Some(audio_file_id) = audio_file_id {
+@@ -310,31 +329,13 @@ pub const CLASSES: ClassExports = objc_classes! {
+ }
+
+ - (NSTimeInterval)currentTime {
+-    let host_object = env.objc.borrow::<AVAudioPlayerHostObject>(this);
+-    let current_time = if let Some(audio_desc) = host_object.audio_desc {
+-        let current_frame = (host_object.current_packet as f64) * (audio_desc.frames_per_packet as f64);
+-        current_frame / audio_desc.sample_rate
+-    } else {
+-        0.0
+-    };
+-    log_dbg!("[(AVAudioPlayer *) {:?} currentTime] -> {:?}", this, current_time);
+-    current_time
++    playhead(env, this).seconds
+ }
++
+ - (())setCurrentTime:(NSTimeInterval)currentTime {
+-    // TODO: Support setting current time before having an audio description
+-    let host_object = env.objc.borrow_mut::<AVAudioPlayerHostObject>(this);
+-    host_object.set_current_time = currentTime;
+-    if let (Some(audio_desc), Some(audio_file_id)) = (host_object.audio_desc, host_object.audio_file_id) {
+-        let total_packets = audio_file::State::get(&mut env.framework_state).audio_files.get(&audio_file_id).unwrap().audio_file.packet_count();
+-        let total_frames = total_packets * audio_desc.frames_per_packet as u64;
+-        let new_current_frame = audio_desc.sample_rate * currentTime;
+-        if new_current_frame < 0.0 || new_current_frame > total_frames as f64 {
+-            host_object.current_packet = 0;
+-        } else {
+-            host_object.current_packet = (new_current_frame / (audio_desc.frames_per_packet as f64)) as i64;
+-        }
+-    }
+-    log_dbg!("[(AVAudioPlayer *) {:?} setCurrentTime: {}]", this, currentTime);
++    let target = if currentTime.is_finite() { currentTime.max(0.0) } else { 0.0 };
++    let loops = playhead(env, this).loops;
++    seek(env, this, target, loops);
+ }
+
+ - (NSTimeInterval)duration {
+@@ -352,6 +353,96 @@ pub const CLASSES: ClassExports = objc_classes! {
+
+ };
+
++fn start(env: &mut Environment, this: id) -> bool {
++    let prepared: bool = msg![env; this prepareToPlay];
++    if !prepared {
++        return false;
++    }
++    let player = env.objc.borrow_mut::<AVAudioPlayerHostObject>(this);
++    let aq = player.audio_queue.unwrap();
++    player.is_playing = true;
++    if AudioQueueStart(env, aq, Ptr::null()) != 0 {
++        dispose_playback(env, this, 0.0);
++        return false;
++    }
++    true
++}
++
++struct Playhead {
++    seconds: NSTimeInterval,
++    loops: NSInteger,
++    finished: bool,
++}
++
++fn playhead(env: &mut Environment, this: id) -> Playhead {
++    let player = env.objc.borrow::<AVAudioPlayerHostObject>(this);
++    let seconds = player.set_current_time;
++    let loops = player.start_loops;
++    let Some(aq) = player.audio_queue else {
++        return Playhead { seconds, loops, finished: false };
++    };
++    let file_id = player.audio_file_id.unwrap();
++    let file = &audio_file::State::get(&mut env.framework_state).audio_files[&file_id].audio_file;
++    let desc = file.audio_description();
++    let packet = u64::from(desc.frames_per_packet);
++    let length = file.packet_count() * packet;
++    let offset = ((seconds * desc.sample_rate / packet as f64) as u64) * packet;
++    let frames = offset.saturating_add(audio_queue::consumed_frames(env, aq));
++    // Count whole passes in frames, without rounding a short loop in seconds.
++    let passes = frames / length;
++    let finished = loops >= 0 && passes > loops as u64;
++    Playhead {
++        seconds: (if finished { length } else { frames % length }) as f64 / desc.sample_rate,
++        loops: if loops < 0 { loops } else { (loops as u64).saturating_sub(passes) as NSInteger },
++        finished,
++    }
++}
++
++fn dispose_playback(env: &mut Environment, this: id, position: NSTimeInterval) {
++    let player = env.objc.borrow_mut::<AVAudioPlayerHostObject>(this);
++    player.is_playing = false;
++    player.set_current_time = position;
++    player.start_loops = player.num_of_loops;
++    if let Some(aq) = player.audio_queue.take() {
++        let buffers = player.audio_queue_buffers.take().unwrap();
++        AudioQueueDispose(env, aq, true);
++        env.mem.free(buffers.cast());
++    }
++}
++
++fn seek(env: &mut Environment, this: id, position: NSTimeInterval, loops: NSInteger) {
++    // Discard any queued data from the old playhead, including when paused.
++    let playing = env.objc.borrow::<AVAudioPlayerHostObject>(this).is_playing;
++    dispose_playback(env, this, position);
++    env.objc.borrow_mut::<AVAudioPlayerHostObject>(this).start_loops = loops;
++    if playing {
++        let _: bool = msg![env; this play];
++    }
++}
++
++fn finished(env: &mut Environment, user_data: MutVoidPtr, aq: AudioQueueRef) {
++    let this: id = user_data.cast();
++    let player = env.objc.borrow::<AVAudioPlayerHostObject>(this);
++    if player.audio_queue != Some(aq) || !player.is_playing {
++        return;
++    }
++    // Tear down first. The delegate can replay or release the player here.
++    dispose_playback(env, this, 0.0);
++    let delegate: id = msg![env; this delegate];
++    if delegate == nil {
++        return;
++    }
++    retain(env, this);
++    let sel: SEL = env.objc.register_host_selector(
++        "audioPlayerDidFinishPlaying:successfully:".to_string(), &mut env.mem,
++    );
++    let responds: bool = msg![env; delegate respondsToSelector:sel];
++    if responds {
++        let _: () = msg![env; delegate audioPlayerDidFinishPlaying:this successfully:true];
++    }
++    release(env, this);
++}
++
+ // Listing 3-7 from `Deriving a playback audio queue buffer size`
+ // from the Apple's guide
+ fn derive_buffer_size(
+@@ -407,16 +498,11 @@ fn _touchHLE_AVAudioPlayerOutputBufferHelper(
+         audio_queue,
+         num_packets_to_read,
+         current_packet,
+-        is_playing,
+         ..
+     } = env.objc.borrow(av_audio_player);
+     let aq = audio_queue.unwrap();
+     assert_eq!(aq, in_aq);
+
+-    if !is_playing {
+-        return;
+-    }
+-
+     let num_bytes_ptr: MutPtr<u32> = env.mem.alloc(guest_size_of::<u32>()).cast();
+     let num_packets_ptr: MutPtr<u32> = env.mem.alloc(guest_size_of::<u32>()).cast();
+     env.mem.write(num_packets_ptr, num_packets_to_read);
+@@ -447,25 +533,14 @@ fn _touchHLE_AVAudioPlayerOutputBufferHelper(
+             .current_packet = current_packet + num_packets as i64;
+     } else {
+         assert_eq!(status, eofErr);
+-        let number_of_loops = env
+-            .objc
+-            .borrow::<AVAudioPlayerHostObject>(av_audio_player)
+-            .num_of_loops;
+-        if number_of_loops == 0 {
+-            let status = AudioQueueStop(env, aq, false);
+-            assert_eq!(status, 0);
+-            env.objc
+-                .borrow_mut::<AVAudioPlayerHostObject>(av_audio_player)
+-                .is_playing = false;
+-        } else {
+-            if number_of_loops > 0 {
+-                env.objc
+-                    .borrow_mut::<AVAudioPlayerHostObject>(av_audio_player)
+-                    .num_of_loops -= 1;
++        // Finding EOF during preloading is not the end of playback. The
++        // queue will notify us when the last submitted buffer is consumed.
++        let player = env.objc.borrow_mut::<AVAudioPlayerHostObject>(av_audio_player);
++        if player.remaining_loops != 0 && current_packet > 0 {
++            if player.remaining_loops > 0 {
++                player.remaining_loops -= 1;
+             }
+-            env.objc
+-                .borrow_mut::<AVAudioPlayerHostObject>(av_audio_player)
+-                .current_packet = 0;
++            player.current_packet = 0;
+             _touchHLE_AVAudioPlayerOutputBufferHelper(env, in_user_data, in_aq, in_buf);
+         }
+     }
 diff --git a/src/lib.rs b/src/lib.rs
 index 80a3ac567f279c2541921626b9a01be5c395da6d..89cab679c2ead6cb930d60a76802eeb2244f1ab4 100644
 --- a/src/lib.rs

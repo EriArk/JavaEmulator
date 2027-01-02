@@ -16,6 +16,14 @@ The [platform issue index](PLATFORM_ISSUES.md) maps platform-specific tasks to t
 
 The [Rdx expansion](https://github.com/EriArk/JavaEmulator/issues/142) has six active tasks for portable devices. TV-only systems have been removed from that proposal.
 
+## iPhone OS audio completion and game saves (2027-01-02)
+
+**Local development after RC 16.** The [Retroid playback checks](checks/2027-01-02-iphone-player.md)
+showed a short sound completing and replaying from its callback. A
+stalled run loop still lost one replay in the first diagnostic. The
+follow-up compiled and awaits a device test. Infinity Blade 1.4.3
+restored two independent characters on the same card after a restart.
+
 ## iPhone OS gestures (2027-01-02)
 
 **Source after RC 16.** The [Retroid gesture check](checks/2027-01-02-iphone-gestures.md)
